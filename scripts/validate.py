@@ -1,23 +1,115 @@
 #!/usr/bin/env python3
-import hashlib, json, re
+"""Validate catalogue, references and Android-compatible web package."""
+from collections import Counter
+import hashlib
+import json
+import re
 from pathlib import Path
+from urllib.parse import urlparse
+
 root = Path(__file__).resolve().parents[1] / "web"
-data = json.loads((root / "quests.json").read_text(encoding="utf-8"))
-assert data["schema"] == 1
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+def nonempty(value):
+    return isinstance(value, str) and bool(value.strip())
+
+def integer(value, minimum=0):
+    return type(value) is int and value >= minimum
+
+def coordinate(value):
+    return isinstance(value, str) and bool(re.fullmatch(r"[A-Za-z0-9_]+(?:\s+\d{1,3}(?:\s+|/)\d{1,3})?", value))
+
+def map_code(value):
+    return isinstance(value, str) and bool(re.fullmatch(r"[a-zA-Z0-9_]+", value))
+
+def valid_path(path):
+    return (isinstance(path, str) and 1 <= len(path) <= 180 and ".." not in path
+            and not path.startswith("/") and bool(re.fullmatch(r"[a-zA-Z0-9_./-]+",path))
+            and bool(re.search(r"\.(html|js|css|json|png|webp|jpg|jpeg|gif|svg|ico|woff|woff2|txt)$",path)))
+
+def read_json(path):
+    def unique_keys(pairs):
+        obj = {}
+        for key, val in pairs:
+            require(key not in obj, f"Chave JSON duplicada: {key} ({path.name})")
+            obj[key] = val
+        return obj
+    return json.loads(path.read_text(encoding="utf-8"), object_pairs_hook=unique_keys)
+
+data = read_json(root / "quests.json")
+require(data.get("schema") == 1, "Schema incompatível")
+require(isinstance(data.get("version"), str) and re.fullmatch(r"\d+\.\d+\.\d+",data["version"]), "Versão inválida")
+require(nonempty(data.get("server")) and nonempty(data.get("note")), "Metadados ausentes")
+sources = data["sources"]
+require(isinstance(sources,dict) and sources, "Fontes ausentes")
+for key, url in sources.items():
+    p = urlparse(url)
+    require(nonempty(key) and p.scheme == "https" and p.hostname and not p.username and not p.password, f"Fonte inválida: {key}")
+for code, label in data.get("mapLabels",{}).items():
+    require(map_code(code) and nonempty(label), f"Rótulo de mapa inválido: {code}")
+for key, label in data.get("sourceLabels",{}).items():
+    require(key in sources and nonempty(label), f"Rótulo de fonte inválido: {key}")
 quests = data["quests"]
-assert len({q["id"] for q in quests}) == len(quests)
+require(isinstance(quests,list) and quests, "Catálogo vazio")
+seen = set()
+boards = {"1–39": (1,39), "40–69":(40,69), "70–99":(70,99), "100–110":(100,110), "120–140":(120,140), "130+":(130,190)}
 for q in quests:
-    assert 1 <= q["level"] <= 300 and q["name"]
-    assert q["objectives"] and all(o["target"] and (o["count"] is None or o["count"] > 0) for o in q["objectives"])
-    assert q["maps"] and all(re.fullmatch(r"[A-Za-z0-9_]+", m) for m in q["maps"])
-    assert q["access"]["type"] in {"normal","quest","npc","item","unknown"}
-    assert q["mapEvidence"] in {"source","suggested"}
-    assert all(s in data["sources"] for s in q["sources"])
-manifest = json.loads((root / "manifest.json").read_text(encoding="utf-8"))
-assert manifest["schema"] == 1
-for f in manifest["files"]:
-    p = root / f["path"]
-    b = p.read_bytes()
-    assert len(b) == f["size"] and hashlib.sha256(b).hexdigest() == f["sha256"], f["path"]
-assert set(f["path"] for f in manifest["files"]) == {p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file() and p.name != "manifest.json"}
-print(f"OK: {len(quests)} missões únicas; {len(manifest['files'])} arquivos íntegros.")
+    qid = q.get("id")
+    require(nonempty(qid) and re.fullmatch(r"[a-z0-9-]+",qid) and qid not in seen, f"ID inválido ou duplicado: {qid}")
+    seen.add(qid)
+    require(nonempty(q.get("name")) and nonempty(q.get("group")), f"Nome/grupo inválido: {qid}")
+    level = q.get("level")
+    require(integer(level, 1) and level <= 300, f"Nível inválido: {qid}")
+    board, kind = q.get("board"), q.get("kind")
+    require(kind in {"plate","special","delivery"}, f"Tipo inválido: {qid}")
+    if kind == "plate":
+        require(board in boards and boards[board][0] <= level <= boards[board][1], f"Placa e nível inconsistentes: {qid}")
+    else:
+        require(board == {"special":"Especiais","delivery":"Entrega"}[kind], f"Placa especial inconsistente: {qid}")
+    objs = q.get("objectives")
+    require(isinstance(objs,list) and objs, f"Sem objetivos: {qid}")
+    for o in objs:
+        require(nonempty(o.get("action")) and nonempty(o.get("target")), f"Objetivo inválido: {qid}")
+        require("count" in o and (o["count"] is None or integer(o["count"],1)), f"Quantidade inválida: {qid}")
+    for k in ("xpBase","xpJob","coins"):
+        require(integer(q.get(k)), f"{k} inválido: {qid}")
+    maps = q.get("maps")
+    require(isinstance(maps,list) and all(map_code(x) for x in maps) and len(maps)==len(set(maps)), f"Mapas inválidos/repetidos: {qid}")
+    evidence = q.get("mapEvidence")
+    require(evidence in {"source","suggested"}, f"Evidência inválida: {qid}")
+    require(bool(maps) or (evidence == "suggested" and (nonempty(q.get("note")) or nonempty(q.get("reviewNote")))), f"Mapa ausente sem explicação: {qid}")
+    access = q.get("access",{})
+    require(access.get("type") in {"normal","quest","npc","item","unknown"} and nonempty(access.get("note")), f"Acesso inválido: {qid}")
+    if access.get("navi"):
+        require(coordinate(access["navi"]), f"Coordenada de acesso inválida: {qid}")
+    if q.get("npcCoord"):
+        require(coordinate(q["npcCoord"]), f"Coordenada NPC inválida: {qid}")
+    refs = q.get("sources")
+    require(isinstance(refs,list) and refs and len(set(refs))==len(refs) and all(s in sources for s in refs), f"Fontes inválidas: {qid}")
+
+manifest = read_json(root / "manifest.json")
+require(manifest.get("schema")==1 and manifest.get("minShell")==1, "Pacote incompatível com APK 1")
+require(manifest.get("catalogVersion")==data["version"], "Versão do manifesto divergente")
+files = manifest["files"]
+require(isinstance(files,list) and 4 <= len(files) <= 300, "Quantidade de arquivos inválida")
+paths = set()
+total = 0
+for f in files:
+    path = f.get("path")
+    require(valid_path(path) and path!="manifest.json" and path not in paths, f"Caminho repetido ou inválido: {path}")
+    paths.add(path)
+    require(integer(f.get("size")) and f["size"] <= 8*1024*1024, f"Tamanho incompatível: {path}")
+    require(isinstance(f.get("sha256"),str) and re.fullmatch(r"[a-f0-9]{64}",f["sha256"]), f"Hash inválido: {path}")
+    p = root / path
+    content = p.read_bytes()
+    total += len(content)
+    require(len(content)==f["size"] and hashlib.sha256(content).hexdigest()==f["sha256"], f"Arquivo alterado ou manifesto desatualizado: {path}")
+require(total<=32*1024*1024, "Pacote excede limite Android")
+require({"index.html","app.js","styles.css","quests.json"}<=paths, "Arquivos principais ausentes")
+require(paths=={p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file() and p.name!="manifest.json"}, "Manifesto não cobre todos os arquivos")
+print(f"OK: {len(quests)} missões únicas, {len(sources)} fontes, {len(paths)} arquivos íntegros ({total:,} bytes).")
+print("Placas:", dict(Counter(q["board"] for q in quests)))
+print("Evidência de mapa:", dict(Counter(q["mapEvidence"] for q in quests)))

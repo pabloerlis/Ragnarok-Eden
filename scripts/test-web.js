@@ -16,8 +16,8 @@ const context = vm.createContext({
 vm.runInContext(fs.readFileSync("web/app.js","utf8"),context);
 setImmediate(()=>{
   const run=code=>vm.runInContext(code,context);
-  assert.equal(run("db.quests.length"),304);
-  assert.equal(run("filtered().length"),40);
+  assert.equal(run("db.quests.length"),data.quests.length);
+  assert.equal(run("filtered().length"),data.quests.filter(q=>q.board==='100–110').length);
   run("state.prefs.exact='100'; state.prefs.query='magmaring'");
   assert.equal(run("filtered().length"),1);
   assert.equal(run("filtered()[0].name"),"Mutação Vulcânica");
@@ -33,5 +33,11 @@ setImmediate(()=>{
   assert.equal(run("filtered()[0].access.type"),"quest");
   assert.ok(run("card(filtered()[0]).includes('/navi prt_prison')"));
   assert.ok(run("route().includes('Entregues')"));
-  console.log("OK: catálogo, filtros, busca, estados do checklist, persistência, comando navi e acesso.");
+  // A quest with unknown/removed map must not emit an invalid navigation command.
+  assert.ok(run("card({...qTest,maps:[],mapEvidence:'suggested'}).includes('Mapa a confirmar')"));
+  assert.ok(!run("card({...qTest,maps:[],mapEvidence:'suggested'}).includes('/navi undefined')"));
+  assert.equal(run("externalLink('javascript:alert(1)','x')"),'');
+  assert.ok(run("card({...qTest,name:'<script>erro</script>'}).includes('&lt;script&gt;erro&lt;/script&gt;')"));
+  assert.throws(()=>run(`cleanState(JSON.parse('{"active":"__proto__","profiles":{"__proto__":{}}}'))`));
+  console.log("OK: catálogo, filtros, busca, estados do checklist, persistência, comando navi, acesso e entradas inválidas.");
 });

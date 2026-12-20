@@ -21,8 +21,8 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 ## Atualização sem novo APK
 
 1. Edite os arquivos em `web/`. Para dados, mantenha IDs de missão estáveis para preservar progresso; incremente a versão do catálogo quando pertinente.
-2. Execute `python3 scripts/manifest.py` e `python3 scripts/validate.py`.
-3. Faça um único commit dos arquivos alterados e do manifesto na branch `main`.
+2. Execute `python3 scripts/manifest.py`, `python3 scripts/validate.py` e `node scripts/test-web.js`. Execute também a suíte de qualidade web em navegador antes de publicar.
+3. Publique o pacote validado em um único commit na branch `main`, incluindo o manifesto. Evite atualizar arquivos remotamente um por um: clientes podem encontrar uma combinação de versões e rejeitar a instalação.
 4. No APK, toque em **Atualizar**. O aplicativo valida e instala a nova versão em armazenamento privado, usando a mesma origem da WebView para preservar o progresso.
 
 O APK consulta somente o conteúdo deste repositório público por HTTPS. Não há contas, senhas ou progresso de jogadores no GitHub.
@@ -49,6 +49,20 @@ Acesse http://localhost:8080.
 
 Referências: [catálogo comunitário Grupo do Éden](https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den) e [atualização oficial LATAM de 03/02/2026](https://ro.gnjoyamericas.com/pt/news/notice/259). As entradas são informações de jogo — nomes, objetivos, quantidades, recompensas — e não uma reprodução de texto narrativo ou imagens do jogo.
 
-A primeira versão importa as faixas documentadas de 1 a 190+, inclui especiais e entregas. Nem toda associação de monstro a mapa ou pré-requisito foi confirmada diretamente no servidor Nidhogg; sugestões e acessos não confirmados são marcados. Para caçadas especiais, a quantidade não consta da tabela consultada e não foi inventada. Não se garante que o catálogo reflita alterações posteriores à fonte. A atualização de 2026 confirma acesso facilitado para cinco áreas, sem obrigar toda a cadeia tradicional.
+A primeira versão importa as faixas documentadas de 1 a 190+, inclui especiais e entregas. Nem toda associação de monstro a mapa ou pré-requisito foi confirmada diretamente no servidor Nidhogg; sugestões e acessos não confirmados são marcados. Para caçadas especiais, a quantidade não consta da tabela consultada e não foi inventada. Os acessos são classificados como atalhos por NPC, quest, item, sem requisito indicado ou não confirmado — ausência de requisito na tabela não prova acesso livre. Mapas com evidência comunitária não equivalem a acesso garantido no personagem. A lista não é consultada ao vivo no servidor.
+
+### Referências oficiais incorporadas na revisão de 20/12/2026
+
+- [03/02/2026 — organização das missões avançadas e cinco atalhos de acesso](https://ro.gnjoyamericas.com/pt/news/notice/259).
+- [01/09/2026 — opção de aceitar juntas as missões de uma placa](https://ro.gnjoyamericas.com/pt/news/notice/408).
+- [30/09/2026 — novo quadro avançado 130–190, em intervalos de dez níveis](https://ro.gnjoyamericas.com/pt/news/notice/435).
+- [28/04/2026 — reformulação da Torre de Thanatos e requisitos de andares](https://ro.gnjoyamericas.com/pt/news/notice/321).
+- [10/12/2026 — encerramento do bônus sazonal de EXP do Éden](https://ro.gnjoyamericas.com/pt/news/notice/466).
+
+As notas publicadas não enumeram todas as missões e contagens da interface do jogo. Elas são usadas junto com o catálogo comunitário e dados de monstros/mapas LATAM; divergências e rotas sem confirmação devem permanecer sinalizadas. Consulte o registro de revisão em `docs/`.
+
+### Limites do APK-base 1
+
+O atualizador verifica integridade (SHA-256), limites, protocolo HTTPS e arquivos obrigatórios antes de ativar uma versão. Isso não é uma assinatura criptográfica independente da conta GitHub; a confiança permanece na origem do repositório. A validação de regressões antes de publicar é indispensável, pois o shell atual não faz rollback automático após a ativação de um pacote cuja lógica web apresente erros. Melhorias futuras da camada nativa exigirão um novo APK; a revisão atual mantém o protocolo 1 e não modifica a camada nativa.
 
 Não afiliado à Gravity. Ragnarok Online pertence aos respectivos titulares.

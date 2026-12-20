@@ -1,27 +1,27 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.0.1",
+  "catalogVersion": "1.1.0",
   "files": [
     {
       "path": "app.js",
-      "size": 22757,
-      "sha256": "9417bbd819aa3e8f70f6241600b3aa0d36520a5385d08e9649344dde66f7bc23"
+      "size": 39552,
+      "sha256": "10a484518b74144b20f14bb33649d81fe5ab1ff6a8fa2e56148db4b92475631c"
     },
     {
       "path": "index.html",
-      "size": 3031,
-      "sha256": "f7d9e34c31ff3b5f6153de535e732192fb08695405bfea3636a7d977eca5356e"
+      "size": 4470,
+      "sha256": "00580e8731f58fb541080608942c87afe7558a691e4bb54100e4a649735d68ca"
     },
     {
       "path": "quests.json",
-      "size": 245336,
-      "sha256": "e177e6e6858f7693f9d73c24169ea1573b57332f51b96abae2423922220a7bac"
+      "size": 401106,
+      "sha256": "63bd00a50a5d5c8d94c8293fcfd63b95ddffcd5f72af7c7a140b24ce11058cd8"
     },
     {
       "path": "styles.css",
-      "size": 13953,
-      "sha256": "6ed2338e19841a6cfdcb05db271c91284f1ddd208df6978fa7d0c183c9d6b6b0"
+      "size": 21737,
+      "sha256": "6dc37feb08859322283ef2c2420420972612c86ad67f396fc6d6c9e3331c0b53"
     }
   ]
 }

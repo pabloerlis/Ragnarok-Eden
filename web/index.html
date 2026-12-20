@@ -1,36 +1,78 @@
 <!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#141a19"><meta name="description" content="Guia de missões do Éden LATAM – Ragnarok Eden">
-<title>Ragnarok Eden</title><link rel="stylesheet" href="styles.css"><script src="app.js" defer></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101614">
+  <meta name="description" content="Guia independente das missões do Éden — Ragnarok LATAM">
+  <title>Ragnarok Eden</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
 </head>
 <body>
+<a class="skip-link" href="#page">Ir para o conteúdo</a>
 <div class="shell">
   <aside class="sidebar">
     <div class="brand"><div class="brand-mark" aria-hidden="true">E</div><div><strong>Ragnarok Eden</strong><span>LATAM · Nidhogg</span></div></div>
-    <p class="side-label">Aventureiro</p>
-    <div class="profile"><select id="profile" aria-label="Personagem"></select><button id="new-profile" class="icon-button" title="Novo personagem" aria-label="Novo personagem">+</button></div>
-    <label class="level-label" for="character-level">Nível do personagem</label><input type="number" id="character-level" min="1" max="300" inputmode="numeric" value="100">
-    <div class="side-label">Navegação</div>
+    <p class="side-label">Personagem</p>
+    <div class="profile">
+      <select id="profile" aria-label="Personagem ativo"></select>
+      <button id="new-profile" class="icon-button" title="Novo personagem" aria-label="Novo personagem">+</button>
+    </div>
+    <label class="level-label" for="character-level">Nível base</label>
+    <input type="number" id="character-level" min="1" max="300" inputmode="numeric" value="100">
+    <p class="side-label">Navegação</p>
     <nav class="sidebar-nav" aria-label="Navegação principal">
-      <button data-view="catalog" class="active"><span>▤</span> Missões</button>
-      <button data-view="plan"><span>☑</span> Minha rota <span id="plan-count" class="navcount"></span></button>
-      <button data-view="access"><span>⌖</span> Acessos</button>
-      <button data-view="settings"><span>⚙</span> Configurações</button>
+      <button data-view="catalog" class="active" aria-current="page"><span aria-hidden="true">▤</span> Missões</button>
+      <button data-view="plan"><span aria-hidden="true">☷</span> Minha rota <span id="plan-count" class="navcount"></span></button>
+      <button data-view="access"><span aria-hidden="true">⌖</span> Acessos</button>
+      <button data-view="settings"><span aria-hidden="true">⚙︎</span> Configurações</button>
     </nav>
-    <div class="side-label">Placas do Éden</div><div id="side-boards" class="side-boards"></div>
-    <div class="side-bottom"><span class="dot"></span><span id="side-version">Carregando catálogo…</span></div>
+    <p class="side-label">Placas do Éden</p>
+    <div id="side-boards" class="side-boards" aria-label="Placas do Éden"></div>
+    <div class="side-bottom"><span class="dot" aria-hidden="true"></span><span id="side-version">Carregando catálogo…</span></div>
   </aside>
   <main class="main">
-    <header class="topbar"><div class="mobile-brand"><div class="brand-mark">E</div><span>Ragnarok Eden</span></div><div id="breadcrumb">Guia de missões</div>
-      <button class="sync-button" id="sync"><span aria-hidden="true">↻</span> <span>Atualizar</span></button></header>
-    <section class="page" id="page" aria-live="off"><div class="loading">Carregando missões…</div></section>
+    <header class="topbar">
+      <div class="mobile-brand"><div class="brand-mark" aria-hidden="true">E</div><div><strong>Ragnarok Eden</strong><small>LATAM · Nidhogg</small></div></div>
+      <div id="breadcrumb">Guia de missões</div>
+      <button class="sync-button" id="sync"><span aria-hidden="true">↻</span> <span id="sync-label">Atualizar</span></button>
+    </header>
+    <section class="page" id="page" tabindex="-1"><div class="loading" role="status">Carregando missões…</div></section>
   </main>
 </div>
 <nav class="bottom-nav" aria-label="Navegação mobile">
-  <button data-view="catalog" class="active"><span>▤</span>Missões</button><button data-view="plan"><span>☑</span>Minha rota</button><button data-view="access"><span>⌖</span>Acessos</button><button data-view="settings"><span>⚙</span>Ajustes</button>
+  <button data-view="catalog" class="active" aria-current="page"><span aria-hidden="true">▤</span>Missões</button>
+  <button data-view="plan"><span aria-hidden="true">☷</span>Minha rota <span id="mobile-plan-count" class="mobile-count" hidden></span></button>
+  <button data-view="access"><span aria-hidden="true">⌖</span>Acessos</button>
+  <button data-view="settings"><span aria-hidden="true">⚙︎</span>Ajustes</button>
 </nav>
 <div id="toast" role="status" aria-live="polite" hidden></div>
-<dialog id="profile-dialog"><form method="dialog" id="profile-form"><h2>Novo personagem</h2><label for="profile-name">Nome</label><input id="profile-name" maxlength="40" placeholder="Ex.: Ceifador" required><label for="profile-level">Nível base</label><input id="profile-level" type="number" min="1" max="300" value="100" required><div class="dialog-actions"><button type="button" data-action="close-dialog">Cancelar</button><button type="submit" class="primary">Criar</button></div></form></dialog>
-</body></html>
+<dialog id="profile-dialog" aria-labelledby="profile-dialog-title">
+  <form method="dialog" id="profile-form">
+    <h2 id="profile-dialog-title">Novo personagem</h2>
+    <label for="profile-name">Nome</label>
+    <input id="profile-name" maxlength="40" placeholder="Ex.: Asceta" required autocomplete="off">
+    <label for="profile-level">Nível base</label>
+    <input id="profile-level" type="number" min="1" max="300" inputmode="numeric" value="100" required>
+    <div class="dialog-actions">
+      <button type="button" data-action="close-dialog">Cancelar</button>
+      <button type="submit" class="primary">Criar</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="backup-dialog" aria-labelledby="backup-dialog-title">
+  <form method="dialog" id="backup-form">
+    <h2 id="backup-dialog-title">Importar backup</h2>
+    <p>O backup substitui os personagens e o progresso deste dispositivo. Faça uma cópia dos dados atuais primeiro.</p>
+    <label for="backup-text">Conteúdo do backup JSON</label>
+    <textarea id="backup-text" rows="7" required spellcheck="false" autocomplete="off" placeholder="Cole aqui o backup"></textarea>
+    <p id="backup-error" class="error-text" role="alert" hidden></p>
+    <div class="dialog-actions">
+      <button type="button" data-action="close-backup">Cancelar</button>
+      <button type="submit" class="primary">Importar</button>
+    </div>
+  </form>
+</dialog>
+</body>
+</html>
