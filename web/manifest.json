@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.0.0",
+  "catalogVersion": "1.0.1",
   "files": [
     {
       "path": "app.js",
-      "size": 22195,
-      "sha256": "e5baa7a870893cc52c6b07181f3312b497b404cae649efac8e8c1e04a9908a53"
+      "size": 22757,
+      "sha256": "9417bbd819aa3e8f70f6241600b3aa0d36520a5385d08e9649344dde66f7bc23"
     },
     {
       "path": "index.html",
@@ -15,13 +15,13 @@
     },
     {
       "path": "quests.json",
-      "size": 240498,
-      "sha256": "7bd9036ac5bebcc3ce65c97a68c030c440e9aadceffa6793ee7d0332fd353521"
+      "size": 245336,
+      "sha256": "e177e6e6858f7693f9d73c24169ea1573b57332f51b96abae2423922220a7bac"
     },
     {
       "path": "styles.css",
-      "size": 13761,
-      "sha256": "e9890b2eb3a93becc8af9d90d94a759a1ee859b831d22e78e9c49e826e93959f"
+      "size": 13953,
+      "sha256": "6ed2338e19841a6cfdcb05db271c91284f1ddd208df6978fa7d0c183c9d6b6b0"
     }
   ]
 }

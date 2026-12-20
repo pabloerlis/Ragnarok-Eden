@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.0.0",
+  "version": "1.0.1",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-20",
   "note": "Catálogo comunitário: compare nomes, quantidades e liberações com as placas do servidor. Mapas sugeridos ainda não foram verificados um a um no LATAM. XP de referência, sem multiplicadores. Missões especiais têm quantidade não informada.",
@@ -8,12 +8,20 @@
     "eden": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
     "official": "https://ro.gnjoyamericas.com/pt/news/notice/259",
     "route": "https://myroverse.com/ro-latam-guia-de-up-do-nivel-99-ao-149/",
-    "fire": "https://test.ragnaplace.com/en/laro-pt/map/moro_vol",
+    "fire": "https://ragnaplace.com/pt/ro/latam/map/moro_vol",
     "bifrost": "https://ragnaplace.com/pt/laro-pt/map/ecl_tdun02",
     "rachel": "https://ragnaplace.com/pt/ro/latam/map/ra_fild11/planicie-de-ida",
     "optatio": "https://ragnaplace.com/pt/ro/latam/map/verus01/laboratorio-optatio-de-experimentos",
     "juperos": "https://ragnaplace.com/pt/ro/latam/map/ver_eju/ruina-oeste-de-juperos",
-    "bunker": "https://ragnaplace.com/en/laro-pt/mob/3255"
+    "bunker": "https://ragnaplace.com/en/laro-pt/mob/3255",
+    "carat": "https://ragnaplace.com/pt/ro/latam/map/gl_cas01",
+    "arclouse": "https://ragnaplace.com/pt/ro/latam/map/gl_dun01",
+    "anolian": "https://ragnaplace.com/pt/ro/latam/mob/1206",
+    "sting": "https://ragnaplace.com/pt/ro/latam/mob/1207",
+    "nightmare": "https://ragnaplace.com/pt/ro/latam/mob/2732",
+    "castle": "https://ragnaplace.com/pt/laro-pt/map/gl_cas02_/castelo-amaldicoado",
+    "mapdb": "https://latamro.com/mapa/gl_sew01/",
+    "routeHigh": "https://myroverse.com/ro-latam-guia-de-up-rotas-de-leveling/"
   },
   "quests": [
     {
@@ -3214,12 +3222,13 @@
       "id": "100-110-100-filtro-dos-sonhos",
       "kind": "plate",
       "sources": [
-        "eden"
+        "eden",
+        "route"
       ],
       "maps": [
-        "mag_dun01"
+        "mag_dun02"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
@@ -3250,12 +3259,13 @@
       "id": "100-110-100-dragoes-de-fogo",
       "kind": "plate",
       "sources": [
-        "eden"
+        "eden",
+        "route"
       ],
       "maps": [
         "mag_dun02"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
@@ -3281,12 +3291,13 @@
       "id": "100-110-100-estudo-geologico",
       "kind": "plate",
       "sources": [
-        "eden"
+        "eden",
+        "route"
       ],
       "maps": [
-        "mag_dun02"
+        "mag_dun01"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
@@ -3312,12 +3323,13 @@
       "id": "100-110-100-pobre-palhaco",
       "kind": "plate",
       "sources": [
-        "eden"
+        "eden",
+        "carat"
       ],
       "maps": [
         "gl_cas01"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
@@ -3343,12 +3355,13 @@
       "id": "100-110-100-o-mvp-mais-forte",
       "kind": "plate",
       "sources": [
-        "eden"
+        "eden",
+        "arclouse"
       ],
       "maps": [
-        "gl_cas01"
+        "gl_dun01"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
@@ -3374,12 +3387,13 @@
       "id": "100-110-100-limpeza-de-esgoto",
       "kind": "plate",
       "sources": [
-        "eden"
+        "eden",
+        "anolian"
       ],
       "maps": [
-        "gl_sew03"
+        "gl_sew04"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
@@ -3405,12 +3419,14 @@
       "id": "100-110-100-mao-inimiga",
       "kind": "plate",
       "sources": [
-        "eden"
+        "eden",
+        "sting"
       ],
       "maps": [
-        "gl_sew03"
+        "gl_sew03",
+        "gl_dun01"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
@@ -3467,12 +3483,13 @@
       "id": "100-110-110-armadura-vazia",
       "kind": "plate",
       "sources": [
-        "eden"
+        "eden",
+        "route"
       ],
       "maps": [
         "gl_knt01"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
@@ -3498,12 +3515,13 @@
       "id": "100-110-110-ajeite-a-postura",
       "kind": "plate",
       "sources": [
-        "eden"
+        "eden",
+        "route"
       ],
       "maps": [
         "gl_knt01"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
@@ -3560,12 +3578,13 @@
       "id": "100-110-110-inimigo-a-altura",
       "kind": "plate",
       "sources": [
-        "eden"
+        "eden",
+        "route"
       ],
       "maps": [
-        "gl_knt02"
+        "gl_knt01"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
@@ -4173,12 +4192,14 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "official"
+        "official",
+        "route"
       ],
       "maps": [
+        "tha_t06",
         "tha_t02"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "npc",
         "title": "Acesso à Torre de Thanatos",
@@ -4207,12 +4228,14 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "official"
+        "official",
+        "route"
       ],
       "maps": [
+        "tha_t06",
         "tha_t04"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "npc",
         "title": "Acesso à Torre de Thanatos",
@@ -4241,12 +4264,14 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "official"
+        "official",
+        "route"
       ],
       "maps": [
-        "tha_t05"
+        "tha_t06",
+        "gl_cas01"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "npc",
         "title": "Acesso à Torre de Thanatos",
@@ -4275,12 +4300,13 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "official"
+        "official",
+        "route"
       ],
       "maps": [
-        "tha_t04"
+        "tha_t06"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "npc",
         "title": "Acesso à Torre de Thanatos",
@@ -4309,12 +4335,13 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "official"
+        "official",
+        "route"
       ],
       "maps": [
-        "tha_t04"
+        "tha_t06"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "npc",
         "title": "Acesso à Torre de Thanatos",
@@ -4343,12 +4370,13 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "official"
+        "official",
+        "route"
       ],
       "maps": [
-        "tha_t03"
+        "tha_t06"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "npc",
         "title": "Acesso à Torre de Thanatos",
@@ -4381,12 +4409,13 @@
       "id": "100-110-110-formigas-de-aco",
       "kind": "plate",
       "sources": [
-        "eden"
+        "eden",
+        "route"
       ],
       "maps": [
         "juperos_01"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "unknown",
         "note": "Pode haver liberação, transporte, item ou requisitos específicos da área. Confirme o acesso no LATAM antes de sair."
@@ -4417,12 +4446,13 @@
       "id": "100-110-110-formigas-de-ferro",
       "kind": "plate",
       "sources": [
-        "eden"
+        "eden",
+        "route"
       ],
       "maps": [
         "juperos_01"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "unknown",
         "note": "Pode haver liberação, transporte, item ou requisitos específicos da área. Confirme o acesso no LATAM antes de sair."
@@ -4723,12 +4753,13 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "official"
+        "official",
+        "route"
       ],
       "maps": [
         "tha_t07"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "npc",
         "title": "Acesso à Torre de Thanatos",
@@ -4757,12 +4788,14 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "official"
+        "official",
+        "route"
       ],
       "maps": [
+        "tha_t07",
         "tha_t09"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "npc",
         "title": "Acesso à Torre de Thanatos",
@@ -4791,12 +4824,13 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "official"
+        "official",
+        "route"
       ],
       "maps": [
-        "tha_t08"
+        "tha_t07"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "npc",
         "title": "Acesso à Torre de Thanatos",
@@ -4825,12 +4859,14 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "official"
+        "official",
+        "route"
       ],
       "maps": [
+        "tha_t07",
         "tha_t12"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "npc",
         "title": "Acesso à Torre de Thanatos",
@@ -4889,12 +4925,13 @@
       "id": "120-140-120-animal-pateta",
       "kind": "plate",
       "sources": [
-        "eden"
+        "eden",
+        "route"
       ],
       "maps": [
         "man_fild03"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "unknown",
         "note": "Pode haver liberação, transporte, item ou requisitos específicos da área. Confirme o acesso no LATAM antes de sair."
@@ -6348,12 +6385,13 @@
       "id": "130-150-castelo-maldito",
       "kind": "plate",
       "sources": [
-        "eden"
+        "eden",
+        "castle"
       ],
       "maps": [
-        "gl_cas01_"
+        "gl_cas02_"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "npc",
         "title": "Seguidora de Hugin",
@@ -6649,13 +6687,14 @@
       "id": "130-160-cidade-de-verus",
       "kind": "plate",
       "sources": [
-        "eden"
+        "eden",
+        "routeHigh"
       ],
       "maps": [
         "verus02",
         "verus01"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "quest",
         "title": "Fantasmagórica",
@@ -8902,7 +8941,7 @@
         }
       ],
       "maps": [
-        "mag_dun01"
+        "mag_dun02"
       ],
       "mapEvidence": "source",
       "xpBase": 18315,
@@ -8915,7 +8954,8 @@
         "note": "Caçada de monstro campeão. A fonte não indica a quantidade nem as condições de acesso; verifique no quadro Missões Especiais."
       },
       "sources": [
-        "eden"
+        "eden",
+        "nightmare"
       ]
     },
     {
@@ -9941,5 +9981,100 @@
         "eden"
       ]
     }
-  ]
+  ],
+  "mapLabels": {
+    "mag_dun01": "Caverna de Magma (1)",
+    "mag_dun02": "Caverna de Magma (2)",
+    "mag_dun03": "Noggroad",
+    "gl_cas01": "Castelo de Glastheim (1)",
+    "gl_cas02": "Castelo de Glastheim (2)",
+    "gl_dun01": "Caverna Profunda de Glastheim (1)",
+    "gl_dun02": "Caverna Profunda de Glastheim (2)",
+    "gl_sew03": "Esgotos de Glastheim (3)",
+    "gl_sew04": "Esgotos de Glastheim (4)",
+    "gl_sew01": "Esgotos de Glastheim (1)",
+    "gl_knt01": "Cavalaria de Glastheim (1)",
+    "gl_knt02": "Cavalaria de Glastheim (2)",
+    "gl_cas02_": "Castelo Amaldiçoado",
+    "gl_cas01_": "Porão de Glastheim",
+    "gl_prison": "Prisão de Glastheim (1)",
+    "gl_prison1": "Prisão de Glastheim (2)",
+    "gl_church": "Abadia de Glastheim",
+    "gl_chyard": "Cemitério de Glastheim",
+    "ve_fild03": "Entrada do Vulcão",
+    "man_fild03": "Arredores de Manuka (3)",
+    "moro_vol": "Círculo de Fogo",
+    "juperos_01": "Ruínas de Juperos (1)",
+    "jupe_core": "Centro de Juperos",
+    "c_tower1_": "Torre Distorcida (1)",
+    "c_tower2_": "Torre Distorcida (2)",
+    "c_tower3_": "Torre Distorcida (3)",
+    "lhz_dun02": "Biolaboratório (2)",
+    "lhz_dun03": "Biolaboratório (3)",
+    "abbey01": "Monastério (1)",
+    "abbey02": "Monastério (2)",
+    "abbey03": "Monastério (3)",
+    "ra_san02": "Santuário de Rachel (2)",
+    "ra_san03": "Santuário de Rachel (3)",
+    "ra_san04": "Santuário de Rachel (4)",
+    "ra_san05": "Santuário de Rachel (5)",
+    "ra_fild11": "Planície de Ida",
+    "ra_fild10": "Desfiladeiro de Oz",
+    "verus01": "Laboratório OPTATIO",
+    "verus02": "Instituto WISH",
+    "ver_eju": "Ruína Oeste de Juperos",
+    "moc_para01": "Grupo do Éden",
+    "ecl_fild01": "Campo Florescente",
+    "ba_bath": "Sauna Meditatio",
+    "ba_lib": "Corredor das Memórias",
+    "ba_pw02": "Estação de Esgoto",
+    "ba_pw01": "Usina Mágica I",
+    "lasa_dun02": "Ninho do Dragão I",
+    "ecl_tdun02": "Torre de Bifrost",
+    "lasa_dun03": "Ninho do Dragão II",
+    "prt_prison": "Prisão de Prontera",
+    "prt_q": "Prontera Destruída",
+    "rockmi1": "Minas de Rockridge",
+    "un_bunker": "Abrigo Subterrâneo",
+    "ba_lost": "Estufa de Pitayas",
+    "sp_rudus2": "Depósito Rudus I",
+    "ba_2whs01": "Armazém Tártaro I",
+    "oz_dun01": "Labirinto de Oz",
+    "sp_rudus3": "Depósito Rudus II",
+    "ba_2whs02": "Armazém Tártaro II",
+    "gw_fild01": "Lobo Cinzento I",
+    "gw_fild02": "Lobo Cinzento II",
+    "ein_dun03": "Profundezas da Mina",
+    "odin_past": "Passado do Templo",
+    "abyss_04": "Profundezas do Lago",
+    "ba_pw03": "Usina Mágica II",
+    "tha_t01": "Torre de Thanatos (1)",
+    "tha_t02": "Torre de Thanatos (2)",
+    "tha_t03": "Torre de Thanatos (3)",
+    "tha_t04": "Torre de Thanatos (4)",
+    "tha_t05": "Torre de Thanatos (5)",
+    "tha_t06": "Torre de Thanatos (6)",
+    "tha_t07": "Torre de Thanatos (7)",
+    "tha_t08": "Torre de Thanatos (8)",
+    "tha_t09": "Torre de Thanatos (9)",
+    "tha_t10": "Torre de Thanatos (10)",
+    "tha_t11": "Torre de Thanatos (11)",
+    "tha_t12": "Torre de Thanatos (12)",
+    "iz_dun01": "Túnel submarino de Byalan (2)",
+    "iz_dun02": "Túnel submarino de Byalan (3)",
+    "iz_dun03": "Túnel submarino de Byalan (4)",
+    "iz_dun04": "Túnel submarino de Byalan (5)",
+    "pay_dun00": "Caverna de Payon (1)",
+    "pay_dun02": "Caverna de Payon (3)",
+    "pay_dun03": "Caverna de Payon (4)",
+    "orcsdun01": "Calabouço dos Orcs (1)",
+    "orcsdun02": "Calabouço dos Orcs (2)",
+    "treasure01": "Navio Fantasma (1)",
+    "treasure02": "Navio Fantasma (2)",
+    "gef_dun01": "Calabouço de Geffen (2)",
+    "gef_dun02": "Calabouço de Geffen (3)",
+    "ice_dun01": "Caverna de Gelo (1)",
+    "ice_dun02": "Caverna de Gelo (2)",
+    "ice_dun03": "Caverna de Gelo (3)"
+  }
 }
