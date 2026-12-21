@@ -74,6 +74,13 @@ for q in quests:
     for o in objs:
         require(nonempty(o.get("action")) and nonempty(o.get("target")), f"Objetivo inválido: {qid}")
         require("count" in o and (o["count"] is None or integer(o["count"],1)), f"Quantidade inválida: {qid}")
+        if "element" in o:
+            require(o["element"] in {"Neutro","Água","Terra","Fogo","Vento","Veneno","Sagrado","Sombrio","Fantasma","Maldito"}, f"Elemento inválido: {qid}")
+            require(o["action"] == "caçar" and integer(o.get("elementLevel"),1) and o["elementLevel"] <= 4, f"Nível de elemento inválido: {qid}")
+            url = urlparse(o.get("elementSource",""))
+            require(url.scheme == "https" and url.hostname in {"latamro.com","ragnaplace.com"}, f"Fonte do elemento inválida: {qid}")
+        else:
+            require("elementLevel" not in o and "elementSource" not in o, f"Metadados isolados de elemento: {qid}")
     for k in ("xpBase","xpJob","coins"):
         require(integer(q.get(k)), f"{k} inválido: {qid}")
     maps = q.get("maps")
@@ -89,6 +96,20 @@ for q in quests:
         require(coordinate(q["npcCoord"]), f"Coordenada NPC inválida: {qid}")
     refs = q.get("sources")
     require(isinstance(refs,list) and refs and len(set(refs))==len(refs) and all(s in sources for s in refs), f"Fontes inválidas: {qid}")
+
+adj = data.get("mapAdjacency",{})
+adjSources = data.get("mapAdjacencySources",{})
+require(isinstance(adj,dict) and isinstance(adjSources,dict) and set(adj)==set(adjSources), "Grafo ou fontes inconsistentes")
+for origin, dests in adj.items():
+    require(map_code(origin) and isinstance(dests,list) and all(map_code(m) for m in dests) and len(dests)==len(set(dests)) and origin not in dests, f"Conexões inválidas: {origin}")
+    require(isinstance(adjSources[origin],dict) and set(dests)==set(adjSources[origin]), f"Fontes de conexões incompletas: {origin}")
+    for dest,url in adjSources[origin].items():
+        parsed=urlparse(url)
+        require(parsed.scheme=="https" and parsed.hostname=="ragnaplace.com" and "/latam/map/" in parsed.path, f"Fonte da conexão inválida: {origin} -> {dest}")
+audit=data.get("routeDataAudit",{})
+if audit:
+    require(sum("element" in o for q in quests for o in q["objectives"])==audit.get("elementsVerified"), "Contagem de elementos divergente")
+    require(sum(map(len,adj.values()))==audit.get("portalEdges"), "Contagem de conexões divergente")
 
 manifest = read_json(root / "manifest.json")
 require(manifest.get("schema")==1 and manifest.get("minShell")==1, "Pacote incompatível com APK 1")

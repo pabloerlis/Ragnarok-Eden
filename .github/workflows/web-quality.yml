@@ -39,6 +39,8 @@ jobs:
           python3 scripts/validate.py
           python3 scripts/test-package.py
           node scripts/test-web.js
+          node scripts/test-mission-flow.js
+          node scripts/test-route-engine.js
       - name: Instalar Chromium para regressão
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1
@@ -46,7 +48,9 @@ jobs:
       - name: Testar interface desktop e mobile offline
         env:
           QUALITY_ARTIFACTS: test-results
-        run: node scripts/test-quality.js
+        run: |
+          node scripts/test-quality.js
+          node scripts/test-journey.js
       - uses: actions/upload-artifact@v4
         if: always()
         with:

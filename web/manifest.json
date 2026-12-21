@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.2.0",
+  "catalogVersion": "1.3.0",
   "files": [
     {
       "path": "app.js",
-      "size": 44370,
-      "sha256": "753ba50acce99f9b0ced8e6241a4fe7704bfbe2b1e0cf592eea5d1a2163cf0fc"
+      "size": 55072,
+      "sha256": "25fcfdc1c088344cded55c5aed169d9341a387601e3eb01828290fb5a2976455"
     },
     {
       "path": "hall.js",
@@ -15,18 +15,23 @@
     },
     {
       "path": "index.html",
-      "size": 4515,
-      "sha256": "b72085bb1eaa816eccff6d50393da93a5c18730b29aec74fa9ab99656f61c361"
+      "size": 4589,
+      "sha256": "e69464b8ea42fcf48ed47bd97be87b4d8b724a87ac7ca2d041ffc1f364ef3e72"
     },
     {
       "path": "quests.json",
-      "size": 401106,
-      "sha256": "18d637de07e88261739d756f6fd0fdc31bd8998f7c4c9eacd53997be24633d9b"
+      "size": 473579,
+      "sha256": "223bcc4a31b0288cbea83ffea4300e0fb81981baa4b89c178663e365a0207ff2"
+    },
+    {
+      "path": "route-engine.js",
+      "size": 12246,
+      "sha256": "7b114c981e8f883f610be9eea39c365985df9b5ac2dc2bbed027b8da7aaf5828"
     },
     {
       "path": "styles.css",
-      "size": 27043,
-      "sha256": "974c445eb98a76902b2fcdc5f32729623cc80f9ff27ac11c988f0e83523e031e"
+      "size": 48632,
+      "sha256": "e124929e93f73831f062fe042e31b1e7303949eafa449b525bc9f593288434b9"
     }
   ]
 }

@@ -3,18 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101614">
+  <meta name="theme-color" content="#101a20">
   <meta name="description" content="Guia independente das missões do Éden — Ragnarok LATAM">
   <title>Ragnarok Eden</title>
   <link rel="stylesheet" href="styles.css">
   <script src="hall.js" defer></script>
+  <script src="route-engine.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
 <a class="skip-link" href="#page">Ir para o conteúdo</a>
 <div class="shell">
   <aside class="sidebar">
-    <div class="brand"><div class="brand-mark" aria-hidden="true">E</div><div><strong>Ragnarok Eden</strong><span>LATAM · Nidhogg</span></div></div>
+    <div class="brand"><div class="brand-mark" aria-hidden="true"><span>E</span></div><div><strong>Ragnarok Eden</strong><span>LATAM · Nidhogg</span></div></div>
     <p class="side-label">Personagem</p>
     <div class="profile">
       <select id="profile" aria-label="Personagem ativo"></select>
@@ -35,7 +36,7 @@
   </aside>
   <main class="main">
     <header class="topbar">
-      <div class="mobile-brand"><div class="brand-mark" aria-hidden="true">E</div><div><strong>Ragnarok Eden</strong><small>LATAM · Nidhogg</small></div></div>
+      <div class="mobile-brand"><div class="brand-mark" aria-hidden="true"><span>E</span></div><div><strong>Ragnarok Eden</strong><small>LATAM · Nidhogg</small></div></div>
       <div id="breadcrumb">Guia de missões</div>
       <button class="sync-button" id="sync"><span aria-hidden="true">↻</span> <span id="sync-label">Atualizar</span></button>
     </header>

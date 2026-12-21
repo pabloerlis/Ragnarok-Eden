@@ -1,0 +1,70 @@
+'use strict';
+const assert=require('node:assert/strict');
+const {build,elementsForQuest,canonicalElement}=require('../web/route-engine.js');
+const data=require('../web/quests.json');
+const quest=(id,maps,group,xpBase,xpJob,objectives=[{action:'caçar',target:'Poring',count:5}],mapEvidence='source')=>({id,name:id,maps,group,xpBase,xpJob,objectives,mapEvidence});
+const sample=[
+  quest('A',['prt_fild01'],'Prontera',100,150),
+  quest('B',['prt_fild01'],'Prontera',200,100,[{action:'caçar',target:'Fabre',aliases:['Lagarta'],count:5}]),
+  quest('C',['prt_fild03'],'Prontera',50,300,[{action:'caçar',target:'Pupa',count:5}]),
+  quest('D',['gef_fild00'],'Geffen',1000,10,[{action:'caçar',target:'Desconhecido'}]),
+  quest('E',['pay_fild01','pay_fild02'],'Payon',10,null,[{action:'caçar',target:'Poring',element:'Água 2'}],'suggested'),
+  quest('F',[],'Outros',null,null,[{action:'coletar',target:'Tronco'}])
+];
+const db={monsterElements:{Poring:{element:'Água',source:'teste'},Lagarta:'Terra',Pupa:'Terra'},mapAdjacency:{prt_fild01:['prt_fild02'],prt_fild02:['prt_fild03'],prt_fild03:[]}};
+const find=(p,id)=>p.steps.find(s=>s.quests.some(q=>q.id===id));
+assert.deepEqual(elementsForQuest(sample[1],db),{elements:['Terra'],unknownElementCount:0,huntObjectives:1});
+assert.deepEqual(elementsForQuest(sample[1],db,()=>({checks:[0]})),{elements:[],unknownElementCount:0,huntObjectives:0});
+assert.deepEqual(elementsForQuest(sample[3],db),{elements:[],unknownElementCount:1,huntObjectives:1});
+assert.equal(canonicalElement('Fogo Nv. 2'),'Fogo');
+assert.equal(canonicalElement({property:'Undead'}),'Maldito');
+assert.equal(canonicalElement('constructor'),null);
+assert.equal(canonicalElement('qualquer'),null);
+assert.deepEqual(elementsForQuest(quest('dup',[],'',0,0,[{action:'caçar',target:'Lagarta',aliases:['Poring']}]),db),{elements:[],unknownElementCount:1,huntObjectives:1});
+const p=build(sample,db,{mode:'proximity',startMap:'prt_fild01'});
+assert.equal(p.steps.length,5);
+assert.deepEqual(p.steps[0].quests.map(q=>q.id),['A','B']);
+assert.deepEqual([p.steps[0].distance,p.steps[0].distanceEvidence],[0,'same-map']);
+assert.deepEqual([p.steps[1].distance,p.steps[1].distanceEvidence],[2,'graph']);
+assert.equal(p.steps.at(-1).map,null);
+assert.equal(p.totals.xpBase,1360);
+assert.equal(p.totals.xpJob,560);
+assert.equal(p.totals.unknownBaseXpCount,1);
+assert.equal(p.totals.unknownJobXpCount,2);
+assert.equal(p.totals.unknownElementCount,1);
+assert.equal(p.totals.huntObjectives,5);
+assert.equal(p.totals.questCount,6);
+const multi=find(p,'E');
+assert.equal(multi.map,null);
+assert.deepEqual(multi.maps,['pay_fild01','pay_fild02']);
+assert.deepEqual(multi.alternativeMaps,multi.maps);
+assert.equal(multi.confidence,'suggested');
+assert.equal(find(p,'F').confidence,'unknown');
+assert.equal(find(p,'D').distance,null);
+const noGraph=build(sample,{monsterElements:db.monsterElements},{startMap:'prt_fild01'});
+assert.equal(noGraph.steps[1].distanceEvidence,'region');
+assert.equal(noGraph.steps[1].distance,null);
+const noImplicitBackwards=build([sample[0],sample[2]],db,{startMap:'prt_fild03'});
+assert.equal(noImplicitBackwards.steps[1].distanceEvidence,'region');
+assert.equal(noImplicitBackwards.steps[1].distance,null);
+const x=build(sample,db,{mode:'xp'}), j=build(sample,db,{mode:'job'});
+assert.equal(x.steps[0].quests[0].id,'D');
+assert.equal(j.steps[0].quests[0].id,'C');
+const el=build(sample,db,{mode:'element',preferredElement:'Terra'});
+assert.equal(el.steps.length,6);
+assert.ok(el.steps.slice(0,2).every(s=>s.elements.includes('Terra')));
+assert.ok(el.steps.flatMap(s=>s.quests).some(q=>q.id==='D'),'Elemento desconhecido não é excluído.');
+assert.equal(el.totals.questCount,sample.length);
+assert.equal(build([...sample,sample[0]],db).totals.questCount,sample.length);
+assert.deepEqual(build([],db).steps,[]);
+assert.deepEqual(build(sample,db),build(sample,db),'Roteiro determinístico.');
+for(const mode of ['proximity','xp','job','element']) {
+  const real=build(data.quests,data,{mode,preferredElement:'Fogo'});
+  const ids=real.steps.flatMap(s=>s.quests.map(q=>q.id));
+  assert.equal(real.totals.questCount,data.quests.length);
+  assert.equal(ids.length,new Set(ids).size);
+  assert.equal(real.totals.xpBase,data.quests.reduce((x,q)=>x+(q.xpBase??0),0));
+  assert.equal(real.totals.xpJob,data.quests.reduce((x,q)=>x+(q.xpJob??0),0));
+  for(const step of real.steps) for(const q of step.quests) assert.deepEqual([...step.maps].sort(),[...new Set(q.maps)].sort());
+}
+console.log('OK: agrupamento de mapas sem duplicar missões, rotas com conexões dirigidas, alternativas, regiões sem distância, XP, elementos, objetivos pendentes, dados incompletos e catálogo completo.');

@@ -25,7 +25,7 @@ const hasOwn = (x,k) => Object.prototype.hasOwnProperty.call(x,k);
 const validId = id => typeof id === 'string' && /^[\w-]{1,160}$/.test(id) && !['__proto__','constructor','prototype'].includes(id);
 const fresh = () => ({
   active:'default', profiles:{default:{name:'Meu personagem',level:100,progress:{}}},
-  prefs:{board:'100–110',exact:'',eligible:false,sort:'region',query:'',status:'all',access:'all'}
+  prefs:{board:'100–110',exact:'',eligible:false,sort:'region',query:'',status:'all',access:'all',journeyMode:'proximity',startMap:'',preferredElement:'',elementFilter:'all'}
 });
 
 function cleanState(raw) {
@@ -52,6 +52,10 @@ function cleanState(raw) {
   if (old.access==='all'||old.access==='unconfirmed'||hasOwn(accessLabels,old.access)) prefs.access=old.access;
   if (old.status==='all'||hasOwn(statusLabels,old.status)) prefs.status=old.status;
   if (typeof old.eligible==='boolean') prefs.eligible=old.eligible;
+  if (['proximity','xp','job','element'].includes(old.journeyMode)) prefs.journeyMode=old.journeyMode;
+  if (typeof old.startMap==='string' && /^[a-zA-Z0-9_]{0,64}$/.test(old.startMap)) prefs.startMap=old.startMap;
+  if (typeof old.preferredElement==='string' && old.preferredElement.length<=40) prefs.preferredElement=old.preferredElement;
+  if (typeof old.elementFilter==='string' && old.elementFilter.length<=40) prefs.elementFilter=old.elementFilter;
   return {active:raw.active,profiles,prefs};
 }
 
@@ -123,7 +127,7 @@ function setEntry(q,fn) {
   const next=status(q);
   if(previous!==next&&next==='ready') toast('Missão pronta para entregar.');
   else if(previous!==next&&next==='delivered') toast('Missão marcada como entregue.');
-  else if(previous==='available'&&next==='working') toast('Adicionada à minha rota.');
+  else if(previous==='available'&&next==='working') toast(q.level<=profile().level?'Missão registrada na minha rota.':'Missão planejada para um nível futuro.');
 }
 
 function listOfProfiles() {
@@ -149,6 +153,10 @@ function filtered() {
   let qs=db.quests.filter(q=>
     (p.board==='Todas'||q.board===p.board)&&(p.exact===''||q.level===+p.exact)&&(!p.eligible||q.level<=profile().level)&&
     (p.access==='all'||q.access.type===p.access||(p.access==='unconfirmed'&&['unknown','normal'].includes(q.access.type)))&&(p.status==='all'||status(q)===p.status));
+  if(p.elementFilter!=='all'&&window.EdenRoute) qs=qs.filter(q=>{
+    const e=window.EdenRoute.elementsForQuest(q,db);
+    return p.elementFilter==='unknown'?e.unknownElementCount>0:e.elements.includes(p.elementFilter);
+  });
   const s=norm(p.query).trim();
   if(s) {
     const terms=s.split(/\s+/);
@@ -166,6 +174,39 @@ function filtered() {
   else if(p.sort==='map') qs.sort((a,b)=>(a.maps[0]||'').localeCompare(b.maps[0]||'')||byLevel(a,b));
   else qs.sort((a,b)=>boards.indexOf(a.board)-boards.indexOf(b.board)||a.level-b.level||a.group.localeCompare(b.group,'pt-BR')||alpha(a,b));
   return qs;
+}
+
+// Batch acceptance follows catalog minimum levels, not live server cooldowns.
+function bulkCandidates(scope) {
+  if(!db||!['board','level','filtered'].includes(scope))return [];
+  const p=getPrefs();
+  const exact=Number(p.exact||profile().level);
+  const list=scope==='filtered'?filtered():db.quests.filter(q=>
+    scope==='level'?q.level===exact:(p.board==='Todas'||q.board===p.board));
+  return list.filter(q=>q.level<=profile().level&&status(q)==='available');
+}
+function acceptBulk(scope) {
+  const candidates=bulkCandidates(scope);
+  if(!candidates.length){toast('Nenhuma missão nova disponível neste grupo.');return 0;}
+  // Commit once and never modify missions already selected, ready or delivered.
+  for(const q of candidates) {
+    profile().progress[q.id]={selected:true,checks:[],delivered:false,objectiveKeys:objectiveKeys(q)};
+  }
+  const saved=persist();
+  render();
+  if(saved)toast(candidates.length+' '+(candidates.length===1?'missão adicionada':'missões adicionadas')+' à minha rota.');
+  return candidates.length;
+}
+function acceptPanel() {
+  const p=getPrefs(), board=bulkCandidates('board'), level=bulkCandidates('level'), results=bulkCandidates('filtered');
+  const primary=p.exact?'level':'board';
+  const button=(scope, label, items, extra='')=>'<button class="'+(primary===scope?'primary':'secondary')+'" data-action="accept-bulk" data-scope="'+scope+'" '+(!items.length?'disabled':'')+' '+extra+'>'+esc(label)+' · '+number(items.length)+'</button>';
+  return '<div class="accept-summary"><div><h2>Aceitar missões</h2><p>Nv. '+profile().level+' · '+number(board.length)+' '+(board.length===1?'missão nova elegível':'missões novas elegíveis')+' '+(p.board==='Todas'?'no catálogo':'nesta placa')+'.</p></div><button class="link-button" data-view="plan">Minha rota ›</button></div>'+
+    '<div class="accept-actions">'+
+    button('board',p.board==='Todas'?'Aceitar catálogo elegível':'Aceitar todas da placa',board,'title="Considera a placa inteira, sem aplicar filtros de busca"')+
+    button('level','Aceitar nível '+(p.exact||profile().level)+' em todas',level,'title="Aceita as missões desse nível em todo o catálogo, independentemente da placa e da busca"')+
+    button('filtered','Aceitar resultados filtrados',results,'title="Considera todos os resultados dos filtros, inclusive as missões ainda não exibidas"')+
+    '</div><p class="accept-note">É um registro local das missões que você aceita no jogo. Elegibilidade pelo nível mínimo do catálogo; confirme disponibilidade no servidor.</p>';
 }
 
 function mapButton(m) {
@@ -194,9 +235,9 @@ function statusChip(q,s) {
 }
 function card(q) {
   const e=entry(q), s=status(q), id=esc(q.id);
-  const act=s==='available'?'Adicionar à rota':s==='working'?'Concluir todos':s==='ready'?'Marcar entregue':'Reabrir missão';
+  const act=s==='available'?(q.level<=profile().level?'Aceitar missão':'Planejar missão'):s==='working'?'Concluir todos':s==='ready'?'Marcar entregue':'Reabrir missão';
   const checkedCount=q.objectives.filter((_,i)=>e.checks.includes(i)).length;
-  const nums=q.objectives.map((o,i)=>'<label class="obj-row '+(e.checks.includes(i)?'checked':'')+'"><input type="checkbox" class="objective-check" data-action="objective" data-id="'+id+'" data-index="'+i+'" '+(e.checks.includes(i)?'checked':'')+' '+(e.delivered?'disabled':'')+'><span class="obj-text"><span class="verb">'+esc(o.action)+'</span> <b>'+(o.count==null?'':number(o.count)+' × ')+esc(o.target)+'</b>'+(o.count==null?' <span class="unknown-count">Quantidade a confirmar</span>':'')+(o.note?'<span class="objective-note">'+esc(o.note)+'</span>':'')+'</span></label>').join('');
+  const nums=q.objectives.map((o,i)=>'<label class="obj-row '+(e.checks.includes(i)?'checked':'')+'"><input type="checkbox" class="objective-check" data-action="objective" data-id="'+id+'" data-index="'+i+'" '+(e.checks.includes(i)?'checked':'')+' '+(e.delivered?'disabled':'')+'><span class="obj-text"><span class="verb">'+esc(o.action)+'</span> <b>'+(o.count==null?'':number(o.count)+' × ')+esc(o.target)+'</b>'+(o.count==null?' <span class="unknown-count">Quantidade a confirmar</span>':'')+(o.element?'<span class="objective-element"> '+esc(o.element)+(o.elementLevel?' '+esc(o.elementLevel):'')+'</span>':'')+(o.note?'<span class="objective-note">'+esc(o.note)+'</span>':'')+'</span></label>').join('');
   const access=q.access, accessible=accessLabels[access.type]||accessLabels.unknown;
   const mapSourced=q.mapEvidence==='source';
   const mapBadge=!q.maps.length?'Mapa não localizado':mapSourced?'Mapa citado em fonte':'Mapa sugerido · confirme no jogo';
@@ -205,6 +246,7 @@ function card(q) {
   const review=[q.reviewNote,q.note,q.guideNote].filter(x=>typeof x==='string'&&x.trim()).join(' ');
   const aliases=q.objectives.flatMap(o=>Array.isArray(o.aliases)&&o.aliases.length?[o.target+': '+o.aliases.join(', ')]:[]);
   const links=q.maps.map(m=>externalLink(db.mapLinks?.[m],db.mapLabels?.[m]||m)).filter(Boolean);
+  const elementSources=[...new Set(q.objectives.map(o=>o.elementSource).filter(Boolean))].map(v=>externalLink(db.sources[v]||v,'Fonte do elemento')).filter(Boolean);
   const monsters=q.maps.filter(m=>Array.isArray(db.mapMonsters?.[m])&&db.mapMonsters[m].length).map(m=>'<p><strong>'+esc(db.mapLabels?.[m]||m)+'</strong> · '+esc(db.mapMonsters[m].join(', '))+'</p>').join('');
   return '<article class="quest '+(s==='delivered'?'done':'')+'" data-quest="'+id+'" aria-labelledby="title-'+id+'">'+
     '<div class="quest-header"><div class="quest-heading"><div class="quest-meta"><span class="level-tag">Nv. '+q.level+(q.board==='130+'?'+':'')+'</span>'+statusChip(q,s)+(q.level>profile().level?'<span class="above-level">Acima do seu nível</span>':'')+'</div><h3 id="title-'+id+'">'+esc(q.name)+'</h3><small>'+esc(title)+'</small></div></div>'+
@@ -221,6 +263,7 @@ function card(q) {
     '<strong>Confiabilidade do mapa</strong><p>'+(!q.maps.length?'O catálogo não registrou um mapa válido para esta missão. Confira fontes e a placa no jogo.':mapSourced?'Mapa registrado em fonte consultada. A citação não confirma, por si só, todos os objetivos ou regras de acesso do Nidhogg.':'Mapa sugerido por associação de monstros ou área. Verifique a presença dos objetivos no LATAM.')+'</p>'+
     (links.length?'<strong>Referências de mapa</strong><div class="source-list">'+links.join(' · ')+'</div>':'')+
     (q.objectiveEvidence?'<strong>Confiabilidade dos objetivos</strong><p>'+esc(q.objectiveEvidence==='client'?'Descrição do cliente PT-LATAM encontrada. Confira nomes, quantidades e eventuais divergências com o contador da missão.':'Objetivos de referência comunitária; confirme na placa.')+'</p>':'')+
+    (elementSources.length?'<strong>Propriedades dos alvos</strong><p>Elementos consultados em base de dados LATAM.</p><div class="source-list">'+elementSources.join(' · ')+'</div>':'')+
     (monsters?'<strong>Exemplos de monstros nos mapas (não são objetivos adicionais)</strong>'+monsters:'')+
     (aliases.length?'<strong>Outros nomes dos alvos</strong><p>'+esc(aliases.join(' · '))+'</p>':'')+
     '<strong>Fontes da ficha</strong><div class="source-list">'+(sourceLinks(q)||'<span class="muted">Sem referência específica.</span>')+'</div>'+
@@ -249,7 +292,7 @@ function boardChips(p) {
   return boards.map(b=>'<button class="chip '+(p.board===b?'active':'')+'" aria-pressed="'+(p.board===b)+'" data-board="'+esc(b)+'">'+esc(boardName(b))+'</button>').join('');
 }
 function activeAdvanced(p) {
-  return Number(p.eligible)+Number(p.access!=='all')+Number(p.status!=='all');
+  return Number(p.eligible)+Number(p.access!=='all')+Number(p.status!=='all')+Number(p.elementFilter!=='all');
 }
 function plaqueName(b) {return b==='130+'?'130–190+':b==='Especiais'?'Caçadas':b==='Entrega'?'Entregas':b}
 function plaqueLabel(b) {return b==='Especiais'?'Caçadas especiais':b==='Entrega'?'Entrega de itens':b==='130+'?'Placa avançada · 130–190+':'Placa '+b}
@@ -258,14 +301,14 @@ function recommendedBoard() {
   return l>=130?'130+':l>=120?'120–140':l>=100?'100–110':l>=70?'70–99':l>=40?'40–69':'1–39';
 }
 function hall() {
-  const recommended=recommendedBoard(), counts=b=>db.quests.filter(q=>q.board===b).length;
-  const plaques=hallBoards.map(b=>'<button class="hall-plaque" data-board="'+esc(b)+'" data-label="'+esc(plaqueLabel(b))+'" aria-label="'+esc(plaqueLabel(b)+' — '+counts(b)+' missões')+'" hidden><span class="plaque-caption">'+(b==='130+'?'AVANÇADAS':b==='Especiais'||b==='Entrega'?'OUTRAS MISSÕES':'NÍVEL')+'</span><strong>'+esc(plaqueName(b))+'</strong><span class="plaque-count">'+counts(b)+' missões</span></button>').join('');
+  const recommended=recommendedBoard(), counts=b=>db.quests.filter(q=>q.board===b).length, available=b=>db.quests.filter(q=>q.board===b&&q.level<=profile().level&&status(q)==='available').length;
+  const plaques=hallBoards.map(b=>'<button class="hall-plaque" data-board="'+esc(b)+'" data-label="'+esc(plaqueLabel(b))+'" aria-label="'+esc(plaqueLabel(b)+' — '+available(b)+' novas elegíveis entre '+counts(b)+' missões')+'" hidden><span class="plaque-caption">'+(b==='130+'?'AVANÇADAS':b==='Especiais'||b==='Entrega'?'OUTRAS MISSÕES':'NÍVEL')+'</span><strong>'+esc(plaqueName(b))+'</strong><span class="plaque-count">'+available(b)+' elegíveis</span></button>').join('');
   return '<div class="heading hall-heading"><div><h1>Salão do Éden</h1><p>Explore o salão e toque em uma placa para abrir suas missões.</p></div></div>'+mobileProfile()+
     '<section class="hall-shell" aria-label="Salão de missões tridimensional"><div class="hall-viewport" tabindex="0" aria-label="Salão 3D: arraste para os lados ou use as teclas de seta"><canvas aria-hidden="true"></canvas><div class="hall-scene-label"><span class="scene-dot" aria-hidden="true"></span> Salão 3D</div><div class="hall-plaques">'+plaques+'</div></div>'+
     '<p class="hall-fallback" hidden>O modo 3D não está disponível neste dispositivo. Use as placas abaixo para acessar as missões.</p>'+
     '<div class="hall-controls"><button type="button" class="hall-move" data-hall-move="-1" aria-label="Mover para a esquerda">‹</button><div class="hall-location"><strong data-hall-focus>Carregando salão…</strong><small>Arraste para os lados ou use as setas</small></div><button type="button" class="hall-move" data-hall-move="1" aria-label="Mover para a direita">›</button></div></section>'+
     '<div class="hall-search"><label class="visually-hidden" for="hall-search">Pesquisar em todas as placas</label><input id="hall-search" type="search" placeholder="Pesquisar em todas as placas" autocomplete="off"><button class="primary" data-action="hall-search">Buscar</button></div>'+
-    '<div class="hall-shortcuts"><div class="hall-shortcut-heading"><h2>Acesso rápido</h2><button class="link-button" data-board="Todas">Todas as missões</button></div><div class="hall-grid">'+hallBoards.map(b=>'<button class="hall-shortcut'+(b===recommended?' recommended':'')+'" data-board="'+esc(b)+'"><span><strong>'+esc(plaqueLabel(b))+'</strong><small>'+counts(b)+' missões</small></span>'+(b===recommended?'<span class="hall-recommended">Seu nível</span>':'<span class="hall-chevron" aria-hidden="true">›</span>')+'</button>').join('')+'</div></div>';
+    '<div class="hall-shortcuts"><div class="hall-shortcut-heading"><h2>Acesso rápido</h2><button class="link-button" data-board="Todas">Todas as missões</button></div><div class="hall-grid">'+hallBoards.map(b=>'<button class="hall-shortcut'+(b===recommended?' recommended':'')+'" data-board="'+esc(b)+'"><span><strong>'+esc(plaqueLabel(b))+'</strong><small>'+available(b)+' elegíveis · '+counts(b)+' ao todo</small></span>'+(b===recommended?'<span class="hall-recommended">Seu nível</span>':'<span class="hall-chevron" aria-hidden="true">›</span>')+'</button>').join('')+'</div></div>';
 }
 function openBoard(b,{query='',keepQuery=false}={}) {
   if(!boards.includes(b))return;
@@ -279,25 +322,56 @@ function openBoard(b,{query='',keepQuery=false}={}) {
 function catalog() {
   const p=getPrefs(), levels=[...new Set(db.quests.filter(q=>p.board==='Todas'||q.board===p.board).map(q=>q.level))].sort((a,b)=>a-b);
   if (p.exact && !levels.includes(Number(p.exact))) p.exact='';
-  const qs=filtered();
+  const qs=filtered(), elements=window.EdenRoute?[...new Set(db.quests.flatMap(q=>window.EdenRoute.elementsForQuest(q,db).elements))].sort((a,b)=>a.localeCompare(b,'pt-BR')):[];
   return '<div class="board-top"><button class="back-hall" data-action="back-hall" aria-label="Voltar ao salão 3D">‹ <span>Voltar ao salão</span></button></div><div class="heading board-heading"><div><h1>'+esc(p.board==='Todas'?'Todas as missões':plaqueLabel(p.board))+'</h1><p>Missões, objetivos, mapas e acessos.</p></div></div>'+mobileProfile()+metrics('catalog')+
     '<section class="filters" aria-label="Filtros de missão"><div class="field search"><label class="visually-hidden" for="search">Buscar missão, monstro ou mapa</label><input id="search" type="search" placeholder="Buscar missão, monstro ou mapa" value="'+esc(p.query)+'" autocomplete="off"><button class="search-clear" data-action="clear-search" aria-label="Limpar busca" '+(!p.query?'hidden':'')+'>×</button></div>'+
     '<div class="search-scope"><span id="search-scope">Busca: '+esc(boardName(p.board))+'</span><button id="global-search" data-action="global-search" class="link-button" '+(p.board==='Todas'?'hidden':'')+'>Buscar em todas</button></div>'+
     '<div class="chips" role="group" aria-label="Placas do Éden">'+boardChips(p)+'</div>'+
     '<div class="filter-row primary-filters"><label class="filter-label">Nível da missão<select id="exact" aria-label="Nível exato">'+options([['','Todos os níveis'],...levels.map(l=>[String(l),'Nível '+l])],String(p.exact))+'</select></label>'+
     '<label class="filter-label">Ordem<select id="sort" aria-label="Ordenar">'+options([['region','Região'],['map','Mapa'],['xp','Maior XP base'],['job','Maior XP classe'],['level','Menor nível']],p.sort)+'</select></label></div>'+
-    '<div class="filter-extra"><details class="filter-advanced" '+(advancedOpen||activeAdvanced(p)?'open':'')+'><summary>Mais filtros <span id="advanced-count">'+activeAdvanced(p)+'</span></summary><div class="filter-row"><label class="filter-label">Acesso<select id="access" aria-label="Filtrar acesso">'+options([['all','Qualquer acesso'],['unconfirmed','Sem confirmação'],...Object.entries(accessLabels)],p.access)+'</select></label><label class="filter-label">Estado<select id="status-filter" aria-label="Estado da missão">'+options([['all','Todos os estados'],['available','Na placa'],['working','Em andamento'],['ready','Prontas'],['delivered','Entregues']],p.status)+'</select></label><label class="inline-check"><input id="eligible" type="checkbox" '+(p.eligible?'checked':'')+'> Nível mínimo atingido</label></div></details>'+
+    '<div class="filter-extra"><details class="filter-advanced" '+(advancedOpen||activeAdvanced(p)?'open':'')+'><summary>Mais filtros <span id="advanced-count">'+activeAdvanced(p)+'</span></summary><div class="filter-row"><label class="filter-label">Acesso<select id="access" aria-label="Filtrar acesso">'+options([['all','Qualquer acesso'],['unconfirmed','Sem confirmação'],...Object.entries(accessLabels)],p.access)+'</select></label><label class="filter-label">Estado<select id="status-filter" aria-label="Estado da missão">'+options([['all','Todos os estados'],['available','Na placa'],['working','Em andamento'],['ready','Prontas'],['delivered','Entregues']],p.status)+'</select></label><label class="filter-label">Elemento do alvo<select id="element-filter" aria-label="Filtrar por elemento">'+options([['all','Todos os elementos'],...elements.map(e=>[e,e]),['unknown','Sem confirmação']],p.elementFilter)+'</select></label><label class="inline-check"><input id="eligible" type="checkbox" '+(p.eligible?'checked':'')+'> Nível mínimo atingido</label></div></details>'+
     '<div class="filter-footer"><button class="link-button" data-action="clear-filters">Limpar filtros</button></div></div></section>'+
+    '<section class="accept-panel" id="accept-panel" aria-label="Aceitação em lote">'+acceptPanel()+'</section>'+
     '<div class="list-heading"><h2 id="result-count" role="status" aria-live="polite">'+qs.length+' missões</h2><span>XP de referência</span></div><div id="results">'+groupCards(qs,visibleLimit)+'</div><div class="note">'+esc(db.note)+'</div>';
+}
+function makeJourney(working) {
+  const p=getPrefs();
+  return window.EdenRoute?.build(working,db,{mode:p.journeyMode,startMap:p.startMap,preferredElement:p.preferredElement,progress:entry});
+}
+function journeyPanel(working,ready) {
+  if(!working.length) return '<section class="journey-panel"><div class="journey-head"><h2>Expedição</h2><p>'+ (ready.length?'Caçadas concluídas. Entregue as missões prontas abaixo.':'Nenhuma caçada pendente na sua rota.')+'</p></div></section>';
+  if(!window.EdenRoute) return '<section class="journey-panel"><p>Planejador indisponível. O checklist continua funcionando.</p></section>';
+  const p=getPrefs(), j=makeJourney(working), t=j.totals;
+  const elementOptions=[...new Set(working.flatMap(q=>window.EdenRoute.elementsForQuest(q,db,entry).elements))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
+  const mapOptions=[...new Set([...working.flatMap(q=>q.maps),...(p.startMap&&(/^[a-zA-Z0-9_]+$/.test(p.startMap))?[p.startMap]:[])])].sort((a,b)=>(db.mapLabels?.[a]||a).localeCompare(db.mapLabels?.[b]||b,'pt-BR'));
+  const modes=[['proximity','Proximidade de mapas'],['xp','Maior XP base por etapa'],['job','Maior XP classe por etapa'],['element','Agrupar elementos']];
+  const xp=(n,unknown)=>number(n)+(unknown?' + ?':'');
+  const distanceLabels={'same-map':'Mesmo mapa','graph':'Conexão registrada','region':'Mesma região (aprox.)','family':'Família de mapas (aprox.)','unknown':'Distância não confirmada'};
+  return '<section class="journey-panel" aria-labelledby="journey-title"><div class="journey-head"><div><h2 id="journey-title">Expedição planejada</h2><p>Sequência sugerida das missões aceitas e ainda em andamento.</p></div><div class="journey-actions"><button class="secondary" data-action="journey-checklist">Ir ao checklist</button><button class="secondary" data-action="copy-route">Copiar sequência /navi</button></div></div>'+
+    '<div class="journey-controls"><label class="filter-label">Priorizar<select id="journey-mode">'+options(modes,p.journeyMode)+'</select></label>'+
+    '<label class="filter-label">Partida<select id="journey-start">'+options([['','Automática'],...mapOptions.map(m=>[m,(db.mapLabels?.[m]||m)+' · '+m])],mapOptions.includes(p.startMap)?p.startMap:'')+'</select></label>'+
+    '<label class="filter-label">Preferência de elemento<select id="journey-element" '+(!elementOptions.length||p.journeyMode!=='element'?'disabled':'')+'>'+options([['','Qualquer elemento'],...elementOptions.map(e=>[e,e])],elementOptions.includes(p.preferredElement)?p.preferredElement:'')+'</select></label></div>'+
+    '<div class="journey-summary"><div><strong>'+t.stepCount+'</strong><span> etapas · '+t.questCount+' missões</span></div><div><strong>'+xp(t.xpBase,t.unknownBaseXpCount)+'</strong><span> XP base</span></div><div><strong>'+xp(t.xpJob,t.unknownJobXpCount)+'</strong><span> XP classe</span></div></div>'+
+    '<div class="journey-warning"><strong>Rota de referência</strong><p>Revise os acessos e mapas alternativos. Conexões registradas não garantem uma rota ótima ou disponível ao seu personagem. '+(t.unknownElementCount?t.unknownElementCount+' objetivo(s) de caça sem elemento confirmado. ':'')+(t.unknownMapCount?t.unknownMapCount+' missão(ões) sem mapa.':'')+'</p>'+
+    (j.warnings?.length?'<ul>'+j.warnings.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>':'')+'</div>'+
+    '<ol class="journey-timeline journey-list">'+j.steps.map((step,i)=>{
+      const maps=step.maps||[], name=maps.length===1?(db.mapLabels?.[maps[0]]||maps[0]):maps.length>1?'Vários mapas possíveis':'Mapa a confirmar';
+      const tags=[...step.elements.map(e=>'<span class="journey-badge">'+esc(e)+'</span>'),...(step.unknownElementCount?['<span class="journey-badge">Elemento a confirmar</span>']:[])].join('');
+      return '<li class="journey-step"><div class="journey-step-marker journey-marker" aria-hidden="true">'+(i+1)+'</div><div class="journey-step-main"><div class="journey-title"><h3>'+esc(name)+'</h3><span>'+step.quests.length+' missão(ões)</span></div>'+
+        '<div class="journey-step-meta journey-meta">'+esc(step.region||'Região a confirmar')+' · '+esc(step.confidence==='source'?'Mapa citado em fonte':step.confidence==='suggested'?'Mapa sugerido':'Mapa sem confirmação')+(i||p.startMap?' · '+esc(step.distanceEvidence==='graph'?step.distance+' conexão(ões) de mapa registradas':distanceLabels[step.distanceEvidence]||'Distância não confirmada'):'')+'</div>'+
+        '<div class="map-line">'+maps.map(mapButton).join('')+'</div>'+(tags?'<div class="journey-badges">'+tags+'</div>':'')+
+        '<div class="journey-step-meta">'+xp(step.xpBase,step.unknownBaseXpCount)+' XP base · '+xp(step.xpJob,step.unknownJobXpCount)+' XP classe</div>'+
+        '<ul class="journey-quests">'+step.quests.map(q=>'<li><button class="link-button" data-action="journey-open" data-id="'+esc(q.id)+'">'+esc(q.name)+'</button><small>'+q.objectives.filter((_,idx)=>!entry(q).checks.includes(idx)).map(o=>(o.count==null?'':number(o.count)+' × ')+esc(o.target)).join(' · ')+'</small></li>').join('')+'</ul></div></li>';
+    }).join('')+'</ol></section>';
 }
 function route() {
   const selected=db.quests.filter(q=>entry(q).selected),
     working=selected.filter(q=>status(q)==='working'), ready=selected.filter(q=>status(q)==='ready'), done=selected.filter(q=>status(q)==='delivered');
   const lanes=[['working','Em andamento',working],['ready','Prontas para entregar',ready],['delivered','Entregues',done]];
   const shown=lanes.filter(([k])=>planFilter==='all'||planFilter===k);
-  return '<div class="heading"><div><h1>Minha rota</h1><p>Marque os objetivos das missões aceitas no jogo.</p></div></div>'+mobileProfile()+metrics()+
-    (selected.length?'<div class="route-tools"><div class="chips" role="group" aria-label="Estados da rota">'+[['all','Todas',selected],...lanes].map(([k,l,qs])=>'<button class="chip '+(k===planFilter?'active':'')+'" data-action="route-filter" data-filter="'+k+'" aria-pressed="'+(k===planFilter)+'">'+l+' <span>'+qs.length+'</span></button>').join('')+'</div>'+
-    '<div class="route-actions"><button class="secondary" data-action="copy-route">Copiar /navi pendentes</button><button class="secondary" data-action="reset-progress">Reiniciar ciclo</button></div></div>'+
+  return '<div class="heading"><div><h1>Minha rota</h1><p>Planeje a jornada e acompanhe objetivos, prontas e entregas.</p></div></div>'+mobileProfile()+metrics()+
+    (selected.length?journeyPanel(working,ready)+'<div class="route-tools" id="route-checklist"><div class="chips" role="group" aria-label="Estados da rota">'+[['all','Todas',selected],...lanes].map(([k,l,qs])=>'<button class="chip '+(k===planFilter?'active':'')+'" data-action="route-filter" data-filter="'+k+'" aria-pressed="'+(k===planFilter)+'">'+l+' <span>'+qs.length+'</span></button>').join('')+'</div>'+
+    '<div class="route-actions"><button class="secondary" data-action="reset-progress">Reiniciar ciclo</button></div></div>'+
     '<div class="kanban '+(planFilter!=='all'?'single-lane':'')+'">'+shown.map(([key,title,qs])=>'<section class="lane" aria-label="'+esc(title)+'"><h2 class="lane-title">'+title+' <span>'+qs.length+'</span></h2>'+(qs.length?'<div class="lane-cards">'+qs.map(card).join('')+'</div>':'<div class="empty lane-empty">Nenhuma missão neste estado.</div>')+'</section>').join('')+'</div>'
     :'<div class="empty"><h2>Monte sua rota</h2><p>Adicione uma missão no catálogo ou marque um objetivo para começar.</p><button class="primary" data-view="catalog">Explorar missões</button></div>');
 }
@@ -369,6 +443,7 @@ function renderResults(resetLimit=true) {
   if(resetLimit)visibleLimit=48;
   const qs=filtered();
   $('#result-count').textContent=qs.length+' missões';
+  const panel=$('#accept-panel');if(panel)panel.innerHTML=acceptPanel();
   $('#results').innerHTML=groupCards(qs,visibleLimit);
   $('#advanced-count').textContent=activeAdvanced(getPrefs());
   const clear=$('[data-action="clear-search"]');if(clear)clear.hidden=!getPrefs().query;
@@ -475,6 +550,7 @@ document.addEventListener('click',ev=>{
       const d=b.closest('.quest').querySelector('.details');d.hidden=!openDetails.has(id);
       b.textContent=d.hidden?'Detalhes':'Fechar detalhes';b.setAttribute('aria-expanded',String(!d.hidden));break;
     }
+    case 'accept-bulk':acceptBulk(b.dataset.scope);break;
     case 'advance':if(q)advance(q);break;
     case 'remove':if(q&&confirm('Remover esta missão e seus objetivos da sua rota?')){delete profile().progress[q.id];persist();render();toast('Missão removida da rota.');}break;
     case 'new-profile':newProfile();break;
@@ -487,9 +563,18 @@ document.addEventListener('click',ev=>{
       if(n?.trim()){profile().name=n.trim().slice(0,40);persist();render();}
       break;
     }
+    case 'journey-checklist':$('#route-checklist').scrollIntoView?.({block:'start'});break;
+    case 'journey-open':{
+      if(!q)break;
+      if(planFilter!=='all'&&planFilter!==status(q)){planFilter='all';render();}
+      const target=$('[data-quest="'+q.id+'"]');
+      if(target){target.scrollIntoView?.({block:'start'});target.querySelector?.('[data-action="advance"]')?.focus?.({preventScroll:true});}
+      break;
+    }
     case 'copy-route':{
-      const maps=[...new Set(db.quests.filter(q=>['working','ready'].includes(status(q))).flatMap(q=>q.maps))];
-      if(!maps.length)toast('Nenhum mapa pendente.');else copy(maps.map(m=>'/navi '+m).join('\n'),maps.length+' comando(s) /navi copiados.');
+      const working=db.quests.filter(q=>status(q)==='working'), journey=makeJourney(working);
+      const maps=journey?journey.steps.flatMap(s=>s.maps):[...new Set(working.flatMap(q=>q.maps))];
+      if(!maps.length)toast('Nenhum mapa pendente.');else copy(maps.map(m=>'/navi '+m).join('\n'),maps.length+' comando(s) /navi copiados na ordem sugerida.');
       break;
     }
     case 'copy-backup':copy(JSON.stringify(state),'Backup JSON copiado. Guarde-o em um local seguro.');break;
@@ -508,8 +593,12 @@ document.addEventListener('change',ev=>{
   }
   if(['profile','mobile-profile','settings-profile'].includes(id))setProfile(t.value);
   else if(['character-level','mobile-level','settings-level'].includes(id))changeLevel(t.value);
-  else if(['exact','sort','access','status-filter','eligible'].includes(id)){
-    const key=id==='status-filter'?'status':id;p[key]=id==='eligible'?t.checked:t.value;persist();renderResults();
+  else if(['journey-mode','journey-start','journey-element'].includes(id)){
+    const key={'journey-mode':'journeyMode','journey-start':'startMap','journey-element':'preferredElement'}[id];
+    p[key]=t.value;persist();render();
+  }
+  else if(['exact','sort','access','status-filter','element-filter','eligible'].includes(id)){
+    const key=id==='status-filter'?'status':id==='element-filter'?'elementFilter':id;p[key]=id==='eligible'?t.checked:t.value;persist();renderResults();
   }
 });
 document.addEventListener('keydown',ev=>{if(ev.target.id==='hall-search'&&ev.key==='Enter'){ev.preventDefault();$('[data-action="hall-search"]')?.click();}});

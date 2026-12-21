@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "version": "1.2.0",
+  "version": "1.3.0",
   "server": "LATAM / Nidhogg",
-  "updated": "2026-12-20",
+  "updated": "2026-12-21",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor.",
   "sources": {
     "eden": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
@@ -497,7 +497,10 @@
           "target": "Salgueiro",
           "aliases": [
             "Salgueiros"
-          ]
+          ],
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/pay_fild03/"
         },
         {
           "action": "coletar",
@@ -546,7 +549,10 @@
         {
           "action": "caçar",
           "count": 5,
-          "target": "Jiboia"
+          "target": "Jiboia",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/pay_fild02/"
         }
       ],
       "xpBase": 1600,
@@ -578,7 +584,10 @@
         {
           "action": "caçar",
           "count": 5,
-          "target": "Rabo de Verme"
+          "target": "Rabo de Verme",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/pay_fild08/"
         }
       ],
       "xpBase": 1600,
@@ -610,7 +619,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Esporo"
+          "target": "Esporo",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/pay_fild08/"
         }
       ],
       "xpBase": 3000,
@@ -642,7 +654,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Zangão"
+          "target": "Zangão",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/prt_fild05/"
         }
       ],
       "xpBase": 1200,
@@ -674,7 +689,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Rocker"
+          "target": "Rocker",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/prt_fild07/"
         }
       ],
       "xpBase": 1600,
@@ -706,7 +724,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Ambernite"
+          "target": "Ambernite",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/prt_fild04/"
         }
       ],
       "xpBase": 2000,
@@ -738,12 +759,18 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Zumbi"
+          "target": "Zumbi",
+          "element": "Maldito",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/pay_dun00/"
         },
         {
           "action": "caçar",
           "count": 20,
-          "target": "Esqueleto"
+          "target": "Esqueleto",
+          "element": "Maldito",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/pay_dun00/"
         }
       ],
       "xpBase": 3200,
@@ -775,12 +802,18 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Muka"
+          "target": "Muka",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/moc_fild01/"
         },
         {
           "action": "caçar",
           "count": 20,
-          "target": "PecoPeco"
+          "target": "PecoPeco",
+          "element": "Fogo",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/moc_fild01/"
         }
       ],
       "xpBase": 4800,
@@ -814,7 +847,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Sapo de Thara"
+          "target": "Sapo de Thara",
+          "element": "Água",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/beach_dun3/"
         },
         {
           "action": "coletar",
@@ -851,7 +887,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Hidra"
+          "target": "Hidra",
+          "element": "Água",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/beach_dun3/"
         },
         {
           "action": "coletar",
@@ -890,7 +929,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Megalodon"
+          "target": "Megalodon",
+          "element": "Maldito",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/beach_dun3/"
         }
       ],
       "xpBase": 5500,
@@ -922,7 +964,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Esqueleto Pirata"
+          "target": "Esqueleto Pirata",
+          "element": "Maldito",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/treasure01/"
         }
       ],
       "xpBase": 8600,
@@ -958,7 +1003,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Kukre"
+          "target": "Kukre",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/treasure01/"
         }
       ],
       "xpBase": 6500,
@@ -1035,7 +1083,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Hidra"
+          "target": "Hidra",
+          "element": "Água",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/treasure01/"
         },
         {
           "action": "coletar",
@@ -1086,12 +1137,18 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Sussurro"
+          "target": "Sussurro",
+          "element": "Fantasma",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/treasure02/"
         },
         {
           "action": "caçar",
           "count": 1,
-          "target": "Marinheiro Ágil"
+          "target": "Marinheiro Ágil",
+          "element": "Maldito",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/treasure02/"
         }
       ],
       "xpBase": 11800,
@@ -1130,12 +1187,18 @@
           "target": "Estrela do Mar",
           "aliases": [
             "Estrela-do-Mar"
-          ]
+          ],
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/hu_fild06/"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Caranguejo"
+          "target": "Caranguejo",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/hu_fild06/"
         }
       ],
       "xpBase": 8400,
@@ -1179,7 +1242,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Molusco"
+          "target": "Molusco",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/hu_fild06/"
         },
         {
           "action": "coletar",
@@ -1217,12 +1283,18 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Orc Zumbi"
+          "target": "Orc Zumbi",
+          "element": "Maldito",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/orcsdun01/"
         },
         {
           "action": "caçar",
           "count": 20,
-          "target": "Orc Esqueleto"
+          "target": "Orc Esqueleto",
+          "element": "Maldito",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/orcsdun01/"
         }
       ],
       "xpBase": 28700,
@@ -1255,7 +1327,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Zenorc"
+          "target": "Zenorc",
+          "element": "Sombrio",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/orcsdun02/"
         }
       ],
       "xpBase": 16000,
@@ -1287,17 +1362,26 @@
         {
           "action": "caçar",
           "count": 15,
-          "target": "Guerreiro Orc"
+          "target": "Guerreiro Orc",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gef_fild10/"
         },
         {
           "action": "caçar",
           "count": 15,
-          "target": "Senhora Orc"
+          "target": "Senhora Orc",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/gef_fild10/"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Filhote de Orc"
+          "target": "Filhote de Orc",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gef_fild10/"
         }
       ],
       "xpBase": 23520,
@@ -1334,7 +1418,10 @@
           "target": "Goblin de Machado",
           "aliases": [
             "Goblin Machado"
-          ]
+          ],
+          "element": "Veneno",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gef_fild11/"
         },
         {
           "action": "caçar",
@@ -1342,7 +1429,10 @@
           "target": "Goblin de Mangual",
           "aliases": [
             "Goblin Mangual"
-          ]
+          ],
+          "element": "Fogo",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gef_fild11/"
         }
       ],
       "xpBase": 13000,
@@ -1390,7 +1480,10 @@
           "target": "Goblin de Adaga",
           "aliases": [
             "Goblin Adaga"
-          ]
+          ],
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gef_fild11/"
         },
         {
           "action": "caçar",
@@ -1398,7 +1491,10 @@
           "target": "Goblin de Martelo",
           "aliases": [
             "Goblin Martelo"
-          ]
+          ],
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gef_fild11/"
         }
       ],
       "xpBase": 13000,
@@ -1443,7 +1539,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Goblin Arqueiro"
+          "target": "Goblin Arqueiro",
+          "element": "Veneno",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/prt_fild11/"
         },
         {
           "action": "caçar",
@@ -1451,7 +1550,10 @@
           "target": "Goblin de Maça",
           "aliases": [
             "Goblin Maça"
-          ]
+          ],
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/prt_fild11/"
         }
       ],
       "xpBase": 11800,
@@ -1496,12 +1598,18 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Magnólia"
+          "target": "Magnólia",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/moc_fild13/"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Metaller"
+          "target": "Metaller",
+          "element": "Fogo",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/moc_fild13/"
         }
       ],
       "xpBase": 8400,
@@ -1533,12 +1641,18 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Marina"
+          "target": "Marina",
+          "element": "Água",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/iz_dun01/"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Plâncton"
+          "target": "Plâncton",
+          "element": "Água",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/iz_dun01/"
         },
         {
           "action": "coletar",
@@ -1575,7 +1689,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Vadon"
+          "target": "Vadon",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/iz_dun01/"
         },
         {
           "action": "coletar",
@@ -1612,12 +1729,18 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Peixe-Espada"
+          "target": "Peixe-Espada",
+          "element": "Água",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/iz_dun03/"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Cavalo-Marinho"
+          "target": "Cavalo-Marinho",
+          "element": "Água",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/iz_dun03/"
         }
       ],
       "xpBase": 12400,
@@ -1649,7 +1772,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Marse"
+          "target": "Marse",
+          "element": "Água",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/iz_dun02/"
         },
         {
           "action": "coletar",
@@ -1686,7 +1812,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Obeaune"
+          "target": "Obeaune",
+          "element": "Água",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/iz_dun02/"
         },
         {
           "action": "coletar",
@@ -1723,12 +1852,18 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Strouf"
+          "target": "Strouf",
+          "element": "Água",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/iz_dun04/"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Tritão"
+          "target": "Tritão",
+          "element": "Água",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/iz_dun04/"
         }
       ],
       "xpBase": 17200,
@@ -1760,7 +1895,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Múmia"
+          "target": "Múmia",
+          "element": "Maldito",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/moc_pryd02/"
         },
         {
           "action": "coletar",
@@ -1797,12 +1935,18 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Verit"
+          "target": "Verit",
+          "element": "Maldito",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/moc_pryd03/"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Minorous"
+          "target": "Minorous",
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/in_sphinx4/"
         }
       ],
       "xpBase": 12000,
@@ -1839,7 +1983,10 @@
           "target": "Isis",
           "aliases": [
             "Ísis"
-          ]
+          ],
+          "element": "Sombrio",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/moc_pryd04/"
         }
       ],
       "xpBase": 16740,
@@ -1878,12 +2025,18 @@
         {
           "action": "caçar",
           "count": 15,
-          "target": "Zerom"
+          "target": "Zerom",
+          "element": "Fogo",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/in_sphinx2"
         },
         {
           "action": "caçar",
           "count": 15,
-          "target": "Réquiem"
+          "target": "Réquiem",
+          "element": "Sombrio",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/in_sphinx2"
         }
       ],
       "xpBase": 19450,
@@ -1915,12 +2068,18 @@
         {
           "action": "caçar",
           "count": 15,
-          "target": "Marduk"
+          "target": "Marduk",
+          "element": "Fogo",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/in_sphinx3/"
         },
         {
           "action": "caçar",
           "count": 15,
-          "target": "Pasana"
+          "target": "Pasana",
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/in_sphinx3/"
         },
         {
           "action": "coletar",
@@ -1962,7 +2121,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Arenoso"
+          "target": "Arenoso",
+          "element": "Terra",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/moc_fild16/"
         },
         {
           "action": "coletar",
@@ -1999,12 +2161,18 @@
         {
           "action": "caçar",
           "count": 15,
-          "target": "Munak"
+          "target": "Munak",
+          "element": "Maldito",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/pay_dun02/"
         },
         {
           "action": "caçar",
           "count": 15,
-          "target": "Bongun"
+          "target": "Bongun",
+          "element": "Maldito",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/pay_dun02/"
         },
         {
           "action": "coletar",
@@ -2078,7 +2246,10 @@
         {
           "action": "caçar",
           "count": 12,
-          "target": "Sohee"
+          "target": "Sohee",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/pay_dun03/"
         },
         {
           "action": "coletar",
@@ -2118,7 +2289,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Mosca Caçadora"
+          "target": "Mosca Caçadora",
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/gef_dun00/"
         }
       ],
       "xpBase": 8000,
@@ -2151,12 +2325,18 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Jakk"
+          "target": "Jakk",
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/gef_dun01/"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Carniçal"
+          "target": "Carniçal",
+          "element": "Maldito",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/gef_dun01/"
         }
       ],
       "xpBase": 14800,
@@ -2188,7 +2368,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Foca"
+          "target": "Foca",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/cmd_fild02/"
         },
         {
           "action": "caçar",
@@ -2227,17 +2410,26 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Golem Estalactítico"
+          "target": "Golem Estalactítico",
+          "element": "Neutro",
+          "elementLevel": 4,
+          "elementSource": "https://latamro.com/mapa/beach_dun2/"
         },
         {
           "action": "caçar",
           "count": 5,
-          "target": "Trilobita"
+          "target": "Trilobita",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/beach_dun2/"
         },
         {
           "action": "caçar",
           "count": 5,
-          "target": "Megalith"
+          "target": "Megalith",
+          "element": "Neutro",
+          "elementLevel": 4,
+          "elementSource": "https://latamro.com/mapa/beach_dun2/"
         }
       ],
       "xpBase": 20000,
@@ -2269,12 +2461,18 @@
         {
           "action": "caçar",
           "count": 15,
-          "target": "Grove"
+          "target": "Grove",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/cmd_fild01/"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Crocodilo"
+          "target": "Crocodilo",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/cmd_fild03/"
         }
       ],
       "xpBase": 15000,
@@ -2309,12 +2507,18 @@
         {
           "action": "caçar",
           "count": 15,
-          "target": "Harpia"
+          "target": "Harpia",
+          "element": "Vento",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/yuno_fild03/"
         },
         {
           "action": "caçar",
           "count": 15,
-          "target": "Rochoso"
+          "target": "Rochoso",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/yuno_fild03/"
         }
       ],
       "xpBase": 36840,
@@ -2389,12 +2593,18 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Bode"
+          "target": "Bode",
+          "element": "Fogo",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/yuno_fild07/"
         },
         {
           "action": "caçar",
           "count": 20,
-          "target": "Grand Peco"
+          "target": "Grand Peco",
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/yuno_fild07/"
         }
       ],
       "xpBase": 42960,
@@ -2429,12 +2639,18 @@
         {
           "action": "caçar",
           "count": 15,
-          "target": "Punk"
+          "target": "Punk",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/c_tower1/"
         },
         {
           "action": "caçar",
           "count": 20,
-          "target": "Rideword"
+          "target": "Rideword",
+          "element": "Neutro",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/c_tower1/"
         }
       ],
       "xpBase": 33820,
@@ -2466,7 +2682,10 @@
         {
           "action": "caçar",
           "count": 15,
-          "target": "Relógio"
+          "target": "Relógio",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/c_tower2/"
         }
       ],
       "xpBase": 20310,
@@ -2498,7 +2717,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Alarme"
+          "target": "Alarme",
+          "element": "Neutro",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/c_tower3/"
         }
       ],
       "xpBase": 28320,
@@ -2531,7 +2753,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Bathory"
+          "target": "Bathory",
+          "element": "Sombrio",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/alde_dun04/"
         }
       ],
       "xpBase": 25720,
@@ -2565,12 +2790,18 @@
         {
           "action": "caçar",
           "count": 15,
-          "target": "Alma Penada"
+          "target": "Alma Penada",
+          "element": "Maldito",
+          "elementLevel": 4,
+          "elementSource": "https://latamro.com/mapa/gl_church/"
         },
         {
           "action": "caçar",
           "count": 15,
-          "target": "Druida Maligno"
+          "target": "Druida Maligno",
+          "element": "Maldito",
+          "elementLevel": 4,
+          "elementSource": "https://latamro.com/mapa/gl_church/"
         }
       ],
       "xpBase": 37640,
@@ -2603,12 +2834,18 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Zumbi Prisioneiro"
+          "target": "Zumbi Prisioneiro",
+          "element": "Maldito",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/gl_prison/"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Esqueleto Prisioneiro"
+          "target": "Esqueleto Prisioneiro",
+          "element": "Maldito",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/gl_prison/"
         }
       ],
       "xpBase": 72000,
@@ -2640,7 +2877,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Injustiçado"
+          "target": "Injustiçado",
+          "element": "Sombrio",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/gl_prison1/"
         }
       ],
       "xpBase": 72000,
@@ -2672,7 +2912,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Rybio"
+          "target": "Rybio",
+          "element": "Neutro",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/gl_prison1/"
         }
       ],
       "xpBase": 72000,
@@ -2704,7 +2947,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Sacerdote Maldito"
+          "target": "Sacerdote Maldito",
+          "element": "Maldito",
+          "elementLevel": 4,
+          "elementSource": "https://latamro.com/mapa/gl_chyard/"
         },
         {
           "action": "caçar",
@@ -2742,7 +2988,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Petite Voador"
+          "target": "Petite Voador",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gef_fild08/"
         }
       ],
       "xpBase": 9900,
@@ -2777,7 +3026,11 @@
           "target": "Petite Verde",
           "aliases": [
             "Petite"
-          ]
+          ],
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gef_fild06/",
+          "elementSourceTarget": "Petite"
         }
       ],
       "xpBase": 12860,
@@ -2811,12 +3064,18 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Marionete"
+          "target": "Marionete",
+          "element": "Fantasma",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/gef_dun02/"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Deviruchi"
+          "target": "Deviruchi",
+          "element": "Sombrio",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gef_dun02/"
         }
       ],
       "xpBase": 37520,
@@ -2848,7 +3107,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Pesadelo"
+          "target": "Pesadelo",
+          "element": "Fantasma",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/gef_dun02/"
         }
       ],
       "xpBase": 42000,
@@ -2880,12 +3142,18 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Holden"
+          "target": "Holden",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/ein_fild06/"
         },
         {
           "action": "caçar",
           "count": 20,
-          "target": "Metaling"
+          "target": "Metaling",
+          "element": "Neutro",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/ein_fild06/"
         }
       ],
       "xpBase": 40920,
@@ -2917,7 +3185,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Nuvem Venenosa"
+          "target": "Nuvem Venenosa",
+          "element": "Veneno",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/ein_fild04/"
         }
       ],
       "xpBase": 38200,
@@ -2949,7 +3220,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Nuvem Tóxica"
+          "target": "Nuvem Tóxica",
+          "element": "Fantasma",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/ein_fild05/"
         }
       ],
       "xpBase": 39200,
@@ -2981,7 +3255,10 @@
         {
           "action": "caçar",
           "count": 15,
-          "target": "Ursinho"
+          "target": "Ursinho",
+          "element": "Neutro",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/ein_dun02/"
         }
       ],
       "xpBase": 48600,
@@ -3013,7 +3290,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Mineiros"
+          "target": "Mineiros",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/ein_dun01/"
         }
       ],
       "xpBase": 77500,
@@ -3045,7 +3325,10 @@
         {
           "action": "caçar",
           "count": 15,
-          "target": "Fornalha Velha"
+          "target": "Fornalha Velha",
+          "element": "Neutro",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/ein_dun02/"
         }
       ],
       "xpBase": 72040,
@@ -3078,12 +3361,18 @@
         {
           "action": "caçar",
           "count": 15,
-          "target": "Mineral"
+          "target": "Mineral",
+          "element": "Neutro",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/ein_dun02/"
         },
         {
           "action": "caçar",
           "count": 5,
-          "target": "Obsidiana"
+          "target": "Obsidiana",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/ein_dun02/"
         }
       ],
       "xpBase": 72530,
@@ -3115,7 +3404,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Rafflesia"
+          "target": "Rafflesia",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/lhz_fild01/"
         }
       ],
       "xpBase": 51440,
@@ -3147,7 +3439,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Talo de Verme"
+          "target": "Talo de Verme",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/lhz_fild02/"
         }
       ],
       "xpBase": 49890,
@@ -3179,7 +3474,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Breeze"
+          "target": "Breeze",
+          "element": "Vento",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/lhz_fild02/"
         }
       ],
       "xpBase": 84392,
@@ -3211,12 +3509,18 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Coelho"
+          "target": "Coelho",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/tur_dun01/"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Lavadeira"
+          "target": "Lavadeira",
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/tur_dun01/"
         }
       ],
       "xpBase": 76000,
@@ -3254,22 +3558,34 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Batedor"
+          "target": "Batedor",
+          "element": "Neutro",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/tur_dun02/"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Congelador"
+          "target": "Congelador",
+          "element": "Água",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/tur_dun02/"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Solidificador"
+          "target": "Solidificador",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/tur_dun02/"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Aquecedor"
+          "target": "Aquecedor",
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/tur_dun03/"
         }
       ],
       "xpBase": 102000,
@@ -3310,7 +3626,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Agressor"
+          "target": "Agressor",
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/tur_dun03/"
         }
       ],
       "xpBase": 52000,
@@ -3350,7 +3669,10 @@
           "target": "Tamruan",
           "aliases": [
             "Tamruam"
-          ]
+          ],
+          "element": "Sombrio",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ayo_dun02"
         }
       ],
       "xpBase": 30000,
@@ -3393,7 +3715,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Espírito do Vento"
+          "target": "Espírito do Vento",
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/bra_fild01/"
         }
       ],
       "xpBase": 30000,
@@ -3430,7 +3755,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Mula Sem Cabeça"
+          "target": "Mula Sem Cabeça",
+          "element": "Fogo",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/bra_fild01/"
         }
       ],
       "xpBase": 35000,
@@ -3466,7 +3794,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Kikimora"
+          "target": "Kikimora",
+          "element": "Água",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/mosk_dun02/"
         }
       ],
       "xpBase": 42660,
@@ -3503,7 +3834,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Baba-Yaga"
+          "target": "Baba-Yaga",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/mosk_dun02/"
         }
       ],
       "xpBase": 45700,
@@ -3540,7 +3874,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Mi Gao"
+          "target": "Mi Gao",
+          "element": "Terra",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/lou_fild01/"
         }
       ],
       "xpBase": 39600,
@@ -3577,12 +3914,18 @@
           "action": "caçar",
           "count": 15,
           "target": "Jing Guai",
-          "note": "A descrição PT-LATAM menciona Mao Guai, mas o objetivo de referência menciona Jing Guai. Confira o contador no servidor."
+          "note": "A descrição PT-LATAM menciona Mao Guai, mas o objetivo de referência menciona Jing Guai. Confira o contador no servidor.",
+          "element": "Terra",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/lou_dun01/"
         },
         {
           "action": "caçar",
           "count": 15,
-          "target": "Yao Jun"
+          "target": "Yao Jun",
+          "element": "Maldito",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/lou_dun02/"
         }
       ],
       "xpBase": 72000,
@@ -3626,7 +3969,10 @@
           "target": "Miyabi Ningyo",
           "aliases": [
             "Boneca de Miyabi"
-          ]
+          ],
+          "element": "Sombrio",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ama_dun01"
         }
       ],
       "xpBase": 36800,
@@ -3669,7 +4015,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Zumbi Atirador"
+          "target": "Zumbi Atirador",
+          "element": "Maldito",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ama_dun01"
         }
       ],
       "xpBase": 47500,
@@ -3705,7 +4054,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Shinobi"
+          "target": "Shinobi",
+          "element": "Sombrio",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ama_dun02"
         }
       ],
       "xpBase": 81120,
@@ -3778,7 +4130,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Pessegueira Encantada"
+          "target": "Pessegueira Encantada",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/gon_dun01/"
         }
       ],
       "xpBase": 63000,
@@ -3850,12 +4205,18 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Louva-a-Deus"
+          "target": "Louva-a-Deus",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Planta Carnívora"
+          "target": "Planta Carnívora",
+          "element": "Terra",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01"
         }
       ],
       "xpBase": 19760,
@@ -3887,12 +4248,18 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Novus Dourado"
+          "target": "Novus Dourado",
+          "element": "Neutro",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/hu_fild05"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Novus Escarlate"
+          "target": "Novus Escarlate",
+          "element": "Neutro",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/hu_fild05"
         }
       ],
       "xpBase": 43080,
@@ -3924,7 +4291,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Roween"
+          "target": "Roween",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/ra_fild12/"
         }
       ],
       "xpBase": 86000,
@@ -3958,7 +4328,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Siroma"
+          "target": "Siroma",
+          "element": "Água",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/ice_dun01/"
         }
       ],
       "xpBase": 92000,
@@ -4025,7 +4398,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Pesadelo Sombrio"
+          "target": "Pesadelo Sombrio",
+          "element": "Sombrio",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/mag_dun02/"
         }
       ],
       "xpBase": 160000,
@@ -4061,12 +4437,18 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Exterminador"
+          "target": "Exterminador",
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/mag_dun02/"
         },
         {
           "action": "caçar",
           "count": 30,
-          "target": "Deletério"
+          "target": "Deletério",
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/mag_dun02/"
         }
       ],
       "xpBase": 160000,
@@ -4139,7 +4521,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Carat"
+          "target": "Carat",
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/gl_cas01/"
         }
       ],
       "xpBase": 160000,
@@ -4175,7 +4560,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Arclouse"
+          "target": "Arclouse",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/gl_dun01"
         }
       ],
       "xpBase": 160000,
@@ -4212,7 +4600,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Anolian"
+          "target": "Anolian",
+          "element": "Água",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/gl_sew04"
         }
       ],
       "xpBase": 200000,
@@ -4248,7 +4639,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Sting"
+          "target": "Sting",
+          "element": "Terra",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/gl_sew03"
         }
       ],
       "xpBase": 200000,
@@ -4284,7 +4678,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Majoruros"
+          "target": "Majoruros",
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/gl_dun02"
         }
       ],
       "xpBase": 260000,
@@ -4319,7 +4716,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Raydric"
+          "target": "Raydric",
+          "element": "Sombrio",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/gl_knt01/"
         }
       ],
       "xpBase": 300000,
@@ -4355,7 +4755,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Khalitzburg"
+          "target": "Khalitzburg",
+          "element": "Maldito",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gl_knt01/"
         }
       ],
       "xpBase": 300000,
@@ -4389,7 +4792,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Andarilho"
+          "target": "Andarilho",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gl_cas02/"
         }
       ],
       "xpBase": 300000,
@@ -4424,7 +4830,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Cavaleiro do Abismo"
+          "target": "Cavaleiro do Abismo",
+          "element": "Sombrio",
+          "elementLevel": 4,
+          "elementSource": "https://latamro.com/mapa/gl_cas02/"
         }
       ],
       "xpBase": 300000,
@@ -4461,7 +4870,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Pinguicula"
+          "target": "Pinguicula",
+          "element": "Terra",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/spl_fild02/"
         }
       ],
       "xpBase": 160000,
@@ -4500,7 +4912,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Vespa Vagalume"
+          "target": "Vespa Vagalume",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/spl_fild03"
         }
       ],
       "xpBase": 200000,
@@ -4541,7 +4956,11 @@
         {
           "action": "caçar",
           "count": 1,
-          "target": "Leão de Vinhas"
+          "target": "Leão de Vinhas",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/spl_fild03",
+          "elementSourceTarget": "Leão De Vinhas"
         }
       ],
       "xpBase": 260000,
@@ -4581,7 +5000,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Pinguicula Sombria"
+          "target": "Pinguicula Sombria",
+          "element": "Veneno",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/spl_fild01"
         }
       ],
       "xpBase": 300000,
@@ -4620,7 +5042,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Nepenthes"
+          "target": "Nepenthes",
+          "element": "Veneno",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/man_fild01/"
         }
       ],
       "xpBase": 300000,
@@ -4659,7 +5084,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Naga"
+          "target": "Naga",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/spl_fild03"
         }
       ],
       "xpBase": 300000,
@@ -4698,7 +5126,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Cornus"
+          "target": "Cornus",
+          "element": "Sagrado",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/spl_fild03"
         }
       ],
       "xpBase": 300000,
@@ -4740,7 +5171,10 @@
           "target": "Larva de Centopeia",
           "aliases": [
             "Larva de Centopéia"
-          ]
+          ],
+          "element": "Veneno",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/man_fild01/"
         }
       ],
       "xpBase": 300000,
@@ -4830,7 +5264,10 @@
           "target": "Kobold de Machado",
           "aliases": [
             "Kobold Machado"
-          ]
+          ],
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/ra_fild05/"
         },
         {
           "action": "caçar",
@@ -4838,7 +5275,10 @@
           "target": "Kobold de Martelo",
           "aliases": [
             "Kobold Martelo"
-          ]
+          ],
+          "element": "Veneno",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/ra_fild05/"
         },
         {
           "action": "caçar",
@@ -4846,7 +5286,10 @@
           "target": "Kobold de Maça",
           "aliases": [
             "Kobold Maça"
-          ]
+          ],
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/ra_fild05/"
         }
       ],
       "xpBase": 250000,
@@ -4899,7 +5342,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Vento da Colina"
+          "target": "Vento da Colina",
+          "element": "Vento",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/ra_fild03/"
         }
       ],
       "xpBase": 150000,
@@ -4934,7 +5380,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Lobo do Deserto"
+          "target": "Lobo do Deserto",
+          "element": "Fogo",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/ra_fild01/"
         }
       ],
       "xpBase": 150000,
@@ -5005,12 +5454,18 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Muscipular"
+          "target": "Muscipular",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/ve_fild03/"
         },
         {
           "action": "caçar",
           "count": 30,
-          "target": "Drosera"
+          "target": "Drosera",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/ve_fild03/"
         }
       ],
       "xpBase": 300000,
@@ -5046,7 +5501,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Magmaring"
+          "target": "Magmaring",
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/ve_fild03/"
         }
       ],
       "xpBase": 150000,
@@ -5120,7 +5578,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Yeti"
+          "target": "Yeti",
+          "element": "Água",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/ice_dun02/"
         }
       ],
       "xpBase": 150000,
@@ -5155,12 +5616,18 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Gazeti"
+          "target": "Gazeti",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/ice_dun03/"
         },
         {
           "action": "caçar",
           "count": 30,
-          "target": "Titã de Gelo"
+          "target": "Titã de Gelo",
+          "element": "Água",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/ice_dun03/"
         }
       ],
       "xpBase": 300000,
@@ -5198,7 +5665,10 @@
           "target": "Mímico Antigo",
           "aliases": [
             "Mímico Ancião"
-          ]
+          ],
+          "element": "Neutro",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/tha_t06/"
         }
       ],
       "xpBase": 400000,
@@ -5242,7 +5712,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Palavra Morta"
+          "target": "Palavra Morta",
+          "element": "Neutro",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/tha_t06/"
         }
       ],
       "xpBase": 400000,
@@ -5285,7 +5758,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Barão Coruja"
+          "target": "Barão Coruja",
+          "element": "Neutro",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/tha_t06/"
         }
       ],
       "xpBase": 500000,
@@ -5452,7 +5928,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Venatu Verde"
+          "target": "Venatu Verde",
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/juperos_01/"
         },
         {
           "action": "caçar",
@@ -5460,7 +5939,10 @@
           "target": "Venatu Roxo",
           "aliases": [
             "Venatu Laranja (tabela antiga)"
-          ]
+          ],
+          "element": "Neutro",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/juperos_01/"
         }
       ],
       "xpBase": 300000,
@@ -5511,7 +5993,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Venatu Azul"
+          "target": "Venatu Azul",
+          "element": "Água",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/juperos_01/"
         },
         {
           "action": "caçar",
@@ -5519,7 +6004,10 @@
           "target": "Venatu Laranja",
           "aliases": [
             "Venatu Vermelho (tabela antiga)"
-          ]
+          ],
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/juperos_01/"
         }
       ],
       "xpBase": 300000,
@@ -5570,7 +6058,10 @@
         {
           "action": "caçar",
           "count": 10,
-          "target": "Dimik Azul"
+          "target": "Dimik Azul",
+          "element": "Água",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/juperos_01/"
         },
         {
           "action": "caçar",
@@ -5578,7 +6069,10 @@
           "target": "Dimik Verde",
           "aliases": [
             "Dimik Laranja (tabela antiga)"
-          ]
+          ],
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/juperos_01/"
         }
       ],
       "xpBase": 300000,
@@ -5631,12 +6125,18 @@
           "target": "Dimik Laranja",
           "aliases": [
             "Dimik Verde (tabela antiga)"
-          ]
+          ],
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/juperos_01/"
         },
         {
           "action": "caçar",
           "count": 10,
-          "target": "Dimik Vermelho"
+          "target": "Dimik Vermelho",
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/juperos_01/"
         }
       ],
       "xpBase": 300000,
@@ -5686,7 +6186,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Skogul"
+          "target": "Skogul",
+          "element": "Sombrio",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/odin_tem02"
         }
       ],
       "xpBase": 600000,
@@ -5725,7 +6228,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Frus"
+          "target": "Frus",
+          "element": "Sombrio",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/odin_tem02"
         }
       ],
       "xpBase": 600000,
@@ -5853,12 +6359,18 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Acidus Azul"
+          "target": "Acidus Azul",
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/abyss_03/"
         },
         {
           "action": "caçar",
           "count": 30,
-          "target": "Acidus Dourado"
+          "target": "Acidus Dourado",
+          "element": "Sagrado",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/abyss_03/"
         }
       ],
       "xpBase": 500000,
@@ -5898,7 +6410,10 @@
         {
           "action": "caçar",
           "count": 1,
-          "target": "Hydrolancer"
+          "target": "Hydrolancer",
+          "element": "Sombrio",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/abyss_03/"
         }
       ],
       "xpBase": 500000,
@@ -5937,7 +6452,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Retribuição"
+          "target": "Retribuição",
+          "element": "Sombrio",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/tha_t07/"
         }
       ],
       "xpBase": 600000,
@@ -5978,7 +6496,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Conforto"
+          "target": "Conforto",
+          "element": "Sagrado",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/tha_t07/"
         }
       ],
       "xpBase": 600000,
@@ -6020,7 +6541,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Abrigo"
+          "target": "Abrigo",
+          "element": "Sagrado",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/tha_t07/"
         }
       ],
       "xpBase": 600000,
@@ -6061,7 +6585,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Observação"
+          "target": "Observação",
+          "element": "Neutro",
+          "elementLevel": 4,
+          "elementSource": "https://latamro.com/mapa/tha_t07/"
         }
       ],
       "xpBase": 600000,
@@ -6106,7 +6633,10 @@
           "target": "Centopeia",
           "aliases": [
             "Centopéia"
-          ]
+          ],
+          "element": "Veneno",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/man_fild03/"
         }
       ],
       "xpBase": 600000,
@@ -6156,7 +6686,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Tatacho"
+          "target": "Tatacho",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/man_fild03/"
         }
       ],
       "xpBase": 600000,
@@ -6205,7 +6738,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Dolomedes"
+          "target": "Dolomedes",
+          "element": "Água",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/dic_fild02/"
         }
       ],
       "xpBase": 800000,
@@ -6245,7 +6781,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Scaraba Chifre"
+          "target": "Scaraba Chifre",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/dic_dun01/"
         }
       ],
       "xpBase": 800000,
@@ -6286,7 +6825,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Chifres Duplos"
+          "target": "Chifres Duplos",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/dic_dun01/"
         }
       ],
       "xpBase": 800000,
@@ -6327,7 +6869,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Scaraba Galhado"
+          "target": "Scaraba Galhado",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/dic_dun02/"
         }
       ],
       "xpBase": 800000,
@@ -6368,7 +6913,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Scaraba Ancinho"
+          "target": "Scaraba Ancinho",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/dic_dun02/"
         }
       ],
       "xpBase": 800000,
@@ -6409,12 +6957,18 @@
         {
           "action": "caçar",
           "count": 15,
-          "target": "Condor de Fogo"
+          "target": "Condor de Fogo",
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/moro_vol"
         },
         {
           "action": "caçar",
           "count": 15,
-          "target": "Frilldora de Fogo"
+          "target": "Frilldora de Fogo",
+          "element": "Fogo",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/moro_vol"
         }
       ],
       "xpBase": 1000000,
@@ -6455,7 +7009,10 @@
         {
           "action": "caçar",
           "count": 15,
-          "target": "Golem de Fogo"
+          "target": "Golem de Fogo",
+          "element": "Fogo",
+          "elementLevel": 4,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/moro_vol"
         },
         {
           "action": "caçar",
@@ -6463,7 +7020,10 @@
           "target": "Arenoso de Fogo",
           "aliases": [
             "Areonoso de Fogo"
-          ]
+          ],
+          "element": "Fogo",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/moro_vol"
         }
       ],
       "xpBase": 1000000,
@@ -6517,12 +7077,18 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Massacre"
+          "target": "Massacre",
+          "element": "Maldito",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/abbey02/"
         },
         {
           "action": "caçar",
           "count": 30,
-          "target": "Zumbi Dilacerado"
+          "target": "Zumbi Dilacerado",
+          "element": "Maldito",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/abbey02/"
         }
       ],
       "xpBase": 1000000,
@@ -6561,7 +7127,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Banshee"
+          "target": "Banshee",
+          "element": "Sombrio",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/abbey01/"
         }
       ],
       "xpBase": 500000,
@@ -6600,7 +7169,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Necromante"
+          "target": "Necromante",
+          "element": "Maldito",
+          "elementLevel": 4,
+          "elementSource": "https://latamro.com/mapa/abbey02/"
         }
       ],
       "xpBase": 600000,
@@ -6641,12 +7213,18 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Isilla"
+          "target": "Isilla",
+          "element": "Neutro",
+          "elementLevel": 4,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ra_san02"
         },
         {
           "action": "caçar",
           "count": 20,
-          "target": "Vanberk"
+          "target": "Vanberk",
+          "element": "Neutro",
+          "elementLevel": 4,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ra_san02"
         }
       ],
       "xpBase": 500000,
@@ -6685,7 +7263,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Hodremlin"
+          "target": "Hodremlin",
+          "element": "Sombrio",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ra_san03"
         }
       ],
       "xpBase": 500000,
@@ -6724,12 +7305,18 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Agav"
+          "target": "Agav",
+          "element": "Neutro",
+          "elementLevel": 4,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ra_san04"
         },
         {
           "action": "caçar",
           "count": 20,
-          "target": "Echio"
+          "target": "Echio",
+          "element": "Neutro",
+          "elementLevel": 4,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ra_san04"
         }
       ],
       "xpBase": 500000,
@@ -6768,7 +7355,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Egnigem Cenia"
+          "target": "Egnigem Cenia",
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun02"
         }
       ],
       "xpBase": 850000,
@@ -6807,7 +7397,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Armeyer Dinze"
+          "target": "Armeyer Dinze",
+          "element": "Terra",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun02"
         }
       ],
       "xpBase": 850000,
@@ -6846,7 +7439,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Wickebine Tres"
+          "target": "Wickebine Tres",
+          "element": "Veneno",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun02"
         }
       ],
       "xpBase": 850000,
@@ -6888,7 +7484,10 @@
           "target": "Kavach Icarus",
           "aliases": [
             "Kavach Ícaro"
-          ]
+          ],
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun02"
         }
       ],
       "xpBase": 850000,
@@ -6927,7 +7526,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Errende Ebecee"
+          "target": "Errende Ebecee",
+          "element": "Sagrado",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun02"
         }
       ],
       "xpBase": 850000,
@@ -6966,7 +7568,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Laurell Weinder"
+          "target": "Laurell Weinder",
+          "element": "Fantasma",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun02"
         }
       ],
       "xpBase": 850000,
@@ -7005,7 +7610,10 @@
         {
           "action": "caçar",
           "count": 2,
-          "target": "Cecil Damon"
+          "target": "Cecil Damon",
+          "element": "Vento",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun03"
         }
       ],
       "xpBase": 1000000,
@@ -7044,7 +7652,10 @@
         {
           "action": "caçar",
           "count": 2,
-          "target": "Kathryne Keyron"
+          "target": "Kathryne Keyron",
+          "element": "Fantasma",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun03"
         }
       ],
       "xpBase": 1000000,
@@ -7083,7 +7694,10 @@
         {
           "action": "caçar",
           "count": 2,
-          "target": "Margaretha Sorin"
+          "target": "Margaretha Sorin",
+          "element": "Sagrado",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun03"
         }
       ],
       "xpBase": 1000000,
@@ -7122,7 +7736,10 @@
         {
           "action": "caçar",
           "count": 2,
-          "target": "Seyren Windsor"
+          "target": "Seyren Windsor",
+          "element": "Fogo",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun03"
         }
       ],
       "xpBase": 1000000,
@@ -7161,7 +7778,10 @@
         {
           "action": "caçar",
           "count": 2,
-          "target": "Eremes Guile"
+          "target": "Eremes Guile",
+          "element": "Veneno",
+          "elementLevel": 4,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun03"
         }
       ],
       "xpBase": 1000000,
@@ -7203,7 +7823,10 @@
           "target": "Harword Alteisen",
           "aliases": [
             "Howard Alteisen"
-          ]
+          ],
+          "element": "Água",
+          "elementLevel": 4,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun03"
         }
       ],
       "xpBase": 1000000,
@@ -7251,7 +7874,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Sombra da Inveja"
+          "target": "Sombra da Inveja",
+          "element": "Sombrio",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/moc_fild22/"
         }
       ],
       "xpBase": 800000,
@@ -7291,7 +7917,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Sombra da Gula"
+          "target": "Sombra da Gula",
+          "element": "Sombrio",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/moc_fild22/"
         }
       ],
       "xpBase": 800000,
@@ -7331,7 +7960,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Sombra da Vaidade"
+          "target": "Sombra da Vaidade",
+          "element": "Maldito",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/moc_fild22/"
         }
       ],
       "xpBase": 800000,
@@ -7371,7 +8003,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Sombra da Ira"
+          "target": "Sombra da Ira",
+          "element": "Fantasma",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/moc_fild22/"
         }
       ],
       "xpBase": 800000,
@@ -7411,12 +8046,18 @@
         {
           "action": "caçar",
           "count": 5,
-          "target": "Incubus"
+          "target": "Incubus",
+          "element": "Sombrio",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/gefenia02/"
         },
         {
           "action": "caçar",
           "count": 5,
-          "target": "Succubus"
+          "target": "Succubus",
+          "element": "Sombrio",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/gefenia02/"
         }
       ],
       "xpBase": 400000,
@@ -7457,7 +8098,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Plagiador"
+          "target": "Plagiador",
+          "element": "Neutro",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/bif_fild01"
         }
       ],
       "xpBase": 850000,
@@ -7499,7 +8143,10 @@
         {
           "action": "caçar",
           "count": 20,
-          "target": "Pequeno Fatum"
+          "target": "Pequeno Fatum",
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/bif_fild01"
         }
       ],
       "xpBase": 850000,
@@ -7763,7 +8410,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Cenere"
+          "target": "Cenere",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ecl_tdun02"
         },
         {
           "action": "caçar",
@@ -7945,7 +8595,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Andarilho Amaldiçoado"
+          "target": "Andarilho Amaldiçoado",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gl_cas02_/"
         }
       ],
       "xpBase": 6092805,
@@ -7982,7 +8635,10 @@
         {
           "action": "caçar",
           "count": 30,
-          "target": "Carniçal Fedorento"
+          "target": "Carniçal Fedorento",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/un_bunker"
         }
       ],
       "xpBase": 1258659,
@@ -8061,12 +8717,18 @@
         {
           "action": "caçar",
           "count": 40,
-          "target": "Neo Punk"
+          "target": "Neo Punk",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/c_tower2_/"
         },
         {
           "action": "caçar",
           "count": 40,
-          "target": "Marca-Tempo"
+          "target": "Marca-Tempo",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/c_tower2_/"
         }
       ],
       "xpBase": 1971508,
@@ -8140,7 +8802,10 @@
         {
           "action": "caçar",
           "count": 50,
-          "target": "Despertador"
+          "target": "Despertador",
+          "element": "Neutro",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/c_tower3_/"
         }
       ],
       "xpBase": 7513000,
@@ -8176,12 +8841,18 @@
         {
           "action": "caçar",
           "count": 40,
-          "target": "Filhote Cinzento"
+          "target": "Filhote Cinzento",
+          "element": "Neutro",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ra_fild11"
         },
         {
           "action": "caçar",
           "count": 40,
-          "target": "Bode Cinzento"
+          "target": "Bode Cinzento",
+          "element": "Neutro",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ra_fild11"
         }
       ],
       "xpBase": 13866768,
@@ -8294,12 +8965,18 @@
         {
           "action": "caçar",
           "count": 40,
-          "target": "Robô Explorador"
+          "target": "Robô Explorador",
+          "element": "Neutro",
+          "elementLevel": 4,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/verus03"
         },
         {
           "action": "caçar",
           "count": 40,
-          "target": "Robô Explorador Turbo"
+          "target": "Robô Explorador Turbo",
+          "element": "Neutro",
+          "elementLevel": 4,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/verus03"
         }
       ],
       "xpBase": 12216160,
@@ -9435,7 +10112,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Zangão Fugaz"
+          "target": "Zangão Fugaz",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/prt_fild05/"
         }
       ],
       "maps": [
@@ -9468,7 +10148,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Rocker Fugaz"
+          "target": "Rocker Fugaz",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/prt_fild07/"
         }
       ],
       "maps": [
@@ -9501,7 +10184,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Ambernite Fugaz"
+          "target": "Ambernite Fugaz",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/prt_fild04/"
         }
       ],
       "maps": [
@@ -9534,7 +10220,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Muka Alfa"
+          "target": "Muka Alfa",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/moc_fild01/"
         }
       ],
       "maps": [
@@ -9567,7 +10256,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Pé-Grande Alfa"
+          "target": "Pé-Grande Alfa",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/pay_fild07/"
         }
       ],
       "maps": [
@@ -9600,7 +10292,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Besouro-Chifre Brutal"
+          "target": "Besouro-Chifre Brutal",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/pay_fild09/"
         }
       ],
       "maps": [
@@ -9633,7 +10328,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Salgueiro Ancião Ágil"
+          "target": "Salgueiro Ancião Ágil",
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/prt_fild10/"
         }
       ],
       "maps": [
@@ -9666,7 +10364,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Koko Brutal"
+          "target": "Koko Brutal",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/gef_fild02"
         }
       ],
       "maps": [
@@ -9699,7 +10400,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Yoyo Ágil"
+          "target": "Yoyo Ágil",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/prt_fild03"
         }
       ],
       "maps": [
@@ -9732,7 +10436,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Magnólia Fugaz"
+          "target": "Magnólia Fugaz",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/prt_fild09"
         }
       ],
       "maps": [
@@ -9765,7 +10472,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Guerreiro Orc Feroz"
+          "target": "Guerreiro Orc Feroz",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gef_fild10/"
         }
       ],
       "maps": [
@@ -9798,7 +10508,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Goblin Ágil"
+          "target": "Goblin Ágil",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gef_fild11/"
         }
       ],
       "maps": [
@@ -9831,7 +10544,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Goblin Fugaz"
+          "target": "Goblin Fugaz",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/prt_fild11/"
         }
       ],
       "maps": [
@@ -9864,7 +10580,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Petite Ágil"
+          "target": "Petite Ágil",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gef_fild08/"
         }
       ],
       "maps": [
@@ -9897,7 +10616,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Petite Brutal"
+          "target": "Petite Brutal",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gef_fild06/"
         }
       ],
       "maps": [
@@ -9930,7 +10652,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Carat Fugaz"
+          "target": "Carat Fugaz",
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/gl_cas01/"
         }
       ],
       "maps": [
@@ -9963,7 +10688,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Majoruros Feroz"
+          "target": "Majoruros Feroz",
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/gl_dun02"
         }
       ],
       "maps": [
@@ -9996,7 +10724,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Raydric Brutal"
+          "target": "Raydric Brutal",
+          "element": "Sombrio",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/gl_knt01/"
         }
       ],
       "maps": [
@@ -10029,7 +10760,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Raydric Ágil"
+          "target": "Raydric Ágil",
+          "element": "Sombrio",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/gl_knt02"
         }
       ],
       "maps": [
@@ -10062,7 +10796,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Andarilho Feroz"
+          "target": "Andarilho Feroz",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/gl_cas02/"
         }
       ],
       "maps": [
@@ -10095,7 +10832,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Arenoso Feroz"
+          "target": "Arenoso Feroz",
+          "element": "Terra",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/moc_fild16/"
         }
       ],
       "maps": [
@@ -10128,7 +10868,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Foca Ágil"
+          "target": "Foca Ágil",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/cmd_fild02/"
         }
       ],
       "maps": [
@@ -10161,7 +10904,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Grove Fugaz"
+          "target": "Grove Fugaz",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/cmd_fild01/"
         }
       ],
       "maps": [
@@ -10194,7 +10940,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Crocodilo Brutal"
+          "target": "Crocodilo Brutal",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/cmd_fild03/"
         }
       ],
       "maps": [
@@ -10227,7 +10976,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Guerreiro Wootan Feroz"
+          "target": "Guerreiro Wootan Feroz",
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/um_fild02/"
         }
       ],
       "maps": [
@@ -10260,7 +11012,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Dríade Ágil"
+          "target": "Dríade Ágil",
+          "element": "Terra",
+          "elementLevel": 4,
+          "elementSource": "https://latamro.com/mapa/um_fild01/"
         }
       ],
       "maps": [
@@ -10293,7 +11048,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Massacre Ágil"
+          "target": "Massacre Ágil",
+          "element": "Maldito",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/abbey02/"
         }
       ],
       "maps": [
@@ -10329,7 +11087,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Banshee Ágil"
+          "target": "Banshee Ágil",
+          "element": "Sombrio",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/abbey01/"
         }
       ],
       "maps": [
@@ -10401,7 +11162,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Molusco Ágil"
+          "target": "Molusco Ágil",
+          "element": "Água",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/hu_fild06/"
         }
       ],
       "maps": [
@@ -10434,7 +11198,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Planta Carnívora Brutal"
+          "target": "Planta Carnívora Brutal",
+          "element": "Terra",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01"
         }
       ],
       "maps": [
@@ -10467,7 +11234,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Grand Peco Alfa"
+          "target": "Grand Peco Alfa",
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/yuno_fild08/"
         }
       ],
       "maps": [
@@ -10500,7 +11270,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Bode Alfa"
+          "target": "Bode Alfa",
+          "element": "Fogo",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/yuno_fild07/"
         }
       ],
       "maps": [
@@ -10533,7 +11306,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Rochoso Ágil"
+          "target": "Rochoso Ágil",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/yuno_fild02/"
         }
       ],
       "maps": [
@@ -10566,7 +11342,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Talo de Verme Ágil"
+          "target": "Talo de Verme Ágil",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/lhz_fild02/"
         }
       ],
       "maps": [
@@ -10599,7 +11378,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Holden Brutal"
+          "target": "Holden Brutal",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/ein_fild06/"
         }
       ],
       "maps": [
@@ -10632,7 +11414,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Rafflesia Ágil"
+          "target": "Rafflesia Ágil",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/lhz_fild01/"
         }
       ],
       "maps": [
@@ -10665,7 +11450,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Nuvem Venenosa Alfa"
+          "target": "Nuvem Venenosa Alfa",
+          "element": "Veneno",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/ein_fild04/"
         }
       ],
       "maps": [
@@ -10698,7 +11486,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Nuvem Tóxica Feroz"
+          "target": "Nuvem Tóxica Feroz",
+          "element": "Fantasma",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/ein_fild05/"
         }
       ],
       "maps": [
@@ -10731,7 +11522,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Novus Fugaz"
+          "target": "Novus Fugaz",
+          "element": "Neutro",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/hu_fild05"
         }
       ],
       "maps": [
@@ -10764,7 +11558,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Pesadelo Sombrio Feroz"
+          "target": "Pesadelo Sombrio Feroz",
+          "element": "Sombrio",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/mag_dun02/"
         }
       ],
       "maps": [
@@ -10798,7 +11595,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Mímico Antigo Alfa"
+          "target": "Mímico Antigo Alfa",
+          "element": "Neutro",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/tha_t02/"
         }
       ],
       "maps": [
@@ -10835,7 +11635,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Palavra Morta Brutal"
+          "target": "Palavra Morta Brutal",
+          "element": "Neutro",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/tha_t04/"
         }
       ],
       "maps": [
@@ -10871,7 +11674,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Venatu Feroz"
+          "target": "Venatu Feroz",
+          "element": "Neutro",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/juperos_01/"
         }
       ],
       "maps": [
@@ -10904,7 +11710,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Dimik Ágil"
+          "target": "Dimik Ágil",
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/jupe_core/"
         }
       ],
       "maps": [
@@ -10940,7 +11749,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Ferus Feroz"
+          "target": "Ferus Feroz",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/abyss_01/"
         }
       ],
       "maps": [
@@ -10976,7 +11788,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Acidus Brutal"
+          "target": "Acidus Brutal",
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/abyss_03/"
         }
       ],
       "maps": [
@@ -11076,7 +11891,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Laurell Weinder Alfa"
+          "target": "Laurell Weinder Alfa",
+          "element": "Fantasma",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun02"
         }
       ],
       "maps": [
@@ -11112,7 +11930,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Cecil Damon Brutal"
+          "target": "Cecil Damon Brutal",
+          "element": "Vento",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun03"
         }
       ],
       "maps": [
@@ -11148,7 +11969,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Roween Brutal"
+          "target": "Roween Brutal",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/ra_fild12/"
         }
       ],
       "maps": [
@@ -11214,7 +12038,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Vento da Colina Ágil"
+          "target": "Vento da Colina Ágil",
+          "element": "Vento",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/ra_fild03/"
         }
       ],
       "maps": [
@@ -11247,7 +12074,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Kobold Brutal"
+          "target": "Kobold Brutal",
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/ra_fild05/"
         }
       ],
       "maps": [
@@ -11280,7 +12110,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Kobold Arqueiro Ágil"
+          "target": "Kobold Arqueiro Ágil",
+          "element": "Fogo",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ra_fild06"
         }
       ],
       "maps": [
@@ -11313,7 +12146,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Yeti Brutal"
+          "target": "Yeti Brutal",
+          "element": "Água",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/ice_dun02/"
         }
       ],
       "maps": [
@@ -11346,7 +12182,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Titã de Gelo Ágil"
+          "target": "Titã de Gelo Ágil",
+          "element": "Água",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/ice_dun03/"
         }
       ],
       "maps": [
@@ -11379,7 +12218,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Isilla Alfa"
+          "target": "Isilla Alfa",
+          "element": "Neutro",
+          "elementLevel": 4,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ra_san02"
         }
       ],
       "maps": [
@@ -11415,7 +12257,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Echio Alfa"
+          "target": "Echio Alfa",
+          "element": "Neutro",
+          "elementLevel": 4,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ra_san04"
         }
       ],
       "maps": [
@@ -11487,7 +12332,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Fumacento Feroz"
+          "target": "Fumacento Feroz",
+          "element": "Terra",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ayo_fild01"
         }
       ],
       "maps": [
@@ -11520,7 +12368,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Pirralho Alfa"
+          "target": "Pirralho Alfa",
+          "element": "Neutro",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/gon_fild01"
         }
       ],
       "maps": [
@@ -11553,7 +12404,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Espírito do Vento Feroz"
+          "target": "Espírito do Vento Feroz",
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/bra_fild01/"
         }
       ],
       "maps": [
@@ -11586,7 +12440,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Sorrateiro Brutal"
+          "target": "Sorrateiro Brutal",
+          "element": "Veneno",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/mapa/mosk_fild02/"
         }
       ],
       "maps": [
@@ -11622,7 +12479,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Karakasa Ágil"
+          "target": "Karakasa Ágil",
+          "element": "Neutro",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/ama_fild01"
         }
       ],
       "maps": [
@@ -11655,7 +12515,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Mi Gao Fugaz"
+          "target": "Mi Gao Fugaz",
+          "element": "Terra",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/lou_fild01/"
         }
       ],
       "maps": [
@@ -11688,7 +12551,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Vespa Vagalume Fugaz"
+          "target": "Vespa Vagalume Fugaz",
+          "element": "Vento",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/spl_fild03"
         }
       ],
       "maps": [
@@ -11724,7 +12590,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Pinguicula Brutal"
+          "target": "Pinguicula Brutal",
+          "element": "Veneno",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/spl_fild01"
         }
       ],
       "maps": [
@@ -11760,7 +12629,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Centopéia Ágil"
+          "target": "Centopéia Ágil",
+          "element": "Veneno",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/dic_fild01/"
         }
       ],
       "maps": [
@@ -11796,7 +12668,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Dolomedes Alfa"
+          "target": "Dolomedes Alfa",
+          "element": "Água",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/mapa/dic_fild02/"
         }
       ],
       "maps": [
@@ -11832,7 +12707,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Scaraba Galhado Fugaz"
+          "target": "Scaraba Galhado Fugaz",
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/mapa/dic_dun02/"
         }
       ],
       "maps": [
@@ -11868,7 +12746,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Plagiador Alfa"
+          "target": "Plagiador Alfa",
+          "element": "Neutro",
+          "elementLevel": 1,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/bif_fild01"
         }
       ],
       "maps": [
@@ -11904,7 +12785,10 @@
         {
           "action": "caçar",
           "count": null,
-          "target": "Pequeno Fatum Feroz"
+          "target": "Pequeno Fatum Feroz",
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://ragnaplace.com/pt/ro/latam/map/bif_fild02"
         }
       ],
       "maps": [
@@ -12999,5 +13883,1266 @@
       "Novas missões a cada 10 níveis do 130 ao 190 (30/09/2026)"
     ],
     "note": "Fontes oficiais de manutenção não publicam uma tabela completa de cada objetivo. O guia diferencia dados de referência e rotas sugeridas."
+  },
+  "mapAdjacency": {
+    "abbey01": [
+      "abbey02",
+      "nameless_n"
+    ],
+    "abbey02": [
+      "abbey01"
+    ],
+    "abyss_01": [
+      "abyss_02",
+      "hu_fild05"
+    ],
+    "abyss_02": [
+      "abyss_01",
+      "abyss_03"
+    ],
+    "abyss_03": [
+      "abyss_02"
+    ],
+    "alberta": [
+      "gon_fild01"
+    ],
+    "aldebaran": [
+      "yuno_fild01"
+    ],
+    "ama_dun01": [
+      "ama_dun02",
+      "ama_in02"
+    ],
+    "ama_dun02": [
+      "ama_dun01",
+      "ama_dun03"
+    ],
+    "ama_dun03": [
+      "ama_dun02"
+    ],
+    "ama_fild01": [
+      "ama_in01",
+      "amatsu"
+    ],
+    "ama_in01": [
+      "ama_fild01"
+    ],
+    "ama_in02": [
+      "ama_dun01"
+    ],
+    "amatsu": [
+      "ama_fild01"
+    ],
+    "ayo_dun01": [
+      "ayo_dun02"
+    ],
+    "ayo_dun02": [
+      "ayo_dun01"
+    ],
+    "ayo_fild01": [
+      "ayo_fild02",
+      "ayothaya"
+    ],
+    "ayo_fild02": [
+      "ayo_fild01"
+    ],
+    "ayothaya": [
+      "ayo_fild01"
+    ],
+    "ba_2whs01": [
+      "ba_2whs02",
+      "ba_maison"
+    ],
+    "ba_2whs02": [
+      "ba_2whs01"
+    ],
+    "ba_bath": [
+      "ba_in01"
+    ],
+    "ba_in01": [
+      "ba_bath"
+    ],
+    "ba_maison": [
+      "ba_2whs01",
+      "ba_pw03"
+    ],
+    "ba_pw03": [
+      "ba_maison"
+    ],
+    "bif_fild01": [
+      "dali",
+      "splendide"
+    ],
+    "bif_fild02": [
+      "ecl_fild01",
+      "mora",
+      "spl_fild02"
+    ],
+    "brasilis": [
+      "moc_para01"
+    ],
+    "comodo": [
+      "moc_para01"
+    ],
+    "dali": [
+      "bif_fild01",
+      "dic_fild02"
+    ],
+    "dali02": [
+      "moro_vol"
+    ],
+    "dewata": [
+      "moc_para01"
+    ],
+    "dic_dun01": [
+      "dic_dun02",
+      "dic_fild01"
+    ],
+    "dic_dun02": [
+      "dic_dun01"
+    ],
+    "dic_fild01": [
+      "dic_dun01",
+      "dic_fild02",
+      "dicastes01",
+      "man_fild02",
+      "mid_camp"
+    ],
+    "dic_fild02": [
+      "dali",
+      "dic_fild01"
+    ],
+    "dicastes01": [
+      "dic_fild01"
+    ],
+    "ecl_fild01": [
+      "bif_fild02",
+      "ecl_tdun01",
+      "ecl_tdun04",
+      "eclage"
+    ],
+    "ecl_in01": [
+      "moro_vol"
+    ],
+    "ecl_tdun01": [
+      "ecl_fild01",
+      "ecl_tdun02"
+    ],
+    "ecl_tdun02": [
+      "ecl_tdun01",
+      "ecl_tdun03"
+    ],
+    "ecl_tdun03": [
+      "ecl_tdun02"
+    ],
+    "ecl_tdun04": [
+      "ecl_fild01"
+    ],
+    "eclage": [
+      "ecl_fild01"
+    ],
+    "einbroch": [
+      "moc_para01"
+    ],
+    "gef_fild02": [
+      "gef_fild03",
+      "prt_fild07",
+      "prt_fild10"
+    ],
+    "gef_fild03": [
+      "gef_fild02"
+    ],
+    "gefenia01": [
+      "gefenia02"
+    ],
+    "gefenia02": [
+      "gefenia01",
+      "gefenia03"
+    ],
+    "gefenia03": [
+      "gefenia02",
+      "gefenia04"
+    ],
+    "gefenia04": [
+      "gefenia03"
+    ],
+    "geffen": [
+      "gefenia02",
+      "gefenia03",
+      "moc_para01"
+    ],
+    "gl_cas01": [
+      "gl_cas02",
+      "gl_prison",
+      "glast_01"
+    ],
+    "gl_cas02": [
+      "gl_cas01",
+      "glast_01"
+    ],
+    "gl_dun01": [
+      "gl_dun02",
+      "gl_sew04"
+    ],
+    "gl_dun02": [
+      "gl_dun01"
+    ],
+    "gl_knt01": [
+      "gl_knt02",
+      "gl_sew02",
+      "glast_01"
+    ],
+    "gl_knt02": [
+      "gl_knt01",
+      "job3_rune01"
+    ],
+    "gl_prison": [
+      "gl_cas01"
+    ],
+    "gl_sew02": [
+      "gl_knt01",
+      "gl_sew03"
+    ],
+    "gl_sew03": [
+      "gl_sew02",
+      "gl_sew04"
+    ],
+    "gl_sew04": [
+      "gl_dun01",
+      "gl_sew03"
+    ],
+    "glast_01": [
+      "gl_cas01",
+      "gl_cas02",
+      "gl_knt01"
+    ],
+    "gon_fild01": [
+      "alberta",
+      "gonryun"
+    ],
+    "gonryun": [
+      "gon_fild01",
+      "moc_para01"
+    ],
+    "gw_fild01": [
+      "gw_fild02",
+      "oz_dun01",
+      "wolfvill"
+    ],
+    "gw_fild02": [
+      "gw_fild01"
+    ],
+    "hu_fild04": [
+      "hu_fild05"
+    ],
+    "hu_fild05": [
+      "abyss_01",
+      "hu_fild04",
+      "hu_fild06"
+    ],
+    "hu_fild06": [
+      "hu_fild05"
+    ],
+    "hugel": [
+      "moc_para01"
+    ],
+    "ice_d03_i": [
+      "ice_dun02"
+    ],
+    "ice_dun01": [
+      "ice_dun02"
+    ],
+    "ice_dun02": [
+      "ice_d03_i",
+      "ice_dun01",
+      "ice_dun03"
+    ],
+    "ice_dun03": [
+      "ice_dun02",
+      "ice_dun04"
+    ],
+    "ice_dun04": [
+      "ice_dun03"
+    ],
+    "in_sphinx1": [
+      "in_sphinx2"
+    ],
+    "in_sphinx2": [
+      "in_sphinx1",
+      "in_sphinx3"
+    ],
+    "in_sphinx3": [
+      "in_sphinx2"
+    ],
+    "izlude": [
+      "moc_para01"
+    ],
+    "jupe_cave": [
+      "juperos_01"
+    ],
+    "juperos_01": [
+      "jupe_cave",
+      "ver_eju"
+    ],
+    "juperos_02": [
+      "juperos_01"
+    ],
+    "lasa_dun01": [
+      "lasa_dun02"
+    ],
+    "lasa_dun02": [
+      "lasa_dun01",
+      "lasa_dun03"
+    ],
+    "lasa_dun03": [
+      "lasa_dun02"
+    ],
+    "lhz_dun01": [
+      "lhz_dun02"
+    ],
+    "lhz_dun02": [
+      "lhz_dun01",
+      "lhz_dun03"
+    ],
+    "lhz_dun03": [
+      "lhz_dun02",
+      "lhz_dun04",
+      "que_lhz"
+    ],
+    "lhz_dun04": [
+      "lhz_dun03"
+    ],
+    "lhz_fild01": [
+      "ra_fild06"
+    ],
+    "lighthalzen": [
+      "moc_para01"
+    ],
+    "louyang": [
+      "moc_para01"
+    ],
+    "mag_dun01": [
+      "mag_dun02",
+      "mag_dun02a",
+      "mag_dun02b",
+      "yuno_fild03"
+    ],
+    "mag_dun02": [
+      "mag_dun01"
+    ],
+    "mag_dun02a": [
+      "mag_dun01"
+    ],
+    "mag_dun02b": [
+      "mag_dun01"
+    ],
+    "malaya": [
+      "moc_para01"
+    ],
+    "man_fild01": [
+      "man_fild02",
+      "man_fild03",
+      "mid_camp"
+    ],
+    "man_fild02": [
+      "dic_fild01",
+      "man_fild01",
+      "spl_fild02"
+    ],
+    "man_fild03": [
+      "man_fild01"
+    ],
+    "mid_camp": [
+      "man_fild01",
+      "spl_fild02"
+    ],
+    "moc_fild01": [
+      "prt_fild09"
+    ],
+    "moc_fild04": [
+      "prt_fild09"
+    ],
+    "moc_para01": [
+      "aldebaran",
+      "moc_para0a",
+      "moc_para0b",
+      "moc_para0c",
+      "paramk"
+    ],
+    "moc_para0a": [
+      "moc_para01"
+    ],
+    "moc_para0b": [
+      "moc_para01"
+    ],
+    "moc_para0c": [
+      "moc_para01"
+    ],
+    "moc_ruins": [
+      "moc_para01"
+    ],
+    "mora": [
+      "bif_fild02"
+    ],
+    "moro_cav": [
+      "moro_vol"
+    ],
+    "moro_vol": [
+      "dali02",
+      "moro_cav"
+    ],
+    "morocc": [
+      "moc_para01"
+    ],
+    "moscovia": [
+      "moc_para01"
+    ],
+    "nameless_n": [
+      "abbey01"
+    ],
+    "odin_tem01": [
+      "odin_tem02"
+    ],
+    "odin_tem02": [
+      "odin_tem01",
+      "odin_tem03"
+    ],
+    "odin_tem03": [
+      "odin_tem02"
+    ],
+    "oz_dun01": [
+      "gw_fild01",
+      "oz_dun02",
+      "ra_fild10"
+    ],
+    "oz_dun02": [
+      "oz_dun01"
+    ],
+    "paramk": [
+      "moc_para01"
+    ],
+    "payon": [
+      "moc_para01"
+    ],
+    "prontera": [
+      "moc_para01"
+    ],
+    "prt_fild02": [
+      "prt_fild03"
+    ],
+    "prt_fild03": [
+      "prt_fild02",
+      "prt_monk"
+    ],
+    "prt_fild07": [
+      "gef_fild02",
+      "prt_fild09"
+    ],
+    "prt_fild09": [
+      "moc_fild01",
+      "moc_fild20",
+      "morocc",
+      "prt_fild07",
+      "prt_fild10"
+    ],
+    "prt_fild10": [
+      "gef_fild02",
+      "prt_fild09"
+    ],
+    "prt_lib_q": [
+      "prt_q"
+    ],
+    "prt_mk": [
+      "moc_para01"
+    ],
+    "prt_monk": [
+      "prt_fild03"
+    ],
+    "prt_pri00": [
+      "prt_prison"
+    ],
+    "prt_prison": [
+      "prt_pri00"
+    ],
+    "prt_q": [
+      "prt_lib_q"
+    ],
+    "ra_fild04": [
+      "ra_fild05"
+    ],
+    "ra_fild05": [
+      "ra_fild04",
+      "ra_fild06"
+    ],
+    "ra_fild06": [
+      "lhz_fild01",
+      "ra_fild05"
+    ],
+    "ra_fild10": [
+      "oz_dun01",
+      "ra_fild11"
+    ],
+    "ra_fild11": [
+      "ra_fild10",
+      "rachel",
+      "ve_fild01"
+    ],
+    "ra_san01": [
+      "ra_san02",
+      "ra_san03",
+      "ra_san04"
+    ],
+    "ra_san02": [
+      "ra_san01",
+      "ra_san03",
+      "ra_san04",
+      "ra_san05"
+    ],
+    "ra_san03": [
+      "ra_san01",
+      "ra_san02",
+      "ra_san04",
+      "ra_san05"
+    ],
+    "ra_san04": [
+      "ra_san01",
+      "ra_san02",
+      "ra_san03",
+      "ra_san05"
+    ],
+    "rachel": [
+      "moc_para01",
+      "ra_fild11"
+    ],
+    "spl_fild01": [
+      "nyd_dun01",
+      "spl_fild02"
+    ],
+    "spl_fild02": [
+      "bif_fild02",
+      "izlude",
+      "man_fild02",
+      "mid_camp",
+      "spl_fild01",
+      "spl_fild03",
+      "splendide"
+    ],
+    "spl_fild03": [
+      "spl_fild02"
+    ],
+    "splendide": [
+      "bif_fild01",
+      "spl_fild02"
+    ],
+    "tha_t01": [
+      "tha_t02",
+      "tha_t04"
+    ],
+    "tha_t02": [
+      "tha_t01",
+      "tha_t03"
+    ],
+    "tha_t03": [
+      "tha_t02",
+      "tha_t04"
+    ],
+    "tha_t04": [
+      "tha_t03",
+      "tha_t05"
+    ],
+    "tha_t05": [
+      "tha_t04"
+    ],
+    "umbala": [
+      "moc_para01"
+    ],
+    "un_bk_q": [
+      "un_bunker"
+    ],
+    "un_bunker": [
+      "verus01"
+    ],
+    "un_myst": [
+      "un_bunker"
+    ],
+    "veins": [
+      "moc_para01"
+    ],
+    "ver_eju": [
+      "juperos_01"
+    ],
+    "verus01": [
+      "un_bunker",
+      "verus03"
+    ],
+    "verus02": [
+      "verus03"
+    ],
+    "verus03": [
+      "verus01",
+      "verus02",
+      "verus04"
+    ],
+    "verus04": [
+      "verus03"
+    ],
+    "wolfvill": [
+      "gw_fild01"
+    ],
+    "yuno": [
+      "moc_para01"
+    ],
+    "yuno_fild01": [
+      "aldebaran",
+      "yuno_fild09",
+      "yuno_fild12"
+    ],
+    "yuno_fild03": [
+      "mag_dun01"
+    ],
+    "yuno_fild09": [
+      "yuno_fild01"
+    ],
+    "yuno_fild12": [
+      "yuno_fild01"
+    ]
+  },
+  "mapAdjacencySources": {
+    "abbey01": {
+      "abbey02": "https://ragnaplace.com/pt/ro/latam/map/abbey01",
+      "nameless_n": "https://ragnaplace.com/pt/ro/latam/map/abbey01"
+    },
+    "abbey02": {
+      "abbey01": "https://ragnaplace.com/pt/ro/latam/map/abbey01"
+    },
+    "abyss_01": {
+      "abyss_02": "https://ragnaplace.com/pt/ro/latam/map/abyss_02",
+      "hu_fild05": "https://ragnaplace.com/pt/ro/latam/map/abyss_01"
+    },
+    "abyss_02": {
+      "abyss_01": "https://ragnaplace.com/pt/ro/latam/map/abyss_02",
+      "abyss_03": "https://ragnaplace.com/pt/ro/latam/map/abyss_02"
+    },
+    "abyss_03": {
+      "abyss_02": "https://ragnaplace.com/pt/ro/latam/map/abyss_02"
+    },
+    "alberta": {
+      "gon_fild01": "https://ragnaplace.com/pt/ro/latam/map/gon_fild01"
+    },
+    "aldebaran": {
+      "yuno_fild01": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01"
+    },
+    "ama_dun01": {
+      "ama_dun02": "https://ragnaplace.com/pt/ro/latam/map/ama_dun02",
+      "ama_in02": "https://ragnaplace.com/pt/ro/latam/map/ama_dun01"
+    },
+    "ama_dun02": {
+      "ama_dun01": "https://ragnaplace.com/pt/ro/latam/map/ama_dun02",
+      "ama_dun03": "https://ragnaplace.com/pt/ro/latam/map/ama_dun02"
+    },
+    "ama_dun03": {
+      "ama_dun02": "https://ragnaplace.com/pt/ro/latam/map/ama_dun02"
+    },
+    "ama_fild01": {
+      "ama_in01": "https://ragnaplace.com/pt/ro/latam/map/ama_fild01",
+      "amatsu": "https://ragnaplace.com/pt/ro/latam/map/ama_fild01"
+    },
+    "ama_in01": {
+      "ama_fild01": "https://ragnaplace.com/pt/ro/latam/map/ama_fild01"
+    },
+    "ama_in02": {
+      "ama_dun01": "https://ragnaplace.com/pt/ro/latam/map/ama_dun01"
+    },
+    "amatsu": {
+      "ama_fild01": "https://ragnaplace.com/pt/ro/latam/map/ama_fild01"
+    },
+    "ayo_dun01": {
+      "ayo_dun02": "https://ragnaplace.com/pt/ro/latam/map/ayo_dun02"
+    },
+    "ayo_dun02": {
+      "ayo_dun01": "https://ragnaplace.com/pt/ro/latam/map/ayo_dun02"
+    },
+    "ayo_fild01": {
+      "ayo_fild02": "https://ragnaplace.com/pt/ro/latam/map/ayo_fild01",
+      "ayothaya": "https://ragnaplace.com/pt/ro/latam/map/ayo_fild01"
+    },
+    "ayo_fild02": {
+      "ayo_fild01": "https://ragnaplace.com/pt/ro/latam/map/ayo_fild01"
+    },
+    "ayothaya": {
+      "ayo_fild01": "https://ragnaplace.com/pt/ro/latam/map/ayo_fild01"
+    },
+    "ba_2whs01": {
+      "ba_2whs02": "https://ragnaplace.com/pt/ro/latam/map/ba_2whs02",
+      "ba_maison": "https://ragnaplace.com/pt/ro/latam/map/ba_2whs01"
+    },
+    "ba_2whs02": {
+      "ba_2whs01": "https://ragnaplace.com/pt/ro/latam/map/ba_2whs02"
+    },
+    "ba_bath": {
+      "ba_in01": "https://ragnaplace.com/pt/ro/latam/map/ba_bath"
+    },
+    "ba_in01": {
+      "ba_bath": "https://ragnaplace.com/pt/ro/latam/map/ba_bath"
+    },
+    "ba_maison": {
+      "ba_2whs01": "https://ragnaplace.com/pt/ro/latam/map/ba_2whs01",
+      "ba_pw03": "https://ragnaplace.com/pt/ro/latam/map/ba_pw03"
+    },
+    "ba_pw03": {
+      "ba_maison": "https://ragnaplace.com/pt/ro/latam/map/ba_pw03"
+    },
+    "bif_fild01": {
+      "dali": "https://ragnaplace.com/pt/ro/latam/map/bif_fild01",
+      "splendide": "https://ragnaplace.com/pt/ro/latam/map/bif_fild01"
+    },
+    "bif_fild02": {
+      "ecl_fild01": "https://ragnaplace.com/pt/ro/latam/map/ecl_fild01",
+      "mora": "https://ragnaplace.com/pt/ro/latam/map/bif_fild02",
+      "spl_fild02": "https://ragnaplace.com/pt/ro/latam/map/spl_fild02"
+    },
+    "brasilis": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "comodo": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "dali": {
+      "bif_fild01": "https://ragnaplace.com/pt/ro/latam/map/bif_fild01",
+      "dic_fild02": "https://ragnaplace.com/pt/ro/latam/map/dic_fild02"
+    },
+    "dali02": {
+      "moro_vol": "https://ragnaplace.com/pt/ro/latam/map/moro_vol"
+    },
+    "dewata": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "dic_dun01": {
+      "dic_dun02": "https://ragnaplace.com/pt/ro/latam/map/dic_dun02",
+      "dic_fild01": "https://ragnaplace.com/pt/ro/latam/map/dic_fild01"
+    },
+    "dic_dun02": {
+      "dic_dun01": "https://ragnaplace.com/pt/ro/latam/map/dic_dun02"
+    },
+    "dic_fild01": {
+      "dic_dun01": "https://ragnaplace.com/pt/ro/latam/map/dic_fild01",
+      "dic_fild02": "https://ragnaplace.com/pt/ro/latam/map/dic_fild02",
+      "dicastes01": "https://ragnaplace.com/pt/ro/latam/map/dic_fild01",
+      "man_fild02": "https://ragnaplace.com/pt/ro/latam/map/dic_fild01",
+      "mid_camp": "https://ragnaplace.com/pt/ro/latam/map/dic_fild01"
+    },
+    "dic_fild02": {
+      "dali": "https://ragnaplace.com/pt/ro/latam/map/dic_fild02",
+      "dic_fild01": "https://ragnaplace.com/pt/ro/latam/map/dic_fild02"
+    },
+    "dicastes01": {
+      "dic_fild01": "https://ragnaplace.com/pt/ro/latam/map/dic_fild01"
+    },
+    "ecl_fild01": {
+      "bif_fild02": "https://ragnaplace.com/pt/ro/latam/map/ecl_fild01",
+      "ecl_tdun01": "https://ragnaplace.com/pt/ro/latam/map/ecl_fild01",
+      "ecl_tdun04": "https://ragnaplace.com/pt/ro/latam/map/ecl_fild01",
+      "eclage": "https://ragnaplace.com/pt/ro/latam/map/ecl_fild01"
+    },
+    "ecl_in01": {
+      "moro_vol": "https://ragnaplace.com/pt/ro/latam/map/moro_vol"
+    },
+    "ecl_tdun01": {
+      "ecl_fild01": "https://ragnaplace.com/pt/ro/latam/map/ecl_fild01",
+      "ecl_tdun02": "https://ragnaplace.com/pt/ro/latam/map/ecl_tdun02"
+    },
+    "ecl_tdun02": {
+      "ecl_tdun01": "https://ragnaplace.com/pt/ro/latam/map/ecl_tdun02",
+      "ecl_tdun03": "https://ragnaplace.com/pt/ro/latam/map/ecl_tdun02"
+    },
+    "ecl_tdun03": {
+      "ecl_tdun02": "https://ragnaplace.com/pt/ro/latam/map/ecl_tdun02"
+    },
+    "ecl_tdun04": {
+      "ecl_fild01": "https://ragnaplace.com/pt/ro/latam/map/ecl_fild01"
+    },
+    "eclage": {
+      "ecl_fild01": "https://ragnaplace.com/pt/ro/latam/map/ecl_fild01"
+    },
+    "einbroch": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "gef_fild02": {
+      "gef_fild03": "https://ragnaplace.com/pt/ro/latam/map/gef_fild02",
+      "prt_fild07": "https://ragnaplace.com/pt/ro/latam/map/gef_fild02",
+      "prt_fild10": "https://ragnaplace.com/pt/ro/latam/map/gef_fild02"
+    },
+    "gef_fild03": {
+      "gef_fild02": "https://ragnaplace.com/pt/ro/latam/map/gef_fild02"
+    },
+    "gefenia01": {
+      "gefenia02": "https://ragnaplace.com/pt/ro/latam/map/gefenia02"
+    },
+    "gefenia02": {
+      "gefenia01": "https://ragnaplace.com/pt/ro/latam/map/gefenia02",
+      "gefenia03": "https://ragnaplace.com/pt/ro/latam/map/gefenia03"
+    },
+    "gefenia03": {
+      "gefenia02": "https://ragnaplace.com/pt/ro/latam/map/gefenia03",
+      "gefenia04": "https://ragnaplace.com/pt/ro/latam/map/gefenia03"
+    },
+    "gefenia04": {
+      "gefenia03": "https://ragnaplace.com/pt/ro/latam/map/gefenia03"
+    },
+    "geffen": {
+      "gefenia02": "https://ragnaplace.com/pt/ro/latam/map/gefenia02",
+      "gefenia03": "https://ragnaplace.com/pt/ro/latam/map/gefenia03",
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "gl_cas01": {
+      "gl_cas02": "https://ragnaplace.com/pt/ro/latam/map/gl_cas02",
+      "gl_prison": "https://ragnaplace.com/pt/ro/latam/map/gl_cas01",
+      "glast_01": "https://ragnaplace.com/pt/ro/latam/map/gl_cas01"
+    },
+    "gl_cas02": {
+      "gl_cas01": "https://ragnaplace.com/pt/ro/latam/map/gl_cas02",
+      "glast_01": "https://ragnaplace.com/pt/ro/latam/map/gl_cas02"
+    },
+    "gl_dun01": {
+      "gl_dun02": "https://ragnaplace.com/pt/ro/latam/map/gl_dun02",
+      "gl_sew04": "https://ragnaplace.com/pt/ro/latam/map/gl_sew04"
+    },
+    "gl_dun02": {
+      "gl_dun01": "https://ragnaplace.com/pt/ro/latam/map/gl_dun02"
+    },
+    "gl_knt01": {
+      "gl_knt02": "https://ragnaplace.com/pt/ro/latam/map/gl_knt01",
+      "gl_sew02": "https://ragnaplace.com/pt/ro/latam/map/gl_knt01",
+      "glast_01": "https://ragnaplace.com/pt/ro/latam/map/gl_knt01"
+    },
+    "gl_knt02": {
+      "gl_knt01": "https://ragnaplace.com/pt/ro/latam/map/gl_knt01",
+      "job3_rune01": "https://ragnaplace.com/pt/ro/latam/map/gl_knt02"
+    },
+    "gl_prison": {
+      "gl_cas01": "https://ragnaplace.com/pt/ro/latam/map/gl_cas01"
+    },
+    "gl_sew02": {
+      "gl_knt01": "https://ragnaplace.com/pt/ro/latam/map/gl_knt01",
+      "gl_sew03": "https://ragnaplace.com/pt/ro/latam/map/gl_sew03"
+    },
+    "gl_sew03": {
+      "gl_sew02": "https://ragnaplace.com/pt/ro/latam/map/gl_sew03",
+      "gl_sew04": "https://ragnaplace.com/pt/ro/latam/map/gl_sew03"
+    },
+    "gl_sew04": {
+      "gl_dun01": "https://ragnaplace.com/pt/ro/latam/map/gl_sew04",
+      "gl_sew03": "https://ragnaplace.com/pt/ro/latam/map/gl_sew03"
+    },
+    "glast_01": {
+      "gl_cas01": "https://ragnaplace.com/pt/ro/latam/map/gl_cas01",
+      "gl_cas02": "https://ragnaplace.com/pt/ro/latam/map/gl_cas02",
+      "gl_knt01": "https://ragnaplace.com/pt/ro/latam/map/gl_knt01"
+    },
+    "gon_fild01": {
+      "alberta": "https://ragnaplace.com/pt/ro/latam/map/gon_fild01",
+      "gonryun": "https://ragnaplace.com/pt/ro/latam/map/gon_fild01"
+    },
+    "gonryun": {
+      "gon_fild01": "https://ragnaplace.com/pt/ro/latam/map/gon_fild01",
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "gw_fild01": {
+      "gw_fild02": "https://ragnaplace.com/pt/ro/latam/map/gw_fild02",
+      "oz_dun01": "https://ragnaplace.com/pt/ro/latam/map/gw_fild01",
+      "wolfvill": "https://ragnaplace.com/pt/ro/latam/map/gw_fild01"
+    },
+    "gw_fild02": {
+      "gw_fild01": "https://ragnaplace.com/pt/ro/latam/map/gw_fild02"
+    },
+    "hu_fild04": {
+      "hu_fild05": "https://ragnaplace.com/pt/ro/latam/map/hu_fild05"
+    },
+    "hu_fild05": {
+      "abyss_01": "https://ragnaplace.com/pt/ro/latam/map/abyss_01",
+      "hu_fild04": "https://ragnaplace.com/pt/ro/latam/map/hu_fild05",
+      "hu_fild06": "https://ragnaplace.com/pt/ro/latam/map/hu_fild05"
+    },
+    "hu_fild06": {
+      "hu_fild05": "https://ragnaplace.com/pt/ro/latam/map/hu_fild05"
+    },
+    "hugel": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "ice_d03_i": {
+      "ice_dun02": "https://ragnaplace.com/pt/ro/latam/map/ice_dun02"
+    },
+    "ice_dun01": {
+      "ice_dun02": "https://ragnaplace.com/pt/ro/latam/map/ice_dun02"
+    },
+    "ice_dun02": {
+      "ice_d03_i": "https://ragnaplace.com/pt/ro/latam/map/ice_dun02",
+      "ice_dun01": "https://ragnaplace.com/pt/ro/latam/map/ice_dun02",
+      "ice_dun03": "https://ragnaplace.com/pt/ro/latam/map/ice_dun03"
+    },
+    "ice_dun03": {
+      "ice_dun02": "https://ragnaplace.com/pt/ro/latam/map/ice_dun03",
+      "ice_dun04": "https://ragnaplace.com/pt/ro/latam/map/ice_dun03"
+    },
+    "ice_dun04": {
+      "ice_dun03": "https://ragnaplace.com/pt/ro/latam/map/ice_dun03"
+    },
+    "in_sphinx1": {
+      "in_sphinx2": "https://ragnaplace.com/pt/ro/latam/map/in_sphinx2"
+    },
+    "in_sphinx2": {
+      "in_sphinx1": "https://ragnaplace.com/pt/ro/latam/map/in_sphinx2",
+      "in_sphinx3": "https://ragnaplace.com/pt/ro/latam/map/in_sphinx2"
+    },
+    "in_sphinx3": {
+      "in_sphinx2": "https://ragnaplace.com/pt/ro/latam/map/in_sphinx2"
+    },
+    "izlude": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "jupe_cave": {
+      "juperos_01": "https://ragnaplace.com/pt/ro/latam/map/juperos_01"
+    },
+    "juperos_01": {
+      "jupe_cave": "https://ragnaplace.com/pt/ro/latam/map/juperos_01",
+      "ver_eju": "https://ragnaplace.com/pt/ro/latam/map/juperos_01"
+    },
+    "juperos_02": {
+      "juperos_01": "https://ragnaplace.com/pt/ro/latam/map/juperos_01"
+    },
+    "lasa_dun01": {
+      "lasa_dun02": "https://ragnaplace.com/pt/ro/latam/map/lasa_dun02"
+    },
+    "lasa_dun02": {
+      "lasa_dun01": "https://ragnaplace.com/pt/ro/latam/map/lasa_dun02",
+      "lasa_dun03": "https://ragnaplace.com/pt/ro/latam/map/lasa_dun02"
+    },
+    "lasa_dun03": {
+      "lasa_dun02": "https://ragnaplace.com/pt/ro/latam/map/lasa_dun02"
+    },
+    "lhz_dun01": {
+      "lhz_dun02": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun02"
+    },
+    "lhz_dun02": {
+      "lhz_dun01": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun02",
+      "lhz_dun03": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun03"
+    },
+    "lhz_dun03": {
+      "lhz_dun02": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun03",
+      "lhz_dun04": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun03",
+      "que_lhz": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun03"
+    },
+    "lhz_dun04": {
+      "lhz_dun03": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun03"
+    },
+    "lhz_fild01": {
+      "ra_fild06": "https://ragnaplace.com/pt/ro/latam/map/ra_fild06"
+    },
+    "lighthalzen": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "louyang": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "mag_dun01": {
+      "mag_dun02": "https://ragnaplace.com/pt/ro/latam/map/mag_dun01",
+      "mag_dun02a": "https://ragnaplace.com/pt/ro/latam/map/mag_dun01",
+      "mag_dun02b": "https://ragnaplace.com/pt/ro/latam/map/mag_dun01",
+      "yuno_fild03": "https://ragnaplace.com/pt/ro/latam/map/mag_dun01"
+    },
+    "mag_dun02": {
+      "mag_dun01": "https://ragnaplace.com/pt/ro/latam/map/mag_dun01"
+    },
+    "mag_dun02a": {
+      "mag_dun01": "https://ragnaplace.com/pt/ro/latam/map/mag_dun01"
+    },
+    "mag_dun02b": {
+      "mag_dun01": "https://ragnaplace.com/pt/ro/latam/map/mag_dun01"
+    },
+    "malaya": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "man_fild01": {
+      "man_fild02": "https://ragnaplace.com/pt/ro/latam/map/man_fild01",
+      "man_fild03": "https://ragnaplace.com/pt/ro/latam/map/man_fild01",
+      "mid_camp": "https://ragnaplace.com/pt/ro/latam/map/man_fild01"
+    },
+    "man_fild02": {
+      "dic_fild01": "https://ragnaplace.com/pt/ro/latam/map/dic_fild01",
+      "man_fild01": "https://ragnaplace.com/pt/ro/latam/map/man_fild01",
+      "spl_fild02": "https://ragnaplace.com/pt/ro/latam/map/spl_fild02"
+    },
+    "man_fild03": {
+      "man_fild01": "https://ragnaplace.com/pt/ro/latam/map/man_fild01"
+    },
+    "mid_camp": {
+      "man_fild01": "https://ragnaplace.com/pt/ro/latam/map/man_fild01",
+      "spl_fild02": "https://ragnaplace.com/pt/ro/latam/map/spl_fild02"
+    },
+    "moc_fild01": {
+      "prt_fild09": "https://ragnaplace.com/pt/ro/latam/map/prt_fild09"
+    },
+    "moc_fild04": {
+      "prt_fild09": "https://ragnaplace.com/pt/ro/latam/map/prt_fild09"
+    },
+    "moc_para01": {
+      "aldebaran": "https://ragnaplace.com/pt/ro/latam/map/moc_para01",
+      "moc_para0a": "https://ragnaplace.com/pt/ro/latam/map/moc_para01",
+      "moc_para0b": "https://ragnaplace.com/pt/ro/latam/map/moc_para01",
+      "moc_para0c": "https://ragnaplace.com/pt/ro/latam/map/moc_para01",
+      "paramk": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "moc_para0a": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "moc_para0b": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "moc_para0c": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "moc_ruins": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "mora": {
+      "bif_fild02": "https://ragnaplace.com/pt/ro/latam/map/bif_fild02"
+    },
+    "moro_cav": {
+      "moro_vol": "https://ragnaplace.com/pt/ro/latam/map/moro_vol"
+    },
+    "moro_vol": {
+      "dali02": "https://ragnaplace.com/pt/ro/latam/map/moro_vol",
+      "moro_cav": "https://ragnaplace.com/pt/ro/latam/map/moro_vol"
+    },
+    "morocc": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "moscovia": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "nameless_n": {
+      "abbey01": "https://ragnaplace.com/pt/ro/latam/map/abbey01"
+    },
+    "odin_tem01": {
+      "odin_tem02": "https://ragnaplace.com/pt/ro/latam/map/odin_tem02"
+    },
+    "odin_tem02": {
+      "odin_tem01": "https://ragnaplace.com/pt/ro/latam/map/odin_tem02",
+      "odin_tem03": "https://ragnaplace.com/pt/ro/latam/map/odin_tem02"
+    },
+    "odin_tem03": {
+      "odin_tem02": "https://ragnaplace.com/pt/ro/latam/map/odin_tem02"
+    },
+    "oz_dun01": {
+      "gw_fild01": "https://ragnaplace.com/pt/ro/latam/map/gw_fild01",
+      "oz_dun02": "https://ragnaplace.com/pt/ro/latam/map/oz_dun01",
+      "ra_fild10": "https://ragnaplace.com/pt/ro/latam/map/oz_dun01"
+    },
+    "oz_dun02": {
+      "oz_dun01": "https://ragnaplace.com/pt/ro/latam/map/oz_dun01"
+    },
+    "paramk": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "payon": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "prontera": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "prt_fild02": {
+      "prt_fild03": "https://ragnaplace.com/pt/ro/latam/map/prt_fild03"
+    },
+    "prt_fild03": {
+      "prt_fild02": "https://ragnaplace.com/pt/ro/latam/map/prt_fild03",
+      "prt_monk": "https://ragnaplace.com/pt/ro/latam/map/prt_fild03"
+    },
+    "prt_fild07": {
+      "gef_fild02": "https://ragnaplace.com/pt/ro/latam/map/gef_fild02",
+      "prt_fild09": "https://ragnaplace.com/pt/ro/latam/map/prt_fild09"
+    },
+    "prt_fild09": {
+      "moc_fild01": "https://ragnaplace.com/pt/ro/latam/map/prt_fild09",
+      "moc_fild20": "https://ragnaplace.com/pt/ro/latam/map/prt_fild09",
+      "morocc": "https://ragnaplace.com/pt/ro/latam/map/prt_fild09",
+      "prt_fild07": "https://ragnaplace.com/pt/ro/latam/map/prt_fild09",
+      "prt_fild10": "https://ragnaplace.com/pt/ro/latam/map/prt_fild09"
+    },
+    "prt_fild10": {
+      "gef_fild02": "https://ragnaplace.com/pt/ro/latam/map/gef_fild02",
+      "prt_fild09": "https://ragnaplace.com/pt/ro/latam/map/prt_fild09"
+    },
+    "prt_lib_q": {
+      "prt_q": "https://ragnaplace.com/pt/ro/latam/map/prt_q"
+    },
+    "prt_mk": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "prt_monk": {
+      "prt_fild03": "https://ragnaplace.com/pt/ro/latam/map/prt_fild03"
+    },
+    "prt_pri00": {
+      "prt_prison": "https://ragnaplace.com/pt/ro/latam/map/prt_prison"
+    },
+    "prt_prison": {
+      "prt_pri00": "https://ragnaplace.com/pt/ro/latam/map/prt_prison"
+    },
+    "prt_q": {
+      "prt_lib_q": "https://ragnaplace.com/pt/ro/latam/map/prt_q"
+    },
+    "ra_fild04": {
+      "ra_fild05": "https://ragnaplace.com/pt/ro/latam/map/ra_fild05"
+    },
+    "ra_fild05": {
+      "ra_fild04": "https://ragnaplace.com/pt/ro/latam/map/ra_fild05",
+      "ra_fild06": "https://ragnaplace.com/pt/ro/latam/map/ra_fild05"
+    },
+    "ra_fild06": {
+      "lhz_fild01": "https://ragnaplace.com/pt/ro/latam/map/ra_fild06",
+      "ra_fild05": "https://ragnaplace.com/pt/ro/latam/map/ra_fild05"
+    },
+    "ra_fild10": {
+      "oz_dun01": "https://ragnaplace.com/pt/ro/latam/map/oz_dun01",
+      "ra_fild11": "https://ragnaplace.com/pt/ro/latam/map/ra_fild11"
+    },
+    "ra_fild11": {
+      "ra_fild10": "https://ragnaplace.com/pt/ro/latam/map/ra_fild11",
+      "rachel": "https://ragnaplace.com/pt/ro/latam/map/ra_fild11",
+      "ve_fild01": "https://ragnaplace.com/pt/ro/latam/map/ra_fild11"
+    },
+    "ra_san01": {
+      "ra_san02": "https://ragnaplace.com/pt/ro/latam/map/ra_san02",
+      "ra_san03": "https://ragnaplace.com/pt/ro/latam/map/ra_san03",
+      "ra_san04": "https://ragnaplace.com/pt/ro/latam/map/ra_san04"
+    },
+    "ra_san02": {
+      "ra_san01": "https://ragnaplace.com/pt/ro/latam/map/ra_san02",
+      "ra_san03": "https://ragnaplace.com/pt/ro/latam/map/ra_san03",
+      "ra_san04": "https://ragnaplace.com/pt/ro/latam/map/ra_san04",
+      "ra_san05": "https://ragnaplace.com/pt/ro/latam/map/ra_san02"
+    },
+    "ra_san03": {
+      "ra_san01": "https://ragnaplace.com/pt/ro/latam/map/ra_san03",
+      "ra_san02": "https://ragnaplace.com/pt/ro/latam/map/ra_san03",
+      "ra_san04": "https://ragnaplace.com/pt/ro/latam/map/ra_san04",
+      "ra_san05": "https://ragnaplace.com/pt/ro/latam/map/ra_san03"
+    },
+    "ra_san04": {
+      "ra_san01": "https://ragnaplace.com/pt/ro/latam/map/ra_san04",
+      "ra_san02": "https://ragnaplace.com/pt/ro/latam/map/ra_san04",
+      "ra_san03": "https://ragnaplace.com/pt/ro/latam/map/ra_san04",
+      "ra_san05": "https://ragnaplace.com/pt/ro/latam/map/ra_san04"
+    },
+    "rachel": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01",
+      "ra_fild11": "https://ragnaplace.com/pt/ro/latam/map/ra_fild11"
+    },
+    "spl_fild01": {
+      "nyd_dun01": "https://ragnaplace.com/pt/ro/latam/map/spl_fild01",
+      "spl_fild02": "https://ragnaplace.com/pt/ro/latam/map/spl_fild02"
+    },
+    "spl_fild02": {
+      "bif_fild02": "https://ragnaplace.com/pt/ro/latam/map/spl_fild02",
+      "izlude": "https://ragnaplace.com/pt/ro/latam/map/spl_fild02",
+      "man_fild02": "https://ragnaplace.com/pt/ro/latam/map/spl_fild02",
+      "mid_camp": "https://ragnaplace.com/pt/ro/latam/map/spl_fild02",
+      "spl_fild01": "https://ragnaplace.com/pt/ro/latam/map/spl_fild02",
+      "spl_fild03": "https://ragnaplace.com/pt/ro/latam/map/spl_fild02",
+      "splendide": "https://ragnaplace.com/pt/ro/latam/map/spl_fild02"
+    },
+    "spl_fild03": {
+      "spl_fild02": "https://ragnaplace.com/pt/ro/latam/map/spl_fild02"
+    },
+    "splendide": {
+      "bif_fild01": "https://ragnaplace.com/pt/ro/latam/map/bif_fild01",
+      "spl_fild02": "https://ragnaplace.com/pt/ro/latam/map/spl_fild02"
+    },
+    "tha_t01": {
+      "tha_t02": "https://ragnaplace.com/pt/ro/latam/map/tha_t02",
+      "tha_t04": "https://ragnaplace.com/pt/ro/latam/map/tha_t04"
+    },
+    "tha_t02": {
+      "tha_t01": "https://ragnaplace.com/pt/ro/latam/map/tha_t02",
+      "tha_t03": "https://ragnaplace.com/pt/ro/latam/map/tha_t02"
+    },
+    "tha_t03": {
+      "tha_t02": "https://ragnaplace.com/pt/ro/latam/map/tha_t02",
+      "tha_t04": "https://ragnaplace.com/pt/ro/latam/map/tha_t04"
+    },
+    "tha_t04": {
+      "tha_t03": "https://ragnaplace.com/pt/ro/latam/map/tha_t04",
+      "tha_t05": "https://ragnaplace.com/pt/ro/latam/map/tha_t04"
+    },
+    "tha_t05": {
+      "tha_t04": "https://ragnaplace.com/pt/ro/latam/map/tha_t04"
+    },
+    "umbala": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "un_bk_q": {
+      "un_bunker": "https://ragnaplace.com/pt/ro/latam/map/un_bunker"
+    },
+    "un_bunker": {
+      "verus01": "https://ragnaplace.com/pt/ro/latam/map/un_bunker"
+    },
+    "un_myst": {
+      "un_bunker": "https://ragnaplace.com/pt/ro/latam/map/un_bunker"
+    },
+    "veins": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "ver_eju": {
+      "juperos_01": "https://ragnaplace.com/pt/ro/latam/map/juperos_01"
+    },
+    "verus01": {
+      "un_bunker": "https://ragnaplace.com/pt/ro/latam/map/un_bunker",
+      "verus03": "https://ragnaplace.com/pt/ro/latam/map/verus03"
+    },
+    "verus02": {
+      "verus03": "https://ragnaplace.com/pt/ro/latam/map/verus03"
+    },
+    "verus03": {
+      "verus01": "https://ragnaplace.com/pt/ro/latam/map/verus03",
+      "verus02": "https://ragnaplace.com/pt/ro/latam/map/verus03",
+      "verus04": "https://ragnaplace.com/pt/ro/latam/map/verus03"
+    },
+    "verus04": {
+      "verus03": "https://ragnaplace.com/pt/ro/latam/map/verus03"
+    },
+    "wolfvill": {
+      "gw_fild01": "https://ragnaplace.com/pt/ro/latam/map/gw_fild01"
+    },
+    "yuno": {
+      "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
+    },
+    "yuno_fild01": {
+      "aldebaran": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01",
+      "yuno_fild09": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01",
+      "yuno_fild12": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01"
+    },
+    "yuno_fild03": {
+      "mag_dun01": "https://ragnaplace.com/pt/ro/latam/map/mag_dun01"
+    },
+    "yuno_fild09": {
+      "yuno_fild01": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01"
+    },
+    "yuno_fild12": {
+      "yuno_fild01": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01"
+    }
+  },
+  "routeDataAudit": {
+    "date": "2026-12-21",
+    "elementsVerified": 294,
+    "combatObjectives": 336,
+    "elementsUnresolved": 42,
+    "elementConflicts": 0,
+    "priorityObjectives": 107,
+    "priorityElementsVerified": 92,
+    "elementMapsRead": 164,
+    "portalSourceMaps": 65,
+    "portalNodes": 175,
+    "portalEdges": 283,
+    "questMapsInGraph": 86,
+    "note": "Correspondências por nome/alias explícito no mapa da missão, sem inferir a propriedade pelo nome. Maldito e Morto-vivo correspondem à mesma propriedade. Portais dirigidos com código de mapa explícito no diretório LATAM da RagnaPlace; cobertura parcial, sem garantia de acesso, tempo de caminhada ou conexão em tempo real."
   }
 }

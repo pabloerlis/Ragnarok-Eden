@@ -4,15 +4,15 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 ## Como usar
 
-- **Placas:** explore o Salão do Éden 3D, mova-se para os lados e toque na placa desejada; use o acesso rápido ou a busca global. As missões mantêm filtros de nível, região, mapa, acesso, estado e XP.
-- **Minha rota:** adicione missões, marque objetivos e entregas. O progresso permanece no dispositivo por personagem.
+- **Placas:** explore o Salão do Éden 3D, mova-se para os lados e toque na placa desejada; use o acesso rápido ou a busca global. Aceite em lote por placa, por nível em todas as placas ou por filtros; a elegibilidade indica nível mínimo atingido. Os filtros incluem nível, acesso, estado e elemento dos alvos.
+- **Minha rota:** planeje as missões aceitas por proximidade documentada/agrupamento, XP base/classe por etapa ou elementos. Copie a sequência de /navi, marque os objetivos e entregas. O progresso permanece no dispositivo por personagem.
 - **Acessos:** consulte requisitos documentados, NPCs e comandos de navegação copiáveis.
 - **Atualizar:** no Android, baixa do GitHub os arquivos da aplicação e do catálogo, valida SHA-256 e só ativa a versão depois da validação. Se a conexão falhar ou o pacote estiver inconsistente, preserva a versão anterior.
 - Sem conexão, o APK usa o pacote local instalado. O aplicativo-base (Java/WebView) só precisa recompilar se houver alteração da camada nativa, da segurança ou do protocolo de atualização.
 
 ## Estrutura
 
-- `web/index.html`, `web/styles.css`, `web/app.js`, `web/hall.js`: aplicação web sem dependências externas, com salão 3D original em WebGL. [Documentação do salão](docs/SALAO-3D.md).
+- `web/index.html`, `web/styles.css`, `web/app.js`, `web/hall.js`, `web/route-engine.js`: aplicação web sem dependências externas, com salão 3D original em WebGL. [Documentação do salão](docs/SALAO-3D.md).
 - `web/quests.json`: catálogo de 304 entradas (210 placas por nível, 74 caçadas especiais e 20 entregas).
 - `web/manifest.json`: arquivos, tamanho e hashes SHA-256 para atualização.
 - `android/`: projeto Gradle do aplicativo-base Android.
@@ -21,7 +21,7 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 ## Atualização sem novo APK
 
 1. Edite os arquivos em `web/`. Para dados, mantenha IDs de missão estáveis para preservar progresso; incremente a versão do catálogo quando pertinente.
-2. Execute `python3 scripts/manifest.py`, `python3 scripts/validate.py` e `node scripts/test-web.js`. Execute também a suíte de qualidade web em navegador antes de publicar.
+2. Execute `python3 scripts/manifest.py`, `python3 scripts/validate.py` e `node scripts/test-web.js`. Execute `node scripts/test-mission-flow.js` e `node scripts/test-route-engine.js`. Execute também a suíte de qualidade web em navegador antes de publicar.
 3. Publique o pacote validado em um único commit na branch `main`, incluindo o manifesto. Evite atualizar arquivos remotamente um por um: clientes podem encontrar uma combinação de versões e rejeitar a instalação.
 4. No APK, toque em **Atualizar**. O aplicativo valida e instala a nova versão em armazenamento privado, usando a mesma origem da WebView para preservar o progresso.
 
@@ -60,6 +60,9 @@ A primeira versão importa as faixas documentadas de 1 a 190+, inclui especiais 
 - [10/12/2026 — encerramento do bônus sazonal de EXP do Éden](https://ro.gnjoyamericas.com/pt/news/notice/466).
 
 As notas publicadas não enumeram todas as missões e contagens da interface do jogo. Elas são usadas junto com o catálogo comunitário e dados de monstros/mapas LATAM; divergências e rotas sem confirmação devem permanecer sinalizadas. Consulte o registro de revisão em `docs/`.
+
+### Planejador de expedição (v1.3)
+O app registra a aceitação **localmente**, sem automatizar comandos no jogo. O roteiro considera exclusivamente as missões em andamento, agrupadas por mapa(s) ou elementos conhecidos; as prontas permanecem no checklist de entrega. Não confunda agrupamento por região ou códigos de mapa com distância física. Conexões documentadas representam saltos conhecidos, não tempos de viagem ou uma rota ótima garantida. Mapas múltiplos exigem confirmação no jogo. Preferências elementais não excluem missões; propriedades não documentadas ficam sinalizadas.
 
 ### Limites do APK-base 1
 
