@@ -309,3 +309,65 @@ dialog label{font-size:13px;font-weight:600}
   .filter-extra .filter-footer{top:2px}
   .heading:has(+.profile-mobile) p{font-size:13px}
 }
+
+/* Playable, original guild hall — all scenery is rendered locally in WebGL. */
+.hall-heading{align-items:flex-start}
+.hall-shell{border:1px solid #5b513c;border-radius:15px;overflow:hidden;background:#18201b;margin-bottom:15px;box-shadow:0 12px 36px #0005}
+.hall-viewport{position:relative;height:clamp(340px,55vh,525px);overflow:hidden;isolation:isolate;background:#172019;touch-action:pan-y;cursor:grab}
+.hall-viewport.dragging{cursor:grabbing}
+.hall-viewport:focus-visible{outline:2px solid var(--gold-2);outline-offset:-4px}
+.hall-viewport canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.hall-viewport::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 75px 8px #0c120e66}
+.hall-plaques{position:absolute;inset:0;pointer-events:none;z-index:1}
+.hall-plaque{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:0;padding:3px 4px;pointer-events:auto;color:#ffe9bd;background:transparent!important;border:1px solid transparent!important;border-radius:6px;text-align:center;white-space:nowrap;cursor:pointer;text-shadow:0 2px 4px #1b100a;font-family:Georgia,"Times New Roman",serif;line-height:1.05;user-select:none;-webkit-user-select:none}
+.hall-plaque:focus-visible,.hall-plaque:hover{outline:2px solid #ffe1a0;outline-offset:-1px;background:#24170f38!important}
+.hall-plaque .plaque-caption{font:700 var(--plaque-small,13px)/1.15 system-ui,sans-serif;letter-spacing:.09em;color:#ffe4af}
+.hall-plaque strong{font-size:var(--plaque-title,28px);font-weight:700;letter-spacing:-.03em}
+.hall-plaque .plaque-count{font:600 var(--plaque-small,13px)/1.2 system-ui,sans-serif;color:#ffe4af;margin-top:4px}
+.hall-scene-label{position:absolute;z-index:2;top:12px;left:12px;display:flex;align-items:center;gap:8px;border:1px solid #7e806260;background:#121b14d9;border-radius:7px;padding:7px 10px;color:#f0e4c8;font-size:12px;font-weight:650;pointer-events:none}
+.scene-dot{width:7px;height:7px;border-radius:50%;background:#9cddaa;box-shadow:0 0 8px #73d88f}
+.hall-controls{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:12px;padding:11px;background:linear-gradient(90deg,#30291e,#222c23 50%,#30291e);border-top:1px solid #756044}
+.hall-move{height:51px;min-height:51px;display:grid;place-items:center;padding:0;background:#51402b;border-color:#b08c52;color:#ffdf9e;font-size:36px;font-weight:500;line-height:1}
+.hall-move:hover:not(:disabled){background:#685035;border-color:#e8ba71}
+.hall-move:disabled{opacity:.35}
+.hall-location{min-width:0;text-align:center}
+.hall-location strong{display:block;color:var(--gold-2);font-size:15px;line-height:1.25;overflow-wrap:anywhere}
+.hall-location small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
+.hall-fallback{padding:16px;color:var(--muted)}
+.hall-search{display:flex;gap:8px;margin-bottom:24px}
+.hall-search input{flex:1;min-width:0}
+.hall-search button{flex:none}
+.hall-shortcut-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+.hall-shortcut-heading h2{font-size:18px}
+.hall-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.hall-shortcut{min-width:0;min-height:64px;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:6px;padding:10px 12px;background:var(--surface);border:1px solid var(--line)}
+.hall-shortcut>span:first-child{min-width:0}
+.hall-shortcut strong{display:block;line-height:1.25;font-size:14px;overflow-wrap:anywhere}
+.hall-shortcut small{display:block;font-weight:400;font-size:12px;margin-top:4px}
+.hall-shortcut.recommended{border-color:#b18d52;background:linear-gradient(125deg,#3c3424,#222c23)}
+.hall-recommended{font-size:11px;white-space:nowrap;color:var(--gold-2)}
+.hall-chevron{font-size:23px;font-weight:400;color:var(--gold)}
+.board-top{margin-bottom:9px}
+.back-hall{display:inline-flex;align-items:center;gap:7px;padding:4px 9px 4px 0;background:transparent;color:var(--gold-2);border-color:transparent;font-size:22px;min-height:44px}
+.back-hall span{font-size:14px}
+.back-hall:hover:not(:disabled){border-color:transparent;text-decoration:underline}
+@media(max-width:1100px){.hall-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:800px){
+  .hall-heading{margin-bottom:10px}
+  .hall-heading h1{font-size:29px}
+  .hall-heading p{font-size:13px;line-height:1.35}
+  .hall-viewport{height:clamp(310px,47vh,435px)}
+  .hall-controls{grid-template-columns:49px minmax(0,1fr) 49px;gap:7px;padding:8px}
+  .hall-move{font-size:33px;min-height:46px;height:46px}
+  .hall-location strong{font-size:13px}.hall-location small{font-size:11px;line-height:1.15}
+  .hall-search{margin-bottom:17px}
+  .hall-search input{font-size:14px}
+  .hall-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  .hall-shortcut{padding:8px 9px;min-height:64px}
+  .hall-shortcut strong{font-size:13px}
+  .hall-recommended{font-size:10px}
+  .hall-shortcut-heading h2{font-size:17px}
+  .back-hall{min-height:40px}.board-top{margin-bottom:3px}
+  .board-heading{margin-bottom:8px}
+}
+@media(max-width:350px){.hall-recommended{white-space:normal;text-align:right}.hall-shortcut{padding-inline:7px}.hall-location small{font-size:10px}}

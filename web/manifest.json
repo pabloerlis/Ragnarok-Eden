@@ -1,27 +1,32 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.1.0",
+  "catalogVersion": "1.2.0",
   "files": [
     {
       "path": "app.js",
-      "size": 39552,
-      "sha256": "10a484518b74144b20f14bb33649d81fe5ab1ff6a8fa2e56148db4b92475631c"
+      "size": 44370,
+      "sha256": "753ba50acce99f9b0ced8e6241a4fe7704bfbe2b1e0cf592eea5d1a2163cf0fc"
+    },
+    {
+      "path": "hall.js",
+      "size": 13167,
+      "sha256": "b2b30b14e048f16dc0b10f5c52f86bcfefeee830a8acf70762b13114a80e2117"
     },
     {
       "path": "index.html",
-      "size": 4470,
-      "sha256": "00580e8731f58fb541080608942c87afe7558a691e4bb54100e4a649735d68ca"
+      "size": 4515,
+      "sha256": "b72085bb1eaa816eccff6d50393da93a5c18730b29aec74fa9ab99656f61c361"
     },
     {
       "path": "quests.json",
       "size": 401106,
-      "sha256": "63bd00a50a5d5c8d94c8293fcfd63b95ddffcd5f72af7c7a140b24ce11058cd8"
+      "sha256": "18d637de07e88261739d756f6fd0fdc31bd8998f7c4c9eacd53997be24633d9b"
     },
     {
       "path": "styles.css",
-      "size": 21737,
-      "sha256": "6dc37feb08859322283ef2c2420420972612c86ad67f396fc6d6c9e3331c0b53"
+      "size": 27043,
+      "sha256": "974c445eb98a76902b2fcdc5f32729623cc80f9ff27ac11c988f0e83523e031e"
     }
   ]
 }

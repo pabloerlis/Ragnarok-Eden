@@ -16,6 +16,13 @@ const quest = data.quests.find(q=>q.id===QUEST);
 assert.ok(quest && quest.objectives.length >= 2, 'Test fixture (multi-objective quest) must remain valid');
 const visible = (page, css) => page.locator(`${css}:visible`).first();
 const card = page => page.locator(`[data-quest="${QUEST}"]`);
+async function waitForHall(page) {
+  await page.waitForSelector('.hall-shell');
+}
+async function openHallBoard(page, board='100–110') {
+  await page.locator('.hall-grid [data-board="'+board+'"]').click();
+  await page.waitForSelector('[data-quest]');
+}
 async function waitForCatalog(page) {
   await page.waitForFunction(() => Boolean(document.querySelector('[data-quest]')));
 }
@@ -56,16 +63,54 @@ async function createContext(browser, viewport, mobile=false) {
   page.on('dialog', d=>d.accept());
   await ctx.setOffline(true);
   await page.goto(`${ORIGIN}/index.html`);
-  await waitForCatalog(page);
+  await waitForHall(page);
   return {ctx,page,pageErrors,blockedRequests};
 }
 async function testFlow(browser, viewport, name, mobile=false) {
   const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,viewport,mobile);
   try {
+    await noOverflow(page,`${name}: hall`);
+    assert.equal(await page.locator('.hall-grid [data-board]').count(),8);
+    await page.waitForSelector('.hall-plaque[data-board="100–110"]:visible');
+    await screenshot(page,`${name}-salao`);
+    assert.match(await page.locator('[data-hall-focus]').textContent(),/100–110/);
+    // Move sideways using the 3D controls; test projected plaque hit target.
+    await page.locator('[data-hall-move="1"]').click();
+    await page.waitForFunction(()=>document.querySelector('[data-hall-focus]').textContent.includes('120–140'));
+    await page.waitForTimeout(500);
+    await page.locator('.hall-viewport').focus();
+    await page.keyboard.press('ArrowLeft');
+    await page.waitForFunction(()=>document.querySelector('[data-hall-focus]').textContent.includes('100–110'));
+    await page.waitForTimeout(500);
+    // Drag the scene left, then move back to the board using the navigation control.
+    const scene=await page.locator('.hall-viewport').boundingBox();
+    if(mobile){
+      const cdp=await ctx.newCDPSession(page),y=scene.y+scene.height*.66;
+      const from=scene.x+scene.width*.74,to=scene.x+scene.width*.22;
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:from,y}]});
+      for(let i=1;i<=12;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:from+(to-from)*i/12,y}]});
+      await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
+      await cdp.detach();
+    }else{
+      await page.mouse.move(scene.x+scene.width*.74,scene.y+scene.height*.75);
+      await page.mouse.down();await page.mouse.move(scene.x+scene.width*.22,scene.y+scene.height*.75,{steps:12});await page.mouse.up();
+    }
+    await page.waitForFunction(()=>document.querySelector('[data-hall-focus]').textContent.includes('120–140'));
+    await page.locator('[data-hall-move="-1"]').click();await page.waitForTimeout(500);
+    // Move to the end of the long hall and return to the recommended board.
+    await page.locator('.hall-viewport').focus();await page.keyboard.press('End');
+    await page.waitForFunction(()=>document.querySelector('[data-hall-focus]').textContent.includes('8 de 8'));
+    assert.equal(await page.locator('[data-hall-move="1"]').isDisabled(),true);
+    await page.keyboard.press('Home');
+    assert.equal(await page.locator('[data-hall-move="-1"]').isDisabled(),true);
+    for(let i=0;i<3;i++)await page.locator('[data-hall-move="1"]').click();
+    await page.waitForTimeout(650);
+    const plaque=page.locator('.hall-plaque[data-board="100–110"]');
+    if(mobile)await plaque.tap();else await plaque.click();
+    await waitForCatalog(page);
     await noOverflow(page,`${name}: catalog`);
     await screenshot(page,`${name}-catalogo`);
     // Navigate to known board and filter by exact level; accent-insensitive and map/name search.
-    await visible(page,'[data-board="100–110"]').click();
     await page.locator('#search').fill('magmaring');
     await page.waitForFunction(()=>document.querySelectorAll('[data-quest]').length===1);
     assert.equal(await page.locator('[data-quest]').getAttribute('data-quest'),'100-110-100-mutacao-vulcanica');
@@ -84,7 +129,7 @@ async function testFlow(browser, viewport, name, mobile=false) {
     await card(page).locator('[data-action="objective"]').first().check();
     await card(page).locator('[data-action="objective"]').first().waitFor();
     assert.equal(await card(page).locator('[data-action="objective"]').first().isChecked(),true);
-    await page.reload(); await waitForCatalog(page);
+    await page.reload(); await waitForHall(page); await openHallBoard(page);
     assert.equal(await card(page).locator('[data-action="objective"]').first().isChecked(),true);
     assert.equal(await card(page).locator('[data-action="objective"]').nth(1).isChecked(),false);
     // Verify local origin and copy command through native bridge.
@@ -142,7 +187,7 @@ async function testFlow(browser, viewport, name, mobile=false) {
     assert.ok((await page.locator('#toast').textContent()).includes('versão local foi preservada'));
     // Accessibility basics: each mission checkbox has a label, linked source URLs use HTTPS,
     // buttons are navigable, no uncaught exceptions or violations of the shell CSP.
-    await clickView(page,'catalog');
+    await clickView(page,'catalog');await waitForHall(page);await openHallBoard(page);
     assert.equal(await page.locator('[data-action="objective"]').evaluateAll(elements=>elements.filter(e=>!e.labels?.length).length),0);
     await clickView(page,'access');
     await noOverflow(page,`${name}: access`);
@@ -171,22 +216,22 @@ async function testMigration(browser) {
       localStorage.setItem('eden.state.v1',JSON.stringify(previous));
     },QUEST);
     const readProgress=(profile='default')=>page.evaluate(({id,profile})=>JSON.parse(localStorage.getItem('eden.state.v1')).profiles[profile].progress[id],{id:QUEST,profile});
-    await seed(); await page.reload(); await waitForCatalog(page);
+    await seed(); await page.reload(); await waitForHall(page);
     const initial=await readProgress();
     assert.deepEqual(initial.checks,[0]);
     assert.equal(initial.objectiveKeys.length,quest.objectives.length);
     [current.objectives[0],current.objectives[1]]=[current.objectives[1],current.objectives[0]];
-    await page.reload(); await waitForCatalog(page);
+    await page.reload(); await waitForHall(page);
     const reordered=await readProgress();
     assert.deepEqual(reordered.checks,[1]);
     // Changed objective count needs reconfirmation rather than carrying over a mark.
     current.objectives[1].count=(current.objectives[1].count||0)+1;
-    await page.reload(); await waitForCatalog(page);
+    await page.reload(); await waitForHall(page);
     assert.deepEqual((await readProgress()).checks,[]);
     // The first upgrade from 1.0.x also needs to detect altered objectives.
     current.legacyObjectives=JSON.parse(JSON.stringify(current.objectives));
     current.legacyObjectives[0].count=(current.objectives[0].count||0)+1;
-    await seed(); await page.reload(); await waitForCatalog(page);
+    await seed(); await page.reload(); await waitForHall(page);
     assert.deepEqual((await readProgress()).checks,[]);
     assert.equal((await readProgress()).selected,true);
     assert.equal((await readProgress('history')).delivered,true);
@@ -194,14 +239,35 @@ async function testMigration(browser) {
     console.log('OK: migração do progresso legado, remapeamento de objetivos reordenados, revisão de quantidades modificadas e histórico entregue.');
   } finally { await ctx.close(); }
 }
+async function testFallback(browser) {
+  const ctx=await browser.newContext({viewport:{width:360,height:800}});
+  try {
+    await ctx.route('**/*', async route=>{
+      const url=new URL(route.request().url());
+      const name=url.pathname.slice(1)||'index.html';
+      const file=path.join(root,name);
+      if(url.origin!==ORIGIN||!fs.existsSync(file)||!MIME[path.extname(file)])return route.abort();
+      await route.fulfill({body:fs.readFileSync(file),contentType:MIME[path.extname(file)]});
+    });
+    await ctx.addInitScript(()=>{const old=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...rest){if(type==='webgl')return null;return old.call(this,type,...rest);}});
+    const page=await ctx.newPage();await page.goto(ORIGIN+'/index.html');
+    await page.locator('.hall-fallback').waitFor({state:'visible'});
+    await openHallBoard(page);await page.locator('[data-action="back-hall"]').click();
+    await page.locator('#hall-search').fill('magmaring');await page.locator('[data-action="hall-search"]').click();
+    await page.waitForFunction(()=>document.querySelectorAll('[data-quest]').length===1);
+    assert.equal(await page.locator('[data-quest]').getAttribute('data-quest'),'100-110-100-mutacao-vulcanica');
+    console.log('OK: fallback sem WebGL, navegação por placa e busca global.');
+  } finally {await ctx.close();}
+}
 (async()=>{
   fs.mkdirSync(out,{recursive:true});
-  const browser=await chromium.launch(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{});
+  const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader']});
   try {
     await testFlow(browser,{width:1440,height:900},'desktop');
     await testFlow(browser,{width:393,height:873},'mobile',true);
     await testFlow(browser,{width:360,height:800},'mobile-estreito',true);
     await testMigration(browser);
+    await testFallback(browser);
   } finally { await browser.close(); }
   console.log(`Capturas: ${out}`);
 })().catch(error=>{console.error(error);process.exitCode=1;});

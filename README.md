@@ -4,7 +4,7 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 ## Como usar
 
-- **Missões:** filtre por placa, nível mínimo, região, mapa, acesso e XP; pesquise por nome ou monstro.
+- **Placas:** explore o Salão do Éden 3D, mova-se para os lados e toque na placa desejada; use o acesso rápido ou a busca global. As missões mantêm filtros de nível, região, mapa, acesso, estado e XP.
 - **Minha rota:** adicione missões, marque objetivos e entregas. O progresso permanece no dispositivo por personagem.
 - **Acessos:** consulte requisitos documentados, NPCs e comandos de navegação copiáveis.
 - **Atualizar:** no Android, baixa do GitHub os arquivos da aplicação e do catálogo, valida SHA-256 e só ativa a versão depois da validação. Se a conexão falhar ou o pacote estiver inconsistente, preserva a versão anterior.
@@ -12,7 +12,7 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 ## Estrutura
 
-- `web/index.html`, `web/styles.css`, `web/app.js`: aplicação web sem dependências externas.
+- `web/index.html`, `web/styles.css`, `web/app.js`, `web/hall.js`: aplicação web sem dependências externas, com salão 3D original em WebGL. [Documentação do salão](docs/SALAO-3D.md).
 - `web/quests.json`: catálogo de 304 entradas (210 placas por nível, 74 caçadas especiais e 20 entregas).
 - `web/manifest.json`: arquivos, tamanho e hashes SHA-256 para atualização.
 - `android/`: projeto Gradle do aplicativo-base Android.

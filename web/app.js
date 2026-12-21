@@ -64,6 +64,8 @@ function restore() {
 }
 let state=restore(), view='catalog', db=null, planFilter='all', openDetails=new Set();
 let timer, syncing=false, advancedOpen=false, visibleLimit=48;
+let catalogPage='hall', hallIndex=null, hallDispose=null;
+const hallBoards=boards.filter(b=>b!=='Todas');
 const profile=()=>state.profiles[state.active], getPrefs=()=>state.prefs;
 const objectiveKey=o=>JSON.stringify([norm(o.action),norm(o.target),o.count??null]);
 const objectiveKeys=q=>q.objectives.map(objectiveKey);
@@ -249,11 +251,36 @@ function boardChips(p) {
 function activeAdvanced(p) {
   return Number(p.eligible)+Number(p.access!=='all')+Number(p.status!=='all');
 }
+function plaqueName(b) {return b==='130+'?'130–190+':b==='Especiais'?'Caçadas':b==='Entrega'?'Entregas':b}
+function plaqueLabel(b) {return b==='Especiais'?'Caçadas especiais':b==='Entrega'?'Entrega de itens':b==='130+'?'Placa avançada · 130–190+':'Placa '+b}
+function recommendedBoard() {
+  const l=profile().level;
+  return l>=130?'130+':l>=120?'120–140':l>=100?'100–110':l>=70?'70–99':l>=40?'40–69':'1–39';
+}
+function hall() {
+  const recommended=recommendedBoard(), counts=b=>db.quests.filter(q=>q.board===b).length;
+  const plaques=hallBoards.map(b=>'<button class="hall-plaque" data-board="'+esc(b)+'" data-label="'+esc(plaqueLabel(b))+'" aria-label="'+esc(plaqueLabel(b)+' — '+counts(b)+' missões')+'" hidden><span class="plaque-caption">'+(b==='130+'?'AVANÇADAS':b==='Especiais'||b==='Entrega'?'OUTRAS MISSÕES':'NÍVEL')+'</span><strong>'+esc(plaqueName(b))+'</strong><span class="plaque-count">'+counts(b)+' missões</span></button>').join('');
+  return '<div class="heading hall-heading"><div><h1>Salão do Éden</h1><p>Explore o salão e toque em uma placa para abrir suas missões.</p></div></div>'+mobileProfile()+
+    '<section class="hall-shell" aria-label="Salão de missões tridimensional"><div class="hall-viewport" tabindex="0" aria-label="Salão 3D: arraste para os lados ou use as teclas de seta"><canvas aria-hidden="true"></canvas><div class="hall-scene-label"><span class="scene-dot" aria-hidden="true"></span> Salão 3D</div><div class="hall-plaques">'+plaques+'</div></div>'+
+    '<p class="hall-fallback" hidden>O modo 3D não está disponível neste dispositivo. Use as placas abaixo para acessar as missões.</p>'+
+    '<div class="hall-controls"><button type="button" class="hall-move" data-hall-move="-1" aria-label="Mover para a esquerda">‹</button><div class="hall-location"><strong data-hall-focus>Carregando salão…</strong><small>Arraste para os lados ou use as setas</small></div><button type="button" class="hall-move" data-hall-move="1" aria-label="Mover para a direita">›</button></div></section>'+
+    '<div class="hall-search"><label class="visually-hidden" for="hall-search">Pesquisar em todas as placas</label><input id="hall-search" type="search" placeholder="Pesquisar em todas as placas" autocomplete="off"><button class="primary" data-action="hall-search">Buscar</button></div>'+
+    '<div class="hall-shortcuts"><div class="hall-shortcut-heading"><h2>Acesso rápido</h2><button class="link-button" data-board="Todas">Todas as missões</button></div><div class="hall-grid">'+hallBoards.map(b=>'<button class="hall-shortcut'+(b===recommended?' recommended':'')+'" data-board="'+esc(b)+'"><span><strong>'+esc(plaqueLabel(b))+'</strong><small>'+counts(b)+' missões</small></span>'+(b===recommended?'<span class="hall-recommended">Seu nível</span>':'<span class="hall-chevron" aria-hidden="true">›</span>')+'</button>').join('')+'</div></div>';
+}
+function openBoard(b,{query='',keepQuery=false}={}) {
+  if(!boards.includes(b))return;
+  const changed=state.prefs.board!==b;
+  if(b!=='Todas')hallIndex=hallBoards.indexOf(b);
+  state.prefs.board=b;
+  if(changed){state.prefs.exact='';if(!keepQuery)state.prefs.query='';}
+  if(query)state.prefs.query=query;
+  catalogPage='missions';visibleLimit=48;persist();switchView('catalog',true);
+}
 function catalog() {
   const p=getPrefs(), levels=[...new Set(db.quests.filter(q=>p.board==='Todas'||q.board===p.board).map(q=>q.level))].sort((a,b)=>a-b);
   if (p.exact && !levels.includes(Number(p.exact))) p.exact='';
   const qs=filtered();
-  return '<div class="heading"><div><h1>Missões do Éden</h1><p>Planeje objetivos, mapas e acessos.</p></div></div>'+mobileProfile()+metrics('catalog')+
+  return '<div class="board-top"><button class="back-hall" data-action="back-hall" aria-label="Voltar ao salão 3D">‹ <span>Voltar ao salão</span></button></div><div class="heading board-heading"><div><h1>'+esc(p.board==='Todas'?'Todas as missões':plaqueLabel(p.board))+'</h1><p>Missões, objetivos, mapas e acessos.</p></div></div>'+mobileProfile()+metrics('catalog')+
     '<section class="filters" aria-label="Filtros de missão"><div class="field search"><label class="visually-hidden" for="search">Buscar missão, monstro ou mapa</label><input id="search" type="search" placeholder="Buscar missão, monstro ou mapa" value="'+esc(p.query)+'" autocomplete="off"><button class="search-clear" data-action="clear-search" aria-label="Limpar busca" '+(!p.query?'hidden':'')+'>×</button></div>'+
     '<div class="search-scope"><span id="search-scope">Busca: '+esc(boardName(p.board))+'</span><button id="global-search" data-action="global-search" class="link-button" '+(p.board==='Todas'?'hidden':'')+'>Buscar em todas</button></div>'+
     '<div class="chips" role="group" aria-label="Placas do Éden">'+boardChips(p)+'</div>'+
@@ -307,33 +334,38 @@ function refreshSide() {
   $('#plan-count').textContent=count;
   const mobileCount=$('#mobile-plan-count');mobileCount.textContent=count;mobileCount.hidden=!count;
   $('#side-version').textContent='Catálogo v'+db.version+' · '+db.quests.length+' missões';
-  $('#side-boards').innerHTML=boards.map(b=>'<button data-board="'+esc(b)+'" aria-pressed="'+(state.prefs.board===b&&view==='catalog')+'" class="'+(state.prefs.board===b&&view==='catalog'?'active':'')+'">'+esc(boardName(b))+'<span class="board-count">'+(b==='Todas'?db.quests.length:db.quests.filter(q=>q.board===b).length)+'</span></button>').join('');
+  $('#side-boards').innerHTML=boards.map(b=>'<button data-board="'+esc(b)+'" aria-pressed="'+(state.prefs.board===b&&view==='catalog'&&catalogPage==='missions')+'" class="'+(state.prefs.board===b&&view==='catalog'&&catalogPage==='missions'?'active':'')+'">'+esc(boardName(b))+'<span class="board-count">'+(b==='Todas'?db.quests.length:db.quests.filter(q=>q.board===b).length)+'</span></button>').join('');
   $$('.sidebar-nav [data-view], .bottom-nav [data-view]').forEach(b=>{
     const active=b.dataset.view===view;
     b.classList.toggle('active',active);
     if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
-  $('#breadcrumb').textContent={catalog:'Guia de missões',plan:'Minha rota',access:'Acessos',settings:'Configurações'}[view];
+  $('#breadcrumb').textContent={catalog:catalogPage==='hall'?'Salão do Éden':'Placas do Éden · '+boardName(state.prefs.board),plan:'Minha rota',access:'Acessos',settings:'Configurações'}[view];
 }
 function focusKey(el) {
   if(!el||el===document.body)return null;
   if(el.id)return '#'+el.id;
   const d=el.dataset||{};
   if(d.id&&validId(d.id)&&d.action) return '[data-id="'+d.id+'"][data-action="'+d.action+'"]'+(d.index!=null?'[data-index="'+d.index+'"]':'');
-  if(d.board)return (el.closest?.('.side-boards')?'.side-boards ':'.chips ')+'[data-board="'+d.board+'"]';
+  if(d.board)return (el.closest?.('.side-boards')?'.side-boards ':el.closest?.('.hall-grid')?'.hall-grid ':el.closest?.('.hall-plaques')?'.hall-plaques ':el.closest?.('.hall-shortcut-heading')?'.hall-shortcut-heading ':'.chips ')+'[data-board="'+d.board+'"]';
   if(d.filter)return '[data-action="route-filter"][data-filter="'+d.filter+'"]';
   return null;
 }
 function render() {
   if(!db)return;
   const focus=focusKey(document.activeElement);
+  if(hallDispose){hallDispose();hallDispose=null;}
   refreshSide();
-  $('#page').innerHTML=({catalog,plan:route,access:accessPage,settings})[view]();
+  $('#page').innerHTML=({catalog:catalogPage==='hall'?hall:catalog,plan:route,access:accessPage,settings})[view]();
+  if(view==='catalog'&&catalogPage==='hall'&&window.EdenHall&&$('.hall-shell')){
+    const ix=hallIndex??Math.max(0,hallBoards.indexOf(recommendedBoard()));
+    hallDispose=window.EdenHall.init($('.hall-shell'),{initialIndex:ix,onMove:i=>{hallIndex=i}});
+  }
   if(focus) $(focus)?.focus?.({preventScroll:true});
-  if(view==='catalog'){const chip=$('.filters .chip.active'),parent=chip?.parentElement;if(parent&&parent.scrollWidth>parent.clientWidth)parent.scrollLeft=Math.max(0,chip.offsetLeft-parent.offsetLeft-(parent.clientWidth-chip.offsetWidth)/2);}
+  if(view==='catalog'&&catalogPage==='missions'){const chip=$('.filters .chip.active'),parent=chip?.parentElement;if(parent&&parent.scrollWidth>parent.clientWidth)parent.scrollLeft=Math.max(0,chip.offsetLeft-parent.offsetLeft-(parent.clientWidth-chip.offsetWidth)/2);}
 }
 function renderResults(resetLimit=true) {
-  if(view!=='catalog')return;
+  if(view!=='catalog'||catalogPage!=='missions')return;
   if(resetLimit)visibleLimit=48;
   const qs=filtered();
   $('#result-count').textContent=qs.length+' missões';
@@ -341,9 +373,10 @@ function renderResults(resetLimit=true) {
   $('#advanced-count').textContent=activeAdvanced(getPrefs());
   const clear=$('[data-action="clear-search"]');if(clear)clear.hidden=!getPrefs().query;
 }
-function switchView(v) {
+function switchView(v,keepCatalog=false) {
   if(!['catalog','plan','access','settings'].includes(v)||!db)return;
-  const changed=v!==view;
+  const changed=v!==view||(v==='catalog'&&!keepCatalog&&catalogPage!=='hall');
+  if(v==='catalog'&&!keepCatalog)catalogPage='hall';
   view=v;render();window.scrollTo(0,0);
   if(changed) $('#page').focus?.({preventScroll:true});
 }
@@ -383,16 +416,16 @@ async function copy(text,notice) {
 }
 function setProfile(k) {
   if(hasOwn(state.profiles,k)) {
-    state.active=k;openDetails.clear();persist();render();
+    state.active=k;openDetails.clear();hallIndex=null;persist();render();
   }
 }
 function changeLevel(value) {
   const n=Number(value);
   if(!Number.isInteger(n)||n<1||n>300){toast('Informe um nível inteiro entre 1 e 300.');render();return;}
-  profile().level=n;persist();render();
+  profile().level=n;if(catalogPage==='hall')hallIndex=null;persist();render();
 }
 function resetFilters() {
-  state.prefs={...fresh().prefs,board:'Todas'};visibleLimit=48;advancedOpen=false;persist();render();
+  state.prefs={...fresh().prefs,board:state.prefs.board};visibleLimit=48;advancedOpen=false;persist();render();
 }
 function newProfile() {
   const d=$('#profile-dialog');
@@ -424,14 +457,16 @@ document.addEventListener('click',ev=>{
   const b=ev.target.closest?.('button');if(!b)return;
   if(b.dataset.view){switchView(b.dataset.view);return;}
   if(b.dataset.board){
-    state.prefs.board=b.dataset.board;state.prefs.exact='';visibleLimit=48;persist();switchView('catalog');return;
+    openBoard(b.dataset.board);return;
   }
   const a=b.dataset.action,id=b.dataset.id,q=db?.quests.find(q=>q.id===id);
   switch(a){
+    case 'back-hall':switchView('catalog');break;
+    case 'hall-search':{const query=$('#hall-search').value.trim();state.prefs.query=query;state.prefs.exact='';openBoard('Todas',{query,keepQuery:true});$('#search').focus?.({preventScroll:true});break;}
     case 'copy':copy(b.dataset.value);break;
     case 'clear-filters':resetFilters();break;
     case 'clear-search':getPrefs().query='';$('#search').value='';renderResults();$('#search').focus?.();break;
-    case 'global-search':state.prefs.board='Todas';state.prefs.exact='';visibleLimit=48;persist();render();$('#search').focus?.({preventScroll:true});break;
+    case 'global-search':openBoard('Todas',{keepQuery:true});$('#search').focus?.({preventScroll:true});break;
     case 'show-more':visibleLimit+=48;renderResults(false);break;
     case 'route-filter':planFilter=b.dataset.filter;render();break;
     case 'detail':{
@@ -460,7 +495,7 @@ document.addEventListener('click',ev=>{
     case 'copy-backup':copy(JSON.stringify(state),'Backup JSON copiado. Guarde-o em um local seguro.');break;
     case 'import-backup':$('#backup-text').value='';$('#backup-error').hidden=true;$('#backup-dialog').showModal();break;
     case 'close-backup':$('#backup-dialog').close();break;
-    case 'access-unknown':state.prefs={...fresh().prefs,board:'Todas',access:'unconfirmed'};visibleLimit=48;persist();switchView('catalog');break;
+    case 'access-unknown':state.prefs={...fresh().prefs,board:'Todas',access:'unconfirmed'};visibleLimit=48;catalogPage='missions';persist();switchView('catalog',true);break;
   }
 });
 document.addEventListener('change',ev=>{
@@ -477,6 +512,7 @@ document.addEventListener('change',ev=>{
     const key=id==='status-filter'?'status':id;p[key]=id==='eligible'?t.checked:t.value;persist();renderResults();
   }
 });
+document.addEventListener('keydown',ev=>{if(ev.target.id==='hall-search'&&ev.key==='Enter'){ev.preventDefault();$('[data-action="hall-search"]')?.click();}});
 document.addEventListener('input',ev=>{if(ev.target.id==='search'){getPrefs().query=ev.target.value;renderResults();}});
 document.addEventListener('toggle',ev=>{if(ev.target.classList?.contains('filter-advanced'))advancedOpen=ev.target.open;},true);
 $('#new-profile').addEventListener('click',newProfile);

@@ -7,6 +7,7 @@
   <meta name="description" content="Guia independente das missões do Éden — Ragnarok LATAM">
   <title>Ragnarok Eden</title>
   <link rel="stylesheet" href="styles.css">
+  <script src="hall.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -23,7 +24,7 @@
     <input type="number" id="character-level" min="1" max="300" inputmode="numeric" value="100">
     <p class="side-label">Navegação</p>
     <nav class="sidebar-nav" aria-label="Navegação principal">
-      <button data-view="catalog" class="active" aria-current="page"><span aria-hidden="true">▤</span> Missões</button>
+      <button data-view="catalog" class="active" aria-current="page"><span aria-hidden="true">▤</span> Placas do Éden</button>
       <button data-view="plan"><span aria-hidden="true">☷</span> Minha rota <span id="plan-count" class="navcount"></span></button>
       <button data-view="access"><span aria-hidden="true">⌖</span> Acessos</button>
       <button data-view="settings"><span aria-hidden="true">⚙︎</span> Configurações</button>
@@ -42,7 +43,7 @@
   </main>
 </div>
 <nav class="bottom-nav" aria-label="Navegação mobile">
-  <button data-view="catalog" class="active" aria-current="page"><span aria-hidden="true">▤</span>Missões</button>
+  <button data-view="catalog" class="active" aria-current="page"><span aria-hidden="true">▤</span>Placas</button>
   <button data-view="plan"><span aria-hidden="true">☷</span>Minha rota <span id="mobile-plan-count" class="mobile-count" hidden></span></button>
   <button data-view="access"><span aria-hidden="true">⌖</span>Acessos</button>
   <button data-view="settings"><span aria-hidden="true">⚙︎</span>Ajustes</button>
