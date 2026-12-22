@@ -30,9 +30,14 @@ async function setLevel(page,level,mobile=false) {
   assert.equal((await state(page)).profiles.default.level,level);
 }
 async function openBoard(page,board) {
-  await page.locator('.hall-grid [data-board="'+board+'"]').click();
-  await page.waitForSelector('#accept-panel');
+  const advanced=page.locator('.filter-advanced');if(!await advanced.evaluate(e=>e.open))await advanced.locator('summary').click();
+  await page.locator('#board-filter').selectOption(board);
+  await page.locator('.board-toggle[aria-expanded="true"]').waitFor();
+  await showBulk(page);
 }
+async function showBulk(page){const el=page.locator('.bulk-disclosure');if(!await el.evaluate(e=>e.open))await el.locator('summary').click();}
+async function expandQuest(page,id){const el=card(page,id).locator('[data-action="mission-toggle"]');if(await el.getAttribute('aria-expanded')!=='true')await el.click();}
+async function openStep(page,index=0){const button=page.locator('[data-action="step-toggle"]').nth(index);if(await button.getAttribute('aria-expanded')!=='true')await button.click();}
 async function noOverflow(page,stage) {
  const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:document.documentElement.clientWidth}));
  assert.ok(size.scroll<=size.viewport+1,stage+': horizontal overflow '+JSON.stringify(size));
@@ -59,7 +64,7 @@ async function launchPage(browser,mobile=false){
  page.on('dialog',d=>d.accept());
  await ctx.setOffline(true);
  await page.goto(origin+'/index.html');
- await page.waitForSelector('.hall-shell');
+ await page.waitForSelector('.board-list');
  return {ctx,page,badRequests,errors};
 }
 async function desktop(browser){
@@ -70,20 +75,25 @@ async function desktop(browser){
   const boardQuests=data.quests.filter(q=>q.board==='100–110');
   const fire=boardQuests.filter(q=>q.objectives.some(o=>o.action==='caçar'&&o.element==='Fogo'&&o.elementSource));
   assert.ok(fire.length,'Documented Fogo targets must exist in the board fixture');
-  await page.locator('.filter-advanced summary').click();
+  await page.locator('#exact').selectOption('');
+  if(!await page.locator('.filter-advanced').evaluate(e=>e.open))await page.locator('.filter-advanced summary').click();
   await page.locator('#element-filter').selectOption('Fogo');
   const fireIds=await page.locator('[data-quest]').evaluateAll(nodes=>nodes.map(n=>n.dataset.quest).sort());
   assert.deepEqual(fireIds,idOf(fire),'Element filter must match documented fire target quests exactly');
   for(const q of fire){
+   await expandQuest(page,q.id);
    assert.ok((await card(page,q.id).locator('.objective-element').allTextContents()).some(s=>s.includes('Fogo')));
   }
+  await expandQuest(page,fire[0].id);
   const sourceCard=card(page,fire[0].id);
   await sourceCard.locator('[data-action="detail"]').click();
   assert.ok(await sourceCard.getByRole('link',{name:'Fonte do elemento'}).count());
   await page.locator('#element-filter').selectOption('all');
   assert.equal(await page.locator('[data-quest]').count(),boardQuests.length);
   // Start with partial and delivered entries: a batch may not overwrite either.
+  await expandQuest(page,questWithPartial.id);
   await card(page,questWithPartial.id).locator('[data-action="objective"]').first().check();
+  await expandQuest(page,questDelivered.id);
   for(let i=0;i<questDelivered.objectives.length;i++)await card(page,questDelivered.id).locator('[data-action="objective"]').nth(i).check();
   await card(page,questDelivered.id).locator('[data-action="advance"]').click();
   const before=await progress(page);
@@ -145,12 +155,13 @@ async function desktop(browser){
   const advertised=await page.locator('.journey-step [data-action="copy"]').evaluateAll(nodes=>nodes.map(n=>n.dataset.value));
   await page.locator('[data-action="copy-route"]').click();
   assert.equal(await page.evaluate(()=>window.__copied),advertised.join('\n'));
+  await openStep(page);
   const firstLink=page.locator('.journey-quests [data-action="journey-open"]').first();
   const firstId=await firstLink.getAttribute('data-id');
   await firstLink.click();
   assert.equal(await card(page,firstId).locator('[data-action="advance"]').evaluate(node=>document.activeElement===node),true);
   // Preferences and selected missions survive a reload.
-  await page.reload();await page.waitForSelector('.hall-shell');await navigation(page,'plan').click();
+  await page.reload();await page.waitForSelector('.board-list');await navigation(page,'plan').click();
   await page.waitForSelector('.journey-step');
   assert.equal(await page.locator('#journey-mode').inputValue(),'element');
   assert.equal(await page.locator('#journey-start').inputValue(),start);
@@ -159,8 +170,9 @@ async function desktop(browser){
   await noOverflow(page,'desktop journey');
   // A filtered bulk selection must include eligible records beyond the 48 rendered cards.
   await navigation(page,'catalog').click();
-  await page.waitForSelector('.hall-shell');
-  await page.locator('.hall-shortcut-heading [data-board="Todas"]').click();
+  await page.waitForSelector('.board-list');
+  if(await page.locator('#global-search').isVisible())await page.locator('#global-search').click();
+  await showBulk(page);
   await setLevel(page,300);
   await page.locator('#search').fill('');
   await page.locator('#exact').selectOption('');
@@ -186,6 +198,7 @@ async function mobile(browser){
   await noOverflow(page,'360px journey');
   assert.equal(await page.locator('.journey-quests [data-action="journey-open"]').count(),1);
   await page.locator('#journey-mode').selectOption('xp');
+  await openStep(page);
   await page.locator('.journey-quests [data-action="journey-open"]').tap();
   assert.equal(await card(page,filteredQuest.id).locator('[data-action="advance"]').evaluate(node=>document.activeElement===node),true);
   // A checked objective removes the completed mission from the hunting journey.

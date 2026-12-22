@@ -4,11 +4,15 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 ## Como usar
 
-- **Placas:** explore o Salão do Éden 3D, mova-se para os lados e toque na placa desejada; use o acesso rápido ou a busca global. Aceite em lote por placa, por nível em todas as placas ou por filtros; a elegibilidade indica nível mínimo atingido. Os filtros incluem nível, acesso, estado e elemento dos alvos.
+- **Placas:** abra as pequenas placas da lista e expanda apenas as missões que desejar; o salão 3D permanece disponível como modo alternativo. Por padrão, a lista usa o nível base do personagem; escolha “Todos os níveis” ou um nível exato para planejar o futuro. Aceite em lote por placa, por nível em todas as placas ou por filtros; a elegibilidade indica nível mínimo atingido. Os filtros incluem nível, acesso, estado e elemento dos alvos.
 - **Minha rota:** planeje as missões aceitas por proximidade documentada/agrupamento, XP base/classe por etapa ou elementos. Copie a sequência de /navi, marque os objetivos e entregas. O progresso permanece no dispositivo por personagem.
 - **Acessos:** consulte requisitos documentados, NPCs e comandos de navegação copiáveis.
 - **Atualizar:** no Android, baixa do GitHub os arquivos da aplicação e do catálogo, valida SHA-256 e só ativa a versão depois da validação. Se a conexão falhar ou o pacote estiver inconsistente, preserva a versão anterior.
 - Sem conexão, o APK usa o pacote local instalado. O aplicativo-base (Java/WebView) só precisa recompilar se houver alteração da camada nativa, da segurança ou do protocolo de atualização.
+
+## Interface compacta (v1.4)
+
+Em **Expansões**, escolha quantas placas e quantas missões/etapas podem permanecer abertas simultaneamente. Ao atingir o limite, fechará o item aberto há mais tempo; “Sem limite” mantém todos os itens abertos. As preferências ficam no dispositivo e são preservadas durante atualizações.
 
 ## Estrutura
 

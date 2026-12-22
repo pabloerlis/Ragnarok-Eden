@@ -16,9 +16,9 @@ const quest = data.quests.find(q=>q.id===QUEST);
 assert.ok(quest && quest.objectives.length >= 2, 'Test fixture (multi-objective quest) must remain valid');
 const visible = (page, css) => page.locator(`${css}:visible`).first();
 const card = page => page.locator(`[data-quest="${QUEST}"]`);
-async function waitForHall(page) {
-  await page.waitForSelector('.hall-shell');
-}
+async function waitForList(page) {await page.waitForSelector('.board-list');}
+async function expandQuest(page){const button=card(page).locator('[data-action="mission-toggle"]');if(await button.getAttribute('aria-expanded')!=='true')await button.click();}
+async function scopeBoard(page, board='100–110'){const details=page.locator('.filter-advanced');if(!await details.evaluate(e=>e.open))await details.locator('summary').click();await page.locator('#board-filter').selectOption(board);const button=page.locator('[data-action="board-toggle"][data-key="'+board+'"]');if(await button.getAttribute('aria-expanded')!=='true')await button.click();await waitForCatalog(page);}
 async function openHallBoard(page, board='100–110') {
   await page.locator('.hall-grid [data-board="'+board+'"]').click();
   await page.waitForSelector('[data-quest]');
@@ -63,12 +63,17 @@ async function createContext(browser, viewport, mobile=false) {
   page.on('dialog', d=>d.accept());
   await ctx.setOffline(true);
   await page.goto(`${ORIGIN}/index.html`);
-  await waitForHall(page);
+  await waitForList(page);
   return {ctx,page,pageErrors,blockedRequests};
 }
 async function testFlow(browser, viewport, name, mobile=false) {
   const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,viewport,mobile);
   try {
+    await noOverflow(page,`${name}: list`);
+    assert.equal(await page.locator('.board-toggle').count(),8);
+    await screenshot(page,`${name}-lista`);
+    await page.locator('[data-action="show-hall"]').click();
+    await page.waitForSelector('.hall-shell');
     await noOverflow(page,`${name}: hall`);
     assert.equal(await page.locator('.hall-grid [data-board]').count(),8);
     await page.waitForSelector('.hall-plaque[data-board="100–110"]:visible');
@@ -120,16 +125,16 @@ async function testFlow(browser, viewport, name, mobile=false) {
     await page.locator('#global-search').click();
     await page.waitForFunction(()=>Boolean(document.querySelector('[data-quest="1-39-1-trabalho-bracal"]')));
     await page.locator('#search').fill('');
-    await page.waitForFunction(()=>document.querySelectorAll('[data-quest]').length===48);
-    await page.locator('[data-action="show-more"]').click();
-    assert.equal(await page.locator('[data-quest]').count(),96);
-    await visible(page,'[data-board="100–110"]').click();
+    await page.waitForSelector('.board-list');
+    assert.equal(await page.locator('.board-toggle').count(),8);
+    await scopeBoard(page);
     await card(page).waitFor();
     // Check a single objective, then reload (offline) to confirm progress persists.
+    await expandQuest(page);
     await card(page).locator('[data-action="objective"]').first().check();
     await card(page).locator('[data-action="objective"]').first().waitFor();
     assert.equal(await card(page).locator('[data-action="objective"]').first().isChecked(),true);
-    await page.reload(); await waitForHall(page); await openHallBoard(page);
+    await page.reload(); await waitForList(page); await scopeBoard(page);await expandQuest(page);
     assert.equal(await card(page).locator('[data-action="objective"]').first().isChecked(),true);
     assert.equal(await card(page).locator('[data-action="objective"]').nth(1).isChecked(),false);
     // Verify local origin and copy command through native bridge.
@@ -144,7 +149,7 @@ async function testFlow(browser, viewport, name, mobile=false) {
     await screenshot(page,`${name}-detalhes`);
     // Open route, complete all objectives, deliver, and reload. Keep distinct profiles isolated.
     await clickView(page,'plan');
-    await card(page).waitFor();
+    await card(page).waitFor();await expandQuest(page);
     assert.equal(await card(page).locator('[data-action="objective"]').first().isChecked(),true);
     for(let i=0;i<quest.objectives.length;i++) {
       await card(page).locator('[data-action="objective"]').nth(i).check();
@@ -187,7 +192,7 @@ async function testFlow(browser, viewport, name, mobile=false) {
     assert.ok((await page.locator('#toast').textContent()).includes('versão local foi preservada'));
     // Accessibility basics: each mission checkbox has a label, linked source URLs use HTTPS,
     // buttons are navigable, no uncaught exceptions or violations of the shell CSP.
-    await clickView(page,'catalog');await waitForHall(page);await openHallBoard(page);
+    await clickView(page,'catalog');await waitForList(page);await scopeBoard(page);await expandQuest(page);
     assert.equal(await page.locator('[data-action="objective"]').evaluateAll(elements=>elements.filter(e=>!e.labels?.length).length),0);
     await clickView(page,'access');
     await noOverflow(page,`${name}: access`);
@@ -202,6 +207,63 @@ async function testFlow(browser, viewport, name, mobile=false) {
     throw err;
   } finally { await ctx.close(); }
 }
+async function testDisclosure(browser) {
+  const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
+  try {
+    const board=b=>page.locator('[data-action="board-toggle"][data-key="'+b+'"]');
+    const openBoards=()=>page.locator('.board-toggle[aria-expanded="true"]').count();
+    const openQuests=()=>page.locator('.quest-toggle[aria-expanded="true"]').count();
+    assert.equal(await page.locator('#exact').inputValue(),'eligible');
+    assert.equal(await page.locator('.board-toggle').count(),8);
+    assert.equal(await openBoards(),0);
+    await board('1–39').tap();await board('40–69').tap();
+    assert.equal(await openBoards(),1);
+    assert.equal(await board('1–39').getAttribute('aria-expanded'),'false');
+    await page.locator('.display-options summary').tap();
+    await page.locator('#board-limit').selectOption('2');
+    await board('70–99').tap();
+    assert.equal(await openBoards(),2);
+    assert.equal(await board('40–69').getAttribute('aria-expanded'),'true');
+    await board('100–110').tap();
+    assert.equal(await openBoards(),2);
+    assert.equal(await board('40–69').getAttribute('aria-expanded'),'false');
+    // Open two missions without closing the first, then a third to enforce FIFO.
+    await page.locator('#mission-limit').selectOption('2');
+    const qs=board('100–110').locator('..').locator('.quest-toggle');
+    const first=qs.nth(0), second=qs.nth(1), third=qs.nth(2);
+    await first.tap();await second.tap();
+    assert.equal(await openQuests(),2);
+    assert.equal(await first.getAttribute('aria-expanded'),'true');
+    await third.tap();assert.equal(await openQuests(),2);
+    assert.equal(await first.getAttribute('aria-expanded'),'false');
+    // Unlimited means no earlier expansion is closed.
+    await page.locator('#board-limit').selectOption('0');
+    await page.locator('#mission-limit').selectOption('0');
+    await board('1–39').tap();await first.tap();
+    assert.equal(await openBoards(),3);
+    assert.equal(await openQuests(),3);
+    assert.equal(await second.getAttribute('aria-expanded'),'true');
+    assert.equal(await third.getAttribute('aria-expanded'),'true');
+    await noOverflow(page,'compact multiple expansions');
+    await screenshot(page,'mobile-expansoes');
+    // Explicit future level overrides the default automatic eligibility.
+    await page.locator('#exact').selectOption('140');
+    assert.equal(await page.locator('#exact').inputValue(),'140');
+    await board('120–140').tap();
+    const future=page.locator('.quest-toggle').first();
+    assert.ok((await future.textContent()).includes('Nível futuro'));
+    await page.locator('#exact').selectOption('eligible');
+    await setMobileLevel(page,120);
+    assert.equal(await page.locator('#exact option:checked').textContent(),'Meu nível (até 120)');
+    await page.reload();await waitForList(page);
+    await page.locator('.display-options summary').tap();
+    assert.equal(await page.locator('#board-limit').inputValue(),'0');
+    assert.equal(await page.locator('#mission-limit').inputValue(),'0');
+    assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
+    console.log('OK: catálogo compacto, seleção automática por nível, limites independentes, ordem de fechamento, modo ilimitado e persistência.');
+  }finally{await ctx.close();}
+}
+async function setMobileLevel(page,level){const input=page.locator('#mobile-level');await input.fill(String(level));await input.press('Tab');}
 async function testMigration(browser) {
   const {ctx,page,pageErrors}=await createContext(browser,{width:1280,height:900});
   try {
@@ -216,22 +278,22 @@ async function testMigration(browser) {
       localStorage.setItem('eden.state.v1',JSON.stringify(previous));
     },QUEST);
     const readProgress=(profile='default')=>page.evaluate(({id,profile})=>JSON.parse(localStorage.getItem('eden.state.v1')).profiles[profile].progress[id],{id:QUEST,profile});
-    await seed(); await page.reload(); await waitForHall(page);
+    await seed(); await page.reload(); await waitForList(page);
     const initial=await readProgress();
     assert.deepEqual(initial.checks,[0]);
     assert.equal(initial.objectiveKeys.length,quest.objectives.length);
     [current.objectives[0],current.objectives[1]]=[current.objectives[1],current.objectives[0]];
-    await page.reload(); await waitForHall(page);
+    await page.reload(); await waitForList(page);
     const reordered=await readProgress();
     assert.deepEqual(reordered.checks,[1]);
     // Changed objective count needs reconfirmation rather than carrying over a mark.
     current.objectives[1].count=(current.objectives[1].count||0)+1;
-    await page.reload(); await waitForHall(page);
+    await page.reload(); await waitForList(page);
     assert.deepEqual((await readProgress()).checks,[]);
     // The first upgrade from 1.0.x also needs to detect altered objectives.
     current.legacyObjectives=JSON.parse(JSON.stringify(current.objectives));
     current.legacyObjectives[0].count=(current.objectives[0].count||0)+1;
-    await seed(); await page.reload(); await waitForHall(page);
+    await seed(); await page.reload(); await waitForList(page);
     assert.deepEqual((await readProgress()).checks,[]);
     assert.equal((await readProgress()).selected,true);
     assert.equal((await readProgress('history')).delivered,true);
@@ -251,8 +313,9 @@ async function testFallback(browser) {
     });
     await ctx.addInitScript(()=>{const old=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...rest){if(type==='webgl')return null;return old.call(this,type,...rest);}});
     const page=await ctx.newPage();await page.goto(ORIGIN+'/index.html');
+    await waitForList(page);await page.locator('[data-action="show-hall"]').click();
     await page.locator('.hall-fallback').waitFor({state:'visible'});
-    await openHallBoard(page);await page.locator('[data-action="back-hall"]').click();
+    await openHallBoard(page);await page.locator('[data-action="show-hall"]').click();
     await page.locator('#hall-search').fill('magmaring');await page.locator('[data-action="hall-search"]').click();
     await page.waitForFunction(()=>document.querySelectorAll('[data-quest]').length===1);
     assert.equal(await page.locator('[data-quest]').getAttribute('data-quest'),'100-110-100-mutacao-vulcanica');
@@ -266,6 +329,7 @@ async function testFallback(browser) {
     await testFlow(browser,{width:1440,height:900},'desktop');
     await testFlow(browser,{width:393,height:873},'mobile',true);
     await testFlow(browser,{width:360,height:800},'mobile-estreito',true);
+    await testDisclosure(browser);
     await testMigration(browser);
     await testFallback(browser);
   } finally { await browser.close(); }

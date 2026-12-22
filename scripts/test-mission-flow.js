@@ -20,6 +20,7 @@ setImmediate(()=>{
   const plain=code=>JSON.parse(run('JSON.stringify('+code+')'));
   const board='100–110', expected=data.quests.filter(q=>q.board===board&&q.level<=100);
   assert.equal(expected.length>1,true);
+  run("state.prefs.board='100–110'");
   assert.equal(run("bulkCandidates('board').length"),expected.length);
   run("state.prefs.query='magmaring'");
   assert.equal(run("bulkCandidates('board').length"),expected.length,'plate-wide action ignores search');
