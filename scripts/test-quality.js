@@ -248,6 +248,48 @@ async function testLevel50Board(browser) {
     }finally{await ctx.close();}
   }
 }
+async function testFutureSearch(browser) {
+  for(const viewport of [{width:320,height:568},{width:393,height:873}]){
+    const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,viewport,true);
+    try{
+      await setMobileLevel(page,50);
+      const target=page.locator('[data-quest="100-110-100-mutacao-vulcanica"]');
+      const input=page.locator('#search');
+      await input.fill('magmaring');
+      await target.waitFor();
+      assert.equal(await page.locator('#exact').inputValue(),'eligible');
+      assert.match(await page.locator('#search-level-notice').textContent(),/Busca em todos os níveis/);
+      assert.match(await target.locator('.level-warning').textContent(),/Indisponível para seu nível.*Seu nível: 50 · Requer nível 100/);
+      assert.ok(await target.locator('.level-warning').isVisible());
+      assert.equal(await page.locator('[data-action="accept-board-filtered"]').isDisabled(),true);
+      await target.locator('.quest-toggle').tap();
+      assert.ok(await target.locator('[data-action="copy"][data-value="/navi ve_fild03"]').isVisible());
+      assert.match(await target.locator('.obj-list').textContent(),/30 × Magmaring/);
+      assert.equal(await target.locator('[data-action="advance"]').textContent(),'Planejar para depois');
+      assert.ok(await target.locator('.access-row').isVisible());
+      await noOverflow(page,'future result expanded '+viewport.width);
+      await screenshot(page,'busca-nv50-futura-'+viewport.width);
+      await input.fill('mutacao vulcanica');
+      await target.waitFor();
+      assert.equal(await page.locator('#result-count').textContent(),'1 missões');
+      await page.locator('#exact').selectOption('40');
+      assert.equal(await page.locator('#result-count').textContent(),'0 missões');
+      await page.locator('#exact').selectOption('eligible');
+      await target.waitFor();
+      await input.fill(' ');
+      assert.equal(await page.locator('#result-count').textContent(),data.quests.filter(q=>q.level<=50).length+' missões');
+      assert.equal(await page.locator('.level-warning').count(),0);
+      await input.fill('magmaring');await target.waitFor();
+      await setMobileLevel(page,100);
+      await target.waitFor();
+      assert.equal(await target.locator('.level-warning').count(),0);
+      assert.equal(await page.locator('[data-action="accept-board-filtered"]').isEnabled(),true);
+      await noOverflow(page,'future mission unlocked '+viewport.width);
+      assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
+      console.log('OK: busca por monstro e missão acima do nível, aviso legível, mapa, objetivos, plano futuro, filtro explícito e nível atualizado, '+viewport.width+'px.');
+    }finally{await ctx.close();}
+  }
+}
 async function testDisclosure(browser) {
   const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
   try {
@@ -292,7 +334,7 @@ async function testDisclosure(browser) {
     assert.equal(await page.locator('#exact').inputValue(),'140');
     await board('120–140').tap();
     const future=page.locator('.quest-toggle').first();
-    assert.ok((await future.textContent()).includes('Nível futuro'));
+    assert.ok((await future.textContent()).includes('Indisponível para seu nível'));
     await page.locator('#exact').selectOption('eligible');
     await setMobileLevel(page,120);
     assert.equal(await page.locator('#exact option:checked').textContent(),'Meu nível (até 120)');
@@ -371,6 +413,7 @@ async function testFallback(browser) {
     await testFlow(browser,{width:393,height:873},'mobile',true);
     await testFlow(browser,{width:360,height:800},'mobile-estreito',true);
     await testLevel50Board(browser);
+    await testFutureSearch(browser);
     await testDisclosure(browser);
     await testMigration(browser);
     await testFallback(browser);

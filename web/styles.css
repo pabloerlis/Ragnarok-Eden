@@ -992,3 +992,18 @@ dialog{background:linear-gradient(145deg,#283d45,#192a32);border-color:#7e9190;b
   .active-filter-rail{max-height:108px}
   .facet-footer>button{flex:1}
 }
+
+/* Future missions stay fully legible, with a full-width eligibility warning. */
+.quest-toggle .level-warning{grid-column:1/-1;display:grid;gap:3px;padding:9px 11px;background:#42252a;border:1px solid #d18578;border-radius:6px;color:#ffdcd2;text-align:left;min-width:0;line-height:1.25;overflow-wrap:anywhere}
+.level-warning>strong{font-size:15px;font-weight:800;letter-spacing:.01em}
+.level-warning>small{font-size:12px;color:#f4c9bf;font-weight:600}
+.board-preview .board-level-warning{font-size:11px;color:#ffbcad;font-weight:700;white-space:normal}
+#search-level-notice{grid-column:1/-1;min-width:0}
+#search-level-notice:empty{display:none}
+.search-level-notice{margin:0;padding:7px 9px;background:#24373f;border-left:3px solid #d4b779;border-radius:4px;color:#d2e1df;font-size:12px;line-height:1.4}
+.search-level-notice strong{color:#ffbcad}
+@media(max-width:800px){
+  .quest-toggle .level-warning{padding:8px}
+  .level-warning>strong{font-size:16px}
+  .level-warning>small{font-size:11px}
+}

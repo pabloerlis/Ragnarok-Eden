@@ -170,11 +170,12 @@ function metrics(context='') {
     '<div class="metric"><span class="metric-label">Missões no nível</span><strong>'+number(eligible)+'</strong><small>Nível mínimo atingido</small></div></div>';
 }
 function filtered() {
-  const p=getPrefs();
+  const p=getPrefs(), s=norm(p.query).trim();
   filterContext=F.prepare(p.facets,db);
+  // A text search is exploratory: bypass only the implicit current-level limit.
+  // Explicit level selections and all other user-selected facets still apply.
   let qs=db.quests.filter(q=>
-    (p.board==='Todas'||q.board===p.board)&&(p.exact===''||q.level===+p.exact)&&(!p.eligible||q.level<=profile().level)&&F.matches(q,filterContext,status));
-  const s=norm(p.query).trim();
+    (p.board==='Todas'||q.board===p.board)&&(p.exact===''||q.level===+p.exact)&&(!p.eligible||Boolean(s)||q.level<=profile().level)&&F.matches(q,filterContext,status));
   if(s) {
     const terms=s.split(/\s+/);
     qs=qs.filter(q=>{
@@ -253,7 +254,7 @@ function statusChip(q,s) {
 }
 function card(q,forceOpen=false) {
   const e=entry(q), s=status(q), id=esc(q.id), expandedRow=forceOpen||openMissions.has(q.id);
-  const complete=q.objectives.filter((_,i)=>e.checks.includes(i)).length;
+  const complete=q.objectives.filter((_,i)=>e.checks.includes(i)).length, locked=q.level>profile().level;
   const activeContext=view==='catalog'?filterContext:null;
   const compatibleMaps=q.maps.filter(m=>!activeContext?.sets.maps.size||activeContext.sets.maps.has(m));
   const previewMap=activeContext?.f.nearMap?compatibleMaps.slice().sort((a,b)=>(activeContext.distances.get(a)??Infinity)-(activeContext.distances.get(b)??Infinity))[0]:compatibleMaps[0];
@@ -265,10 +266,11 @@ function card(q,forceOpen=false) {
     '<button type="button" class="quest-toggle" id="quest-toggle-'+id+'" data-action="mission-toggle" data-id="'+id+'" aria-expanded="'+expandedRow+'" aria-controls="quest-body-'+id+'">'+
       '<span class="mini-plaque mission-plaque"><small>NV.</small><strong>'+q.level+'</strong></span>'+
       '<span class="quest-preview"><strong id="title-'+id+'">'+esc(q.name)+'</strong><span class="quest-preview-target">'+esc(targetPreview)+'</span><span class="quest-preview-map">'+esc(mapPreview)+(Number.isFinite(nearDistance)?' · '+(nearDistance===0?'Mesmo mapa':nearDistance+' conexão(ões)'):'')+'</span></span>'+
-      '<span class="quest-preview-meta">'+statusChip(q,s)+'<span class="quest-preview-xp">'+number(q.xpBase)+' XP</span>'+(e.selected?'<span class="quest-preview-progress">'+(e.delivered?'Entregue':complete+'/'+q.objectives.length+' objetivos')+'</span>':'')+(q.level>profile().level?'<span class="above-level">Nível futuro</span>':'')+'</span>'+
-      '<span class="disclosure-chevron" aria-hidden="true"></span></button>';
+      '<span class="quest-preview-meta">'+statusChip(q,s)+'<span class="quest-preview-xp">'+number(q.xpBase)+' XP</span>'+(e.selected?'<span class="quest-preview-progress">'+(e.delivered?'Entregue':complete+'/'+q.objectives.length+' objetivos')+'</span>':'')+'</span>'+
+      '<span class="disclosure-chevron" aria-hidden="true"></span>'+
+      (locked?'<span class="level-warning"><strong>Indisponível para seu nível</strong><small>Seu nível: '+profile().level+' · Requer nível '+q.level+'</small></span>':'')+'</button>';
   if(!expandedRow)return start+'<div id="quest-body-'+id+'" hidden></div></article>';
-  const act=s==='available'?(q.level<=profile().level?'Aceitar missão':'Planejar missão'):s==='working'?'Concluir todos':s==='ready'?'Marcar entregue':'Reabrir missão';
+  const act=s==='available'?(locked?'Planejar para depois':'Aceitar missão'):s==='working'?'Concluir todos':s==='ready'?'Marcar entregue':'Reabrir missão';
   const checkedCount=q.objectives.filter((_,i)=>e.checks.includes(i)).length;
   const nums=q.objectives.map((o,i)=>'<label class="obj-row '+(e.checks.includes(i)?'checked':'')+'"><input type="checkbox" class="objective-check" data-action="objective" data-id="'+id+'" data-index="'+i+'" '+(e.checks.includes(i)?'checked':'')+' '+(e.delivered?'disabled':'')+'><span class="obj-text"><span class="verb">'+esc(o.action)+'</span> <b>'+(o.count==null?'':number(o.count)+' × ')+esc(o.target)+'</b>'+(o.count==null?' <span class="unknown-count">Quantidade a confirmar</span>':'')+(o.element?'<span class="objective-element"> '+esc(o.element)+(o.elementLevel?' '+esc(o.elementLevel):'')+'</span>':'')+(o.note?'<span class="objective-note">'+esc(o.note)+'</span>':'')+'</span></label>').join('');
   const access=q.access, accessible=accessLabels[access.type]||accessLabels.unknown;
@@ -282,13 +284,13 @@ function card(q,forceOpen=false) {
   const elementSources=[...new Set(q.objectives.map(o=>o.elementSource).filter(Boolean))].map(v=>externalLink(db.sources[v]||v,'Fonte do elemento')).filter(Boolean);
   const monsters=q.maps.filter(m=>Array.isArray(db.mapMonsters?.[m])&&db.mapMonsters[m].length).map(m=>'<p><strong>'+esc(db.mapLabels?.[m]||m)+'</strong> · '+esc(db.mapMonsters[m].join(', '))+'</p>').join('');
   return start+'<div class="quest-body" id="quest-body-'+id+'">'+
-    '<div class="quest-context"><span>'+esc(title)+'</span>'+(q.level>profile().level?'<span class="above-level">Acima do seu nível</span>':'')+'</div>'+
+    '<div class="quest-context"><span>'+esc(title)+'</span></div>'+
     '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+nums+'</div>'+
     '<div class="map-section"><div class="map-section-heading"><span>'+(q.kind==='delivery'?'Local da entrega':'Mapa'+(q.maps.length>1?'s':''))+'</span><span class="evidence '+(mapSourced?'sourced':'suggested')+'">'+esc(mapBadge)+'</span></div><div class="map-line">'+(q.maps.length?q.maps.map(mapButton).join(''):'<span class="muted">Mapa a confirmar</span>')+'</div></div>'+
     '<div class="access-row"><span class="access-tag '+esc(access.type)+'">'+(access.type==='quest'?'⚿':access.type==='npc'?'⌖':access.type==='item'?'◈':'?')+' '+esc(accessible)+(access.title?' · '+esc(access.title):'')+'</span></div>'+
     (review?'<p class="review-note">'+esc(review)+'</p>':'')+
     '<dl class="rewards"><div><dt>XP base</dt><dd>'+number(q.xpBase)+'</dd></div><div><dt>XP classe</dt><dd>'+number(q.xpJob)+'</dd></div>'+(q.coins?'<div class="coin"><dt>Moedas do Éden</dt><dd>'+number(q.coins)+'</dd></div>':'')+'</dl>'+
-    '<div class="actions"><button class="'+(s==='delivered'?'secondary':'primary')+'" data-action="advance" data-id="'+id+'">'+act+'</button><button class="secondary" data-action="detail" data-id="'+id+'" aria-expanded="'+expanded+'" aria-controls="details-'+id+'">'+(expanded?'Fechar detalhes':'Detalhes')+'</button></div>'+
+    '<div class="actions"><button class="'+(s==='delivered'||(s==='available'&&locked)?'secondary':'primary')+'" data-action="advance" data-id="'+id+'">'+act+'</button><button class="secondary" data-action="detail" data-id="'+id+'" aria-expanded="'+expanded+'" aria-controls="details-'+id+'">'+(expanded?'Fechar detalhes':'Detalhes')+'</button></div>'+
     '<div class="details" id="details-'+id+'" '+(expanded?'':'hidden')+'><strong>Acesso</strong><p>'+esc(access.note||'Requisito não documentado. Confirme no jogo.')+'</p>'+
     (access.navi?'<div class="map-line">'+mapButton(access.navi)+'</div>':'')+
     (q.npc?'<strong>Solicitante / modo história</strong><p>'+esc(q.npc)+'</p>':'')+
@@ -311,7 +313,7 @@ function boardAccordion(quests) {
   if(p.sort==='proximity'&&p.facets.nearMap)visible.sort((a,b)=>Math.min(...(groups.get(a)||[]).map(q=>F.distance(q,filterContext)))-Math.min(...(groups.get(b)||[]).map(q=>F.distance(q,filterContext))));
   return '<div class="board-list">'+visible.map(b=>{
     const rows=groups.get(b)||[], all=db.quests.filter(q=>q.board===b), eligible=rows.filter(q=>q.level<=profile().level&&status(q)==='available').length;
-    const active=all.filter(q=>entry(q).selected&&status(q)!=='delivered').length;
+    const active=all.filter(q=>entry(q).selected&&status(q)!=='delivered').length, unavailable=rows.filter(q=>q.level>profile().level).length;
     const allAvailable=bulkCandidates('board',b).length, filteredScope=Boolean(p.query||p.exact||F.count(p.facets));
     const open=openBoards.has(b), key=hallBoards.indexOf(b), recommended=b===recommendedBoard();
     const label=b==='Especiais'?'Caça':b==='Entrega'?'Itens':b==='130+'?'130+':b;
@@ -319,7 +321,7 @@ function boardAccordion(quests) {
     return '<section class="board-accordion'+(open?' expanded':'')+(recommended?' recommended-board':'')+'">'+
       '<button type="button" class="board-toggle" id="board-toggle-'+key+'" data-action="board-toggle" data-key="'+esc(b)+'" aria-expanded="'+open+'" aria-controls="board-body-'+key+'">'+
       '<span class="mini-plaque board-plaque"><small>'+(b==='Especiais'||b==='Entrega'?'ÉDEN':'NÍVEIS')+'</small><strong>'+esc(label)+'</strong></span>'+
-      '<span class="board-preview"><strong>'+esc(title)+'</strong><small>'+rows.length+' de '+all.length+' missões · '+eligible+' novas elegíveis'+(active?' · '+active+' na rota':'')+'</small></span>'+
+      '<span class="board-preview"><strong>'+esc(title)+'</strong><small>'+rows.length+' de '+all.length+' missões · '+eligible+' novas elegíveis'+(active?' · '+active+' na rota':'')+'</small>'+(unavailable?'<small class="board-level-warning">'+unavailable+' '+(unavailable===1?'indisponível':'indisponíveis')+' para seu nível</small>':'')+'</span>'+
       (recommended?'<span class="board-recommended">Seu nível</span>':'')+'<span class="disclosure-chevron" aria-hidden="true"></span></button>'+
       '<div class="board-body" id="board-body-'+key+'" '+(open?'':'hidden')+'>'+(open?
         (rows.length?'<div class="board-body-tools"><span>'+rows.length+' missões nesta lista</span><div class="board-batch-actions">'+(filteredScope?'<button class="primary" data-action="accept-board-filtered" data-key="'+esc(b)+'" '+(!eligible?'disabled':'')+'>Aceitar filtradas · '+eligible+'</button>':'')+'<button class="'+(filteredScope?'secondary':'primary')+'" data-action="accept-board" data-key="'+esc(b)+'" '+(!allAvailable?'disabled':'')+'>'+ (filteredScope?'Placa inteira':'Aceitar placa')+' · '+allAvailable+'</button></div></div><div class="mission-list" role="list" aria-label="Missões de '+esc(plaqueLabel(b))+'">'+rows.map(q=>'<div class="mission-list-item" role="listitem">'+card(q)+'</div>').join('')+'</div>':'<p class="board-empty">Nenhuma missão para o nível ou filtros atuais. Selecione “Todos os níveis” para planejar outras missões.</p>'):'')+'</div></section>';
@@ -328,6 +330,7 @@ function boardAccordion(quests) {
 function maybeRevealMatchingBoard(quests) {
   const p=getPrefs(), matching=[...new Set(quests.map(q=>q.board))];
   if((p.query.trim()||p.exact||p.board!=='Todas'||F.count(p.facets))&&matching.length===1)expandItem(openBoards,matching[0],p.boardLimit);
+  else if(p.query.trim()&&matching.length>1&&!matching.some(b=>openBoards.has(b)))expandItem(openBoards,matching[0],p.boardLimit);
 }
 function disclosureControls() {
   const p=getPrefs(), choices=max=>[['0','Sem limite'],...Array.from({length:max},(_,i)=>[String(i+1),String(i+1)])];
@@ -440,13 +443,19 @@ function removeFacet(key,value){
   if(key==='minBase'||key==='minJob'){p.facets[key]='';const input=$('#'+(key==='minBase'?'min-base':'min-job'));if(input)input.value='';persist();renderResults();return;}
   applyFacet(key,key==='nearMap'?'':value,false);
 }
+function searchLevelNotice(qs) {
+  const p=getPrefs();
+  if(!p.query.trim()||!p.eligible||p.exact||p.facets.levels.length)return '';
+  const unavailable=qs.filter(q=>q.level>profile().level).length;
+  return '<p class="search-level-notice">Busca em todos os níveis'+(unavailable?' · <strong>'+unavailable+' '+(unavailable===1?'indisponível':'indisponíveis')+' para seu nível</strong>':'')+'. Os demais filtros continuam ativos.</p>';
+}
 function catalog() {
   const p=getPrefs(), qs=filtered();
   return '<div class="heading compact-heading"><div><h1>Quadro de missões</h1>'+(p.board==='Todas'?'':'<p>'+esc(plaqueLabel(p.board))+'</p>')+'</div><button class="secondary hall-mode-button" data-action="show-hall">Salão 3D</button></div>'+mobileProfile()+
     '<section class="filters compact-filters" aria-label="Filtros de missão"><div class="field search"><label class="visually-hidden" for="search">Buscar missão, monstro ou mapa</label><input id="search" type="search" placeholder="Buscar missão, monstro ou mapa" value="'+esc(p.query)+'" autocomplete="off"><button class="search-clear" data-action="clear-search" aria-label="Limpar busca" '+(!p.query?'hidden':'')+'>×</button></div>'+
     '<div class="filter-row primary-filters"><label class="filter-label">Nível<select id="exact" aria-label="Nível da missão">'+quickLevelOptions(p)+'</select></label>'+
     '<button id="global-search" data-action="global-search" class="link-button" '+(p.board==='Todas'?'hidden':'')+'>Todas as placas</button></div>'+
-    advancedFilters()+'<div id="active-filters">'+activeFilterChips()+'</div>'+
+    advancedFilters()+'<div id="active-filters">'+activeFilterChips()+'</div><div id="search-level-notice" aria-live="polite">'+searchLevelNotice(qs)+'</div>'+
     '</section>'+
     '<div class="compact-toolbar">'+displayOptions()+'<details class="bulk-disclosure" '+(bulkOpen?'open':'')+'><summary><span>Aceitação em lote</span><span class="disclosure-count">'+bulkCandidates('filtered').length+' elegíveis</span></summary><section class="accept-panel" id="accept-panel" aria-label="Aceitação em lote">'+acceptPanel()+'</section></details></div>'+
     '<div class="list-heading compact-list-heading"><h2 id="result-count" role="status" aria-live="polite">'+qs.length+' missões</h2><span>XP de referência</span></div><div id="results">'+boardAccordion(qs)+'</div><div class="note">'+esc(db.note)+'</div>';
@@ -565,6 +574,7 @@ function renderResults(resetLimit=true) {
   if(resetLimit)visibleLimit=48;
   const qs=filtered();
   $('#result-count').textContent=qs.length+' missões';
+  $('#search-level-notice').innerHTML=searchLevelNotice(qs);
   const panel=$('#accept-panel');if(panel)panel.innerHTML=acceptPanel();
   if(resetLimit)maybeRevealMatchingBoard(qs);
   const focus=focusKey(document.activeElement);

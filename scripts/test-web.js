@@ -18,6 +18,26 @@ setImmediate(()=>{
   const run=code=>vm.runInContext(code,context);
   assert.equal(run("db.quests.length"),data.quests.length);
   assert.equal(run("filtered().length"),data.quests.filter(q=>q.level<=100).length);
+  // An exploratory text search includes above-level missions; bulk selection remains gated.
+  run("profile().level=50; state.prefs.query='magmaring'");
+  assert.equal(run("filtered().length"),1);
+  assert.equal(run("filtered()[0].level"),100);
+  assert.equal(run("bulkCandidates('filtered').length"),0);
+  assert.ok(run("card(filtered()[0],true).includes('Indisponível para seu nível')"));
+  assert.ok(run("card(filtered()[0],true).includes('Seu nível: 50 · Requer nível 100')"));
+  assert.ok(run("card(filtered()[0],true).includes('/navi ve_fild03')"));
+  assert.ok(run("card(filtered()[0],true).includes('Planejar para depois')"));
+  run("state.prefs.query='mutacao vulcanica'");
+  assert.equal(run("filtered()[0].name"),"Mutação Vulcânica");
+  run("state.prefs.exact='40'");
+  assert.equal(run("filtered().length"),0,'Explicit level still applies');
+  run("state.prefs.exact=''; state.prefs.facets.elements=['Terra']");
+  assert.equal(run("filtered().length"),0,'Other filters still apply');
+  run("state.prefs.facets=F.empty(); state.prefs.query='   '");
+  assert.equal(run("filtered().length"),data.quests.filter(q=>q.level<=50).length);
+  run("profile().level=100;state.prefs.query='magmaring'");
+  assert.equal(run("bulkCandidates('filtered').length"),1);
+  assert.ok(!run("card(filtered()[0]).includes('Indisponível para seu nível')"));
   run("state.prefs.board='100–110'; state.prefs.exact='100'; state.prefs.query='magmaring'");
   assert.equal(run("filtered().length"),1);
   assert.equal(run("filtered()[0].name"),"Mutação Vulcânica");
