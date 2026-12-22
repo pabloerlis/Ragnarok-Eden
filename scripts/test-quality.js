@@ -207,6 +207,47 @@ async function testFlow(browser, viewport, name, mobile=false) {
     throw err;
   } finally { await ctx.close(); }
 }
+async function testLevel50Board(browser) {
+  // Reproduce the reported Android scenario and check rendered geometry, not just DOM presence.
+  for(const viewport of [{width:393,height:873},{width:320,height:568}]){
+    const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,viewport,true);
+    try{
+      const expected=data.quests.filter(q=>q.board==='1–39').map(q=>q.id).sort();
+      assert.equal(expected.length,12);
+      await setMobileLevel(page,50);
+      assert.equal(await page.locator('#exact').inputValue(),'eligible');
+      const toggle=page.locator('[data-action="board-toggle"][data-key="1–39"]');
+      await toggle.tap();
+      const board=toggle.locator('..'), rows=board.locator('.quest-toggle'), missions=board.locator('[data-quest]');
+      assert.equal(await rows.count(),expected.length);
+      assert.deepEqual((await missions.evaluateAll(es=>es.map(e=>e.dataset.quest))).sort(),expected);
+      assert.equal(await board.locator('[data-action="accept-board"]').isVisible(),true);
+      assert.match(await board.locator('[data-action="accept-board"]').textContent(),/12/);
+      const geometry=await board.evaluate(e=>{
+        const row=e.querySelector('.quest-toggle'), rect=row.getBoundingClientRect();
+        const bar=document.querySelector('.topbar').getBoundingClientRect(), nav=document.querySelector('.bottom-nav').getBoundingClientRect();
+        const box=e.querySelector('.mission-list').getBoundingClientRect();
+        return {first:rect.toJSON(),top:bar.bottom,bottom:nav.top,listHeight:box.height,all:[...e.querySelectorAll('.quest-toggle')].every(r=>r.getBoundingClientRect().height>0)};
+      });
+      assert.ok(geometry.first.top>=geometry.top-2 && geometry.first.bottom<=geometry.bottom+2, 'First mission not immediately visible: '+JSON.stringify(geometry));
+      assert.ok(geometry.all&&geometry.listHeight>=expected.length*44,'Collapsed or clipped list');
+      await screenshot(page,'nv50-placa-'+viewport.width);
+      // Inspect before accepting: the objective and map must be available, not just the batch action.
+      await rows.first().tap();
+      assert.equal(await board.locator('.objective-check').count(),2);
+      assert.equal(await board.locator('.obj-list').first().isVisible(),true);
+      assert.match(await board.locator('.obj-list').first().textContent(),/Salgueiro/);
+      assert.ok(await board.locator('.map-code').count()>0);
+      await rows.first().tap();
+      await board.locator('[data-action="accept-board"]').tap();
+      assert.equal(await rows.count(),expected.length);
+      assert.equal(await board.locator('.quest-toggle .status.working').count(),expected.length);
+      await noOverflow(page,'level 50 board '+viewport.width);
+      assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
+      console.log('OK: personagem nível 50, 12 missões visíveis na placa 1–39, inspeção e aceitação, '+viewport.width+'×'+viewport.height+'.');
+    }finally{await ctx.close();}
+  }
+}
 async function testDisclosure(browser) {
   const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
   try {
@@ -329,6 +370,7 @@ async function testFallback(browser) {
     await testFlow(browser,{width:1440,height:900},'desktop');
     await testFlow(browser,{width:393,height:873},'mobile',true);
     await testFlow(browser,{width:360,height:800},'mobile-estreito',true);
+    await testLevel50Board(browser);
     await testDisclosure(browser);
     await testMigration(browser);
     await testFallback(browser);

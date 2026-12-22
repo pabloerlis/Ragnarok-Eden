@@ -932,3 +932,21 @@ dialog{background:linear-gradient(145deg,#283d45,#192a32);border-color:#7e9190;b
 .journey-warning>summary::before{content:'+';color:#f0d09b;font-size:17px}
 .journey-warning[open]>summary::before{content:'−'}
 .journey-warning[open] p{margin-top:5px}
+
+/* v1.4.1 — normal block flow for dense lists in mobile WebViews.
+   No overflow clipping on expanded boards or mission summaries. */
+.board-list,.mission-list{display:block;width:100%;min-width:0;height:auto;max-height:none;overflow:visible}
+.board-list>.board-accordion+.board-accordion{margin-top:7px}
+.board-accordion{overflow:visible;min-width:0;height:auto;max-height:none}
+.board-toggle{border-radius:8px}
+.board-body{height:auto;max-height:none;overflow:visible;border-radius:0 0 8px 8px}
+.mission-list-item{display:block;min-width:0;width:100%;height:auto}
+.mission-list-item+.mission-list-item{margin-top:7px}
+.mission-list .quest.compact-quest{display:block;width:100%;min-height:0;max-height:none;overflow:visible}
+.mission-list .quest-toggle{display:grid;min-height:70px;border-radius:6px}
+@media(max-width:800px){
+  .board-list>.board-accordion+.board-accordion,
+  .mission-list-item+.mission-list-item{margin-top:6px}
+  .board-body-tools{gap:6px;margin-bottom:6px}
+  .board-body-tools button{min-height:38px}
+}

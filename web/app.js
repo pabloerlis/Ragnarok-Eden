@@ -77,6 +77,15 @@ function trimOpen(set,limit){while(limit>0&&set.size>limit)set.delete(set.values
 function expandItem(set,key,limit){if(!set.has(key)){set.add(key);trimOpen(set,limit);}}
 function toggleItem(set,key,limit){if(set.has(key))set.delete(key);else expandItem(set,key,limit);}
 function keepHeaderInView(id){const el=$('#'+id),r=el?.getBoundingClientRect?.();if(r&&(r.top<72||r.bottom>window.innerHeight-70))el.scrollIntoView?.({block:'start'});}
+function revealBoardContents(id){
+  const header=$('#'+id);
+  if(!header||header.getAttribute('aria-expanded')!=='true'){keepHeaderInView(id);return;}
+  // Opening a long board must expose the mission names, not just its bulk button.
+  // Use window scroll explicitly rather than WebView-dependent scrollIntoView alignment.
+  const r=header.getBoundingClientRect(), bar=$('.topbar')?.getBoundingClientRect();
+  const inset=Math.max(8,(bar?.bottom??64)+8);
+  window.scrollTo(0,Math.max(0,window.scrollY+r.top-inset));
+}
 function setDisclosureLimit(key,value){const n=Number(value), max=key==='boardLimit'?8:20;if(!Number.isInteger(n)||n<0||n>max)return;getPrefs()[key]=n;trimOpen(key==='boardLimit'?openBoards:openMissions,n);if(key==='missionLimit')trimOpen(openSteps,n);persist();render();}
 const hallBoards=boards.filter(b=>b!=='Todas');
 const profile=()=>state.profiles[state.active], getPrefs=()=>state.prefs;
@@ -306,7 +315,7 @@ function boardAccordion(quests) {
       '<span class="board-preview"><strong>'+esc(title)+'</strong><small>'+rows.length+' de '+all.length+' missões · '+eligible+' novas elegíveis'+(active?' · '+active+' na rota':'')+'</small></span>'+
       (recommended?'<span class="board-recommended">Seu nível</span>':'')+'<span class="disclosure-chevron" aria-hidden="true"></span></button>'+
       '<div class="board-body" id="board-body-'+key+'" '+(open?'':'hidden')+'>'+(open?
-        (rows.length?'<div class="board-body-tools"><span>'+rows.length+' missões nos filtros</span><button class="primary" data-action="accept-board" data-key="'+esc(b)+'" '+(!bulkCandidates('board',b).length?'disabled':'')+'>Aceitar placa · '+bulkCandidates('board',b).length+'</button></div><div class="mission-list">'+rows.map(q=>card(q)).join('')+'</div>':'<p class="board-empty">Nenhuma missão para o nível ou filtros atuais. Selecione “Todos os níveis” para planejar outras missões.</p>'):'')+'</div></section>';
+        (rows.length?'<div class="board-body-tools"><span>'+rows.length+' missões nesta lista</span><button class="primary" data-action="accept-board" data-key="'+esc(b)+'" '+(!bulkCandidates('board',b).length?'disabled':'')+'>Aceitar placa · '+bulkCandidates('board',b).length+'</button></div><div class="mission-list" role="list" aria-label="Missões de '+esc(plaqueLabel(b))+'">'+rows.map(q=>'<div class="mission-list-item" role="listitem">'+card(q)+'</div>').join('')+'</div>':'<p class="board-empty">Nenhuma missão para o nível ou filtros atuais. Selecione “Todos os níveis” para planejar outras missões.</p>'):'')+'</div></section>';
   }).join('')+'</div>';
 }
 function maybeRevealMatchingBoard(quests) {
@@ -584,7 +593,7 @@ document.addEventListener('click',ev=>{
   switch(a){
     case 'show-hall':catalogPage='hall';switchView('catalog',true);break;
     case 'back-hall':case 'back-list':switchView('catalog');break;
-    case 'board-toggle':if(hallBoards.includes(b.dataset.key)){toggleItem(openBoards,b.dataset.key,getPrefs().boardLimit);renderResults(false);keepHeaderInView(b.id);}break;
+    case 'board-toggle':if(hallBoards.includes(b.dataset.key)){toggleItem(openBoards,b.dataset.key,getPrefs().boardLimit);renderResults(false);revealBoardContents(b.id);}break;
     case 'mission-toggle':if(q){toggleItem(openMissions,q.id,getPrefs().missionLimit);render();keepHeaderInView(b.id);}break;
     case 'step-toggle':toggleItem(openSteps,b.dataset.key,getPrefs().missionLimit);render();keepHeaderInView(b.id);break;
     case 'accept-board':if(hallBoards.includes(b.dataset.key))acceptBulk('board',b.dataset.key);break;
