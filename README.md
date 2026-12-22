@@ -4,11 +4,15 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 ## Como usar
 
-- **Placas:** abra as pequenas placas da lista e expanda apenas as missões que desejar; o salão 3D permanece disponível como modo alternativo. Por padrão, a lista usa o nível base do personagem; escolha “Todos os níveis” ou um nível exato para planejar o futuro. Aceite em lote por placa, por nível em todas as placas ou por filtros; a elegibilidade indica nível mínimo atingido. Os filtros incluem nível, acesso, estado e elemento dos alvos.
+- **Placas:** abra as pequenas placas da lista e expanda apenas as missões que desejar; o salão 3D permanece disponível como modo alternativo. Por padrão, a lista usa o nível base do personagem; escolha “Todos os níveis” ou um nível exato para planejar o futuro. Aceite em lote por placa, por nível em todas as placas ou por filtros; a elegibilidade indica nível mínimo atingido. Em “Mais filtros”, combine níveis, elementos, monstros-alvo, mapas, região, tipo, acesso, estado, evidência de mapa, XP mínimo e proximidade de um mapa de referência.
 - **Minha rota:** planeje as missões aceitas por proximidade documentada/agrupamento, XP base/classe por etapa ou elementos. Copie a sequência de /navi, marque os objetivos e entregas. O progresso permanece no dispositivo por personagem.
 - **Acessos:** consulte requisitos documentados, NPCs e comandos de navegação copiáveis.
 - **Atualizar:** no Android, baixa do GitHub os arquivos da aplicação e do catálogo, valida SHA-256 e só ativa a versão depois da validação. Se a conexão falhar ou o pacote estiver inconsistente, preserva a versão anterior.
 - Sem conexão, o APK usa o pacote local instalado. O aplicativo-base (Java/WebView) só precisa recompilar se houver alteração da camada nativa, da segurança ou do protocolo de atualização.
+
+## Filtros combináveis (v1.5)
+
+Selecione várias opções em cada categoria (OU) e combine categorias diferentes (E). Ao combinar monstro e elemento, ambos devem pertencer ao mesmo objetivo. Proximidade usa apenas conexões dirigidas cadastradas (0 = mesmo mapa); não estima distância física. Filtros ativos aparecem como chips removíveis e a aceitação filtrada inclui todos os resultados elegíveis, mesmo os não expandidos.
 
 ## Interface compacta (v1.4)
 
@@ -16,7 +20,7 @@ Em **Expansões**, escolha quantas placas e quantas missões/etapas podem perman
 
 ## Estrutura
 
-- `web/index.html`, `web/styles.css`, `web/app.js`, `web/hall.js`, `web/route-engine.js`: aplicação web sem dependências externas, com salão 3D original em WebGL. [Documentação do salão](docs/SALAO-3D.md).
+- `web/index.html`, `web/styles.css`, `web/app.js`, `web/hall.js`, `web/route-engine.js`, `web/filter-engine.js`: aplicação web sem dependências externas, com salão 3D original em WebGL. [Documentação do salão](docs/SALAO-3D.md).
 - `web/quests.json`: catálogo de 304 entradas (210 placas por nível, 74 caçadas especiais e 20 entregas).
 - `web/manifest.json`: arquivos, tamanho e hashes SHA-256 para atualização.
 - `android/`: projeto Gradle do aplicativo-base Android.
@@ -25,7 +29,7 @@ Em **Expansões**, escolha quantas placas e quantas missões/etapas podem perman
 ## Atualização sem novo APK
 
 1. Edite os arquivos em `web/`. Para dados, mantenha IDs de missão estáveis para preservar progresso; incremente a versão do catálogo quando pertinente.
-2. Execute `python3 scripts/manifest.py`, `python3 scripts/validate.py` e `node scripts/test-web.js`. Execute `node scripts/test-mission-flow.js` e `node scripts/test-route-engine.js`. Execute também a suíte de qualidade web em navegador antes de publicar.
+2. Execute `python3 scripts/manifest.py`, `python3 scripts/validate.py` e `node scripts/test-web.js`. Execute `node scripts/test-mission-flow.js` e `node scripts/test-route-engine.js` e `node scripts/test-filter-engine.js`. Execute também a suíte de qualidade web em navegador antes de publicar.
 3. Publique o pacote validado em um único commit na branch `main`, incluindo o manifesto. Evite atualizar arquivos remotamente um por um: clientes podem encontrar uma combinação de versões e rejeitar a instalação.
 4. No APK, toque em **Atualizar**. O aplicativo valida e instala a nova versão em armazenamento privado, usando a mesma origem da WebView para preservar o progresso.
 

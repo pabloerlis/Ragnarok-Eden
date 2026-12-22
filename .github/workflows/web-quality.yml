@@ -41,6 +41,7 @@ jobs:
           node scripts/test-web.js
           node scripts/test-mission-flow.js
           node scripts/test-route-engine.js
+          node scripts/test-filter-engine.js
       - name: Instalar Chromium para regressão
         run: |
           npm install --no-save --no-package-lock --ignore-scripts playwright@1.62.1

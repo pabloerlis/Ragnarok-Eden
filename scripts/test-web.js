@@ -11,7 +11,7 @@ const context = vm.createContext({
    document:{querySelector:element,querySelectorAll:()=>[],addEventListener(){}},
    localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},
    fetch:async()=>({ok:true,json:async()=>data}),
-   window:{scrollTo(){}}, console, setTimeout:()=>0,clearTimeout:()=>{},confirm:()=>true
+   window:{scrollTo(){},EdenFilters:require('../web/filter-engine.js')}, console, setTimeout:()=>0,clearTimeout:()=>{},confirm:()=>true
 });
 vm.runInContext(fs.readFileSync("web/app.js","utf8"),context);
 setImmediate(()=>{

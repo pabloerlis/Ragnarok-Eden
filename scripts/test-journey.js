@@ -30,7 +30,7 @@ async function setLevel(page,level,mobile=false) {
   assert.equal((await state(page)).profiles.default.level,level);
 }
 async function openBoard(page,board) {
-  const advanced=page.locator('.filter-advanced');if(!await advanced.evaluate(e=>e.open))await advanced.locator('summary').click();
+  const advanced=page.locator('.filter-advanced');if(!await advanced.evaluate(e=>e.open))await advanced.locator(':scope > summary').click();
   await page.locator('#board-filter').selectOption(board);
   await page.locator('.board-toggle[aria-expanded="true"]').waitFor();
   await showBulk(page);
@@ -76,8 +76,10 @@ async function desktop(browser){
   const fire=boardQuests.filter(q=>q.objectives.some(o=>o.action==='caçar'&&o.element==='Fogo'&&o.elementSource));
   assert.ok(fire.length,'Documented Fogo targets must exist in the board fixture');
   await page.locator('#exact').selectOption('');
-  if(!await page.locator('.filter-advanced').evaluate(e=>e.open))await page.locator('.filter-advanced summary').click();
-  await page.locator('#element-filter').selectOption('Fogo');
+  if(!await page.locator('.filter-advanced').evaluate(e=>e.open))await page.locator('.filter-advanced > summary').click();
+  await page.locator('[data-facet="elements"] > summary').click();
+  const fireChoice=page.locator('[data-facet-key="elements"][value="Fogo"]');
+  await fireChoice.check();
   const fireIds=await page.locator('[data-quest]').evaluateAll(nodes=>nodes.map(n=>n.dataset.quest).sort());
   assert.deepEqual(fireIds,idOf(fire),'Element filter must match documented fire target quests exactly');
   for(const q of fire){
@@ -88,7 +90,7 @@ async function desktop(browser){
   const sourceCard=card(page,fire[0].id);
   await sourceCard.locator('[data-action="detail"]').click();
   assert.ok(await sourceCard.getByRole('link',{name:'Fonte do elemento'}).count());
-  await page.locator('#element-filter').selectOption('all');
+  await fireChoice.uncheck();
   assert.equal(await page.locator('[data-quest]').count(),boardQuests.length);
   // Start with partial and delivered entries: a batch may not overwrite either.
   await expandQuest(page,questWithPartial.id);
@@ -213,7 +215,58 @@ async function mobile(browser){
   console.log('OK: 360px mobile touch acceptance, itinerary, checklist, delivery and no overflow.');
  }finally{await ctx.close();}
 }
+async function facets(browser){
+ const {ctx,page,badRequests,errors}=await launchPage(browser,true);
+ try{
+  await page.locator('.filter-advanced > summary').tap();
+  const choose=async(key,value,search='')=>{
+   const picker=page.locator('[data-facet="'+key+'"]');
+   if(!await picker.evaluate(e=>e.open))await picker.locator(':scope > summary').tap();
+   const input=picker.locator('.facet-search');
+   if(await input.count())await input.fill(search);
+   await picker.locator('[data-facet-key="'+key+'"][value='+JSON.stringify(value)+']').check();
+   await picker.locator(':scope > summary').tap();
+  };
+  await choose('levels','100','100');
+  await choose('levels','110','110');
+  assert.equal(await page.locator('#exact').inputValue(),'multi');
+  await choose('elements','Fogo');
+  await choose('monsters','magmaring','magmaring');
+  await choose('maps','ve_fild03','ve_fild03');
+  await choose('nearMap','ve_fild03','ve_fild03');
+  await page.locator('#near-hops').selectOption('0');
+  await choose('statuses','available');
+  await choose('kinds','plate');
+  await page.locator('#min-base').fill('150000');
+  await page.locator('#min-base').press('Tab');
+  assert.equal(await page.locator('#result-count').textContent(),'1 missões');
+  assert.equal(await card(page,filteredQuest.id).count(),1);
+  assert.equal(await page.locator('.active-filter-chip').count(),9);
+  assert.equal(await page.locator('#sort').inputValue(),'proximity');
+  assert.match(await card(page,filteredQuest.id).textContent(),/Mesmo mapa/);
+  await noOverflow(page,'multi-filter panel at 360px');
+  if(process.env.QUALITY_ARTIFACTS){
+    fs.mkdirSync(process.env.QUALITY_ARTIFACTS,{recursive:true});
+    await page.screenshot({path:path.join(process.env.QUALITY_ARTIFACTS,'mobile-filtros-combinados.png')});
+  }
+  await page.locator('#facet-result-button').tap();
+  await page.locator('[data-action="remove-filter"][data-key="levels"][data-value="110"]').tap();
+  const saved=(await state(page)).prefs.facets;
+  assert.deepEqual(saved.levels,['100']);
+  assert.deepEqual(saved.elements,['Fogo']);
+  assert.deepEqual(saved.maps,['ve_fild03']);
+  await page.reload();await page.waitForSelector('[data-quest]');
+  assert.equal(await page.locator('#result-count').textContent(),'1 missões');
+  assert.deepEqual((await state(page)).prefs.facets,saved);
+  await page.locator('[data-action="accept-board-filtered"][data-key="100–110"]').tap();
+  assert.deepEqual(await selectedIds(page),[filteredQuest.id]);
+  assert.equal(await page.locator('#result-count').textContent(),'0 missões');
+  await noOverflow(page,'multi-filter empty results at 360px');
+  assert.deepEqual(errors,[]);assert.deepEqual(badRequests,[]);
+  console.log('OK: 360px combined filters, search within dropdowns, multi-level, proximity, chips, persistence and filtered batch.');
+ }finally{await ctx.close();}
+}
 (async()=>{
  const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader']});
- try{await desktop(browser);await mobile(browser);}finally{await browser.close();}
+ try{await desktop(browser);await mobile(browser);await facets(browser);}finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

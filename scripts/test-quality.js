@@ -18,7 +18,7 @@ const visible = (page, css) => page.locator(`${css}:visible`).first();
 const card = page => page.locator(`[data-quest="${QUEST}"]`);
 async function waitForList(page) {await page.waitForSelector('.board-list');}
 async function expandQuest(page){const button=card(page).locator('[data-action="mission-toggle"]');if(await button.getAttribute('aria-expanded')!=='true')await button.click();}
-async function scopeBoard(page, board='100–110'){const details=page.locator('.filter-advanced');if(!await details.evaluate(e=>e.open))await details.locator('summary').click();await page.locator('#board-filter').selectOption(board);const button=page.locator('[data-action="board-toggle"][data-key="'+board+'"]');if(await button.getAttribute('aria-expanded')!=='true')await button.click();await waitForCatalog(page);}
+async function scopeBoard(page, board='100–110'){const details=page.locator('.filter-advanced');if(!await details.evaluate(e=>e.open))await details.locator(':scope > summary').click();await page.locator('#board-filter').selectOption(board);const button=page.locator('[data-action="board-toggle"][data-key="'+board+'"]');if(await button.getAttribute('aria-expanded')!=='true')await button.click();await waitForCatalog(page);}
 async function openHallBoard(page, board='100–110') {
   await page.locator('.hall-grid [data-board="'+board+'"]').click();
   await page.waitForSelector('[data-quest]');
