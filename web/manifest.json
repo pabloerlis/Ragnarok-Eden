@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "app.js",
-      "size": 79399,
-      "sha256": "0a7065ebb07ec5278e12db865d90ed83dddea246927c626658dbaf4f105b4070"
+      "size": 79713,
+      "sha256": "10c2aee14bc3fc2a92146c9864fce680a1ad72b2ce7b8dd420e9ccfcd79de772"
     },
     {
       "path": "filter-engine.js",

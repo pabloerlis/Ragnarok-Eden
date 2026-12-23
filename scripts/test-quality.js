@@ -441,6 +441,7 @@ async function testMinimalNavigation(browser) {
     await page.locator('[data-settings="profiles"] > summary').tap();
     assert.ok(await page.locator('#settings-profile').isVisible());
     await page.locator('[data-settings="interface"] > summary').tap();
+    await page.waitForFunction(()=>document.querySelectorAll('.settings-panel[open]').length===1);
     assert.equal(await page.locator('.settings-panel[open]').count(),1);
     assert.ok(await page.locator('#page-size').isVisible());
     await noOverflow(page,'minimal navigation');

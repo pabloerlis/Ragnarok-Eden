@@ -75,7 +75,7 @@ let timer, syncing=false, advancedOpen=false, visibleLimit=48, clearRouteProfile
 let catalogPage='missions', hallIndex=null, hallDispose=null;
 const openBoards=new Set(), openMissions=new Set(), openSteps=new Set();
 let bulkOpen=false, displayOpen=false, profileOpen=false, settingsOpen='';
-let routeMode='checklist';
+let routeMode='checklist', routeSummaryOpen=false,routeMoreOpen=false;
 const pages=new Map(), PAGE_SIZE=12;
 function pageOf(key,items){
   const size=getPrefs().pageSize===0?Math.max(1,items.length):PAGE_SIZE;
@@ -514,9 +514,9 @@ function route() {
   const shown=lanes.filter(([k])=>planFilter==='all'||planFilter===k);
   return '<div class="heading"><div><h1>Minha rota</h1><p>'+selected.length+' missões · '+ready.length+' prontas</p></div></div>'+mobileProfile()+
     '<div class="route-top-actions">'+clearRouteButton()+'</div>'+
-    (selected.length?'<div class="route-tabs" role="group" aria-label="Modo da rota">'+[['checklist','Checklist'],['journey','Expedição']].map(([key,label])=>'<button data-action="route-mode" data-key="'+key+'" aria-pressed="'+(routeMode===key)+'">'+label+'</button>').join('')+'</div><section class="route-journey-pane" '+(routeMode!=='journey'?'hidden':'')+'>'+journeyPanel(working,ready)+'</section><section class="route-checklist-pane" '+(routeMode!=='checklist'?'hidden':'')+'><details class="route-summary disclosure-section"><summary>Resumo de progresso e XP</summary>'+metrics()+'</details><div class="route-tools" id="route-checklist" tabindex="-1"><div class="chips" role="group" aria-label="Estados da rota">'+[['all','Todas',selected],...lanes].map(([k,l,qs])=>'<button class="chip '+(k===planFilter?'active':'')+'" data-action="route-filter" data-filter="'+k+'" aria-pressed="'+(k===planFilter)+'">'+l+' <span>'+qs.length+'</span></button>').join('')+'</div>'+
+    (selected.length?'<div class="route-tabs" role="group" aria-label="Modo da rota">'+[['checklist','Checklist'],['journey','Expedição']].map(([key,label])=>'<button data-action="route-mode" data-key="'+key+'" aria-pressed="'+(routeMode===key)+'">'+label+'</button>').join('')+'</div><section class="route-journey-pane" '+(routeMode!=='journey'?'hidden':'')+'>'+journeyPanel(working,ready)+'</section><section class="route-checklist-pane" '+(routeMode!=='checklist'?'hidden':'')+'><details class="route-summary disclosure-section" '+(routeSummaryOpen?'open':'')+'><summary>Resumo de progresso e XP</summary>'+metrics()+'</details><div class="route-tools" id="route-checklist" tabindex="-1"><div class="chips" role="group" aria-label="Estados da rota">'+[['all','Todas',selected],...lanes].map(([k,l,qs])=>'<button class="chip '+(k===planFilter?'active':'')+'" data-action="route-filter" data-filter="'+k+'" aria-pressed="'+(k===planFilter)+'">'+l+' <span>'+qs.length+'</span></button>').join('')+'</div>'+
     '</div>'+
-    '<div class="kanban compact-kanban '+(planFilter!=='all'?'single-lane':'')+'">'+shown.map(([key,title,qs])=>'<section class="lane" aria-label="'+esc(title)+'"><h2 class="lane-title">'+title+' <span>'+qs.length+'</span></h2>'+(qs.length?'<div class="lane-cards">'+pageOf('route:'+key,qs).rows.map(q=>card(q)).join('')+'</div>'+pager('route:'+key,qs):'<div class="empty lane-empty">Nenhuma missão neste estado.</div>')+'</section>').join('')+'</div><details class="route-more disclosure-section"><summary>Opções do checklist</summary>'+displayOptions()+'<button class="secondary" data-action="reset-progress">Reiniciar objetivos (manter missões)</button></details></section>'
+    '<div class="kanban compact-kanban '+(planFilter!=='all'?'single-lane':'')+'">'+shown.map(([key,title,qs])=>'<section class="lane" aria-label="'+esc(title)+'"><h2 class="lane-title">'+title+' <span>'+qs.length+'</span></h2>'+(qs.length?'<div class="lane-cards">'+pageOf('route:'+key,qs).rows.map(q=>card(q)).join('')+'</div>'+pager('route:'+key,qs):'<div class="empty lane-empty">Nenhuma missão neste estado.</div>')+'</section>').join('')+'</div><details class="route-more disclosure-section" '+(routeMoreOpen?'open':'')+'><summary>Opções do checklist</summary>'+displayOptions()+'<button class="secondary" data-action="reset-progress">Reiniciar objetivos (manter missões)</button></details></section>'
     :'<div class="empty"><h2>Monte sua rota</h2><p>Adicione uma missão no catálogo ou marque um objetivo para começar.</p><button class="primary" data-view="catalog">Explorar missões</button></div>');
 }
 function accessPage() {
@@ -535,7 +535,7 @@ function accessPage() {
     '<div class="note">A atualização oficial de fevereiro de 2026 documenta entradas facilitadas em cinco áreas: '+externalLink(db.sources.official,'ler patch oficial')+'.</div>';
 }
 function settings() {
-  const panel=(key,title)=>'<details class="settings-panel disclosure-section panel" data-settings="'+key+'" '+(settingsOpen===key?'open':'')+'><summary>'+title+'</summary><div class="settings-content">';
+  const panel=(key,title)=>'<details name="settings-sections" class="settings-panel disclosure-section panel" data-settings="'+key+'" '+(settingsOpen===key?'open':'')+'><summary>'+title+'</summary><div class="settings-content">';
   return '<div class="heading"><div><h1>Configurações</h1><p>Gerencie personagens, backups e atualizações.</p></div></div><div class="settings-grid">'+
     panel('profiles','Personagens')+'<label>Personagem ativo<select id="settings-profile">'+listOfProfiles()+'</select></label><label>Nível base<input id="settings-level" type="number" inputmode="numeric" min="1" max="300" value="'+profile().level+'"></label><button data-action="new-profile" class="primary">Criar outro personagem</button><button data-action="rename-profile" class="secondary">Renomear personagem</button><button data-action="reset-progress" class="secondary danger">Reiniciar objetivos (manter missões)</button>'+clearRouteButton()+'<button data-action="delete-profile" class="secondary danger" '+(Object.keys(state.profiles).length<2?'disabled':'')+'>Excluir personagem ativo</button></div></details>'+
     panel('interface','Interface')+disclosureControls()+'</div></details>'+
@@ -576,6 +576,7 @@ function render() {
   if(!db)return;
   const focus=focusKey(document.activeElement);
   const previousBulk=$('.bulk-disclosure'),previousDisplay=$('.display-options'), previousProfile=$('.profile-mobile');
+  const summary=$('.route-summary'),more=$('.route-more');if(typeof summary?.open==='boolean')routeSummaryOpen=summary.open;if(typeof more?.open==='boolean')routeMoreOpen=more.open;
   if(typeof previousProfile?.open==='boolean')profileOpen=previousProfile.open;
   if(typeof previousBulk?.open==='boolean')bulkOpen=previousBulk.open;
   if(typeof previousDisplay?.open==='boolean')displayOpen=previousDisplay.open;
