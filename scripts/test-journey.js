@@ -34,6 +34,12 @@ async function openBoard(page,board) {
   const advanced=page.locator('.filter-advanced');if(!await advanced.evaluate(e=>e.open))await advanced.locator(':scope > summary').click();
   await page.locator('#board-filter').selectOption(board);
   await page.locator('.board-toggle[aria-expanded="true"]').waitFor();
+  // These legacy assertions inspect all rows, so explicitly select the unlimited view.
+  const display=page.locator('.display-options');
+  if(!await display.evaluate(e=>e.open))await display.locator('summary').click();
+  await page.locator('#page-size').selectOption('0');
+  assert.equal((await state(page)).prefs.pageSize,0);
+  if(await display.evaluate(e=>e.open))await display.locator('summary').click();
   await showBulk(page);
 }
 async function showBulk(page){const el=page.locator('.bulk-disclosure');if(!await el.evaluate(e=>e.open))await el.locator('summary').click();}
