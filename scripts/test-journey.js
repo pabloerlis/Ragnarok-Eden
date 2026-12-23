@@ -24,6 +24,7 @@ const card=(page,id)=>page.locator('[data-quest="'+id+'"]');
 const navigation=(page,name)=>page.locator('[data-view="'+name+'"]:visible').first();
 const stepIds=step=>step.locator('[data-action="journey-open"]').evaluateAll(nodes=>nodes.map(node=>node.dataset.id));
 async function setLevel(page,level,mobile=false) {
+  if(mobile){const d=page.locator('.profile-mobile');if(!await d.evaluate(e=>e.open))await d.locator('summary').click();}
   const input=page.locator(mobile?'#mobile-level':'#character-level');
   await input.fill(String(level));
   await input.press('Tab');
@@ -126,6 +127,7 @@ async function desktop(browser){
   await noOverflow(page,'desktop acceptance panel');
   // Route includes each pending mission exactly once, excludes delivered, and follows the chosen start.
   await navigation(page,'plan').click();
+  await page.locator('[data-action="route-mode"][data-key="journey"]').click();
   await page.waitForSelector('.journey-step');
   const pending=afterIds.filter(id=>id!==questDelivered.id);
   const linkIds=await page.locator('.journey-quests [data-action="journey-open"]').evaluateAll(nodes=>nodes.map(n=>n.dataset.id));
@@ -164,6 +166,7 @@ async function desktop(browser){
   assert.equal(await card(page,firstId).locator('[data-action="advance"]').evaluate(node=>document.activeElement===node),true);
   // Preferences and selected missions survive a reload.
   await page.reload();await page.waitForSelector('.board-list');await navigation(page,'plan').click();
+  await page.locator('[data-action="route-mode"][data-key="journey"]').click();
   await page.waitForSelector('.journey-step');
   assert.equal(await page.locator('#journey-mode').inputValue(),'element');
   assert.equal(await page.locator('#journey-start').inputValue(),start);
@@ -196,6 +199,7 @@ async function mobile(browser){
   await bulk(page,'filtered').tap();
   assert.deepEqual(await selectedIds(page),[filteredQuest.id]);
   await navigation(page,'plan').tap();
+  await page.locator('[data-action="route-mode"][data-key="journey"]').tap();
   await page.waitForSelector('.journey-step');
   await noOverflow(page,'360px journey');
   assert.equal(await page.locator('.journey-quests [data-action="journey-open"]').count(),1);

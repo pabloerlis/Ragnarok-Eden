@@ -66,5 +66,15 @@ setImmediate(()=>{
   assert.equal(run("cleanState(fresh()).prefs.missionLimit"),1);
   assert.equal(run("cleanState({...fresh(),prefs:{board:'100–110',eligible:false}}).prefs.eligible"),true);
   assert.equal(run("cleanState({...fresh(),prefs:{...fresh().prefs,boardLimit:0,missionLimit:5}}).prefs.missionLimit"),5);
+  run("state.prefs.pageSize=12; pages.clear(); var sample=Array.from({length:29},(_,i)=>i)");
+  assert.equal(run("pageOf('test',sample).rows.length"),12);
+  run("pages.set('test',1)");
+  assert.equal(run("pageOf('test',sample).rows[0]"),12);
+  run("pages.set('test',10)");
+  assert.equal(run("pageOf('test',sample).current"),2);
+  assert.equal(run("pageOf('test',sample).rows.length"),5);
+  run("state.prefs.pageSize=0");
+  assert.equal(run("pageOf('test',sample).rows.length"),29);
+  assert.equal(run("cleanState({...fresh(),prefs:{...fresh().prefs,pageSize:0}}).prefs.pageSize"),0);
   console.log("OK: catálogo, filtros, busca, estados do checklist, persistência, comando navi, acesso e entradas inválidas.");
 });

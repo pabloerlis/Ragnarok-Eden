@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-  <meta name="theme-color" content="#101a20">
+  <meta name="theme-color" content="#161b20">
   <meta name="description" content="Guia independente das missões do Éden — Ragnarok LATAM">
   <title>Ragnarok Eden</title>
   <link rel="stylesheet" href="styles.css">
@@ -31,8 +31,9 @@
       <button data-view="access"><span aria-hidden="true">⌖</span> Acessos</button>
       <button data-view="settings"><span aria-hidden="true">⚙︎</span> Configurações</button>
     </nav>
-    <p class="side-label">Placas do Éden</p>
-    <div id="side-boards" class="side-boards" aria-label="Placas do Éden"></div>
+    <details class="sidebar-boards disclosure-section"><summary>Ir para uma placa</summary>
+      <div id="side-boards" class="side-boards" aria-label="Placas do Éden"></div>
+    </details>
     <div class="side-bottom"><span class="dot" aria-hidden="true"></span><span id="side-version">Carregando catálogo…</span></div>
   </aside>
   <main class="main">

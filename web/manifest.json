@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "app.js",
-      "size": 75342,
-      "sha256": "59da0d732e4212acbcaed7283f966d189e44b991502a576a639c7db9431893eb"
+      "size": 79399,
+      "sha256": "0a7065ebb07ec5278e12db865d90ed83dddea246927c626658dbaf4f105b4070"
     },
     {
       "path": "filter-engine.js",
@@ -20,8 +20,8 @@
     },
     {
       "path": "index.html",
-      "size": 5456,
-      "sha256": "a8146496e3408da16a28f8a3f146cdace6cafec72e4cf8e617ebedd98881bbb7"
+      "size": 5519,
+      "sha256": "f6e2f99463425266767bf118320566ece75823968f3a2d15f21b54df564e38ff"
     },
     {
       "path": "quests.json",
@@ -35,8 +35,8 @@
     },
     {
       "path": "styles.css",
-      "size": 67820,
-      "sha256": "f445a71288f8592d9e6d2f5f33acc647324a4525c630f2d91a0b2a8ff1e8a714"
+      "size": 81409,
+      "sha256": "586225a9d5bb81eb3d139dd0bc60caa4c8f076f9fec004ee1f87fc18843946a6"
     }
   ]
 }

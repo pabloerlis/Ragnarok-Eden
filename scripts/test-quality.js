@@ -18,7 +18,8 @@ const visible = (page, css) => page.locator(`${css}:visible`).first();
 const card = page => page.locator(`[data-quest="${QUEST}"]`);
 async function waitForList(page) {await page.waitForSelector('.board-list');}
 async function expandQuest(page){const button=card(page).locator('[data-action="mission-toggle"]');if(await button.getAttribute('aria-expanded')!=='true')await button.click();}
-async function scopeBoard(page, board='100–110'){const details=page.locator('.filter-advanced');if(!await details.evaluate(e=>e.open))await details.locator(':scope > summary').click();await page.locator('#board-filter').selectOption(board);const button=page.locator('[data-action="board-toggle"][data-key="'+board+'"]');if(await button.getAttribute('aria-expanded')!=='true')await button.click();await waitForCatalog(page);}
+async function scopeBoard(page, board='100–110'){const details=page.locator('.filter-advanced');if(!await details.evaluate(e=>e.open))await details.locator(':scope > summary').click();await page.locator('#board-filter').selectOption(board);const button=page.locator('[data-action="board-toggle"][data-key="'+board+'"]');if(await button.getAttribute('aria-expanded')!=='true')await button.click();await waitForCatalog(page);await showAllMissions(page);}
+async function showAllMissions(page){const d=page.locator('.display-options');if(!await d.evaluate(e=>e.open))await d.locator('summary').click();await page.locator('#page-size').selectOption('0');if(await d.evaluate(e=>e.open))await d.locator('summary').click();}
 async function openHallBoard(page, board='100–110') {
   await page.locator('.hall-grid [data-board="'+board+'"]').click();
   await page.waitForSelector('[data-quest]');
@@ -161,6 +162,7 @@ async function testFlow(browser, viewport, name, mobile=false) {
     await screenshot(page,`${name}-rota`);
     await clickView(page,'settings');
     await noOverflow(page,`${name}: settings`);
+    await page.locator('[data-settings="profiles"] > summary').click();
     await visible(page,'[data-action="new-profile"]').click();
     await page.locator('#profile-name').fill('Perfil QA');
     await page.locator('#profile-level').fill('127');
@@ -172,6 +174,7 @@ async function testFlow(browser, viewport, name, mobile=false) {
     await page.locator('#settings-profile').selectOption('default');
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('eden.state.v1')).active),'default');
     // Backup copy and restore are local. Malformed imports must preserve progress.
+    await page.locator('[data-settings="backup"] > summary').click();
     await page.locator('[data-action="copy-backup"]').click();
     const backup = await page.evaluate(()=>window.__qaCopied);
     assert.equal(JSON.parse(backup).profiles.default.progress[QUEST].delivered,true);
@@ -341,6 +344,7 @@ async function testClearRoute(browser) {
     await page.reload();await waitForList(page);
     await clickView(page,'plan');
     assert.ok(await page.getByRole('heading',{name:'Monte sua rota'}).isVisible());
+    if(!await page.locator('.profile-mobile').evaluate(e=>e.open))await page.locator('.profile-mobile > summary').click();
     await page.locator('#mobile-profile').selectOption('other');
     assert.equal(await page.locator('[data-quest]').count(),1);
     await page.locator('#mobile-profile').selectOption('default');
@@ -405,7 +409,45 @@ async function testDisclosure(browser) {
     console.log('OK: catálogo compacto, seleção automática por nível, limites independentes, ordem de fechamento, modo ilimitado e persistência.');
   }finally{await ctx.close();}
 }
-async function setMobileLevel(page,level){const input=page.locator('#mobile-level');await input.fill(String(level));await input.press('Tab');}
+async function setMobileLevel(page,level){const d=page.locator('.profile-mobile');if(!await d.evaluate(e=>e.open))await d.locator('summary').click();const input=page.locator('#mobile-level');await input.fill(String(level));await input.press('Tab');}
+async function testMinimalNavigation(browser) {
+  const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
+  try {
+    assert.equal(await page.locator('.profile-mobile').evaluate(e=>e.open),false);
+    assert.equal(await page.locator('.board-toggle').count(),8);
+    const board=page.locator('[data-action="board-toggle"][data-key="100–110"]');
+    await board.tap();
+    const panel=board.locator('..'), rows=panel.locator('[data-quest]');
+    assert.equal(await rows.count(),12);
+    const first=await rows.evaluateAll(es=>es.map(e=>e.dataset.quest));
+    await panel.locator('[data-action="page-next"]').first().tap();
+    const second=await rows.evaluateAll(es=>es.map(e=>e.dataset.quest));
+    assert.equal(second.length,8);
+    assert.equal(first.some(id=>second.includes(id)),false);
+    // Pagination never changes batch acceptance: all eligible missions are included.
+    assert.match(await panel.locator('[data-action="accept-board"]').textContent(),/20/);
+    await panel.locator('[data-action="accept-board"]').tap();
+    const saved=await page.evaluate(()=>JSON.parse(localStorage.getItem('eden.state.v1')));
+    assert.equal(Object.keys(saved.profiles.default.progress).length,20);
+    await clickView(page,'plan');
+    assert.ok(await page.locator('.route-checklist-pane').isVisible());
+    assert.equal(await page.locator('.route-journey-pane').isVisible(),false);
+    assert.equal(await page.locator('.lane .quest').count(),12);
+    await page.locator('[data-action="route-mode"][data-key="journey"]').tap();
+    assert.ok(await page.locator('.route-journey-pane').isVisible());
+    assert.equal(await page.locator('.route-checklist-pane').isVisible(),false);
+    await clickView(page,'settings');
+    assert.equal(await page.locator('.settings-panel[open]').count(),0);
+    await page.locator('[data-settings="profiles"] > summary').tap();
+    assert.ok(await page.locator('#settings-profile').isVisible());
+    await page.locator('[data-settings="interface"] > summary').tap();
+    assert.equal(await page.locator('.settings-panel[open]').count(),1);
+    assert.ok(await page.locator('#page-size').isVisible());
+    await noOverflow(page,'minimal navigation');
+    assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
+    console.log('OK: paginação sem perda de missões, lote integral, abas da rota, perfil e ajustes recolhidos.');
+  }finally{await ctx.close();}
+}
 async function testMigration(browser) {
   const {ctx,page,pageErrors}=await createContext(browser,{width:1280,height:900});
   try {
@@ -475,6 +517,7 @@ async function testFallback(browser) {
     await testFutureSearch(browser);
     await testClearRoute(browser);
     await testDisclosure(browser);
+    await testMinimalNavigation(browser);
     await testMigration(browser);
     await testFallback(browser);
   } finally { await browser.close(); }
