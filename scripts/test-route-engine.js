@@ -1,6 +1,6 @@
 'use strict';
 const assert=require('node:assert/strict');
-const {build,elementsForQuest,canonicalElement}=require('../web/route-engine.js');
+const {build,elementsForQuest,canonicalElement,sharedTargets,efficiency,rankCandidates,accessConfirmed}=require('../web/route-engine.js');
 const data=require('../web/quests.json');
 const quest=(id,maps,group,xpBase,xpJob,objectives=[{action:'caçar',target:'Poring',count:5}],mapEvidence='source')=>({id,name:id,maps,group,xpBase,xpJob,objectives,mapEvidence});
 const sample=[
@@ -68,3 +68,28 @@ for(const mode of ['proximity','xp','job','element']) {
   for(const step of real.steps) for(const q of step.quests) assert.deepEqual([...step.maps].sort(),[...new Set(q.maps)].sort());
 }
 console.log('OK: agrupamento de mapas sem duplicar missões, rotas com conexões dirigidas, alternativas, regiões sem distância, XP, elementos, objetivos pendentes, dados incompletos e catálogo completo.');
+
+// Guided hunts: same target and one common map, original objectives retained.
+const repeat={...sample[0],id:'H',name:'H',objectives:[{action:'caçar',target:'Poring',count:11}],level:100};
+const first={...sample[0],level:90}, other={...sample[2],level:120}, missing={...sample[3],level:90};
+const grouped=build([first,repeat],db).steps[0], group=sharedTargets(grouped)[0];
+assert.equal(group.refs.length,2);
+assert.equal(group.max,11);
+assert.equal(group.total,16);
+assert.equal(sharedTargets(grouped,q=>({checks:q.id==='H'?[0]:[]}))[0].refs.length,1);
+assert.equal(sharedTargets({...grouped,maps:['a','b']}).length,2,'uncertain alternatives never merge objectives');
+assert.deepEqual(efficiency(first),{reward:100,kills:5,ratio:20});
+assert.equal(efficiency(missing),null);
+assert.equal(efficiency(sample[5]),null);
+assert.equal(accessConfirmed(first,new Set(['prt_fild01'])),true);
+assert.equal(accessConfirmed(sample[4],new Set(['pay_fild01'])),false);
+const ranked=rankCandidates([first,repeat,other,missing],db,{level:100,target:120,order:'near',startMap:'prt_fild01'});
+assert.equal(ranked.length,4);
+assert.equal(ranked.at(-1).quest.id,'C','future quests remain after available');
+assert.equal(ranked[0].distance,0);
+assert.equal(ranked.find(x=>x.quest.id==='D').distance,null);
+const combination=rankCandidates([first,other,missing],db,{level:100,target:120,order:'combine',activeQuests:[repeat]});
+assert.equal(combination[0].quest.id,'A');
+assert.equal(combination[0].inRouteMap,1);
+assert.deepEqual(rankCandidates([first,repeat,other,missing],db,{level:100,target:120,confirmed:['prt_fild01'],onlyConfirmed:true}).map(x=>x.quest.id).sort(),['A','H']);
+console.log('OK: alvo compartilhado, progresso individual, índice XP/abate, proximidade, combinações e acessos.');

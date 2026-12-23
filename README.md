@@ -14,6 +14,15 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 Selecione várias opções em cada categoria (OU) e combine categorias diferentes (E). Ao combinar monstro e elemento, ambos devem pertencer ao mesmo objetivo. Proximidade usa apenas conexões dirigidas cadastradas (0 = mesmo mapa); não estima distância física. Filtros ativos aparecem como chips removíveis e a aceitação filtrada inclui todos os resultados elegíveis, mesmo os não expandidos.
 
+## Assistente de evolução (v1.7.0)
+
+- **Placas → Ferramentas:** Planejar XP, seleção múltipla, favoritas e filtros salvos. A busca tolera pequenos erros quando não encontra correspondência exata e indica resultados aproximados. A lista contínua ou por placas, densidade compacta/padrão/confortável e tema escuro/claro/automático são escolhidos em Exibição. As preferências e favoritos ficam no dispositivo.
+- **Planejar XP:** nível desejado delimita os níveis mínimos das missões; não é uma previsão de chegada ao nível. Priorize XP base/classe por abate solicitado, recompensa, proximidade registrada ou outros objetivos no mesmo mapa. Índice de XP/abate = recompensa da missão / total de abates solicitados, apenas para caçadas com contagens e recompensa conhecidas. Não estima XP/hora, tempo, bônus, densidade dos monstros nem XP de abates. Missões futuras estão sinalizadas e só podem ser planejadas explicitamente.
+- **Minha rota → Guiada:** próxima etapa pendente, comandos /navi, objetivos individuais e recompensa. Agrupa objetivos de alvo idêntico em um único mapa, se eles existirem; exibe tanto a maior contagem (se houver crédito simultâneo) quanto a soma (se não houver). Nunca confirma automaticamente objetivos do jogo. Múltiplos mapas são tratados como ambíguos. Ao concluir os objetivos da etapa, o guia mostra outra etapa pendente ou oferece as entregas.
+- **Rotas salvas:** modelos nomeáveis, duplicáveis e reutilizáveis em outros personagens. Adicionar modelo soma missões sem substituir progresso já registrado. Modelo guarda as IDs, não o progresso.
+- **Acessos → Meus mapas liberados:** confirmação manual, independente por personagem. Guia e planejador podem limitar a recomendação aos mapas marcados; múltiplos mapas exigem confirmação de todos. Não consulta o servidor.
+- **Desfazer remoções:** restaura a última remoção (inclusive limpeza total) deste personagem na sessão atual, sem sobrescrever registros existentes. Fechar/recarregar o aplicativo encerra esse histórico temporário; use backup para recuperação durável.
+
 ## Ordenação por placa (v1.6.1)
 
 Dentro de cada placa aberta, selecione “Ordenar” para classificar as missões por XP base/classe (maior ou menor primeiro), nome A–Z/Z–A, nível ou mapa. Cada placa conserva sua preferência no dispositivo. “Ordem geral” reaplica a ordem selecionada nos filtros. A classificação acontece antes da paginação, não altera filtros, elegibilidade, lotes ou progresso e coloca recompensas desconhecidas no fim.

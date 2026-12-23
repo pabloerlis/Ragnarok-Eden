@@ -85,7 +85,10 @@ def verify_catalog(catalog):
 
 def verify_palette(css):
     """Check semantic text/background token combinations, not full WCAG conformance."""
-    tokens = dict(re.findall(r'--([A-Za-z0-9-]+):\s*(#[0-9A-Fa-f]{6})\b', css.decode('utf-8')))
+    text=css.decode('utf-8')
+    light_marker=':root[data-theme=light]{'
+    palettes=[text.split(light_marker,1)[0],text] if light_marker in text else [text]
+    token_sets=[dict(re.findall(r'--([A-Za-z0-9-]+):\s*(#[0-9A-Fa-f]{6})\b', part)) for part in palettes]
     foregrounds = ('text', 'muted', 'gold', 'gold-2', 'green', 'warning', 'danger')
     backgrounds = ('bg', 'surface', 'surface-raised', 'surface-inset')
 
@@ -95,12 +98,13 @@ def verify_palette(css):
         return sum(x*c for x, c in zip(linear, (0.2126, 0.7152, 0.0722)))
 
     ratios = []
-    for fg in foregrounds:
-        for bg in backgrounds:
-            a,b=sorted((luminance(tokens[fg]), luminance(tokens[bg])))
-            ratio=(b+0.05)/(a+0.05)
-            assert ratio >= 4.5, f'contrast below 4.5:1 for {fg}/{bg}: {ratio:.2f}'
-            ratios.append(ratio)
+    for tokens in token_sets:
+        for fg in foregrounds:
+            for bg in backgrounds:
+                a,b=sorted((luminance(tokens[fg]), luminance(tokens[bg])))
+                ratio=(b+0.05)/(a+0.05)
+                assert ratio >= 4.5, f'contrast below 4.5:1 for {fg}/{bg}: {ratio:.2f}'
+                ratios.append(ratio)
     return min(ratios)
 
 

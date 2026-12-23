@@ -220,7 +220,69 @@
     if(totals.unknownBaseXpCount||totals.unknownJobXpCount) warnings.push('XP somado usa apenas valores informados; as recompensas desconhecidas não são consideradas zero.');
     return {steps,totals,warnings,mode};
   }
-  const api=Object.freeze({build,elementsForQuest,canonicalElement});
+  // Merge only identical hunting targets on a single documented/suggested map.
+  // Never promise concurrent credit: report each original objective separately.
+  function sharedTargets(step,progress=()=>({checks:[]})){
+    const groups=new Map();
+    for(const q of step.quests||[]){
+      const checks=new Set(progress(q)?.checks||[]);
+      (q.objectives||[]).forEach((o,index)=>{
+        if(checks.has(index))return;
+        const hunt=normalize(o.action)==='cacar', shared=hunt&&step.maps?.length===1;
+        const key=shared?JSON.stringify(['hunt',normalize(o.target)]):JSON.stringify([q.id,index]);
+        if(!groups.has(key))groups.set(key,{key,target:o.target,action:o.action,element:canonicalElement(o.element),refs:[],max:null,total:null});
+        const g=groups.get(key);g.refs.push({id:q.id,name:q.name,index,count:o.count??null});
+      });
+    }
+    return [...groups.values()].map(g=>{
+      const known=g.refs.every(r=>Number.isFinite(r.count)&&r.count>0);
+      return {...g,max:known?Math.max(...g.refs.map(r=>r.count)):null,total:known?g.refs.reduce((n,r)=>n+r.count,0):null};
+    }).sort((a,b)=>b.refs.length-a.refs.length||compareText(a.target,b.target));
+  }
+  function efficiency(q,kind='base'){
+    const reward=q[kind==='job'?'xpJob':'xpBase'], objectives=q.objectives||[];
+    if(!knownXP(reward)||!objectives.length||objectives.some(o=>normalize(o.action)!=='cacar'||!Number.isInteger(o.count)||o.count<=0))return null;
+    const kills=objectives.reduce((n,o)=>n+o.count,0);
+    return {reward,kills,ratio:reward/kills};
+  }
+  function accessConfirmed(q,confirmed){
+    return Boolean(q.maps?.length)&&q.maps.every(m=>confirmed.has(m));
+  }
+  function rankCandidates(quests,db,options={}){
+    const level=Number(options.level)||1, top=Math.max(level,Number(options.target)||level), floor=Math.max(1,Number(options.minimum)||1);
+    const metric=options.metric==='job'?'job':'base', preferred=canonicalElement(options.element);
+    const confirmed=new Set(options.confirmed||[]), distances=knownDistances(db?.mapAdjacency,options.startMap);
+    if(options.startMap)distances.set(options.startMap,0);
+    const index=monsterElementIndex(db);
+    const rows=[];
+    for(const q of quests){
+      if(q.level<floor||q.level>top)continue;
+      const elems=questElements(q,index).elements;
+      if(preferred&&!elems.includes(preferred))continue;
+      const verified=accessConfirmed(q,confirmed);
+      if(options.onlyConfirmed&&!verified)continue;
+      const ds=mapsForQuest(q).map(m=>distances.get(m)).filter(Number.isFinite);
+      rows.push({quest:q,efficiency:efficiency(q,metric),eligible:q.level<=level,verified,distance:ds.length?Math.min(...ds):null,elementMatch:!preferred||elems.includes(preferred)});
+    }
+    // A common single map is a grounded opportunity to finish distinct hunts.
+    // Multi-map alternatives cannot safely be treated as the same location.
+    const eligibleByMap=new Map(), activeByMap=new Map();
+    for(const row of rows)if(row.eligible&&row.quest.maps?.length===1){const map=row.quest.maps[0];eligibleByMap.set(map,(eligibleByMap.get(map)||0)+1);}
+    for(const q of options.activeQuests||[])if(q.level<=level&&q.maps?.length===1){const map=q.maps[0];activeByMap.set(map,(activeByMap.get(map)||0)+1);}
+    for(const row of rows){
+      const map=row.quest.maps?.length===1?row.quest.maps[0]:null;
+      row.sameMap=map?Math.max(0,(eligibleByMap.get(map)||0)-Number(row.eligible)):0;
+      row.inRouteMap=map?(activeByMap.get(map)||0):0;
+    }
+    const metricKey=metric==='job'?'xpJob':'xpBase';
+    const distance=(a,b)=>(a.distance??Infinity)-(b.distance??Infinity);
+    const reward=(a,b)=>(knownXP(b.quest[metricKey])?b.quest[metricKey]:-1)-(knownXP(a.quest[metricKey])?a.quest[metricKey]:-1);
+    const ratio=(a,b)=>Number(!a.efficiency)-Number(!b.efficiency)||(b.efficiency?.ratio??0)-(a.efficiency?.ratio??0);
+    return rows.sort((a,b)=>Number(b.eligible)-Number(a.eligible)||
+      (options.order==='near'?distance(a,b)||ratio(a,b):options.order==='reward'?reward(a,b)||distance(a,b):options.order==='combine'?b.inRouteMap-a.inRouteMap||b.sameMap-a.sameMap||ratio(a,b)||distance(a,b):ratio(a,b)||distance(a,b))||
+      compareNames(a.quest,b.quest));
+  }
+  const api=Object.freeze({build,elementsForQuest,canonicalElement,sharedTargets,efficiency,rankCandidates,accessConfirmed});
   if(typeof module==='object'&&module.exports) module.exports=api;
   else global.EdenRoute=api;
 })(typeof globalThis==='object'?globalThis:this);

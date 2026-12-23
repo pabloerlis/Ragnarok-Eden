@@ -478,6 +478,111 @@ async function testBoardSorting(browser) {
     console.log('OK: ordens independentes por XP base/classe e nome, paginação, persistência e retorno à ordem geral, largura 320px.');
   }finally{await ctx.close();}
 }
+async function testAssistantTools(browser) {
+  const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
+  try {
+    page.removeAllListeners('dialog');
+    page.on('dialog',d=>d.type()==='prompt'?d.accept('Modelo QA'):d.accept());
+    const saved=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('eden.state.v1')));
+    const id='100-110-100-mutacao-vulcanica';
+    // A typo yields the exploratory mission and a clear approximate-match notice.
+    await page.locator('#search').fill('magmarimg');
+    assert.ok(await page.locator('.approx-note').isVisible());
+    const q=page.locator('[data-quest="'+id+'"]');
+    await q.waitFor();
+    await q.locator('.quest-toggle').click();
+    await q.locator('[data-action="favorite"]').click();
+    assert.ok((await saved()).prefs.favorites.includes(id));
+    await page.locator('.catalog-tools > summary').click();
+    await page.locator('[data-action="toggle-favorites"]').click();
+    assert.equal(await page.locator('[data-quest]').count(),1);
+    await page.locator('.saved-disclosure > summary').click();
+    await page.locator('[data-action="preset-save"]').click();
+    assert.equal((await saved()).prefs.presets[0].name,'Modelo QA');
+    await page.locator('[data-action="toggle-selection"]').click();
+    await q.locator('[data-action="pick-mission"]').check();
+    await page.locator('[data-action="batch-selected-accept"]').click();
+    assert.ok((await saved()).profiles.default.progress[id].selected);
+    await clickView(page,'plan');
+    await page.locator('.route-library > summary').click();
+    await page.locator('[data-action="route-save"]').click();
+    assert.deepEqual((await saved()).prefs.savedRoutes[0].ids,[id]);
+    await page.locator('[data-action="route-duplicate"]').click();
+    assert.equal((await saved()).prefs.savedRoutes.length,2);
+    await page.locator('.route-library > summary').click();
+    await page.locator('[data-action="route-mode"][data-key="guided"]').click();
+    assert.ok(await page.locator('.guide-location').isVisible());
+    assert.match(await page.locator('.guide-target-head').first().textContent(),/Magmaring/);
+    await noOverflow(page,'guided expedição');
+    await page.locator('#toast').waitFor({state:'hidden'});
+    await screenshot(page,'mobile-guia');
+    await page.locator('.guide-objectives [data-action="objective"]').click();
+    assert.equal(await page.locator('.guide-target').count(),0);
+    assert.deepEqual((await saved()).profiles.default.progress[id].checks,[0]);
+    await page.locator('[data-action="guide-ready"]').click();
+    await page.locator('[data-action="toggle-selection"]').click();
+    await page.locator('[data-action="pick-mission"]').check();
+    await page.locator('[data-action="batch-selected-remove"]').click();
+    assert.equal((await saved()).profiles.default.progress[id],undefined);
+    await page.locator('[data-action="undo-removal"]').click();
+    assert.deepEqual((await saved()).profiles.default.progress[id].checks,[0]);
+    // Clear route + session undo + templates without overwriting existing progress.
+    await page.locator('.route-library > summary').click();
+    await page.locator('[data-action="route-apply"]').first().click();
+    assert.deepEqual((await saved()).profiles.default.progress[id].checks,[0]);
+    await page.locator('.route-library > summary').click();
+    await page.locator('[data-action="clear-route"]').click();
+    await page.locator('[data-action="confirm-clear-route"]').click();
+    assert.equal(Object.keys((await saved()).profiles.default.progress).length,0);
+    await page.locator('[data-action="undo-removal"]').click();
+    assert.deepEqual((await saved()).profiles.default.progress[id].checks,[0]);
+    // Record a confirmed map and filter rank on it.
+    await clickView(page,'access');
+    await page.locator('.map-manager > summary').click();
+    await page.locator('#access-map-query').fill('pay_fild08');
+    await page.locator('[data-action="access-toggle"][data-value="pay_fild08"]').click();
+    assert.deepEqual((await saved()).profiles.default.unlocked,['pay_fild08']);
+    await clickView(page,'catalog');
+    if(!await page.locator('.catalog-tools').evaluate(d=>d.open))await page.locator('.catalog-tools > summary').click();
+    if(!await page.locator('.saved-disclosure').evaluate(d=>d.open))await page.locator('.saved-disclosure > summary').click();
+    await page.locator('[data-action="preset-apply"]').first().click();
+    assert.equal(await page.locator('#search').inputValue(),'magmarimg');
+    assert.ok((await saved()).prefs.favoritesOnly);
+    if(!await page.locator('.catalog-tools').evaluate(d=>d.open))await page.locator('.catalog-tools > summary').click();
+    await page.locator('[data-view="optimizer"]').click();
+    await page.locator('.optimizer-config > summary').click();
+    await page.locator('#opt-confirmed').check();
+    await page.locator('#opt-order').selectOption('combine');
+    assert.equal(await page.locator('.optimizer-card').count(),2);
+    assert.match(await page.locator('.combination-note').first().textContent(),/1 outras elegíveis/);
+    assert.match(await page.locator('.opt-reward').first().textContent(),/XP\/abate/);
+    await noOverflow(page,'optimizer');
+    await page.locator('#toast').waitFor({state:'hidden'});
+    await screenshot(page,'mobile-planejar-xp');
+    await page.locator('.optimizer-card [data-action="optimizer-add"]').first().click();
+    assert.equal(Object.keys((await saved()).profiles.default.progress).length,2);
+    // Theme/density and list mode persist across reload.
+    await clickView(page,'settings');
+    await page.locator('[data-settings="interface"] > summary').click();
+    await page.locator('#theme').selectOption('light');
+    await page.locator('#density').selectOption('compact');
+    await page.locator('#list-mode').selectOption('list');
+    await clickView(page,'catalog');
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+    assert.equal(await page.locator('html').getAttribute('data-density'),'compact');
+    assert.ok(await page.locator('.flat-catalog').isVisible());
+    await noOverflow(page,'light theme and flat list');
+    await page.locator('#toast').waitFor({state:'hidden'});
+    await screenshot(page,'mobile-tema-claro');
+    await page.reload();await page.waitForSelector('.flat-catalog');
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'light');
+    assert.equal((await saved()).prefs.savedRoutes.length,2);
+    assert.deepEqual((await saved()).profiles.default.unlocked,['pay_fild08']);
+    assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
+    console.log('OK: busca aproximada, favoritos, filtro salvo, seleção, rotas, guia, desfazer, acesso, ranking, tema e lista, persistência.');
+  }finally{await ctx.close();}
+}
+
 async function testMigration(browser) {
   const {ctx,page,pageErrors}=await createContext(browser,{width:1280,height:900});
   try {
@@ -543,6 +648,7 @@ async function testAccessSearch(browser) {
   fs.mkdirSync(out,{recursive:true});
   const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader']});
   try {
+    await testAssistantTools(browser);
     await testFlow(browser,{width:1440,height:900},'desktop');
     await testFlow(browser,{width:393,height:873},'mobile',true);
     await testFlow(browser,{width:360,height:800},'mobile-estreito',true);
