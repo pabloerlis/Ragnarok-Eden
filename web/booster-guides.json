@@ -1,0 +1,1595 @@
+{
+  "schema": 1,
+  "guides": [
+    {
+      "id": "imperial-guard-magic",
+      "title": "Guardião Imperial mágico",
+      "className": "Guardião Imperial",
+      "build": "Mágica · Booster",
+      "source": {
+        "title": "GUIA IMPERIAL GUARD MÁGICO NO BOOSTER: DO 1 AO 240 - RAGNAROK LATAM",
+        "author": "Tavitto Aqui",
+        "url": "https://www.youtube.com/watch?v=iH07ynhzidU",
+        "published": "2026-12-23",
+        "duration": 2246,
+        "method": "Transcrição integral dos 38 capítulos em português; descrição e comentário fixado. Reprodução do vídeo não carregou no navegador; nomes ambíguos marcados ou validados no banco online LATAM.",
+        "verified": "2026-12-23",
+        "context": "Ragnarok Online LATAM, evento Booster dezembro de 2026",
+        "deadlineReported": "2027-01-04",
+        "warnings": [
+          "O autor informa fim do evento em 04/01, sem garantia de extensão; confira o anúncio oficial.",
+          "Faixas de nível são recomendações do autor, não restrições de acesso.",
+          "O comentário fixado informa que os descontos Dínamo exigem ativação do Sino Premium (150 Miau Miau). Sem ele, os custos citados são 300 e 150 Moedas de Apoio.",
+          "Não confunda Moedas de Apoio do evento com moedas do Éden."
+        ],
+        "supplemental": [
+          "https://ragnaplace.com/pt/ro/wiki/browiki/Evento_de_Evolu%C3%A7%C3%A3o",
+          "https://latamro.com/habilidades/guardiao-imperial/",
+          "https://latamro.com/habilidades/guardiao-real/",
+          "https://latamro.com/item/300359/",
+          "https://ragnaplace.com/pt/ro/latam/item/300361"
+        ]
+      },
+      "stages": [
+        {
+          "id": "apprentice",
+          "title": "Aprendiz → Espadachim",
+          "minLevel": 1,
+          "maxLevel": 4,
+          "timestamp": 35,
+          "maps": [
+            {
+              "label": "Arredores de Prontera (8)",
+              "note": "Porings; ao sul de Prontera e oeste de Izlude.",
+              "code": "prt_fild08",
+              "source": "https://mydor.org/pt/rolatam/mapa/prt_fild08"
+            }
+          ],
+          "summary": "Obtenha nível de classe 10 de Aprendiz; então mude para Espadachim no Centro de Aprendizes em Izlude.",
+          "notes": [
+            "A transição depende do nível de classe, não do nível base 5."
+          ]
+        },
+        {
+          "id": "spores",
+          "title": "Esporos",
+          "minLevel": 5,
+          "maxLevel": 14,
+          "timestamp": 77,
+          "maps": [
+            {
+              "label": "Floresta de Payon (8)",
+              "note": "Esporos, a leste de Payon.",
+              "code": "pay_fild08"
+            }
+          ],
+          "summary": "Comece nos Esporos após obter a primeira classe.",
+          "notes": []
+        },
+        {
+          "id": "bigfoot",
+          "title": "Pé-Grande",
+          "minLevel": 15,
+          "maxLevel": 19,
+          "timestamp": 91,
+          "maps": [
+            {
+              "label": "Floresta de Payon (7)",
+              "note": "Ao sul do mapa dos Esporos; Pé-Grande.",
+              "code": "pay_fild07",
+              "source": "https://ragnaplace.com/pt/ro/latam/map/pay_fild07"
+            }
+          ],
+          "summary": "Ao chegar em 15, desça para a floresta dos Pé-Grande.",
+          "notes": []
+        },
+        {
+          "id": "horn",
+          "title": "Besouro-Chifre",
+          "minLevel": 20,
+          "maxLevel": 29,
+          "timestamp": 99,
+          "maps": [
+            {
+              "label": "Floresta de Payon (9)",
+              "note": "Volte ao mapa anterior e vá a leste; Besouro-Chifre.",
+              "code": "pay_fild09",
+              "source": "https://ragnaplace.com/pt/ro/latam/map/pay_fild09"
+            }
+          ],
+          "summary": "Treine até aproximadamente o nível 30; o mapa tem Besouro-Chifre.",
+          "notes": [
+            "Nome e código desambiguados pelo banco LATAM; a transcrição automática dizia apenas 'chifre'."
+          ]
+        },
+        {
+          "id": "ghost-ship",
+          "title": "Navio Fantasma",
+          "minLevel": 30,
+          "maxLevel": 79,
+          "timestamp": 107,
+          "maps": [
+            {
+              "label": "Navio Fantasma (1)",
+              "note": "Agrupe monstros, use Impacto Explosivo com poções e Asas de Mosca.",
+              "code": "treasure01"
+            }
+          ],
+          "summary": "Use Impacto Explosivo e FOR para dano inicial até 80 ou até poder entrar em um grupo de Petites.",
+          "notes": [
+            "Espadachim: obtenha job 40 ou 50 e vire Templário no Centro de Apoio em Prontera sem a quest normal; para este trecho o autor recomenda Impacto Explosivo 10."
+          ]
+        },
+        {
+          "id": "petites",
+          "title": "Petites",
+          "minLevel": 80,
+          "maxLevel": 86,
+          "timestamp": 123,
+          "maps": [
+            {
+              "label": "Petite Verde",
+              "note": "Caçada em grupo; opção de mapa do catálogo.",
+              "code": "gef_fild06"
+            },
+            {
+              "label": "Petite Voador",
+              "note": "Alternativa de mapa do catálogo; o vídeo não especifica qual Petite.",
+              "code": "gef_fild08"
+            }
+          ],
+          "summary": "Como Templário, use Crux Magnum (dano híbrido físico/mágico) ou Crux Divinum.",
+          "notes": []
+        },
+        {
+          "id": "skip-80",
+          "title": "Saltadores da caixa 80",
+          "minLevel": 87,
+          "maxLevel": 89,
+          "timestamp": 153,
+          "maps": [],
+          "summary": "Use os três saltadores disponíveis na caixa 80, a partir do nível 87, para alcançar o 90.",
+          "notes": [
+            "Faixa de uso 80–89 segundo o vídeo."
+          ],
+          "type": "skip",
+          "targetLevel": 90,
+          "requiredSkips": 3
+        },
+        {
+          "id": "malaya-low",
+          "title": "Hospital de Malaya ou Roween",
+          "minLevel": 90,
+          "maxLevel": 95,
+          "timestamp": 162,
+          "maps": [
+            {
+              "label": "Hospital Abandonado de Porto Malaya (1)",
+              "note": "Preferência do autor para solo com Crux Magnum e consumíveis.",
+              "code": "ma_dun01",
+              "source": "https://ragnaplace.com/pt/ro/latam/map/ma_dun01"
+            },
+            {
+              "label": "Planície de Ida",
+              "note": "Roween em grupo.",
+              "code": "ra_fild12"
+            }
+          ],
+          "summary": "A alternativa solo é o Hospital de Malaya; Roween em grupo também serve.",
+          "notes": [
+            "Verifique acesso ao Hospital antes de ir."
+          ]
+        },
+        {
+          "id": "skip-90",
+          "title": "Saltadores da caixa 90",
+          "minLevel": 96,
+          "maxLevel": 98,
+          "timestamp": 178,
+          "maps": [],
+          "summary": "Use os três saltadores da caixa 90 e chegue ao nível 99.",
+          "notes": [
+            "Obtenha também job 50 para renascer."
+          ],
+          "type": "skip",
+          "targetLevel": 99,
+          "requiredSkips": 3
+        },
+        {
+          "id": "rebirth",
+          "title": "Renascer e evoluir",
+          "minLevel": 99,
+          "maxLevel": 99,
+          "timestamp": 267,
+          "maps": [],
+          "summary": "Renasça no nível 99/50. Aprendiz transcendental job10 → Espadachim transcendental → Paladino → Guardião Real.",
+          "notes": [
+            "Mude para Espadachim transcendental na guilda (/navi izlude_in 74 172). Retorne ao Agente de Classe no Centro de Apoio (/navi prt_in 34 95) para base 65 e depois job 50; fale com o Livro de Ymir em Juno (/navi yuno_in02 93 205) para virar Paladino; retorne ao agente para base 99, job 70 e Guardião Real. Endereço do Centro de Apoio: /navi prontera 136 186.",
+            "O autor sugere usar equipamentos do Éden no início."
+          ]
+        },
+        {
+          "id": "magma-malaya",
+          "title": "Preparação para o set de Apoio",
+          "minLevel": 100,
+          "maxLevel": 104,
+          "timestamp": 307,
+          "maps": [
+            {
+              "label": "Hospital Abandonado de Porto Malaya (1)",
+              "note": "Solo, Crux Magnum 10.",
+              "code": "ma_dun01",
+              "source": "https://ragnaplace.com/pt/ro/latam/map/ma_dun01"
+            },
+            {
+              "label": "Caverna de Magma (2)",
+              "note": "Alternativa para avançar a partir do 99.",
+              "code": "mag_dun02"
+            }
+          ],
+          "summary": "Use Crux Magnum 10 e consumíveis até 105; abra a caixa de equipamentos 100 e priorize a espada de Apoio Divino +13.",
+          "notes": []
+        },
+        {
+          "id": "juperos",
+          "title": "Juperos + Éden",
+          "minLevel": 105,
+          "maxLevel": 119,
+          "timestamp": 375,
+          "maps": [
+            {
+              "label": "Ruínas de Juperos (1)",
+              "note": "Faça caçadas e missões do Éden.",
+              "code": "juperos_01"
+            },
+            {
+              "label": "Glastheim",
+              "note": "Combine missões do Éden; andar não especificado."
+            }
+          ],
+          "summary": "Faça as missões Éden dos níveis 100–120, combinando Juperos, Glastheim e outras placas.",
+          "notes": []
+        },
+        {
+          "id": "tatacho",
+          "title": "Tatacho",
+          "minLevel": 120,
+          "maxLevel": 139,
+          "timestamp": 391,
+          "maps": [
+            {
+              "label": "Arredores de Manuka (3)",
+              "note": "Tatachos; aproveite também missões do Éden.",
+              "code": "man_fild03"
+            }
+          ],
+          "summary": "Treine em Tatachos. No nível 130 conclua Episódio 17.1 e resgate os tickets Ilusión.",
+          "notes": []
+        },
+        {
+          "id": "sea",
+          "title": "Ilusão do Mar",
+          "minLevel": 140,
+          "maxLevel": 149,
+          "timestamp": 397,
+          "maps": [
+            {
+              "label": "Ilusão do Mar — Túnel Abismal",
+              "note": "Primeiro andar da Ilusão do Mar; o segundo exige nível mais alto.",
+              "code": "iz_d04_i"
+            }
+          ],
+          "summary": "Faça as caçadas diárias e missões do Éden compatíveis.",
+          "notes": []
+        },
+        {
+          "id": "turtle-bear",
+          "title": "Ilusão da Tartaruga ou Ursinho",
+          "minLevel": 150,
+          "maxLevel": 159,
+          "timestamp": 409,
+          "maps": [
+            {
+              "label": "Ilusão da Tartaruga (1)",
+              "note": "Opção de grupo; andar não especificado no vídeo.",
+              "code": "tur_d03_i",
+              "source": "https://ragnaplace.com/pt/ro/latam/map/tur_d03_i"
+            },
+            {
+              "label": "Ilusão do Ursinho",
+              "note": "Opção de grupo conforme disponibilidade.",
+              "code": "ein_d02_i"
+            }
+          ],
+          "summary": "Escolha conforme grupo disponível; guarde os cinco saltadores da caixa 150.",
+          "notes": []
+        },
+        {
+          "id": "twins",
+          "title": "Ilusão das Gêmeas",
+          "minLevel": 160,
+          "maxLevel": 164,
+          "timestamp": 409,
+          "maps": [
+            {
+              "label": "Ilusão das Gêmeas",
+              "note": "Formigueiro ilusional; combine diárias.",
+              "code": "ant_d02_i"
+            }
+          ],
+          "summary": "Treine na Ilusão das Gêmeas. Premium: conclua Episódio 17.2 e resgate os tickets Automatron no marco de 160.",
+          "notes": []
+        },
+        {
+          "id": "skip-150",
+          "title": "Saltadores da caixa 150",
+          "minLevel": 165,
+          "maxLevel": 169,
+          "timestamp": 417,
+          "maps": [],
+          "summary": "Use os cinco saltadores da caixa 150 para alcançar 170.",
+          "notes": [
+            "Faixa de uso até 169 indicada pelo vídeo."
+          ],
+          "type": "skip",
+          "targetLevel": 170,
+          "requiredSkips": 5
+        },
+        {
+          "id": "labyrinth",
+          "title": "Ilusão do Labirinto ou Gêmeas",
+          "minLevel": 170,
+          "maxLevel": 174,
+          "timestamp": 425,
+          "maps": [
+            {
+              "label": "Ilusão do Labirinto",
+              "note": "Treino sugerido.",
+              "code": "prt_mz03_i"
+            },
+            {
+              "label": "Ilusão das Gêmeas",
+              "note": "Alternativa para continuar até 175.",
+              "code": "ant_d02_i"
+            }
+          ],
+          "summary": "Treine até 175; se não gostar do Labirinto, permaneça nas Gêmeas.",
+          "notes": []
+        },
+        {
+          "id": "skip-170",
+          "title": "Saltadores da caixa 170",
+          "minLevel": 175,
+          "maxLevel": 179,
+          "timestamp": 439,
+          "maps": [],
+          "summary": "Use mais cinco saltadores para chegar ao 180 e sair do Labirinto.",
+          "notes": [
+            "Um comentário sugere que a faixa do saltador vai até 189; o vídeo recomenda usar no 175. Confira a descrição do item."
+          ],
+          "type": "skip",
+          "targetLevel": 180,
+          "requiredSkips": 5
+        },
+        {
+          "id": "mine",
+          "title": "Mina de Einbech (3)",
+          "minLevel": 180,
+          "maxLevel": 186,
+          "timestamp": 452,
+          "maps": [
+            {
+              "label": "Calabouço da Mina (3)",
+              "note": "Use dano Sagrado; não ative Consagração nesse caso.",
+              "code": "ein_dun03"
+            }
+          ],
+          "summary": "Avance na mina. Alguns monstros não recebem Neutro.",
+          "notes": [
+            "O limite 187 é a transição coerente com o próximo trecho; a ASR registra 197 antes de indicar Odin a partir de 187."
+          ]
+        },
+        {
+          "id": "odin",
+          "title": "Antigo Templo de Odin",
+          "minLevel": 187,
+          "maxLevel": 192,
+          "timestamp": 460,
+          "maps": [
+            {
+              "label": "Antigo Templo de Odin",
+              "note": "Ative Consagração para converter Luz da Criação em Neutro.",
+              "code": "odin_past"
+            }
+          ],
+          "summary": "Faça a breve passagem pelo templo com dano Neutro, segundo o autor.",
+          "notes": []
+        },
+        {
+          "id": "abyss",
+          "title": "Lago do Abismo (4)",
+          "minLevel": 193,
+          "maxLevel": 204,
+          "timestamp": 460,
+          "maps": [
+            {
+              "label": "Caverna Subterrânea do Lago do Abismo (4)",
+              "note": "Dano Sagrado é recomendado.",
+              "code": "abyss_04"
+            }
+          ],
+          "summary": "Avance no quarto andar. Ao chegar em 200, use Luz da Criação e Crux Tempestas alternadamente; tenha 100% de penetração mágica.",
+          "notes": [
+            "Para virar classe 4, faça a missão de Guardião Imperial normalmente no nível requerido; o Agente de Classe não realiza a mudança para classe 4."
+          ]
+        },
+        {
+          "id": "niflheim",
+          "title": "Salão dos Mortos",
+          "minLevel": 205,
+          "maxLevel": 214,
+          "timestamp": 466,
+          "maps": [
+            {
+              "label": "Calabouço de Niflheim — Salão dos Mortos",
+              "note": "Mapa do primeiro andar.",
+              "code": "nif_dun01",
+              "source": "https://ragnaplace.com/pt/ro/latam/map/nif_dun01"
+            }
+          ],
+          "summary": "Avance em Niflheim até 215. No nível 210, o caminho gratuito passa a poder usar a arma e os equipamentos Invernais.",
+          "notes": [
+            "A ASR registra '105' em um trecho; a sequência 193–205 → 205–215 confirma a interpretação."
+          ]
+        },
+        {
+          "id": "amicitia-1",
+          "title": "Amicitia (1)",
+          "minLevel": 215,
+          "maxLevel": 229,
+          "timestamp": 473,
+          "maps": [
+            {
+              "label": "Laboratório Abandonado de Amicitia (1)",
+              "note": "Primeiro andar.",
+              "code": "amicitia1",
+              "source": "https://ragnaplace.com/pt/ro/latam/map/amicitia1"
+            }
+          ],
+          "summary": "Treine no primeiro andar até alcançar 230.",
+          "notes": []
+        },
+        {
+          "id": "amicitia-2",
+          "title": "Amicitia (2)",
+          "minLevel": 230,
+          "maxLevel": 236,
+          "timestamp": 473,
+          "maps": [
+            {
+              "label": "Laboratório Abandonado de Amicitia (2)",
+              "note": "Segundo andar.",
+              "code": "amicitia2",
+              "source": "https://ragnaplace.com/pt/ro/latam/map/amicitia2"
+            }
+          ],
+          "summary": "Use o segundo andar até 237; guarde três saltadores da caixa 230.",
+          "notes": []
+        },
+        {
+          "id": "skip-230",
+          "title": "Saltadores finais",
+          "minLevel": 237,
+          "maxLevel": 239,
+          "timestamp": 481,
+          "maps": [],
+          "summary": "Use os três saltadores finais para alcançar o nível 240.",
+          "notes": [],
+          "type": "skip",
+          "targetLevel": 240,
+          "requiredSkips": 3
+        },
+        {
+          "id": "lv240",
+          "title": "Nível 240",
+          "minLevel": 240,
+          "maxLevel": 240,
+          "timestamp": 488,
+          "maps": [],
+          "summary": "Progressão concluída. Foque em refinar e melhorar a build, farmar e avançar nas instâncias.",
+          "notes": []
+        }
+      ],
+      "skills": [
+        {
+          "title": "Espadachim transcendental",
+          "timestamp": 587,
+          "priority": [
+            "Vigor",
+            "Recuperação de HP"
+          ],
+          "allocations": [
+            {
+              "name": "Perícia com Espada",
+              "level": 10,
+              "timestamp": 587
+            },
+            {
+              "name": "Aumentar Recuperação de HP",
+              "level": 10,
+              "timestamp": 587
+            },
+            {
+              "name": "Golpe Fulminante",
+              "level": 10,
+              "timestamp": 587
+            },
+            {
+              "name": "Impacto Explosivo",
+              "level": 4,
+              "timestamp": 587
+            },
+            {
+              "name": "Provocar",
+              "level": 5,
+              "timestamp": 587
+            },
+            {
+              "name": "Vigor",
+              "level": 10,
+              "timestamp": 587
+            }
+          ],
+          "notes": [
+            "A distribuição se refere à build depois do renascimento; antes, use Impacto Explosivo 10 para upar no Navio Fantasma."
+          ]
+        },
+        {
+          "title": "Paladino",
+          "timestamp": 637,
+          "priority": [
+            "Crux Magnum",
+            "Crux Divinum",
+            "Fé"
+          ],
+          "allocations": [
+            {
+              "name": "Fé",
+              "level": 10,
+              "timestamp": 637
+            },
+            {
+              "name": "Crux Divinum",
+              "level": 6,
+              "timestamp": 637
+            },
+            {
+              "name": "Crux Magnum",
+              "level": 10,
+              "timestamp": 637
+            },
+            {
+              "name": "Redenção",
+              "level": 5,
+              "timestamp": 637
+            },
+            {
+              "name": "Bloqueio",
+              "level": 10,
+              "timestamp": 637
+            },
+            {
+              "name": "Punição Divina",
+              "level": 3,
+              "timestamp": 637
+            },
+            {
+              "name": "Escudo Bumerangue",
+              "level": 3,
+              "timestamp": 637
+            },
+            {
+              "name": "Escudo Refletor",
+              "level": 5,
+              "timestamp": 637
+            },
+            {
+              "name": "Gloria Domini",
+              "level": 5,
+              "timestamp": 637
+            },
+            {
+              "name": "Medicar",
+              "level": 1,
+              "timestamp": 637
+            },
+            {
+              "name": "Proteção Divina",
+              "level": 3,
+              "timestamp": 637
+            },
+            {
+              "name": "Flagelo do Mal",
+              "level": 2,
+              "timestamp": 637
+            }
+          ],
+          "notes": [
+            "Gloria Domini é opção de dano em alvo único; Bloqueio tem sinergia com pedra visual. Pontos extras de classes posteriores podem elevar Flagelo do Mal."
+          ]
+        },
+        {
+          "title": "Guardião Real",
+          "timestamp": 694,
+          "priority": [
+            "Luz da Criação 10",
+            "Aegis Domini 3",
+            "Consagração 5"
+          ],
+          "allocations": [
+            {
+              "name": "Proteção da Vanguarda",
+              "level": 5,
+              "timestamp": 694
+            },
+            {
+              "name": "Pisotear Armadilha",
+              "level": 3,
+              "timestamp": 694
+            },
+            {
+              "name": "Prestígio Divino",
+              "level": 5,
+              "timestamp": 694
+            },
+            {
+              "name": "Devoção",
+              "level": 5,
+              "timestamp": 694
+            },
+            {
+              "name": "Luz da Criação",
+              "level": 10,
+              "timestamp": 694
+            },
+            {
+              "name": "Escudo Supressor",
+              "level": 5,
+              "timestamp": 694
+            },
+            {
+              "name": "Escudo Compressor",
+              "level": 3,
+              "timestamp": 694
+            },
+            {
+              "name": "Aegis Inferi",
+              "level": 2,
+              "timestamp": 694
+            },
+            {
+              "name": "Aegis Domini",
+              "level": 3,
+              "timestamp": 694
+            },
+            {
+              "name": "Consagração",
+              "level": 5,
+              "timestamp": 694
+            }
+          ],
+          "notes": [
+            "Aegis Domini no 3 ajuda no dano; Consagração muda a propriedade de Luz da Criação para Neutro; consumíveis Booster ajudam HP/SP. Pontos restantes livres."
+          ],
+          "source": "https://latamro.com/habilidades/guardiao-real/"
+        },
+        {
+          "title": "Guardião Imperial",
+          "timestamp": 768,
+          "priority": [
+            "Crux Tempestas 10",
+            "Escudo Divino 5",
+            "Maestria da Guarda 10"
+          ],
+          "allocations": [
+            {
+              "name": "Maestria da Guarda",
+              "level": 10,
+              "timestamp": 768
+            },
+            {
+              "name": "Perícia com Escudo",
+              "level": 5,
+              "timestamp": 768
+            },
+            {
+              "name": "Posição de Defesa",
+              "level": 4,
+              "timestamp": 768
+            },
+            {
+              "name": "Crux Tempestas",
+              "level": 10,
+              "timestamp": 768
+            },
+            {
+              "name": "Escudo Guardião",
+              "level": 5,
+              "timestamp": 768
+            },
+            {
+              "name": "Escudo Divino",
+              "level": 5,
+              "timestamp": 768
+            },
+            {
+              "name": "Crux Judicium",
+              "level": 10,
+              "timestamp": 768
+            }
+          ],
+          "notes": [
+            "Crux Judicium é a habilidade final que usa AP; para conteúdo como Betel, considere sacrificar pontos de Crux Judicium pela habilidade Remissão. Some 49 pontos totais."
+          ],
+          "source": "https://latamro.com/habilidades/guardiao-imperial/"
+        }
+      ],
+      "attributes": [
+        {
+          "title": "Até o nível 99, antes de renascer",
+          "timestamp": 130,
+          "priority": [
+            "FOR (Impacto Explosivo)",
+            "Crux Magnum como Templário"
+          ],
+          "notes": [
+            "A habilidade é híbrida, então FOR inicial ainda ajuda.",
+            "Não há alocação numérica explícita para esta fase."
+          ]
+        },
+        {
+          "title": "Progressão mágica após renascer",
+          "timestamp": 490,
+          "priority": [
+            "INT 120",
+            "VIT aproximadamente 100",
+            "SOR 90–100",
+            "FOR 30–40 se precisar de capacidade de carga",
+            "AGI opcional"
+          ],
+          "notes": [
+            "Priorize INT. O autor recomenda obter redução de conjuração variável e fixa via equipamentos, não via DEX. SOR melhora Prestígio Divino."
+          ]
+        },
+        {
+          "title": "Nível 170 · Automatron encantado",
+          "timestamp": 1642,
+          "values": {
+            "FOR": 50,
+            "VIT": 110,
+            "INT": 120,
+            "SOR": 120,
+            "DES": 1
+          },
+          "notes": [
+            "Elimine investimento em DES após atingir conjuração variável zero; AGI não mencionada na distribuição. A build do vídeo usa aproximadamente 123% de redução variável."
+          ]
+        },
+        {
+          "title": "Nível 200+ · Talentos",
+          "timestamp": 578,
+          "priority": [
+            "FEI",
+            "CON"
+          ],
+          "notes": [
+            "Sem distribuição numérica especificada para o início da classe 4."
+          ]
+        },
+        {
+          "title": "Nível 240 · Referência do autor",
+          "timestamp": 2152,
+          "values": {
+            "FOR": 30,
+            "AGI": 125,
+            "VIT": 110,
+            "INT": 125,
+            "DES": 1,
+            "SOR": 107,
+            "FEI": 100,
+            "CON": 59
+          },
+          "notes": [
+            "AGI+INT somando 250 é para o uso de Orelhas Abissais; sem este equipamento, não copie a AGI automaticamente. O autor considera testar AGI120 + INT130."
+          ]
+        }
+      ],
+      "equipment": [
+        {
+          "title": "Antes do 100: equipamento inicial",
+          "minLevel": 1,
+          "timestamp": 337,
+          "path": "both",
+          "summary": "Use o Éden se possível; equipamentos vanguardistas e sombrios transcendentais da caixa também servem.",
+          "items": [
+            {
+              "slot": "Arma",
+              "name": "Arma metálica / equipamento Éden",
+              "enchants": [],
+              "timestamp": 337
+            },
+            {
+              "slot": "Armadura",
+              "name": "Equipamentos do Éden",
+              "enchants": [],
+              "timestamp": 337
+            },
+            {
+              "slot": "Sombrios",
+              "name": "Sombrios transcendentais",
+              "enchants": [],
+              "timestamp": 337
+            }
+          ],
+          "notes": [
+            "Centro de Apoio /navi prontera 136 186; serviço de reset por ticket /navi prt_in 37 95."
+          ]
+        },
+        {
+          "title": "Nível 100: base de Apoio",
+          "minLevel": 100,
+          "timestamp": 849,
+          "path": "both",
+          "summary": "Escolha a arma e equipamentos grátis da caixa evolutiva; reserve moedas para outras melhorias.",
+          "items": [
+            {
+              "slot": "Arma",
+              "name": "Espada de Apoio Divino",
+              "enchants": [
+                "Slot 4: Pedra da Variação 5",
+                "Slot 3: Pedra do Mágico 5"
+              ],
+              "itemId": 500015,
+              "source": "https://ragnaplace.com/pt/ro/latam/item/500015",
+              "refine": 13,
+              "note": "Ticket grátis e refinador +13; a espada pode acompanhar até 210.",
+              "timestamp": 849
+            },
+            {
+              "slot": "Armadura",
+              "name": "Conjunto Booster Elemental",
+              "enchants": [],
+              "note": "O autor escolheu bônus de Neutro em razão de Consagração; conjunto Mágico (azul) também é opção.",
+              "timestamp": 849
+            },
+            {
+              "slot": "Topo",
+              "name": "Boina Mágica do Éden II",
+              "enchants": [],
+              "note": "Melhor que Rideword para dano mágico na opinião do autor. Use outra opção melhor se tiver.",
+              "timestamp": 849
+            },
+            {
+              "slot": "Escudo",
+              "name": "Sancti Ilusional",
+              "enchants": [],
+              "note": "Escudo da Valquíria ou Coelho Macabro são alternativas; Automatron é preferível se disponível.",
+              "timestamp": 849
+            },
+            {
+              "slot": "Sombrios",
+              "name": "6 peças de Apoio",
+              "enchants": [],
+              "note": "15 Moedas de Apoio cada; conjunto dá 70% de penetração física/mágica segundo vídeo.",
+              "timestamp": 849
+            },
+            {
+              "slot": "Visuais",
+              "name": "Mochila + Capuz",
+              "enchants": [],
+              "note": "1 encanto de mochila + 3 de capuz, 10 moedas cada; nomes específicos não pronunciados no vídeo.",
+              "timestamp": 849
+            }
+          ],
+          "notes": [
+            "O autor aponta aproximadamente 58% de redução variável e 0,7 s fixa no set-base após melhorias.",
+            "Slot 4 da arma: Pedra da Variação 5 (180 moedas); slot 3: Pedra do Mágico 5 (80 moedas).",
+            "Comerciante de Apoio /navi prt_in 40 95, visuais encantados pela Secretária Lenore invocada com o Sino de Apoio."
+          ]
+        },
+        {
+          "title": "Nível 130: Ilusión B",
+          "minLevel": 130,
+          "timestamp": 1147,
+          "path": "both",
+          "summary": "Conclua Episódio 17.1 e resgate cinco tickets no marco 130 (não são da caixa evolutiva).",
+          "items": [
+            {
+              "slot": "Armadura",
+              "name": "(Apoio) Colete Ilusión B",
+              "enchants": [
+                "Slot 4: S-ATQM",
+                "Slot 3: S-ATQM",
+                "Slot 2: U-Pós"
+              ],
+              "itemId": 450148,
+              "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Evento_de_Evolu%C3%A7%C3%A3o",
+              "timestamp": 1147
+            },
+            {
+              "slot": "Capa",
+              "name": "(Apoio) Motor Ilusión B",
+              "enchants": [
+                "Slot 4: S-Magia",
+                "Slot 3: S-Magia",
+                "Slot 2: U-Total (opcional)"
+              ],
+              "note": "U-Total é opcional, priorize conjuração e dano.",
+              "itemId": 480063,
+              "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Evento_de_Evolu%C3%A7%C3%A3o",
+              "timestamp": 1147
+            },
+            {
+              "slot": "Calçado",
+              "name": "(Apoio) Perna Ilusión B",
+              "enchants": [
+                "Slot 4: S-HPMax",
+                "Slot 3: S-HPMax",
+                "Slot 2: U-Fixa"
+              ],
+              "itemId": 470055,
+              "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Evento_de_Evolu%C3%A7%C3%A3o",
+              "timestamp": 1147
+            },
+            {
+              "slot": "Acessório direito",
+              "name": "(Apoio) Soquete Ilusión A",
+              "enchants": [
+                "Slot 4: Pedra de Encantamento 5",
+                "Slot 3: Anti-Atraso 4",
+                "Slot 2: U-Mental"
+              ],
+              "note": "U-Mental no Soquete A (direito) é a opção indicada pelo autor para regeneração HP após dano mágico.",
+              "itemId": 490074,
+              "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Evento_de_Evolu%C3%A7%C3%A3o",
+              "timestamp": 1147
+            },
+            {
+              "slot": "Acessório esquerdo",
+              "name": "(Apoio) Soquete Ilusión B",
+              "enchants": [
+                "Slot 4: Pedra de Encantamento 5",
+                "Slot 3: Anti-Atraso 4",
+                "Slot 2: U-Mana"
+              ],
+              "note": "U-Mana no Soquete B (esquerdo) é a opção indicada pelo autor para regeneração SP após dano mágico.",
+              "itemId": 490075,
+              "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Evento_de_Evolu%C3%A7%C3%A3o",
+              "timestamp": 1147
+            },
+            {
+              "slot": "Topo",
+              "name": "Faixa de Morfeu Ilusional",
+              "enchants": [],
+              "refine": 10,
+              "note": "Cubo da Liga dos Bravadores; +7 concede ATQM, +9 protege conjuração, +10 ajuda variável.",
+              "timestamp": 1147
+            }
+          ],
+          "notes": [
+            "Troque tickets para versão B onde aplicável; acessórios precisam um A e um B.",
+            "15 encantamentos: 15 chips misteriosos + 5 núcleos por encanto; slots 4 → 3 → 2. Total 225 chips, 75 núcleos.",
+            "Free recebe 50 chips + 40 núcleos pelo episódio (3 encantos, faltam 175 chips e 35 núcleos). Premium recebe ainda 50 chips + 80 núcleos no marco (6 encantos, faltam 125 chips; núcleos sobram).",
+            "Encantador dos itens de Apoio Ilusión: /navi sp_cor 98 136. Não pode resetar encantamentos. Refinador Ilusión +10 no catálogo do evento."
+          ],
+          "materials": {
+            "perEnchant": {
+              "chipsMisteriosos": 15,
+              "nucleos": 5
+            },
+            "totalEnchants": 15,
+            "total": {
+              "chipsMisteriosos": 225,
+              "nucleos": 75
+            },
+            "free": {
+              "chipsMisteriosos": 50,
+              "nucleos": 40
+            },
+            "premium": {
+              "chipsMisteriosos": 100,
+              "nucleos": 120
+            }
+          }
+        },
+        {
+          "title": "Níveis 160–170: Automatron",
+          "minLevel": 160,
+          "timestamp": 1450,
+          "path": "premium",
+          "summary": "Conclua Episódio 17.2, Legado do Sábio, resgate cinco tickets do marco 160; complete o set por volta de 170.",
+          "items": [
+            {
+              "slot": "Armadura",
+              "name": "(Apoio) Colete Automatron B",
+              "enchants": [
+                "Slot 4: P-Mágico",
+                "Slot 3: H-Desejo",
+                "Slot 2: H-Desejo"
+              ],
+              "note": "H-Desejo dá bônus mágico de todas as propriedades; o autor o prefere para Luz da Criação e Crux Tempestas. H-Domini é alternativa não testada pelo autor.",
+              "itemId": 450219,
+              "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Evento_de_Evolu%C3%A7%C3%A3o",
+              "timestamp": 1450
+            },
+            {
+              "slot": "Capa",
+              "name": "(Apoio) Motor Automatron B",
+              "enchants": [
+                "Slot 4: M-Magia",
+                "Slot 3: M-Magia",
+                "Slot 2: P-Dano"
+              ],
+              "itemId": 480186,
+              "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Evento_de_Evolu%C3%A7%C3%A3o",
+              "timestamp": 1450
+            },
+            {
+              "slot": "Calçado",
+              "name": "(Apoio) Perna Automatron B",
+              "enchants": [
+                "Slot 4: M-HPMax",
+                "Slot 3: P-Robusto",
+                "Slot 2: P-Fixa"
+              ],
+              "itemId": 470126,
+              "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Evento_de_Evolu%C3%A7%C3%A3o",
+              "timestamp": 1450
+            },
+            {
+              "slot": "Acessório direito",
+              "name": "(Apoio) Soquete Automatron A",
+              "enchants": [
+                "Slot 4: M-Encanto",
+                "Slot 3: B-VIT",
+                "Slot 2: P-Geral"
+              ],
+              "note": "Alternativa M-Atraso em vez de B-VIT.",
+              "itemId": 490216,
+              "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Evento_de_Evolu%C3%A7%C3%A3o",
+              "timestamp": 1450
+            },
+            {
+              "slot": "Acessório esquerdo",
+              "name": "(Apoio) Soquete Automatron B",
+              "enchants": [
+                "Slot 4: M-Encanto",
+                "Slot 3: B-INT",
+                "Slot 2: P-Geral"
+              ],
+              "note": "Alternativa M-Atraso no lugar de B-INT.",
+              "itemId": 490217,
+              "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Evento_de_Evolu%C3%A7%C3%A3o",
+              "timestamp": 1450
+            },
+            {
+              "slot": "Escudo",
+              "name": "Escudo Automatron",
+              "enchants": [],
+              "refine": 7,
+              "note": "Com os sombrios de Apoio, segundo o guia, fecha 100% de penetração mágica. Verifique a descrição para a variante que concede penetração; não confunda com variantes físicas.",
+              "timestamp": 1450
+            },
+            {
+              "slot": "Arma",
+              "name": "Espada de Apoio Divino",
+              "enchants": [
+                "Pedra da Variação 5",
+                "Pedra do Mágico 5"
+              ],
+              "refine": 13,
+              "timestamp": 1450
+            },
+            {
+              "slot": "Topo",
+              "name": "Faixa de Morfeu Ilusional",
+              "enchants": [],
+              "refine": 10,
+              "timestamp": 1450
+            },
+            {
+              "slot": "Meio",
+              "name": "Máscara Dínamo",
+              "enchants": [],
+              "note": "Compra com moedas.",
+              "timestamp": 1450
+            },
+            {
+              "slot": "Baixo",
+              "name": "Cachecol Dínamo",
+              "enchants": [],
+              "note": "Compra com moedas.",
+              "timestamp": 1450
+            },
+            {
+              "slot": "Sombrios",
+              "name": "6 peças de Apoio",
+              "enchants": [],
+              "note": "Mantenha os visuais já encantados.",
+              "timestamp": 1450
+            }
+          ],
+          "notes": [
+            "Cada encantamento custa 25 Vales Varmida.",
+            "15 encantos = 375 vales; episódio dá 105 e marco premium 110, total 215. Pagam 8 encantos e sobram 15 vales; faltam 160 para completar. Farmar diárias ou comprar do bazar.",
+            "O autor estima 123% de variável no conjunto encantado.",
+            "Encantador dos itens de Apoio Automatron: /navi ba_maison 136 103. Ordem 4 → 3 → 2, sem reset de encantamentos. Refinador Automatron +11 consta no evento."
+          ],
+          "materials": {
+            "currency": "Vale Varmida",
+            "perEnchant": 25,
+            "totalEnchants": 15,
+            "total": 375,
+            "episode": 105,
+            "premiumMilestone": 110,
+            "received": 215,
+            "remaining": 160
+          }
+        },
+        {
+          "title": "Nível 200: decisão Free/Premium",
+          "minLevel": 200,
+          "timestamp": 1772,
+          "path": "both",
+          "summary": "Free: avance com Ilusión até 210. Premium: Automatron pode continuar até 240.",
+          "items": [
+            {
+              "slot": "Escudo",
+              "name": "Escudo Automatron",
+              "enchants": [],
+              "refine": 7,
+              "note": "Prioridade nesta fase para atingir 100% de penetração mágica.",
+              "timestamp": 1772
+            },
+            {
+              "slot": "Arma e escudo opcionais",
+              "name": "Excalibur Ilusional + Sancti Ilusional",
+              "enchants": [],
+              "refine": 11,
+              "note": "Se investir antes do 200, o combo pode facilitar o up. Ao chegar ao 200, o autor prefere guardar para o 210; esta opção não substitui a meta de penetração.",
+              "timestamp": 1772
+            },
+            {
+              "slot": "Topo opcional",
+              "name": "Marionete de Thanatos / Tiara Carnavalesca",
+              "enchants": [],
+              "note": "Evite a compra tardia se faltarem poucos níveis para os Invernais.",
+              "timestamp": 1772
+            }
+          ],
+          "notes": [
+            "A partir de 200, intercale Luz da Criação + Crux Tempestas; mantenha Escudo Divino para dano sagrado."
+          ]
+        },
+        {
+          "title": "Nível 210: Invernais",
+          "minLevel": 210,
+          "timestamp": 1891,
+          "path": "free",
+          "summary": "Episódio 19 / Issgard: equipamentos Invernais para Free ou baixo investimento. Premium pode mantê-los opcionais.",
+          "items": [
+            {
+              "slot": "Arma",
+              "name": "Flamberge Invernal",
+              "enchants": [
+                "Ataque mágico",
+                "Raça mágica",
+                "Luz da Criação",
+                "Crux Tempestas"
+              ],
+              "note": "Encantos de habilidades permitem rotacionar; Luz da Criação tem recarga reduzida.",
+              "timestamp": 1891
+            },
+            {
+              "slot": "Escudo",
+              "name": "Escudo Automatron",
+              "enchants": [],
+              "refine": 7,
+              "timestamp": 1891
+            },
+            {
+              "slot": "Topo",
+              "name": "Faixa de Morfeu Ilusional",
+              "enchants": [],
+              "refine": 10,
+              "timestamp": 1891
+            },
+            {
+              "slot": "Armadura",
+              "name": "Veste Invernal",
+              "enchants": [
+                "Flor Invernal (Domini)",
+                "Flor Invernal (Mágico)",
+                "Flor Invernal (DEF)"
+              ],
+              "refine": 9,
+              "timestamp": 1891
+            },
+            {
+              "slot": "Capa",
+              "name": "Sobrepeliz Invernal",
+              "enchants": [
+                "Flor Invernal (Dano)",
+                "Flor Invernal (Variável)",
+                "Flor Invernal (INT)"
+              ],
+              "refine": 9,
+              "timestamp": 1891
+            },
+            {
+              "slot": "Calçado",
+              "name": "Sapato Invernal",
+              "enchants": [
+                "Flor Invernal (Sortilégio)",
+                "Flor Invernal (Fixa)",
+                "Flor Invernal (Robusto)"
+              ],
+              "note": "A transcrição não informa com clareza o refino exato.",
+              "timestamp": 1891
+            },
+            {
+              "slot": "Acessório direito",
+              "name": "Colar Invernal",
+              "enchants": [
+                "Flor Invernal (Encanto)",
+                "Flor Invernal (INT)",
+                "Flor Invernal (Vida)"
+              ],
+              "timestamp": 1891
+            },
+            {
+              "slot": "Acessório esquerdo",
+              "name": "Colar Invernal",
+              "enchants": [
+                "Flor Invernal (Encanto)",
+                "Flor Invernal (INT)",
+                "Flor Invernal (Mente)"
+              ],
+              "timestamp": 1891
+            }
+          ],
+          "notes": [
+            "Use efeitos de regeneração após dano mágico, não conversão de dano físico. Transfira cartas dos Ilusión quando conveniente.",
+            "O episódio e os equipamentos possuem requisitos próprios; a wiki indica missão dos equipamentos a partir de 200, mas a arma recomendada entra na rota no 210.",
+            "Fonte auxiliar: https://ragnaplace.com/pt/ro/wiki/browiki/Equipamentos_Invernais"
+          ]
+        },
+        {
+          "title": "Nível 240: referência do autor",
+          "minLevel": 240,
+          "timestamp": 2031,
+          "path": "both",
+          "summary": "Build de referência avançada, cara; não é requisito para completar o Booster.",
+          "items": [
+            {
+              "slot": "Arma",
+              "name": "Espada Vivatus Fides",
+              "enchants": [],
+              "itemId": 500027,
+              "source": "https://ragnaplace.com/pt/ro/latam/item/500027",
+              "refine": 10,
+              "timestamp": 2031
+            },
+            {
+              "slot": "Escudo",
+              "name": "Escudo Automatron",
+              "enchants": [],
+              "refine": 7,
+              "timestamp": 2031
+            },
+            {
+              "slot": "Topo",
+              "name": "Elmo da Fé Guardiã",
+              "enchants": [],
+              "itemId": 400200,
+              "source": "https://ragnaplace.com/pt/ro/latam/item/400200",
+              "refine": 9,
+              "timestamp": 2031
+            },
+            {
+              "slot": "Meio",
+              "name": "Orelhas Abissais",
+              "enchants": [],
+              "timestamp": 2031
+            },
+            {
+              "slot": "Baixo",
+              "name": "Cachecol Dínamo",
+              "enchants": [],
+              "timestamp": 2031
+            },
+            {
+              "slot": "Armadura",
+              "name": "Colete Automatron B",
+              "enchants": [
+                "P-Mágico",
+                "2× H-Desejo"
+              ],
+              "refine": 11,
+              "timestamp": 2031
+            },
+            {
+              "slot": "Capa",
+              "name": "Motor Automatron B",
+              "enchants": [
+                "P-Dano",
+                "2× M-Magia"
+              ],
+              "refine": 11,
+              "timestamp": 2031
+            },
+            {
+              "slot": "Calçado",
+              "name": "Perna Automatron B",
+              "enchants": [
+                "P-Fixa",
+                "P-Robusto",
+                "M-HPMax"
+              ],
+              "refine": 11,
+              "timestamp": 2031
+            },
+            {
+              "slot": "Acessório",
+              "name": "Colar Consagrado: Coragem",
+              "enchants": [],
+              "itemId": 491111,
+              "source": "https://ragnaplace.com/pt/ro/latam/item/491111",
+              "timestamp": 2031
+            },
+            {
+              "slot": "Acessórios",
+              "name": "Soquetes Automatron A/B",
+              "enchants": [],
+              "note": "Set do autor mencionado anteriormente; não é explícito qual foi trocado pelo Colar Consagrado.",
+              "timestamp": 2031
+            },
+            {
+              "slot": "Sombrios",
+              "name": "Magistrais do Guardião",
+              "enchants": [],
+              "refine": 9,
+              "note": "Autor relata 100% de ignorar DEFM e 20% de ignorar tenacidade.",
+              "timestamp": 2031
+            }
+          ],
+          "notes": [
+            "Próximas melhorias: Elmo da Fé Guardiã +11; encantar com virtude e pedra de encantamento; Cavaleiro Mutante + Khalitzburg Mutante; encantamentos magistrais."
+          ]
+        }
+      ],
+      "coins": [
+        {
+          "level": 100,
+          "earned": 220,
+          "available": 220,
+          "purchases": [
+            {
+              "name": "6 sombrios de Apoio (15 cada)",
+              "cost": 90
+            },
+            {
+              "name": "4 encantos visuais (10 cada)",
+              "cost": 40
+            }
+          ],
+          "remaining": 90,
+          "timestamp": 914
+        },
+        {
+          "level": 110,
+          "earned": 46,
+          "available": 136,
+          "purchases": [],
+          "remaining": 136,
+          "timestamp": 949
+        },
+        {
+          "level": 120,
+          "earned": 52,
+          "available": 188,
+          "purchases": [
+            {
+              "name": "Encantar slot 4 da arma",
+              "cost": 180
+            }
+          ],
+          "remaining": 8,
+          "timestamp": 955
+        },
+        {
+          "level": 130,
+          "earned": 58,
+          "available": 66,
+          "purchases": [],
+          "remaining": 66,
+          "timestamp": 964
+        },
+        {
+          "level": 140,
+          "earned": 64,
+          "available": 130,
+          "purchases": [
+            {
+              "name": "Encantar slot 3 da arma",
+              "cost": 80
+            }
+          ],
+          "remaining": 50,
+          "timestamp": 972
+        },
+        {
+          "level": 150,
+          "earned": 70,
+          "available": 120,
+          "purchases": [],
+          "remaining": 120,
+          "timestamp": 981
+        },
+        {
+          "level": 160,
+          "earned": 76,
+          "available": 196,
+          "purchases": [
+            {
+              "name": "Cachecol Dínamo",
+              "cost": 150,
+              "regularCost": 300,
+              "requiresPremium": true
+            }
+          ],
+          "remaining": 46,
+          "timestamp": 988
+        },
+        {
+          "level": 170,
+          "earned": 82,
+          "available": 128,
+          "purchases": [
+            {
+              "name": "Máscara Dínamo",
+              "cost": 75,
+              "regularCost": 150,
+              "requiresPremium": true
+            }
+          ],
+          "remaining": 53,
+          "timestamp": 995
+        },
+        {
+          "level": 180,
+          "earned": 88,
+          "available": 141,
+          "purchases": [],
+          "remaining": 141,
+          "timestamp": 1001
+        },
+        {
+          "level": 190,
+          "earned": 94,
+          "available": 235,
+          "purchases": [],
+          "remaining": 235,
+          "timestamp": 1001
+        },
+        {
+          "level": 200,
+          "earned": 100,
+          "available": 335,
+          "purchases": [],
+          "remaining": 335,
+          "timestamp": 1028
+        }
+      ],
+      "cards": [
+        {
+          "slot": "Capa",
+          "options": [
+            "Carta Galactor (300733)",
+            "Carta Família Tubarão (300835)"
+          ],
+          "timestamp": 1657
+        },
+        {
+          "slot": "Calçado",
+          "options": [
+            "Carta Gatuna de Geffen (27253)"
+          ],
+          "timestamp": 1657
+        },
+        {
+          "slot": "Acessórios",
+          "options": [
+            "2× Mula sem Cabeça"
+          ],
+          "timestamp": 1669,
+          "note": "Bônus Sagrado; investimento visando níveis 180+ e 200+."
+        },
+        {
+          "slot": "Topo",
+          "options": [
+            "Carta Sanare Mutante (27309)",
+            "Carta Escaragélido (300359)"
+          ],
+          "timestamp": 1714,
+          "note": "Escaragélido combina com Minhogelix para +10% dano mágico, mas cada carta aumenta custo de SP em 7%. Sanare Mutante é alternativa sem o combo."
+        },
+        {
+          "slot": "Armadura",
+          "options": [
+            "Carta Minhogelix (300361)",
+            "Carta Doce Pesadelo"
+          ],
+          "timestamp": 1752,
+          "note": "Doce Pesadelo evita interrupção da conjuração."
+        },
+        {
+          "slot": "Arma + escudo",
+          "options": [
+            "Carta Cavaleiro Mutante (27384)",
+            "Carta Khalitzburg Mutante (27385)"
+          ],
+          "timestamp": 1760,
+          "note": "Combo almejado; plausível alternativa temporária com cartas dos Ursinhos."
+        }
+      ],
+      "tips": [
+        {
+          "title": "Saltadores: aproveitar o fim da faixa",
+          "timestamp": 186,
+          "summary": "Use no fim da janela de uso para economizar os níveis de maior custo. Também há opção de guardar saltadores para trocar por recursos no Sino após Episódio 19; cheque quantidades diretamente no NPC. O Sino Premium pode ser adquirido posteriormente e resgata recompensas premium retroativas."
+        },
+        {
+          "title": "Faça as diárias entre 130–160",
+          "timestamp": 1408,
+          "summary": "Complete placas Éden, quests nos mapas das Ilusões e Agência Ilusional. Se tiver pouco tempo, acumule entregas e utilize bônus de EXP e manual quando disponíveis; o bônus de sexta citado é sazonal, nunca garanta sua ocorrência."
+        },
+        {
+          "title": "Dano Neutro ou Sagrado",
+          "timestamp": 1685,
+          "summary": "Consagração converte Luz da Criação em Neutro. Na Mina de Einbech e no Lago do Abismo, prefira Sagrado; em Odin, use Neutro."
+        },
+        {
+          "title": "Sustentação",
+          "timestamp": 1356,
+          "summary": "Escolha encantamentos com chance de regenerar HP/SP ao causar dano mágico; não os que convertem dano físico em HP/SP."
+        },
+        {
+          "title": "Objetivo de conjuração",
+          "timestamp": 1636,
+          "summary": "Fechar 100% de variável com equipamentos e reduzir fixa; não colocar DEX só para completar uma porcentagem de equipamento."
+        },
+        {
+          "title": "Penetração no nível 200",
+          "timestamp": 1847,
+          "summary": "O vídeo recomenda atingir 100% de ignorar DEFM, combinando 70% dos sombrios de Apoio com Escudo Automatron +7."
+        },
+        {
+          "title": "Rotação nível 200+",
+          "timestamp": 1878,
+          "summary": "Intercale Luz da Criação e Crux Tempestas; use Escudo Divino para amplificar dano sagrado. Crux Judicium gasta AP."
+        },
+        {
+          "title": "Prioridade de investimento",
+          "timestamp": 1772,
+          "summary": "Não gaste alto para uma melhora provisória já no nível 200. Free pode tentar chegar ao 210 para Invernais; premium pode ficar de Automatron até 240."
+        }
+      ],
+      "coinNotes": [
+        "Os saldos da tabela representam o percurso do vídeo com desconto do Sino Premium.",
+        "Sem Sino Premium, a loja indica Cachecóis Dínamo 300 e Máscaras Dínamo 150. Mantendo a mesma ordem de compras, espere nível 180 para o Cachecol e nível 190 para a Máscara; saldo estimado de 110 no 200 (sem outros gastos).",
+        "O Sino Premium custa 150 MiauMiau e dá recompensas retroativas. O desconto Dínamo é informado por comentário fixado no vídeo; confira na Lenore antes de comprar."
+      ]
+    }
+  ]
+}

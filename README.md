@@ -10,6 +10,14 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 - **Atualizar:** no Android, baixa do GitHub os arquivos da aplicação e do catálogo, valida SHA-256 e só ativa a versão depois da validação. Se a conexão falhar ou o pacote estiver inconsistente, preserva a versão anterior.
 - Sem conexão, o APK usa o pacote local instalado. O aplicativo-base (Java/WebView) só precisa recompilar se houver alteração da camada nativa, da segurança ou do protocolo de atualização.
 
+## Guias de evolução (v1.9.0)
+
+- **Placas → Ferramentas → Guias de evolução**: primeiro guia de classe, Guardião Imperial mágico com Booster (níveis 1–240), baseado no vídeo de Tavitto Aqui de 23/12/2026.
+- A etapa inicial é selecionada pelo nível do personagem; escolha qualquer faixa para consultar o futuro sem alterar o perfil. As abas Rota, Build, Equipamentos e Dicas separam o conteúdo; detalhes são expansíveis.
+- Quando um mapa recomendado tem código confirmado, o guia lista as missões do catálogo que compartilham exatamente esse código, incluindo caçadas repetíveis. Cada missão pode ser adicionada individualmente ou em lote, somente se for nova e elegível pelo nível do personagem. A ação é local e não executa nada no jogo. Conferir acesso e crédito dos objetivos continua sendo necessário.
+- O guia inclui referências temporais ao vídeo e diferencia recomendações de terceiros de dados de missão documentados. Não é uma build universal, nem uma previsão de XP/hora ou garantia de preços.
+- Dados em `web/booster-guides.json`, motor em `web/booster-engine.js`, interface em `web/booster-ui.js`. A arquitetura permite adicionar guias de outras classes sem alterar o catálogo ou o formato dos backups.
+
 ## Filtros combináveis (v1.5)
 
 Selecione várias opções em cada categoria (OU) e combine categorias diferentes (E). Ao combinar monstro e elemento, ambos devem pertencer ao mesmo objetivo. Proximidade usa apenas conexões dirigidas cadastradas (0 = mesmo mapa); não estima distância física. Filtros ativos aparecem como chips removíveis e a aceitação filtrada inclui todos os resultados elegíveis, mesmo os não expandidos.
@@ -53,7 +61,7 @@ Em **Expansões**, escolha quantas placas e quantas missões/etapas podem perman
 ## Atualização sem novo APK
 
 1. Edite os arquivos em `web/`. Para dados, mantenha IDs de missão estáveis para preservar progresso; incremente a versão do catálogo quando pertinente.
-2. Execute `python3 scripts/manifest.py`, `python3 scripts/validate.py` e `node scripts/test-web.js`. Execute `node scripts/test-mission-flow.js` e `node scripts/test-route-engine.js` e `node scripts/test-filter-engine.js`. Execute também a suíte de qualidade web em navegador antes de publicar.
+2. Execute `python3 scripts/manifest.py`, `python3 scripts/validate.py` e `node scripts/test-web.js`. Execute `node scripts/test-mission-flow.js` e `node scripts/test-route-engine.js` e `node scripts/test-filter-engine.js`. Execute também `node scripts/test-booster-engine.js` e a suíte de qualidade web em navegador antes de publicar.
 3. Publique o pacote validado em um único commit na branch `main`, incluindo o manifesto. Evite atualizar arquivos remotamente um por um: clientes podem encontrar uma combinação de versões e rejeitar a instalação.
 4. No APK, toque em **Atualizar**. O aplicativo valida e instala a nova versão em armazenamento privado, usando a mesma origem da WebView para preservar o progresso.
 

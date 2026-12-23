@@ -577,7 +577,7 @@ function savedList(items,type){
 }
 function catalogTools(){
   const p=getPrefs();
-  return '<details class="catalog-tools disclosure-section" '+(toolsOpen?'open':'')+'><summary>Ferramentas <small>'+(p.favoritesOnly?'Favoritas · ':'')+'Planejar XP, filtros salvos e seleção</small></summary><div class="tools-content"><div class="tool-actions"><button class="primary" data-view="optimizer">Planejar XP</button><button class="secondary" data-action="toggle-selection" aria-pressed="'+selectionMode+'">'+(selectionMode?'Sair da seleção':'Selecionar missões')+'</button><button class="secondary" data-action="toggle-favorites" aria-pressed="'+p.favoritesOnly+'">'+(p.favoritesOnly?'Exibir todas':'★ Só favoritas')+'</button></div><details class="saved-disclosure" '+(savedFiltersOpen?'open':'')+'><summary>Filtros salvos · '+p.presets.length+'</summary><button class="secondary" data-action="preset-save">Salvar filtros atuais</button>'+savedList(p.presets,'preset')+'</details></div></details>';
+  return '<details class="catalog-tools disclosure-section" '+(toolsOpen?'open':'')+'><summary>Ferramentas <small>'+(p.favoritesOnly?'Favoritas · ':'')+'Guias de evolução, Planejar XP e seleção</small></summary><div class="tools-content"><div class="tool-actions"><button class="primary" data-view="guides">Guias de evolução</button><button class="secondary" data-view="optimizer">Planejar XP</button><button class="secondary" data-action="toggle-selection" aria-pressed="'+selectionMode+'">'+(selectionMode?'Sair da seleção':'Selecionar missões')+'</button><button class="secondary" data-action="toggle-favorites" aria-pressed="'+p.favoritesOnly+'">'+(p.favoritesOnly?'Exibir todas':'★ Só favoritas')+'</button></div><details class="saved-disclosure" '+(savedFiltersOpen?'open':'')+'><summary>Filtros salvos · '+p.presets.length+'</summary><button class="secondary" data-action="preset-save">Salvar filtros atuais</button>'+savedList(p.presets,'preset')+'</details></div></details>';
 }
 function catalog() {
   const p=getPrefs(), qs=filtered();
@@ -856,11 +856,11 @@ function refreshSide() {
   $('#side-version').textContent='Catálogo v'+db.version+' · '+db.quests.length+' missões';
   $('#side-boards').innerHTML=boards.map(b=>'<button data-board="'+esc(b)+'" aria-pressed="'+(state.prefs.board===b&&view==='catalog')+'" class="'+(state.prefs.board===b&&view==='catalog'?'active':'')+'">'+esc(boardName(b))+'<span class="board-count">'+(b==='Todas'?db.quests.length:db.quests.filter(q=>q.board===b).length)+'</span></button>').join('');
   $$('.sidebar-nav [data-view], .bottom-nav [data-view]').forEach(b=>{
-    const active=b.dataset.view===view||(view==='optimizer'&&b.dataset.view==='catalog');
+    const active=b.dataset.view===view||(['optimizer','guides'].includes(view)&&b.dataset.view==='catalog');
     b.classList.toggle('active',active);
     if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
-  $('#breadcrumb').textContent={catalog:'Quadro de missões · '+boardName(state.prefs.board),plan:'Minha rota',access:'Acessos',settings:'Configurações',optimizer:'Planejador de XP'}[view];
+  $('#breadcrumb').textContent={catalog:'Quadro de missões · '+boardName(state.prefs.board),plan:'Minha rota',access:'Acessos',settings:'Configurações',optimizer:'Planejador de XP',guides:'Guias de evolução'}[view];
 }
 function focusKey(el) {
   if(!el||el===document.body)return null;
@@ -886,7 +886,7 @@ function render() {
   const saved=$('.saved-disclosure');if(typeof saved?.open==='boolean')savedFiltersOpen=saved.open;
   const oldTools=$('.catalog-tools');if(typeof oldTools?.open==='boolean')toolsOpen=oldTools.open;
   setThemes();refreshSide();
-  $('#page').innerHTML=({catalog,plan:route,access:accessPage,settings,optimizer:optimizerPage})[view]();
+  $('#page').innerHTML=view==='guides'?boosterPage():({catalog,plan:route,access:accessPage,settings,optimizer:optimizerPage})[view]();
   if(focus) $(focus)?.focus?.({preventScroll:true});
   if(view==='catalog'){const chip=$('.filters .chip.active'),parent=chip?.parentElement;if(parent&&parent.scrollWidth>parent.clientWidth)parent.scrollLeft=Math.max(0,chip.offsetLeft-parent.offsetLeft-(parent.clientWidth-chip.offsetWidth)/2);}
 }
@@ -907,9 +907,9 @@ function renderResults(resetLimit=true) {
   const clear=$('[data-action="clear-search"]');if(clear)clear.hidden=!getPrefs().query;
 }
 function switchView(v) {
-  if(!['catalog','plan','access','settings','optimizer'].includes(v)||!db)return;
+  if(!['catalog','plan','access','settings','optimizer','guides'].includes(v)||!db)return;
   const changed=v!==view;
-  if(changed)clearSelection();view=v;render();window.scrollTo(0,0);
+  if(changed)clearSelection();view=v;if(v==='guides')boosterLoad();render();window.scrollTo(0,0);
   if(changed) $('#page').focus?.({preventScroll:true});
 }
 function syncingUI() {
@@ -948,13 +948,13 @@ async function copy(text,notice) {
 }
 function setProfile(k) {
   if(hasOwn(state.profiles,k)) {
-    state.active=k;clearSelection();guideKey='';optimizer.target=0;pages.clear();openDetails.clear();openMissions.clear();openBoards.clear();openSteps.clear();persist();render();
+    state.active=k;clearSelection();guideKey='';optimizer.target=0;if(typeof boosterResetStage==='function')boosterResetStage();pages.clear();openDetails.clear();openMissions.clear();openBoards.clear();openSteps.clear();persist();render();
   }
 }
 function changeLevel(value) {
   const n=Number(value);
   if(!Number.isInteger(n)||n<1||n>300){toast('Informe um nível inteiro entre 1 e 300.');render();return;}
-  profile().level=n;optimizer.target=0;pages.clear();persist();render();
+  profile().level=n;optimizer.target=0;if(typeof boosterResetStage==='function')boosterResetStage();pages.clear();persist();render();
 }
 function resetFilters() {
   const old=getPrefs();state.prefs={...old,...cleanFilterSet({})};pages.clear();openBoards.clear();openMissions.clear();openFacets.clear();appliedOpen=false;for(const k of Object.keys(facetSearches))delete facetSearches[k];visibleLimit=48;advancedOpen=false;persist();render();
@@ -1013,6 +1013,7 @@ document.addEventListener('click',ev=>{
     openBoard(b.dataset.board);if(b.dataset.board!=='Todas')revealBoardContents('board-toggle-'+missionBoards.indexOf(b.dataset.board));return;
   }
   const a=b.dataset.action,id=b.dataset.id,q=db?.quests.find(q=>q.id===id);
+  if(a?.startsWith('booster-')){boosterAction(b);return;}
   switch(a){
     case 'board-toggle':if(missionBoards.includes(b.dataset.key)){toggleItem(openBoards,b.dataset.key,getPrefs().boardLimit);renderResults(false);revealBoardContents(b.id);}break;
     case 'mission-toggle':if(q){toggleItem(openMissions,q.id,getPrefs().missionLimit);render();keepHeaderInView(b.id);}break;
@@ -1105,6 +1106,8 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('change',ev=>{
   const t=ev.target,id=t.id,p=getPrefs();
+  if(id==='booster-stage-select'){boosterSelectStage(t.value);return;}
+  if(id==='booster-equipment-path'){boosterSetPath(t.value);return;}
   if(t.dataset.action==='pick-mission'){
     if(db.quests.some(q=>q.id===t.dataset.id)){if(t.checked)selectedIds.add(t.dataset.id);else selectedIds.delete(t.dataset.id);render();}
     return;
