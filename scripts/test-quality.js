@@ -67,7 +67,7 @@ async function testFlow(browser, viewport, name, mobile=false) {
   const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,viewport,mobile);
   try {
     await noOverflow(page,`${name}: list`);
-    assert.equal(await page.locator('.board-toggle').count(),8);
+    assert.equal(await page.locator('.board-toggle').count(),10);
     await screenshot(page,`${name}-lista`);
     assert.equal(await page.locator('[data-action="show-hall"],canvas,script[src="hall.js"]').count(),0);
     await scopeBoard(page);
@@ -85,7 +85,7 @@ async function testFlow(browser, viewport, name, mobile=false) {
     await page.waitForFunction(()=>Boolean(document.querySelector('[data-quest="1-39-1-trabalho-bracal"]')));
     await page.locator('#search').fill('');
     await page.waitForSelector('.board-list');
-    assert.equal(await page.locator('.board-toggle').count(),8);
+    assert.equal(await page.locator('.board-toggle').count(),10);
     await scopeBoard(page);
     await card(page).waitFor();
     // Check a single objective, then reload (offline) to confirm progress persists.
@@ -258,7 +258,7 @@ async function testClearRoute(browser) {
     await page.locator('.bulk-disclosure > summary').tap();
     const globalBatch=page.locator('[data-action="accept-bulk"][data-scope="filtered"]');
     page.removeAllListeners('dialog');
-    page.once('dialog',async d=>{assert.match(d.message(),/304 missões/);await d.dismiss();});
+    page.once('dialog',async d=>{assert.match(d.message(),new RegExp(data.quests.length+' missões'));await d.dismiss();});
     await globalBatch.tap();
     const read=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('eden.state.v1')));
     assert.deepEqual((await read()).profiles.default.progress,{},'cancelled global batch must leave empty route');
@@ -323,7 +323,7 @@ async function testDisclosure(browser) {
     const openBoards=()=>page.locator('.board-toggle[aria-expanded="true"]').count();
     const openQuests=()=>page.locator('.quest-toggle[aria-expanded="true"]').count();
     assert.equal(await page.locator('#exact').inputValue(),'eligible');
-    assert.equal(await page.locator('.board-toggle').count(),8);
+    assert.equal(await page.locator('.board-toggle').count(),10);
     assert.equal(await openBoards(),0);
     await board('1–39').tap();await board('40–69').tap();
     assert.equal(await openBoards(),1);
@@ -377,7 +377,7 @@ async function testMinimalNavigation(browser) {
   const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
   try {
     assert.equal(await page.locator('.profile-mobile').evaluate(e=>e.open),false);
-    assert.equal(await page.locator('.board-toggle').count(),8);
+    assert.equal(await page.locator('.board-toggle').count(),10);
     const board=page.locator('[data-action="board-toggle"][data-key="100–110"]');
     await board.tap();
     const panel=board.locator('..'), rows=panel.locator('[data-quest]');
@@ -644,10 +644,52 @@ async function testAccessSearch(browser) {
     console.log('OK: busca de requisitos por mapa e acessos recolhíveis.');
   }finally{await ctx.close();}
 }
+async function testComplementaryHunts(browser){
+  const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
+  try{
+    const q=page.locator('[data-quest="100-110-100-mutacao-vulcanica"]');
+    const h=page.locator('[data-quest="sjm-ve-fild03"]');
+    await page.locator('#search').fill('magmaring');
+    await q.waitFor();
+    assert.match(await q.locator('.hunt-indicator').textContent(),/1 caçada extra/);
+    await q.locator('[data-action="mission-toggle"]').tap();
+    const panel=q.locator('.related-hunts');
+    await panel.locator('summary').tap();
+    await panel.locator('[data-action="copy"][data-value="/navi ve_fild03 348/230"]').tap();
+    assert.equal(await page.evaluate(()=>window.__qaCopied),'/navi ve_fild03 348/230');
+    await panel.locator('[data-action="related-accept"]').tap();
+    assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('eden.state.v1')).profiles.default.progress['sjm-ve-fild03'].selected),true);
+    await q.locator('[data-action="advance"]').tap();
+    await noOverflow(page,'related hunts mobile');
+    await screenshot(page,'mobile-cacadas-associadas');
+    await clickView(page,'plan');
+    await page.locator('[data-action="route-mode"][data-key="guided"]').tap();
+    assert.match(await page.locator('.guided-panel').textContent(),/Caçada SJM junto/);
+    await page.locator('[data-action="route-mode"][data-key="checklist"]').tap();
+    await h.locator('[data-action="mission-toggle"]').tap();
+    await h.locator('[data-action="advance"]').tap();
+    await h.locator('[data-action="advance"]').tap();
+    await h.locator('[data-action="advance"]').tap();
+    const progress=await page.evaluate(()=>JSON.parse(localStorage.getItem('eden.state.v1')).profiles.default.progress);
+    assert.equal(progress['sjm-ve-fild03'].delivered,false);
+    assert.deepEqual(progress['sjm-ve-fild03'].checks,[]);
+    assert.equal(progress['100-110-100-mutacao-vulcanica'].selected,true);
+    await clickView(page,'catalog');
+    await page.locator('#search').fill('');
+    const adv=page.locator('.filter-advanced');if(!await adv.evaluate(e=>e.open))await adv.locator(':scope > summary').tap();
+    const facet=adv.locator('[data-facet="mapHunts"]');await facet.locator('summary').tap();
+    await facet.locator('input[value="eligible"]').check();
+    assert.ok(await page.locator('.active-filter-chip').filter({hasText:'Com caçadas extras no meu nível'}).count());
+    await noOverflow(page,'related hunts filter');
+    assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
+    console.log('OK: caçada extra no dropdown do Éden, NPC copiável, inclusão na rota, guia combinado, novo ciclo e filtro no celular.');
+  }finally{await ctx.close();}
+}
 (async()=>{
   fs.mkdirSync(out,{recursive:true});
   const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader']});
   try {
+    await testComplementaryHunts(browser);
     await testAssistantTools(browser);
     await testFlow(browser,{width:1440,height:900},'desktop');
     await testFlow(browser,{width:393,height:873},'mobile',true);

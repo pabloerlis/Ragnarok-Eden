@@ -16,7 +16,7 @@ TOTAL_LIMIT = 32 * 1024 * 1024
 REQUIRED = {'index.html', 'app.js', 'styles.css', 'quests.json'}
 BOARD_KIND = {'Todas': None, '1–39': 'plate', '40–69': 'plate', '70–99': 'plate',
               '100–110': 'plate', '120–140': 'plate', '130+': 'plate',
-              'Especiais': 'special', 'Entrega': 'delivery'}
+              'Especiais': 'special', 'Entrega': 'delivery', 'SJM': 'sjm', 'Diárias': 'daily'}
 
 
 def valid_path(path):

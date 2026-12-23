@@ -1,9 +1,9 @@
 {
   "schema": 1,
-  "version": "1.7.0",
+  "version": "1.8.0",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-23",
-  "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor.",
+  "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
   "sources": {
     "eden": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
     "official": "https://ro.gnjoyamericas.com/pt/news/notice/259",
@@ -482,7 +482,15 @@
     "accessScaraba": "https://latamro.com/mapa/dic_dun02/",
     "accessNovoMundo": "https://ragnaplace.com/en/ro/wiki/browiki/Para_o_Novo_Mundo",
     "accessMoscovia": "https://ragnaplace.com/pt/ro/wiki/browiki/Encontrando_a_Ilha-Baleia",
-    "accessAbyss": "https://ragnaplace.com/pt/ro/wiki/browiki/Lago_do_Abismo"
+    "accessAbyss": "https://ragnaplace.com/pt/ro/wiki/browiki/Lago_do_Abismo",
+    "sjmOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/232",
+    "sjmWiki": "https://browiki.org/wiki/SJM",
+    "dailyBear": "https://ro.gnjoyamericas.com/pt/news/notice/161",
+    "dailySea": "https://ro.gnjoyamericas.com/pt/news/notice/259",
+    "dailySeaWiki": "https://browiki.org/wiki/Ilus%C3%A3o_do_Mar",
+    "dailyTwinWiki": "https://browiki.org/wiki/Ilus%C3%A3o_das_G%C3%AAmeas",
+    "dailyLuanda": "https://ro.gnjoyamericas.com/pt/news/notice/188",
+    "dailyMaze": "https://ro.gnjoyamericas.com/pt/news/notice/228"
   },
   "quests": [
     {
@@ -12812,6 +12820,1623 @@
         "accessNovoMundo"
       ],
       "reviewNote": "Caçada de campeão. Spawn localizado na base LATAM; quantidade exigida pela missão não confirmada. Repetição diária às 4h segundo o catálogo comunitário."
+    },
+    {
+      "id": "sjm-ein-fild06",
+      "name": "Caçada SJM — Infinity",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 70,
+      "maps": [
+        "ein_fild06"
+      ],
+      "npc": "Infinity",
+      "npcCoord": "ein_fild06 257 351",
+      "xpBase": 121320,
+      "xpJob": 110520,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-gef-fild06",
+      "name": "Caçada SJM — Geppel",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 71,
+      "maps": [
+        "gef_fild06"
+      ],
+      "npc": "Geppel",
+      "npcCoord": "gef_fild06 209 31",
+      "xpBase": 64133,
+      "xpJob": 57253,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-lhz-fild01",
+      "name": "Caçada SJM — Lippiri",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 71,
+      "maps": [
+        "lhz_fild01"
+      ],
+      "npc": "Lippiri",
+      "npcCoord": "lhz_fild01 240 107",
+      "xpBase": 81120,
+      "xpJob": 74560,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-mal-dun01",
+      "name": "Caçada SJM — Madewon",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 75,
+      "maps": [
+        "mal_dun01"
+      ],
+      "npc": "Madewon",
+      "npcCoord": "mal_dun01 141 126",
+      "xpBase": 90880,
+      "xpJob": 85440,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-hu-fild01",
+      "name": "Caçada SJM — Hugo",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 75,
+      "maps": [
+        "hu_fild01"
+      ],
+      "npc": "Hugo",
+      "npcCoord": "hu_fild01 133 157",
+      "xpBase": 110760,
+      "xpJob": 104040,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-tur-dun01",
+      "name": "Caçada SJM — Terel",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 75,
+      "maps": [
+        "tur_dun01"
+      ],
+      "npc": "Terel",
+      "npcCoord": "tur_dun01 159 46",
+      "xpBase": 86920,
+      "xpJob": 80660,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-ein-fild03",
+      "name": "Caçada SJM — Tailing",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 76,
+      "maps": [
+        "ein_fild03"
+      ],
+      "npc": "Tailing",
+      "npcCoord": "ein_fild03 135 46",
+      "xpBase": 146520,
+      "xpJob": 131880,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-lhz-fild03",
+      "name": "Caçada SJM — Madaka",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 77,
+      "maps": [
+        "lhz_fild03"
+      ],
+      "npc": "Madaka",
+      "npcCoord": "lhz_fild03 167 344",
+      "xpBase": 148560,
+      "xpJob": 140040,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-tur-dun02",
+      "name": "Caçada SJM — Tydon",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 80,
+      "maps": [
+        "tur_dun02"
+      ],
+      "npc": "Tydon",
+      "npcCoord": "tur_dun02 151 256",
+      "xpBase": 95240,
+      "xpJob": 88580,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-tur-dun03",
+      "name": "Caçada SJM — Tsen",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 80,
+      "maps": [
+        "tur_dun03"
+      ],
+      "npc": "Tsen",
+      "npcCoord": "tur_dun03 125 186",
+      "xpBase": 102260,
+      "xpJob": 96700,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-ra-fild12",
+      "name": "Caçada SJM — Karina",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 80,
+      "maps": [
+        "ra_fild12"
+      ],
+      "npc": "Karina",
+      "npcCoord": "ra_fild12 50 219",
+      "xpBase": 155040,
+      "xpJob": 146520,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-ice-dun01",
+      "name": "Caçada SJM — Dora",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 85,
+      "maps": [
+        "ice_dun01"
+      ],
+      "npc": "Dora",
+      "npcCoord": "ice_dun01 161 13",
+      "xpBase": 140296,
+      "xpJob": 132912,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-ra-fild08",
+      "name": "Caçada SJM — Ersia",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 85,
+      "maps": [
+        "ra_fild08"
+      ],
+      "npc": "Ersia",
+      "npcCoord": "ra_fild08 163 47",
+      "xpBase": 166440,
+      "xpJob": 157920,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-ra-fild04",
+      "name": "Caçada SJM — Sukumari",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 86,
+      "maps": [
+        "ra_fild04"
+      ],
+      "npc": "Sukumari",
+      "npcCoord": "ra_fild04 274 69",
+      "xpBase": 171420,
+      "xpJob": 162480,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-ve-fild07",
+      "name": "Caçada SJM — Chaveco",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 86,
+      "maps": [
+        "ve_fild07"
+      ],
+      "npc": "Chaveco",
+      "npcCoord": "ve_fild07 158 354",
+      "xpBase": 148560,
+      "xpJob": 140040,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-ra-fild03",
+      "name": "Caçada SJM — Lauren",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 86,
+      "maps": [
+        "ra_fild03"
+      ],
+      "npc": "Lauren",
+      "npcCoord": "ra_fild03 368 183",
+      "xpBase": 165480,
+      "xpJob": 156750,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-ra-fild05",
+      "name": "Caçada SJM — Valangela",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 87,
+      "maps": [
+        "ra_fild05"
+      ],
+      "npc": "Valangela",
+      "npcCoord": "ra_fild05 48 356",
+      "xpBase": 187410,
+      "xpJob": 178020,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-ra-fild01",
+      "name": "Caçada SJM — Siaro",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 88,
+      "maps": [
+        "ra_fild01"
+      ],
+      "npc": "Siaro",
+      "npcCoord": "ra_fild01 224 319",
+      "xpBase": 166760,
+      "xpJob": 157960,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-ve-fild01",
+      "name": "Caçada SJM — Suiron",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 90,
+      "maps": [
+        "ve_fild01"
+      ],
+      "npc": "Suiron",
+      "npcCoord": "ve_fild01 354 280",
+      "xpBase": 166440,
+      "xpJob": 157920,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-ve-fild04",
+      "name": "Caçada SJM — Rania",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 90,
+      "maps": [
+        "ve_fild04"
+      ],
+      "npc": "Rania",
+      "npcCoord": "ve_fild04 52 242",
+      "xpBase": 188600,
+      "xpJob": 173200,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-ra-fild06",
+      "name": "Caçada SJM — Kantu",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 93,
+      "maps": [
+        "ra_fild06"
+      ],
+      "npc": "Kantu",
+      "npcCoord": "ra_fild06 292 39",
+      "xpBase": 194712,
+      "xpJob": 185136,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "sjm-ve-fild03",
+      "name": "Caçada SJM — Dew",
+      "board": "SJM",
+      "group": "Sociedade de Monstros",
+      "kind": "sjm",
+      "level": 95,
+      "maps": [
+        "ve_fild03"
+      ],
+      "npc": "Dew",
+      "npcCoord": "ve_fild03 348 230",
+      "xpBase": 209440,
+      "xpJob": 193440,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "sjmWiki"
+      ],
+      "access": {
+        "type": "npc",
+        "title": "Sociedade de Monstros",
+        "navi": "prontera 169 125",
+        "note": "Auxiliar da Sociedade em Prontera; teleporte por 1 Água Mineral. Confirme os requisitos de entrada no mapa."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 80,
+          "anyMonster": true,
+          "note": "Não contam plantas, cogumelos e monstros de evento."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4,
+        "resetItem": "Água Mineral",
+        "resetCount": 3
+      }
+    },
+    {
+      "id": "daily-bear-outros",
+      "name": "Os Outros",
+      "board": "Diárias",
+      "group": "Ilusão do Ursinho",
+      "kind": "daily",
+      "level": 150,
+      "maps": [
+        "ein_d02_i"
+      ],
+      "npc": "Steven",
+      "npcCoord": "ein_d02_i 170 193",
+      "xpBase": 1000000,
+      "xpJob": 900000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyBear"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Ursinho",
+        "note": "Conclua a missão de acesso da Ilusão do Ursinho, iniciada pelo Jovem Doente em Einbroch (149, 242)."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Minerador",
+          "count": 10
+        },
+        {
+          "action": "caçar",
+          "target": "Fragmento de Alma",
+          "count": 10
+        },
+        {
+          "action": "caçar",
+          "target": "Obsidiana Sinistra",
+          "count": 10
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      }
+    },
+    {
+      "id": "daily-bear-desastrosos",
+      "name": "Ursinhos Desastrosos",
+      "board": "Diárias",
+      "group": "Ilusão do Ursinho",
+      "kind": "daily",
+      "level": 150,
+      "maps": [
+        "ein_d02_i"
+      ],
+      "npc": "Ursinho Triste",
+      "npcCoord": "ein_d02_i 168 206",
+      "xpBase": 1300000,
+      "xpJob": 1000000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyBear"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Ursinho",
+        "note": "Conclua a missão de acesso da Ilusão do Ursinho, iniciada pelo Jovem Doente em Einbroch (149, 242)."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Ursinho Branco",
+          "count": 10
+        },
+        {
+          "action": "caçar",
+          "target": "Ursinho Verde",
+          "count": 10
+        },
+        {
+          "action": "caçar",
+          "target": "Ursinho Vermelho",
+          "count": 10
+        },
+        {
+          "action": "caçar",
+          "target": "Ursinho Amarelo",
+          "count": 10
+        },
+        {
+          "action": "caçar",
+          "target": "Ursinho Azul",
+          "count": 10
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      }
+    },
+    {
+      "id": "daily-bear-iluminado",
+      "name": "O Iluminado",
+      "board": "Diárias",
+      "group": "Ilusão do Ursinho",
+      "kind": "daily",
+      "level": 150,
+      "maps": [
+        "ein_d02_i"
+      ],
+      "npc": "Ceramista",
+      "npcCoord": "ein_d02_i 191 192",
+      "xpBase": 1500000,
+      "xpJob": 1100000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyBear"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Ursinho",
+        "note": "Conclua a missão de acesso da Ilusão do Ursinho, iniciada pelo Jovem Doente em Einbroch (149, 242)."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Ursinho Brilhante",
+          "count": 1
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "boss": true
+    },
+    {
+      "id": "daily-sea-criaturas",
+      "name": "Controle de Criaturas",
+      "board": "Diárias",
+      "group": "Ilusão do Mar",
+      "kind": "daily",
+      "level": 140,
+      "maps": [
+        "iz_d04_i"
+      ],
+      "npc": "Jeremias",
+      "npcCoord": "iz_d04_i 127 228",
+      "xpBase": 4441860,
+      "xpJob": 3109300,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailySea",
+        "dailySeaWiki"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Mar",
+        "note": "Conclua a missão de acesso da Ilusão do Mar, iniciada com Gael em Izlude (132, 49)."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Sropho Abismal",
+          "count": 10
+        },
+        {
+          "action": "caçar",
+          "target": "Deviace Abismal",
+          "count": 10
+        },
+        {
+          "action": "caçar",
+          "target": "Marse Abismal",
+          "count": 10
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      }
+    },
+    {
+      "id": "daily-sea-peixes",
+      "name": "Controle de Peixes",
+      "board": "Diárias",
+      "group": "Ilusão do Mar",
+      "kind": "daily",
+      "level": 180,
+      "maps": [
+        "iz_d05_i"
+      ],
+      "npc": "Kenna",
+      "npcCoord": "iz_d05_i 138 186",
+      "xpBase": 20107500,
+      "xpJob": 14075250,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailySea",
+        "dailySeaWiki"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Mar",
+        "note": "Conclua a missão de acesso da Ilusão do Mar, iniciada com Gael em Izlude (132, 49). Para o segundo piso, fale com o Guarda em iz_d04_i 129 232 (nível 180)."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Peixe Abismal",
+          "count": 10
+        },
+        {
+          "action": "caçar",
+          "target": "Fen Abismal",
+          "count": 10
+        },
+        {
+          "action": "caçar",
+          "target": "Dramoh Abismal",
+          "count": 10
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      }
+    },
+    {
+      "id": "daily-sea-especies",
+      "name": "Controle de Espécies",
+      "board": "Diárias",
+      "group": "Ilusão do Mar",
+      "kind": "daily",
+      "level": 180,
+      "maps": [
+        "iz_d05_i"
+      ],
+      "npc": "Kenna",
+      "npcCoord": "iz_d05_i 138 186",
+      "xpBase": 20107500,
+      "xpJob": 14075250,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailySea",
+        "dailySeaWiki"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Mar",
+        "note": "Conclua a missão de acesso da Ilusão do Mar, iniciada com Gael em Izlude (132, 49). Para o segundo piso, fale com o Guarda em iz_d04_i 129 232 (nível 180)."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Sedora Abismal",
+          "count": 15
+        },
+        {
+          "action": "caçar",
+          "target": "Strouf Abismal",
+          "count": 15
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      }
+    },
+    {
+      "id": "daily-twin-mesma",
+      "name": "A Mesma Coisa",
+      "board": "Diárias",
+      "group": "Ilusão das Gêmeas",
+      "kind": "daily",
+      "level": 160,
+      "maps": [
+        "ant_d02_i"
+      ],
+      "npc": "Mirko",
+      "npcCoord": "anthell02 177 190",
+      "xpBase": 4987680,
+      "xpJob": 3709220,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "sjmOfficial",
+        "dailyTwinWiki"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão das Gêmeas",
+        "note": "Conclua a missão de acesso da Ilusão das Gêmeas."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Vitata Diligente",
+          "count": 10
+        },
+        {
+          "action": "caçar",
+          "target": "Guerreiro Andre",
+          "count": 10
+        },
+        {
+          "action": "caçar",
+          "target": "Piere Diligente",
+          "count": 10
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      }
+    },
+    {
+      "id": "daily-luanda-wootan",
+      "name": "Caça ao Wootan",
+      "board": "Diárias",
+      "group": "Ilusão de Luanda",
+      "kind": "daily",
+      "level": 160,
+      "maps": [
+        "com_d02_i"
+      ],
+      "npc": "Oficial Luanda",
+      "npcCoord": "com_d02_i 241 255",
+      "xpBase": 4300000,
+      "xpJob": 2800000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyLuanda"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão de Luanda",
+        "note": "Conclua a missão de acesso da Ilusão de Luanda."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Disparador de Pedras",
+          "count": 5
+        },
+        {
+          "action": "caçar",
+          "target": "Arqueiro Wootan",
+          "count": 5
+        },
+        {
+          "action": "caçar",
+          "target": "Lutador Wootan",
+          "count": 5
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      }
+    },
+    {
+      "id": "daily-luanda-megalito",
+      "name": "Caça ao Megalito",
+      "board": "Diárias",
+      "group": "Ilusão de Luanda",
+      "kind": "daily",
+      "level": 160,
+      "maps": [
+        "com_d02_i"
+      ],
+      "npc": "Oficial Luanda",
+      "npcCoord": "com_d02_i 241 255",
+      "xpBase": 4300000,
+      "xpJob": 2800000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyLuanda"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão de Luanda",
+        "note": "Conclua a missão de acesso da Ilusão de Luanda."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Trilobita Ancestral",
+          "count": 5
+        },
+        {
+          "action": "caçar",
+          "target": "Golem Ancestral",
+          "count": 5
+        },
+        {
+          "action": "caçar",
+          "target": "Megalith Ancestral",
+          "count": 5
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      }
+    },
+    {
+      "id": "daily-maze-andrea-i",
+      "name": "Vingança de Andrea I",
+      "board": "Diárias",
+      "group": "Ilusão do Labirinto",
+      "kind": "daily",
+      "level": 170,
+      "maps": [
+        "prt_mz03_i"
+      ],
+      "npc": "Andrea",
+      "npcCoord": "prt_maze01 97 21",
+      "xpBase": 1750000,
+      "xpJob": 1137500,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMaze"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Labirinto",
+        "note": "Conclua a missão de acesso da Ilusão do Labirinto. Entrega com Silvano em prt_maze01 101 25."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Bafinho Caótico",
+          "count": 5
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "deliveryCoord": "prt_maze01 101 25"
+    },
+    {
+      "id": "daily-maze-andrea-ii",
+      "name": "Vingança de Andrea II",
+      "board": "Diárias",
+      "group": "Ilusão do Labirinto",
+      "kind": "daily",
+      "level": 170,
+      "maps": [
+        "prt_mz03_i"
+      ],
+      "npc": "Andrea",
+      "npcCoord": "prt_maze01 97 21",
+      "xpBase": 1750000,
+      "xpJob": 1137500,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMaze"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Labirinto",
+        "note": "Conclua a missão de acesso da Ilusão do Labirinto. Entrega com Silvano em prt_maze01 101 25."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Ghostring Caótico",
+          "count": 2
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "deliveryCoord": "prt_maze01 101 25"
+    },
+    {
+      "id": "daily-maze-agnes-i",
+      "name": "Vingança de Agnes I",
+      "board": "Diárias",
+      "group": "Ilusão do Labirinto",
+      "kind": "daily",
+      "level": 170,
+      "maps": [
+        "prt_mz03_i"
+      ],
+      "npc": "Andrea",
+      "npcCoord": "prt_maze01 97 21",
+      "xpBase": 1750000,
+      "xpJob": 1137500,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMaze"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Labirinto",
+        "note": "Conclua a missão de acesso da Ilusão do Labirinto. Entrega com Silvano em prt_maze01 101 25."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Mosca Caótica",
+          "count": 5
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "deliveryCoord": "prt_maze01 101 25"
+    },
+    {
+      "id": "daily-maze-agnes-ii",
+      "name": "Vingança de Agnes II",
+      "board": "Diárias",
+      "group": "Ilusão do Labirinto",
+      "kind": "daily",
+      "level": 170,
+      "maps": [
+        "prt_mz03_i"
+      ],
+      "npc": "Andrea",
+      "npcCoord": "prt_maze01 97 21",
+      "xpBase": 1750000,
+      "xpJob": 1137500,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMaze"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Labirinto",
+        "note": "Conclua a missão de acesso da Ilusão do Labirinto. Entrega com Silvano em prt_maze01 101 25."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Mantis Caótico",
+          "count": 5
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "deliveryCoord": "prt_maze01 101 25"
+    },
+    {
+      "id": "daily-maze-silvano-i",
+      "name": "Vingança de Silvano I",
+      "board": "Diárias",
+      "group": "Ilusão do Labirinto",
+      "kind": "daily",
+      "level": 170,
+      "maps": [
+        "prt_mz03_i"
+      ],
+      "npc": "Andrea",
+      "npcCoord": "prt_maze01 97 21",
+      "xpBase": 1750000,
+      "xpJob": 1137500,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMaze"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Labirinto",
+        "note": "Conclua a missão de acesso da Ilusão do Labirinto. Entrega com Silvano em prt_maze01 101 25."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Louva-Caos",
+          "count": 5
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "deliveryCoord": "prt_maze01 101 25"
+    },
+    {
+      "id": "daily-maze-silvano-ii",
+      "name": "Vingança de Silvano II",
+      "board": "Diárias",
+      "group": "Ilusão do Labirinto",
+      "kind": "daily",
+      "level": 170,
+      "maps": [
+        "prt_mz03_i"
+      ],
+      "npc": "Andrea",
+      "npcCoord": "prt_maze01 97 21",
+      "xpBase": 1750000,
+      "xpJob": 1137500,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMaze"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Labirinto",
+        "note": "Conclua a missão de acesso da Ilusão do Labirinto. Entrega com Silvano em prt_maze01 101 25."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Poporing Caótico",
+          "count": 5
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "deliveryCoord": "prt_maze01 101 25"
+    },
+    {
+      "id": "daily-maze-cecilia-i",
+      "name": "Vingança de Cecília I",
+      "board": "Diárias",
+      "group": "Ilusão do Labirinto",
+      "kind": "daily",
+      "level": 170,
+      "maps": [
+        "prt_mz03_i"
+      ],
+      "npc": "Andrea",
+      "npcCoord": "prt_maze01 97 21",
+      "xpBase": 1750000,
+      "xpJob": 1137500,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMaze"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Labirinto",
+        "note": "Conclua a missão de acesso da Ilusão do Labirinto. Entrega com Silvano em prt_maze01 101 25."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Sorrateiro Caótico",
+          "count": 5
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "deliveryCoord": "prt_maze01 101 25"
+    },
+    {
+      "id": "daily-maze-cecilia-ii",
+      "name": "Vingança de Cecília II",
+      "board": "Diárias",
+      "group": "Ilusão do Labirinto",
+      "kind": "daily",
+      "level": 170,
+      "maps": [
+        "prt_mz03_i"
+      ],
+      "npc": "Andrea",
+      "npcCoord": "prt_maze01 97 21",
+      "xpBase": 1750000,
+      "xpJob": 1137500,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMaze"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Labirinto",
+        "note": "Conclua a missão de acesso da Ilusão do Labirinto. Entrega com Silvano em prt_maze01 101 25."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Talo Caótico",
+          "count": 3
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "deliveryCoord": "prt_maze01 101 25"
     }
   ],
   "mapLabels": {
@@ -13011,7 +14636,21 @@
     "gon_fild01": "Arredores de Kunlun",
     "mosk_fild02": "Arredores de Moscóvia",
     "ama_fild01": "Arredores de Amatsu",
-    "prt_fild10": "Arredores de Prontera (10)"
+    "prt_fild10": "Arredores de Prontera (10)",
+    "mal_dun01": "Caverna de Malangdo",
+    "hu_fild01": "Arredores de Hugel (1)",
+    "ein_fild03": "Arredores de Einbroch (3)",
+    "lhz_fild03": "Arredores de Lighthalzen (3)",
+    "ra_fild08": "Arredores de Rachel (8)",
+    "ra_fild04": "Arredores de Rachel (4)",
+    "ve_fild01": "Arredores de Veins (1)",
+    "ve_fild04": "Arredores de Veins (4)",
+    "ein_d02_i": "Ilusão do Ursinho",
+    "iz_d04_i": "Ilusão do Mar — Túnel Abismal",
+    "iz_d05_i": "Ilusão do Mar — Templo Abismal",
+    "ant_d02_i": "Ilusão das Gêmeas",
+    "com_d02_i": "Ilusão de Luanda",
+    "prt_mz03_i": "Ilusão do Labirinto"
   },
   "sourceLabels": {
     "eden": "RagnaPlace · catálogo comunitário do Éden",
@@ -13491,7 +15130,15 @@
     "mid_quest_21774": "Divine Pride · registro 21774",
     "mid_quest_21779": "Divine Pride · registro 21779",
     "mid_quest_21782": "Divine Pride · registro 21782",
-    "mid_quest_21785": "Divine Pride · registro 21785"
+    "mid_quest_21785": "Divine Pride · registro 21785",
+    "sjmOfficial": "LATAM · Sociedade de Monstros e Gêmeas",
+    "sjmWiki": "bROWiki · Sociedade de Monstros",
+    "dailyBear": "LATAM · Ilusão do Ursinho",
+    "dailySea": "LATAM · Ilusão do Mar",
+    "dailySeaWiki": "bROWiki · Ilusão do Mar",
+    "dailyTwinWiki": "bROWiki · Ilusão das Gêmeas",
+    "dailyLuanda": "LATAM · Ilusão de Luanda",
+    "dailyMaze": "LATAM · Ilusão do Labirinto"
   },
   "mapMonsters": {
     "ecl_fild01": [
@@ -15133,8 +16780,8 @@
   "routeDataAudit": {
     "date": "2026-12-21",
     "elementsVerified": 294,
-    "combatObjectives": 336,
-    "elementsUnresolved": 42,
+    "combatObjectives": 392,
+    "elementsUnresolved": 98,
     "elementConflicts": 0,
     "priorityObjectives": 107,
     "priorityElementsVerified": 92,

@@ -241,7 +241,7 @@
   }
   function efficiency(q,kind='base'){
     const reward=q[kind==='job'?'xpJob':'xpBase'], objectives=q.objectives||[];
-    if(!knownXP(reward)||!objectives.length||objectives.some(o=>normalize(o.action)!=='cacar'||!Number.isInteger(o.count)||o.count<=0))return null;
+    if(q.boss||!knownXP(reward)||!objectives.length||objectives.some(o=>normalize(o.action)!=='cacar'||!Number.isInteger(o.count)||o.count<=0))return null;
     const kills=objectives.reduce((n,o)=>n+o.count,0);
     return {reward,kills,ratio:reward/kills};
   }

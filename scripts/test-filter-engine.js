@@ -38,3 +38,23 @@ assert.deepEqual(valid.levels,['100']);assert.equal(valid.nearMap,'');
 const ctx=F.prepare({...F.empty(),levels:['100','110'],monsters:['magmaring'],elements:['Fogo'],maps:['ve_fild03'],nearMap:'ve_fild03',hops:0},db);
 assert.deepEqual(db.quests.filter(q=>F.matches(q,ctx)).map(q=>q.id),['100-110-100-mutacao-vulcanica']);
 console.log('OK: seleção OR, combinação AND, alvos coerentes, mapas compatíveis, proximidade dirigida, XP, migração e catálogo real.');
+
+// Complementary hunts: exact, sourced map association, level and map facets compose.
+const eden=dataOrDb=>dataOrDb.quests.find(q=>q.id==='100-110-100-mutacao-vulcanica');
+const dew=db.quests.find(q=>q.id==='sjm-ve-fild03');
+assert.ok(dew);
+const hunts=F.huntIndex(db);
+assert.deepEqual(F.relatedHunts(eden(db),hunts).map(q=>q.id),[dew.id]);
+const huntMatch=(quest,extra,level)=>F.matches(quest,F.prepare({...F.empty(),...extra},db,level));
+assert.equal(huntMatch(eden(db),{mapHunts:['has']},50),true);
+assert.equal(huntMatch(eden(db),{mapHunts:['eligible']},94),false);
+assert.equal(huntMatch(eden(db),{mapHunts:['eligible']},95),true);
+assert.equal(huntMatch(eden(db),{mapHunts:['eligible'],maps:['ve_fild03'],monsters:['magmaring']},100),true);
+assert.equal(huntMatch(eden(db),{mapHunts:['eligible'],nearMap:'ve_fild04',hops:0},100),false);
+assert.equal(huntMatch(eden(db),{mapHunts:['none']},100),false);
+assert.equal(huntMatch(dew,{mapHunts:['has']},100),false);
+assert.equal(huntMatch(dew,{monsters:['magmaring']},100),false);
+assert.equal(huntMatch({...eden(db),mapEvidence:'suggested'},{mapHunts:['has']},100),false);
+assert.equal(huntMatch({...eden(db),maps:['ve_fild03','pay_fild08']},{mapHunts:['has'],maps:['pay_fild08']},100),false);
+assert.equal(F.createIndex(db).monsters.some(o=>o.value==='monstros elegíveis do mapa'),false);
+console.log('OK: caçadas complementares, nível, filtros combinados, mapas alternativos e objetivos genéricos sem falsos positivos.');

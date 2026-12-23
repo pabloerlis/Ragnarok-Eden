@@ -4,12 +4,12 @@
   'use strict';
   const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const collator=new Intl.Collator('pt-BR',{sensitivity:'base',numeric:true});
-  const keys=['levels','elements','monsters','maps','groups','kinds','access','statuses','mapEvidence'];
-  const labels={levels:'Níveis',elements:'Elementos',monsters:'Monstros-alvo',maps:'Mapas',groups:'Regiões / grupos',kinds:'Tipo de missão',access:'Acesso',statuses:'Estado',mapEvidence:'Evidência do mapa'};
+  const keys=['levels','elements','monsters','maps','groups','kinds','access','statuses','mapEvidence','mapHunts'];
+  const labels={levels:'Níveis',elements:'Elementos',monsters:'Monstros-alvo',maps:'Mapas',groups:'Regiões / grupos',kinds:'Tipo de missão',access:'Acesso',statuses:'Estado',mapEvidence:'Evidência do mapa',mapHunts:'Caçadas extras no mapa'};
   const elements=['Neutro','Água','Terra','Fogo','Vento','Veneno','Sagrado','Sombrio','Fantasma','Maldito'];
   const accessLabels={normal:'Sem quest documentada',npc:'Entrada por NPC',quest:'Quest indicada',item:'Item de acesso',unknown:'Acesso a confirmar',unconfirmed:'Sem confirmação completa'};
   const statusLabels={available:'Na placa',working:'Em andamento',ready:'Pronta',delivered:'Entregue'};
-  const kindLabels={plate:'Placa por nível',special:'Caçada especial',delivery:'Entrega de itens'};
+  const kindLabels={plate:'Placa por nível',special:'Caçada especial',delivery:'Entrega de itens',sjm:'Sociedade de Monstros',daily:'Caçada diária de mapa'};
   const evidenceLabels={source:'Mapa citado em fonte',suggested:'Mapa sugerido',unknown:'Sem mapa conhecido'};
   const option=(value,label,search='')=>({value:String(value),label:String(label),search:normalize(label+' '+search+' '+value)});
   const unique=a=>[...new Set(a)];
@@ -34,7 +34,7 @@
       levels.add(String(q.level));groups.add(q.group);
       for(const map of q.maps||[])maps.add(map);
       for(const o of q.objectives||[]){
-        if(normalize(o.action)!=='cacar')continue;
+        if(normalize(o.action)!=='cacar'||o.anyMonster)continue;
         const key=normalize(o.target);
         if(!key)continue;
         const aliases=Array.isArray(o.aliases)?o.aliases:[];
@@ -57,6 +57,7 @@
       access:Object.entries(accessLabels).map(([v,l])=>option(v,l)),
       statuses:Object.entries(statusLabels).map(([v,l])=>option(v,l)),
       mapEvidence:Object.entries(evidenceLabels).map(([v,l])=>option(v,l)),
+      mapHunts:[option('has','Com caçadas extras cadastradas'),option('eligible','Com caçadas extras no meu nível'),option('none','Sem caçadas extras cadastradas')],
       nearMap:sorted(unique([...maps,...graphNodes,...Object.keys(db.mapLabels||{})]).map(mapOption))
     };
     return data;
@@ -79,10 +80,23 @@
     }
     return distances;
   }
-  function prepare(f,db){
+  function huntIndex(db){
+    const index=new Map();
+    for(const q of db.quests||[])if(q.repeat&&q.mapEvidence==='source')for(const m of q.maps||[]){
+      if(!index.has(m))index.set(m,[]);
+      index.get(m).push(q);
+    }
+    return index;
+  }
+  // Relate only confirmed exact map codes; a generic hunt is not a specific monster objective.
+  function relatedHunts(q,index,maps=q.maps||[]){
+    if(q.repeat||q.mapEvidence!=='source')return [];
+    return [...new Map(maps.flatMap(m=>(index.get(m)||[]).map(h=>[h.id,h]))).values()];
+  }
+  function prepare(f,db,level=Infinity){
     const sets=Object.fromEntries(keys.map(k=>[k,new Set(f[k]||[])]));
     const distances=f.nearMap?knownDistances(db.mapAdjacency,f.nearMap,f.hops):new Map();
-    return {f,sets,distances};
+    return {f,sets,distances,hunts:huntIndex(db),level};
   }
   function matchingMaps(q,c){
     return (q.maps||[]).filter(m=>!c.sets.maps.size||c.sets.maps.has(m));
@@ -102,10 +116,16 @@
     if(f.minJob!==''&&(typeof q.xpJob!=='number'||q.xpJob<Number(f.minJob)))return false;
     if(s.maps.size&&!matchingMaps(q,c).length)return false;
     if(f.nearMap&&!Number.isFinite(distance(q,c)))return false;
+    if(s.mapHunts.size){
+      if(q.repeat)return false;
+      const maps=matchingMaps(q,c).filter(m=>!f.nearMap||c.distances.has(m));
+      const related=relatedHunts(q,c.hunts,maps);
+      if(!((s.mapHunts.has('has')&&related.length)||(s.mapHunts.has('eligible')&&related.some(h=>h.level<=c.level))||(s.mapHunts.has('none')&&!related.length)))return false;
+    }
     // Element + monster must describe the SAME hunting objective.
     if(s.elements.size||s.monsters.size){
       const matched=(q.objectives||[]).some(o=>{
-        if(normalize(o.action)!=='cacar')return false;
+        if(normalize(o.action)!=='cacar'||o.anyMonster)return false;
         const names=[normalize(o.target),...(Array.isArray(o.aliases)?o.aliases.map(normalize):[])];
         if(s.monsters.size&&!names.some(n=>s.monsters.has(n)))return false;
         const element=o.elementSource&&elements.includes(o.element)?o.element:'unknown';
@@ -116,6 +136,6 @@
     return true;
   }
   function count(f){return keys.reduce((n,k)=>n+(f[k]?.length?1:0),0)+Number(Boolean(f.nearMap))+Number(f.minBase!=='')+Number(f.minJob!=='');}
-  const api=Object.freeze({keys,labels,empty,sanitize,createIndex,validForIndex,knownDistances,prepare,matches,distance,count,normalize});
+  const api=Object.freeze({keys,labels,empty,sanitize,createIndex,validForIndex,knownDistances,huntIndex,relatedHunts,prepare,matches,distance,count,normalize});
   if(typeof module==='object'&&module.exports)module.exports=api;else global.EdenFilters=api;
 })(typeof globalThis==='object'?globalThis:this);

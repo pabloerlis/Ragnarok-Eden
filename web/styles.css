@@ -1252,3 +1252,16 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 .guide-location .map-code{min-height:44px}
 
 .selection-bar{position:sticky;top:58px;z-index:5}
+
+/* Complementary hunts: compact indicator and optional expansion. */
+.hunt-indicator{display:block;color:var(--green);font-weight:600;font-size:.75rem;line-height:1.45}
+.related-hunts,.repeat-info{padding:10px 12px;border:1px solid var(--line);border-radius:8px}
+.repeat-info{display:grid;gap:6px}
+.repeat-info p,.related-hunt-body p{margin:0;font-size:.8rem}
+.repeat-info small,.related-hunt small{display:block;font-size:.75rem;overflow-wrap:anywhere}
+.related-hunts>summary{cursor:pointer;font-size:.85rem;font-weight:600}
+.related-hunts>summary small{float:right}
+.related-hunt-body{display:grid;gap:8px;padding-top:8px}
+.related-hunt{display:grid;gap:6px;padding:8px 0;border-bottom:1px solid var(--line);min-width:0}
+.related-hunt strong{font-size:.88rem}
+.related-hunt .secondary{justify-self:start}

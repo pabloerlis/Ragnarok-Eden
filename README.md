@@ -14,6 +14,13 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 Selecione várias opções em cada categoria (OU) e combine categorias diferentes (E). Ao combinar monstro e elemento, ambos devem pertencer ao mesmo objetivo. Proximidade usa apenas conexões dirigidas cadastradas (0 = mesmo mapa); não estima distância física. Filtros ativos aparecem como chips removíveis e a aceitação filtrada inclui todos os resultados elegíveis, mesmo os não expandidos.
 
+## Caçadas complementares (v1.8.0)
+- 22 caçadas da Sociedade de Monstros (80 monstros elegíveis por mapa, reinício diário ou por 3 Águas Minerais).
+- 17 caçadas diárias documentadas nas Ilusões do Ursinho, Mar, Gêmeas, Luanda e Labirinto.
+- Associação por código de mapa confirmado; indicador na missão do Éden, lista expansível de caçadas extras com NPC e botão para adicionar à rota.
+- Filtro combinável por existência de caçada extra no mapa e pelo nível atual. Progresso de cada ciclo é manual; confirme a disponibilidade no jogo.
+- Não é um inventário completo de todas as diárias do LATAM. Caçadas semanais aleatórias, eventos e objetivos de coleta não foram incluídos nesta expansão.
+
 ## Assistente de evolução (v1.7.0)
 
 - **Placas → Ferramentas:** Planejar XP, seleção múltipla, favoritas e filtros salvos. A busca tolera pequenos erros quando não encontra correspondência exata e indica resultados aproximados. A lista contínua ou por placas, densidade compacta/padrão/confortável e tema escuro/claro/automático são escolhidos em Exibição. As preferências e favoritos ficam no dispositivo.
@@ -38,7 +45,7 @@ Em **Expansões**, escolha quantas placas e quantas missões/etapas podem perman
 ## Estrutura
 
 - `web/index.html`, `web/styles.css`, `web/app.js`, `web/route-engine.js`, `web/filter-engine.js`: aplicação web sem WebGL nem dependências externas.
-- `web/quests.json`: catálogo de 304 entradas (210 placas por nível, 74 caçadas especiais e 20 entregas).
+- `web/quests.json`: catálogo de 343 entradas (304 do Éden e 39 caçadas complementares).
 - `web/manifest.json`: arquivos, tamanho e hashes SHA-256 para atualização.
 - `android/`: projeto Gradle do aplicativo-base Android.
 - `scripts/manifest.py` e `scripts/validate.py`: geração e validação do pacote de conteúdo.

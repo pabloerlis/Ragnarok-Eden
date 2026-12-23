@@ -64,11 +64,21 @@ for q in quests:
     level = q.get("level")
     require(integer(level, 1) and level <= 300, f"Nível inválido: {qid}")
     board, kind = q.get("board"), q.get("kind")
-    require(kind in {"plate","special","delivery"}, f"Tipo inválido: {qid}")
+    require(kind in {"plate","special","delivery","sjm","daily"}, f"Tipo inválido: {qid}")
     if kind == "plate":
         require(board in boards and boards[board][0] <= level <= boards[board][1], f"Placa e nível inconsistentes: {qid}")
     else:
-        require(board == {"special":"Especiais","delivery":"Entrega"}[kind], f"Placa especial inconsistente: {qid}")
+        require(board == {"special":"Especiais","delivery":"Entrega","sjm":"SJM","daily":"Diárias"}[kind], f"Placa especial inconsistente: {qid}")
+    if kind in {"sjm","daily"}:
+        repeat=q.get("repeat",{})
+        require(repeat.get("frequency")=="daily" and nonempty(q.get("npc")) and coordinate(q.get("npcCoord")), f"Caçada repetível inválida: {qid}")
+        if kind=="sjm":
+            require(repeat.get("resetHour")==4 and repeat.get("resetItem")=="Água Mineral" and repeat.get("resetCount")==3, f"Reinício SJM inválido: {qid}")
+            require(len(q.get("objectives",[]))==1 and q["objectives"][0].get("anyMonster") is True and q["objectives"][0].get("count")==80, f"Objetivo SJM inválido: {qid}")
+    else:
+        require("repeat" not in q, f"Recorrência fora da categoria: {qid}")
+    if q.get("deliveryCoord"):
+        require(coordinate(q["deliveryCoord"]), f"Coordenada de entrega inválida: {qid}")
     objs = q.get("objectives")
     require(isinstance(objs,list) and objs, f"Sem objetivos: {qid}")
     for o in objs:
