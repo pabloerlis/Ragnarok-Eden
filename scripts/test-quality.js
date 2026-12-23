@@ -20,10 +20,6 @@ async function waitForList(page) {await page.waitForSelector('.board-list');}
 async function expandQuest(page){const button=card(page).locator('[data-action="mission-toggle"]');if(await button.getAttribute('aria-expanded')!=='true')await button.click();}
 async function scopeBoard(page, board='100–110'){const details=page.locator('.filter-advanced');if(!await details.evaluate(e=>e.open))await details.locator(':scope > summary').click();await page.locator('#board-filter').selectOption(board);const button=page.locator('[data-action="board-toggle"][data-key="'+board+'"]');if(await button.getAttribute('aria-expanded')!=='true')await button.click();await waitForCatalog(page);await showAllMissions(page);}
 async function showAllMissions(page){const d=page.locator('.display-options');if(!await d.evaluate(e=>e.open))await d.locator('summary').click();await page.locator('#page-size').selectOption('0');if(await d.evaluate(e=>e.open))await d.locator('summary').click();}
-async function openHallBoard(page, board='100–110') {
-  await page.locator('.hall-grid [data-board="'+board+'"]').click();
-  await page.waitForSelector('[data-quest]');
-}
 async function waitForCatalog(page) {
   await page.waitForFunction(() => Boolean(document.querySelector('[data-quest]')));
 }
@@ -73,46 +69,8 @@ async function testFlow(browser, viewport, name, mobile=false) {
     await noOverflow(page,`${name}: list`);
     assert.equal(await page.locator('.board-toggle').count(),8);
     await screenshot(page,`${name}-lista`);
-    await page.locator('[data-action="show-hall"]').click();
-    await page.waitForSelector('.hall-shell');
-    await noOverflow(page,`${name}: hall`);
-    assert.equal(await page.locator('.hall-grid [data-board]').count(),8);
-    await page.waitForSelector('.hall-plaque[data-board="100–110"]:visible');
-    await screenshot(page,`${name}-salao`);
-    assert.match(await page.locator('[data-hall-focus]').textContent(),/100–110/);
-    // Move sideways using the 3D controls; test projected plaque hit target.
-    await page.locator('[data-hall-move="1"]').click();
-    await page.waitForFunction(()=>document.querySelector('[data-hall-focus]').textContent.includes('120–140'));
-    await page.waitForTimeout(500);
-    await page.locator('.hall-viewport').focus();
-    await page.keyboard.press('ArrowLeft');
-    await page.waitForFunction(()=>document.querySelector('[data-hall-focus]').textContent.includes('100–110'));
-    await page.waitForTimeout(500);
-    // Drag the scene left, then move back to the board using the navigation control.
-    const scene=await page.locator('.hall-viewport').boundingBox();
-    if(mobile){
-      const cdp=await ctx.newCDPSession(page),y=scene.y+scene.height*.66;
-      const from=scene.x+scene.width*.74,to=scene.x+scene.width*.22;
-      await cdp.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:from,y}]});
-      for(let i=1;i<=12;i++)await cdp.send('Input.dispatchTouchEvent',{type:'touchMove',touchPoints:[{x:from+(to-from)*i/12,y}]});
-      await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]});
-      await cdp.detach();
-    }else{
-      await page.mouse.move(scene.x+scene.width*.74,scene.y+scene.height*.75);
-      await page.mouse.down();await page.mouse.move(scene.x+scene.width*.22,scene.y+scene.height*.75,{steps:12});await page.mouse.up();
-    }
-    await page.waitForFunction(()=>document.querySelector('[data-hall-focus]').textContent.includes('120–140'));
-    await page.locator('[data-hall-move="-1"]').click();await page.waitForTimeout(500);
-    // Move to the end of the long hall and return to the recommended board.
-    await page.locator('.hall-viewport').focus();await page.keyboard.press('End');
-    await page.waitForFunction(()=>document.querySelector('[data-hall-focus]').textContent.includes('8 de 8'));
-    assert.equal(await page.locator('[data-hall-move="1"]').isDisabled(),true);
-    await page.keyboard.press('Home');
-    assert.equal(await page.locator('[data-hall-move="-1"]').isDisabled(),true);
-    for(let i=0;i<3;i++)await page.locator('[data-hall-move="1"]').click();
-    await page.waitForTimeout(650);
-    const plaque=page.locator('.hall-plaque[data-board="100–110"]');
-    if(mobile)await plaque.tap();else await plaque.click();
+    assert.equal(await page.locator('[data-action="show-hall"],canvas,script[src="hall.js"]').count(),0);
+    await scopeBoard(page);
     await waitForCatalog(page);
     await noOverflow(page,`${name}: catalog`);
     await screenshot(page,`${name}-catalogo`);
@@ -274,7 +232,7 @@ async function testFutureSearch(browser) {
       await screenshot(page,'busca-nv50-futura-'+viewport.width);
       await input.fill('mutacao vulcanica');
       await target.waitFor();
-      assert.equal(await page.locator('#result-count').textContent(),'1 missões');
+      assert.equal(await page.locator('#result-count').textContent(),'1 missão');
       await page.locator('#exact').selectOption('40');
       assert.equal(await page.locator('#result-count').textContent(),'0 missões');
       await page.locator('#exact').selectOption('eligible');
@@ -298,8 +256,13 @@ async function testClearRoute(browser) {
   try{
     await setMobileLevel(page,300);
     await page.locator('.bulk-disclosure > summary').tap();
-    await page.locator('[data-action="accept-bulk"][data-scope="filtered"]').tap();
+    const globalBatch=page.locator('[data-action="accept-bulk"][data-scope="filtered"]');
+    page.removeAllListeners('dialog');
+    page.once('dialog',async d=>{assert.match(d.message(),/304 missões/);await d.dismiss();});
+    await globalBatch.tap();
     const read=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('eden.state.v1')));
+    assert.deepEqual((await read()).profiles.default.progress,{},'cancelled global batch must leave empty route');
+    page.on('dialog',d=>d.accept());await globalBatch.tap();
     const initial=await read(), count=data.quests.length;
     assert.equal(Object.keys(initial.profiles.default.progress).length,count);
     // Add a delivered record, a partial record and another independent character.
@@ -433,9 +396,14 @@ async function testMinimalNavigation(browser) {
     assert.ok(await page.locator('.route-checklist-pane').isVisible());
     assert.equal(await page.locator('.route-journey-pane').isVisible(),false);
     assert.equal(await page.locator('.lane .quest').count(),12);
+    assert.equal(await page.locator('.journey-step').count(),0,'inactive itinerary must not render');
     await page.locator('[data-action="route-mode"][data-key="journey"]').tap();
     assert.ok(await page.locator('.route-journey-pane').isVisible());
     assert.equal(await page.locator('.route-checklist-pane').isVisible(),false);
+    assert.equal(await page.locator('.route-checklist-pane .quest').count(),0);
+    assert.equal(await page.locator('.journey-config').evaluate(e=>e.open),false);
+    await page.locator('.journey-config > summary').tap();
+    assert.ok(await page.locator('#journey-mode').isVisible());
     await clickView(page,'settings');
     assert.equal(await page.locator('.settings-panel[open]').count(),0);
     await page.locator('[data-settings="profiles"] > summary').tap();
@@ -444,6 +412,21 @@ async function testMinimalNavigation(browser) {
     await page.waitForFunction(()=>document.querySelectorAll('.settings-panel[open]').length===1);
     assert.equal(await page.locator('.settings-panel[open]').count(),1);
     assert.ok(await page.locator('#page-size').isVisible());
+    await page.locator('#page-size').selectOption('6');
+    await clickView(page,'plan');
+    await page.locator('[data-action="route-mode"][data-key="checklist"]').tap();
+    assert.equal(await page.locator('.lane .quest').count(),6);
+    await page.locator('[data-action="route-mode"][data-key="journey"]').tap();
+    const totalSteps=await page.evaluate(()=>makeJourney(db.quests.filter(q=>status(q)==='working')).steps.length);
+    assert.ok(totalSteps>6);
+    assert.equal(await page.locator('.journey-step').count(),6);
+    await page.locator('.journey-panel [data-action="page-next"]').first().tap();
+    assert.equal(await page.locator('.journey-step-marker').first().textContent(),'7');
+    const expected=await page.evaluate(()=>makeJourney(db.quests.filter(q=>status(q)==='working')).steps.flatMap(s=>s.maps).map(m=>'/navi '+m).join('\n'));
+    await page.locator('[data-action="copy-route"]').tap();
+    assert.equal(await page.evaluate(()=>window.__qaCopied),expected,'copy includes every itinerary page');
+    await clickView(page,'catalog');await waitForList(page);
+    assert.ok(await page.locator('.board-toggle').count());
     await noOverflow(page,'minimal navigation');
     assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
     console.log('OK: paginação sem perda de missões, lote integral, abas da rota, perfil e ajustes recolhidos.');
@@ -486,26 +469,29 @@ async function testMigration(browser) {
     console.log('OK: migração do progresso legado, remapeamento de objetivos reordenados, revisão de quantidades modificadas e histórico entregue.');
   } finally { await ctx.close(); }
 }
-async function testFallback(browser) {
-  const ctx=await browser.newContext({viewport:{width:360,height:800}});
-  try {
-    await ctx.route('**/*', async route=>{
-      const url=new URL(route.request().url());
-      const name=url.pathname.slice(1)||'index.html';
-      const file=path.join(root,name);
-      if(url.origin!==ORIGIN||!fs.existsSync(file)||!MIME[path.extname(file)])return route.abort();
-      await route.fulfill({body:fs.readFileSync(file),contentType:MIME[path.extname(file)]});
-    });
-    await ctx.addInitScript(()=>{const old=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(type,...rest){if(type==='webgl')return null;return old.call(this,type,...rest);}});
-    const page=await ctx.newPage();await page.goto(ORIGIN+'/index.html');
-    await waitForList(page);await page.locator('[data-action="show-hall"]').click();
-    await page.locator('.hall-fallback').waitFor({state:'visible'});
-    await openHallBoard(page);await page.locator('[data-action="show-hall"]').click();
-    await page.locator('#hall-search').fill('magmaring');await page.locator('[data-action="hall-search"]').click();
-    await page.waitForFunction(()=>document.querySelectorAll('[data-quest]').length===1);
-    assert.equal(await page.locator('[data-quest]').getAttribute('data-quest'),'100-110-100-mutacao-vulcanica');
-    console.log('OK: fallback sem WebGL, navegação por placa e busca global.');
-  } finally {await ctx.close();}
+async function testAccessSearch(browser) {
+  const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
+  try{
+    await clickView(page,'access');
+    assert.equal(await page.locator('.access-card[open]').count(),0);
+    const initial=await page.locator('.access-card').count();assert.ok(initial>1);
+    await page.locator('#access-search').fill('prt_prison');
+    const matches=page.locator('.access-card');
+    assert.ok(await matches.count()>0&&await matches.count()<initial);
+    await matches.first().locator('summary').tap();
+    assert.ok(await matches.first().locator('[data-action="copy"][data-value="/navi prt_prison"]').count());
+    await page.locator('#access-search').fill('no-map-test-nonexistent');
+    assert.ok(await page.getByRole('heading',{name:'Nenhum acesso encontrado'}).isVisible());
+    await page.locator('.access-search [data-action="clear-access-search"]').tap();
+    assert.equal(await page.locator('.access-card').count(),initial);
+    await page.locator('.access-card').nth(0).locator('summary').tap();
+    await page.locator('.access-card').nth(1).locator('summary').tap();
+    await page.waitForFunction(()=>document.querySelectorAll('.access-card[open]').length===1);
+    await noOverflow(page,'access search and single disclosure');
+    await screenshot(page,'mobile-acessos-busca');
+    assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
+    console.log('OK: busca de requisitos por mapa e acessos recolhíveis.');
+  }finally{await ctx.close();}
 }
 (async()=>{
   fs.mkdirSync(out,{recursive:true});
@@ -520,7 +506,7 @@ async function testFallback(browser) {
     await testDisclosure(browser);
     await testMinimalNavigation(browser);
     await testMigration(browser);
-    await testFallback(browser);
+    await testAccessSearch(browser);
   } finally { await browser.close(); }
   console.log(`Capturas: ${out}`);
 })().catch(error=>{console.error(error);process.exitCode=1;});

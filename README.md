@@ -4,7 +4,7 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 ## Como usar
 
-- **Placas:** abra as pequenas placas da lista e expanda apenas as missões que desejar; o salão 3D permanece disponível como modo alternativo. Por padrão, a lista usa o nível base do personagem; a busca por texto inclui missões acima desse nível, destacadas como indisponíveis, sem ignorar os filtros explícitos. Escolha “Todos os níveis” ou um nível exato para planejar o futuro. Aceite em lote por placa, por nível em todas as placas ou por filtros; a elegibilidade indica nível mínimo atingido. Em “Mais filtros”, combine níveis, elementos, monstros-alvo, mapas, região, tipo, acesso, estado, evidência de mapa, XP mínimo e proximidade de um mapa de referência.
+- **Placas:** abra as pequenas placas da lista e expanda apenas as missões que desejar. Por padrão, a lista usa o nível base do personagem; a busca por texto inclui missões acima desse nível, destacadas como indisponíveis, sem ignorar os filtros explícitos. Escolha “Todos os níveis” ou um nível exato para planejar o futuro. Aceite em lote por placa, por nível em todas as placas ou por filtros; a elegibilidade indica nível mínimo atingido. Em “Mais filtros”, combine níveis, elementos, monstros-alvo, mapas, região, tipo, acesso, estado, evidência de mapa, XP mínimo e proximidade de um mapa de referência.
 - **Minha rota:** planeje as missões aceitas por proximidade documentada/agrupamento, XP base/classe por etapa ou elementos. Copie a sequência de /navi, marque os objetivos e entregas. O progresso permanece no dispositivo por personagem. Para começar do zero, use “Limpar toda a rota” no início da tela Minha rota e confirme; isso apaga as missões, objetivos e entregas locais do personagem ativo, sem alterar os demais personagens ou filtros. “Reiniciar objetivos” mantém as missões na rota.
 - **Acessos:** consulte requisitos documentados, NPCs e comandos de navegação copiáveis.
 - **Atualizar:** no Android, baixa do GitHub os arquivos da aplicação e do catálogo, valida SHA-256 e só ativa a versão depois da validação. Se a conexão falhar ou o pacote estiver inconsistente, preserva a versão anterior.
@@ -14,13 +14,17 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 Selecione várias opções em cada categoria (OU) e combine categorias diferentes (E). Ao combinar monstro e elemento, ambos devem pertencer ao mesmo objetivo. Proximidade usa apenas conexões dirigidas cadastradas (0 = mesmo mapa); não estima distância física. Filtros ativos aparecem como chips removíveis e a aceitação filtrada inclui todos os resultados elegíveis, mesmo os não expandidos.
 
+## Interface minimalista (v1.6)
+
+O salão 3D foi removido; o catálogo abre direto nas placas. A interface usa divulgações progressivas: personagem, filtros combináveis, XP mínimo, proximidade e configuração da expedição são recolhíveis. Em Exibição, escolha 6, 12 ou 24 itens por página, ou todos; a paginação também vale para a expedição, e os lotes e a cópia de /navi incluem todas as páginas. A rota tem abas Checklist/Expedição, sem renderizar o conteúdo da outra aba. Acessos permite buscar por mapa, missão ou monstro entre os requisitos registrados. Aceitar todo o catálogo ou aceitar fora dos filtros solicita confirmação. O catálogo e o progresso não foram alterados.
+
 ## Interface compacta (v1.4)
 
 Em **Expansões**, escolha quantas placas e quantas missões/etapas podem permanecer abertas simultaneamente. Ao atingir o limite, fechará o item aberto há mais tempo; “Sem limite” mantém todos os itens abertos. As preferências ficam no dispositivo e são preservadas durante atualizações.
 
 ## Estrutura
 
-- `web/index.html`, `web/styles.css`, `web/app.js`, `web/hall.js`, `web/route-engine.js`, `web/filter-engine.js`: aplicação web sem dependências externas, com salão 3D original em WebGL. [Documentação do salão](docs/SALAO-3D.md).
+- `web/index.html`, `web/styles.css`, `web/app.js`, `web/route-engine.js`, `web/filter-engine.js`: aplicação web sem WebGL nem dependências externas.
 - `web/quests.json`: catálogo de 304 entradas (210 placas por nível, 74 caçadas especiais e 20 entregas).
 - `web/manifest.json`: arquivos, tamanho e hashes SHA-256 para atualização.
 - `android/`: projeto Gradle do aplicativo-base Android.

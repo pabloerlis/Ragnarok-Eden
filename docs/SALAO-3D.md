@@ -1,4 +1,6 @@
-# Ragnarok Eden 1.2.0 — Salão 3D
+# Ragnarok Eden 1.2.0 — Salão 3D (histórico)
+
+O modo 3D foi removido na versão 1.6.0 a pedido do usuário. Esta página documenta somente a implementação anterior.
 
 A página inicial é agora um salão navegável com oito placas. A câmera começa junto à faixa recomendada pelo nível do personagem. O cenário medieval é original, gerado por geometria local em WebGL, sem arquivos, mapas, personagens ou texturas extraídos do jogo.
 

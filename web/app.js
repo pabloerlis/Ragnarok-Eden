@@ -54,7 +54,7 @@ function cleanState(raw) {
   prefs.facets=F.sanitize(old.facets,old);
   if (compact&&typeof old.eligible==='boolean') prefs.eligible=old.eligible;
   if (compact){prefs.boardLimit=old.boardLimit;prefs.missionLimit=old.missionLimit;}
-  if(old.pageSize===0)prefs.pageSize=0;
+  if([0,6,12,24].includes(old.pageSize))prefs.pageSize=old.pageSize;
   if (['proximity','xp','job','element'].includes(old.journeyMode)) prefs.journeyMode=old.journeyMode;
   if (typeof old.startMap==='string' && /^[a-zA-Z0-9_]{0,64}$/.test(old.startMap)) prefs.startMap=old.startMap;
   if (typeof old.preferredElement==='string' && old.preferredElement.length<=40) prefs.preferredElement=old.preferredElement;
@@ -72,13 +72,13 @@ function restore() {
 }
 let state=restore(), view='catalog', db=null, planFilter='all', openDetails=new Set();
 let timer, syncing=false, advancedOpen=false, visibleLimit=48, clearRouteProfile=null;
-let catalogPage='missions', hallIndex=null, hallDispose=null;
 const openBoards=new Set(), openMissions=new Set(), openSteps=new Set();
-let bulkOpen=false, displayOpen=false, profileOpen=false, settingsOpen='';
-let routeMode='checklist', routeSummaryOpen=false,routeMoreOpen=false;
-const pages=new Map(), PAGE_SIZE=12;
+let bulkOpen=false, displayOpen=false, profileOpen=false, settingsOpen='', appliedOpen=false;
+let routeMode='checklist', routeSummaryOpen=false,routeMoreOpen=false,journeyControlsOpen=false;
+const pages=new Map();
+const pageSize=()=>getPrefs().pageSize||0;
 function pageOf(key,items){
-  const size=getPrefs().pageSize===0?Math.max(1,items.length):PAGE_SIZE;
+  const size=pageSize()||Math.max(1,items.length);
   const total=Math.max(1,Math.ceil(items.length/size));
   const current=Math.min(Math.max(0,pages.get(key)||0),total-1);
   pages.set(key,current);return {rows:items.slice(current*size,(current+1)*size),current,total,size};
@@ -103,7 +103,7 @@ function revealBoardContents(id){
   window.scrollTo(0,Math.max(0,window.scrollY+r.top-inset));
 }
 function setDisclosureLimit(key,value){const n=Number(value), max=key==='boardLimit'?8:20;if(!Number.isInteger(n)||n<0||n>max)return;getPrefs()[key]=n;trimOpen(key==='boardLimit'?openBoards:openMissions,n);if(key==='missionLimit')trimOpen(openSteps,n);persist();render();}
-const hallBoards=boards.filter(b=>b!=='Todas');
+const missionBoards=boards.filter(b=>b!=='Todas');
 const profile=()=>state.profiles[state.active], getPrefs=()=>state.prefs;
 const objectiveKey=o=>JSON.stringify([norm(o.action),norm(o.target),o.count??null]);
 const objectiveKeys=q=>q.objectives.map(objectiveKey);
@@ -229,6 +229,15 @@ function acceptBulk(scope,board=null) {
   if(saved)toast(candidates.length+' '+(candidates.length===1?'missão adicionada':'missões adicionadas')+' à minha rota.');
   return candidates.length;
 }
+function requestAcceptBulk(scope,board=null) {
+  const candidates=bulkCandidates(scope,board), p=getPrefs();
+  if(!candidates.length)return 0;
+  const globallyUnscoped=!board&&p.board==='Todas'&&(scope==='board'||(scope==='filtered'&&!p.query.trim()&&!p.exact&&!F.count(p.facets)));
+  const matched=new Set(bulkCandidates('filtered',board).map(q=>q.id));
+  const ignoresFilters=scope!=='filtered'&&candidates.some(q=>!matched.has(q.id));
+  if((globallyUnscoped||ignoresFilters)&&candidates.length>1&&!confirm('Adicionar '+missionCount(candidates.length)+' à rota de '+profile().name+'? '+(ignoresFilters?'Esta opção inclui missões fora dos filtros atuais. ':'')+'O registro é local, não no jogo.'))return 0;
+  return acceptBulk(scope,board);
+}
 function acceptPanel() {
   const p=getPrefs(), board=bulkCandidates('board'), level=bulkCandidates('level'), results=bulkCandidates('filtered');
   const primary=activeAdvanced(p)||p.query?'filtered':p.exact?'level':'board';
@@ -321,14 +330,14 @@ function boardAccordion(quests) {
   const p=getPrefs(), groups=new Map();
   for(const q of quests){if(!groups.has(q.board))groups.set(q.board,[]);groups.get(q.board).push(q);}
   if(!quests.length)return '<div class="empty"><h3>Nenhuma missão encontrada</h3><p>Ajuste o nível ou os filtros para procurar em outras placas.</p><button data-action="clear-filters" class="secondary">Limpar filtros</button></div>';
-  const list=p.board==='Todas'?hallBoards:[p.board];
+  const list=p.board==='Todas'?missionBoards:[p.board];
   const visible=list.filter(b=>groups.has(b)||(!p.query&&!p.exact&&!F.count(p.facets)));
   if(p.sort==='proximity'&&p.facets.nearMap)visible.sort((a,b)=>Math.min(...(groups.get(a)||[]).map(q=>F.distance(q,filterContext)))-Math.min(...(groups.get(b)||[]).map(q=>F.distance(q,filterContext))));
   return '<div class="board-list">'+visible.map(b=>{
     const rows=groups.get(b)||[], all=db.quests.filter(q=>q.board===b), eligible=rows.filter(q=>q.level<=profile().level&&status(q)==='available').length;
     const active=all.filter(q=>entry(q).selected&&status(q)!=='delivered').length, unavailable=rows.filter(q=>q.level>profile().level).length;
     const allAvailable=bulkCandidates('board',b).length, filteredScope=Boolean(p.query||p.exact||F.count(p.facets));
-    const open=openBoards.has(b), key=hallBoards.indexOf(b), recommended=b===recommendedBoard(), pageKey='board:'+b;
+    const open=openBoards.has(b), key=missionBoards.indexOf(b), recommended=b===recommendedBoard(), pageKey='board:'+b;
     const label=b==='Especiais'?'Caça':b==='Entrega'?'Itens':b==='130+'?'130+':b;
     const title=b==='Especiais'?'Caçadas especiais':b==='Entrega'?'Entrega de itens':b==='130+'?'Placa 130–190+':'Placa '+b;
     return '<section class="board-accordion'+(open?' expanded':'')+(recommended?' recommended-board':'')+'">'+
@@ -348,7 +357,7 @@ function maybeRevealMatchingBoard(quests) {
 function disclosureControls() {
   const p=getPrefs(), choices=max=>[['0','Sem limite'],...Array.from({length:max},(_,i)=>[String(i+1),String(i+1)])];
   return '<div class="disclosure-controls"><label class="filter-label">Placas abertas<select id="board-limit" aria-label="Quantidade de placas abertas">'+options(choices(8),String(p.boardLimit))+'</select></label>'+
-    '<label class="filter-label">Missões / etapas abertas<select id="mission-limit" aria-label="Quantidade de missões ou etapas abertas">'+options(choices(20),String(p.missionLimit))+'</select></label><label class="filter-label">Missões por página<select id="page-size">'+options([['12','12'],['0','Todas']],String(p.pageSize))+'</select></label></div><p class="display-help">Ao atingir o limite, a abertura mais antiga fecha. Sem limite, todas permanecem abertas.</p>';
+    '<label class="filter-label">Missões / etapas abertas<select id="mission-limit" aria-label="Quantidade de missões ou etapas abertas">'+options(choices(20),String(p.missionLimit))+'</select></label><label class="filter-label">Itens por página<select id="page-size">'+options([['6','6 · Compacta'],['12','12 · Padrão'],['24','24'],['0','Todas']],String(p.pageSize))+'</select></label></div><p class="display-help">Ao atingir o limite, a abertura mais antiga fecha. Sem limite, todas permanecem abertas.</p>';
 }
 function displayOptions() {
   const p=getPrefs(), label=n=>n===0?'∞':String(n);
@@ -358,35 +367,20 @@ function options(opts,val) {
   return opts.map(([key,label])=>'<option value="'+esc(key)+'" '+(key===val?'selected':'')+'>'+esc(label)+'</option>').join('');
 }
 function boardName(b) {return boardLabels[b]||b}
-function boardChips(p) {
-  return boards.map(b=>'<button class="chip '+(p.board===b?'active':'')+'" aria-pressed="'+(p.board===b)+'" data-board="'+esc(b)+'">'+esc(boardName(b))+'</button>').join('');
-}
 function activeAdvanced(p) {return F.count(p.facets)+Number(p.board!=='Todas');}
-function plaqueName(b) {return b==='130+'?'130–190+':b==='Especiais'?'Caçadas':b==='Entrega'?'Entregas':b}
 function plaqueLabel(b) {return b==='Especiais'?'Caçadas especiais':b==='Entrega'?'Entrega de itens':b==='130+'?'Placa avançada · 130–190+':'Placa '+b}
 function recommendedBoard() {
   const l=profile().level;
   return l>=130?'130+':l>=120?'120–140':l>=100?'100–110':l>=70?'70–99':l>=40?'40–69':'1–39';
 }
-function hall() {
-  const recommended=recommendedBoard(), counts=b=>db.quests.filter(q=>q.board===b).length, available=b=>db.quests.filter(q=>q.board===b&&q.level<=profile().level&&status(q)==='available').length;
-  const plaques=hallBoards.map(b=>'<button class="hall-plaque" data-board="'+esc(b)+'" data-label="'+esc(plaqueLabel(b))+'" aria-label="'+esc(plaqueLabel(b)+' — '+available(b)+' novas elegíveis entre '+counts(b)+' missões')+'" hidden><span class="plaque-caption">'+(b==='130+'?'AVANÇADAS':b==='Especiais'||b==='Entrega'?'OUTRAS MISSÕES':'NÍVEL')+'</span><strong>'+esc(plaqueName(b))+'</strong><span class="plaque-count">'+available(b)+' elegíveis</span></button>').join('');
-  return '<div class="heading hall-heading"><div><h1>Salão do Éden</h1><p>Explore o salão e toque em uma placa para abrir suas missões.</p></div><button class="secondary" data-action="back-list">Voltar à lista</button></div>'+mobileProfile()+
-    '<section class="hall-shell" aria-label="Salão de missões tridimensional"><div class="hall-viewport" tabindex="0" aria-label="Salão 3D: arraste para os lados ou use as teclas de seta"><canvas aria-hidden="true"></canvas><div class="hall-scene-label"><span class="scene-dot" aria-hidden="true"></span> Salão 3D</div><div class="hall-plaques">'+plaques+'</div></div>'+
-    '<p class="hall-fallback" hidden>O modo 3D não está disponível neste dispositivo. Use as placas abaixo para acessar as missões.</p>'+
-    '<div class="hall-controls"><button type="button" class="hall-move" data-hall-move="-1" aria-label="Mover para a esquerda">‹</button><div class="hall-location"><strong data-hall-focus>Carregando salão…</strong><small>Arraste para os lados ou use as setas</small></div><button type="button" class="hall-move" data-hall-move="1" aria-label="Mover para a direita">›</button></div></section>'+
-    '<div class="hall-search"><label class="visually-hidden" for="hall-search">Pesquisar em todas as placas</label><input id="hall-search" type="search" placeholder="Pesquisar em todas as placas" autocomplete="off"><button class="primary" data-action="hall-search">Buscar</button></div>'+
-    '<div class="hall-shortcuts"><div class="hall-shortcut-heading"><h2>Placas</h2><button class="link-button" data-board="Todas">Todas as missões</button></div><div class="hall-grid">'+hallBoards.map(b=>'<button class="hall-shortcut'+(b===recommended?' recommended':'')+'" data-board="'+esc(b)+'"><span><strong>'+esc(plaqueLabel(b))+'</strong><small>'+available(b)+' elegíveis · '+counts(b)+' ao todo</small></span>'+(b===recommended?'<span class="hall-recommended">Seu nível</span>':'<span class="hall-chevron" aria-hidden="true">›</span>')+'</button>').join('')+'</div></div>';
-}
 function openBoard(b,{query='',keepQuery=false}={}) {
   if(!boards.includes(b))return;
   const changed=state.prefs.board!==b;
-  if(b!=='Todas')hallIndex=hallBoards.indexOf(b);
   state.prefs.board=b;
   if(changed){for(const key of pages.keys())if(key.startsWith('board:'))pages.delete(key);if(!keepQuery)state.prefs.query='';}
   if(query)state.prefs.query=query;
   if(b!=='Todas')expandItem(openBoards,b,state.prefs.boardLimit);else{openBoards.clear();maybeRevealMatchingBoard(filtered());}
-  catalogPage='missions';visibleLimit=48;persist();switchView('catalog',true);
+  visibleLimit=48;persist();switchView('catalog');
 }
 function quickLevelOptions(p) {
   return options([['eligible','Até nv. '+profile().level],['','Todos os níveis'],...(p.facets.levels.length?[['multi',p.facets.levels.length+' níveis selecionados']]:[]),...facetIndex.levels.map(o=>[o.value,o.label])],p.facets.levels.length?'multi':p.exact||(p.eligible?'eligible':''));
@@ -401,12 +395,12 @@ function facetSummary(key,p) {
 function facetPicker(key) {
   const p=getPrefs(), selected=key==='nearMap'?[p.facets.nearMap]:p.facets[key], single=key==='nearMap', term=facetSearches[key]||'';
   const choices=facetIndex[key], searchNeeded=choices.length>9;
-  const label=single?'Mapa de referência':F.labels[key];
+  const label=single?'Proximidade':F.labels[key];
   return '<details class="facet-picker" data-facet="'+key+'" '+(openFacets.has(key)?'open':'')+'><summary><span>'+esc(label)+'</span><span class="facet-summary-value" data-facet-summary="'+key+'">'+esc(facetSummary(key,p))+'</span></summary>'+
     '<div class="facet-body">'+(searchNeeded?'<label class="visually-hidden" for="facet-search-'+key+'">Buscar '+esc(label)+'</label><input type="search" id="facet-search-'+key+'" class="facet-search" data-facet-search="'+key+'" autocomplete="off" placeholder="Buscar '+esc(label.toLowerCase())+'" value="'+esc(term)+'">':'')+
     '<div class="facet-choices" role="group" aria-label="'+esc(label)+'">'+(single?'<label class="facet-choice" data-choice-search="qualquer localização"><input type="radio" name="near-map" data-action="facet-check" data-facet-key="'+key+'" value="" '+(!p.facets.nearMap?'checked':'')+'> <span>Sem mapa de referência</span></label>':'')+
     choices.map(o=>'<label class="facet-choice" data-choice-search="'+esc(o.search)+'" '+(term&&!o.search.includes(F.normalize(term))?'hidden':'')+'><input type="'+(single?'radio" name="near-map':'checkbox')+'" data-action="facet-check" data-facet-key="'+key+'" value="'+esc(o.value)+'" '+(selected.includes(o.value)?'checked':'')+'> <span>'+esc(o.label)+'</span></label>').join('')+
-    '</div>'+(single?'':'<button class="link-button facet-clear" data-action="clear-facet" data-key="'+key+'" '+(!selected.length?'disabled':'')+'>Limpar '+esc(label.toLowerCase())+'</button>')+'</div></details>';
+    '</div>'+(single?'<label class="filter-label">Máximo de conexões cadastradas<select id="near-hops" '+(!p.facets.nearMap?'disabled':'')+'>'+options(Array.from({length:16},(_,i)=>[String(i),i===0?'0 · Mesmo mapa':String(i)+' conexão(ões)']),String(p.facets.hops))+'</select></label><p class="facet-hint">Somente conexões cadastradas; mapas sem ligação conhecida não entram no filtro. Não é distância física.</p>':'<button class="link-button facet-clear" data-action="clear-facet" data-key="'+key+'" '+(!selected.length?'disabled':'')+'>Limpar '+esc(label.toLowerCase())+'</button>')+'</div></details>';
 }
 function activeFilterChips(){
   const p=getPrefs(), f=p.facets, chips=[];
@@ -415,17 +409,20 @@ function activeFilterChips(){
   if(f.minBase!=='')chips.push(['minBase',f.minBase,'XP base ≥ '+number(f.minBase)]);
   if(f.minJob!=='')chips.push(['minJob',f.minJob,'XP classe ≥ '+number(f.minJob)]);
   if(p.board!=='Todas')chips.unshift(['board',p.board,boardName(p.board)]);
-  return chips.length?'<div class="active-filter-rail" aria-label="Filtros aplicados">'+chips.map(([key,v,label])=>'<button class="active-filter-chip" data-action="remove-filter" data-key="'+esc(key)+'" data-value="'+esc(v)+'" aria-label="Remover filtro '+esc(label)+'">'+esc(label)+' <span aria-hidden="true">×</span></button>').join('')+'<button class="link-button" data-action="clear-filters">Limpar todos</button></div>':'';
+  const chip=([key,v,label])=>'<button class="active-filter-chip" data-action="remove-filter" data-key="'+esc(key)+'" data-value="'+esc(v)+'" aria-label="Remover filtro '+esc(label)+'">'+esc(label)+' <span aria-hidden="true">×</span></button>';
+  if(!chips.length)return '';
+  const more=chips.length>3;
+  return '<div class="active-filter-rail" aria-label="Filtros aplicados">'+(more?'<details class="applied-filters" '+(appliedOpen?'open':'')+'><summary>'+chips.length+' filtros aplicados</summary><div class="applied-filter-list">'+chips.map(chip).join('')+'</div></details>':chips.map(chip).join(''))+'<button class="link-button" data-action="clear-filters">Limpar todos</button></div>';
 }
+function xpFilterSummary(f){const n=Number(f.minBase!=='')+Number(f.minJob!=='');return n?n+' ativos':'Qualquer';}
 function advancedFilters(){
   const p=getPrefs(),f=p.facets;
   return '<details class="filter-advanced" '+(advancedOpen?'open':'')+'><summary>Mais filtros <span id="advanced-count">'+activeAdvanced(p)+'</span></summary>'+
     '<div class="facet-panel"><p class="facet-rule">Combine categorias; dentro de cada categoria, selecione uma ou várias opções.</p>'+
     '<div class="filter-row facet-top"><label class="filter-label">Ordem<select id="sort" aria-label="Ordenar">'+options([['region','Região'],['map','Mapa'],['xp','Maior XP base'],['job','Maior XP classe'],['level','Menor nível'],['proximity','Proximidade de mapas']],p.sort)+'</select></label><label class="filter-label">Placa<select id="board-filter" aria-label="Filtrar placa">'+options(boards.map(b=>[b,boardName(b)]),p.board)+'</select></label></div>'+
-    '<div class="facet-grid">'+['levels','elements','monsters','maps','groups','kinds','access','statuses','mapEvidence'].map(facetPicker).join('')+'</div>'+
-    '<div class="facet-proximity"><h3>Proximidade</h3>'+facetPicker('nearMap')+'<label class="filter-label">Máximo de conexões cadastradas<select id="near-hops" '+(!f.nearMap?'disabled':'')+'>'+options(Array.from({length:16},(_,i)=>[String(i),i===0?'0 · Mesmo mapa':String(i)+' conexão(ões)']),String(f.hops))+'</select></label><p>Somente caminhos dirigidos registrados no catálogo. Mapas sem ligação conhecida não entram no filtro; isso não é distância física.</p></div>'+
-    '<div class="facet-xp"><h3>Recompensas mínimas</h3><div class="filter-row"><label class="filter-label">XP base<input id="min-base" type="number" inputmode="numeric" min="0" max="999999999999" value="'+esc(f.minBase)+'" placeholder="Qualquer"></label><label class="filter-label">XP de classe<input id="min-job" type="number" inputmode="numeric" min="0" max="999999999999" value="'+esc(f.minJob)+'" placeholder="Qualquer"></label></div></div>'+
-    '<div class="facet-footer"><button class="secondary" data-action="clear-filters">Limpar filtros</button><button class="primary" data-action="show-filter-results" id="facet-result-button">Ver resultados</button></div></div></details>';
+    '<div class="facet-grid">'+['levels','elements','monsters','maps','nearMap','groups','kinds','access','statuses','mapEvidence'].map(facetPicker).join('')+
+    '<details class="facet-picker" data-facet="xp" '+(openFacets.has('xp')?'open':'')+'><summary><span>XP mínimo</span><span id="xp-filter-summary" class="facet-summary-value">'+xpFilterSummary(f)+'</span></summary><div class="facet-body"><div class="filter-row"><label class="filter-label">XP base<input id="min-base" type="number" inputmode="numeric" min="0" max="999999999999" value="'+esc(f.minBase)+'" placeholder="Qualquer"></label><label class="filter-label">XP de classe<input id="min-job" type="number" inputmode="numeric" min="0" max="999999999999" value="'+esc(f.minJob)+'" placeholder="Qualquer"></label></div></div></details></div>'+
+    '<div class="facet-footer"><button class="secondary" data-action="clear-filters">Limpar filtros</button><button class="primary" data-action="show-filter-results" id="facet-result-button">Ver '+missionCount(filtered().length)+'</button></div></div></details>';
 }
 function updateFilterUI(qs){
   const p=getPrefs(),f=p.facets;
@@ -436,9 +433,10 @@ function updateFilterUI(qs){
   }
   for(const node of $$('.facet-clear'))node.disabled=!f[node.dataset.key]?.length;
   const sort=$('#sort');if(sort)sort.value=p.sort;
+  const xpSummary=$('#xp-filter-summary');if(xpSummary)xpSummary.textContent=xpFilterSummary(f);
   const hops=$('#near-hops');if(hops){hops.disabled=!f.nearMap;hops.value=String(f.hops);}
-  const chips=$('#active-filters');if(chips)chips.innerHTML=activeFilterChips();
-  const done=$('#facet-result-button');if(done)done.textContent='Ver '+qs.length+' missões';
+  const chips=$('#active-filters');if(chips){const applied=chips.querySelector?.('.applied-filters');if(typeof applied?.open==='boolean')appliedOpen=applied.open;chips.innerHTML=activeFilterChips();}
+  const done=$('#facet-result-button');if(done)done.textContent='Ver '+missionCount(qs.length);
 }
 function applyFacet(key,value,on=true){
   const p=getPrefs(),f=p.facets;
@@ -456,6 +454,7 @@ function removeFacet(key,value){
   if(key==='minBase'||key==='minJob'){p.facets[key]='';const input=$('#'+(key==='minBase'?'min-base':'min-job'));if(input)input.value='';persist();renderResults();return;}
   applyFacet(key,key==='nearMap'?'':value,false);
 }
+function missionCount(n){return n+' '+(n===1?'missão':'missões');}
 function searchLevelNotice(qs) {
   const p=getPrefs();
   if(!p.query.trim()||!p.eligible||p.exact||p.facets.levels.length)return '';
@@ -464,14 +463,14 @@ function searchLevelNotice(qs) {
 }
 function catalog() {
   const p=getPrefs(), qs=filtered();
-  return '<div class="heading compact-heading"><div><h1>Placas do Éden</h1>'+(p.board==='Todas'?'':'<p>'+esc(plaqueLabel(p.board))+'</p>')+'</div><button class="secondary hall-mode-button" data-action="show-hall">Salão 3D</button></div>'+mobileProfile()+
+  return '<div class="heading compact-heading"><div><h1>Placas do Éden</h1>'+(p.board==='Todas'?'':'<p>'+esc(plaqueLabel(p.board))+'</p>')+'</div></div>'+mobileProfile()+
     '<section class="filters compact-filters" aria-label="Filtros de missão"><div class="field search"><label class="visually-hidden" for="search">Buscar missão, monstro ou mapa</label><input id="search" type="search" placeholder="Buscar missão, monstro ou mapa" value="'+esc(p.query)+'" autocomplete="off"><button class="search-clear" data-action="clear-search" aria-label="Limpar busca" '+(!p.query?'hidden':'')+'>×</button></div>'+
     '<div class="filter-row primary-filters"><label class="filter-label">Nível<select id="exact" aria-label="Nível da missão">'+quickLevelOptions(p)+'</select></label>'+
     '<button id="global-search" data-action="global-search" class="link-button" '+(p.board==='Todas'?'hidden':'')+'>Todas as placas</button></div>'+
     advancedFilters()+'<div id="active-filters">'+activeFilterChips()+'</div><div id="search-level-notice" aria-live="polite">'+searchLevelNotice(qs)+'</div>'+
     '</section>'+
     '<div class="compact-toolbar">'+displayOptions()+'<details class="bulk-disclosure" '+(bulkOpen?'open':'')+'><summary><span>Aceitar em lote</span><span class="disclosure-count">'+bulkCandidates('filtered').length+' elegíveis</span></summary><section class="accept-panel" id="accept-panel" aria-label="Aceitação em lote">'+acceptPanel()+'</section></details></div>'+
-    '<div class="list-heading compact-list-heading"><h2 id="result-count" role="status" aria-live="polite">'+qs.length+' missões</h2></div><div id="results">'+boardAccordion(qs)+'</div>';
+    '<div class="list-heading compact-list-heading"><h2 id="result-count" role="status" aria-live="polite">'+missionCount(qs.length)+'</h2></div><div id="results">'+boardAccordion(qs)+'</div>';
 }
 function makeJourney(working) {
   const p=getPrefs();
@@ -480,20 +479,20 @@ function makeJourney(working) {
 function journeyPanel(working,ready) {
   if(!working.length) return '<section class="journey-panel"><div class="journey-head"><h2>Expedição</h2><p>'+ (ready.length?'Caçadas concluídas. Entregue as missões prontas abaixo.':'Nenhuma caçada pendente na sua rota.')+'</p></div></section>';
   if(!window.EdenRoute) return '<section class="journey-panel"><p>Planejador indisponível. O checklist continua funcionando.</p></section>';
-  const p=getPrefs(), j=makeJourney(working), t=j.totals;
+  const p=getPrefs(), j=makeJourney(working), t=j.totals, stepPage=pageOf('journey',j.steps);
   const elementOptions=[...new Set(working.flatMap(q=>window.EdenRoute.elementsForQuest(q,db,entry).elements))].sort((a,b)=>a.localeCompare(b,'pt-BR'));
   const mapOptions=[...new Set([...working.flatMap(q=>q.maps),...(p.startMap&&(/^[a-zA-Z0-9_]+$/.test(p.startMap))?[p.startMap]:[])])].sort((a,b)=>(db.mapLabels?.[a]||a).localeCompare(db.mapLabels?.[b]||b,'pt-BR'));
   const modes=[['proximity','Proximidade de mapas'],['xp','Maior XP base por etapa'],['job','Maior XP classe por etapa'],['element','Agrupar elementos']];
   const xp=(n,unknown)=>number(n)+(unknown?' + ?':'');
   const distanceLabels={'same-map':'Mesmo mapa','graph':'Conexão registrada','region':'Mesma região (aprox.)','family':'Família de mapas (aprox.)','unknown':'Distância não confirmada'};
   return '<section class="journey-panel" aria-labelledby="journey-title"><div class="journey-head"><div><h2 id="journey-title">Expedição planejada</h2><p>Sequência sugerida das missões aceitas e ainda em andamento.</p></div><div class="journey-actions"><button class="secondary" data-action="journey-checklist">Ir ao checklist</button><button class="secondary" data-action="copy-route">Copiar sequência /navi</button></div></div>'+
-    '<div class="journey-controls"><label class="filter-label">Priorizar<select id="journey-mode">'+options(modes,p.journeyMode)+'</select></label>'+
+    '<details class="journey-config disclosure-section" '+(journeyControlsOpen?'open':'')+'><summary>Configurar expedição <small>'+esc(modes.find(([v])=>v===p.journeyMode)?.[1]||'Proximidade de mapas')+'</small></summary><div class="journey-controls"><label class="filter-label">Priorizar<select id="journey-mode">'+options(modes,p.journeyMode)+'</select></label>'+
     '<label class="filter-label">Partida<select id="journey-start">'+options([['','Automática'],...mapOptions.map(m=>[m,(db.mapLabels?.[m]||m)+' · '+m])],mapOptions.includes(p.startMap)?p.startMap:'')+'</select></label>'+
-    '<label class="filter-label">Preferência de elemento<select id="journey-element" '+(!elementOptions.length||p.journeyMode!=='element'?'disabled':'')+'>'+options([['','Qualquer elemento'],...elementOptions.map(e=>[e,e])],elementOptions.includes(p.preferredElement)?p.preferredElement:'')+'</select></label></div>'+
+    '<label class="filter-label">Preferência de elemento<select id="journey-element" '+(!elementOptions.length||p.journeyMode!=='element'?'disabled':'')+'>'+options([['','Qualquer elemento'],...elementOptions.map(e=>[e,e])],elementOptions.includes(p.preferredElement)?p.preferredElement:'')+'</select></label></div></details>'+
     '<div class="journey-summary"><div><strong>'+t.stepCount+'</strong><span> etapas · '+t.questCount+' missões</span></div><div><strong>'+xp(t.xpBase,t.unknownBaseXpCount)+'</strong><span> XP base</span></div><div><strong>'+xp(t.xpJob,t.unknownJobXpCount)+'</strong><span> XP classe</span></div></div>'+
     '<details class="journey-warning"><summary>Rota de referência · alertas</summary><p>Revise os acessos e mapas alternativos. Conexões registradas não garantem uma rota ótima ou disponível ao seu personagem. '+(t.unknownElementCount?t.unknownElementCount+' objetivo(s) de caça sem elemento confirmado. ':'')+(t.unknownMapCount?t.unknownMapCount+' missão(ões) sem mapa.':'')+'</p>'+
     (j.warnings?.length?'<ul>'+j.warnings.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>':'')+'</details>'+
-    '<ol class="journey-timeline journey-list">'+j.steps.map((step,i)=>{
+    pager('journey',j.steps)+'<ol class="journey-timeline journey-list">'+stepPage.rows.map((step,offset)=>{const i=stepPage.current*stepPage.size+offset;
       const stepOpen=openSteps.has(step.key), stepId='journey-step-'+i;
       const maps=step.maps||[], name=maps.length===1?(db.mapLabels?.[maps[0]]||maps[0]):maps.length>1?'Vários mapas possíveis':'Mapa a confirmar';
       const tags=[...step.elements.map(e=>'<span class="journey-badge">'+esc(e)+'</span>'),...(step.unknownElementCount?['<span class="journey-badge">Elemento a confirmar</span>']:[])].join('');
@@ -502,7 +501,7 @@ function journeyPanel(working,ready) {
         '<div class="map-line">'+maps.map(mapButton).join('')+'</div>'+(tags?'<div class="journey-badges">'+tags+'</div>':'')+
         '<div class="journey-step-meta">'+xp(step.xpBase,step.unknownBaseXpCount)+' XP base · '+xp(step.xpJob,step.unknownJobXpCount)+' XP classe</div>'+
         '<ul class="journey-quests">'+step.quests.map(q=>'<li><button class="link-button" data-action="journey-open" data-id="'+esc(q.id)+'">'+esc(q.name)+'</button><small>'+q.objectives.filter((_,idx)=>!entry(q).checks.includes(idx)).map(o=>(o.count==null?'':number(o.count)+' × ')+esc(o.target)).join(' · ')+'</small></li>').join('')+'</ul></div></div></li>';
-    }).join('')+'</ol></section>';
+    }).join('')+'</ol>'+pager('journey',j.steps)+'</section>';
 }
 function clearRouteButton() {
   return '<button type="button" class="secondary clear-route-button" data-action="clear-route" '+(!Object.keys(profile().progress).length?'disabled':'')+'>Limpar toda a rota</button>';
@@ -511,28 +510,47 @@ function route() {
   const selected=db.quests.filter(q=>entry(q).selected),
     working=selected.filter(q=>status(q)==='working'), ready=selected.filter(q=>status(q)==='ready'), done=selected.filter(q=>status(q)==='delivered');
   const lanes=[['working','Em andamento',working],['ready','Prontas para entregar',ready],['delivered','Entregues',done]];
-  const shown=lanes.filter(([k])=>planFilter==='all'||planFilter===k);
+  const shown=lanes.filter(([k,,qs])=>planFilter==='all'?qs.length>0:planFilter===k);
   return '<div class="heading"><div><h1>Minha rota</h1><p>'+selected.length+' missões · '+ready.length+' prontas</p></div></div>'+mobileProfile()+
     '<div class="route-top-actions">'+clearRouteButton()+'</div>'+
-    (selected.length?'<div class="route-tabs" role="group" aria-label="Modo da rota">'+[['checklist','Checklist'],['journey','Expedição']].map(([key,label])=>'<button data-action="route-mode" data-key="'+key+'" aria-pressed="'+(routeMode===key)+'">'+label+'</button>').join('')+'</div><section class="route-journey-pane" '+(routeMode!=='journey'?'hidden':'')+'>'+journeyPanel(working,ready)+'</section><section class="route-checklist-pane" '+(routeMode!=='checklist'?'hidden':'')+'><details class="route-summary disclosure-section" '+(routeSummaryOpen?'open':'')+'><summary>Resumo de progresso e XP</summary>'+metrics()+'</details><div class="route-tools" id="route-checklist" tabindex="-1"><div class="chips" role="group" aria-label="Estados da rota">'+[['all','Todas',selected],...lanes].map(([k,l,qs])=>'<button class="chip '+(k===planFilter?'active':'')+'" data-action="route-filter" data-filter="'+k+'" aria-pressed="'+(k===planFilter)+'">'+l+' <span>'+qs.length+'</span></button>').join('')+'</div>'+
+    (selected.length?'<div class="route-tabs" role="group" aria-label="Modo da rota">'+[['checklist','Checklist'],['journey','Expedição']].map(([key,label])=>'<button data-action="route-mode" data-key="'+key+'" aria-pressed="'+(routeMode===key)+'">'+label+'</button>').join('')+'</div><section class="route-journey-pane" '+(routeMode!=='journey'?'hidden':'')+'>'+(routeMode==='journey'?journeyPanel(working,ready):'')+'</section><section class="route-checklist-pane" '+(routeMode!=='checklist'?'hidden':'')+'>'+(routeMode==='checklist'?'<details class="route-summary disclosure-section" '+(routeSummaryOpen?'open':'')+'><summary>Resumo de progresso e XP</summary>'+metrics()+'</details><div class="route-tools" id="route-checklist" tabindex="-1"><div class="chips" role="group" aria-label="Estados da rota">'+[['all','Todas',selected],...lanes].map(([k,l,qs])=>'<button class="chip '+(k===planFilter?'active':'')+'" data-action="route-filter" data-filter="'+k+'" aria-pressed="'+(k===planFilter)+'">'+l+' <span>'+qs.length+'</span></button>').join('')+'</div>'+
     '</div>'+
-    '<div class="kanban compact-kanban '+(planFilter!=='all'?'single-lane':'')+'">'+shown.map(([key,title,qs])=>'<section class="lane" id="route-lane-'+key+'" tabindex="-1" aria-label="'+esc(title)+'"><h2 class="lane-title">'+title+' <span>'+qs.length+'</span></h2>'+(qs.length?'<div class="lane-cards">'+pageOf('route:'+key,qs).rows.map(q=>card(q)).join('')+'</div>'+pager('route:'+key,qs):'<div class="empty lane-empty">Nenhuma missão neste estado.</div>')+'</section>').join('')+'</div><details class="route-more disclosure-section" '+(routeMoreOpen?'open':'')+'><summary>Opções do checklist</summary>'+displayOptions()+'<button class="secondary" data-action="reset-progress">Reiniciar objetivos (manter missões)</button></details></section>'
+    '<div class="kanban compact-kanban '+(planFilter!=='all'?'single-lane':'')+'">'+shown.map(([key,title,qs])=>'<section class="lane" id="route-lane-'+key+'" tabindex="-1" aria-label="'+esc(title)+'"><h2 class="lane-title">'+title+' <span>'+qs.length+'</span></h2>'+(qs.length?'<div class="lane-cards">'+pageOf('route:'+key,qs).rows.map(q=>card(q)).join('')+'</div>'+pager('route:'+key,qs):'<div class="empty lane-empty">Nenhuma missão neste estado.</div>')+'</section>').join('')+'</div><details class="route-more disclosure-section" '+(routeMoreOpen?'open':'')+'><summary>Opções do checklist</summary>'+displayOptions()+'<button class="secondary" data-action="reset-progress">Reiniciar objetivos (manter missões)</button></details>':'')+'</section>'
     :'<div class="empty"><h2>Monte sua rota</h2><p>Adicione uma missão no catálogo ou marque um objetivo para começar.</p><button class="primary" data-view="catalog">Explorar missões</button></div>');
 }
-function accessPage() {
+let accessQuery='',accessOpen='';
+function accessEntries(){
   const d=new Map();
-  for(const q of db.quests) {
+  for(const q of db.quests){
     const a=q.access;
-    if(['npc','quest','item'].includes(a.type)||(a.type==='normal'&&(a.title||a.navi))) {
+    if(['npc','quest','item'].includes(a.type)||(a.type==='normal'&&(a.title||a.navi))){
       const key=a.type+'|'+(a.title||q.maps.join(',')), old=d.get(key)||{...a,qs:[]};
       old.qs.push(q);d.set(key,old);
     }
   }
+  const terms=norm(accessQuery).trim().split(/\s+/).filter(Boolean);
+  return [...d.entries()].filter(([key,a])=>{
+    const hay=norm([a.title,a.type,accessLabels[a.type],a.note,a.navi,...a.qs.flatMap(q=>[q.name,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),...q.objectives.map(o=>o.target)])].join(' '));
+    return terms.every(t=>hay.includes(t));
+  });
+}
+function accessResults(){
+  const entries=accessEntries();
+  return '<p class="access-count" role="status">'+entries.length+' '+(entries.length===1?'acesso encontrado':'acessos encontrados')+'</p>'+
+    (entries.length?'<div class="access-list">'+entries.map(([key,a])=>'<details name="access-sections" class="access-card disclosure-section" data-access-key="'+esc(key)+'" '+(accessOpen===key?'open':'')+'><summary><span>'+esc(a.title||'Requisito registrado')+'</span><small>'+esc(accessLabels[a.type])+'</small></summary><div class="access-content"><p>'+esc(a.note)+'</p>'+(a.navi?'<div class="map-line">'+mapButton(a.navi)+'</div>':'')+'<small>'+missionCount(a.qs.length)+' relacionadas</small><div class="map-line">'+[...new Set(a.qs.flatMap(q=>q.maps))].map(mapButton).join('')+'</div></div></details>').join('')+'</div>':'<div class="empty"><h3>Nenhum acesso encontrado</h3><p>Tente o nome do mapa, missão ou monstro.</p><button class="secondary" data-action="clear-access-search">Limpar busca</button></div>');
+}
+function accessPage(){
   const unknown=db.quests.filter(q=>q.access.type==='unknown'||q.access.type==='normal').length;
-  return '<div class="heading"><div><h1>Acessos</h1><p>Consulte os requisitos registrados para NPCs, mapas e áreas restritas.</p></div></div>'+
-    '<div class="notice"><strong>'+unknown+' fichas sem confirmação completa de acesso</strong><p>A ausência de requisito na fonte não significa entrada livre. Verifique a ficha da missão e confirme no servidor.</p><button class="secondary" data-action="access-unknown">Ver fichas a confirmar</button></div>'+
-    '<div class="access-list">'+[...d.values()].map(a=>'<details class="access-card disclosure-section"><summary><span>'+esc(a.title||'Requisito registrado')+'</span><small>'+esc(accessLabels[a.type])+'</small></summary><div class="access-content"><p>'+esc(a.note)+'</p>'+(a.navi?'<div class="map-line">'+mapButton(a.navi)+'</div>':'')+'<small>'+a.qs.length+' missões relacionadas</small><div class="map-line">'+[...new Set(a.qs.flatMap(q=>q.maps))].map(mapButton).join('')+'</div></div></details>').join('')+'</div>'+
-    '<div class="note">A atualização oficial de fevereiro de 2026 documenta entradas facilitadas em cinco áreas: '+externalLink(db.sources.official,'ler patch oficial')+'.</div>';
+  return '<div class="heading"><div><h1 class="access-title">Acessos</h1></div></div>'+
+    '<div class="field search access-search"><label class="visually-hidden" for="access-search">Buscar mapa, missão ou monstro</label><input type="search" id="access-search" placeholder="Buscar mapa, missão ou monstro" autocomplete="off" value="'+esc(accessQuery)+'"><button class="search-clear" data-action="clear-access-search" aria-label="Limpar busca de acessos" '+(!accessQuery?'hidden':'')+'>×</button></div>'+
+    '<details class="disclosure-section access-notice"><summary>Acessos a confirmar <small>'+unknown+' fichas</small></summary><div class="access-content"><p>A ausência de requisito na fonte não significa entrada livre. Verifique a ficha da missão e confirme no servidor.</p><button class="secondary" data-action="access-unknown">Ver fichas a confirmar</button></div></details>'+
+    '<div id="access-results">'+accessResults()+'</div>'+
+    '<details class="disclosure-section access-notice"><summary>Referência oficial</summary><div class="access-content"><p>A atualização oficial de fevereiro de 2026 documenta entradas facilitadas em cinco áreas: '+externalLink(db.sources.official,'ler patch oficial')+'.</p></div></details>';
+}
+function updateAccessSearch(){
+  accessOpen='';
+  $('#access-results').innerHTML=accessResults();
+  const clear=$('.access-search [data-action="clear-access-search"]');if(clear)clear.hidden=!accessQuery;
 }
 function settings() {
   const panel=(key,title)=>'<details name="settings-sections" class="settings-panel disclosure-section panel" data-settings="'+key+'" '+(settingsOpen===key?'open':'')+'><summary>'+title+'</summary><div class="settings-content">';
@@ -554,20 +572,20 @@ function refreshSide() {
   $('#plan-count').textContent=count;
   const mobileCount=$('#mobile-plan-count');mobileCount.textContent=count;mobileCount.hidden=!count;
   $('#side-version').textContent='Catálogo v'+db.version+' · '+db.quests.length+' missões';
-  $('#side-boards').innerHTML=boards.map(b=>'<button data-board="'+esc(b)+'" aria-pressed="'+(state.prefs.board===b&&view==='catalog'&&catalogPage==='missions')+'" class="'+(state.prefs.board===b&&view==='catalog'&&catalogPage==='missions'?'active':'')+'">'+esc(boardName(b))+'<span class="board-count">'+(b==='Todas'?db.quests.length:db.quests.filter(q=>q.board===b).length)+'</span></button>').join('');
+  $('#side-boards').innerHTML=boards.map(b=>'<button data-board="'+esc(b)+'" aria-pressed="'+(state.prefs.board===b&&view==='catalog')+'" class="'+(state.prefs.board===b&&view==='catalog'?'active':'')+'">'+esc(boardName(b))+'<span class="board-count">'+(b==='Todas'?db.quests.length:db.quests.filter(q=>q.board===b).length)+'</span></button>').join('');
   $$('.sidebar-nav [data-view], .bottom-nav [data-view]').forEach(b=>{
     const active=b.dataset.view===view;
     b.classList.toggle('active',active);
     if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
-  $('#breadcrumb').textContent={catalog:catalogPage==='hall'?'Salão do Éden':'Quadro de missões · '+boardName(state.prefs.board),plan:'Minha rota',access:'Acessos',settings:'Configurações'}[view];
+  $('#breadcrumb').textContent={catalog:'Quadro de missões · '+boardName(state.prefs.board),plan:'Minha rota',access:'Acessos',settings:'Configurações'}[view];
 }
 function focusKey(el) {
   if(!el||el===document.body)return null;
   if(el.id)return '#'+el.id;
   const d=el.dataset||{};
   if(d.id&&validId(d.id)&&d.action) return '[data-id="'+d.id+'"][data-action="'+d.action+'"]'+(d.index!=null?'[data-index="'+d.index+'"]':'');
-  if(d.board)return (el.closest?.('.side-boards')?'.side-boards ':el.closest?.('.hall-grid')?'.hall-grid ':el.closest?.('.hall-plaques')?'.hall-plaques ':el.closest?.('.hall-shortcut-heading')?'.hall-shortcut-heading ':'.chips ')+'[data-board="'+d.board+'"]';
+  if(d.board)return (el.closest?.('.side-boards')?'.side-boards ':'.chips ')+'[data-board="'+d.board+'"]';
   if(d.filter)return '[data-action="route-filter"][data-filter="'+d.filter+'"]';
   if(d.action==='route-mode')return '[data-action="route-mode"][data-key="'+d.key+'"]';
   return null;
@@ -576,26 +594,22 @@ function render() {
   if(!db)return;
   const focus=focusKey(document.activeElement);
   const previousBulk=$('.bulk-disclosure'),previousDisplay=$('.display-options'), previousProfile=$('.profile-mobile');
+  const applied=$('.applied-filters'),journeyConfig=$('.journey-config');if(typeof applied?.open==='boolean')appliedOpen=applied.open;if(typeof journeyConfig?.open==='boolean')journeyControlsOpen=journeyConfig.open;
   const summary=$('.route-summary'),more=$('.route-more');if(typeof summary?.open==='boolean')routeSummaryOpen=summary.open;if(typeof more?.open==='boolean')routeMoreOpen=more.open;
   if(typeof previousProfile?.open==='boolean')profileOpen=previousProfile.open;
   if(typeof previousBulk?.open==='boolean')bulkOpen=previousBulk.open;
   if(typeof previousDisplay?.open==='boolean')displayOpen=previousDisplay.open;
   if(view==='settings'&&$('.settings-panel[open]')?.dataset?.settings)settingsOpen=$('.settings-panel[open]').dataset.settings;
-  if(hallDispose){hallDispose();hallDispose=null;}
   refreshSide();
-  $('#page').innerHTML=({catalog:catalogPage==='hall'?hall:catalog,plan:route,access:accessPage,settings})[view]();
-  if(view==='catalog'&&catalogPage==='hall'&&window.EdenHall&&$('.hall-shell')){
-    const ix=hallIndex??Math.max(0,hallBoards.indexOf(recommendedBoard()));
-    hallDispose=window.EdenHall.init($('.hall-shell'),{initialIndex:ix,onMove:i=>{hallIndex=i}});
-  }
+  $('#page').innerHTML=({catalog,plan:route,access:accessPage,settings})[view]();
   if(focus) $(focus)?.focus?.({preventScroll:true});
-  if(view==='catalog'&&catalogPage==='missions'){const chip=$('.filters .chip.active'),parent=chip?.parentElement;if(parent&&parent.scrollWidth>parent.clientWidth)parent.scrollLeft=Math.max(0,chip.offsetLeft-parent.offsetLeft-(parent.clientWidth-chip.offsetWidth)/2);}
+  if(view==='catalog'){const chip=$('.filters .chip.active'),parent=chip?.parentElement;if(parent&&parent.scrollWidth>parent.clientWidth)parent.scrollLeft=Math.max(0,chip.offsetLeft-parent.offsetLeft-(parent.clientWidth-chip.offsetWidth)/2);}
 }
 function renderResults(resetLimit=true) {
-  if(view!=='catalog'||catalogPage!=='missions')return;
+  if(view!=='catalog')return;
   if(resetLimit){visibleLimit=48;for(const key of pages.keys())if(key.startsWith('board:'))pages.delete(key);}
   const qs=filtered();
-  $('#result-count').textContent=qs.length+' missões';
+  $('#result-count').textContent=missionCount(qs.length);
   $('#search-level-notice').innerHTML=searchLevelNotice(qs);
   const panel=$('#accept-panel');if(panel)panel.innerHTML=acceptPanel();
   if(resetLimit)maybeRevealMatchingBoard(qs);
@@ -606,10 +620,9 @@ function renderResults(resetLimit=true) {
   $('#advanced-count').textContent=activeAdvanced(getPrefs());updateFilterUI(qs);
   const clear=$('[data-action="clear-search"]');if(clear)clear.hidden=!getPrefs().query;
 }
-function switchView(v,keepCatalog=false) {
+function switchView(v) {
   if(!['catalog','plan','access','settings'].includes(v)||!db)return;
-  const changed=v!==view||(v==='catalog'&&!keepCatalog&&catalogPage!=='missions');
-  if(v==='catalog'&&!keepCatalog)catalogPage='missions';
+  const changed=v!==view;
   view=v;render();window.scrollTo(0,0);
   if(changed) $('#page').focus?.({preventScroll:true});
 }
@@ -649,16 +662,16 @@ async function copy(text,notice) {
 }
 function setProfile(k) {
   if(hasOwn(state.profiles,k)) {
-    state.active=k;pages.clear();openDetails.clear();openMissions.clear();openBoards.clear();openSteps.clear();hallIndex=null;persist();render();
+    state.active=k;pages.clear();openDetails.clear();openMissions.clear();openBoards.clear();openSteps.clear();persist();render();
   }
 }
 function changeLevel(value) {
   const n=Number(value);
   if(!Number.isInteger(n)||n<1||n>300){toast('Informe um nível inteiro entre 1 e 300.');render();return;}
-  profile().level=n;pages.clear();if(catalogPage==='hall')hallIndex=null;persist();render();
+  profile().level=n;pages.clear();persist();render();
 }
 function resetFilters() {
-  const old=getPrefs();state.prefs={...fresh().prefs,boardLimit:old.boardLimit,missionLimit:old.missionLimit,pageSize:old.pageSize,journeyMode:old.journeyMode,startMap:old.startMap,preferredElement:old.preferredElement};pages.clear();openBoards.clear();openMissions.clear();openFacets.clear();for(const k of Object.keys(facetSearches))delete facetSearches[k];visibleLimit=48;advancedOpen=false;persist();render();
+  const old=getPrefs();state.prefs={...fresh().prefs,boardLimit:old.boardLimit,missionLimit:old.missionLimit,pageSize:old.pageSize,journeyMode:old.journeyMode,startMap:old.startMap,preferredElement:old.preferredElement};pages.clear();openBoards.clear();openMissions.clear();openFacets.clear();appliedOpen=false;for(const k of Object.keys(facetSearches))delete facetSearches[k];visibleLimit=48;advancedOpen=false;persist();render();
 }
 function newProfile() {
   const d=$('#profile-dialog');
@@ -709,30 +722,27 @@ document.addEventListener('click',ev=>{
   const b=ev.target.closest?.('button');if(!b)return;
   if(b.dataset.view){switchView(b.dataset.view);return;}
   if(b.dataset.board){
-    openBoard(b.dataset.board);if(b.dataset.board!=='Todas')revealBoardContents('board-toggle-'+hallBoards.indexOf(b.dataset.board));return;
+    openBoard(b.dataset.board);if(b.dataset.board!=='Todas')revealBoardContents('board-toggle-'+missionBoards.indexOf(b.dataset.board));return;
   }
   const a=b.dataset.action,id=b.dataset.id,q=db?.quests.find(q=>q.id===id);
   switch(a){
-    case 'show-hall':catalogPage='hall';switchView('catalog',true);break;
-    case 'back-hall':case 'back-list':switchView('catalog');break;
-    case 'board-toggle':if(hallBoards.includes(b.dataset.key)){toggleItem(openBoards,b.dataset.key,getPrefs().boardLimit);renderResults(false);revealBoardContents(b.id);}break;
+    case 'board-toggle':if(missionBoards.includes(b.dataset.key)){toggleItem(openBoards,b.dataset.key,getPrefs().boardLimit);renderResults(false);revealBoardContents(b.id);}break;
     case 'mission-toggle':if(q){toggleItem(openMissions,q.id,getPrefs().missionLimit);render();keepHeaderInView(b.id);}break;
     case 'step-toggle':toggleItem(openSteps,b.dataset.key,getPrefs().missionLimit);render();keepHeaderInView(b.id);break;
-    case 'accept-board':if(hallBoards.includes(b.dataset.key))acceptBulk('board',b.dataset.key);break;
-    case 'accept-board-filtered':if(hallBoards.includes(b.dataset.key))acceptBulk('filtered',b.dataset.key);break;
+    case 'accept-board':if(missionBoards.includes(b.dataset.key))requestAcceptBulk('board',b.dataset.key);break;
+    case 'accept-board-filtered':if(missionBoards.includes(b.dataset.key))requestAcceptBulk('filtered',b.dataset.key);break;
     case 'remove-filter':removeFacet(b.dataset.key,b.dataset.value);break;
     case 'clear-facet':if(F.keys.includes(b.dataset.key)){getPrefs().facets[b.dataset.key]=[];persist();renderResults();}break;
     case 'show-filter-results':{const d=$('.filter-advanced');if(d)d.open=false;advancedOpen=false;$('#result-count')?.scrollIntoView?.({block:'start'});break;}
-    case 'hall-search':{const query=$('#hall-search').value.trim();state.prefs.query=query;state.prefs.exact='';openBoard('Todas',{query,keepQuery:true});$('#search').focus?.({preventScroll:true});break;}
     case 'copy':copy(b.dataset.value);break;
     case 'clear-filters':resetFilters();break;
     case 'clear-search':getPrefs().query='';$('#search').value='';persist();renderResults();$('#search').focus?.();break;
     case 'global-search':openBoard('Todas',{keepQuery:true});$('#search').focus?.({preventScroll:true});break;
     case 'page-prev':case 'page-next':{
       const key=b.dataset.key,delta=a==='page-next'?1:-1;
-      if(!key?.startsWith('board:')&&!key?.startsWith('route:'))break;
+      if(!key?.startsWith('board:')&&!key?.startsWith('route:')&&key!=='journey')break;
       pages.set(key,Math.max(0,(pages.get(key)||0)+delta));render();
-      const anchor=key.startsWith('board:')?$('#board-toggle-'+hallBoards.indexOf(key.slice(6))):$('#route-lane-'+key.slice(6));
+      const anchor=key==='journey'?$('#journey-title'):key.startsWith('board:')?$('#board-toggle-'+missionBoards.indexOf(key.slice(6))):$('#route-lane-'+key.slice(6));
       anchor?.scrollIntoView?.({block:'start'});anchor?.focus?.({preventScroll:true});break;
     }
     case 'show-more':visibleLimit+=48;renderResults(false);break;
@@ -744,7 +754,7 @@ document.addEventListener('click',ev=>{
       const d=b.closest('.quest').querySelector('.details');d.hidden=!openDetails.has(id);
       b.textContent=d.hidden?'Detalhes':'Fechar detalhes';b.setAttribute('aria-expanded',String(!d.hidden));break;
     }
-    case 'accept-bulk':acceptBulk(b.dataset.scope);break;
+    case 'accept-bulk':requestAcceptBulk(b.dataset.scope);break;
     case 'advance':if(q)advance(q);break;
     case 'remove':if(q&&confirm('Remover esta missão e seus objetivos da sua rota?')){delete profile().progress[q.id];persist();render();toast('Missão removida da rota.');}break;
     case 'new-profile':newProfile();break;
@@ -769,7 +779,7 @@ document.addEventListener('click',ev=>{
     case 'journey-open':{
       if(!q)break;
       if(planFilter!=='all'&&planFilter!==status(q))planFilter='all';
-      routeMode='checklist';const lane=status(q), members=db.quests.filter(x=>entry(x).selected&&status(x)===lane);pages.set('route:'+lane,Math.floor(members.findIndex(x=>x.id===q.id)/PAGE_SIZE));
+      routeMode='checklist';const lane=status(q), members=db.quests.filter(x=>entry(x).selected&&status(x)===lane);pages.set('route:'+lane,Math.floor(Math.max(0,members.findIndex(x=>x.id===q.id))/(pageSize()||Math.max(1,members.length))));
       expandItem(openMissions,q.id,getPrefs().missionLimit);render();
       const target=$('[data-quest="'+q.id+'"]');
       if(target){target.scrollIntoView?.({block:'start'});target.querySelector?.('[data-action="advance"]')?.focus?.({preventScroll:true});}
@@ -784,7 +794,8 @@ document.addEventListener('click',ev=>{
     case 'copy-backup':copy(JSON.stringify(state),'Backup JSON copiado. Guarde-o em um local seguro.');break;
     case 'import-backup':$('#backup-text').value='';$('#backup-error').hidden=true;$('#backup-dialog').showModal();break;
     case 'close-backup':$('#backup-dialog').close();break;
-    case 'access-unknown':state.prefs={...fresh().prefs,boardLimit:getPrefs().boardLimit,missionLimit:getPrefs().missionLimit,pageSize:getPrefs().pageSize,board:'Todas',facets:{...F.empty(),access:['unconfirmed']}};visibleLimit=48;catalogPage='missions';persist();switchView('catalog',true);break;
+    case 'clear-access-search':accessQuery='';$('#access-search').value='';updateAccessSearch();$('#access-search').focus?.();break;
+    case 'access-unknown':state.prefs={...fresh().prefs,boardLimit:getPrefs().boardLimit,missionLimit:getPrefs().missionLimit,pageSize:getPrefs().pageSize,board:'Todas',facets:{...F.empty(),access:['unconfirmed']}};visibleLimit=48;persist();switchView('catalog');break;
   }
 });
 document.addEventListener('change',ev=>{
@@ -798,7 +809,7 @@ document.addEventListener('change',ev=>{
   }
   if(['profile','mobile-profile','settings-profile'].includes(id))setProfile(t.value);
   else if(['character-level','mobile-level','settings-level'].includes(id))changeLevel(t.value);
-  else if(id==='page-size'){p.pageSize=t.value==='0'?0:12;pages.clear();persist();render();}
+  else if(id==='page-size'){p.pageSize=[0,6,12,24].includes(Number(t.value))?Number(t.value):12;pages.clear();persist();render();}
   else if(id==='board-limit'||id==='mission-limit')setDisclosureLimit(id==='board-limit'?'boardLimit':'missionLimit',t.value);
   else if(id==='board-filter')openBoard(t.value,{keepQuery:true});
   else if(id==='search')persist();
@@ -807,13 +818,12 @@ document.addEventListener('change',ev=>{
   else if(id==='min-base'||id==='min-job'){const raw=t.value.trim();p.facets[id==='min-base'?'minBase':'minJob']=/^\d{1,12}$/.test(raw)?String(Number(raw)):'';t.value=p.facets[id==='min-base'?'minBase':'minJob'];persist();renderResults();}
   else if(['journey-mode','journey-start','journey-element'].includes(id)){
     const key={'journey-mode':'journeyMode','journey-start':'startMap','journey-element':'preferredElement'}[id];
-    p[key]=t.value;openSteps.clear();persist();render();
+    p[key]=t.value;pages.delete('journey');openSteps.clear();persist();render();
   }
   else if(id==='sort'){if(t.value==='proximity'&&!p.facets.nearMap){toast('Escolha um mapa de referência para ordenar por proximidade.');t.value=p.sort;return;}p.sort=t.value;persist();renderResults();}
 });
-document.addEventListener('keydown',ev=>{if(ev.target.id==='hall-search'&&ev.key==='Enter'){ev.preventDefault();$('[data-action="hall-search"]')?.click();}});
-document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='search'){getPrefs().query=t.value;renderResults();}else if(t.dataset.facetSearch){const key=t.dataset.facetSearch;facetSearches[key]=t.value;const term=F.normalize(t.value);t.closest('.facet-picker')?.querySelectorAll('[data-choice-search]').forEach(node=>node.hidden=!node.dataset.choiceSearch.includes(term));}});
-document.addEventListener('toggle',ev=>{if(ev.target.isConnected===false)return;if(ev.target.classList?.contains('facet-picker')){const key=ev.target.dataset.facet;if(ev.target.open)openFacets.add(key);else openFacets.delete(key);}else if(ev.target.classList?.contains('filter-advanced'))advancedOpen=ev.target.open;else if(ev.target.classList?.contains('display-options'))displayOpen=ev.target.open;else if(ev.target.classList?.contains('bulk-disclosure'))bulkOpen=ev.target.open;else if(ev.target.classList?.contains('profile-mobile'))profileOpen=ev.target.open;else if(ev.target.dataset?.settings){const key=ev.target.dataset.settings;if(ev.target.open){settingsOpen=key;$$('.settings-panel[open]').filter(d=>d!==ev.target).forEach(d=>d.open=false);}else if(settingsOpen===key)settingsOpen='';}},true);
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='search'){getPrefs().query=t.value;renderResults();}else if(t.id==='access-search'){accessQuery=t.value;updateAccessSearch();}else if(t.dataset.facetSearch){const key=t.dataset.facetSearch;facetSearches[key]=t.value;const term=F.normalize(t.value);t.closest('.facet-picker')?.querySelectorAll('[data-choice-search]').forEach(node=>node.hidden=!node.dataset.choiceSearch.includes(term));}});
+document.addEventListener('toggle',ev=>{if(ev.target.isConnected===false)return;if(ev.target.classList?.contains('facet-picker')){const key=ev.target.dataset.facet;if(ev.target.open)openFacets.add(key);else openFacets.delete(key);}else if(ev.target.classList?.contains('filter-advanced'))advancedOpen=ev.target.open;else if(ev.target.classList?.contains('display-options'))displayOpen=ev.target.open;else if(ev.target.classList?.contains('bulk-disclosure'))bulkOpen=ev.target.open;else if(ev.target.classList?.contains('profile-mobile'))profileOpen=ev.target.open;else if(ev.target.classList?.contains('applied-filters'))appliedOpen=ev.target.open;else if(ev.target.classList?.contains('journey-config'))journeyControlsOpen=ev.target.open;else if(ev.target.dataset?.accessKey){const key=ev.target.dataset.accessKey;if(ev.target.open){accessOpen=key;$$('.access-card[open]').filter(d=>d!==ev.target).forEach(d=>d.open=false);}else if(accessOpen===key)accessOpen='';}else if(ev.target.dataset?.settings){const key=ev.target.dataset.settings;if(ev.target.open){settingsOpen=key;$$('.settings-panel[open]').filter(d=>d!==ev.target).forEach(d=>d.open=false);}else if(settingsOpen===key)settingsOpen='';}},true);
 $('#clear-route-dialog').addEventListener('cancel',()=>{clearRouteProfile=null;});
 $('#new-profile').addEventListener('click',newProfile);
 $('#sync').addEventListener('click',sync);

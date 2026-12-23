@@ -140,6 +140,7 @@ async function desktop(browser){
   assert.deepEqual(linkIds.sort(),pending.slice().sort());
   const start=data.quests.find(q=>pending.includes(q.id)&&q.maps.length===1)?.maps[0];
   assert.ok(start);
+  await page.locator('.journey-config > summary').click();
   await page.locator('#journey-mode').selectOption('proximity');
   await page.locator('#journey-start').selectOption(start);
   assert.ok((await page.locator('.journey-step').first().locator('[data-action="copy"]').evaluateAll(nodes=>nodes.map(n=>n.dataset.value))).includes('/navi '+start));
@@ -209,14 +210,17 @@ async function mobile(browser){
   await page.waitForSelector('.journey-step');
   await noOverflow(page,'360px journey');
   assert.equal(await page.locator('.journey-quests [data-action="journey-open"]').count(),1);
+  await page.locator('.journey-config > summary').tap();
   await page.locator('#journey-mode').selectOption('xp');
   await openStep(page);
   await page.locator('.journey-quests [data-action="journey-open"]').tap();
   assert.equal(await card(page,filteredQuest.id).locator('[data-action="advance"]').evaluate(node=>document.activeElement===node),true);
   // A checked objective removes the completed mission from the hunting journey.
   for(let i=0;i<filteredQuest.objectives.length;i++)await card(page,filteredQuest.id).locator('[data-action="objective"]').nth(i).check();
+  await page.locator('[data-action="route-mode"][data-key="journey"]').tap();
   assert.equal(await page.locator('.journey-step').count(),0);
   assert.match(await page.locator('.journey-panel').textContent(),/entreg/i);
+  await page.locator('[data-action="route-mode"][data-key="checklist"]').tap();
   await card(page,filteredQuest.id).locator('[data-action="advance"]').tap();
   assert.equal((await progress(page))[filteredQuest.id].delivered,true);
   await noOverflow(page,'360px complete journey');
@@ -244,12 +248,15 @@ async function facets(browser){
   await choose('monsters','magmaring','magmaring');
   await choose('maps','ve_fild03','ve_fild03');
   await choose('nearMap','ve_fild03','ve_fild03');
+  await page.locator('[data-facet="nearMap"] > summary').tap();
   await page.locator('#near-hops').selectOption('0');
+  await page.locator('[data-facet="nearMap"] > summary').tap();
   await choose('statuses','available');
   await choose('kinds','plate');
+  await page.locator('[data-facet="xp"] > summary').tap();
   await page.locator('#min-base').fill('150000');
   await page.locator('#min-base').press('Tab');
-  assert.equal(await page.locator('#result-count').textContent(),'1 missões');
+  assert.equal(await page.locator('#result-count').textContent(),'1 missão');
   assert.equal(await card(page,filteredQuest.id).count(),1);
   assert.equal(await page.locator('.active-filter-chip').count(),9);
   assert.equal(await page.locator('#sort').inputValue(),'proximity');
@@ -260,13 +267,15 @@ async function facets(browser){
     await page.screenshot({path:path.join(process.env.QUALITY_ARTIFACTS,'mobile-filtros-combinados.png')});
   }
   await page.locator('#facet-result-button').tap();
+  assert.equal(await page.locator('.applied-filters').evaluate(e=>e.open),false);
+  await page.locator('.applied-filters > summary').tap();
   await page.locator('[data-action="remove-filter"][data-key="levels"][data-value="110"]').tap();
   const saved=(await state(page)).prefs.facets;
   assert.deepEqual(saved.levels,['100']);
   assert.deepEqual(saved.elements,['Fogo']);
   assert.deepEqual(saved.maps,['ve_fild03']);
   await page.reload();await page.waitForSelector('[data-quest]');
-  assert.equal(await page.locator('#result-count').textContent(),'1 missões');
+  assert.equal(await page.locator('#result-count').textContent(),'1 missão');
   assert.deepEqual((await state(page)).prefs.facets,saved);
   await page.locator('[data-action="accept-board-filtered"][data-key="100–110"]').tap();
   assert.deepEqual(await selectedIds(page),[filteredQuest.id]);

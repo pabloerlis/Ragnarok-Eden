@@ -310,68 +310,6 @@ dialog label{font-size:13px;font-weight:600}
   .heading:has(+.profile-mobile) p{font-size:13px}
 }
 
-/* Playable, original guild hall — all scenery is rendered locally in WebGL. */
-.hall-heading{align-items:flex-start}
-.hall-shell{border:1px solid #5b513c;border-radius:15px;overflow:hidden;background:#18201b;margin-bottom:15px;box-shadow:0 12px 36px #0005}
-.hall-viewport{position:relative;height:clamp(340px,55vh,525px);overflow:hidden;isolation:isolate;background:#172019;touch-action:pan-y;cursor:grab}
-.hall-viewport.dragging{cursor:grabbing}
-.hall-viewport:focus-visible{outline:2px solid var(--gold-2);outline-offset:-4px}
-.hall-viewport canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-.hall-viewport::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 75px 8px #0c120e66}
-.hall-plaques{position:absolute;inset:0;pointer-events:none;z-index:1}
-.hall-plaque{position:absolute;transform:translate(-50%,-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:0;padding:3px 4px;pointer-events:auto;color:#ffe9bd;background:transparent!important;border:1px solid transparent!important;border-radius:6px;text-align:center;white-space:nowrap;cursor:pointer;text-shadow:0 2px 4px #1b100a;font-family:Georgia,"Times New Roman",serif;line-height:1.05;user-select:none;-webkit-user-select:none}
-.hall-plaque:focus-visible,.hall-plaque:hover{outline:2px solid #ffe1a0;outline-offset:-1px;background:#24170f38!important}
-.hall-plaque .plaque-caption{font:700 var(--plaque-small,13px)/1.15 system-ui,sans-serif;letter-spacing:.09em;color:#ffe4af}
-.hall-plaque strong{font-size:var(--plaque-title,28px);font-weight:700;letter-spacing:-.03em}
-.hall-plaque .plaque-count{font:600 var(--plaque-small,13px)/1.2 system-ui,sans-serif;color:#ffe4af;margin-top:4px}
-.hall-scene-label{position:absolute;z-index:2;top:12px;left:12px;display:flex;align-items:center;gap:8px;border:1px solid #7e806260;background:#121b14d9;border-radius:7px;padding:7px 10px;color:#f0e4c8;font-size:12px;font-weight:650;pointer-events:none}
-.scene-dot{width:7px;height:7px;border-radius:50%;background:#9cddaa;box-shadow:0 0 8px #73d88f}
-.hall-controls{display:grid;grid-template-columns:56px minmax(0,1fr) 56px;align-items:center;gap:12px;padding:11px;background:linear-gradient(90deg,#30291e,#222c23 50%,#30291e);border-top:1px solid #756044}
-.hall-move{height:51px;min-height:51px;display:grid;place-items:center;padding:0;background:#51402b;border-color:#b08c52;color:#ffdf9e;font-size:36px;font-weight:500;line-height:1}
-.hall-move:hover:not(:disabled){background:#685035;border-color:#e8ba71}
-.hall-move:disabled{opacity:.35}
-.hall-location{min-width:0;text-align:center}
-.hall-location strong{display:block;color:var(--gold-2);font-size:15px;line-height:1.25;overflow-wrap:anywhere}
-.hall-location small{display:block;margin-top:4px;font-size:12px;color:var(--muted)}
-.hall-fallback{padding:16px;color:var(--muted)}
-.hall-search{display:flex;gap:8px;margin-bottom:24px}
-.hall-search input{flex:1;min-width:0}
-.hall-search button{flex:none}
-.hall-shortcut-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.hall-shortcut-heading h2{font-size:18px}
-.hall-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
-.hall-shortcut{min-width:0;min-height:64px;display:flex;justify-content:space-between;align-items:center;text-align:left;gap:6px;padding:10px 12px;background:var(--surface);border:1px solid var(--line)}
-.hall-shortcut>span:first-child{min-width:0}
-.hall-shortcut strong{display:block;line-height:1.25;font-size:14px;overflow-wrap:anywhere}
-.hall-shortcut small{display:block;font-weight:400;font-size:12px;margin-top:4px}
-.hall-shortcut.recommended{border-color:#b18d52;background:linear-gradient(125deg,#3c3424,#222c23)}
-.hall-recommended{font-size:11px;white-space:nowrap;color:var(--gold-2)}
-.hall-chevron{font-size:23px;font-weight:400;color:var(--gold)}
-.board-top{margin-bottom:9px}
-.back-hall{display:inline-flex;align-items:center;gap:7px;padding:4px 9px 4px 0;background:transparent;color:var(--gold-2);border-color:transparent;font-size:22px;min-height:44px}
-.back-hall span{font-size:14px}
-.back-hall:hover:not(:disabled){border-color:transparent;text-decoration:underline}
-@media(max-width:1100px){.hall-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:800px){
-  .hall-heading{margin-bottom:10px}
-  .hall-heading h1{font-size:29px}
-  .hall-heading p{font-size:13px;line-height:1.35}
-  .hall-viewport{height:clamp(310px,47vh,435px)}
-  .hall-controls{grid-template-columns:49px minmax(0,1fr) 49px;gap:7px;padding:8px}
-  .hall-move{font-size:33px;min-height:46px;height:46px}
-  .hall-location strong{font-size:13px}.hall-location small{font-size:11px;line-height:1.15}
-  .hall-search{margin-bottom:17px}
-  .hall-search input{font-size:14px}
-  .hall-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
-  .hall-shortcut{padding:8px 9px;min-height:64px}
-  .hall-shortcut strong{font-size:13px}
-  .hall-recommended{font-size:10px}
-  .hall-shortcut-heading h2{font-size:17px}
-  .back-hall{min-height:40px}.board-top{margin-bottom:3px}
-  .board-heading{margin-bottom:8px}
-}
-@media(max-width:350px){.hall-recommended{white-space:normal;text-align:right}.hall-shortcut{padding-inline:7px}.hall-location small{font-size:10px}}
-
 /* EDEN — Atlas visual. Original visual system: brass, dark slate and parchment.
    All effects are local CSS, with no third-party fonts, textures or requests. */
 :root{
@@ -536,48 +474,6 @@ h2{letter-spacing:-.025em}
 #toast{background:#29424a;border-color:#9baea1;color:#f2f6ef}
 dialog{background:linear-gradient(145deg,#283d45,#192a32);border-color:#7e9190;box-shadow:0 15px 70px #0009}
 
-/* The original interactive WebGL hall retains its actual camera and hit targets.
-   These styles add a physical brass frame without covering plaque controls. */
-.hall-heading{margin-bottom:17px}
-.hall-shell{
-  position:relative;border:1px solid #bd985a;border-radius:12px;
-  background:#151e1c;margin-bottom:17px;box-shadow:0 10px 30px #040a0d8a,0 0 0 3px #53473364;
-}
-.hall-viewport{
-  height:clamp(340px,52vh,490px);
-  background:#152126;
-}
-.hall-viewport::after{
-  box-shadow:inset 0 0 90px 10px #0a141d70,inset 0 0 0 2px #b9925266;
-}
-.hall-scene-label{background:#0d1c23db;color:#f6e5bc;border-color:#b898616f;border-radius:8px}
-.scene-dot{background:var(--green)}
-.hall-plaque:focus-visible,.hall-plaque:hover{outline-color:#fff3bf}
-.hall-plaque strong{font-family:var(--title-font)}
-.hall-controls{
-  background:linear-gradient(90deg,#322d27,#1c2e35 28%,#1c2e35 72%,#322d27);
-  border-color:#876b42;gap:13px;padding:11px;
-}
-.hall-move{background:linear-gradient(145deg,#63513a,#342d25);border-color:#b69a68;color:#ffebc2;border-radius:8px;box-shadow:0 3px 10px #070c1085}
-.hall-move:hover:not(:disabled){background:#725a3e;border-color:#ffe0a4}
-.hall-location strong{color:#ffe8bd;letter-spacing:.025em}
-.hall-search{gap:9px;margin-bottom:22px}
-.hall-search input{border-color:#627780;background:#14252d}
-.hall-shortcut-heading h2{font-family:var(--title-font);font-size:21px;color:#f5e4c5}
-.hall-grid{gap:10px}
-.hall-shortcut{
-  position:relative;background:linear-gradient(150deg,#263940,#192a31);border:1px solid #4a6269;
-  border-radius:9px;min-height:76px;padding:13px 14px;box-shadow:0 4px 12px #090f1547;
-}
-.hall-shortcut:hover:not(:disabled){background:linear-gradient(150deg,#374f58,#25353b);border-color:#ab915e}
-.hall-shortcut strong{color:#f7e7c7;font-family:var(--title-font);font-size:17px}
-.hall-shortcut small{color:#c5d1d1}
-.hall-shortcut.recommended{border-color:#e8c07b;background:linear-gradient(145deg,#58462d,#22383e 78%)}
-.hall-recommended{color:#ffe3ad;font-weight:700;text-align:right}
-.hall-chevron{color:#d4b57a}
-.board-top{margin-bottom:4px}
-.board-heading{margin-bottom:16px}
-
 /* Bulk-accept controls: installed quests are not actually accepted in the game.
    Visually distinct from filters and existing quest status controls. */
 .accept-panel{
@@ -641,7 +537,7 @@ dialog{background:linear-gradient(145deg,#283d45,#192a32);border-color:#7e9190;b
   .mobile-brand small{color:#c5d1d0}
   .page{padding-top:17px}
   .heading{margin-bottom:13px;padding-bottom:9px}
-  h1,.hall-heading h1{font-size:31px}
+  h1{font-size:31px}
   .heading p{font-size:13px}
   .profile-mobile{margin-bottom:12px}
   .profile-mobile-fields{gap:8px}
@@ -657,15 +553,6 @@ dialog{background:linear-gradient(145deg,#283d45,#192a32);border-color:#7e9190;b
   .quest-heading h3{font-size:20px}
   .rewards{gap:11px}
   .quest .actions button{font-size:13px}
-  .hall-viewport{height:clamp(310px,48vh,420px)}
-  .hall-shell{margin-bottom:14px}
-  .hall-controls{gap:8px;padding:8px}
-  .hall-move{min-height:47px;height:47px}
-  .hall-grid{gap:8px}
-  .hall-shortcut{padding:10px;min-height:69px}
-  .hall-shortcut strong{font-size:15px}
-  .hall-shortcut small{font-size:11px}
-  .hall-shortcut-heading h2{font-size:20px}
   .board-heading{margin-bottom:12px}
   .bottom-nav{background:#17272ff7;border-color:#556e73;box-shadow:0 -5px 24px #070e1458;backdrop-filter:blur(12px)}
   .bottom-nav button{min-height:56px;color:#c3d2d2;min-width:0}
@@ -688,8 +575,6 @@ dialog{background:linear-gradient(145deg,#283d45,#192a32);border-color:#7e9190;b
   .page{padding-inline:9px}
   .topbar{padding-inline:9px}
   .mobile-brand strong{font-size:16px}
-  .hall-shortcut{padding:8px}
-  .hall-shortcut strong{font-size:14px}
   .accept-actions button{flex-basis:100%}
   .accept-actions button.link-button{flex-basis:100%}
   .quest .actions button{font-size:12px}
@@ -760,14 +645,12 @@ dialog{background:linear-gradient(145deg,#283d45,#192a32);border-color:#7e9190;b
   .journey-summary strong{font-size:17px;white-space:nowrap}
   .accept-summary{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px}
   .accept-summary .link-button{margin:0;white-space:nowrap;font-size:12px}
-  .hall-viewport{height:clamp(282px,40vh,355px)}
 }
 
 /* v1.4: compact, two-level mission board and independent disclosure controls. */
 .compact-heading{align-items:center;margin-bottom:14px;gap:12px}
 .compact-heading h1{font-size:clamp(26px,3.1vw,38px)}
 .compact-heading p{margin-top:3px}
-.hall-mode-button{min-width:92px;min-height:42px;white-space:nowrap;font-size:12px}
 .compact-filters{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:10px;padding:12px 14px;margin-bottom:10px}
 .compact-filters>.search{grid-column:1/-1}
 .compact-filters .primary-filters{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;align-items:end}
@@ -906,7 +789,6 @@ dialog{background:linear-gradient(145deg,#283d45,#192a32);border-color:#7e9190;b
   .compact-heading{padding-bottom:7px;margin-bottom:8px;min-height:42px}
   .compact-heading h1{font-size:25px}
   .compact-heading p{margin-top:2px}
-  .compact-heading .hall-mode-button{min-height:37px;min-width:84px;padding:7px 9px}
   .compact-heading+.profile-mobile{padding:7px 9px;margin-bottom:8px}
   .compact-heading+.profile-mobile .profile-mobile-fields{gap:6px}
   .compact-heading+.profile-mobile .profile-mobile-fields select,.compact-heading+.profile-mobile .profile-mobile-fields input{min-height:39px;height:39px}
@@ -1030,7 +912,7 @@ button.clear-route-confirm:hover:not(:disabled){background:#b34b4b;border-color:
   --shadow:none;--r:10px;--side:224px;--title-font:system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 body{background:var(--bg);background-attachment:scroll}
-h1,.hall-heading h1{font-family:var(--title-font);font-size:clamp(25px,3vw,32px);font-weight:720;letter-spacing:-.045em;color:var(--text)}
+h1{font-family:var(--title-font);font-size:clamp(25px,3vw,32px);font-weight:720;letter-spacing:-.045em;color:var(--text)}
 h2,h3{font-family:var(--title-font);color:var(--text)}
 .heading,.compact-heading{padding:0;margin:0 0 14px;align-items:center}
 .heading::after,.quest::before,.brand-mark::after{display:none}
@@ -1148,11 +1030,6 @@ input,select,textarea,.field.search input{background:var(--surface-inset);border
 .access-card>summary{flex-wrap:wrap}
 .access-card>summary>span{flex:1 1 50%;min-width:0}
 .access-card>summary>small{font-size:11px;color:var(--muted);font-weight:500}
-.hall-shortcut{background:var(--surface);border-color:var(--line);box-shadow:none}
-.hall-shortcut strong{color:var(--text);font-family:var(--title-font)}
-.hall-shortcut.recommended{border-color:#50796b}
-.hall-recommended{color:var(--gold-2);background:#273c36}
-.hall-shell{box-shadow:none}
 dialog{background:var(--surface);border-color:var(--line);color:var(--text)}
 @media(max-width:800px){
   :root{--side:0; font-size:14px}
@@ -1160,7 +1037,7 @@ dialog{background:var(--surface);border-color:var(--line);color:var(--text)}
   .mobile-brand small{font-size:10px}
   .page{padding:14px 12px calc(76px + env(safe-area-inset-bottom))}
   .heading,.compact-heading{margin-bottom:10px}
-  .compact-heading h1,h1,.hall-heading h1{font-size:25px}
+  .compact-heading h1,h1{font-size:25px}
   .profile-mobile:not([open]) .profile-mobile-fields{display:none}
   .compact-filters{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
   .compact-filters>.filter-advanced{grid-column:2}
@@ -1198,3 +1075,55 @@ dialog{background:var(--surface);border-color:var(--line);color:var(--text)}
 .route-tools .chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;overflow:visible;scroll-snap-type:none}
 .route-tools .chip{white-space:normal;min-width:0;padding:7px 8px;line-height:1.25}
 @media(max-width:800px){.route-tools .chips{grid-template-columns:repeat(2,minmax(0,1fr));padding:0}}
+
+/* Minimal navigation: tools remain available without expanding the entire screen. */
+.compact-heading{margin-bottom:8px}
+.facet-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+.filter-advanced .facet-picker>summary{min-height:46px;padding:7px 9px}
+.filter-advanced .facet-picker>summary .facet-summary-value{font-size:11px;line-height:1.25}
+.facet-hint{color:var(--muted);font-size:12px;line-height:1.45}
+.facet-choice{min-height:44px;font-size:13px}
+.facet-footer{position:sticky;bottom:calc(64px + env(safe-area-inset-bottom));z-index:2;background:var(--surface);padding:8px 0 0;border-top:1px solid var(--line)}
+.facet-footer button{min-height:44px}
+.applied-filters{flex:1;min-width:0;border:1px solid var(--line);border-radius:7px;background:var(--surface)}
+.applied-filters>summary{display:flex;align-items:center;gap:6px;cursor:pointer;list-style:none;min-height:40px;padding:8px 10px;font-size:12px;font-weight:650;color:var(--gold-2)}
+.applied-filters>summary::-webkit-details-marker{display:none}
+.applied-filters>summary::after{content:'+';margin-left:auto;font-size:18px}
+.applied-filters[open]>summary::after{content:'−'}
+.applied-filter-list{display:flex;flex-wrap:wrap;gap:6px;padding:8px;border-top:1px solid var(--line)}
+.active-filter-rail{max-height:none;overflow:visible;align-items:flex-start}
+.active-filter-chip{min-height:38px}
+.active-filter-rail>.link-button{min-height:40px}
+.board-toggle:not(:has(.board-level-warning)){min-height:68px}
+.board-toggle .board-recommended{color:var(--gold-2)}
+.board-accordion.recommended-board{border-color:#678e80}
+.board-preview small{font-size:12px;line-height:1.32}
+.board-preview>strong{letter-spacing:-.025em}
+.journey-config{margin:0 0 10px}
+.journey-config>summary{min-height:44px;flex-wrap:wrap;gap:5px 10px}
+.journey-config>summary small{color:var(--muted);font-size:11px;font-weight:500}
+.journey-config .journey-controls{padding:10px;margin:0;border-top:1px solid var(--line)}
+.journey-summary>div{padding:8px 10px}
+.journey-panel .pager{margin-block:8px}
+.journey-panel .journey-head p{display:none}
+.journey-panel .journey-head h2{font-size:17px}
+.journey-panel .journey-actions button{min-height:44px}
+.route-tools .chip{min-height:44px}
+.pager{margin:8px 0 6px;gap:6px}
+.pager small{font-size:11px}
+#journey-title,.lane-title,.page .access-title{scroll-margin-top:80px}
+button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--gold-2);outline-offset:2px}
+.access-search{margin-bottom:10px}
+.access-search input{min-height:44px;background:var(--surface)}
+.access-notice{margin-bottom:10px}
+.access-notice .access-content{padding:10px}
+.access-count{color:var(--muted);font-size:13px;margin:8px 0}
+@media(max-width:800px){
+  .board-list{gap:7px}
+  .board-toggle:not(:has(.board-level-warning)){min-height:67px}
+  .board-preview small{font-size:11px}
+  .facet-panel{padding:9px!important}
+  .facet-footer{bottom:calc(66px + env(safe-area-inset-bottom))}
+  .journey-config>summary small{max-width:45%;text-align:right}
+}
+@media(min-width:801px){.facet-footer{bottom:0}.facet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
