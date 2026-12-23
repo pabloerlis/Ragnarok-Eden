@@ -70,7 +70,7 @@ function restore() {
   } catch { restoreWarning=true; return fresh(); }
 }
 let state=restore(), view='catalog', db=null, planFilter='all', openDetails=new Set();
-let timer, syncing=false, advancedOpen=false, visibleLimit=48;
+let timer, syncing=false, advancedOpen=false, visibleLimit=48, clearRouteProfile=null;
 let catalogPage='missions', hallIndex=null, hallDispose=null;
 const openBoards=new Set(), openMissions=new Set(), openSteps=new Set();
 let bulkOpen=false, displayOpen=false;
@@ -491,14 +491,18 @@ function journeyPanel(working,ready) {
         '<ul class="journey-quests">'+step.quests.map(q=>'<li><button class="link-button" data-action="journey-open" data-id="'+esc(q.id)+'">'+esc(q.name)+'</button><small>'+q.objectives.filter((_,idx)=>!entry(q).checks.includes(idx)).map(o=>(o.count==null?'':number(o.count)+' × ')+esc(o.target)).join(' · ')+'</small></li>').join('')+'</ul></div></div></li>';
     }).join('')+'</ol></section>';
 }
+function clearRouteButton() {
+  return '<button type="button" class="secondary clear-route-button" data-action="clear-route" '+(!Object.keys(profile().progress).length?'disabled':'')+'>Limpar toda a rota</button>';
+}
 function route() {
   const selected=db.quests.filter(q=>entry(q).selected),
     working=selected.filter(q=>status(q)==='working'), ready=selected.filter(q=>status(q)==='ready'), done=selected.filter(q=>status(q)==='delivered');
   const lanes=[['working','Em andamento',working],['ready','Prontas para entregar',ready],['delivered','Entregues',done]];
   const shown=lanes.filter(([k])=>planFilter==='all'||planFilter===k);
-  return '<div class="heading"><div><h1>Minha rota</h1><p>Planeje a jornada e acompanhe objetivos, prontas e entregas.</p></div></div>'+mobileProfile()+metrics()+
+  return '<div class="heading"><div><h1>Minha rota</h1><p>Planeje a jornada e acompanhe objetivos, prontas e entregas.</p></div></div>'+mobileProfile()+
+    '<div class="route-top-actions">'+clearRouteButton()+'</div>'+metrics()+
     (selected.length?'<div class="route-display">'+displayOptions()+'</div>'+journeyPanel(working,ready)+'<div class="route-tools" id="route-checklist"><div class="chips" role="group" aria-label="Estados da rota">'+[['all','Todas',selected],...lanes].map(([k,l,qs])=>'<button class="chip '+(k===planFilter?'active':'')+'" data-action="route-filter" data-filter="'+k+'" aria-pressed="'+(k===planFilter)+'">'+l+' <span>'+qs.length+'</span></button>').join('')+'</div>'+
-    '<div class="route-actions"><button class="secondary" data-action="reset-progress">Reiniciar ciclo</button></div></div>'+
+    '<div class="route-actions"><button class="secondary" data-action="reset-progress">Reiniciar objetivos (manter missões)</button></div></div>'+
     '<div class="kanban compact-kanban '+(planFilter!=='all'?'single-lane':'')+'">'+shown.map(([key,title,qs])=>'<section class="lane" aria-label="'+esc(title)+'"><h2 class="lane-title">'+title+' <span>'+qs.length+'</span></h2>'+(qs.length?'<div class="lane-cards">'+qs.map(card).join('')+'</div>':'<div class="empty lane-empty">Nenhuma missão neste estado.</div>')+'</section>').join('')+'</div>'
     :'<div class="empty"><h2>Monte sua rota</h2><p>Adicione uma missão no catálogo ou marque um objetivo para começar.</p><button class="primary" data-view="catalog">Explorar missões</button></div>');
 }
@@ -519,7 +523,7 @@ function accessPage() {
 }
 function settings() {
   return '<div class="heading"><div><h1>Configurações</h1><p>Gerencie personagens, backups e atualizações.</p></div></div><div class="settings-grid">'+
-    '<section class="panel"><h2>Personagens</h2><label>Personagem ativo<select id="settings-profile">'+listOfProfiles()+'</select></label><label>Nível base<input id="settings-level" type="number" inputmode="numeric" min="1" max="300" value="'+profile().level+'"></label><button data-action="new-profile" class="primary">Criar outro personagem</button><button data-action="rename-profile" class="secondary">Renomear personagem</button><button data-action="reset-progress" class="secondary danger">Reiniciar ciclo deste personagem</button><button data-action="delete-profile" class="secondary danger" '+(Object.keys(state.profiles).length<2?'disabled':'')+'>Excluir personagem ativo</button></section>'+
+    '<section class="panel"><h2>Personagens</h2><label>Personagem ativo<select id="settings-profile">'+listOfProfiles()+'</select></label><label>Nível base<input id="settings-level" type="number" inputmode="numeric" min="1" max="300" value="'+profile().level+'"></label><button data-action="new-profile" class="primary">Criar outro personagem</button><button data-action="rename-profile" class="secondary">Renomear personagem</button><button data-action="reset-progress" class="secondary danger">Reiniciar objetivos (manter missões)</button>'+clearRouteButton()+'<button data-action="delete-profile" class="secondary danger" '+(Object.keys(state.profiles).length<2?'disabled':'')+'>Excluir personagem ativo</button></section>'+
     '<section class="panel"><h2>Interface</h2>'+disclosureControls()+'</section>'+
     '<section class="panel"><h2>Atualizações</h2><p><strong>Catálogo v'+esc(db.version)+'</strong> · '+esc(db.updated)+'</p><p>'+db.quests.length+' missões cadastradas. '+(window.EdenHost?'O APK atualiza a interface e os dados do GitHub, sem reinstalar.':'Atualize a página para obter o catálogo mais recente hospedado neste endereço.')+'</p><button class="primary" data-action="sync" '+(syncing?'disabled':'')+'>'+(syncing?'Verificando…':'Verificar atualização')+'</button><p id="sync-status" role="status"></p>'+externalLink('https://github.com/pabloerlis/Ragnarok-Eden','Repositório do projeto')+'</section>'+
     '<section class="panel"><h2>Backup do progresso</h2><p>Seu progresso fica neste dispositivo por personagem, separado do catálogo. Copie o backup antes de desinstalar ou limpar os dados do aplicativo.</p><button data-action="copy-backup">Copiar backup JSON</button><button data-action="import-backup">Importar backup JSON</button></section>'+
@@ -654,6 +658,25 @@ function advance(q) {
     else e.delivered=false;
   });
 }
+function requestClearRoute() {
+  const records=Object.values(profile().progress);
+  if(!records.length)return;
+  const count=records.filter(e=>e.selected).length, dialog=$('#clear-route-dialog');
+  clearRouteProfile=state.active;
+  $('#clear-route-summary').textContent='Personagem: '+profile().name+' · '+count+' '+(count===1?'missão na rota':'missões na rota')+'.';
+  if(!dialog.open)dialog.showModal();
+}
+function clearRoute() {
+  const active=profile(), previous=active.progress;
+  if(!Object.keys(previous).length)return false;
+  active.progress=Object.create(null);
+  // If storage fails, retain the original progress instead of showing a false reset.
+  if(!persist()){active.progress=previous;render();return false;}
+  planFilter='all';openMissions.clear();openSteps.clear();openDetails.clear();
+  render();window.scrollTo(0,0);
+  toast('Rota limpa. Adicione novas missões para começar de novo.');
+  return true;
+}
 function resetProgress() {
   if(!confirm('Reiniciar os objetivos e as entregas do personagem ativo? As missões continuarão na rota.'))return;
   for(const e of Object.values(profile().progress)){e.checks=[];e.delivered=false;}
@@ -701,6 +724,14 @@ document.addEventListener('click',ev=>{
     case 'new-profile':newProfile();break;
     case 'close-dialog':$('#profile-dialog').close();break;
     case 'sync':sync();break;
+    case 'clear-route':requestClearRoute();break;
+    case 'cancel-clear-route':$('#clear-route-dialog').close();clearRouteProfile=null;break;
+    case 'confirm-clear-route':{
+      const d=$('#clear-route-dialog'), allowed=d.open&&clearRouteProfile===state.active;
+      if(d.open)d.close();clearRouteProfile=null;
+      if(allowed)clearRoute();
+      break;
+    }
     case 'reset-progress':resetProgress();break;
     case 'delete-profile':deleteProfile();break;
     case 'rename-profile':{
@@ -755,6 +786,7 @@ document.addEventListener('change',ev=>{
 document.addEventListener('keydown',ev=>{if(ev.target.id==='hall-search'&&ev.key==='Enter'){ev.preventDefault();$('[data-action="hall-search"]')?.click();}});
 document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='search'){getPrefs().query=t.value;renderResults();}else if(t.dataset.facetSearch){const key=t.dataset.facetSearch;facetSearches[key]=t.value;const term=F.normalize(t.value);t.closest('.facet-picker')?.querySelectorAll('[data-choice-search]').forEach(node=>node.hidden=!node.dataset.choiceSearch.includes(term));}});
 document.addEventListener('toggle',ev=>{if(ev.target.isConnected===false)return;if(ev.target.classList?.contains('facet-picker')){const key=ev.target.dataset.facet;if(ev.target.open)openFacets.add(key);else openFacets.delete(key);}else if(ev.target.classList?.contains('filter-advanced'))advancedOpen=ev.target.open;else if(ev.target.classList?.contains('display-options'))displayOpen=ev.target.open;else if(ev.target.classList?.contains('bulk-disclosure'))bulkOpen=ev.target.open;},true);
+$('#clear-route-dialog').addEventListener('cancel',()=>{clearRouteProfile=null;});
 $('#new-profile').addEventListener('click',newProfile);
 $('#sync').addEventListener('click',sync);
 $('#profile-form').addEventListener('submit',ev=>{

@@ -3,14 +3,14 @@
 const assert = require('node:assert/strict'), fs = require('node:fs'), vm = require('node:vm');
 const data = JSON.parse(fs.readFileSync('web/quests.json','utf8'));
 const elements = new Map(), store = {};
-let writes = 0;
+let writes = 0, rejectWrites = false;
 function element(k) {
   if(!elements.has(k))elements.set(k,{innerHTML:'',textContent:'',value:'',hidden:true,classList:{toggle(){}},addEventListener(){},showModal(){},close(){}});
   return elements.get(k);
 }
 const context=vm.createContext({
   document:{querySelector:element,querySelectorAll:()=>[],addEventListener(){}},
-  localStorage:{getItem:k=>store[k],setItem:(k,v)=>{writes++;store[k]=v;}},
+  localStorage:{getItem:k=>store[k],setItem:(k,v)=>{if(rejectWrites)throw Error('storage failure');writes++;store[k]=v;}},
   fetch:async()=>({ok:true,json:async()=>data}),
   window:{scrollTo(){},EdenFilters:require('../web/filter-engine.js')},console,setTimeout:()=>0,clearTimeout:()=>{},confirm:()=>true
 });
@@ -60,5 +60,25 @@ setImmediate(()=>{
   assert.equal(run("Object.keys(state.profiles.default.progress).length"),firstBatch.length+expected110.length,'independent characters');
   assert.equal(run("bulkCandidates('bad-scope').length"),0);
   assert.match(run("acceptPanel()"),/data-scope="board" disabled/);
-  console.log('OK: lote por placa, nível e filtros, elegibilidade, seleção integral, persistência, idempotência, entregas e personagens.');
+  // Full reset removes every local record, including delivered and partial.
+  run("var first=Object.keys(profile().progress)[0];profile().progress[first].delivered=true;profile().progress[first].checks=[0];profile().progress.legacy={selected:true,checks:[],delivered:false};planFilter='delivered';openMissions.add(first);openSteps.add('test-step');openDetails.add(first);persist()");
+  const otherBefore=plain('state.profiles.default'), prefsBefore=plain('state.prefs'), activeBefore=plain('profile()');
+  assert.match(run("route()"),/data-action="clear-route"[^>]*>Limpar toda a rota/);
+  rejectWrites=true;
+  assert.equal(run("clearRoute()"),false,'Storage failure must restore all original records');
+  assert.deepEqual(plain('profile()'),activeBefore);
+  rejectWrites=false;
+  const beforeClear=writes;
+  assert.equal(run("clearRoute()"),true);
+  assert.equal(writes,beforeClear+1,'one write for the destructive reset');
+  assert.deepEqual(plain('profile()'),{name:'Alt',level:300,progress:{}});
+  assert.deepEqual(plain('state.profiles.default'),otherBefore);
+  assert.deepEqual(plain('state.prefs'),prefsBefore);
+  assert.equal(run("planFilter"),'all');
+  assert.equal(run("openMissions.size+openSteps.size+openDetails.size"),0);
+  assert.deepEqual(JSON.parse(store['eden.state.v1']).profiles.alt.progress,{});
+  assert.match(run("route()"),/data-action="clear-route" disabled/);
+  assert.equal(run("clearRoute()"),false,'second reset is a no-op');
+  assert.equal(run("acceptBulk('filtered')"),data.quests.length,'new cycle can start normally');
+  console.log('OK: lote por placa, nível e filtros, elegibilidade, seleção integral, persistência, idempotência, entregas, personagens, limpeza total, falha de armazenamento e novo ciclo.');
 });

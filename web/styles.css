@@ -1007,3 +1007,17 @@ dialog{background:linear-gradient(145deg,#283d45,#192a32);border-color:#7e9190;b
   .level-warning>strong{font-size:16px}
   .level-warning>small{font-size:11px}
 }
+
+/* Explicit destructive route actions, above the itinerary (not buried in checklist). */
+.route-top-actions{display:flex;justify-content:flex-end;margin:0 0 12px;min-width:0}
+button.clear-route-button{min-height:44px;padding:10px 15px;border-color:#b67570;background:#42292d;color:#ffd5ce;font-weight:750}
+button.clear-route-button:hover:not(:disabled){background:#553035;border-color:#ffb9b0}
+.clear-route-dialog{border-color:#b67570}
+.clear-route-dialog h2{color:#ffd5ce;margin-bottom:12px}
+.clear-route-dialog p{line-height:1.5;margin-bottom:10px}
+.clear-route-dialog #clear-route-summary{font-weight:700;color:var(--text);overflow-wrap:anywhere}
+.clear-route-dialog .clear-route-caution{color:#ffbcad;font-weight:700}
+.clear-route-dialog .dialog-actions{flex-wrap:wrap}
+button.clear-route-confirm{background:#a14343;color:#fff;border-color:#e0a19a;font-weight:750;min-height:44px}
+button.clear-route-confirm:hover:not(:disabled){background:#b34b4b;border-color:#ffd5ce}
+@media(max-width:800px){.route-top-actions>.clear-route-button{width:100%}.clear-route-dialog .dialog-actions>button{flex:1;min-width:110px}}

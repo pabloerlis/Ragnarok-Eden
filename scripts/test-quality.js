@@ -290,6 +290,65 @@ async function testFutureSearch(browser) {
     }finally{await ctx.close();}
   }
 }
+async function testClearRoute(browser) {
+  const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
+  try{
+    await setMobileLevel(page,300);
+    await page.locator('.bulk-disclosure > summary').tap();
+    await page.locator('[data-action="accept-bulk"][data-scope="filtered"]').tap();
+    const read=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('eden.state.v1')));
+    const initial=await read(), count=data.quests.length;
+    assert.equal(Object.keys(initial.profiles.default.progress).length,count);
+    // Add a delivered record, a partial record and another independent character.
+    await page.evaluate(({first,second})=>{
+      const state=JSON.parse(localStorage.getItem('eden.state.v1'));
+      state.profiles.default.progress[first].delivered=true;
+      state.profiles.default.progress[first].checks=[0];
+      state.profiles.default.progress[second].checks=[0];
+      state.profiles.other={name:'Outro personagem',level:100,progress:{[first]:{...state.profiles.default.progress[first]}}};
+      localStorage.setItem('eden.state.v1',JSON.stringify(state));
+    },{first:QUEST,second:data.quests.find(q=>q.id!==QUEST&&q.objectives.length>=2).id});
+    await page.reload();await waitForList(page);
+    const before=await read();
+    await clickView(page,'plan');
+    const button=page.locator('.route-top-actions [data-action="clear-route"]');
+    assert.ok(await button.isVisible());
+    const bounds=await button.boundingBox();
+    assert.ok(bounds.y+bounds.height<=500,'Clear button must be above the long itinerary');
+    await screenshot(page,'mobile-rota-limpar');
+    await button.tap();
+    const dialog=page.locator('#clear-route-dialog');
+    await dialog.waitFor({state:'visible'});
+    assert.match(await dialog.locator('#clear-route-summary').textContent(),new RegExp(count+' missões na rota'));
+    assert.match(await dialog.textContent(),/objetivos marcados e entregas registradas/);
+    await screenshot(page,'mobile-confirmar-limpeza-rota');
+    await noOverflow(page,'clear route dialog');
+    await dialog.locator('[data-action="cancel-clear-route"]').tap();
+    assert.equal(await dialog.isVisible(),false);
+    assert.deepEqual(await read(),before,'cancel must not modify stored data');
+    await button.tap();
+    await dialog.locator('[data-action="confirm-clear-route"]').tap();
+    assert.equal(await dialog.isVisible(),false);
+    assert.equal(await page.locator('[data-quest]').count(),0);
+    assert.equal(await page.locator('.journey-step').count(),0);
+    assert.ok(await page.getByRole('heading',{name:'Monte sua rota'}).isVisible());
+    assert.ok(await button.isDisabled());
+    assert.equal(await page.locator('#plan-count').textContent(),'0');
+    const after=await read();
+    assert.deepEqual(after.profiles.default,{name:before.profiles.default.name,level:300,progress:{}});
+    assert.deepEqual(after.profiles.other,before.profiles.other);
+    assert.deepEqual(after.prefs,before.prefs);
+    await page.reload();await waitForList(page);
+    await clickView(page,'plan');
+    assert.ok(await page.getByRole('heading',{name:'Monte sua rota'}).isVisible());
+    await page.locator('#mobile-profile').selectOption('other');
+    assert.equal(await page.locator('[data-quest]').count(),1);
+    await page.locator('#mobile-profile').selectOption('default');
+    assert.ok(await page.getByRole('heading',{name:'Monte sua rota'}).isVisible());
+    assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
+    console.log('OK: limpeza integral após aceitar todo o catálogo, botão no topo, confirmação, cancelamento, persistência e isolamento por personagem.');
+  }finally{await ctx.close();}
+}
 async function testDisclosure(browser) {
   const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
   try {
@@ -414,6 +473,7 @@ async function testFallback(browser) {
     await testFlow(browser,{width:360,height:800},'mobile-estreito',true);
     await testLevel50Board(browser);
     await testFutureSearch(browser);
+    await testClearRoute(browser);
     await testDisclosure(browser);
     await testMigration(browser);
     await testFallback(browser);
