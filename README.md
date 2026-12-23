@@ -14,6 +14,10 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 Selecione várias opções em cada categoria (OU) e combine categorias diferentes (E). Ao combinar monstro e elemento, ambos devem pertencer ao mesmo objetivo. Proximidade usa apenas conexões dirigidas cadastradas (0 = mesmo mapa); não estima distância física. Filtros ativos aparecem como chips removíveis e a aceitação filtrada inclui todos os resultados elegíveis, mesmo os não expandidos.
 
+## Ordenação por placa (v1.6.1)
+
+Dentro de cada placa aberta, selecione “Ordenar” para classificar as missões por XP base/classe (maior ou menor primeiro), nome A–Z/Z–A, nível ou mapa. Cada placa conserva sua preferência no dispositivo. “Ordem geral” reaplica a ordem selecionada nos filtros. A classificação acontece antes da paginação, não altera filtros, elegibilidade, lotes ou progresso e coloca recompensas desconhecidas no fim.
+
 ## Interface minimalista (v1.6)
 
 O salão 3D foi removido; o catálogo abre direto nas placas. A interface usa divulgações progressivas: personagem, filtros combináveis, XP mínimo, proximidade e configuração da expedição são recolhíveis. Em Exibição, escolha 6, 12 ou 24 itens por página, ou todos; a paginação também vale para a expedição, e os lotes e a cópia de /navi incluem todas as páginas. A rota tem abas Checklist/Expedição, sem renderizar o conteúdo da outra aba. Acessos permite buscar por mapa, missão ou monstro entre os requisitos registrados. Aceitar todo o catálogo ou aceitar fora dos filtros solicita confirmação. O catálogo e o progresso não foram alterados.

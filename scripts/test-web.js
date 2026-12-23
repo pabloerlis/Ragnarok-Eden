@@ -76,5 +76,16 @@ setImmediate(()=>{
   run("state.prefs.pageSize=0");
   assert.equal(run("pageOf('test',sample).rows.length"),29);
   assert.equal(run("cleanState({...fresh(),prefs:{...fresh().prefs,pageSize:0}}).prefs.pageSize"),0);
+  // Independent saved board orders; unknown XP is never treated as zero.
+  assert.equal(run("Object.keys(cleanState(fresh()).prefs.boardSorts).length"),0);
+  assert.equal(run("JSON.stringify(cleanState({...fresh(),prefs:{boardSorts:{'1–39':'az','100–110':'xp','40–69':'bogus','Todas':'job'}}}).prefs.boardSorts)"),'{"1–39":"az","100–110":"xp"}');
+  run("var sortSample=[{id:'b',name:'Bicho',xpBase:12,xpJob:50,level:10,maps:['pay_fild01']},{id:'a',name:'Água',xpBase:0,xpJob:50,level:20,maps:[]},{id:'c',name:'Caveira',xpBase:null,xpJob:null,level:5,maps:[]}]");
+  assert.equal(run("sortBoardRows(sortSample,'xp').map(q=>q.id).join('')"),'bac');
+  assert.equal(run("sortBoardRows(sortSample,'xp-asc').map(q=>q.id).join('')"),'abc');
+  assert.equal(run("sortBoardRows(sortSample,'job').map(q=>q.id).join('')"),'abc');
+  assert.equal(run("sortBoardRows(sortSample,'az').map(q=>q.id).join('')"),'abc');
+  assert.equal(run("sortBoardRows(sortSample,'za').map(q=>q.id).join('')"),'cba');
+  assert.equal(run("sortBoardRows(sortSample,'level-desc').map(q=>q.id).join('')"),'abc');
+  assert.equal(run("sortSample.map(q=>q.id).join('')"),'bac','original list unchanged');
   console.log("OK: catálogo, filtros, busca, estados do checklist, persistência, comando navi, acesso e entradas inválidas.");
 });

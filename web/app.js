@@ -5,6 +5,8 @@ const F = window.EdenFilters;
 const $$ = s => Array.from(document.querySelectorAll(s));
 
 const boards = ['Todas', '1–39', '40–69', '70–99', '100–110', '120–140', '130+', 'Especiais', 'Entrega'];
+const boardSortOptions = [['general','Ordem geral'],['xp','Maior XP base'],['xp-asc','Menor XP base'],['job','Maior XP classe'],['job-asc','Menor XP classe'],['az','Nome A–Z'],['za','Nome Z–A'],['level','Menor nível'],['level-desc','Maior nível'],['map','Mapa A–Z']];
+const boardSortValues = new Set(boardSortOptions.map(([value])=>value));
 const boardLabels = { Todas:'Todas as placas', '130+':'130–190+', Especiais:'Caçadas especiais', Entrega:'Entrega de itens' };
 const accessLabels = {
   npc:'Entrada por NPC', quest:'Quest indicada', item:'Item de acesso',
@@ -26,7 +28,7 @@ const hasOwn = (x,k) => Object.prototype.hasOwnProperty.call(x,k);
 const validId = id => typeof id === 'string' && /^[\w-]{1,160}$/.test(id) && !['__proto__','constructor','prototype'].includes(id);
 const fresh = () => ({
   active:'default', profiles:{default:{name:'Meu personagem',level:100,progress:{}}},
-  prefs:{board:'Todas',exact:'',eligible:true,sort:'level',query:'',facets:F.empty(),journeyMode:'proximity',startMap:'',preferredElement:'',boardLimit:1,missionLimit:1,pageSize:12}
+  prefs:{board:'Todas',exact:'',eligible:true,sort:'level',boardSorts:{},query:'',facets:F.empty(),journeyMode:'proximity',startMap:'',preferredElement:'',boardLimit:1,missionLimit:1,pageSize:12}
 });
 
 function cleanState(raw) {
@@ -51,6 +53,9 @@ function cleanState(raw) {
   if (compact&&boards.includes(old.board)) prefs.board=old.board;
   if (compact&&typeof old.exact==='string' && /^(?:[1-9]\d{0,2})?$/.test(old.exact)) prefs.exact=old.exact;
   if (['region','map','xp','job','level','proximity'].includes(old.sort)) prefs.sort=old.sort;
+  if(isRecord(old.boardSorts))for(const b of boards.slice(1)){
+    if(hasOwn(old.boardSorts,b)&&boardSortValues.has(old.boardSorts[b])&&old.boardSorts[b]!=='general')prefs.boardSorts[b]=old.boardSorts[b];
+  }
   prefs.facets=F.sanitize(old.facets,old);
   if (compact&&typeof old.eligible==='boolean') prefs.eligible=old.eligible;
   if (compact){prefs.boardLimit=old.boardLimit;prefs.missionLimit=old.missionLimit;}
@@ -274,7 +279,7 @@ function sourceLinks(q) {
 function statusChip(q,s) {
   return '<span class="status '+(s==='delivered'?'finished':s)+'">'+esc(statusLabels[s])+'</span>';
 }
-function card(q,forceOpen=false) {
+function card(q,forceOpen=false,rewardKind='base') {
   const e=entry(q), s=status(q), id=esc(q.id), expandedRow=forceOpen||openMissions.has(q.id);
   const complete=q.objectives.filter((_,i)=>e.checks.includes(i)).length, locked=q.level>profile().level;
   const activeContext=view==='catalog'?filterContext:null;
@@ -288,7 +293,7 @@ function card(q,forceOpen=false) {
     '<button type="button" class="quest-toggle" id="quest-toggle-'+id+'" data-action="mission-toggle" data-id="'+id+'" aria-expanded="'+expandedRow+'" aria-controls="quest-body-'+id+'">'+
       '<span class="mini-plaque mission-plaque"><small>NV.</small><strong>'+q.level+'</strong></span>'+
       '<span class="quest-preview"><strong id="title-'+id+'">'+esc(q.name)+'</strong><span class="quest-preview-target">'+esc(targetPreview)+'</span><span class="quest-preview-map">'+esc(mapPreview)+(Number.isFinite(nearDistance)?' · '+(nearDistance===0?'Mesmo mapa':nearDistance+' conexão(ões)'):'')+'</span></span>'+
-      '<span class="quest-preview-meta">'+statusChip(q,s)+'<span class="quest-preview-xp">'+number(q.xpBase)+' XP</span>'+(e.selected?'<span class="quest-preview-progress">'+(e.delivered?'Entregue':complete+'/'+q.objectives.length+' objetivos')+'</span>':'')+'</span>'+
+      '<span class="quest-preview-meta">'+statusChip(q,s)+'<span class="quest-preview-xp">'+(rewardKind==='job'?number(q.xpJob)+' XP classe':number(q.xpBase)+' XP base')+'</span>'+(e.selected?'<span class="quest-preview-progress">'+(e.delivered?'Entregue':complete+'/'+q.objectives.length+' objetivos')+'</span>':'')+'</span>'+
       '<span class="disclosure-chevron" aria-hidden="true"></span>'+
       (locked?'<span class="level-warning"><strong>Indisponível para seu nível</strong><small>Seu nível: '+profile().level+' · Requer nível '+q.level+'</small></span>':'')+'</button>';
   if(!expandedRow)return start+'<div id="quest-body-'+id+'" hidden></div></article>';
@@ -326,6 +331,28 @@ function card(q,forceOpen=false) {
     '<strong>Fontes da ficha</strong><div class="source-list">'+(sourceLinks(q)||'<span class="muted">Sem referência específica.</span>')+'</div>'+
     (e.selected?'<button class="secondary danger mini-btn" data-action="remove" data-id="'+id+'">Remover da rota e zerar progresso</button>':'')+'</div></div></article>';
 }
+function boardSort(b){return getPrefs().boardSorts[b]||'general';}
+function sortBoardRows(rows,order){
+  if(order==='general')return rows;
+  const alpha=(a,b)=>a.name.localeCompare(b.name,'pt-BR',{sensitivity:'base'})||a.id.localeCompare(b.id);
+  const xpKey=order.startsWith('xp')?'xpBase':order.startsWith('job')?'xpJob':null;
+  const ascending=order.endsWith('-asc');
+  const compare=(a,b)=>{
+    if(xpKey){
+      // Unknown rewards always come last, including when sorting low to high.
+      const av=a[xpKey],bv=b[xpKey],ak=Number.isFinite(av),bk=Number.isFinite(bv);
+      return Number(bk)-Number(ak)||(ak&&bk?(ascending?av-bv:bv-av):0)||alpha(a,b);
+    }
+    if(order==='az'||order==='za')return (order==='za'?-1:1)*alpha(a,b);
+    if(order==='level'||order==='level-desc')return (order==='level'?a.level-b.level:b.level-a.level)||alpha(a,b);
+    if(order==='map'){
+      const am=a.maps[0],bm=b.maps[0];
+      return Number(Boolean(bm))-Number(Boolean(am))||(db.mapLabels?.[am]||am||'').localeCompare(db.mapLabels?.[bm]||bm||'','pt-BR',{sensitivity:'base'})||alpha(a,b);
+    }
+    return 0;
+  };
+  return rows.slice().sort(compare);
+}
 function boardAccordion(quests) {
   const p=getPrefs(), groups=new Map();
   for(const q of quests){if(!groups.has(q.board))groups.set(q.board,[]);groups.get(q.board).push(q);}
@@ -334,11 +361,11 @@ function boardAccordion(quests) {
   const visible=list.filter(b=>groups.has(b)||(!p.query&&!p.exact&&!F.count(p.facets)));
   if(p.sort==='proximity'&&p.facets.nearMap)visible.sort((a,b)=>Math.min(...(groups.get(a)||[]).map(q=>F.distance(q,filterContext)))-Math.min(...(groups.get(b)||[]).map(q=>F.distance(q,filterContext))));
   return '<div class="board-list">'+visible.map(b=>{
-    const rows=groups.get(b)||[], all=db.quests.filter(q=>q.board===b), eligible=rows.filter(q=>q.level<=profile().level&&status(q)==='available').length;
+    const order=boardSort(b), rows=sortBoardRows(groups.get(b)||[],order), all=db.quests.filter(q=>q.board===b), eligible=rows.filter(q=>q.level<=profile().level&&status(q)==='available').length;
     const active=all.filter(q=>entry(q).selected&&status(q)!=='delivered').length, unavailable=rows.filter(q=>q.level>profile().level).length;
     const allAvailable=bulkCandidates('board',b).length, filteredScope=Boolean(p.query||p.exact||F.count(p.facets));
     const open=openBoards.has(b), key=missionBoards.indexOf(b), recommended=b===recommendedBoard(), pageKey='board:'+b;
-    const label=b==='Especiais'?'Caça':b==='Entrega'?'Itens':b==='130+'?'130+':b;
+    const rewardKind=(order==='general'?p.sort:order).startsWith('job')?'job':'base';
     const title=b==='Especiais'?'Caçadas especiais':b==='Entrega'?'Entrega de itens':b==='130+'?'Placa 130–190+':'Placa '+b;
     return '<section class="board-accordion'+(open?' expanded':'')+(recommended?' recommended-board':'')+'">'+
       '<button type="button" class="board-toggle" id="board-toggle-'+key+'" data-action="board-toggle" data-key="'+esc(b)+'" aria-expanded="'+open+'" aria-controls="board-body-'+key+'">'+
@@ -346,7 +373,7 @@ function boardAccordion(quests) {
       '<span class="board-preview"><strong>'+esc(title)+'</strong><small>'+(rows.length===0?all.length+' no catálogo · 0 disponíveis':eligible===rows.length?rows.length+' disponíveis':rows.length+' missões · '+eligible+' novas')+(active?' · '+active+' na rota':'')+'</small>'+(unavailable?'<small class="board-level-warning">'+unavailable+' '+(unavailable===1?'indisponível':'indisponíveis')+' para seu nível</small>':'')+'</span>'+
       (recommended?'<span class="board-recommended">Seu nível</span>':'')+'<span class="disclosure-chevron" aria-hidden="true"></span></button>'+
       '<div class="board-body" id="board-body-'+key+'" '+(open?'':'hidden')+'>'+(open?
-        (rows.length?'<div class="board-body-tools"><span>'+rows.length+' missões nesta lista</span><div class="board-batch-actions">'+(filteredScope?'<button class="primary" data-action="accept-board-filtered" data-key="'+esc(b)+'" '+(!eligible?'disabled':'')+'>Aceitar filtradas · '+eligible+'</button>':'')+'<button class="'+(filteredScope?'secondary':'primary')+'" data-action="accept-board" data-key="'+esc(b)+'" '+(!allAvailable?'disabled':'')+'>'+ (filteredScope?'Placa inteira':'Aceitar placa')+' · '+allAvailable+'</button></div></div>'+pager(pageKey,rows)+'<div class="mission-list" role="list" aria-label="Missões de '+esc(plaqueLabel(b))+'">'+pageOf(pageKey,rows).rows.map(q=>'<div class="mission-list-item" role="listitem">'+card(q)+'</div>').join('')+'</div>'+pager(pageKey,rows):'<p class="board-empty">Nenhuma missão para o nível ou filtros atuais. Selecione “Todos os níveis” para planejar outras missões.</p>'):'')+'</div></section>';
+        (rows.length?'<div class="board-body-tools"><label class="board-sort-control" for="board-sort-'+key+'"><span>Ordenar</span><select id="board-sort-'+key+'" data-action="board-sort" data-key="'+esc(b)+'" aria-label="Ordenar missões de '+esc(plaqueLabel(b))+'">'+options(boardSortOptions,order)+'</select></label><div class="board-batch-actions">'+(filteredScope?'<button class="primary" data-action="accept-board-filtered" data-key="'+esc(b)+'" '+(!eligible?'disabled':'')+'>Aceitar filtradas · '+eligible+'</button>':'')+'<button class="'+(filteredScope?'secondary':'primary')+'" data-action="accept-board" data-key="'+esc(b)+'" '+(!allAvailable?'disabled':'')+'>'+ (filteredScope?'Placa inteira':'Aceitar placa')+' · '+allAvailable+'</button></div></div>'+pager(pageKey,rows)+'<div class="mission-list" role="list" aria-label="Missões de '+esc(plaqueLabel(b))+'">'+pageOf(pageKey,rows).rows.map(q=>'<div class="mission-list-item" role="listitem">'+card(q,false,rewardKind)+'</div>').join('')+'</div>'+pager(pageKey,rows):'<p class="board-empty">Nenhuma missão para o nível ou filtros atuais. Selecione “Todos os níveis” para planejar outras missões.</p>'):'')+'</div></section>';
   }).join('')+'</div>';
 }
 function maybeRevealMatchingBoard(quests) {
@@ -419,7 +446,7 @@ function advancedFilters(){
   const p=getPrefs(),f=p.facets;
   return '<details class="filter-advanced" '+(advancedOpen?'open':'')+'><summary>Mais filtros <span id="advanced-count">'+activeAdvanced(p)+'</span></summary>'+
     '<div class="facet-panel"><p class="facet-rule">Combine categorias; dentro de cada categoria, selecione uma ou várias opções.</p>'+
-    '<div class="filter-row facet-top"><label class="filter-label">Ordem<select id="sort" aria-label="Ordenar">'+options([['region','Região'],['map','Mapa'],['xp','Maior XP base'],['job','Maior XP classe'],['level','Menor nível'],['proximity','Proximidade de mapas']],p.sort)+'</select></label><label class="filter-label">Placa<select id="board-filter" aria-label="Filtrar placa">'+options(boards.map(b=>[b,boardName(b)]),p.board)+'</select></label></div>'+
+    '<div class="filter-row facet-top"><label class="filter-label">Ordem geral<select id="sort" aria-label="Ordenar">'+options([['region','Região'],['map','Mapa'],['xp','Maior XP base'],['job','Maior XP classe'],['level','Menor nível'],['proximity','Proximidade de mapas']],p.sort)+'</select></label><label class="filter-label">Placa<select id="board-filter" aria-label="Filtrar placa">'+options(boards.map(b=>[b,boardName(b)]),p.board)+'</select></label></div>'+
     '<div class="facet-grid">'+['levels','elements','monsters','maps','nearMap','groups','kinds','access','statuses','mapEvidence'].map(facetPicker).join('')+
     '<details class="facet-picker" data-facet="xp" '+(openFacets.has('xp')?'open':'')+'><summary><span>XP mínimo</span><span id="xp-filter-summary" class="facet-summary-value">'+xpFilterSummary(f)+'</span></summary><div class="facet-body"><div class="filter-row"><label class="filter-label">XP base<input id="min-base" type="number" inputmode="numeric" min="0" max="999999999999" value="'+esc(f.minBase)+'" placeholder="Qualquer"></label><label class="filter-label">XP de classe<input id="min-job" type="number" inputmode="numeric" min="0" max="999999999999" value="'+esc(f.minJob)+'" placeholder="Qualquer"></label></div></div></details></div>'+
     '<div class="facet-footer"><button class="secondary" data-action="clear-filters">Limpar filtros</button><button class="primary" data-action="show-filter-results" id="facet-result-button">Ver '+missionCount(filtered().length)+'</button></div></div></details>';
@@ -671,7 +698,7 @@ function changeLevel(value) {
   profile().level=n;pages.clear();persist();render();
 }
 function resetFilters() {
-  const old=getPrefs();state.prefs={...fresh().prefs,boardLimit:old.boardLimit,missionLimit:old.missionLimit,pageSize:old.pageSize,journeyMode:old.journeyMode,startMap:old.startMap,preferredElement:old.preferredElement};pages.clear();openBoards.clear();openMissions.clear();openFacets.clear();appliedOpen=false;for(const k of Object.keys(facetSearches))delete facetSearches[k];visibleLimit=48;advancedOpen=false;persist();render();
+  const old=getPrefs();state.prefs={...fresh().prefs,boardLimit:old.boardLimit,missionLimit:old.missionLimit,pageSize:old.pageSize,boardSorts:old.boardSorts,journeyMode:old.journeyMode,startMap:old.startMap,preferredElement:old.preferredElement};pages.clear();openBoards.clear();openMissions.clear();openFacets.clear();appliedOpen=false;for(const k of Object.keys(facetSearches))delete facetSearches[k];visibleLimit=48;advancedOpen=false;persist();render();
 }
 function newProfile() {
   const d=$('#profile-dialog');
@@ -795,11 +822,19 @@ document.addEventListener('click',ev=>{
     case 'import-backup':$('#backup-text').value='';$('#backup-error').hidden=true;$('#backup-dialog').showModal();break;
     case 'close-backup':$('#backup-dialog').close();break;
     case 'clear-access-search':accessQuery='';$('#access-search').value='';updateAccessSearch();$('#access-search').focus?.();break;
-    case 'access-unknown':state.prefs={...fresh().prefs,boardLimit:getPrefs().boardLimit,missionLimit:getPrefs().missionLimit,pageSize:getPrefs().pageSize,board:'Todas',facets:{...F.empty(),access:['unconfirmed']}};visibleLimit=48;persist();switchView('catalog');break;
+    case 'access-unknown':state.prefs={...fresh().prefs,boardLimit:getPrefs().boardLimit,missionLimit:getPrefs().missionLimit,pageSize:getPrefs().pageSize,boardSorts:getPrefs().boardSorts,board:'Todas',facets:{...F.empty(),access:['unconfirmed']}};visibleLimit=48;persist();switchView('catalog');break;
   }
 });
 document.addEventListener('change',ev=>{
   const t=ev.target,id=t.id,p=getPrefs();
+  if(t.dataset.action==='board-sort'){
+    const b=t.dataset.key, order=t.value;
+    if(missionBoards.includes(b)&&boardSortValues.has(order)){
+      if(order==='general')delete p.boardSorts[b];else p.boardSorts[b]=order;
+      pages.delete('board:'+b);persist();renderResults(false);
+    }
+    return;
+  }
   if(t.dataset.action==='facet-check'){applyFacet(t.dataset.facetKey,t.value,t.checked);return;}
   if(t.dataset.action==='objective'){
     const q=db?.quests.find(q=>q.id===t.dataset.id),i=Number(t.dataset.index);

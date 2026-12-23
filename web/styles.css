@@ -1127,3 +1127,10 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
   .journey-config>summary small{max-width:45%;text-align:right}
 }
 @media(min-width:801px){.facet-footer{bottom:0}.facet-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* Independent sorting: only exposed inside an expanded board. */
+.board-body-tools{align-items:flex-end}
+.board-sort-control{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1 1 134px;max-width:230px;font-size:11px;font-weight:600}
+.board-sort-control select{width:100%;min-height:44px;padding:8px;font-size:13px;color:var(--text)}
+.board-body-tools .board-batch-actions button{min-height:44px}
+@media(max-width:360px){.board-sort-control{max-width:none}.board-body-tools .board-batch-actions{flex:0 0 auto}}

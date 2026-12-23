@@ -432,6 +432,52 @@ async function testMinimalNavigation(browser) {
     console.log('OK: paginação sem perda de missões, lote integral, abas da rota, perfil e ajustes recolhidos.');
   }finally{await ctx.close();}
 }
+async function testBoardSorting(browser) {
+  const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:320,height:568},true);
+  try{
+    const board=b=>page.locator('[data-action="board-toggle"][data-key="'+b+'"]');
+    const panel=b=>board(b).locator('..');
+    const select=b=>panel(b).locator('[data-action="board-sort"]');
+    const ids=b=>panel(b).locator('[data-quest]').evaluateAll(es=>es.map(e=>e.dataset.quest));
+    const a='100–110',b='1–39';
+    await page.locator('.display-options summary').tap();
+    await page.locator('#board-limit').selectOption('2');
+    await page.locator('#page-size').selectOption('6');
+    await page.locator('.display-options summary').tap();
+    await board(a).tap();
+    assert.equal(await select(a).inputValue(),'general');
+    const initial=await ids(a);
+    await panel(a).locator('[data-action="page-next"]').first().tap();
+    await select(a).selectOption('xp');
+    const xp=await ids(a);
+    const expected=data.quests.filter(q=>q.board===a&&q.level<=100).sort((x,y)=>(y.xpBase??-1)-(x.xpBase??-1)||x.name.localeCompare(y.name,'pt-BR',{sensitivity:'base'})||x.id.localeCompare(y.id)).map(q=>q.id);
+    assert.deepEqual(xp,expected.slice(0,6),'sort all rows before first page');
+    await panel(a).locator('[data-action="page-next"]').first().tap();
+    assert.deepEqual(await ids(a),expected.slice(6,12));
+    await board(b).tap();
+    await select(b).selectOption('az');
+    assert.equal(await select(a).inputValue(),'xp');
+    assert.deepEqual(await ids(a),expected.slice(6,12),'other board page and order unchanged');
+    const names=await panel(b).locator('.quest-preview>strong').allTextContents();
+    assert.deepEqual(names,names.slice().sort((x,y)=>x.localeCompare(y,'pt-BR',{sensitivity:'base'})));
+    await select(a).selectOption('job');
+    assert.match(await panel(a).locator('.quest-preview-xp').first().textContent(),/XP classe/);
+    await noOverflow(page,'independent order at 320px');
+    await select(a).selectOption('xp');
+    await select(a).scrollIntoViewIfNeeded();
+    await screenshot(page,'mobile-ordenacao-placa');
+    await page.reload();await waitForList(page);
+    if(await board(a).getAttribute('aria-expanded')!=='true')await board(a).tap();
+    if(await board(b).getAttribute('aria-expanded')!=='true')await board(b).tap();
+    assert.equal(await select(a).inputValue(),'xp');
+    assert.equal(await select(b).inputValue(),'az');
+    await select(a).selectOption('general');
+    assert.deepEqual(await ids(a),initial,'return to global order');
+    assert.equal(await select(b).inputValue(),'az');
+    assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
+    console.log('OK: ordens independentes por XP base/classe e nome, paginação, persistência e retorno à ordem geral, largura 320px.');
+  }finally{await ctx.close();}
+}
 async function testMigration(browser) {
   const {ctx,page,pageErrors}=await createContext(browser,{width:1280,height:900});
   try {
@@ -505,6 +551,7 @@ async function testAccessSearch(browser) {
     await testClearRoute(browser);
     await testDisclosure(browser);
     await testMinimalNavigation(browser);
+    await testBoardSorting(browser);
     await testMigration(browser);
     await testAccessSearch(browser);
   } finally { await browser.close(); }
