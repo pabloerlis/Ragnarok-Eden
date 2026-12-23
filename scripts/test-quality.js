@@ -400,7 +400,7 @@ async function testDisclosure(browser) {
     assert.ok((await future.textContent()).includes('Indisponível para seu nível'));
     await page.locator('#exact').selectOption('eligible');
     await setMobileLevel(page,120);
-    assert.equal(await page.locator('#exact option:checked').textContent(),'Meu nível (até 120)');
+    assert.equal(await page.locator('#exact option:checked').textContent(),'Até nv. 120');
     await page.reload();await waitForList(page);
     await page.locator('.display-options summary').tap();
     assert.equal(await page.locator('#board-limit').inputValue(),'0');
