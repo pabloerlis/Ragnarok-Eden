@@ -23,12 +23,23 @@ async function test(browser,width,mobile){
   const checkWidth=async()=>assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'horizontal overflow '+width);
   try{
     await page.goto(origin+'/index.html');await page.waitForSelector('.board-list');
-    await click('.catalog-tools > summary');
-    await click('[data-view="guides"]');
+    const nav=page.locator((mobile?'.bottom-nav':'.sidebar-nav')+' [data-view="guides"]');
+    assert.ok(await nav.isVisible());
+    await nav.click();
     await page.locator('.booster-guide-card').waitFor();
     await page.screenshot({path:path.join(out,'booster-list-'+width+'.png')});
     await click('.booster-guide-card');
-    assert.match(await page.locator('.booster-page h1').textContent(),/Guardião Imperial/);
+    assert.match(await page.locator('.booster-page h1').textContent(),/Guardião Real \(RG\)/);
+    assert.equal(await nav.getAttribute('aria-current'),'page');
+    assert.equal(await page.locator('[data-action="booster-tab"][data-key="build"]').getAttribute('aria-pressed'),'true');
+    const focus=page.locator('.booster-build-overview');
+    assert.ok(await focus.isVisible());
+    assert.match(await focus.textContent(),/INT 120/);
+    assert.match(await focus.textContent(),/Luz da Criação 10/);
+    await page.screenshot({path:path.join(out,'booster-direct-'+width+'.png')});
+    await focus.locator('[data-key="skills"]').click();
+    assert.ok(await page.locator('#booster-build-skills details').nth(2).evaluate(e=>e.open));
+    await click('[data-action="booster-tab"][data-key="route"]');
     assert.match(await page.locator('#booster-stage-select').inputValue(),/magma-malaya/);
     await checkWidth();
     if(mobile){await click('.profile-mobile > summary');}
@@ -47,7 +58,7 @@ async function test(browser,width,mobile){
     assert.ok(Object.keys(progress).length>0);
     await click('[data-action="booster-tab"][data-key="build"]');
     await page.locator('summary').filter({hasText:'Guardião Imperial'}).first().click();
-    assert.match(await page.locator('.booster-panel').textContent(),/Crux Tempestas/);await checkWidth();
+    assert.match(await page.locator('#booster-panel').textContent(),/Crux Tempestas/);await checkWidth();
     await page.screenshot({path:path.join(out,'booster-build-'+width+'.png')});
     await click('[data-action="booster-tab"][data-key="equipment"]');
     await page.locator('#booster-equipment-path').selectOption('free');
@@ -58,7 +69,7 @@ async function test(browser,width,mobile){
     await page.screenshot({path:path.join(out,'booster-equipment-'+width+'.png')});
     await click('[data-action="booster-tab"][data-key="tips"]');
     await page.locator('.booster-panel summary').filter({hasText:/^Nível 160/}).first().click();
-    assert.match(await page.locator('.booster-panel').textContent(),/Sino Premium/);await checkWidth();
+    assert.match(await page.locator('#booster-panel').textContent(),/Sino Premium/);await checkWidth();
     await click('[data-action="booster-tab"][data-key="route"]');
     await page.locator('#booster-stage-select').selectOption('skip-230');
     // Stage browsing cannot change character level or accepted missions.

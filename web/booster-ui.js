@@ -3,7 +3,7 @@
 // Read-only class guides. The existing quest catalog remains the only source
 // of mission IDs, acceptance eligibility and persisted progress.
 let boosterData=null, boosterLoading=false, boosterError=false;
-let boosterId='', boosterStageId='', boosterTab='route', boosterPath='all';
+let boosterId='', boosterStageId='', boosterTab='build', boosterPath='all';
 const boosterTabs=[['route','Rota'],['build','Build'],['equipment','Equipamentos'],['tips','Dicas']];
 const boosterAPI=()=>window.EdenBooster;
 function boosterLoad(){
@@ -91,6 +91,19 @@ function boosterSections(g,items,fallback){
     return boosterSection(title,body,[range,path].filter(Boolean).join(' · '));
   }).join('');
 }
+function boosterBuild(g){
+  const n=profile().level;
+  const focus=g.buildHighlights?.find(x=>n>=x.minLevel&&n<=x.maxLevel);
+  const attrs=focus&&g.attributes?.[focus.attributeGroup], skills=focus&&g.skills?.[focus.skillGroup];
+  const attributes=attrs?.priority?.length?attrs.priority.join(' → '):attrs?.values?Object.entries(attrs.values).map(([k,v])=>k+' '+v).join(' · '):'';
+  let quick='';
+  if(focus&&(attributes||skills?.priority?.length))quick='<section class="booster-overview booster-build-overview" aria-label="Prioridades para o seu nível"><div class="booster-stage-heading"><div><h2>'+esc(focus.label)+'</h2><small>Recomendação do guia · Nv. '+n+'</small></div></div>'+
+    (attributes?'<div class="booster-priority"><strong>Atributos</strong><p>'+esc(attributes)+'</p></div>':'')+
+    (skills?.priority?.length?'<div class="booster-priority"><strong>Habilidades prioritárias</strong><p>'+esc(skills.priority.join(' → '))+'</p></div>':'')+
+    '<div class="booster-actions">'+(attrs?'<button class="secondary" data-action="booster-build-detail" data-key="attributes" data-index="'+focus.attributeGroup+'">Ver atributos</button>':'')+
+    (skills?'<button class="primary" data-action="booster-build-detail" data-key="skills" data-index="'+focus.skillGroup+'">Ver distribuição de habilidades</button>':'')+'</div></section>';
+  return quick+'<h2>Atributos por etapa</h2><div id="booster-build-attributes" class="booster-panel">'+boosterSections(g,g.attributes,'Confira os atributos no vídeo.')+'</div><h2>Habilidades por classe</h2><div id="booster-build-skills" class="booster-panel">'+boosterSections(g,g.skills,'Confira as habilidades no vídeo.')+'</div>';
+}
 function boosterCoins(g){
   if(!Array.isArray(g.coins)||!g.coins.length)return '';
   const detail=g.coins.map(x=>{
@@ -147,8 +160,8 @@ function boosterPage(){
   const g=boosterGuide();
   const header=(title,sub,back)=>'<div class="booster-header"><div><h1>'+esc(title)+'</h1>'+(sub?'<p>'+esc(sub)+'</p>':'')+'</div>'+back+'</div>';
   const toCatalog='<button class="secondary" data-view="catalog">Voltar</button>';
-  if(!boosterData)return '<section class="booster-page">'+header('Guias de evolução','',toCatalog)+(boosterError?'<div class="empty"><p>Não foi possível carregar os guias. As placas continuam disponíveis.</p><button class="secondary" data-action="booster-retry">Tentar novamente</button></div>':'<div class="loading" role="status">Carregando guias…</div>')+'</section>';
-  if(!g)return '<section class="booster-page">'+header('Guias de evolução','Escolha sua classe e estilo de jogo.',toCatalog)+mobileProfile()+
+  if(!boosterData)return '<section class="booster-page">'+header('Builds e guias','',toCatalog)+(boosterError?'<div class="empty"><p>Não foi possível carregar os guias. As placas continuam disponíveis.</p><button class="secondary" data-action="booster-retry">Tentar novamente</button></div>':'<div class="loading" role="status">Carregando guias…</div>')+'</section>';
+  if(!g)return '<section class="booster-page">'+header('Builds e guias','Escolha sua classe e estilo de jogo.',toCatalog)+mobileProfile()+
     '<div class="booster-list">'+boosterData.guides.map(k=>'<button class="booster-guide-card" data-action="booster-open" data-id="'+esc(k.id)+'"><span class="booster-guide-copy"><strong>'+esc(k.title)+'</strong><small>'+esc(k.build)+' · Nv. '+k.stages[0].minLevel+'–'+k.stages[k.stages.length-1].maxLevel+'</small></span><span class="booster-chevron" aria-hidden="true">›</span></button>').join('')+'</div></section>';
   const s=boosterStage(g), i=g.stages.indexOf(s), activeStage=profile().level>=s.minLevel&&profile().level<=s.maxLevel, inGuide=profile().level>=g.stages[0].minLevel&&profile().level<=g.stages[g.stages.length-1].maxLevel;
   const source=g.source&&typeof g.source==='object'?g.source:{};
@@ -158,7 +171,7 @@ function boosterPage(){
   const stageSelector='<div class="booster-stage-picker"><label for="booster-stage-select">Faixa de evolução</label><div class="booster-stage-nav"><button class="secondary" data-action="booster-prev" aria-label="Etapa anterior" '+(!i?'disabled':'')+'>‹</button><select class="booster-stage-select" id="booster-stage-select">'+selectedOptions+'</select><button class="secondary" data-action="booster-next" aria-label="Próxima etapa" '+(i===g.stages.length-1?'disabled':'')+'>›</button></div><div class="booster-actions">'+(activeStage?'<span class="booster-status">Faixa atual</span>':'<span class="booster-meta">Seu personagem: Nv. '+profile().level+'</span>'+(inGuide?'<button class="secondary" data-action="booster-current">Ir para meu nível</button>':'<span class="booster-status">Fora da faixa do guia</span>'))+'</div></div>';
   let content='';
   if(boosterTab==='route')content=stageSelector+'<div class="booster-stage-heading"><div><h2>'+esc(s.title)+'</h2><p>'+esc(boosterRange(s))+'</p></div></div>'+boosterRoute(g,s);
-  if(boosterTab==='build')content='<h2>Atributos</h2>'+boosterSections(g,g.attributes,'Confira os atributos no vídeo.')+'<h2>Habilidades</h2>'+boosterSections(g,g.skills,'Confira as habilidades no vídeo.');
+  if(boosterTab==='build')content=boosterBuild(g);
   if(boosterTab==='equipment')content=boosterEquipment(g);
   if(boosterTab==='tips')content=boosterSections(g,g.tips,'Confira as dicas no vídeo.')+boosterCoins(g);
   return '<section class="booster-page">'+pageHeader+tabButtons+'<div class="booster-panel" id="booster-panel">'+content+'</div>'+
@@ -171,10 +184,18 @@ function boosterSelectStage(id){
 function boosterAction(b){
   const a=b.dataset.action,g=boosterGuide(),s=boosterStage(g);
   if(a==='booster-retry'){boosterError=false;boosterLoad();render();return;}
-  if(a==='booster-open'&&boosterAPI()?.getGuide(boosterData,b.dataset.id)){boosterId=b.dataset.id;boosterResetStage();boosterTab='route';boosterPath='all';render();window.scrollTo(0,0);return;}
+  if(a==='booster-open'&&boosterAPI()?.getGuide(boosterData,b.dataset.id)){boosterId=b.dataset.id;boosterResetStage();boosterTab='build';boosterPath='all';render();window.scrollTo(0,0);return;}
   if(a==='booster-back'){boosterId='';boosterResetStage();render();window.scrollTo(0,0);return;}
   if(!g||!s)return;
   if(a==='booster-tab'&&boosterTabs.some(x=>x[0]===b.dataset.key)){boosterTab=b.dataset.key;render();$('[data-action="booster-tab"][data-key="'+boosterTab+'"]')?.focus?.({preventScroll:true});return;}
+  if(a==='booster-build-detail'){
+    const key=b.dataset.key,index=Number(b.dataset.index);
+    if(['skills','attributes'].includes(key)&&Number.isInteger(index)&&index>=0){
+      const d=$('#booster-build-'+key)?.querySelectorAll('.booster-details')?.[index];
+      if(d){d.open=true;d.scrollIntoView?.({block:'start',behavior:'smooth'});d.querySelector('summary')?.focus?.({preventScroll:true});}
+    }
+    return;
+  }
   if(a==='booster-current'){boosterResetStage();render();return;}
   if(a==='booster-prev'||a==='booster-next'){const adjacent=g.stages[g.stages.indexOf(s)+(a==='booster-next'?1:-1)];if(adjacent)boosterSelectStage(adjacent.id);return;}
   const eligible=boosterMapCandidates(s,b.dataset.key);

@@ -856,11 +856,11 @@ function refreshSide() {
   $('#side-version').textContent='Catálogo v'+db.version+' · '+db.quests.length+' missões';
   $('#side-boards').innerHTML=boards.map(b=>'<button data-board="'+esc(b)+'" aria-pressed="'+(state.prefs.board===b&&view==='catalog')+'" class="'+(state.prefs.board===b&&view==='catalog'?'active':'')+'">'+esc(boardName(b))+'<span class="board-count">'+(b==='Todas'?db.quests.length:db.quests.filter(q=>q.board===b).length)+'</span></button>').join('');
   $$('.sidebar-nav [data-view], .bottom-nav [data-view]').forEach(b=>{
-    const active=b.dataset.view===view||(['optimizer','guides'].includes(view)&&b.dataset.view==='catalog');
+    const active=b.dataset.view===view||(view==='optimizer'&&b.dataset.view==='catalog');
     b.classList.toggle('active',active);
     if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
-  $('#breadcrumb').textContent={catalog:'Quadro de missões · '+boardName(state.prefs.board),plan:'Minha rota',access:'Acessos',settings:'Configurações',optimizer:'Planejador de XP',guides:'Guias de evolução'}[view];
+  $('#breadcrumb').textContent={catalog:'Quadro de missões · '+boardName(state.prefs.board),plan:'Minha rota',access:'Acessos',settings:'Configurações',optimizer:'Planejador de XP',guides:'Builds e guias'}[view];
 }
 function focusKey(el) {
   if(!el||el===document.body)return null;

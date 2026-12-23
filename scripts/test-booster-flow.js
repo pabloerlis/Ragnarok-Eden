@@ -33,6 +33,11 @@ setImmediate(()=>{
     for(let n=1;n<=240;n++)assert.equal(engine.filterStages(guide,{level:n}).length,1,'coverage '+n);
     click('booster-open',{id:guide.id});
     assert.equal(run('boosterStage(boosterGuide()).minLevel'),engine.filterStages(guide,{level:100})[0].minLevel);
+    assert.equal(run('boosterTab'),'build');
+    assert.ok(run("boosterPage().includes('Guardião Real (RG)')"));
+    assert.ok(run("boosterPage().includes('INT 120')"));
+    assert.ok(run("boosterPage().includes('Luz da Criação 10')"));
+    click('booster-tab',{key:'route'});
     assert.ok(run("boosterPage().includes('Faixa atual')"));
     const old=plain('profile()');
     click('booster-next');assert.equal(run('profile().level'),old.level);assert.equal(run('boosterTab'),'route');

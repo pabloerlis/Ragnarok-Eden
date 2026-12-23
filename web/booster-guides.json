@@ -3,7 +3,7 @@
   "guides": [
     {
       "id": "imperial-guard-magic",
-      "title": "Guardião Imperial mágico",
+      "title": "Guardião Real (RG) / Guardião Imperial mágico",
       "className": "Guardião Imperial",
       "build": "Mágica · Booster",
       "source": {
@@ -1589,6 +1589,42 @@
         "Os saldos da tabela representam o percurso do vídeo com desconto do Sino Premium.",
         "Sem Sino Premium, a loja indica Cachecóis Dínamo 300 e Máscaras Dínamo 150. Mantendo a mesma ordem de compras, espere nível 180 para o Cachecol e nível 190 para a Máscara; saldo estimado de 110 no 200 (sem outros gastos).",
         "O Sino Premium custa 150 MiauMiau e dá recompensas retroativas. O desconto Dínamo é informado por comentário fixado no vídeo; confira na Lenore antes de comprar."
+      ],
+      "buildHighlights": [
+        {
+          "minLevel": 1,
+          "maxLevel": 98,
+          "label": "Antes do renascimento",
+          "attributeGroup": 0
+        },
+        {
+          "minLevel": 99,
+          "maxLevel": 169,
+          "label": "Guardião Real (RG)",
+          "attributeGroup": 1,
+          "skillGroup": 2
+        },
+        {
+          "minLevel": 170,
+          "maxLevel": 199,
+          "label": "Guardião Real (RG) · exemplo com Automatron",
+          "attributeGroup": 2,
+          "skillGroup": 2
+        },
+        {
+          "minLevel": 200,
+          "maxLevel": 239,
+          "label": "Guardião Imperial",
+          "attributeGroup": 3,
+          "skillGroup": 3
+        },
+        {
+          "minLevel": 240,
+          "maxLevel": 240,
+          "label": "Guardião Imperial · exemplo no 240",
+          "attributeGroup": 4,
+          "skillGroup": 3
+        }
       ]
     }
   ]

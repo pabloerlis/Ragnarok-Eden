@@ -1360,3 +1360,11 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 .booster-path select{width:100%;min-height:44px;background:var(--surface);border:1px solid var(--line)}
 .booster-page .booster-row-copy>p{margin-top:4px;font-size:.85rem;line-height:1.45}
 .booster-page .booster-navi{display:inline-block;min-height:44px;padding:5px 8px;margin:3px 2px;font-size:.78rem;white-space:normal;overflow-wrap:anywhere;max-width:100%}
+
+/* Direct access to builds from the main mobile navigation. */
+.booster-build-overview{gap:10px}
+.booster-priority{display:grid;gap:4px;padding-top:8px;border-top:1px solid var(--line)}
+.booster-priority strong{font-size:.82rem;color:var(--gold-2)}
+.booster-priority p{font-size:.91rem;color:var(--text);line-height:1.45}
+#booster-build-attributes>.booster-details,#booster-build-skills>.booster-details{scroll-margin-top:76px}
+@media(max-width:380px){.bottom-nav{gap:1px;padding-inline:3px}.bottom-nav button{padding-inline:2px;font-size:10px}.mobile-count{left:calc(50% + 6px)}}
