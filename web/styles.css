@@ -1399,4 +1399,8 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 .route-search-empty{margin-top:10px}
 
 /* Miniaturas de referência: somente arquivos locais indexados. */
-.monster-thumbnail{display:block;flex:0 0 48px;width:48px;height:48px;object-fit:contain;image-rendering:pixelated;border-radius:6px;background:var(--surface-inset);padding:3px}
+.monster-thumbnail{display:block;flex:0 0 56px;width:56px;height:56px;object-fit:contain;image-rendering:auto;border-radius:6px;background:var(--surface-inset);padding:3px}
+
+.monster-thumbnail[hidden]{display:none}
+.monster-credit{font-size:11px;line-height:1.35;color:var(--muted);margin:5px 0 0;overflow-wrap:anywhere}
+.monster-credit a{color:inherit;text-decoration:underline}

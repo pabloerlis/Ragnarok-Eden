@@ -1,12 +1,67 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.10.2",
+  "catalogVersion": "1.11.0",
   "files": [
     {
       "path": "app.js",
-      "size": 127295,
-      "sha256": "34633654dc02e5d1271e486b15e41b5524da2198c7a7ddab8f220c688a9e4520"
+      "size": 127653,
+      "sha256": "3ff0d8701d0fa77b432e400361cdae31d07f539f1310f8608bd2f5a0ac295f51"
+    },
+    {
+      "path": "assets/mobs/ambernite.png",
+      "size": 27626,
+      "sha256": "3305c1cf4b464d83e69a97d2b4659e0d3f85c6df0b91548303ba3c92a6493f1a"
+    },
+    {
+      "path": "assets/mobs/esporo.png",
+      "size": 36580,
+      "sha256": "664a63fe749cf774799e68359b0274af346b4b30937b5880453da38f05bd0291"
+    },
+    {
+      "path": "assets/mobs/esqueleto.png",
+      "size": 8648,
+      "sha256": "4dc79fc72a1972901139cb4a8260a507993ebfa7deba8115f9d27e228fb2b372"
+    },
+    {
+      "path": "assets/mobs/hidra.png",
+      "size": 31731,
+      "sha256": "2860fbf97838542a6f9b4e3a38b11894d4c79c33e564ad66be72b597df0fba84"
+    },
+    {
+      "path": "assets/mobs/jiboia.png",
+      "size": 16842,
+      "sha256": "40756cedb9f3d9513f6423589b201480be494d91d785c80b1773ada5f19f4028"
+    },
+    {
+      "path": "assets/mobs/pecopeco.png",
+      "size": 43318,
+      "sha256": "f24d044f6a7e7da62fcf6a296d72dff78ddf2021802500246f26ae11a42721e3"
+    },
+    {
+      "path": "assets/mobs/rabo-de-verme.png",
+      "size": 3115,
+      "sha256": "2c0c23d3d03940f39b4afc5354a01ae10a8523a05c2085514db67ecba1568b6e"
+    },
+    {
+      "path": "assets/mobs/rocker.png",
+      "size": 36923,
+      "sha256": "de34f93807b35ab6114aac2ea7a5e9f08e45521a7eff6600f65ff2e495dadb2a"
+    },
+    {
+      "path": "assets/mobs/salgueiro.png",
+      "size": 34812,
+      "sha256": "686e336a78c84f1e4f37dde2712ded0ee2fa915741698239187d65d9dbc7717d"
+    },
+    {
+      "path": "assets/mobs/zangao.png",
+      "size": 3163,
+      "sha256": "080260d7649bb385c2a15f5706580fbcad009bfe9891641eab53b3cf24f899d7"
+    },
+    {
+      "path": "assets/mobs/zumbi.png",
+      "size": 5319,
+      "sha256": "f9e22b51fae622fc63e96d03dcbcb945a5ff18bc4fc9068613581880d6817425"
     },
     {
       "path": "booster-engine.js",
@@ -35,13 +90,13 @@
     },
     {
       "path": "monster-sprites.js",
-      "size": 43,
-      "sha256": "6a85be3d8c5face2264d7c3f53fe0dc66c2b54fa1bd1c6670c139eb5013e2c90"
+      "size": 498,
+      "sha256": "15e2ad2af6c12db5581f713976d4470bd1fc5f537d9c0afd70a9d104f7b58622"
     },
     {
       "path": "quests.json",
       "size": 516782,
-      "sha256": "4b17d39ec60f619ffa017840abcc6d64e1ecdd3e2d8f95c33f1efad3a5b0e321"
+      "sha256": "4fefd3619aafe430f851e3c0d0919e5fa26b183e3910ac4a477c2919167551fb"
     },
     {
       "path": "route-engine.js",
@@ -50,8 +105,8 @@
     },
     {
       "path": "styles.css",
-      "size": 99493,
-      "sha256": "7566d73ef38e1cef67cca000714f41f439f5fc663365bb7e9def7383d94de35c"
+      "size": 99695,
+      "sha256": "4ac132f2a28bd65dfc3f52fae379bd40453b1e26111081d0d566da791a7293af"
     }
   ]
 }
