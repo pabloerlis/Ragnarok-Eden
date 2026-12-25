@@ -5,8 +5,8 @@
   "files": [
     {
       "path": "app.js",
-      "size": 126708,
-      "sha256": "4da27b94d3c709e05b1ada91b4c07d8a38daca344aaded8c516f8486480047b2"
+      "size": 127295,
+      "sha256": "34633654dc02e5d1271e486b15e41b5524da2198c7a7ddab8f220c688a9e4520"
     },
     {
       "path": "booster-engine.js",
@@ -30,8 +30,13 @@
     },
     {
       "path": "index.html",
-      "size": 5790,
-      "sha256": "ac3ddade6fcf6a7fa79d7a0eaf818430b450300d28d6c121458596fdcbdf408f"
+      "size": 5841,
+      "sha256": "836f6023f97b51a805507bf6808268592c9e90f87bba9eba49b4050c083c23bd"
+    },
+    {
+      "path": "monster-sprites.js",
+      "size": 43,
+      "sha256": "6a85be3d8c5face2264d7c3f53fe0dc66c2b54fa1bd1c6670c139eb5013e2c90"
     },
     {
       "path": "quests.json",
@@ -45,8 +50,8 @@
     },
     {
       "path": "styles.css",
-      "size": 99246,
-      "sha256": "c04bc8dcb7ccaf620a5346a1eb7cf88cfe36dc4e99f61482ecda32ec9dcdd3a8"
+      "size": 99493,
+      "sha256": "7566d73ef38e1cef67cca000714f41f439f5fc663365bb7e9def7383d94de35c"
     }
   ]
 }
