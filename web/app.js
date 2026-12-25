@@ -382,6 +382,16 @@ function relatedHuntPanel(q,hunts){
     return '<div class="related-hunt"><div><strong>'+esc(h.name)+'</strong><small>Nv. '+h.level+' · '+number(h.xpBase)+' XP base · '+esc(map)+'</small><small>'+esc(h.objectives.map(o=>number(o.count)+' × '+o.target).join(' · '))+'</small>'+(h.kind==='sjm'?'<small>Diária · reinício com 3 Águas Minerais</small>':'<small>Diária</small>')+'</div><div class="map-line">'+mapButton(h.npcCoord)+'</div>'+(locked?'<div class="level-warning"><strong>Indisponível para seu nível</strong><small>Requer nível '+h.level+'</small></div>':'')+'<button class="secondary" data-action="related-accept" data-id="'+esc(h.id)+'" '+(locked||st!=='available'?'disabled':'')+'>'+(st==='available'?'Adicionar caçada à rota':esc(statusLabels[st]))+'</button></div>';
   }).join('')+'<p class="muted">Confirme cada contador no jogo; compartilhar o mapa não garante que todos os abates contem para ambas.</p></div></details>';
 }
+function monsterThumbnail(o) {
+  if(o.action!=='caçar'||o.anyMonster)return '';
+  const sprites=window.EdenMobSprites;
+  const file=sprites&&Object.prototype.hasOwnProperty.call(sprites,o.target)?sprites[o.target]:null;
+  if(typeof file!=='string'||!/^assets\/mobs\/[a-z0-9-]+\.png$/.test(file))return '';
+  return '<img class="monster-thumbnail" src="'+esc(file)+'" alt="" width="48" height="48" loading="lazy" decoding="async">';
+}
+document.addEventListener('error',ev=>{
+  if(ev.target?.classList?.contains('monster-thumbnail'))ev.target.hidden=true;
+},true);
 function card(q,forceOpen=false,rewardKind='base') {
   const e=entry(q), s=status(q), id=esc(q.id), expandedRow=forceOpen||openMissions.has(q.id);
   const complete=q.objectives.filter((_,i)=>e.checks.includes(i)).length, locked=q.level>profile().level;
@@ -406,7 +416,7 @@ function card(q,forceOpen=false,rewardKind='base') {
   if(!expandedRow)return start+'<div id="quest-body-'+id+'" hidden></div></article>';
   const act=s==='available'?(locked?'Planejar para depois':'Aceitar missão'):s==='working'?'Concluir todos':s==='ready'?'Marcar entregue':q.repeat?'Iniciar novo ciclo':'Reabrir missão';
   const checkedCount=q.objectives.filter((_,i)=>e.checks.includes(i)).length;
-  const nums=q.objectives.map((o,i)=>'<label class="obj-row '+(e.checks.includes(i)?'checked':'')+'"><input type="checkbox" class="objective-check" data-action="objective" data-id="'+id+'" data-index="'+i+'" '+(e.checks.includes(i)?'checked':'')+' '+(e.delivered?'disabled':'')+'><span class="obj-text"><span class="verb">'+esc(o.action)+'</span> <b>'+(o.count==null?'':number(o.count)+' × ')+esc(o.target)+'</b>'+(o.count==null?' <span class="unknown-count">Quantidade a confirmar</span>':'')+(o.element?'<span class="objective-element" data-element="'+esc(norm(o.element))+'"> '+esc(o.element)+(o.elementLevel?' '+esc(o.elementLevel):'')+'</span>':'')+(o.note?'<span class="objective-note">'+esc(o.note)+'</span>':'')+'</span></label>').join('');
+  const nums=q.objectives.map((o,i)=>'<label class="obj-row '+(e.checks.includes(i)?'checked':'')+'"><input type="checkbox" class="objective-check" data-action="objective" data-id="'+id+'" data-index="'+i+'" '+(e.checks.includes(i)?'checked':'')+' '+(e.delivered?'disabled':'')+'>'+monsterThumbnail(o)+'<span class="obj-text"><span class="verb">'+esc(o.action)+'</span> <b>'+(o.count==null?'':number(o.count)+' × ')+esc(o.target)+'</b>'+(o.count==null?' <span class="unknown-count">Quantidade a confirmar</span>':'')+(o.element?'<span class="objective-element" data-element="'+esc(norm(o.element))+'"> '+esc(o.element)+(o.elementLevel?' '+esc(o.elementLevel):'')+'</span>':'')+(o.note?'<span class="objective-note">'+esc(o.note)+'</span>':'')+'</span></label>').join('');
   const access=q.access, accessible=accessLabels[access.type]||accessLabels.unknown;
   const mapSourced=q.mapEvidence==='source';
   const mapBadge=!q.maps.length?'Mapa não localizado':mapSourced?'Mapa citado em fonte':'Mapa sugerido · confirme no jogo';
