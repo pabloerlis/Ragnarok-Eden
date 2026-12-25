@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.11.0",
+  "catalogVersion": "1.11.1",
   "files": [
     {
       "path": "app.js",
@@ -10,58 +10,58 @@
     },
     {
       "path": "assets/mobs/ambernite.png",
-      "size": 27626,
-      "sha256": "3305c1cf4b464d83e69a97d2b4659e0d3f85c6df0b91548303ba3c92a6493f1a"
+      "size": 2929,
+      "sha256": "f738d59a1fab823045b1195611a85562ce06bfaacd6f147423575c922e4d269d"
     },
     {
       "path": "assets/mobs/esporo.png",
-      "size": 36580,
-      "sha256": "664a63fe749cf774799e68359b0274af346b4b30937b5880453da38f05bd0291"
+      "size": 4129,
+      "sha256": "278ddc2919b85289d116c94c4b7c49bb718a261ecffe432c45c16ae23b3f4461"
     },
     {
       "path": "assets/mobs/esqueleto.png",
-      "size": 8648,
-      "sha256": "4dc79fc72a1972901139cb4a8260a507993ebfa7deba8115f9d27e228fb2b372"
+      "size": 8292,
+      "sha256": "39c118f85d75f6c3bdfb4b61c0b00676bdff57136bcb019bf294e1e5d0cc720b"
     },
     {
       "path": "assets/mobs/hidra.png",
-      "size": 31731,
-      "sha256": "2860fbf97838542a6f9b4e3a38b11894d4c79c33e564ad66be72b597df0fba84"
+      "size": 4435,
+      "sha256": "919b5f0d55528e47ad68df3166fecc982c0513633d28ccb3b09167f22aa691d0"
     },
     {
       "path": "assets/mobs/jiboia.png",
-      "size": 16842,
-      "sha256": "40756cedb9f3d9513f6423589b201480be494d91d785c80b1773ada5f19f4028"
+      "size": 2325,
+      "sha256": "8bd5b5e98bf6c25b53873e1fe437280afa8546e8cf49fb60e0872ba821fb09ca"
     },
     {
       "path": "assets/mobs/pecopeco.png",
-      "size": 43318,
-      "sha256": "f24d044f6a7e7da62fcf6a296d72dff78ddf2021802500246f26ae11a42721e3"
+      "size": 5865,
+      "sha256": "fdca2dbfb890be0c6d89bd551a226f04471621848a81c5727e3c352ca27c7ec1"
     },
     {
       "path": "assets/mobs/rabo-de-verme.png",
-      "size": 3115,
-      "sha256": "2c0c23d3d03940f39b4afc5354a01ae10a8523a05c2085514db67ecba1568b6e"
+      "size": 2804,
+      "sha256": "c93c5395a8df5d4e1420b83abe03203d79d2c17f303132a08a26f18b5fc62330"
     },
     {
       "path": "assets/mobs/rocker.png",
-      "size": 36923,
-      "sha256": "de34f93807b35ab6114aac2ea7a5e9f08e45521a7eff6600f65ff2e495dadb2a"
+      "size": 10155,
+      "sha256": "7e9d8026d41103859145a65c12307dff7805a6f1da12be0df38722c29801ff4c"
     },
     {
       "path": "assets/mobs/salgueiro.png",
-      "size": 34812,
-      "sha256": "686e336a78c84f1e4f37dde2712ded0ee2fa915741698239187d65d9dbc7717d"
+      "size": 8336,
+      "sha256": "c5513c6cb164b73fc527630576de35376019d3848c76fa9d030b1df86bf131eb"
     },
     {
       "path": "assets/mobs/zangao.png",
-      "size": 3163,
-      "sha256": "080260d7649bb385c2a15f5706580fbcad009bfe9891641eab53b3cf24f899d7"
+      "size": 2781,
+      "sha256": "3f30c4676d5ff3c3b3deca848ebea50b2f654c28a2d30e9c7e94009978c1c4c1"
     },
     {
       "path": "assets/mobs/zumbi.png",
-      "size": 5319,
-      "sha256": "f9e22b51fae622fc63e96d03dcbcb945a5ff18bc4fc9068613581880d6817425"
+      "size": 4891,
+      "sha256": "a630306ad180fb5f93677a3b8d4a2b1adfcd7c3aa96fa2fb9fdb675c2aecf062"
     },
     {
       "path": "booster-engine.js",
@@ -96,7 +96,7 @@
     {
       "path": "quests.json",
       "size": 516782,
-      "sha256": "4fefd3619aafe430f851e3c0d0919e5fa26b183e3910ac4a477c2919167551fb"
+      "sha256": "ea6e3e6ee60317261af6dd5422a7c400b88f7af38157df76d1ab3695a9cf997d"
     },
     {
       "path": "route-engine.js",

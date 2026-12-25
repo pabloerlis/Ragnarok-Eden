@@ -2,8 +2,8 @@
 
 Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em português. Interface web responsiva e APK-base Android com dados locais.
 
-## Miniaturas de monstros (v1.11.0)
-- Uma imagem de referência por alvo, exibida ao expandir a missão nas placas e na rota, com carregamento local após sincronizar.
+## Miniaturas de monstros (v1.11.1)
+- Uma miniatura 2D do visual clássico de PC por alvo, exibida ao expandir a missão nas placas e na rota, com carregamento local após sincronizar.
 - Primeira placa (1–39): 11 de 14 alvos. As demais imagens serão acrescentadas progressivamente. Fontes, créditos e condições em [Miniaturas de referência](docs/miniaturas.md).
 
 ## Busca em tempo real na rota (v1.10.2)
