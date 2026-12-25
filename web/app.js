@@ -102,7 +102,7 @@ let state=restore(), view='catalog', db=null, planFilter='all', openDetails=new 
 let timer, syncing=false, advancedOpen=false, visibleLimit=48, clearRouteProfile=null;
 const openBoards=new Set(), openMissions=new Set(), openSteps=new Set();
 let bulkOpen=false, displayOpen=false, profileOpen=false, settingsOpen='', appliedOpen=false;
-let routeMode='checklist', routeSummaryOpen=false,routeMoreOpen=false,journeyControlsOpen=false;
+let routeQuery='', routeMode='checklist', routeSummaryOpen=false,routeMoreOpen=false,journeyControlsOpen=false;
 const pages=new Map();
 let savedFiltersOpen=false,toolsOpen=false,selectionMode=false,selectedIds=new Set(),guideKey='',guideSettingsOpen=false;
 const undoByProfile=new Map();
@@ -112,6 +112,43 @@ const accessSet=()=>new Set(profile().unlocked||[]);
 const routeAPI=()=>window.EdenRoute;
 const favorite=q=>getPrefs().favorites?.includes(q.id);
 const selectedInRoute=()=>db.quests.filter(q=>entry(q).selected);
+// Route lookup is a display-only projection of the character's accepted quests.
+// Match partial words, ignore accents, and combine terms across quest/target/map fields.
+function routeSearchMatch(q,query=routeQuery){
+  const terms=norm(query).trim().split(/\s+/).filter(Boolean);
+  if(!terms.length)return true;
+  const mapTerms=(q.maps||[]).flatMap(m=>{
+    const bio=/^lhz_dun0([1-4])$/.exec(m);
+    return [m,db.mapLabels?.[m],...(bio?['BioLab '+bio[1],'Bio '+bio[1]]:[])];
+  });
+  const hay=norm([q.name,q.group,q.npc,q.board,...mapTerms,...(Array.isArray(q.aliases)?q.aliases:[]),
+    ...q.objectives.flatMap(o=>[o.target,...(Array.isArray(o.aliases)?o.aliases:[])])].join(' '));
+  return terms.every(t=>hay.includes(t));
+}
+const searchedRoute=()=>selectedInRoute().filter(q=>routeSearchMatch(q));
+function routeSearchCount(total=selectedInRoute().length,count=searchedRoute().length){
+  return routeQuery.trim()?count+' de '+total+' '+(total===1?'missão':'missões')+' na rota':'';
+}
+function routeSearchField(total){
+  return '<div class="route-search-panel"><div class="field search"><label class="visually-hidden" for="route-search">Buscar nas missões da rota</label><input id="route-search" type="search" placeholder="Buscar monstro, missão ou mapa" value="'+esc(routeQuery)+'" autocomplete="off" maxlength="160" aria-controls="route-results" aria-describedby="route-search-count"><button type="button" class="search-clear" data-action="clear-route-search" aria-label="Limpar busca da rota" '+(!routeQuery?'hidden':'')+'>×</button></div><p id="route-search-count" role="status" aria-live="polite" '+(!routeQuery.trim()?'hidden':'')+'>'+esc(routeSearchCount(total))+'</p></div>';
+}
+function updateRouteSearch(value){
+  if(view!=='plan')return;
+  routeQuery=String(value??'').slice(0,160);
+  pages.delete('journey');for(const key of pages.keys())if(key.startsWith('route:'))pages.delete(key);
+  guideKey='';
+  const results=$('#route-results');if(!results)return;
+  // Keep the input itself mounted so typing, caret, keyboard and composition are uninterrupted.
+  const focusedSummary=$('.route-summary'),more=$('.route-more'),guide=$('.guide-settings'),display=$('.display-options');
+  if(typeof focusedSummary?.open==='boolean')routeSummaryOpen=focusedSummary.open;
+  if(typeof more?.open==='boolean')routeMoreOpen=more.open;
+  if(typeof guide?.open==='boolean')guideSettingsOpen=guide.open;
+  if(typeof display?.open==='boolean')displayOpen=display.open;
+  const matches=searchedRoute(),count=$('#route-search-count'),clear=$('[data-action="clear-route-search"]');
+  if(count){count.textContent=routeSearchCount(selectedInRoute().length,matches.length);count.hidden=!routeQuery.trim();}
+  if(clear)clear.hidden=!routeQuery;
+  results.innerHTML=routeResults(matches);
+}
 const clearSelection=()=>{selectionMode=false;selectedIds.clear();};
 const setThemes=()=>{const root=document.documentElement;if(root?.dataset){const theme=getPrefs().theme;root.dataset.theme=theme==='auto'?(window.matchMedia?.('(prefers-color-scheme: light)').matches?'light':'dark'):theme;root.dataset.density=getPrefs().density;}};
 
@@ -617,7 +654,7 @@ function removeRecords(ids){
   if(!Object.keys(removed).length)return false;
   profile().progress=next;
   if(!persist()){profile().progress=prev;render();return false;}
-  undoByProfile.set(state.active,removed);clearSelection();guideKey='';render();toast(missionCount(Object.keys(removed).length)+' removidas. Você pode desfazer nesta sessão.');return true;
+  undoByProfile.set(state.active,removed);if(!selectedInRoute().length)routeQuery='';clearSelection();guideKey='';render();toast(missionCount(Object.keys(removed).length)+' removidas. Você pode desfazer nesta sessão.');return true;
 }
 function undoRemoval(){
   const removed=undoByProfile.get(state.active);if(!removed)return false;
@@ -714,7 +751,7 @@ function optimizerPage(){
 }
 let optimizerOpen=false;
 function currentGuide(){
-  const all=db.quests.filter(q=>status(q)==='working');
+  const all=searchedRoute().filter(q=>status(q)==='working');
   const eligible=all.filter(q=>q.level<=profile().level);
   const access=accessSet(), allowed=eligible.filter(q=>!getPrefs().guideConfirmed||routeAPI()?.accessConfirmed(q,access));
   const j=makeJourney(allowed);
@@ -752,7 +789,7 @@ function guidedPanel(ready){
       (shared?'<p class="guide-shared">'+(group.max!=null?'Até '+number(group.max)+' abates se a contagem for simultânea; '+number(group.total)+' se não for.':'Quantidade a confirmar no jogo.')+'</p>':'')+
       '<div class="guide-objectives">'+group.refs.map(r=>'<label class="obj-row"><input class="objective-check" type="checkbox" data-action="objective" data-id="'+esc(r.id)+'" data-index="'+r.index+'"><span class="obj-text"><b>'+(r.count==null?'Quantidade a confirmar':number(r.count)+' ×')+'</b> '+esc(r.name)+'</span></label>').join('')+'</div>'+
       (shared?'<button class="secondary" data-action="guide-finish-group" data-index="'+i+'">Confirmar todos os contadores</button>':'')+'</article>';
-    }).join('')+'</div>':'<div class="empty"><h3>Nenhuma etapa executável</h3><p>'+(ready.length?'Entregue as missões prontas no jogo.':'Adicione missões elegíveis ou revise seus acessos.')+'</p></div>')+'</section>';
+    }).join('')+'</div>':'<div class="empty"><h3>Nenhuma etapa executável</h3><p>'+(routeQuery.trim()?'Nenhuma missão executável corresponde à busca. Abra o checklist para ver os outros estados.':ready.length?'Entregue as missões prontas no jogo.':'Adicione missões elegíveis ou revise seus acessos.')+'</p>'+(routeQuery.trim()?'<button class="secondary" data-action="journey-checklist">Ver checklist</button>':'')+'</div>')+'</section>';
 }
 function toggleMap(map){
   if(!facetIndex.nearMap.some(x=>x.value===map))return;
@@ -791,12 +828,12 @@ function connectionDetail(step){
   return '<details class="portal-detail"><summary>'+path.length+' mapas no trajeto · '+(path.length-1)+' conexões</summary><ol>'+path.map(m=>'<li>'+esc(db.mapLabels?.[m]||m)+' <code>'+esc(m)+'</code></li>').join('')+'</ol></details>';
 }
 function journeyPanel(working,ready) {
-  if(!working.length) return '<section class="journey-panel"><div class="journey-head"><h2>Expedição</h2><p>'+ (ready.length?'Caçadas concluídas. Entregue as missões prontas abaixo.':'Nenhuma caçada pendente na sua rota.')+'</p></div></section>';
+  if(!working.length) return '<section class="journey-panel"><div class="journey-head"><h2>Expedição</h2><p>'+ (routeQuery.trim()?'Nenhuma caçada pendente corresponde à busca.':ready.length?'Caçadas concluídas. Entregue as missões prontas abaixo.':'Nenhuma caçada pendente na sua rota.')+'</p>'+(routeQuery.trim()?'<button class="secondary" data-action="journey-checklist">Ver checklist</button>':'')+'</div></section>';
   if(!window.EdenRoute) return '<section class="journey-panel"><p>Planejador indisponível. O checklist continua funcionando.</p></section>';
   const p=getPrefs(), j=makeJourney(working), t=j.totals, stepPage=pageOf('journey',j.steps);
   const xp=(n,unknown)=>number(n)+(unknown?' + ?':'');
   const distanceLabels={'same-map':'Mesmo mapa','graph':'Conexão registrada','region':'Mesma região (aprox.)','family':'Família de mapas (aprox.)','unknown':'Distância não confirmada'};
-  return '<section class="journey-panel" aria-labelledby="journey-title"><div class="journey-head"><div><h2 id="journey-title">Expedição planejada</h2><p>Sequência sugerida das missões aceitas e ainda em andamento.</p></div><div class="journey-actions"><button class="secondary" data-action="journey-checklist">Ir ao checklist</button><button class="secondary" data-action="copy-route">Copiar sequência /navi</button></div></div>'+
+  return '<section class="journey-panel" aria-labelledby="journey-title"><div class="journey-head"><div><h2 id="journey-title">Expedição planejada</h2><p>Sequência sugerida das missões aceitas e ainda em andamento.</p></div><div class="journey-actions"><button class="secondary" data-action="journey-checklist">Ir ao checklist</button><button class="secondary" data-action="copy-route">'+(routeQuery.trim()?'Copiar sequência filtrada /navi':'Copiar sequência /navi')+'</button></div></div>'+
     '<div class="journey-summary"><div><strong>'+t.stepCount+'</strong><span> etapas · '+t.questCount+' missões</span></div><div><strong>'+xp(t.xpBase,t.unknownBaseXpCount)+'</strong><span> XP base</span></div><div><strong>'+xp(t.xpJob,t.unknownJobXpCount)+'</strong><span> XP classe</span></div></div>'+
     (p.journeyMode==='proximity'?'<div class="route-movement"><strong>'+number(t.knownHops)+' conexões conhecidas</strong><span>'+number(t.unknownMoves)+' '+(t.unknownMoves===1?'deslocamento sem caminho confirmado':'deslocamentos sem caminho confirmado')+'</span></div>':'')+
     '<details class="journey-warning"><summary>Rota de referência · alertas</summary><p>Revise os acessos e mapas alternativos. Conexões registradas não garantem uma rota ótima ou disponível ao seu personagem. '+(t.unknownElementCount?t.unknownElementCount+' objetivo(s) de caça sem elemento confirmado. ':'')+(t.unknownMapCount?t.unknownMapCount+' missão(ões) sem mapa.':'')+'</p>'+
@@ -816,16 +853,23 @@ function journeyPanel(working,ready) {
 function clearRouteButton() {
   return '<button type="button" class="secondary clear-route-button" data-action="clear-route" '+(!Object.keys(profile().progress).length?'disabled':'')+'>Limpar toda a rota</button>';
 }
-function route() {
-  const selected=db.quests.filter(q=>entry(q).selected),
-    working=selected.filter(q=>status(q)==='working'), ready=selected.filter(q=>status(q)==='ready'), done=selected.filter(q=>status(q)==='delivered');
+function routeResults(selected=searchedRoute()){
+  const working=selected.filter(q=>status(q)==='working'),ready=selected.filter(q=>status(q)==='ready'),done=selected.filter(q=>status(q)==='delivered');
   const lanes=[['working','Em andamento',working],['ready','Prontas para entregar',ready],['delivered','Entregues',done]];
   const shown=lanes.filter(([k,,qs])=>planFilter==='all'?qs.length>0:planFilter===k);
+  const noMatches=routeQuery.trim()&&!selected.length;
+  const empty='<div class="empty route-search-empty"><h3>Nenhuma missão da rota encontrada</h3><p>Tente outro nome de missão, monstro ou mapa.</p><button class="secondary" data-action="clear-route-search">Limpar busca</button></div>';
+  return '<section class="route-journey-pane" '+(routeMode!=='journey'?'hidden':'')+'>'+(routeMode==='journey'?(noMatches?empty:journeyPanel(working,ready)):'')+'</section>'+
+    '<section class="route-guided-pane" '+(routeMode!=='guided'?'hidden':'')+'>'+(routeMode==='guided'?(noMatches?empty:guidedPanel(ready)):'')+'</section>'+
+    '<section class="route-checklist-pane" '+(routeMode!=='checklist'?'hidden':'')+'>'+(routeMode==='checklist'?'<details class="route-summary disclosure-section" '+(routeSummaryOpen?'open':'')+'><summary>Resumo de progresso e XP'+(routeQuery.trim()?' · rota completa':'')+'</summary>'+metrics()+'</details><div class="route-tools" id="route-checklist" tabindex="-1"><div class="chips" role="group" aria-label="Estados da rota">'+[['all','Todas',selected],...lanes].map(([k,l,qs])=>'<button class="chip '+(k===planFilter?'active':'')+'" data-action="route-filter" data-filter="'+k+'" aria-pressed="'+(k===planFilter)+'">'+l+' <span>'+qs.length+'</span></button>').join('')+'</div></div>'+
+    (noMatches?empty:'<div class="kanban compact-kanban '+(planFilter!=='all'?'single-lane':'')+'">'+shown.map(([key,title,qs])=>'<section class="lane" id="route-lane-'+key+'" tabindex="-1" aria-label="'+esc(title)+'"><h2 class="lane-title">'+title+' <span>'+qs.length+'</span></h2>'+(qs.length?'<div class="lane-cards">'+routeLaneRows(key,qs)+'</div>'+pager('route:'+key,qs):'<div class="empty lane-empty">Nenhuma missão '+(routeQuery.trim()?'da busca ':'')+'neste estado.</div>')+'</section>').join('')+'</div>')+
+    '<details class="route-more disclosure-section" '+(routeMoreOpen?'open':'')+'><summary>Opções do checklist</summary>'+displayOptions()+'<button class="secondary" data-action="reset-progress">Reiniciar objetivos (manter missões)</button></details>':'')+'</section>';
+}
+function route() {
+  const selected=selectedInRoute(),working=selected.filter(q=>status(q)==='working'),ready=selected.filter(q=>status(q)==='ready');
   return '<div class="heading"><div><h1>Minha rota</h1><p>'+missionCount(selected.length)+' · '+ready.length+' prontas</p></div></div>'+mobileProfile()+
     ((routeMode==='checklist'||!selected.length)?'<div class="route-top-actions">'+clearRouteButton()+'<button class="secondary" data-action="toggle-selection" '+(!selected.length?'disabled':'')+'>'+ (selectionMode?'Sair da seleção':'Selecionar') +'</button></div>'+undoPanel()+routeLibrary()+selectionPanel():'')+
-    (selected.length?routeSettings(working)+'<div class="route-tabs" role="group" aria-label="Modo da rota">'+[['checklist','Checklist'],['journey','Expedição'],['guided','Guiada']].map(([key,label])=>'<button data-action="route-mode" data-key="'+key+'" aria-pressed="'+(routeMode===key)+'">'+label+'</button>').join('')+'</div><section class="route-journey-pane" '+(routeMode!=='journey'?'hidden':'')+'>'+(routeMode==='journey'?journeyPanel(working,ready):'')+'</section><section class="route-guided-pane" '+(routeMode!=='guided'?'hidden':'')+'>'+(routeMode==='guided'?guidedPanel(ready):'')+'</section><section class="route-checklist-pane" '+(routeMode!=='checklist'?'hidden':'')+'>'+(routeMode==='checklist'?'<details class="route-summary disclosure-section" '+(routeSummaryOpen?'open':'')+'><summary>Resumo de progresso e XP</summary>'+metrics()+'</details><div class="route-tools" id="route-checklist" tabindex="-1"><div class="chips" role="group" aria-label="Estados da rota">'+[['all','Todas',selected],...lanes].map(([k,l,qs])=>'<button class="chip '+(k===planFilter?'active':'')+'" data-action="route-filter" data-filter="'+k+'" aria-pressed="'+(k===planFilter)+'">'+l+' <span>'+qs.length+'</span></button>').join('')+'</div>'+
-    '</div>'+
-    '<div class="kanban compact-kanban '+(planFilter!=='all'?'single-lane':'')+'">'+shown.map(([key,title,qs])=>'<section class="lane" id="route-lane-'+key+'" tabindex="-1" aria-label="'+esc(title)+'"><h2 class="lane-title">'+title+' <span>'+qs.length+'</span></h2>'+(qs.length?'<div class="lane-cards">'+routeLaneRows(key,qs)+'</div>'+pager('route:'+key,qs):'<div class="empty lane-empty">Nenhuma missão neste estado.</div>')+'</section>').join('')+'</div><details class="route-more disclosure-section" '+(routeMoreOpen?'open':'')+'><summary>Opções do checklist</summary>'+displayOptions()+'<button class="secondary" data-action="reset-progress">Reiniciar objetivos (manter missões)</button></details>':'')+'</section>'
+    (selected.length?routeSearchField(selected.length)+routeSettings(working)+'<div class="route-tabs" role="group" aria-label="Modo da rota">'+[['checklist','Checklist'],['journey','Expedição'],['guided','Guiada']].map(([key,label])=>'<button data-action="route-mode" data-key="'+key+'" aria-pressed="'+(routeMode===key)+'">'+label+'</button>').join('')+'</div><div id="route-results">'+routeResults()+'</div>'
     :'<div class="empty"><h2>Monte sua rota</h2><p>Adicione uma missão no catálogo ou marque um objetivo para começar.</p><button class="primary" data-view="catalog">Explorar missões</button></div>');
 }
 let accessQuery='',accessOpen='';
@@ -977,7 +1021,7 @@ async function copy(text,notice) {
 }
 function setProfile(k) {
   if(hasOwn(state.profiles,k)) {
-    state.active=k;clearSelection();guideKey='';optimizer.target=0;if(typeof boosterResetStage==='function')boosterResetStage();pages.clear();openDetails.clear();openMissions.clear();openBoards.clear();openSteps.clear();persist();render();
+    state.active=k;routeQuery='';clearSelection();guideKey='';optimizer.target=0;if(typeof boosterResetStage==='function')boosterResetStage();pages.clear();openDetails.clear();openMissions.clear();openBoards.clear();openSteps.clear();persist();render();
   }
 }
 function changeLevel(value) {
@@ -1020,7 +1064,7 @@ function clearRoute() {
   // If storage fails, retain the original progress instead of showing a false reset.
   if(!persist()){active.progress=previous;render();return false;}
   undoByProfile.set(state.active,previous);clearSelection();guideKey='';
-  planFilter='all';routeMode='checklist';pages.clear();openMissions.clear();openSteps.clear();openDetails.clear();
+  planFilter='all';routeQuery='';routeMode='checklist';pages.clear();openMissions.clear();openSteps.clear();openDetails.clear();
   render();window.scrollTo(0,0);
   toast('Rota limpa. Você pode desfazer nesta sessão.');
   return true;
@@ -1033,7 +1077,7 @@ function resetProgress() {
 function deleteProfile() {
   if(Object.keys(state.profiles).length<2)return;
   if(!confirm('Excluir "'+profile().name+'" e todo o seu progresso local? Esta ação não pode ser desfeita sem backup.'))return;
-  undoByProfile.delete(state.active);clearSelection();guideKey='';delete state.profiles[state.active];state.active=Object.keys(state.profiles)[0];persist();render();toast('Personagem excluído.');
+  undoByProfile.delete(state.active);routeQuery='';clearSelection();guideKey='';delete state.profiles[state.active];state.active=Object.keys(state.profiles)[0];persist();render();toast('Personagem excluído.');
 }
 document.addEventListener('click',ev=>{
   const b=ev.target.closest?.('button');if(!b)return;
@@ -1054,6 +1098,7 @@ document.addEventListener('click',ev=>{
     case 'show-filter-results':{const d=$('.filter-advanced');if(d)d.open=false;advancedOpen=false;$('#result-count')?.scrollIntoView?.({block:'start'});break;}
     case 'copy':copy(b.dataset.value);break;
     case 'clear-filters':resetFilters();break;
+    case 'clear-route-search':{const input=$('#route-search');if(input){input.value='';updateRouteSearch('');input.focus?.({preventScroll:true});}break;}
     case 'clear-search':getPrefs().query='';$('#search').value='';persist();renderResults();$('#search').focus?.();break;
     case 'global-search':openBoard('Todas',{keepQuery:true});$('#search').focus?.({preventScroll:true});break;
     case 'page-prev':case 'page-next':{
@@ -1111,18 +1156,18 @@ document.addEventListener('click',ev=>{
       if(n?.trim()){profile().name=n.trim().slice(0,40);persist();render();}
       break;
     }
-    case 'journey-checklist':routeMode='checklist';render();$('#route-checklist')?.scrollIntoView?.({block:'start'});break;
+    case 'journey-checklist':routeMode='checklist';if(routeQuery.trim())planFilter='all';render();$('#route-checklist')?.scrollIntoView?.({block:'start'});break;
     case 'journey-open':{
       if(!q)break;
       if(planFilter!=='all'&&planFilter!==status(q))planFilter='all';
-      routeMode='checklist';const lane=status(q), members=routeRows(db.quests.filter(x=>entry(x).selected&&status(x)===lane));pages.set('route:'+lane,Math.floor(Math.max(0,members.findIndex(x=>x.id===q.id))/(pageSize()||Math.max(1,members.length))));
+      routeMode='checklist';const lane=status(q), members=routeRows(searchedRoute().filter(x=>status(x)===lane));pages.set('route:'+lane,Math.floor(Math.max(0,members.findIndex(x=>x.id===q.id))/(pageSize()||Math.max(1,members.length))));
       expandItem(openMissions,q.id,getPrefs().missionLimit);render();
       const target=$('[data-quest="'+q.id+'"]');
       if(target){target.scrollIntoView?.({block:'start'});target.querySelector?.('[data-action="advance"]')?.focus?.({preventScroll:true});}
       break;
     }
     case 'copy-route':{
-      const working=db.quests.filter(q=>status(q)==='working'), journey=makeJourney(working);
+      const working=searchedRoute().filter(q=>status(q)==='working'), journey=makeJourney(working);
       const maps=journey?journey.steps.flatMap(s=>s.maps):[...new Set(working.flatMap(q=>q.maps))];
       if(!maps.length)toast('Nenhum mapa pendente.');else copy(maps.map(m=>'/navi '+m).join('\n'),maps.length+' comando(s) /navi copiados na ordem sugerida.');
       break;
@@ -1186,8 +1231,8 @@ document.addEventListener('change',ev=>{
   }
   else if(id==='sort'){if(t.value==='proximity'&&!p.facets.nearMap){toast('Escolha um mapa de referência para ordenar por proximidade.');t.value=p.sort;return;}p.sort=t.value;persist();renderResults();}
 });
-document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='search'){getPrefs().query=t.value;renderResults();}else if(t.id==='access-search'){accessQuery=t.value;updateAccessSearch();}else if(t.id==='access-map-query'){accessMapQuery=t.value;$('#access-map-results').innerHTML=mapManagerResults();}else if(t.dataset.facetSearch){const key=t.dataset.facetSearch;facetSearches[key]=t.value;const term=F.normalize(t.value);t.closest('.facet-picker')?.querySelectorAll('[data-choice-search]').forEach(node=>node.hidden=!node.dataset.choiceSearch.includes(term));}});
-document.addEventListener('toggle',ev=>{if(ev.target.isConnected===false)return;if(ev.target.dataset?.huntPanel){if(ev.target.open)openHuntPanels.add(ev.target.dataset.huntPanel);else openHuntPanels.delete(ev.target.dataset.huntPanel);}else if(ev.target.classList?.contains('saved-disclosure'))savedFiltersOpen=ev.target.open;else if(ev.target.classList?.contains('optimizer-config'))optimizerOpen=ev.target.open;else if(ev.target.classList?.contains('route-library'))routeLibraryOpen=ev.target.open;else if(ev.target.classList?.contains('guide-settings'))guideSettingsOpen=ev.target.open;else if(ev.target.classList?.contains('map-manager'))accessMapManagerOpen=ev.target.open;else if(ev.target.classList?.contains('catalog-tools'))toolsOpen=ev.target.open;else if(ev.target.classList?.contains('facet-picker')){const key=ev.target.dataset.facet;if(ev.target.open)openFacets.add(key);else openFacets.delete(key);}else if(ev.target.classList?.contains('filter-advanced'))advancedOpen=ev.target.open;else if(ev.target.classList?.contains('display-options'))displayOpen=ev.target.open;else if(ev.target.classList?.contains('bulk-disclosure'))bulkOpen=ev.target.open;else if(ev.target.classList?.contains('profile-mobile'))profileOpen=ev.target.open;else if(ev.target.classList?.contains('applied-filters'))appliedOpen=ev.target.open;else if(ev.target.classList?.contains('journey-config'))journeyControlsOpen=ev.target.open;else if(ev.target.dataset?.accessKey){const key=ev.target.dataset.accessKey;if(ev.target.open){accessOpen=key;$$('.access-card[open]').filter(d=>d!==ev.target).forEach(d=>d.open=false);}else if(accessOpen===key)accessOpen='';}else if(ev.target.dataset?.settings){const key=ev.target.dataset.settings;if(ev.target.open){settingsOpen=key;$$('.settings-panel[open]').filter(d=>d!==ev.target).forEach(d=>d.open=false);}else if(settingsOpen===key)settingsOpen='';}},true);
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='search'){getPrefs().query=t.value;renderResults();}else if(t.id==='route-search'){updateRouteSearch(t.value);}else if(t.id==='access-search'){accessQuery=t.value;updateAccessSearch();}else if(t.id==='access-map-query'){accessMapQuery=t.value;$('#access-map-results').innerHTML=mapManagerResults();}else if(t.dataset.facetSearch){const key=t.dataset.facetSearch;facetSearches[key]=t.value;const term=F.normalize(t.value);t.closest('.facet-picker')?.querySelectorAll('[data-choice-search]').forEach(node=>node.hidden=!node.dataset.choiceSearch.includes(term));}});
+document.addEventListener('toggle',ev=>{if(ev.target.isConnected===false)return;if(ev.target.dataset?.huntPanel){if(ev.target.open)openHuntPanels.add(ev.target.dataset.huntPanel);else openHuntPanels.delete(ev.target.dataset.huntPanel);}else if(ev.target.classList?.contains('saved-disclosure'))savedFiltersOpen=ev.target.open;else if(ev.target.classList?.contains('optimizer-config'))optimizerOpen=ev.target.open;else if(ev.target.classList?.contains('route-library'))routeLibraryOpen=ev.target.open;else if(ev.target.classList?.contains('route-summary'))routeSummaryOpen=ev.target.open;else if(ev.target.classList?.contains('route-more'))routeMoreOpen=ev.target.open;else if(ev.target.classList?.contains('guide-settings'))guideSettingsOpen=ev.target.open;else if(ev.target.classList?.contains('map-manager'))accessMapManagerOpen=ev.target.open;else if(ev.target.classList?.contains('catalog-tools'))toolsOpen=ev.target.open;else if(ev.target.classList?.contains('facet-picker')){const key=ev.target.dataset.facet;if(ev.target.open)openFacets.add(key);else openFacets.delete(key);}else if(ev.target.classList?.contains('filter-advanced'))advancedOpen=ev.target.open;else if(ev.target.classList?.contains('display-options'))displayOpen=ev.target.open;else if(ev.target.classList?.contains('bulk-disclosure'))bulkOpen=ev.target.open;else if(ev.target.classList?.contains('profile-mobile'))profileOpen=ev.target.open;else if(ev.target.classList?.contains('applied-filters'))appliedOpen=ev.target.open;else if(ev.target.classList?.contains('journey-config'))journeyControlsOpen=ev.target.open;else if(ev.target.dataset?.accessKey){const key=ev.target.dataset.accessKey;if(ev.target.open){accessOpen=key;$$('.access-card[open]').filter(d=>d!==ev.target).forEach(d=>d.open=false);}else if(accessOpen===key)accessOpen='';}else if(ev.target.dataset?.settings){const key=ev.target.dataset.settings;if(ev.target.open){settingsOpen=key;$$('.settings-panel[open]').filter(d=>d!==ev.target).forEach(d=>d.open=false);}else if(settingsOpen===key)settingsOpen='';}},true);
 $('#clear-route-dialog').addEventListener('cancel',()=>{clearRouteProfile=null;});
 $('#new-profile').addEventListener('click',newProfile);
 $('#sync').addEventListener('click',sync);
@@ -1196,7 +1241,7 @@ $('#profile-form').addEventListener('submit',ev=>{
   const name=$('#profile-name').value.trim(),level=Number($('#profile-level').value);
   if(!name||!Number.isInteger(level)||level<1||level>300){toast('Informe nome e nível válido.');return;}
   const id='p'+Date.now().toString(36);
-  state.profiles[id]={name,level,progress:{}};state.active=id;clearSelection();guideKey='';optimizer.target=0;persist();
+  state.profiles[id]={name,level,progress:{}};state.active=id;routeQuery='';clearSelection();guideKey='';optimizer.target=0;persist();
   $('#profile-dialog').close();render();toast('Personagem criado.');
 });
 $('#backup-form').addEventListener('submit',ev=>{
@@ -1206,7 +1251,7 @@ $('#backup-form').addEventListener('submit',ev=>{
     if(data.length>8000000)throw Error('Arquivo muito grande');
     const next=cleanState(JSON.parse(data));
     if(!confirm('Substituir os personagens e progresso atuais pelo backup?'))return;
-    state=next;undoByProfile.clear();clearSelection();guideKey='';optimizer.target=0;pages.clear();state.prefs.facets=F.validForIndex(state.prefs.facets,facetIndex);if(state.prefs.sort==='proximity'&&!state.prefs.facets.nearMap)state.prefs.sort='level';openDetails.clear();openBoards.clear();openMissions.clear();openSteps.clear();reconcileProgress();persist();
+    state=next;routeQuery='';undoByProfile.clear();clearSelection();guideKey='';optimizer.target=0;pages.clear();state.prefs.facets=F.validForIndex(state.prefs.facets,facetIndex);if(state.prefs.sort==='proximity'&&!state.prefs.facets.nearMap)state.prefs.sort='level';openDetails.clear();openBoards.clear();openMissions.clear();openSteps.clear();reconcileProgress();persist();
     $('#backup-dialog').close();render();toast('Backup importado.');
   }catch {
     const error=$('#backup-error');error.textContent='Backup inválido. Confira se copiou o JSON completo.';error.hidden=false;

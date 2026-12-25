@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.10.1",
+  "catalogVersion": "1.10.2",
   "files": [
     {
       "path": "app.js",
-      "size": 122248,
-      "sha256": "74241f97adc320064f4c78be133abfd1c458e4ba5ff5ce2ba5017125b9f37110"
+      "size": 126708,
+      "sha256": "4da27b94d3c709e05b1ada91b4c07d8a38daca344aaded8c516f8486480047b2"
     },
     {
       "path": "booster-engine.js",
@@ -36,7 +36,7 @@
     {
       "path": "quests.json",
       "size": 516782,
-      "sha256": "56ac6ac61ad630e4c5637130d063e1938e9d9ffad839983e3741b467126d09c8"
+      "sha256": "4b17d39ec60f619ffa017840abcc6d64e1ecdd3e2d8f95c33f1efad3a5b0e321"
     },
     {
       "path": "route-engine.js",
@@ -45,8 +45,8 @@
     },
     {
       "path": "styles.css",
-      "size": 98798,
-      "sha256": "d61d2dd2432d86f87db65844057e227abc70e8d4ff6f880ab04c10e190d1d6cb"
+      "size": 99246,
+      "sha256": "c04bc8dcb7ccaf620a5346a1eb7cf88cfe36dc4e99f61482ecda32ec9dcdd3a8"
     }
   ]
 }

@@ -743,10 +743,70 @@ async function testMultiBoardRoute(browser){
     console.log('OK: 2 placas, nível 131, 42 missões em lote, XP individual, por placa, deslocamento, preservação de objetivos e persistência.');
   }finally{await ctx.close();}
 }
+async function testLiveRouteSearch(browser){
+  const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
+  try{
+    const mage='120-140-130-cobaia-mago', thief='120-140-130-cobaia-gatuna', magma='100-110-100-mutacao-vulcanica';
+    await setMobileLevel(page,131);
+    await page.evaluate(({mage,thief,magma})=>{
+      const st=JSON.parse(localStorage.getItem('eden.state.v1'));
+      st.profiles.default.progress={
+        [mage]:{selected:true,checks:[0],delivered:true},
+        [thief]:{selected:true,checks:[],delivered:false},
+        [magma]:{selected:true,checks:[],delivered:false}
+      };
+      st.prefs.query='magmaring';localStorage.setItem('eden.state.v1',JSON.stringify(st));
+    },{mage,thief,magma});
+    await page.reload();await waitForList(page);await page.locator('#search').fill('magmaring');await clickView(page,'plan');
+    const search=page.locator('#route-search');
+    const progress=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('eden.state.v1')).profiles.default.progress);
+    const before=await progress();
+    await search.tap();await search.evaluate(el=>window.__routeInput=el);
+    await search.pressSequentially('laur');
+    assert.equal(await page.evaluate(()=>window.__routeInput===document.activeElement),true,'search field remains mounted and focused while typing');
+    assert.equal(await page.locator('#route-search-count').textContent(),'1 de 3 missões na rota');
+    assert.equal(await page.locator('#route-results [data-quest]').count(),1);
+    assert.equal(await page.locator('#route-results [data-quest]').getAttribute('data-quest'),mage);
+    assert.equal(await page.locator('#route-lane-delivered [data-quest]').count(),1);
+    await search.fill('BioLab 2');assert.equal(await page.locator('#route-results [data-quest]').count(),2);
+    await search.fill('lhz_dun02');assert.equal(await page.locator('#route-results [data-quest]').count(),2);
+    await search.fill('cobaia arqueiro');
+    assert.equal(await page.locator('#route-results [data-quest]').count(),0,'unaccepted catalog quests never appear');
+    assert.match(await page.locator('.route-search-empty').textContent(),/Nenhuma missão da rota encontrada/);
+    assert.deepEqual(await progress(),before);
+    await search.fill('wickebine');assert.equal(await page.locator('#route-results [data-quest]').count(),1);
+    await page.locator('[data-action="route-mode"][data-key="journey"]').tap();
+    assert.equal(await search.inputValue(),'wickebine');
+    assert.equal(await page.locator('.journey-quests [data-action="journey-open"]').count(),1);
+    await page.locator('[data-action="copy-route"]').tap();
+    assert.equal(await page.evaluate(()=>window.__qaCopied),'/navi lhz_dun02');
+    await page.locator('[data-action="route-mode"][data-key="guided"]').tap();
+    assert.equal(await page.locator('.guide-objectives [data-id="'+thief+'"]').count(),1);
+    assert.equal(await page.locator('.guide-objectives [data-id="'+magma+'"]').count(),0);
+    await page.locator('[data-action="route-mode"][data-key="checklist"]').tap();
+    await search.fill('mutação mag');
+    const target=page.locator('[data-quest="'+magma+'"]');
+    await target.locator('[data-action="mission-toggle"]').tap();
+    await target.locator('[data-action="objective"]').first().click();
+    assert.equal(await search.inputValue(),'mutação mag');
+    assert.ok((await progress())[magma].checks.includes(0));
+    assert.deepEqual((await progress())[mage],before[mage]);
+    await search.fill('ve_fild03');assert.equal(await page.locator('#route-results [data-quest]').count(),1);
+    await noOverflow(page,'live route search mobile');
+    await screenshot(page,'mobile-busca-rota');
+    await page.locator('.route-search-panel [data-action="clear-route-search"]').tap();
+    assert.equal(await search.inputValue(),'');
+    assert.equal(await page.locator('#route-results [data-quest]').count(),3);
+    await clickView(page,'catalog');assert.equal(await page.locator('#search').inputValue(),'magmaring');
+    assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
+    console.log('OK: busca por caracteres, monstro, missão e mapa, nomes sem acento, estados, guia/expedição, cópia filtrada e progresso preservado.');
+  }finally{await ctx.close();}
+}
 (async()=>{
   fs.mkdirSync(out,{recursive:true});
   const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader']});
   try {
+    await testLiveRouteSearch(browser);
     await testMultiBoardRoute(browser);
     await testComplementaryHunts(browser);
     await testAssistantTools(browser);

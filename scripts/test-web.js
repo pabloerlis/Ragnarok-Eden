@@ -98,5 +98,19 @@ setImmediate(()=>{
   assert.equal(run("filtered()[0].id"),"120-140-130-cobaia-mago");
   run("state.prefs.query='laurell weinder';var bioQuest=db.quests.find(q=>q.id==='120-140-130-cobaia-mago');setEntry(bioQuest,e=>{e.selected=true;e.checks=[0]});reconcileProgress()");
   assert.equal(run("status(bioQuest)"),"ready");
+  // The route search is temporary, accent-insensitive and limited to accepted quests.
+  run("profile().progress={}; profile().level=131; state.prefs.query='magmaring'; var testBio=db.quests.find(q=>q.id==='120-140-130-cobaia-mago'); setEntry(testBio,e=>{e.selected=true;e.checks=[0];e.delivered=true}); var testMagma=db.quests.find(q=>q.id==='100-110-100-mutacao-vulcanica');setEntry(testMagma,e=>e.selected=true); routeQuery='biolab 2 laur'");
+  assert.equal(run("searchedRoute().length"),1);
+  assert.equal(run("searchedRoute()[0].id"),"120-140-130-cobaia-mago");
+  run("routeQuery='LH Z no-result'");
+  assert.equal(run("searchedRoute().length"),0);
+  run("routeQuery='lhz_dun02'");
+  assert.equal(run("searchedRoute().length"),1);
+  run("routeQuery='mutacao MAG'");
+  assert.equal(run("searchedRoute()[0].id"),"100-110-100-mutacao-vulcanica");
+  assert.equal(run("state.prefs.query"),"magmaring");
+  assert.equal(run("status(testBio)"),"delivered");
+  run("routeQuery='';");
+  assert.equal(run("searchedRoute().length"),2);
   console.log("OK: catálogo, filtros, busca, estados do checklist, persistência, comando navi, acesso e entradas inválidas.");
 });
