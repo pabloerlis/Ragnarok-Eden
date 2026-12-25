@@ -2,9 +2,9 @@
 
 Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em português. Interface web responsiva e APK-base Android com dados locais.
 
-## Miniaturas de monstros (v1.12.0)
+## Miniaturas de monstros (v1.13.0)
 - Uma miniatura 2D do visual clássico de PC por alvo, exibida ao expandir a missão nas placas e na rota, com carregamento local após sincronizar.
-- Primeira placa (1–39): 11 de 14 alvos. Segunda placa (40–69): 31 de 53 alvos, com 30 novas miniaturas e a Hidra reutilizada. Total: 41 imagens clássicas distintas. Fontes, créditos e condições em [Miniaturas de referência](docs/miniaturas.md).
+- Placas 1–39: 11/14; 40–69: 31/53; 70–99: 35/62; 100–110: 20/42. Total: 96 imagens clássicas distintas, 55 novas nesta versão. Fontes, créditos e condições em [Miniaturas de referência](docs/miniaturas.md).
 
 ## Busca em tempo real na rota (v1.10.2)
 - Campo próprio em **Minha rota**: filtra somente missões aceitas por nome da missão, monstro/alias ou nome/código do mapa; combina termos parciais sem distinguir acentos e maiúsculas.

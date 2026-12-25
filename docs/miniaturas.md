@@ -64,6 +64,81 @@ Pendentes (22): Arenoso, Caranguejo, Carniçal, Crocodilo, Estrela do Mar, Golem
 
 A fonte oficial consultada não disponibilizou as três miniaturas restantes da primeira placa; não foram usadas outras espécies ou artes estilizadas no lugar delas. Referências externas para identificação: [Megalodon](https://ragnaplace.com/pt/ro/latam/mob/1064), [Muka](https://ragnaplace.com/pt/ro/latam/mob/1055) e [Sapo de Thara](https://ragnaplace.com/pt/ro/latam/mob/1034).
 
+## Terceira placa (70–99) — v1.13.0
+
+35 de 62 alvos com imagens de referência; 35 novas miniaturas.
+Nuvem Tóxica/Noxious (1620) e Nuvem Venenosa/Venomous (1621), Jing Guai (1517), Mineiros/Pitman (1616) e Rochoso/Sleeper (1386) foram conferidos na base LATAM.
+
+| Alvo | Arquivo | Fonte |
+|---|---|---|
+| Agressor | agressor.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-006.gif) |
+| Alma Penada | alma-penada.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/8-001.gif) |
+| Baba-Yaga | baba-yaga.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/babayaga.gif) |
+| Bathory | bathory.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-072.gif) |
+| Bode | bode.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/goat.gif) |
+| Druida Maligno | druida-maligno.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-012.gif) |
+| Ermitão Maligno | ermitao-maligno.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/evilcloudhermit.gif) |
+| Espírito do Vento | espirito-do-vento.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-014.gif) |
+| Grand Peco | grand-peco.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/grandpeco.gif) |
+| Harpia | harpia.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/harpy.gif) |
+| Jing Guai | jing-guai.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/limemangryang.gif) |
+| Louva-a-Deus | louva-a-deus.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/mantis.gif) |
+| Marionete | marionete.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/marionette.gif) |
+| Metaling | metaling.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/metaling.gif) |
+| Mi Gao | mi-gao.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/increasesoil.gif) |
+| Mineiros | mineiros.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/bitman.gif) |
+| Mineral | mineral.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/mineral.gif) |
+| Miyabi Ningyo | miyabi-ningyo.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/miyabi.gif) |
+| Mula Sem Cabeça | mula-sem-cabeca.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/8-002.gif) |
+| Ninfa Perversa | ninfa-perversa.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/wickednymph.gif) |
+| Nuvem Tóxica | nuvem-toxica.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/noxious.gif) |
+| Nuvem Venenosa | nuvem-venenosa.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/venomous.gif) |
+| Obsidiana | obsidiana.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/obsidian.gif) |
+| Pessegueira Encantada | pessegueira-encantada.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/livepeachtree.gif) |
+| Petite Verde | petite-verde.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/petite.gif) |
+| Petite Voador | petite-voador.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/skypetite.gif) |
+| Planta Carnívora | planta-carnivora.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/flora.gif) |
+| Rafflesia | rafflesia.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/rafflesia.gif) |
+| Rochoso | rochoso.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/sleeper.gif) |
+| Sacerdote Maldito | sacerdote-maldito.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/darkpriest.gif) |
+| Stapo | stapo.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/stapo.gif) |
+| Talo de Verme | talo-de-verme.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-043.gif) |
+| Tamruan | tamruan.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-056.gif) |
+| Ursinho | ursinho.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/teddybear.gif) |
+| Yao Jun | yao-jun.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/hyegun.gif) |
+
+Pendentes (27): Alarme, Aquecedor, Batedor, Breeze, Coelho, Congelador, Deviruchi, Esqueleto Prisioneiro, Fornalha Velha, Holden, Injustiçado, Kikimora, Lavadeira, Novus Dourado, Novus Escarlate, Pesadelo, Punk, Relógio, Rideword, Roween, Rybio, Sacerdote Maldito Feroz, Shinobi, Siroma, Solidificador, Zumbi Atirador, Zumbi Prisioneiro.
+
+## Quarta placa (100–110) — v1.13.0
+
+20 de 42 alvos com imagens de referência; 20 novas miniaturas.
+As variantes Dimik e Venatu foram associadas pelos elementos e identificadores da base LATAM (Dimik 1670–1673; Venatu 1676–1679), e conferidas pelas cores visíveis no catálogo japonês. Os três Kobolds foram associados pelo tipo de arma.
+
+| Alvo | Arquivo | Fonte |
+|---|---|---|
+| Andarilho | andarilho.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-036.gif) |
+| Anolian | anolian.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-007.gif) |
+| Arclouse | arclouse.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-004.gif) |
+| Cavaleiro do Abismo | cavaleiro-do-abismo.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-127.gif) |
+| Dimik Azul | dimik-azul.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-005.gif) |
+| Dimik Laranja | dimik-laranja.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-002.gif) |
+| Dimik Verde | dimik-verde.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-015.gif) |
+| Dimik Vermelho | dimik-vermelho.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-068.gif) |
+| Khalitzburg | khalitzburg.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-020.gif) |
+| Kobold de Machado | kobold-de-machado.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/Kobold_1.gif) |
+| Kobold de Martelo | kobold-de-martelo.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/Kobold_2.gif) |
+| Kobold de Maça | kobold-de-maca.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/Kobold_3.gif) |
+| Majoruros | majoruros.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-040.gif) |
+| Mímico Antigo | mimico-antigo.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-018.gif) |
+| Pesadelo Sombrio | pesadelo-sombrio.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-060.gif) |
+| Raydric | raydric.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/8-005.gif) |
+| Venatu Azul | venatu-azul.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/icevenatu.gif) |
+| Venatu Laranja | venatu-laranja.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/earthvenatu.gif) |
+| Venatu Roxo | venatu-roxo.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/venatu.gif) |
+| Venatu Verde | venatu-verde.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/windvenatu.gif) |
+
+Pendentes (22): Barão Coruja, Carat, Cornus, Deletério, Drosera, Exterminador, Gazeti, Larva de Centopeia, Leão de Vinhas, Lobo do Deserto, Magmaring, Muscipular, Naga, Nepenthes, Palavra Morta, Pinguicula, Pinguicula Sombria, Sting, Titã de Gelo, Vento da Colina, Vespa Vagalume, Yeti.
+
 ## Direitos e créditos
 
 © Gravity Co., Ltd. & Lee MyoungJin(studio DTDS). All Rights Reserved.  
