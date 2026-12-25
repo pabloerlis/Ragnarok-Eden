@@ -1397,3 +1397,6 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 .route-search-panel input[type=search]{width:100%;min-height:46px;font-size:16px;background:var(--surface)}
 .route-search-panel #route-search-count{margin:0;padding:0 2px;color:var(--muted);font-size:12px}
 .route-search-empty{margin-top:10px}
+
+/* Miniaturas de referência: somente arquivos locais indexados. */
+.monster-thumbnail{display:block;flex:0 0 48px;width:48px;height:48px;object-fit:contain;image-rendering:pixelated;border-radius:6px;background:var(--surface-inset);padding:3px}
