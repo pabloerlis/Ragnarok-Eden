@@ -4,11 +4,12 @@
   'use strict';
   const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const collator=new Intl.Collator('pt-BR',{sensitivity:'base',numeric:true});
-  const keys=['levels','elements','monsters','maps','groups','kinds','access','statuses','mapEvidence','mapHunts'];
-  const labels={levels:'Níveis',elements:'Elementos',monsters:'Monstros-alvo',maps:'Mapas',groups:'Regiões / grupos',kinds:'Tipo de missão',access:'Acesso',statuses:'Estado',mapEvidence:'Evidência do mapa',mapHunts:'Caçadas extras no mapa'};
+  const keys=['levels','elements','monsters','maps','groups','kinds','access','statuses','mapEvidence','mapHunts','boards'];
+  const labels={levels:'Níveis',elements:'Elementos',monsters:'Monstros-alvo',maps:'Mapas',groups:'Regiões / grupos',kinds:'Tipo de missão',access:'Acesso',statuses:'Estado',mapEvidence:'Evidência do mapa',mapHunts:'Caçadas extras no mapa',boards:'Placas'};
   const elements=['Neutro','Água','Terra','Fogo','Vento','Veneno','Sagrado','Sombrio','Fantasma','Maldito'];
   const accessLabels={normal:'Sem quest documentada',npc:'Entrada por NPC',quest:'Quest indicada',item:'Item de acesso',unknown:'Acesso a confirmar',unconfirmed:'Sem confirmação completa'};
   const statusLabels={available:'Na placa',working:'Em andamento',ready:'Pronta',delivered:'Entregue'};
+  const boardNames={'1–39':'Placa 1–39','40–69':'Placa 40–69','70–99':'Placa 70–99','100–110':'Placa 100–110','120–140':'Placa 120–140','130+':'Placa avançada · 130–190+','Especiais':'Caçadas especiais','Entrega':'Entrega de itens','SJM':'Sociedade de Monstros','Diárias':'Caçadas diárias'};
   const kindLabels={plate:'Placa por nível',special:'Caçada especial',delivery:'Entrega de itens',sjm:'Sociedade de Monstros',daily:'Caçada diária de mapa'};
   const evidenceLabels={source:'Mapa citado em fonte',suggested:'Mapa sugerido',unknown:'Sem mapa conhecido'};
   const option=(value,label,search='')=>({value:String(value),label:String(label),search:normalize(label+' '+search+' '+value)});
@@ -48,6 +49,7 @@
     const sorted=arr=>arr.sort((a,b)=>collator.compare(a.label,b.label)||collator.compare(a.value,b.value));
     const mapOption=m=>option(m,db.mapLabels?.[m]?db.mapLabels[m]+' · '+m:m,m);
     const data={
+      boards:Object.entries(boardNames).filter(([b])=>quests.some(q=>q.board===b)).map(([b,label])=>option(b,label)),
       levels:[...levels].sort((a,b)=>Number(a)-Number(b)).map(v=>option(v,'Nível '+v)),
       elements:[...elements.map(v=>option(v,v)),option('unknown','Sem elemento confirmado')],
       monsters:sorted([...monsterMap].map(([key,x])=>option(key,x.label,[...x.aliases].join(' ')))),
@@ -108,7 +110,7 @@
   function matches(q,c,getStatus=()=>null){
     const {f,sets:s}=c;
     const any=(key,value)=>!s[key].size||s[key].has(value);
-    if(!any('levels',String(q.level))||!any('groups',q.group)||!any('kinds',q.kind)||!any('statuses',getStatus(q)))return false;
+    if(!any('boards',q.board)||!any('levels',String(q.level))||!any('groups',q.group)||!any('kinds',q.kind)||!any('statuses',getStatus(q)))return false;
     if(s.access.size&&!s.access.has(q.access?.type)&&!(s.access.has('unconfirmed')&&['normal','unknown'].includes(q.access?.type)))return false;
     const evidence=!(q.maps||[]).length?'unknown':q.mapEvidence==='source'?'source':'suggested';
     if(!any('mapEvidence',evidence))return false;

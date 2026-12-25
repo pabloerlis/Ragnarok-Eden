@@ -685,10 +685,69 @@ async function testComplementaryHunts(browser){
     console.log('OK: caçada extra no dropdown do Éden, NPC copiável, inclusão na rota, guia combinado, novo ciclo e filtro no celular.');
   }finally{await ctx.close();}
 }
+async function testMultiBoardRoute(browser){
+  const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
+  try{
+    await setMobileLevel(page,131);
+    const picker=page.locator('.board-selector [data-facet="boards"]');
+    await picker.locator('summary').tap();
+    await picker.locator('input[value="120–140"]').check();
+    await picker.locator('input[value="130+"]').check();
+    const expected=data.quests.filter(q=>['120–140','130+'].includes(q.board)&&q.level<=131);
+    assert.equal(expected.length,42);
+    assert.match(await page.locator('#accept-selected-boards').textContent(),/42/);
+    assert.equal(await page.locator('.board-toggle').count(),2);
+    await noOverflow(page,'multi-board scope');
+    await screenshot(page,'mobile-selecao-multipla');
+    // The bulk action must not be restricted to rendered or open accordions.
+    await page.locator('#accept-selected-boards').tap();
+    const state=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('eden.state.v1')));
+    const progress=(await state()).profiles.default.progress;
+    assert.deepEqual(Object.keys(progress).sort(),expected.map(q=>q.id).sort());
+    assert.equal(await page.locator('#accept-selected-boards').isDisabled(),true);
+    await clickView(page,'plan');
+    const selector=page.locator('#journey-mode');
+    const byId=new Map(data.quests.map(q=>[q.id,q]));
+    await selector.selectOption('xpQuest');
+    const lane=page.locator('#route-lane-working');
+    const rewards=await lane.locator('[data-quest]').evaluateAll(es=>es.map(e=>e.dataset.quest));
+    const amounts=rewards.map(id=>byId.get(id).xpBase);
+    assert.deepEqual(amounts,amounts.slice().sort((a,b)=>b-a));
+    const firstId=await lane.locator('[data-quest]').first().getAttribute('data-quest');
+    const first=page.locator('[data-quest="'+firstId+'"]');
+    await first.locator('[data-action="mission-toggle"]').tap();
+    await first.locator('[data-action="objective"]').first().click();
+    assert.ok((await state()).profiles.default.progress[firstId].checks.includes(0));
+    const after=(await state()).profiles.default.progress;
+    await selector.selectOption('board');
+    assert.match(await lane.locator('.route-board-heading').first().textContent(),/120–140/);
+    await noOverflow(page,'ordered checklist');
+    await screenshot(page,'mobile-rota-por-placa');
+    await page.locator('[data-action="route-mode"][data-key="journey"]').tap();
+    await selector.selectOption('xpQuest');
+    assert.match(await page.locator('.journey-step').first().locator('.step-preview strong').textContent(), /.+/);
+    await selector.selectOption('proximity');
+    const config=page.locator('.journey-config');
+    if(!await config.evaluate(e=>e.open))await config.locator('summary').tap();
+    const start=expected.find(q=>q.maps.length===1&&q.mapEvidence==='source').maps[0];
+    await page.locator('#journey-start').selectOption(start);
+    assert.match(await page.locator('.route-movement').textContent(),/conexões conhecidas/);
+    await noOverflow(page,'route optimized mobile');
+    await screenshot(page,'mobile-roteiro-otimizado');
+    assert.deepEqual((await state()).profiles.default.progress,after);
+    await page.reload();await waitForList(page);await clickView(page,'plan');
+    assert.equal(await page.locator('#journey-mode').inputValue(),'proximity');
+    assert.equal(await page.locator('#journey-start').inputValue(),start);
+    assert.deepEqual((await state()).profiles.default.progress,after);
+    assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
+    console.log('OK: 2 placas, nível 131, 42 missões em lote, XP individual, por placa, deslocamento, preservação de objetivos e persistência.');
+  }finally{await ctx.close();}
+}
 (async()=>{
   fs.mkdirSync(out,{recursive:true});
   const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader']});
   try {
+    await testMultiBoardRoute(browser);
     await testComplementaryHunts(browser);
     await testAssistantTools(browser);
     await testFlow(browser,{width:1440,height:900},'desktop');

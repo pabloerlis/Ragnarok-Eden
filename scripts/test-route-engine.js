@@ -93,3 +93,26 @@ assert.equal(combination[0].quest.id,'A');
 assert.equal(combination[0].inRouteMap,1);
 assert.deepEqual(rankCandidates([first,repeat,other,missing],db,{level:100,target:120,confirmed:['prt_fild01'],onlyConfirmed:true}).map(x=>x.quest.id).sort(),['A','H']);
 console.log('OK: alvo compartilhado, progresso individual, índice XP/abate, proximidade, combinações e acessos.');
+
+// Individual XP ordering is not the same as summed XP per map.
+const individual=build(sample,db,{mode:'xpQuest'});
+assert.equal(individual.steps.length,sample.length);
+assert.deepEqual(individual.steps.map(s=>s.quests[0].id),['D','B','A','C','E','F']);
+const boardSample=[{...sample[0],board:'130+',level:130},{...sample[1],board:'120–140',level:120},{...sample[2],board:'120–140',level:130}];
+const byBoard=build(boardSample,db,{mode:'board'});
+assert.deepEqual(byBoard.steps.map(s=>s.board),['120–140','120–140','130+']);
+assert.equal(byBoard.totals.questCount,3);
+// Prove the small connected case reaches the actual minimum of every permutation.
+const graph={start:['a','b'],a:['start','b'],b:['start','a','c'],c:['b','d'],d:['c']};
+const targets=['a','b','c','d'].map(m=>quest(m,[m],'',1,1));
+const exactPlan=build(targets,{mapAdjacency:graph},{mode:'proximity',startMap:'start'});
+function distance(a,b){const q=[a],d=new Map([[a,0]]);for(const m of q)for(const next of graph[m]||[])if(!d.has(next)){d.set(next,d.get(m)+1);q.push(next);}return d.get(b);}
+function permutations(arr){return arr.length?arr.flatMap((item,i)=>permutations(arr.filter((_,j)=>j!==i)).map(rest=>[item,...rest])):[[]];}
+const best=Math.min(...permutations(targets.map(q=>q.maps[0])).map(seq=>seq.reduce((n,m,i)=>n+distance(i?seq[i-1]:'start',m),0)));
+assert.equal(exactPlan.totals.knownHops,best);
+assert.equal(exactPlan.totals.unknownMoves,0);
+for(const step of exactPlan.steps){assert.equal(step.path.at(-1),step.map);assert.equal(step.path.length-1,step.distance);for(let i=1;i<step.path.length;i++)assert.ok(graph[step.path[i-1]].includes(step.path[i]));}
+const disconnected=build(targets,{mapAdjacency:{a:['b']}},{startMap:'a'});
+assert.ok(disconnected.totals.unknownMoves>0);
+assert.ok(disconnected.steps.some(s=>s.distance===null&&!s.path.length));
+console.log('OK: XP individual, placas, ótimo exato em grafo pequeno e caminhos dirigidos sem inventar conexões.');

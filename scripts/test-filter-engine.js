@@ -58,3 +58,9 @@ assert.equal(huntMatch({...eden(db),mapEvidence:'suggested'},{mapHunts:['has']},
 assert.equal(huntMatch({...eden(db),maps:['ve_fild03','pay_fild08']},{mapHunts:['has'],maps:['pay_fild08']},100),false);
 assert.equal(F.createIndex(db).monsters.some(o=>o.value==='monstros elegíveis do mapa'),false);
 console.log('OK: caçadas complementares, nível, filtros combinados, mapas alternativos e objetivos genéricos sem falsos positivos.');
+const bScope=F.prepare({...F.empty(),boards:['120–140','130+']},db,131);
+const scoped=db.quests.filter(q=>q.level<=131&&F.matches(q,bScope));
+assert.equal(scoped.length,42);
+assert.ok(scoped.every(q=>['120–140','130+'].includes(q.board)));
+assert.ok(!F.matches(db.quests.find(q=>q.board==='100–110'),bScope));
+console.log('OK: seleção múltipla de placas com união e nível.');

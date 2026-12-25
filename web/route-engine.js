@@ -5,6 +5,9 @@
   const compareText = (a,b) => collator.compare(String(a??''),String(b??''));
   const normalize = value => String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const compareNames = (a,b) => compareText(a.name,b.name)||compareText(a.id,b.id);
+  const boardOrder=['1–39','40–69','70–99','100–110','120–140','130+','Especiais','Entrega','SJM','Diárias'];
+  const modes=['proximity','xp','job','xpQuest','jobQuest','board','element','efficiency','az','level','map'];
+  const boardRank=b=>{const i=boardOrder.indexOf(b);return i<0?boardOrder.length:i;};
   const distinct = values => [...new Set(values.filter(Boolean))];
   const knownXP = value => typeof value==='number' && Number.isFinite(value) && value>=0;
   const elements = {
@@ -93,6 +96,7 @@
       region:regions.length===1?regions[0]:null,regions,
       family:maps.length===1?mapFamily(maps[0]):null,
       quests:members.map(m=>m.quest).sort(compareNames),
+      board:members.every(m=>m.quest.board===members[0].quest.board)?members[0].quest.board:null,
       elements:distinct(members.flatMap(m=>m.elements)).sort(compareText),
       unknownElementCount:members.reduce((s,m)=>s+m.unknownElementCount,0),
       huntObjectives:members.reduce((s,m)=>s+m.huntObjectives,0),
@@ -104,23 +108,26 @@
       distance:null,distanceEvidence:'unknown'
     };
   }
-  // Optional future catalog field: explicit directed map connection graph
-  // {mapId:[reachableMapId,...]}. The current catalog has no such graph.
-  function knownDistances(graph,start) {
-    const distances=new Map();
-    if(!start||!graph||typeof graph!=='object'||!Array.isArray(graph[start])) return distances;
+  // Directed BFS provides actual hop counts and reconstructible paths.
+  function pathIndex(graph,start) {
+    const distances=new Map(), previous=new Map();
+    if(!start)return {distances,previous};
     const queue=[start];distances.set(start,0);
-    for(let i=0;i<queue.length;i++) {
+    for(let i=0;i<queue.length;i++){
       const map=queue[i];
-      if(!Object.prototype.hasOwnProperty.call(graph,map)||!Array.isArray(graph[map])) continue;
-      for(const next of graph[map]) {
-        if(typeof next==='string'&&!distances.has(next)) {
-          distances.set(next,distances.get(map)+1);
-          queue.push(next);
-        }
+      if(!graph||!Object.prototype.hasOwnProperty.call(graph,map)||!Array.isArray(graph[map]))continue;
+      for(const next of graph[map])if(typeof next==='string'&&!distances.has(next)){
+        distances.set(next,distances.get(map)+1);previous.set(next,map);queue.push(next);
       }
     }
-    return distances;
+    return {distances,previous};
+  }
+  function knownDistances(graph,start){return pathIndex(graph,start).distances;}
+  function connectionPath(index,start,end){
+    if(!start||!end||!index.distances.has(end))return [];
+    const result=[end];
+    while(result.at(-1)!==start){const prev=index.previous.get(result.at(-1));if(!prev)return [];result.push(prev);}
+    return result.reverse();
   }
   function relationship(step,position,distances) {
     if(!step.maps.length) return {distance:null,distanceEvidence:'unknown',rank:4};
@@ -138,26 +145,65 @@
     return {map:step.map||'',region:step.region||''};
   }
   function orderByProximity(steps,db,position) {
-    const remaining=[...steps], ordered=[];
-    while(remaining.length) {
-      const distances=knownDistances(db?.mapAdjacency,position.map);
-      let bestIndex=0;
-      const relationships=remaining.map(step=>relationship(step,position,distances));
-      const compare=(a,b)=>{
-        const ra=relationships[a],rb=relationships[b],sa=remaining[a],sb=remaining[b];
-        return Number(!sa.maps.length)-Number(!sb.maps.length)
-          ||ra.rank-rb.rank
-          ||(ra.distance??Infinity)-(rb.distance??Infinity)
-          ||sb.quests.length-sa.quests.length
-          ||compareText(sa.key,sb.key);
-      };
-      for(let i=1;i<remaining.length;i++) if(compare(i,bestIndex)<0) bestIndex=i;
-      const step=remaining.splice(bestIndex,1)[0];
-      const {distance,distanceEvidence}=relationships[bestIndex];
-      ordered.push({...step,distance,distanceEvidence});
-      position=positionAfter(step);
+    // Unlocated and multi-map tasks retain a separate, explicitly uncertain suffix.
+    const exact=steps.filter(s=>s.maps.length===1&&s.confidence==='source');
+    const rest=steps.filter(s=>!exact.includes(s));
+    const cache=new Map();
+    const info=map=>{if(!cache.has(map))cache.set(map,pathIndex(db?.mapAdjacency,map));return cache.get(map);};
+    function greedy(items,start){
+      const remaining=[...items], ordered=[];let pos=start;
+      while(remaining.length){
+        const distances=info(pos.map).distances, relationships=remaining.map(step=>relationship(step,pos,distances));
+        const compare=(a,b)=>{
+          const ra=relationships[a],rb=relationships[b],sa=remaining[a],sb=remaining[b];
+          return Number(!sa.maps.length)-Number(!sb.maps.length)||ra.rank-rb.rank
+            ||(ra.distance??Infinity)-(rb.distance??Infinity)||sb.quests.length-sa.quests.length||compareText(sa.key,sb.key);
+        };
+        let best=0;for(let i=1;i<remaining.length;i++)if(compare(i,best)<0)best=i;
+        const step=remaining.splice(best,1)[0];ordered.push(step);pos=positionAfter(step);
+      }
+      return ordered;
     }
-    return ordered;
+    let ordered=greedy(exact,position);
+    // Minimize unknown movements first, then the number of documented portal hops.
+    // Small routes with known pairwise paths can be solved exactly (open-ended TSP).
+    const n=exact.length, dist=(a,b)=>info(a).distances.get(b);
+    const complete=n>1&&n<=12&&exact.every(a=>exact.every(b=>Number.isFinite(dist(a.map,b.map))))&&(!position.map||exact.every(a=>Number.isFinite(dist(position.map,a.map))));
+    if(complete){
+      const count=1<<n, dp=new Float64Array(count*n).fill(Infinity), parent=new Int16Array(count*n).fill(-1);
+      for(let i=0;i<n;i++)dp[(1<<i)*n+i]=position.map?dist(position.map,exact[i].map):0;
+      for(let mask=1;mask<count;mask++)for(let i=0;i<n;i++)if(mask&(1<<i)){
+        const v=dp[mask*n+i];if(!Number.isFinite(v))continue;
+        for(let j=0;j<n;j++)if(!(mask&(1<<j))){
+          const next=(mask|(1<<j))*n+j,cost=v+dist(exact[i].map,exact[j].map);
+          if(cost<dp[next]){dp[next]=cost;parent[next]=i;}
+        }
+      }
+      let mask=count-1,end=0;for(let i=1;i<n;i++)if(dp[mask*n+i]<dp[mask*n+end])end=i;
+      const result=[];while(end>=0){result.unshift(exact[end]);const prev=parent[mask*n+end];mask^=1<<end;end=prev;}
+      if(result.length===n)ordered=result;
+    }else if(n>1){
+      // Bounded deterministic local improvement; unknown edges never count as free.
+      const score=rows=>{
+        let unknown=0,hops=0,prev=position.map;
+        for(const row of rows){if(prev){const d=dist(prev,row.map);if(Number.isFinite(d))hops+=d;else unknown++;}prev=row.map;}
+        return [unknown,hops];
+      };
+      const better=(a,b)=>a[0]<b[0]||(a[0]===b[0]&&a[1]<b[1]);
+      let best=score(ordered), trials=0;
+      // Relocate steps globally for moderate routes; cap work on large catalog imports.
+      for(let pass=0;pass<3&&trials<12000;pass++){
+        let move=false;
+        outer:for(let i=0;i<n;i++)for(let j=0;j<n;j++){
+          if(i===j)continue;if(++trials>12000)break outer;
+          const rows=ordered.slice(),item=rows.splice(i,1)[0];rows.splice(j,0,item);
+          const cost=score(rows);if(better(cost,best)){ordered=rows;best=cost;move=true;break outer;}
+        }
+        if(!move)break;
+      }
+    }
+    const after=ordered.length?positionAfter(ordered.at(-1)):position;
+    return annotateRelationships([...ordered,...greedy(rest,after)],db,position);
   }
   function xpCompare(a,b,base) {
     const key=base?'xpBase':'xpJob', unknown=base?'unknownBaseXpCount':'unknownJobXpCount';
@@ -166,13 +212,27 @@
   }
   function annotateRelationships(steps,db,position) {
     return steps.map(step=>{
-      const {distance,distanceEvidence}=relationship(step,position,knownDistances(db?.mapAdjacency,position.map));
-      position=positionAfter(step);
-      return {...step,distance,distanceEvidence};
+      const index=pathIndex(db?.mapAdjacency,position.map);
+      const {distance,distanceEvidence}=relationship(step,position,index.distances);
+      // No exact path claim for a multi-map or merely suggested destination.
+      const path=step.confidence==='source'&&step.map?connectionPath(index,position.map,step.map):[];
+      position=step.confidence==='source'?positionAfter(step):{map:'',region:''};
+      return {...step,distance,distanceEvidence,path};
     });
   }
+  function compareQuest(a,b,mode,db){
+    if(mode==='xpQuest'||mode==='jobQuest'){
+      const key=mode==='jobQuest'?'xpJob':'xpBase';
+      return Number(knownXP(b[key]))-Number(knownXP(a[key]))||(knownXP(a[key])&&knownXP(b[key])?b[key]-a[key]:0)||compareNames(a,b);
+    }
+    if(mode==='efficiency')return (efficiency(b)?.ratio??-1)-(efficiency(a)?.ratio??-1)||compareNames(a,b);
+    if(mode==='board')return boardRank(a.board)-boardRank(b.board)||(a.level??0)-(b.level??0)||compareNames(a,b);
+    if(mode==='level')return (a.level??0)-(b.level??0)||compareNames(a,b);
+    if(mode==='map')return Number(!a.maps?.length)-Number(!b.maps?.length)||compareText(db?.mapLabels?.[a.maps?.[0]]||a.maps?.[0],db?.mapLabels?.[b.maps?.[0]]||b.maps?.[0])||compareNames(a,b);
+    return compareNames(a,b);
+  }
   function build(quests,db,options={}) {
-    const mode=['proximity','xp','job','element'].includes(options.mode)?options.mode:'proximity';
+    const mode=modes.includes(options.mode)?options.mode:'proximity';
     const preferred=canonicalElement(options.preferredElement);
     const index=monsterElementIndex(db), groups=new Map(), seen=new Set(), members=[];
     for(const quest of Array.isArray(quests)?quests:[]) {
@@ -184,7 +244,8 @@
       // In elemental mode, separate different monster-element sets even if
       // they share a map. Unknown/mixed elements retain their explicit labels.
       const elementKey=mode==='element'?[elementData.elements.join('|'),Boolean(elementData.unknownElementCount),Boolean(elementData.huntObjectives)]:[];
-      const key=JSON.stringify([maps,...(!maps.length?[quest.id]:[]),...elementKey]);
+      const perQuest=['xpQuest','jobQuest','az','level','efficiency'].includes(mode);
+      const key=JSON.stringify([maps,...(!maps.length||perQuest?[quest.id]:[]),...(mode==='board'?[quest.board||'']:[]),...elementKey]);
       if(!groups.has(key))groups.set(key,[]);
       groups.get(key).push(member);
     }
@@ -197,6 +258,8 @@
     if(mode==='proximity') steps=orderByProximity(steps,db,position);
     else {
       if(mode==='xp'||mode==='job') steps.sort((a,b)=>xpCompare(a,b,mode==='xp'));
+      else if(mode==='board')steps.sort((a,b)=>boardRank(a.board)-boardRank(b.board)||Math.min(...a.quests.map(q=>q.level??0))-Math.min(...b.quests.map(q=>q.level??0))||compareText(a.key,b.key));
+      else if(['xpQuest','jobQuest','az','level','efficiency','map'].includes(mode))steps.sort((a,b)=>compareQuest(a.quests[0],b.quests[0],mode,db)||compareText(a.key,b.key));
       else {
         const priority=s=>preferred&&s.elements.includes(preferred)?0:s.elements.length?1:s.huntObjectives?2:3;
         steps.sort((a,b)=>priority(a)-priority(b)||compareText(a.elements.join(', '),b.elements.join(', '))||a.unknownElementCount-b.unknownElementCount||compareText(a.key,b.key));
@@ -209,10 +272,12 @@
       unknownBaseXpCount:base.unknown,unknownJobXpCount:job.unknown,
       unknownMapCount:members.filter(m=>!m.maps.length).length,
       unknownElementCount:members.reduce((s,m)=>s+m.unknownElementCount,0),
-      huntObjectives:members.reduce((s,m)=>s+m.huntObjectives,0)
+      huntObjectives:members.reduce((s,m)=>s+m.huntObjectives,0),
+      knownHops:steps.reduce((sum,s)=>sum+Math.max(0,(s.path?.length||0)-1),0),
+      unknownMoves:steps.filter((s,i)=>(i>0||Boolean(options.startMap))&&!s.path?.length).length
     };
     const warnings=[];
-    if(mode==='proximity') warnings.push('Agrupamento por mapa e região do catálogo. Quando há conexões registradas, o número indica o menor trajeto conhecido de portais até um dos mapas listados. Mesma região ou família de código não significa que os mapas são vizinhos; sem conexões documentadas, não há estimativa de distância.');
+    if(mode==='proximity') warnings.push('Agrupa missões por mapa; otimiza o caminho aberto nas rotas pequenas com todas as conexões conhecidas e melhora a sequência por heurística nas demais. Mapas alternativos ou sugeridos ficam separados. Distâncias são conexões de portal registradas, não tempo ou distância física. Conexões ausentes e acessos não confirmados impedem garantir uma rota globalmente mínima.');
     if(steps.some(s=>s.maps.length>1)) warnings.push('Há missões com mais de um mapa listado. Confirme se são alternativas ou se precisam de múltiplas visitas.');
     if(steps.some(s=>s.confidence==='suggested')) warnings.push('Mapas sugeridos precisam de confirmação no jogo.');
     if(totals.unknownMapCount) warnings.push('Missões sem mapa conhecido continuam no roteiro, separadamente.');
@@ -282,7 +347,7 @@
       (options.order==='near'?distance(a,b)||ratio(a,b):options.order==='reward'?reward(a,b)||distance(a,b):options.order==='combine'?b.inRouteMap-a.inRouteMap||b.sameMap-a.sameMap||ratio(a,b)||distance(a,b):ratio(a,b)||distance(a,b))||
       compareNames(a.quest,b.quest));
   }
-  const api=Object.freeze({build,elementsForQuest,canonicalElement,sharedTargets,efficiency,rankCandidates,accessConfirmed});
+  const api=Object.freeze({build,compareQuest,elementsForQuest,canonicalElement,sharedTargets,efficiency,rankCandidates,accessConfirmed});
   if(typeof module==='object'&&module.exports) module.exports=api;
   else global.EdenRoute=api;
 })(typeof globalThis==='object'?globalThis:this);

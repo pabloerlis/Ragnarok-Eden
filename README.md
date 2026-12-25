@@ -2,6 +2,12 @@
 
 Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em português. Interface web responsiva e APK-base Android com dados locais.
 
+## Seleção múltipla e organização de rota (v1.10.0)
+- Use **Selecionar placas** para combinar várias placas e os demais filtros. Adicione as missões elegíveis em lote; o nível mínimo e o progresso anterior são respeitados.
+- **Minha rota → Organizar rota** vale para o checklist, expedição e guia. Opções por XP de missão individual, XP por mapa, placa, nível, alfabética, XP/abate, elemento e proximidade.
+- O modo de menor deslocamento usa o grafo dirigido de portais, solução exata para conjuntos pequenos inteiramente conectados e busca heurística para os demais. Caminhos conhecidos, quantidade de conexões e lacunas são separados; isto não é uma garantia de tempo real, acesso nem trajeto fisicamente mínimo.
+- Placas e XP são os dados já existentes no catálogo; não foram criados novos mapas ou portais.
+
 ## Como usar
 
 - **Placas:** abra as pequenas placas da lista e expanda apenas as missões que desejar. Por padrão, a lista usa o nível base do personagem; a busca por texto inclui missões acima desse nível, destacadas como indisponíveis, sem ignorar os filtros explícitos. Escolha “Todos os níveis” ou um nível exato para planejar o futuro. Aceite em lote por placa, por nível em todas as placas ou por filtros; a elegibilidade indica nível mínimo atingido. Em “Mais filtros”, combine níveis, elementos, monstros-alvo, mapas, região, tipo, acesso, estado, evidência de mapa, XP mínimo e proximidade de um mapa de referência.
