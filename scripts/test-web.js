@@ -87,5 +87,16 @@ setImmediate(()=>{
   assert.equal(run("sortBoardRows(sortSample,'za').map(q=>q.id).join('')"),'cba');
   assert.equal(run("sortBoardRows(sortSample,'level-desc').map(q=>q.id).join('')"),'abc');
   assert.equal(run("sortSample.map(q=>q.id).join('')"),'bac','original list unchanged');
+  // BioLab: the title exposes the LATAM name while retaining the old board label.
+  const bio=data.quests.filter(q=>['lhz_dun02','lhz_dun03'].includes(q.maps[0])&&q.id.includes('-cobaia-'));
+  assert.equal(bio.length,12);
+  for(const q of bio)assert.ok(q.name.startsWith(q.objectives[0].target+' — Cobaia '));
+  run("state.prefs= fresh().prefs; profile().level=131; state.prefs.query='laura wendell'");
+  assert.equal(run("filtered()[0].id"),"120-140-130-cobaia-mago");
+  assert.ok(run("card(filtered()[0]).includes('Laurell Weinder — Cobaia Mago')"));
+  run("state.prefs.query='cobaia mago'");
+  assert.equal(run("filtered()[0].id"),"120-140-130-cobaia-mago");
+  run("state.prefs.query='laurell weinder';var bioQuest=db.quests.find(q=>q.id==='120-140-130-cobaia-mago');setEntry(bioQuest,e=>{e.selected=true;e.checks=[0]});reconcileProgress()");
+  assert.equal(run("status(bioQuest)"),"ready");
   console.log("OK: catálogo, filtros, busca, estados do checklist, persistência, comando navi, acesso e entradas inválidas.");
 });

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.10.0",
+  "version": "1.10.1",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-23",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -7358,7 +7358,7 @@
       "board": "120–140",
       "group": "Biolaboratório",
       "level": 130,
-      "name": "Cobaia Espadachim",
+      "name": "Egnigem Cenia — Cobaia Espadachim",
       "objectives": [
         {
           "action": "caçar",
@@ -7400,7 +7400,7 @@
       "board": "120–140",
       "group": "Biolaboratório",
       "level": 130,
-      "name": "Cobaia Mercadora",
+      "name": "Armeyer Dinze — Cobaia Mercadora",
       "objectives": [
         {
           "action": "caçar",
@@ -7442,7 +7442,7 @@
       "board": "120–140",
       "group": "Biolaboratório",
       "level": 130,
-      "name": "Cobaia Gatuna",
+      "name": "Wickebine Tres — Cobaia Gatuna",
       "objectives": [
         {
           "action": "caçar",
@@ -7484,7 +7484,7 @@
       "board": "120–140",
       "group": "Biolaboratório",
       "level": 130,
-      "name": "Cobaia Arqueiro",
+      "name": "Kavach Icarus — Cobaia Arqueiro",
       "objectives": [
         {
           "action": "caçar",
@@ -7529,7 +7529,7 @@
       "board": "120–140",
       "group": "Biolaboratório",
       "level": 130,
-      "name": "Cobaia Noviço",
+      "name": "Errende Ebecee — Cobaia Noviço",
       "objectives": [
         {
           "action": "caçar",
@@ -7571,7 +7571,7 @@
       "board": "120–140",
       "group": "Biolaboratório",
       "level": 130,
-      "name": "Cobaia Mago",
+      "name": "Laurell Weinder — Cobaia Mago",
       "objectives": [
         {
           "action": "caçar",
@@ -7607,13 +7607,16 @@
         "navi": "lighthalzen 310 306"
       },
       "clientQuestId": 21609,
-      "objectiveEvidence": "client"
+      "objectiveEvidence": "client",
+      "aliases": [
+        "Laura Wendell"
+      ]
     },
     {
       "board": "120–140",
       "group": "Biolaboratório",
       "level": 140,
-      "name": "Cobaia Atiradora",
+      "name": "Cecil Damon — Cobaia Atiradora",
       "objectives": [
         {
           "action": "caçar",
@@ -7655,7 +7658,7 @@
       "board": "120–140",
       "group": "Biolaboratório",
       "level": 140,
-      "name": "Cobaia Arquimaga",
+      "name": "Kathryne Keyron — Cobaia Arquimaga",
       "objectives": [
         {
           "action": "caçar",
@@ -7697,7 +7700,7 @@
       "board": "120–140",
       "group": "Biolaboratório",
       "level": 140,
-      "name": "Cobaia Sacerdotisa",
+      "name": "Margaretha Sorin — Cobaia Sacerdotisa",
       "objectives": [
         {
           "action": "caçar",
@@ -7739,7 +7742,7 @@
       "board": "120–140",
       "group": "Biolaboratório",
       "level": 140,
-      "name": "Cobaia Lorde",
+      "name": "Seyren Windsor — Cobaia Lorde",
       "objectives": [
         {
           "action": "caçar",
@@ -7781,7 +7784,7 @@
       "board": "120–140",
       "group": "Biolaboratório",
       "level": 140,
-      "name": "Cobaia Algoz",
+      "name": "Eremes Guile — Cobaia Algoz",
       "objectives": [
         {
           "action": "caçar",
@@ -7823,7 +7826,7 @@
       "board": "120–140",
       "group": "Biolaboratório",
       "level": 140,
-      "name": "Cobaia Ferreiro",
+      "name": "Harword Alteisen — Cobaia Ferreiro",
       "objectives": [
         {
           "action": "caçar",

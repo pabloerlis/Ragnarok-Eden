@@ -2,6 +2,10 @@
 
 Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em português. Interface web responsiva e APK-base Android com dados locais.
 
+## Nomes dos alvos de BioLab (v1.10.1)
+- As 12 missões regulares de caça de BioLab 2 e 3 exibem o nome exato do monstro LATAM antes do título antigo da missão (Cobaia...). Os IDs e objetivos não foram alterados, preservando o progresso.
+- Nomes conferidos nos mapas LATAM [lhz_dun02](https://ragnaplace.com/pt/ro/latam/map/lhz_dun02) e [lhz_dun03](https://ragnaplace.com/pt/ro/latam/map/lhz_dun03).
+
 ## Seleção múltipla e organização de rota (v1.10.0)
 - Use **Selecionar placas** para combinar várias placas e os demais filtros. Adicione as missões elegíveis em lote; o nível mínimo e o progresso anterior são respeitados.
 - **Minha rota → Organizar rota** vale para o checklist, expedição e guia. Opções por XP de missão individual, XP por mapa, placa, nível, alfabética, XP/abate, elemento e proximidade.
