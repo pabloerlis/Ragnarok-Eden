@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Regenerate web/manifest.json after every interface or dataset edit."""
-import hashlib, json
+import hashlib, json, subprocess, sys
 from pathlib import Path
 root = Path(__file__).resolve().parents[1] / "web"
+subprocess.run([sys.executable, str(Path(__file__).resolve().with_name('prepare-sprites.py'))], check=True)
 files = []
 for path in sorted(root.rglob("*")):
     if not path.is_file() or path.name == "manifest.json":
