@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.11.1",
+  "catalogVersion": "1.12.0",
   "files": [
     {
       "path": "app.js",
@@ -14,14 +14,74 @@
       "sha256": "f738d59a1fab823045b1195611a85562ce06bfaacd6f147423575c922e4d269d"
     },
     {
+      "path": "assets/mobs/bongun.png",
+      "size": 4551,
+      "sha256": "c339ca6601e1d63f0ad5558fa415862979dfc917f13575f2797d04dd4c1ff594"
+    },
+    {
+      "path": "assets/mobs/cavalo-marinho.png",
+      "size": 3697,
+      "sha256": "db212dc2d320d8656888a4668e4b127acf40202c34f470be9a3b357a1a1f96d4"
+    },
+    {
       "path": "assets/mobs/esporo.png",
       "size": 4129,
       "sha256": "278ddc2919b85289d116c94c4b7c49bb718a261ecffe432c45c16ae23b3f4461"
     },
     {
+      "path": "assets/mobs/esqueleto-pirata.png",
+      "size": 4550,
+      "sha256": "35c7de1f20d2e0fae866a4e5491cd31e7136ab68c6df7664b246fc6fb1b9900c"
+    },
+    {
       "path": "assets/mobs/esqueleto.png",
       "size": 8292,
       "sha256": "39c118f85d75f6c3bdfb4b61c0b00676bdff57136bcb019bf294e1e5d0cc720b"
+    },
+    {
+      "path": "assets/mobs/filhote-de-orc.png",
+      "size": 3726,
+      "sha256": "133e09cf8d5e8ff86be828e3077c9f5d547c16efdb9ae1d9b640d1d6677ea5a1"
+    },
+    {
+      "path": "assets/mobs/foca.png",
+      "size": 6019,
+      "sha256": "66ad1b441fb857d93f31b1633cc3f5f97307a9cefc9b953e42dbe233e5b7ba10"
+    },
+    {
+      "path": "assets/mobs/goblin-arqueiro.png",
+      "size": 3868,
+      "sha256": "b14172a738d82f80f9367497c45d56e96b8aaaeeb06ca52447d998ddeb6148a3"
+    },
+    {
+      "path": "assets/mobs/goblin-de-adaga.png",
+      "size": 3671,
+      "sha256": "ff01a322ff3f57f39a69bd6eb9ab4c3a441e566663b982c9a481df75980eeab5"
+    },
+    {
+      "path": "assets/mobs/goblin-de-maca.png",
+      "size": 3930,
+      "sha256": "dca16bca89251ff2c23ae5de0565d78ce89f5b00ef3f0cde2b446b6bddf7b77a"
+    },
+    {
+      "path": "assets/mobs/goblin-de-machado.png",
+      "size": 3817,
+      "sha256": "7317c1f3911ad460d8441a5cac46a351847dd8200d52f0b5ec01d8e93a1d7dfd"
+    },
+    {
+      "path": "assets/mobs/goblin-de-mangual.png",
+      "size": 3665,
+      "sha256": "704add2a51e66b626b45bf8ce15a24ead2f868b407babbc43f57ef25310b0a07"
+    },
+    {
+      "path": "assets/mobs/goblin-de-martelo.png",
+      "size": 3746,
+      "sha256": "14a4e1f6a607a3687989f269349d81221d4e219fa2c6d2496f29db4519e00056"
+    },
+    {
+      "path": "assets/mobs/guerreiro-orc.png",
+      "size": 7330,
+      "sha256": "821142abe9cb7077a8e19f7578861b8f5a3cb6cb4a4078ba6cf4f70f782a9fe0"
     },
     {
       "path": "assets/mobs/hidra.png",
@@ -34,9 +94,69 @@
       "sha256": "8bd5b5e98bf6c25b53873e1fe437280afa8546e8cf49fb60e0872ba821fb09ca"
     },
     {
+      "path": "assets/mobs/kukre.png",
+      "size": 3406,
+      "sha256": "4cd3fd1cc76528a86c2b0c700a07c2256fc3e46d99c6cec813c3ca3854f83bcb"
+    },
+    {
+      "path": "assets/mobs/marduk.png",
+      "size": 11425,
+      "sha256": "57f35d5496305e0c0856d0973335256c888448523b8bff599d55df4ece111763"
+    },
+    {
+      "path": "assets/mobs/marina.png",
+      "size": 2507,
+      "sha256": "c19240ee8bfdf3760805eb3865c1820974a5b8046734fcb224fbfe019485009e"
+    },
+    {
+      "path": "assets/mobs/marse.png",
+      "size": 2648,
+      "sha256": "73dc54ad104393a0532412b995420fe981792ccd64ac5ea342af146b1bd26f71"
+    },
+    {
+      "path": "assets/mobs/mosca-cacadora.png",
+      "size": 1481,
+      "sha256": "b353c4e254e914a59d4b33d139750fbe98e76f4ff8bb90afd3c4b45dcc4d40c4"
+    },
+    {
+      "path": "assets/mobs/munak.png",
+      "size": 4677,
+      "sha256": "9c89beab48af2bcd5885aea28133985a4628e6eb95b13e0b5b84be0cf8026fa2"
+    },
+    {
+      "path": "assets/mobs/obeaune.png",
+      "size": 3290,
+      "sha256": "b347311638c1bc644a52caed8b967b66df0a1d5305c3132691ce842b1b9005da"
+    },
+    {
+      "path": "assets/mobs/orc-esqueleto.png",
+      "size": 5665,
+      "sha256": "41e8657f23f97f2d75fd8fae53d76373c23eafdad289a591100143ed0da34c5c"
+    },
+    {
+      "path": "assets/mobs/orc-zumbi.png",
+      "size": 6756,
+      "sha256": "dacd6dc6e68076856c82314d493dfd57fb8ecc98d485b1b171f137681a6fb64d"
+    },
+    {
+      "path": "assets/mobs/pasana.png",
+      "size": 4994,
+      "sha256": "9c3be4280a6f10235a0bf766738ceb74051e935b6d2dfe1cde63aa92ab88553e"
+    },
+    {
       "path": "assets/mobs/pecopeco.png",
       "size": 5865,
       "sha256": "fdca2dbfb890be0c6d89bd551a226f04471621848a81c5727e3c352ca27c7ec1"
+    },
+    {
+      "path": "assets/mobs/peixe-espada.png",
+      "size": 3792,
+      "sha256": "3cb58610442505115e2d3ff38971957978a7e497fc2ff5cc1b4839f04d523fba"
+    },
+    {
+      "path": "assets/mobs/plancton.png",
+      "size": 1929,
+      "sha256": "4c708d6d42e574fc787d3b73417c349c5c82d06417d99e877c9bf592883c36a4"
     },
     {
       "path": "assets/mobs/rabo-de-verme.png",
@@ -54,9 +174,39 @@
       "sha256": "c5513c6cb164b73fc527630576de35376019d3848c76fa9d030b1df86bf131eb"
     },
     {
+      "path": "assets/mobs/senhora-orc.png",
+      "size": 5751,
+      "sha256": "7145370625767a6150ab163dd606818c9e7e4151f0af7243f6c7f933957c6de2"
+    },
+    {
+      "path": "assets/mobs/strouf.png",
+      "size": 8234,
+      "sha256": "47df37d95148f474a11b28dd85f45929af96387dc1664d9c0903237427c6f9ab"
+    },
+    {
+      "path": "assets/mobs/sussurro.png",
+      "size": 1958,
+      "sha256": "65ce9ea5de63d3bd04820260b58fb052a6cdd3e725cab99371374ec2d1658b3f"
+    },
+    {
+      "path": "assets/mobs/tritao.png",
+      "size": 5614,
+      "sha256": "4a11222c3179a044498f29e6c4f3f80a1692d4c74569fc47b68fee0d4ab5d145"
+    },
+    {
+      "path": "assets/mobs/vadon.png",
+      "size": 3167,
+      "sha256": "d4aee5ebf63c4e6e72919634090a434b793e04c9136d169ad0024e1f58c18f7b"
+    },
+    {
       "path": "assets/mobs/zangao.png",
       "size": 2781,
       "sha256": "3f30c4676d5ff3c3b3deca848ebea50b2f654c28a2d30e9c7e94009978c1c4c1"
+    },
+    {
+      "path": "assets/mobs/zenorc.png",
+      "size": 5686,
+      "sha256": "58e9ee3b5e3d680283e3e52852b4fc14299eef8537cfe53cdef94d3d0845c59b"
     },
     {
       "path": "assets/mobs/zumbi.png",
@@ -90,13 +240,13 @@
     },
     {
       "path": "monster-sprites.js",
-      "size": 498,
-      "sha256": "15e2ad2af6c12db5581f713976d4470bd1fc5f537d9c0afd70a9d104f7b58622"
+      "size": 1898,
+      "sha256": "d9a3d8ce5e8f9af52190be492fcdd25e8165c279941d36407961db92d6155dd1"
     },
     {
       "path": "quests.json",
       "size": 516782,
-      "sha256": "ea6e3e6ee60317261af6dd5422a7c400b88f7af38157df76d1ab3695a9cf997d"
+      "sha256": "3b5b7faf0f3c87ace7f4b41943b857d0eb3a23d66d3f429a3ef231f6d9bff697"
     },
     {
       "path": "route-engine.js",

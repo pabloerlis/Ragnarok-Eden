@@ -22,6 +22,48 @@ Introduzidas na versão web 1.11.0 e padronizadas com o visual clássico do Ragn
 
 Pendentes: Megalodon, Muka e Sapo de Thara. Sem imagem incorreta ou substituta. Consulte o catálogo pelo comando `python3 scripts/prepare-sprites.py --list '1–39'`; para a placa seguinte, use `'40–69'`.
 
+## Segunda placa (40–69) — v1.12.0
+
+31 de 53 alvos com miniaturas; 30 novos PNGs e a Hidra reutilizada da primeira placa. Os cinco Goblins com armas distintas foram conferidos pelos identificadores GOBLIN_1 a GOBLIN_5 na base LATAM e pela arma visível nas miniaturas.
+
+| Alvo | Arquivo | Fonte |
+|---|---|---|
+| Bongun | bongun.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/bon_gun.gif) |
+| Cavalo-Marinho | cavalo-marinho.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/marc.gif) |
+| Esqueleto Pirata | esqueleto-pirata.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/pirate_skel.gif) |
+| Filhote de Orc | filhote-de-orc.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/orc_baby.gif) |
+| Foca | foca.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/8-004.gif) |
+| Goblin Arqueiro | goblin-arqueiro.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/goblin_archer.gif) |
+| Goblin de Adaga | goblin-de-adaga.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/Goblin_1.gif) |
+| Goblin de Machado | goblin-de-machado.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/Goblin_3.gif) |
+| Goblin de Mangual | goblin-de-mangual.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/Goblin_2.gif) |
+| Goblin de Martelo | goblin-de-martelo.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/Goblin_4.gif) |
+| Goblin de Maça | goblin-de-maca.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/Goblin_5.gif) |
+| Guerreiro Orc | guerreiro-orc.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/ork_warrior.gif) |
+| Hidra | hidra.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/hydra.gif) |
+| Kukre | kukre.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/kukre.gif) |
+| Marduk | marduk.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/marduk.gif) |
+| Marina | marina.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/marina.gif) |
+| Marse | marse.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/marse.gif) |
+| Mosca Caçadora | mosca-cacadora.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/hunterfly.gif) |
+| Munak | munak.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/munak.gif) |
+| Obeaune | obeaune.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/obeaune.gif) |
+| Orc Esqueleto | orc-esqueleto.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/orc_skeleton.gif) |
+| Orc Zumbi | orc-zumbi.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/orc_zombie.gif) |
+| Pasana | pasana.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/pasana.gif) |
+| Peixe-Espada | peixe-espada.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/swordfish.gif) |
+| Plâncton | plancton.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/plankton.gif) |
+| Senhora Orc | senhora-orc.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/orc_lady.gif) |
+| Strouf | strouf.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/sutoraufu.gif) |
+| Sussurro | sussurro.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/whisper.gif) |
+| Tritão | tritao.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/merman.gif) |
+| Vadon | vadon.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/vadon.gif) |
+| Zenorc | zenorc.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/zenorc.gif) |
+
+Pendentes (22): Arenoso, Caranguejo, Carniçal, Crocodilo, Estrela do Mar, Golem Estalactítico, Grove, Isis, Jakk, Lontra, Magnólia, Marinheiro Ágil, Megalith, Metaller, Minorous, Molusco, Múmia, Réquiem, Sohee, Trilobita, Verit, Zerom.
+
+A fonte oficial consultada não disponibilizou as três miniaturas restantes da primeira placa; não foram usadas outras espécies ou artes estilizadas no lugar delas. Referências externas para identificação: [Megalodon](https://ragnaplace.com/pt/ro/latam/mob/1064), [Muka](https://ragnaplace.com/pt/ro/latam/mob/1055) e [Sapo de Thara](https://ragnaplace.com/pt/ro/latam/mob/1034).
+
 ## Direitos e créditos
 
 © Gravity Co., Ltd. & Lee MyoungJin(studio DTDS). All Rights Reserved.  
