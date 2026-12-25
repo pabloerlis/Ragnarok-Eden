@@ -1,0 +1,1 @@
+window.EdenMobSprites = Object.freeze({});
