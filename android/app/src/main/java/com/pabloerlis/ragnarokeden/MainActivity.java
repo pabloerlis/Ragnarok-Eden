@@ -39,6 +39,7 @@ public class MainActivity extends Activity {
     private SharedPreferences prefs;
     private volatile File activeDir;
     private volatile String installedHash="";
+    private volatile String latestProgress="null";
     private File store;
 
     @Override public void onCreate(Bundle saved) {
@@ -105,52 +106,102 @@ public class MainActivity extends Activity {
     }
     private static WebResourceResponse denied(){return new WebResourceResponse("text/plain","UTF-8",404,"Not Found",Collections.emptyMap(),new ByteArrayInputStream(new byte[0]));}
     public final class Bridge {
-        @JavascriptInterface public void sync(){if(syncing.compareAndSet(false,true))executor.execute(MainActivity.this::update);}
+        @JavascriptInterface public void sync(){
+            if(syncing.compareAndSet(false,true)){
+                progress("checking",0,0,0,0,"","");
+                executor.execute(MainActivity.this::update);
+            }
+        }
+        @JavascriptInterface public String getSyncProgress(){return latestProgress;}
         @JavascriptInterface public void copy(String text){if(text==null||text.length()>250000)return;runOnUiThread(()->{ClipboardManager cm=(ClipboardManager)getSystemService(Context.CLIPBOARD_SERVICE);cm.setPrimaryClip(ClipData.newPlainText("Ragnarok Eden",text));});}
     }
-    private void info(String msg){runOnUiThread(()->{if(!isFinishing())web.evaluateJavascript("window.edenSyncResult && window.edenSyncResult("+JSONObject.quote(msg)+")",null);});}
+    private boolean webAvailable(){return web!=null&&!isFinishing()&&!isDestroyed();}
+    private void info(String msg){runOnUiThread(()->{if(webAvailable())web.evaluateJavascript("window.edenSyncResult && window.edenSyncResult("+JSONObject.quote(msg)+")",null);});}
+    private void progress(String phase,int bytes,int totalBytes,int files,int totalFiles,String file,String message){
+        // Only JSON-quoted strings and bounded integer counters enter JavaScript.
+        String value="{\"phase\":"+JSONObject.quote(phase)+",\"bytes\":"+bytes+",\"totalBytes\":"+totalBytes+
+            ",\"files\":"+files+",\"totalFiles\":"+totalFiles+",\"file\":"+JSONObject.quote(file)+",\"message\":"+JSONObject.quote(message)+"}";
+        latestProgress=value;
+        runOnUiThread(()->{if(webAvailable())web.evaluateJavascript("window.edenSyncProgress && window.edenSyncProgress("+value+")",null);});
+    }
     private void update(){
         File tmp=null;
+        int completedBytes=0,completedFiles=0,total=0,numberOfFiles=0;
+        String terminal="error",message="Atualização não aplicada. A versão local foi preservada.";
         try {
-            byte[] manifest=download("manifest.json",FILE_LIMIT);String hash=sha(manifest);
-            if(hash.equals(installedHash)){info("Você já está na versão mais recente.");return;}
+            byte[] manifest=download("manifest.json",FILE_LIMIT,null);String hash=sha(manifest);
+            if(hash.equals(installedHash)){terminal="current";message="Você já está na versão mais recente.";return;}
+            progress("manifest",0,0,0,0,"","");
             JSONObject m=new JSONObject(new String(manifest,StandardCharsets.UTF_8));
-            if(m.getInt("schema")!=1 || m.optInt("minShell",1)>1)throw new IOException("A versão requer um novo aplicativo-base.");
-            JSONArray files=m.getJSONArray("files");if(files.length()>300)throw new IOException("Manifesto excede o limite.");
-            Set<String> paths=new HashSet<>();int total=0;
-            tmp=new File(store,"staging-"+UUID.randomUUID());if(!tmp.mkdirs())throw new IOException("Armazenamento indisponível.");
-            for(int i=0;i<files.length();i++){
+            if(m.getInt("schema")!=1 || m.optInt("minShell",1)>2)throw new IOException("A versão requer um novo aplicativo-base.");
+            JSONArray files=m.getJSONArray("files");numberOfFiles=files.length();if(numberOfFiles>300)throw new IOException("Manifesto excede o limite.");
+            Set<String> paths=new HashSet<>();
+            // Validate every entry before using its size as the progress denominator.
+            for(int i=0;i<numberOfFiles;i++){
                 JSONObject f=files.getJSONObject(i);String path=f.getString("path"),expected=f.getString("sha256");
                 int size=f.getInt("size");
                 if(!validPath(path)||!paths.add(path)||path.equals("manifest.json")||!expected.matches("[a-f0-9]{64}")||size<0||size>FILE_LIMIT||(total+=size)>TOTAL_LIMIT)throw new IOException("Manifesto inválido.");
-                byte[] bytes=download(path,Math.max(1,size));if(bytes.length!=size||!sha(bytes).equals(expected))throw new IOException("A verificação de "+path+" falhou. Tente de novo.");
-                File out=new File(tmp,path);File parent=out.getParentFile();if(parent!=null&&!parent.exists()&&!parent.mkdirs())throw new IOException("Não foi possível criar pasta.");
-                try(FileOutputStream s=new FileOutputStream(out)){s.write(bytes);s.getFD().sync();}
             }
             if(!paths.containsAll(REQUIRED))throw new IOException("O pacote não contém os arquivos essenciais.");
+            final int totalBytes=total,totalFiles=numberOfFiles;
+            tmp=new File(store,"staging-"+UUID.randomUUID());if(!tmp.mkdirs())throw new IOException("Armazenamento indisponível.");
+            for(int i=0;i<numberOfFiles;i++){
+                JSONObject f=files.getJSONObject(i);final String path=f.getString("path");String expected=f.getString("sha256");
+                final int size=f.getInt("size"),base=completedBytes,done=completedFiles;
+                progress("downloading",base,totalBytes,done,totalFiles,path,"");
+                final long[] last={android.os.SystemClock.elapsedRealtime()};
+                byte[] bytes=download(path,Math.max(1,size),received->{
+                    long now=android.os.SystemClock.elapsedRealtime();
+                    if(now-last[0]>=100||received==size){
+                        last[0]=now;
+                        progress("downloading",base+Math.min(received,size),totalBytes,done,totalFiles,path,"");
+                    }
+                });
+                progress("verifying",base+Math.min(bytes.length,size),totalBytes,done,totalFiles,path,"");
+                if(bytes.length!=size||!sha(bytes).equals(expected))throw new IOException("A verificação de "+path+" falhou. Tente de novo.");
+                File out=new File(tmp,path);File parent=out.getParentFile();if(parent!=null&&!parent.exists()&&!parent.mkdirs())throw new IOException("Não foi possível criar pasta.");
+                try(FileOutputStream s=new FileOutputStream(out)){s.write(bytes);s.getFD().sync();}
+                completedBytes+=size;completedFiles++;
+            }
+            progress("validating",completedBytes,total,completedFiles,numberOfFiles,"","");
             JSONObject catalog=new JSONObject(new String(readLimited(new FileInputStream(new File(tmp,"quests.json")),FILE_LIMIT),StandardCharsets.UTF_8));
             if(catalog.optInt("schema")!=1||catalog.optJSONArray("quests")==null)throw new IOException("Catálogo inválido.");
             try(FileOutputStream s=new FileOutputStream(new File(tmp,"manifest.json"))){s.write(manifest);s.getFD().sync();}
+            progress("installing",completedBytes,total,completedFiles,numberOfFiles,"","");
             File finalDir=new File(store,hash);
             if(finalDir.exists())delete(finalDir);
             if(!tmp.renameTo(finalDir))throw new IOException("Não foi possível concluir a atualização.");
             tmp=null;
             if(!prefs.edit().putString("active",hash).commit())throw new IOException("Não foi possível salvar a versão.");
             activeDir=finalDir;installedHash=hash;
-            runOnUiThread(()->{if(!isFinishing()){web.clearCache(true);loadHome();android.widget.Toast.makeText(this,"Atualização instalada",android.widget.Toast.LENGTH_SHORT).show();}});
-            cleanup(hash);
-        }catch(Exception e){String msg=e.getMessage();info("Atualização não aplicada. A versão local foi preservada. "+(msg==null?"Verifique a conexão.":msg));}
-        finally{if(tmp!=null)delete(tmp);syncing.set(false);}
+            terminal="installed";message="Atualização instalada com sucesso.";
+            try{cleanup(hash);}catch(Exception ignored){/* Already activated; cleanup is best effort. */}
+        }catch(Exception e){String msg=e.getMessage();message="Atualização não aplicada. A versão local foi preservada. "+(msg==null?"Verifique a conexão.":msg);}
+        finally{
+            if(tmp!=null)delete(tmp);
+            // Keep the final snapshot across WebView reload; release the lock first on the UI thread.
+            final String phase=terminal,result=message;
+            final int bytes=completedBytes,allBytes=total,files=completedFiles,allFiles=numberOfFiles;
+            runOnUiThread(()->{
+                syncing.set(false);
+                progress(phase,bytes,allBytes,files,allFiles,"",result);
+                if("installed".equals(phase)){
+                    if(webAvailable()){web.clearCache(true);loadHome();android.widget.Toast.makeText(this,"Atualização instalada",android.widget.Toast.LENGTH_SHORT).show();}
+                }else info(result);
+            });
+        }
     }
-    private static byte[] download(String path,int limit)throws Exception{
+    private interface DownloadProgress{void bytes(int received);}
+    private static byte[] download(String path,int limit,DownloadProgress listener)throws Exception{
         HttpURLConnection c=(HttpURLConnection)new URL(REMOTE+path).openConnection();
-        c.setConnectTimeout(12000);c.setReadTimeout(18000);c.setInstanceFollowRedirects(false);c.setUseCaches(false);c.setRequestProperty("Cache-Control","no-cache");c.setRequestProperty("User-Agent","RagnarokEdenLab/1");
-        try{if(c.getResponseCode()!=200)throw new IOException("GitHub HTTP "+c.getResponseCode());try(InputStream in=c.getInputStream()){return readLimited(in,limit);}}finally{c.disconnect();}
+        c.setConnectTimeout(12000);c.setReadTimeout(18000);c.setInstanceFollowRedirects(false);c.setUseCaches(false);c.setRequestProperty("Cache-Control","no-cache");c.setRequestProperty("User-Agent","RagnarokEdenLab/2");
+        try{if(c.getResponseCode()!=200)throw new IOException("GitHub HTTP "+c.getResponseCode());try(InputStream in=c.getInputStream()){return readLimited(in,limit,listener);}}finally{c.disconnect();}
     }
-    private static byte[] readLimited(InputStream source,int limit)throws IOException{
+    private static byte[] readLimited(InputStream source,int limit)throws IOException{return readLimited(source,limit,null);}
+    private static byte[] readLimited(InputStream source,int limit,DownloadProgress listener)throws IOException{
         try(InputStream in=source;ByteArrayOutputStream out=new ByteArrayOutputStream()){
             byte[] b=new byte[8192];int n,total=0;
-            while((n=in.read(b))!=-1){total+=n;if(total>limit)throw new IOException("Arquivo excede o limite.");out.write(b,0,n);}return out.toByteArray();
+            while((n=in.read(b))!=-1){total+=n;if(total>limit)throw new IOException("Arquivo excede o limite.");out.write(b,0,n);if(listener!=null)listener.bytes(total);}return out.toByteArray();
         }
     }
     private static String sha(byte[] b)throws Exception{byte[] data=MessageDigest.getInstance("SHA-256").digest(b);StringBuilder s=new StringBuilder();for(byte x:data)s.append(String.format(Locale.ROOT,"%02x",x&255));return s.toString();}

@@ -10,6 +10,12 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidade no mesmo commit das mudanças. Se o proprietário disser apenas **Continue**, a próxima etapa registrada deve ser executada. Ao final de cada sessão, deixe o próximo passo explícito tanto no Git quanto na resposta.
 
+## Progresso de atualização (v1.17.0 / APK-base 2)
+
+- O cabeçalho exibe a etapa atual, uma barra de progresso e o ícone de atualização animado. O APK-base 2 informa bytes recebidos, total do manifesto, arquivos verificados e arquivo corrente; o percentual mede a transferência, **não** o tempo total. Validar e instalar continuam sendo etapas distintas mesmo com os dados em 100%.
+- No APK-base 1, a interface usa uma barra indeterminada sem inventar percentual; a camada nativa antiga só informa o resultado final. O pacote web mantém `minShell: 1`. Para progresso completo, é necessário instalar o APK-base 2 uma única vez, quando compilado e assinado de forma compatível. Exporte o backup antes; não desinstale o APK anterior sem backup. Depois, as atualizações apenas web continuam pelo botão Atualizar.
+- O protocolo preserva a origem WebView, as verificações SHA-256, o armazenamento local e a instalação em staging. A interface bloqueia o botão durante a operação, mostra falhas/versão atual e restaura o último resultado após recarregar a WebView.
+
 ## Correção de nomenclatura de BioLab (v1.16.1–1.16.2)
 - A caçada especial nível 130 exibe **Laurell Weinder Alfa — Cobaia Mago**; buscas pelos nomes alternativos Laura Wendell Alfa e Laura Wendel Alpha também encontram a missão. O objetivo exato, o ID e o progresso permanecem inalterados.
 - A variante Alfa tem 3 exemplares cadastrados no BioLab 2, com respawn de 3 min nas bases LATAM; a nota do objetivo diferencia a população do mapa da meta da caçada especial, que ainda depende de confirmação em jogo. A Cobaia Mago regular exige 30 abates.
@@ -138,8 +144,8 @@ As notas publicadas não enumeram todas as missões e contagens da interface do 
 ### Planejador de expedição (v1.3)
 O app registra a aceitação **localmente**, sem automatizar comandos no jogo. O roteiro considera exclusivamente as missões em andamento, agrupadas por mapa(s) ou elementos conhecidos; as prontas permanecem no checklist de entrega. Não confunda agrupamento por região ou códigos de mapa com distância física. Conexões documentadas representam saltos conhecidos, não tempos de viagem ou uma rota ótima garantida. Mapas múltiplos exigem confirmação no jogo. Preferências elementais não excluem missões; propriedades não documentadas ficam sinalizadas.
 
-### Limites do APK-base 1
+### Limites do atualizador Android
 
-O atualizador verifica integridade (SHA-256), limites, protocolo HTTPS e arquivos obrigatórios antes de ativar uma versão. Isso não é uma assinatura criptográfica independente da conta GitHub; a confiança permanece na origem do repositório. A validação de regressões antes de publicar é indispensável, pois o shell atual não faz rollback automático após a ativação de um pacote cuja lógica web apresente erros. Melhorias futuras da camada nativa exigirão um novo APK; a revisão atual mantém o protocolo 1 e não modifica a camada nativa.
+O atualizador verifica integridade (SHA-256), limites, protocolo HTTPS e arquivos obrigatórios antes de ativar uma versão. Isso não é uma assinatura criptográfica independente da conta GitHub; a confiança permanece na origem do repositório. A validação de regressões antes de publicar é indispensável, pois o shell atual não faz rollback automático após a ativação de um pacote cuja lógica web apresente erros. Melhorias da camada nativa exigem um novo APK. O manifesto mantém o esquema 1 e minShell 1; o APK-base 2 acrescenta eventos de progresso sem mudar os formatos de catálogo ou backup.
 
 Não afiliado à Gravity. Ragnarok Online pertence aos respectivos titulares.

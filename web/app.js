@@ -935,7 +935,7 @@ function settings() {
   return '<div class="heading"><div><h1>Configurações</h1><p>Gerencie personagens, backups e atualizações.</p></div></div><div class="settings-grid">'+
     panel('profiles','Personagens')+'<label>Personagem ativo<select id="settings-profile">'+listOfProfiles()+'</select></label><label>Nível base<input id="settings-level" type="number" inputmode="numeric" min="1" max="300" value="'+profile().level+'"></label><button data-action="new-profile" class="primary">Criar outro personagem</button><button data-action="rename-profile" class="secondary">Renomear personagem</button><button data-action="reset-progress" class="secondary danger">Reiniciar objetivos (manter missões)</button>'+clearRouteButton()+'<button data-action="delete-profile" class="secondary danger" '+(Object.keys(state.profiles).length<2?'disabled':'')+'>Excluir personagem ativo</button></div></details>'+
     panel('interface','Interface')+disclosureControls()+'</div></details>'+
-    panel('updates','Atualizações')+'<p><strong>Catálogo v'+esc(db.version)+'</strong> · '+esc(db.updated)+'</p><p>'+db.quests.length+' missões cadastradas. '+(window.EdenHost?'O APK atualiza a interface e os dados do GitHub, sem reinstalar.':'Atualize a página para obter o catálogo mais recente hospedado neste endereço.')+'</p><button class="primary" data-action="sync" '+(syncing?'disabled':'')+'>'+(syncing?'Verificando…':'Verificar atualização')+'</button><p id="sync-status" role="status"></p>'+externalLink('https://github.com/pabloerlis/Ragnarok-Eden','Repositório do projeto')+'</div></details>'+
+    panel('updates','Atualizações')+'<p><strong>Catálogo v'+esc(db.version)+'</strong> · '+esc(db.updated)+'</p><p>'+db.quests.length+' missões cadastradas. '+(window.EdenHost?'O APK atualiza a interface e os dados do GitHub, sem reinstalar.':'Atualize a página para obter o catálogo mais recente hospedado neste endereço.')+'</p><button class="primary" data-action="sync" '+(syncing?'disabled':'')+'>'+(syncing?'Atualizando…':'Verificar atualização')+'</button><p id="sync-status" role="status"></p>'+externalLink('https://github.com/pabloerlis/Ragnarok-Eden','Repositório do projeto')+'</div></details>'+
     panel('backup','Backup do progresso')+'<p>Seu progresso fica neste dispositivo por personagem, separado do catálogo. Copie o backup antes de desinstalar ou limpar os dados do aplicativo.</p><button data-action="copy-backup">Copiar backup JSON</button><button data-action="import-backup">Importar backup JSON</button></div></details>'+
     panel('sources','Fontes e cobertura')+'<p>Guia independente, com XP de referência. A indicação “mapa citado em fonte” não garante que o acesso ou os objetivos sejam iguais no Nidhogg. Confira o jogo em caso de divergência.</p>'+
     '<p>'+esc(db.note)+'</p><div class="settings-sources">'+Object.keys(db.sources).filter(s=>s==='eden'||s==='route'||/gnjoyamericas\.com\//i.test(db.sources[s])).map(s=>externalLink(db.sources[s],sourceLabel(s))).filter(Boolean).join('')+'</div></div></details></div>';
@@ -984,6 +984,7 @@ function render() {
   const oldTools=$('.catalog-tools');if(typeof oldTools?.open==='boolean')toolsOpen=oldTools.open;
   setThemes();refreshSide();
   $('#page').innerHTML=view==='guides'?boosterPage():({catalog,plan:route,access:accessPage,settings,optimizer:optimizerPage})[view]();
+  syncingUI();
   if(focus) $(focus)?.focus?.({preventScroll:true});
   if(view==='catalog'){const chip=$('.filters .chip.active'),parent=chip?.parentElement;if(parent&&parent.scrollWidth>parent.clientWidth)parent.scrollLeft=Math.max(0,chip.offsetLeft-parent.offsetLeft-(parent.clientWidth-chip.offsetWidth)/2);}
 }
@@ -1009,25 +1010,79 @@ function switchView(v) {
   if(changed)clearSelection();view=v;if(v==='guides')boosterLoad();render();window.scrollTo(0,0);
   if(changed) $('#page').focus?.({preventScroll:true});
 }
+// Bridge v2 reports actual transferred bytes; v1 only reports the final result.
+const syncLabels={
+  checking:'Verificando atualização', manifest:'Validando manifesto',
+  downloading:'Baixando arquivos', verifying:'Verificando arquivo',
+  validating:'Validando pacote', installing:'Instalando atualização',
+  installed:'Atualização instalada', current:'Você já está atualizado',
+  error:'Atualização não aplicada', legacy:'Sincronizando atualização', result:'Sincronização concluída'
+};
+const syncTerminal=new Set(['installed','current','error','result']);
+let syncSnapshot=null;
+function syncCount(n){return Number.isSafeInteger(n)&&n>=0?n:0;}
+function syncBytes(n){return n>=1048576?(n/1048576).toFixed(2).replace('.',',')+' MiB':(n/1024).toFixed(1).replace('.',',')+' KiB';}
+function syncView(snapshot){
+  const phase=snapshot.phase;
+  const total=syncCount(snapshot.totalBytes), bytes=Math.min(total,syncCount(snapshot.bytes));
+  const totalFiles=syncCount(snapshot.totalFiles), files=Math.min(totalFiles,syncCount(snapshot.files));
+  const terminal=syncTerminal.has(phase);
+  const measured=total>0&&['downloading','verifying','validating','installing','installed'].includes(phase);
+  const percent=measured?Math.floor(100*bytes/total):null;
+  const detail=terminal?(snapshot.message||syncLabels[phase]):phase==='legacy'?'O APK atual não informa etapas nem quantidade baixada. Instale o APK-base 2 para progresso detalhado.':[
+    totalFiles?files+' de '+totalFiles+' arquivos verificados':'',
+    measured?syncBytes(bytes)+' / '+syncBytes(total):'',
+    snapshot.file?String(snapshot.file):''
+  ].filter(Boolean).join(' · ');
+  return {phase,terminal,percent,detail,label:syncLabels[phase]};
+}
 function syncingUI() {
   $('#sync').disabled=syncing;
-  $('#sync-label').textContent=syncing?'Verificando…':'Atualizar';
-  $$('[data-action="sync"]').forEach(b=>{b.disabled=syncing;if(view==='settings')b.textContent=syncing?'Verificando…':'Verificar atualização';});
+  $('#sync-label').textContent=syncing?'Atualizando…':'Atualizar';
+  $('#sync-icon').classList.toggle('sync-spinning',syncing);
+  $$('[data-action="sync"]').forEach(b=>{b.disabled=syncing;if(view==='settings')b.textContent=syncing?'Atualizando…':'Verificar atualização';});
+  const panel=$('#sync-progress');
+  panel.hidden=!syncSnapshot;
+  if(!syncSnapshot){const status=$('#sync-status');if(status)status.textContent='';return;}
+  const display=syncView(syncSnapshot),bar=$('#sync-progress-bar');
+  if($('#sync-stage').textContent!==display.label)$('#sync-stage').textContent=display.label;
+  $('#sync-percent').textContent=display.percent===null?'':display.percent+'% dos dados';
+  $('#sync-detail').textContent=display.detail;
+  $('#sync-dismiss').hidden=!display.terminal;
+  bar.hidden=display.terminal&&display.phase!=='installed';
+  if(display.percent===null)bar.removeAttribute?.('value');else bar.value=display.percent;
+  const status=$('#sync-status');if(status)status.textContent=display.label+(display.detail?' — '+display.detail:'');
+}
+function receiveSyncProgress(snapshot){
+  if(!snapshot||typeof snapshot.phase!=='string'||!Object.prototype.hasOwnProperty.call(syncLabels,snapshot.phase))return;
+  syncSnapshot=snapshot;
+  syncing=!syncTerminal.has(snapshot.phase);
+  syncingUI();
+}
+window.edenSyncProgress=receiveSyncProgress;
+function restoreNativeSync(){
+  try{
+    if(typeof window.EdenHost?.getSyncProgress==='function'){
+      const snapshot=JSON.parse(window.EdenHost.getSyncProgress());
+      receiveSyncProgress(snapshot);
+    }
+  }catch{/* Old shell or unavailable native snapshot. */}
 }
 function sync() {
   if(syncing)return;
   if(window.EdenHost){
-    syncing=true;syncingUI();
-    const s=$('#sync-status');if(s)s.textContent='Verificando atualização no GitHub…';
-    toast('Verificando atualização…');
-    try {window.EdenHost.sync();} catch {window.edenSyncResult('Falha ao iniciar atualização.');}
+    receiveSyncProgress({phase:typeof window.EdenHost.getSyncProgress==='function'?'checking':'legacy'});
+    try {window.EdenHost.sync();} catch {receiveSyncProgress({phase:'error',message:'Falha ao iniciar atualização.'});}
   }else location.reload();
 }
 window.edenSyncResult=function(msg) {
-  syncing=false;syncingUI();
-  const s=$('#sync-status');if(s)s.textContent=msg;
-  toast(msg);
+  // Native v2 already emitted an explicit terminal event before the legacy callback.
+  if(syncSnapshot&&syncTerminal.has(syncSnapshot.phase)&&typeof window.EdenHost?.getSyncProgress==='function')return;
+  const message=String(msg||'Sincronização concluída.');
+  receiveSyncProgress({phase:/não aplicada|falha/i.test(message)?'error':/versão mais recente/i.test(message)?'current':'result',message});
 };
+$('#sync-dismiss').addEventListener('click',()=>{if(!syncing){syncSnapshot=null;syncingUI();}});
+restoreNativeSync();
 async function copy(text,notice) {
   const done=notice||(text.length<=100?'Copiado: '+text:'Conteúdo copiado.');
   try {

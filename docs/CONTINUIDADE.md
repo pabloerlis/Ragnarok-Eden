@@ -5,7 +5,7 @@
 ## Estado confirmado — 26/12/2026
 
 - Repositório: [pabloerlis/Ragnarok-Eden](https://github.com/pabloerlis/Ragnarok-Eden), branch `main`.
-- Pacote web vigente: **1.16.2**; o commit anterior 1.16.1 foi [b9b2e634](https://github.com/pabloerlis/Ragnarok-Eden/commit/b9b2e634123676a02e44d9fe96b88ec6ed825a66). Consulte o histórico da main para o SHA desta atualização.
+- Pacote web vigente: **1.17.0**; o commit-base 1.16.2 foi [918ba6d1](https://github.com/pabloerlis/Ragnarok-Eden/commit/918ba6d1d8f78f53ed44ed0e707827d341c2d12a). Consulte o histórico da main para o SHA desta atualização.
 - 343 missões (304 do Éden + 39 caçadas complementares); 159 miniaturas distintas de 237 espécies/alvos nomeados distintos nas placas.
 - A versão 1.15.0 adicionou 20 imagens: 14 na placa 130+ e 6 pendências das placas anteriores. Todas foram baixadas de páginas oficiais do Ragnarok Online de PC, convertidas para PNG estático e conferidas visualmente; não são imagens de Ragnarok Mobile.
 - Manifesto da versão anterior 1.15.0: 169 arquivos, 1.882.054 bytes. Índice de miniaturas e manifesto foram verificados no GitHub após a publicação. Validador e as cinco suítes JavaScript passaram; não houve teste em dispositivo Android físico.
@@ -14,6 +14,7 @@
 - Manifesto 1.16.0: 169 arquivos, 1.885.545 bytes. Validador e cinco suítes JS passaram, inclusive todos os 23 links, deduplicação, objetivos genéricos e prioridade do PNG local. Teste em navegador headless iniciado, mas o executável Chromium estava ausente; não houve validação visual em navegador nem em Android físico.
 - **1.16.1:** corrigido o título da caçada especial nível 130 para “Laurell Weinder Alfa — Cobaia Mago”. O objetivo preserva o nome do campeão, distinto da versão regular (RAWREL / 1657); a variante Alfa (C3_RAWREL / 2692) foi confirmada na [ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/2692). Incluídos aliases de busca “Laura Wendell Alfa” e “Laura Wendel Alpha”. IDs, quantidade, mapa, recompensas e progresso permanecem intactos. Manifesto: 169 arquivos, 1.885.648 bytes; validador e cinco suítes JS passaram, inclusive regressão específica de título, identidade e busca. Sem teste em Android físico.
 - **1.16.2:** na caçada especial nivel 130 Laurell Weinder Alfa — Cobaia Mago, o objetivo informa separadamente a população de 3 indivíduos Alfa em lhz_dun02 e respawn de 3 min, corroborados por [RagnaPlace LATAM](https://ragnaplace.com/pt/ro/latam/mob/2692) e [Database RO LATAM](https://latamro.com/monstro/2692/). A quantidade exigida pelo contador da missão não está publicada na [tabela de caçadas especiais do Éden](https://browiki.org/wiki/grupo_do_%C3%89den#Ca%C3%A7ada); permanece `count: null`, sem confundir população com meta. A missão regular Cobaia Mago tem meta 30. Manifesto 169 arquivos, 1.885.790 bytes; validador e cinco suítes JS passaram. Sem teste em Android físico. Aguardar o contador em jogo para preencher o valor exato da especial.
+- **1.17.0 / APK-base 2:** implementado painel fixo de progresso da atualização, com animação, fase, bytes recebidos/total, arquivos verificados, arquivo atual e resultado. APK-base 1 mantém barra indeterminada; protocolo web continua minShell 1. APK-base 2 no código Android reporta eventos e snapshot, mantém hashes/limites/staging e a origem/formatos existentes. Manifesto: 169 arquivos, 1.891.565 bytes. Validador e seis suítes JS passaram. Gradle/SDK Android ausentes no ambiente; Chromium sem executável; ainda não há compilação APK verificada nem teste físico/visual. Verificar pipeline e assinatura antes de distribuir o novo APK.
 - **Bloqueio de imagens:** as três espécies foram identificadas, mas não foi encontrada permissão específica para distribuir seus PNGs no repositório público. Ver as [diretrizes do jRO](https://ragnarokonline.gungho.jp/support/play-manner/copyright.html) e o [aviso Gravity Game Hub de 18/12/2026](https://www.gnjoy.asia/news/detail.php?id=215) sobre uso de IP, IA e guias. Esse aviso anuncia diretrizes futuras, não constitui autorização de redistribuição. Não baixar/copiar novas imagens sem comprovar a autorização pertinente; revisar também a permissão das miniaturas existentes separadamente.
 - Layout intencionalmente compacto; dados, filtros combináveis, seleção em lote, rota, progresso por personagem, guias de evolução e sincronização por HTTPS devem ser preservados.
 
@@ -69,7 +70,11 @@ Acrescente uma entrada a cada sessão significativa, inclusive se abortada. Regi
 
 - **26/12/2026 — 1.16.2:** adicionou população e respawn do campeão sem inventar meta da caçada; a quantidade de abates da especial ainda é pendência de evidência do contador em jogo. Testes automatizados passaram.
 
+- **26/12/2026 — 1.17.0:** implementada a visualização de progresso de sincronização solicitada pelo proprietário; teste de contrato novo passou junto com os demais testes. A progressão de bytes depende do APK-base 2. O shell 1 continua atualizando normalmente e exibe estado indeterminado após receber a interface.
+
 ## Próximo passo
+
+Verificar se a compilação Android do APK-base 2 foi produzida, se a assinatura permite atualizar o APK anterior e se os testes reais do protocolo passam; se o ambiente/assinatura estiverem indisponíveis, registrar o bloqueio sem interromper o próximo lote de conteúdo.
 
 Se o proprietário fornecer a descrição ou print do contador de Laurell Weinder Alfa, confirmar e cadastrar a meta de abates da especial antes do próximo lote; não usar os 3 spawns como meta sem evidência.
 

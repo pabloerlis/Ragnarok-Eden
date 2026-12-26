@@ -45,6 +45,13 @@ Se já houver checkout, conserve alterações locais do proprietário; faça fet
 - Prefira menus expansíveis, poucas informações visíveis por vez e layout responsivo, evitando rolagem longa desnecessária. Teste estado vazio, busca sem resultados, objetivos sem imagem, textos longos e uso em tela pequena.
 - Não mude o contrato de sincronização, esquema ou persistência sem necessidade documentada; não coloque dados de usuário ou credenciais no GitHub.
 
+### Atualizador e progresso (APK-base 2)
+
+- Preserve `EdenHost.sync()` e `window.edenSyncResult(msg)` para o shell anterior. A ponte do APK-base 2 disponibiliza `getSyncProgress()` (snapshot JSON) e emite `window.edenSyncProgress(snapshot)` com as fases checking, manifest, downloading, verifying, validating, installing, installed, current e error.
+- Contadores: `bytes`, `totalBytes`, `files` (confirmados por hash e gravados), `totalFiles`, `file`, `message`. Só calcule percentual com total de bytes validado. Validação/instalação não equivalem a download; mantenha a fase visível. Não use relógio simulado para percentual.
+- A interface antiga usa resultado final; a interface nova em shell 1 deve manter a barra indeterminada com explicação. Não aumentar minShell em releases web comuns. Preserve os limites, hash SHA-256, staging, origem `eden.local` e dados dos perfis.
+- Em toda alteração no atualizador, execute `node scripts/test-sync-progress.js` e as demais suítes. Em dispositivo real, teste shell 1 (indeterminado), shell 2 (etapas e bytes), falha de rede, atualização já instalada, atualização bem-sucedida, recarga, modo offline, persistência, toque duplicado e troca de telas. Uma mudança nativa requer novo APK; valide mesma assinatura/applicationId para instalação sobre o anterior. Não declarar APK compilado ou homologado sem evidência.
+
 ## 3. Procedimento para os sprites
 
 O usuário solicitou uma representação visual por monstro, não uma folha de animações. A preferência é pelo visual 2D do Ragnarok Online clássico de PC, nunca derivados mobile. Não é necessário GIF animado no aplicativo; um quadro estático é suficiente.
