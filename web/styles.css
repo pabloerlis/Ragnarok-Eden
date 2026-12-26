@@ -1404,3 +1404,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 .monster-thumbnail[hidden]{display:none}
 .monster-credit{font-size:11px;line-height:1.35;color:var(--muted);margin:5px 0 0;overflow-wrap:anywhere}
 .monster-credit a{color:inherit;text-decoration:underline}
+
+/* Links voluntários de referência quando a miniatura local não está disponível. */
+.monster-reference{font-size:12px;line-height:1.5;color:var(--muted);margin:4px 0 0;overflow-wrap:anywhere}
+.monster-reference a{color:var(--text);text-decoration:underline;text-underline-offset:2px}

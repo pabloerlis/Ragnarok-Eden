@@ -107,6 +107,17 @@ for q in quests:
     refs = q.get("sources")
     require(isinstance(refs,list) and refs and len(set(refs))==len(refs) and all(s in sources for s in refs), f"Fontes inválidas: {qid}")
 
+# External visual references are data page links, not embedded third-party images.
+monster_refs = data.get("monsterReferences", {})
+require(isinstance(monster_refs, dict), "Referências de monstros inválidas")
+named_targets = {o["target"] for q in quests if q["kind"] == "plate" for o in q["objectives"] if o["action"] == "caçar" and not o.get("anyMonster") and o["target"] != "Monstros do mapa"}
+for target, ref in monster_refs.items():
+    require(target in named_targets and isinstance(ref, dict), f"Referência de monstro fora do catálogo: {target}")
+    require(integer(ref.get("id"), 1) and nonempty(ref.get("url")), f"Referência de monstro incompleta: {target}")
+    ident = ref["id"]
+    pattern = rf"https://(?:ragnaplace\.com/(?:pt|en|es)/ro/latam/mob/{ident}(?:/[a-z0-9-]+)?/?|latamro\.com/monstro/{ident}/?)"
+    require(bool(re.fullmatch(pattern, ref["url"])), f"Referência de monstro inválida: {target}")
+
 adj = data.get("mapAdjacency",{})
 adjSources = data.get("mapAdjacencySources",{})
 require(isinstance(adj,dict) and isinstance(adjSources,dict) and set(adj)==set(adjSources), "Grafo ou fontes inconsistentes")

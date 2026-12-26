@@ -18,6 +18,28 @@ setImmediate(()=>{
   const run=code=>vm.runInContext(code,context);
   assert.equal(run("db.quests.length"),data.quests.length);
   assert.equal(run("filtered().length"),data.quests.filter(q=>q.level<=100).length);
+  // A reference is a voluntary external link only if an exact local thumbnail is unavailable.
+  assert.ok(Object.keys(data.monsterReferences).length>=23);
+  for(const [target,reference] of Object.entries(data.monsterReferences)){
+    context.refTarget=target; context.refURL=reference.url;
+    assert.ok(run("monsterReferenceLinks({objectives:[{action:'caçar',target:refTarget}]}).includes(refURL)"), target);
+  }
+
+  const missing = data.quests.find(q=>q.kind==='plate'&&q.objectives.some(o=>o.target==='Megalodon'));
+  assert.ok(missing, 'Megalodon mission exists');
+  context.missingQuest=missing;
+  assert.ok(run("card(missingQuest,true).includes('Ficha e imagem online:')"));
+  assert.ok(run("card(missingQuest,true).includes('https://ragnaplace.com/pt/ro/latam/mob/1064')"));
+  assert.ok(!run("card(missingQuest,false).includes('Ficha e imagem online:')"));
+  run("window.EdenMobSprites={'Megalodon':'assets/mobs/megalodon.png'}");
+  assert.ok(!run("monsterReferenceLinks({objectives:[{action:'caçar',target:'Megalodon'}]}).includes('Megalodon')"));
+  assert.ok(run("monsterThumbnail({action:'caçar',target:'Megalodon'}).includes('assets/mobs/megalodon.png')"));
+  run("delete window.EdenMobSprites");
+  assert.equal(run("monsterReferenceLinks({objectives:[{action:'caçar',target:'Megalodon',anyMonster:true},{action:'caçar',target:'Monstros do mapa'},{action:'coletar',target:'Megalodon'}]})"),"");
+  assert.equal(run("monsterReferenceLinks({objectives:[{action:'caçar',target:'Megalodon'},{action:'caçar',target:'Megalodon'}]}).match(/href=/g).length"),1);
+  run("var savedRef=db.monsterReferences.Megalodon; db.monsterReferences.Megalodon={id:1064,url:'https://example.com/mob/1064'}");
+  assert.equal(run("monsterReferenceLinks({objectives:[{action:'caçar',target:'Megalodon'}]})"),"");
+  run("db.monsterReferences.Megalodon=savedRef");
   // An exploratory text search includes above-level missions; bulk selection remains gated.
   run("profile().level=50; state.prefs.query='magmaring'");
   assert.equal(run("filtered().length"),1);

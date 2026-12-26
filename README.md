@@ -10,6 +10,10 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidade no mesmo commit das mudanças. Se o proprietário disser apenas **Continue**, a próxima etapa registrada deve ser executada. Ao final de cada sessão, deixe o próximo passo explícito tanto no Git quanto na resposta.
 
+## Referências visuais complementares (v1.16.0)
+- 23 monstros ainda sem imagem local (3 da placa 1–39 e 20 da 40–69) agora têm ficha individual LATAM verificada por nome e ID. Ao expandir a missão, o link **Ficha e imagem online** permite abrir a página da base de dados. Não são imagens baixadas, não há hotlink nem carregamento externo automático; a consulta do link requer Internet.
+- As 159 miniaturas locais existentes permanecem disponíveis offline; as missões, os IDs, os filtros e o progresso não foram alterados. A incorporação de novos arquivos exige confirmação de permissão compatível. Fontes e bloqueios em [Miniaturas de referência](docs/miniaturas.md).
+
 ## Miniaturas de monstros (v1.15.0)
 - Uma miniatura 2D do visual clássico de PC por alvo, exibida ao expandir a missão nas placas e na rota, com carregamento local após sincronizar.
 - Placas 1–39: 11/14; 40–69: 33/53; 70–99: 39/62; 100–110: 26/42; 120–140: 37/53; 130+: 14/14 monstros identificados (objetivo genérico sem imagem). Total: 159 imagens clássicas distintas, 20 novas nesta versão. Fontes, créditos e condições em [Miniaturas de referência](docs/miniaturas.md).

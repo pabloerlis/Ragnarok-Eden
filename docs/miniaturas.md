@@ -254,12 +254,44 @@ Pendentes (16): Arenoso de Fogo, Armeyer Dinze, Centopeia, Condor de Fogo, Dolom
 | Pesadelo | pesadelo.png | [Atualização de mapas](https://ragnarokonline.gungho.jp/news/information/kue8e6000002hkco-img/monster10.png) |
 | Deviruchi | deviruchi.png | [Atualização de mapas](https://ragnarokonline.gungho.jp/news/information/kue8e6000002hkco-img/monster11.png) |
 
+## Expansão v1.16.0 — fichas externas, sem novos PNGs
+
+A investigação da placa 1–39 confirmou Megalodon (1064 / MEGALODON), Muka (1055 / MUKA) e Sapo de Thara (1034 / THARA_FROG), inclusive a distinção de variantes. Foram também identificados os 20 alvos pendentes da placa 40–69. Nenhum PNG novo foi publicado: não foi localizada autorização inequívoca para distribuir as imagens disponíveis nas bases comunitárias no repositório público e no pacote offline. O catálogo passou a registrar a URL da ficha individual para consulta voluntária. Ela aparece apenas quando não existe uma miniatura local para o objetivo nomeado e não embute imagens externas. A cobertura local continua em 159 miniaturas; as 23 fichas não contam como imagens locais.
+
+| Alvo LATAM | ID | Referência externa |
+|---|---:|---|
+| Megalodon | 1064 | [Ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/1064) |
+| Muka | 1055 | [Ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/1055) |
+| Sapo de Thara | 1034 | [Ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/1034) |
+| Arenoso | 1165 | [Ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/1165) |
+| Caranguejo | 1073 | [Ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/1073) |
+| Crocodilo | 1271 | [Ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/1271) |
+| Estrela do Mar | 1266 | [Ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/1266) |
+| Golem Estalactítico | 1278 | [Ficha LATAM](https://latamro.com/monstro/1278/) |
+| Grove | 1687 | [Ficha LATAM](https://ragnaplace.com/en/ro/latam/mob/1687) |
+| Isis | 1029 | [Ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/1029) |
+| Lontra | 1323 | [Ficha LATAM](https://latamro.com/monstro/1323/) |
+| Magnólia | 1138 | [Ficha LATAM](https://ragnaplace.com/en/ro/latam/mob/1138) |
+| Marinheiro Ágil | 2676 | [Ficha LATAM](https://latamro.com/monstro/2676/) |
+| Megalith | 1274 | [Ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/1274) |
+| Metaller | 1058 | [Ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/1058) |
+| Minorous | 1149 | [Ficha LATAM](https://ragnaplace.com/en/ro/latam/mob/1149) |
+| Molusco | 1074 | [Ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/1074) |
+| Múmia | 1041 | [Ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/1041) |
+| Réquiem | 1164 | [Ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/1164) |
+| Sohee | 1170 | [Ficha LATAM](https://ragnaplace.com/en/ro/latam/mob/1170) |
+| Trilobita | 1279 | [Ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/1279) |
+| Verit | 1032 | [Ficha LATAM](https://ragnaplace.com/en/ro/latam/mob/1032/verit) |
+| Zerom | 1178 | [Ficha LATAM](https://ragnaplace.com/en/ro/latam/mob/1178) |
+
+Consultado em 26/12/2026: as [diretrizes de uso do jRO](https://ragnarokonline.gungho.jp/support/play-manner/copyright.html) permitem determinados usos não comerciais com atribuição e condições, mas também limitam reutilização/distribuição e atividades criativas com IA baseadas em seus materiais. O [aviso preliminar da Gravity Game Hub de 18/12/2026](https://www.gnjoy.asia/news/detail.php?id=215) distingue guias e obras próprias e condiciona o uso ao direito sobre o material; diretrizes detalhadas ainda serão publicadas. A consulta de uma ficha não equivale a permissão para republicar seus arquivos. O escopo das autorizações dos materiais existentes deve ser revisado à parte.
+
 ## Direitos e créditos
 
 © Gravity Co., Ltd. & Lee MyoungJin(studio DTDS). All Rights Reserved.  
 Published by GungHo Online Entertainment, Inc.
 
-As imagens de terceiros não integram a licença do código. São usadas somente como referências visuais neste guia de fãs não comercial, nos termos das [diretrizes oficiais de direitos autorais](https://ragnarokonline.gungho.jp/support/play-manner/copyright.html), consultadas em 25/12/2026. As fontes são o [guia oficial de monstros](https://ragnarokonline.gungho.jp/navi/gamedata/monster/) a [nota oficial de variantes](https://ragnarokonline.gungho.jp/news/information/kue8e6000000phgz.html) e as páginas oficiais de episódios e atualizações listadas acima. É proibida a reutilização ou redistribuição das miniaturas, inclusive fora do guia. Não se trata de um pacote de recursos do jogo; não usar as imagens fora das permissões dos titulares.
+As imagens de terceiros não integram a licença do código. São usadas somente como referências visuais neste guia de fãs não comercial, nos termos das [diretrizes oficiais de direitos autorais](https://ragnarokonline.gungho.jp/support/play-manner/copyright.html), consultadas em 25/12/2026. As fontes são o [guia oficial de monstros](https://ragnarokonline.gungho.jp/navi/gamedata/monster/), a [nota oficial de variantes](https://ragnarokonline.gungho.jp/news/information/kue8e6000000phgz.html) e as páginas oficiais de episódios e atualizações listadas acima. É proibida a reutilização ou redistribuição das miniaturas, inclusive fora do guia. Não se trata de um pacote de recursos do jogo; não usar as imagens fora das permissões dos titulares.
 
 ## Expansão e empacotamento
 

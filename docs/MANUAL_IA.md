@@ -84,7 +84,13 @@ O comando imprime nome exato e nome ASCII esperado. Conte alvos nomeados por fai
 
 Procure primeiro em fontes oficiais do titular. Quando a busca textual localizar páginas mas não retornar os arquivos, abra a página pública de referência em um navegador permitido e confira o nome junto à imagem, a URL real do elemento, dimensões e formato. Baixe a mídia pelo recurso de download do navegador, se o ambiente permitir; importe somente o arquivo baixado real no checkout. Não suponha URLs, não contorne bloqueios de rede/anti-bot, não use fontes duvidosas nem declare download por ter encontrado uma URL. Registre bloqueios e fontes consultadas quando não conseguir obter o arquivo.
 
-### 3.3. Empacotar a referência
+### 3.3. Fallback quando não houver PNG autorizado
+
+Em `web/quests.json`, `monsterReferences` é um dicionário por nome de alvo exato: cada registro tem `id` (número inteiro do monstro LATAM) e `url` (a ficha individual que foi efetivamente verificada, não a URL de um arquivo de sprite). Adicione apenas alvos nomeados que ocorrem numa placa e URLs HTTPS nos formatos aceitos pelo validador: RagnaPlace LATAM `/pt/ro/latam/mob/ID` (ou idiomas en/es, slug opcional) e Database RO LATAM `/monstro/ID/`. O ID da URL precisa corresponder ao registro. Não confunda um resultado de variante com o monstro da missão. A ficha é um link explícito, não uma imagem local, e o app não faz requisição externa até o usuário clicar. Não conte links como PNGs e não os apresente como imagens offline. A função `monsterReferenceLinks(q)` prioriza PNG local, suprime objetivos genéricos e deduplica alvos. Para cada lote, atualize `miniaturas.md`, cobertura e continuidade.
+
+As diretrizes do jRO e o [aviso de 18/12/2026 da Gravity Game Hub](https://www.gnjoy.asia/news/detail.php?id=215) merecem análise antes de qualquer nova incorporação de arquivos de terceiros. O fallback é uma forma de continuar a identificação sem presumir autorização. Não retire imagens existentes nem reescreva histórico Git automaticamente; registre dúvidas de escopo e peça decisão sobre medidas de manutenção, caso necessário.
+
+### 3.4. Empacotar a referência
 
 - Empregue somente o quadro estático selecionado de uma imagem autorizada. Limite: 512×512 px, 512 KiB por PNG. Preserve transparência, proporções, cores, pixel art e enquadramento; não reconstrua arte. Não use nomes arbitrários.
 - Exemplo de conversão de imagem comprovadamente autorizada e baixada, com ImageMagick (instalado no ambiente):

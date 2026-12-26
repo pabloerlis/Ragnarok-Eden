@@ -392,6 +392,19 @@ function monsterThumbnail(o) {
 document.addEventListener('error',ev=>{
   if(ev.target?.classList?.contains('monster-thumbnail'))ev.target.hidden=true;
 },true);
+function monsterReferenceLinks(q) {
+  const refs=db.monsterReferences;
+  if(!refs)return '';
+  const targets=[...new Set(q.objectives.filter(o=>o.action==='caçar'&&!o.anyMonster&&o.target!=='Monstros do mapa'&&!monsterThumbnail(o)).map(o=>o.target))];
+  const links=targets.map(target=>{
+    const ref=Object.prototype.hasOwnProperty.call(refs,target)?refs[target]:null;
+    if(!ref||!Number.isInteger(ref.id)||ref.id<=0||typeof ref.url!=='string')return '';
+    const validURL=new RegExp('^https://(?:ragnaplace\\.com/(?:pt|en|es)/ro/latam/mob/'+ref.id+'(?:/[a-z0-9-]+)?/?|latamro\\.com/monstro/'+ref.id+'/?)$');
+    return validURL.test(ref.url)?externalLink(ref.url,target):'';
+  }).filter(Boolean);
+  return links.length?'<p class="monster-reference">Ficha e imagem online: '+links.join(' · ')+'</p>':'';
+}
+
 function card(q,forceOpen=false,rewardKind='base') {
   const e=entry(q), s=status(q), id=esc(q.id), expandedRow=forceOpen||openMissions.has(q.id);
   const complete=q.objectives.filter((_,i)=>e.checks.includes(i)).length, locked=q.level>profile().level;
@@ -430,7 +443,7 @@ function card(q,forceOpen=false,rewardKind='base') {
   const monsters=q.maps.filter(m=>Array.isArray(db.mapMonsters?.[m])&&db.mapMonsters[m].length).map(m=>'<p><strong>'+esc(db.mapLabels?.[m]||m)+'</strong> · '+esc(db.mapMonsters[m].join(', '))+'</p>').join('');
   return start+'<div class="quest-body" id="quest-body-'+id+'">'+
     '<div class="quest-context"><span>'+esc(title)+'</span></div>'+
-    '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+nums+imageCredit+'</div>'+
+    '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+nums+imageCredit+monsterReferenceLinks(q)+'</div>'+
     '<div class="map-section"><div class="map-section-heading"><span>'+(q.kind==='delivery'?'Local da entrega':'Mapa'+(q.maps.length>1?'s':''))+'</span><span class="evidence '+(mapSourced?'sourced':'suggested')+'">'+esc(mapBadge)+'</span></div><div class="map-line">'+(q.maps.length?q.maps.map(mapButton).join(''):'<span class="muted">Mapa a confirmar</span>')+'</div></div>'+
     repeatInfo(q)+relatedHuntPanel(q,relatedHunts)+
     '<div class="access-row"><span class="access-tag '+esc(access.type)+'">'+(access.type==='quest'?'⚿':access.type==='npc'?'⌖':access.type==='item'?'◈':'?')+' '+esc(accessible)+(access.title?' · '+esc(access.title):'')+'</span></div>'+

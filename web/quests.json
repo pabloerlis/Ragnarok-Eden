@@ -1,9 +1,103 @@
 {
   "schema": 1,
-  "version": "1.15.0",
+  "version": "1.16.0",
   "server": "LATAM / Nidhogg",
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
+  "monsterReferences": {
+    "Megalodon": {
+      "id": 1064,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1064"
+    },
+    "Muka": {
+      "id": 1055,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1055"
+    },
+    "Sapo de Thara": {
+      "id": 1034,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1034"
+    },
+    "Arenoso": {
+      "id": 1165,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1165"
+    },
+    "Caranguejo": {
+      "id": 1073,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1073"
+    },
+    "Crocodilo": {
+      "id": 1271,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1271"
+    },
+    "Estrela do Mar": {
+      "id": 1266,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1266"
+    },
+    "Golem Estalactítico": {
+      "id": 1278,
+      "url": "https://latamro.com/monstro/1278/"
+    },
+    "Grove": {
+      "id": 1687,
+      "url": "https://ragnaplace.com/en/ro/latam/mob/1687"
+    },
+    "Isis": {
+      "id": 1029,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1029"
+    },
+    "Lontra": {
+      "id": 1323,
+      "url": "https://latamro.com/monstro/1323/"
+    },
+    "Magnólia": {
+      "id": 1138,
+      "url": "https://ragnaplace.com/en/ro/latam/mob/1138"
+    },
+    "Marinheiro Ágil": {
+      "id": 2676,
+      "url": "https://latamro.com/monstro/2676/"
+    },
+    "Megalith": {
+      "id": 1274,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1274"
+    },
+    "Metaller": {
+      "id": 1058,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1058"
+    },
+    "Minorous": {
+      "id": 1149,
+      "url": "https://ragnaplace.com/en/ro/latam/mob/1149"
+    },
+    "Molusco": {
+      "id": 1074,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1074"
+    },
+    "Múmia": {
+      "id": 1041,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1041"
+    },
+    "Réquiem": {
+      "id": 1164,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1164"
+    },
+    "Sohee": {
+      "id": 1170,
+      "url": "https://ragnaplace.com/en/ro/latam/mob/1170"
+    },
+    "Trilobita": {
+      "id": 1279,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1279"
+    },
+    "Verit": {
+      "id": 1032,
+      "url": "https://ragnaplace.com/en/ro/latam/mob/1032/verit"
+    },
+    "Zerom": {
+      "id": 1178,
+      "url": "https://ragnaplace.com/en/ro/latam/mob/1178"
+    }
+  },
   "sources": {
     "eden": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
     "official": "https://ro.gnjoyamericas.com/pt/news/notice/259",

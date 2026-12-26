@@ -5,27 +5,32 @@
 ## Estado confirmado — 26/12/2026
 
 - Repositório: [pabloerlis/Ragnarok-Eden](https://github.com/pabloerlis/Ragnarok-Eden), branch `main`.
-- Pacote web vigente: **1.15.0**; commit de conteúdo: [cdb4de15](https://github.com/pabloerlis/Ragnarok-Eden/commit/cdb4de15b1fc8607704ca45597c893e4cf33b2f2).
+- Pacote web vigente: **1.16.0**; o commit anterior de conteúdo 1.15.0 foi [cdb4de15](https://github.com/pabloerlis/Ragnarok-Eden/commit/cdb4de15b1fc8607704ca45597c893e4cf33b2f2). Consulte o histórico da main para o SHA desta atualização.
 - 343 missões (304 do Éden + 39 caçadas complementares); 159 miniaturas distintas de 237 espécies/alvos nomeados distintos nas placas.
 - A versão 1.15.0 adicionou 20 imagens: 14 na placa 130+ e 6 pendências das placas anteriores. Todas foram baixadas de páginas oficiais do Ragnarok Online de PC, convertidas para PNG estático e conferidas visualmente; não são imagens de Ragnarok Mobile.
-- Manifesto da versão 1.15.0: 169 arquivos, 1.882.054 bytes. Índice de miniaturas e manifesto foram verificados no GitHub após a publicação. Validador e as cinco suítes JavaScript passaram; não houve teste em dispositivo Android físico.
+- Manifesto da versão anterior 1.15.0: 169 arquivos, 1.882.054 bytes. Índice de miniaturas e manifesto foram verificados no GitHub após a publicação. Validador e as cinco suítes JavaScript passaram; não houve teste em dispositivo Android físico.
 - Sessão de 26/12: documentado o protocolo de retomada, o fluxo técnico e o planejamento. Alterações somente de documentação não mudam a versão web nem requerem APK ou manifesto novo.
+- **1.16.0:** 23 fichas externas verificadas por nome e ID LATAM (três da placa 1–39 e vinte da 40–69). Quando não existe PNG local, a missão expandida oferece “Ficha e imagem online”. Não são miniaturas offline: nenhum arquivo de imagem novo foi publicado. O catálogo mantém as 159 miniaturas anteriores. Referências são links por ação do usuário, não hotlinks de imagens e não são carregadas automaticamente.
+- Manifesto 1.16.0: 169 arquivos, 1.885.545 bytes. Validador e cinco suítes JS passaram, inclusive todos os 23 links, deduplicação, objetivos genéricos e prioridade do PNG local. Teste em navegador headless iniciado, mas o executável Chromium estava ausente; não houve validação visual em navegador nem em Android físico.
+- **Bloqueio de imagens:** as três espécies foram identificadas, mas não foi encontrada permissão específica para distribuir seus PNGs no repositório público. Ver as [diretrizes do jRO](https://ragnarokonline.gungho.jp/support/play-manner/copyright.html) e o [aviso Gravity Game Hub de 18/12/2026](https://www.gnjoy.asia/news/detail.php?id=215) sobre uso de IP, IA e guias. Esse aviso anuncia diretrizes futuras, não constitui autorização de redistribuição. Não baixar/copiar novas imagens sem comprovar a autorização pertinente; revisar também a permissão das miniaturas existentes separadamente.
 - Layout intencionalmente compacto; dados, filtros combináveis, seleção em lote, rota, progresso por personagem, guias de evolução e sincronização por HTTPS devem ser preservados.
 
 ## Cobertura atual das miniaturas
 
-| Placa | Com imagem | Espécies/alvos por nome | Pendentes |
-|---|---:|---:|---:|
-| 1–39 | 11 | 14 | 3 |
-| 40–69 | 33 | 53 | 20 |
-| 70–99 | 39 | 62 | 23 |
-| 100–110 | 26 | 42 | 16 |
-| 120–140 | 37 | 53 | 16 |
-| 130+ | 14 | 14 | 0 |
+| Placa | PNG local | Espécies/alvos por nome | Pendências de PNG | Referência online dos pendentes |
+|---|---:|---:|---:|---:|
+| 1–39 | 11 | 14 | 3 | 3/3 |
+| 40–69 | 33 | 53 | 20 | 20/20 |
+| 70–99 | 39 | 62 | 23 | 0/23 |
+| 100–110 | 26 | 42 | 16 | 0/16 |
+| 120–140 | 37 | 53 | 16 | 0/16 |
+| 130+ | 14 | 14 | 0 | — |
 
 As contagens por placa não devem ser somadas para obter o total geral (um alvo pode ocorrer em mais de uma placa). A expressão “Monstros do mapa” na placa 130+ não identifica espécie e **não** entra no denominador desta tabela; nenhum sprite genérico deve ser inventado.
 
-### Fila de alvos pendentes
+### Fila de alvos pendentes de PNG local
+
+Os 23 da primeira e segunda placas têm ficha externa cadastrada em `web/quests.json` (`monsterReferences`), documentada em [miniaturas.md](miniaturas.md). São uma solução de consulta, não conclusão das miniaturas. Os demais ainda precisam de fichas/identificação específica.
 
 - **1–39 (3):** Megalodon, Muka, Sapo de Thara.
 - **40–69 (20):** Arenoso, Caranguejo, Crocodilo, Estrela do Mar, Golem Estalactítico, Grove, Isis, Lontra, Magnólia, Marinheiro Ágil, Megalith, Metaller, Minorous, Molusco, Múmia, Réquiem, Sohee, Trilobita, Verit, Zerom.
@@ -40,9 +45,9 @@ Cada lote deve ser independente, verificável e publicado atomicamente. Não int
 | Etapa | Escopo | Critério de conclusão | Estado |
 |---|---|---|---|
 | 0 | Registrar instruções e plano do projeto | AGENTS.md, manual e continuidade na main | Concluída |
-| 1 | Placa 1–39 | Buscar Megalodon, Muka e Sapo de Thara; completar os três com imagem correta/permitida ou registrar bloqueios por alvo | A iniciar |
-| 2 | Placa 40–69 | Resolver as 20 lacunas em lotes de 5–15, deduplicando por nome exato; atualizar cobertura e fontes | Pendente |
-| 3 | Placa 70–99 | Resolver as 23 lacunas, com atenção às variantes e identificação de cada Tartaruga, Relógio e Prisão | Pendente |
+| 1 | Placa 1–39 | Buscar Megalodon, Muka e Sapo de Thara; completar os três com imagem correta/permitida ou registrar bloqueios por alvo | IDs e referências 3/3; PNG bloqueado |
+| 2 | Placa 40–69 | Resolver as 20 lacunas em lotes de 5–15, deduplicando por nome exato; atualizar cobertura e fontes | IDs e referências 20/20; PNG aguardando autorização |
+| 3 | Placa 70–99 | Resolver as 23 lacunas, com atenção às variantes e identificação de cada Tartaruga, Relógio e Prisão; cadastrar fichas verificadas quando não houver PNG autorizado | A iniciar |
 | 4 | Placa 100–110 | Resolver as 16 lacunas, priorizando Novo Mundo, Caverna de Gelo e monstros de Thanatos/Relógio | Pendente |
 | 5 | Placa 120–140 | Resolver as 16 lacunas, priorizando BioLab 2 e as variantes de fogo; não usar imagens de outro monstro semelhante | Pendente |
 | 6 | Verificação integral | Recalcular cobertura de espécies distintas; investigar todas as lacunas restantes permitidas; checar correspondência visual, origem, duplicação, desempenho e fallback sem imagem | Pendente |
@@ -56,6 +61,8 @@ Acrescente uma entrada a cada sessão significativa, inclusive se abortada. Regi
 - **25/12/2026 — 1.15.0:** 20 novas referências visuais; placa 130+ com 14/14 alvos nomeados. Manifesto e cinco suítes JS validados, publicação confirmada. Ver [miniaturas.md](miniaturas.md).
 - **26/12/2026 — documentação:** criada a convenção permanente de retomada e planejamento; nenhuma mudança de conteúdo web nem de camada nativa. Cobertura recalculada com o catálogo e o manifesto do GitHub.
 
+- **26/12/2026 — 1.16.0:** confirmou referências LATAM por nome e ID dos 23 alvos pendentes das placas 1–39 e 40–69; implementou links externos somente quando não existe miniatura, com validação de domínios e ID correspondente; preservou os 159 PNGs e todas as missões. Sem permissão específica para novos arquivos, não houve download/publicação de sprites. Testes automatizados passaram; Chromium não estava executável e Android não foi testado.
+
 ## Próximo passo
 
-**Etapa 1: preencher as três lacunas da placa 1–39 — Megalodon, Muka e Sapo de Thara.** Leia [AGENTS.md](../AGENTS.md) e [MANUAL_IA.md](MANUAL_IA.md), confirme a main, verifique os nomes/IDs LATAM, pesquise os equivalentes clássicos no catálogo e em páginas oficiais de atualização, confira a autorização específica, obtenha uma referência estática por espécie, registre a fonte, regenere o índice e o manifesto, execute os testes e publique um lote validado. Se houver bloqueios, registre-os individualmente, siga com alvos confirmados da placa 40–69 e deixe a fila atualizada neste arquivo.
+**Etapa 3: verificar os 23 monstros pendentes da placa 70–99.** Começar por Alarme, Aquecedor, Batedor, Breeze, Coelho, Congelador, Esqueleto Prisioneiro e Fornalha Velha; identificar o ID LATAM e a ficha individual (não confundir variantes), cadastrar as referências autorizadas/links em `web/quests.json` e em `docs/miniaturas.md`; incluir PNG local apenas com permissão inequívoca para o guia público/offline. Respeitar os limites de lote, validar, publicar atomicamente e atualizar esta continuidade. As lacunas de PNG das placas 1–39 e 40–69 ficam na fila para uma revisão de autorização; não remover imagens já existentes sem avaliação e autorização específica do proprietário. Planejar teste real de navegador/Android quando o ambiente estiver operacional.
