@@ -216,12 +216,50 @@ Inclui os seis alvos normais do Biolaboratório 3, os quatro Scarabas, as duas v
 
 Pendentes (16): Arenoso de Fogo, Armeyer Dinze, Centopeia, Condor de Fogo, Dolomedes, Egnigem Cenia, Errende Ebecee, Frilldora de Fogo, Hodremlin, Isilla, Kavach Icarus, Laurell Weinder, Plagiador, Tatacho, Vanberk, Wickebine Tres.
 
+## Expansão v1.15.0 — placa 130+ e lacunas anteriores
+
+20 novas miniaturas obtidas em páginas oficiais de dados e de atualização do Ragnarok Online clássico para PC. Os GIFs foram convertidos em uma única imagem estática PNG; as margens transparentes foram aparadas. Os arquivos são locais, como nas etapas anteriores.
+
+| Placa | Monstros identificados com imagem | Total de monstros identificados |
+|---|---:|---:|
+| 1–39 | 11 | 14 |
+| 40–69 | 33 | 53 |
+| 70–99 | 39 | 62 |
+| 100–110 | 26 | 42 |
+| 120–140 | 37 | 53 |
+| 130+ | 14 | 14 |
+
+159 miniaturas distintas no conjunto das placas. A placa 130+ tem ainda um objetivo genérico, “Monstros do mapa”, que não corresponde a uma espécie e permanece sem miniatura. Alvos compartilhados entre placas são contabilizados uma única vez no total geral. As contagens e listas de pendências das seções anteriores representam o estado no momento das respectivas versões.
+
+| Alvo | Arquivo | Fonte |
+|---|---|---|
+| Robô de Reconhecimento | robo-de-reconhecimento.png | [Memory Record](https://ragnarokonline.gungho.jp/special/episode/memory-record/img/databook/monster_02.gif) |
+| Robô Explorador | robo-explorador.png | [Memory Record](https://ragnarokonline.gungho.jp/special/episode/memory-record/img/databook/monster_04.gif) |
+| Fumaça Verde | fumaca-verde.png | [Memory Record](https://ragnarokonline.gungho.jp/special/episode/memory-record/img/databook/monster_07.gif) |
+| Robô Reparador Turbo | robo-reparador-turbo.png | [Memory Record](https://ragnarokonline.gungho.jp/special/episode/memory-record/img/databook/monster_08.gif) |
+| Robô Explorador Turbo | robo-explorador-turbo.png | [Memory Record](https://ragnarokonline.gungho.jp/special/episode/memory-record/img/databook/monster_09.gif) |
+| Carniçal Fedorento | carnical-fedorento.png | [Memory Record](https://ragnarokonline.gungho.jp/special/episode/memory-record/img/databook/monster_15.gif) |
+| Marca-Tempo | marca-tempo.png | [Torre do Relógio](https://ragnarokonline.gungho.jp/special/clocktower-in-nightmare/img/BIG_BEN00.gif) |
+| Despertador | despertador.png | [Torre do Relógio](https://ragnarokonline.gungho.jp/special/clocktower-in-nightmare/img/BIG_BELL00.gif) |
+| Neo Punk | neo-punk.png | [Torre do Relógio](https://ragnarokonline.gungho.jp/special/clocktower-in-nightmare/img/NEO_PUNK00.gif) |
+| Andarilho Amaldiçoado | andarilho-amaldicoado.png | [Glast Heim](https://ragnarokonline.gungho.jp/special/episode/glastheim/img/databook/monster/wander_man.gif) |
+| Cenere | cenere.png | [Awakening](https://ragnarokonline.gungho.jp/special/awakening-update/img/data/monstermap/monster12.gif) |
+| Antigo Livro Danificado | antigo-livro-danificado.png | [Awakening](https://ragnarokonline.gungho.jp/special/awakening-update/img/data/monstermap/monster13.gif) |
+| Bode Cinzento | bode-cinzento.png | [Direction of Prayer](https://ragnarokonline.gungho.jp/special/episode/direction-of-prayer/assets/img/data/monster/monster14.png) |
+| Filhote Cinzento | filhote-cinzento.png | [Direction of Prayer](https://ragnarokonline.gungho.jp/special/episode/direction-of-prayer/assets/img/data/monster/monster15.png) |
+| Drosera | drosera.png | [Direction of Prayer](https://ragnarokonline.gungho.jp/special/episode/direction-of-prayer/assets/img/data/monster/monster16.png) |
+| Magmaring | magmaring.png | [Direction of Prayer](https://ragnarokonline.gungho.jp/special/episode/direction-of-prayer/assets/img/data/monster/monster17.png) |
+| Carniçal | carnical.png | [Atualização de mapas](https://ragnarokonline.gungho.jp/news/information/kue8e6000002hkco-img/monster50.png) |
+| Jakk | jakk.png | [Atualização de mapas](https://ragnarokonline.gungho.jp/news/information/kue8e6000002hkco-img/monster07.png) |
+| Pesadelo | pesadelo.png | [Atualização de mapas](https://ragnarokonline.gungho.jp/news/information/kue8e6000002hkco-img/monster10.png) |
+| Deviruchi | deviruchi.png | [Atualização de mapas](https://ragnarokonline.gungho.jp/news/information/kue8e6000002hkco-img/monster11.png) |
+
 ## Direitos e créditos
 
 © Gravity Co., Ltd. & Lee MyoungJin(studio DTDS). All Rights Reserved.  
 Published by GungHo Online Entertainment, Inc.
 
-As imagens de terceiros não integram a licença do código. São usadas somente como referências visuais neste guia de fãs não comercial, nos termos das [diretrizes oficiais de direitos autorais](https://ragnarokonline.gungho.jp/support/play-manner/copyright.html), consultadas em 25/12/2026. As fontes são o [guia oficial de monstros](https://ragnarokonline.gungho.jp/navi/gamedata/monster/) e a [nota oficial de variantes](https://ragnarokonline.gungho.jp/news/information/kue8e6000000phgz.html). É proibida a reutilização ou redistribuição das miniaturas, inclusive fora do guia. Não se trata de um pacote de recursos do jogo; não usar as imagens fora das permissões dos titulares.
+As imagens de terceiros não integram a licença do código. São usadas somente como referências visuais neste guia de fãs não comercial, nos termos das [diretrizes oficiais de direitos autorais](https://ragnarokonline.gungho.jp/support/play-manner/copyright.html), consultadas em 25/12/2026. As fontes são o [guia oficial de monstros](https://ragnarokonline.gungho.jp/navi/gamedata/monster/) a [nota oficial de variantes](https://ragnarokonline.gungho.jp/news/information/kue8e6000000phgz.html) e as páginas oficiais de episódios e atualizações listadas acima. É proibida a reutilização ou redistribuição das miniaturas, inclusive fora do guia. Não se trata de um pacote de recursos do jogo; não usar as imagens fora das permissões dos titulares.
 
 ## Expansão e empacotamento
 

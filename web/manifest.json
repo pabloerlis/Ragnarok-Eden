@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.14.0",
+  "catalogVersion": "1.15.0",
   "files": [
     {
       "path": "app.js",
@@ -44,6 +44,11 @@
       "sha256": "f738d59a1fab823045b1195611a85562ce06bfaacd6f147423575c922e4d269d"
     },
     {
+      "path": "assets/mobs/andarilho-amaldicoado.png",
+      "size": 5672,
+      "sha256": "a740abea3bb8af419d5bac3178d4344175faba708998ec4407cec67cd036160c"
+    },
+    {
       "path": "assets/mobs/andarilho.png",
       "size": 6608,
       "sha256": "64ba145f32efc2ecefaaf2f5f520450e51d8fa6daee0cc3808f21d94d26f8c2b"
@@ -52,6 +57,11 @@
       "path": "assets/mobs/anolian.png",
       "size": 5121,
       "sha256": "8a739134dfaf394b0181e249bbd9375182c5da3947a5c1ac161d47c0e0be5f9e"
+    },
+    {
+      "path": "assets/mobs/antigo-livro-danificado.png",
+      "size": 4728,
+      "sha256": "622a2aa36047ec02ccf0d8c69c88d1c5b938e1688500d4079a55d6a0fb4d5a2e"
     },
     {
       "path": "assets/mobs/arclouse.png",
@@ -74,6 +84,11 @@
       "sha256": "f9b0b9c64f0867c4db47e9c16e133defa519074ab827b2580ce1578c147f3c44"
     },
     {
+      "path": "assets/mobs/bode-cinzento.png",
+      "size": 7187,
+      "sha256": "f43e2ef561ff3c2336ae7260fd5feb9cba4492bbc5fb77d8c1063dce939a1169"
+    },
+    {
       "path": "assets/mobs/bode.png",
       "size": 6771,
       "sha256": "0bf785b3ac56eaeb707720e9ac35b51496056a383b6991d64c0abf2aa8e71a75"
@@ -82,6 +97,16 @@
       "path": "assets/mobs/bongun.png",
       "size": 4551,
       "sha256": "c339ca6601e1d63f0ad5558fa415862979dfc917f13575f2797d04dd4c1ff594"
+    },
+    {
+      "path": "assets/mobs/carnical-fedorento.png",
+      "size": 4453,
+      "sha256": "2927da1b35e40a27e591d2e79915f5b90ce56ef2e4726b6aaa16ca34ad73f767"
+    },
+    {
+      "path": "assets/mobs/carnical.png",
+      "size": 4723,
+      "sha256": "32d63519522047b56a68a9a2c60f5641a0cfe1b0c8c15d65ee7ca3d1536cedad"
     },
     {
       "path": "assets/mobs/cavaleiro-do-abismo.png",
@@ -99,6 +124,11 @@
       "sha256": "fcfe7bf94ed9207fde5b1ceff82293fe7dde57daf807c48caa866f9f5ce9b705"
     },
     {
+      "path": "assets/mobs/cenere.png",
+      "size": 11450,
+      "sha256": "2b96c1f1ff83059967c7b3430b9b5377d65a9dc0429584b71b9b0cf00e946a0d"
+    },
+    {
       "path": "assets/mobs/chifres-duplos.png",
       "size": 5243,
       "sha256": "1fd5ed2a20b6e2a6aeadef927e236617ba3208bcbdac1c283d9201f170f62c10"
@@ -112,6 +142,16 @@
       "path": "assets/mobs/deleterio.png",
       "size": 7141,
       "sha256": "5ff528bc7603f0af502b29ee92641c06d63a84f87a586b434470ced35e47f529"
+    },
+    {
+      "path": "assets/mobs/despertador.png",
+      "size": 7648,
+      "sha256": "badf3909c4be98a5d52812eca85a43596b174dcddd45b16165dfe7af53b85ff7"
+    },
+    {
+      "path": "assets/mobs/deviruchi.png",
+      "size": 1614,
+      "sha256": "b25ff8d8a3f5bac60f5349719df3f79fb98d1d9efdf65a1e68f3f11e3233e87b"
     },
     {
       "path": "assets/mobs/dimik-azul.png",
@@ -132,6 +172,11 @@
       "path": "assets/mobs/dimik-vermelho.png",
       "size": 6343,
       "sha256": "30b519380529500997d35d55d75b75b59e55eec54956f7d029d288880729b9da"
+    },
+    {
+      "path": "assets/mobs/drosera.png",
+      "size": 2347,
+      "sha256": "5ef718d8f627221ed2a477959c4356962c064de9e1785384b1aabc64426e4092"
     },
     {
       "path": "assets/mobs/druida-maligno.png",
@@ -189,6 +234,11 @@
       "sha256": "99e92dbdce4fc9ed93ea4913127dc315333b50ee382fd281663f965a9d3c343e"
     },
     {
+      "path": "assets/mobs/filhote-cinzento.png",
+      "size": 1239,
+      "sha256": "f7a866923b31d0c2da291f48bf08d143f95d76ce8be0272c32922a2398b7f703"
+    },
+    {
       "path": "assets/mobs/filhote-de-orc.png",
       "size": 3726,
       "sha256": "133e09cf8d5e8ff86be828e3077c9f5d547c16efdb9ae1d9b640d1d6677ea5a1"
@@ -202,6 +252,11 @@
       "path": "assets/mobs/frus.png",
       "size": 5566,
       "sha256": "62f07f7ba0680491c5d35aeddfa97f946f3873effbfbbb58b2f68b3922da081f"
+    },
+    {
+      "path": "assets/mobs/fumaca-verde.png",
+      "size": 7974,
+      "sha256": "b6e5c7dbfdf8313e9934b9be367033ea3e130b49a69ea5e54f28097868e9017e"
     },
     {
       "path": "assets/mobs/goblin-arqueiro.png",
@@ -274,6 +329,11 @@
       "sha256": "3df96a64261712344c763db073d999a8cc773ff0299023f7ae676c0b24bc3bad"
     },
     {
+      "path": "assets/mobs/jakk.png",
+      "size": 3972,
+      "sha256": "7944c296c9ed95b1aa4d2e8a0e4c2179c344124d08fe427dd49c41b899b9dba8"
+    },
+    {
       "path": "assets/mobs/jiboia.png",
       "size": 2325,
       "sha256": "8bd5b5e98bf6c25b53873e1fe437280afa8546e8cf49fb60e0872ba821fb09ca"
@@ -324,9 +384,19 @@
       "sha256": "74ad405bc0b5afcb095659739f8d181ac62ee47a9218f82a2fd4ccaea556c520"
     },
     {
+      "path": "assets/mobs/magmaring.png",
+      "size": 2213,
+      "sha256": "f09e716d4faee2488e7bd4a99d0afa81767db21edf56f8b374749328c14b2148"
+    },
+    {
       "path": "assets/mobs/majoruros.png",
       "size": 17461,
       "sha256": "387826cdaeb221c4ce8a7080d8e940256645f50ebf7e329aca28008f52dbf5a5"
+    },
+    {
+      "path": "assets/mobs/marca-tempo.png",
+      "size": 16226,
+      "sha256": "87653d603d9abe6b1894b23c520404bbcdb37b607e5cdbf0cabc49cbb146edf8"
     },
     {
       "path": "assets/mobs/marduk.png",
@@ -409,6 +479,11 @@
       "sha256": "e7b2f7a81bf13ec8eb9ea3922c68b9d1dea6441f7d1f3eff3d445fea4f4aab3a"
     },
     {
+      "path": "assets/mobs/neo-punk.png",
+      "size": 1426,
+      "sha256": "60d3473bade3c149d4315214d3bbe6d9499e04c07f4b9ec4e0498534f465abda"
+    },
+    {
       "path": "assets/mobs/ninfa-perversa.png",
       "size": 13226,
       "sha256": "b051d34c029558cb5f2ed6bc0ae132a0effd81338810e6176ff224f0e9e4ad05"
@@ -484,6 +559,11 @@
       "sha256": "3963f2fc6e8c9fd54285eb3496f70e18a2b5031041ad598fccc1a6482ca3df6f"
     },
     {
+      "path": "assets/mobs/pesadelo.png",
+      "size": 6034,
+      "sha256": "fb4d47596fce449b5d9808a6f4e5c37b31fab901574c66784906484f44acc801"
+    },
+    {
       "path": "assets/mobs/pessegueira-encantada.png",
       "size": 9397,
       "sha256": "093c6005e52e7b1ba0a6ea2dfd4184c1c0ce6a1dd5bbe174d45c50c1b2a0865c"
@@ -527,6 +607,26 @@
       "path": "assets/mobs/retribuicao.png",
       "size": 13737,
       "sha256": "f7142f1a4063b335c9c5f8d03004ba480d701eb8b0c18b39ae258aec805b121e"
+    },
+    {
+      "path": "assets/mobs/robo-de-reconhecimento.png",
+      "size": 2848,
+      "sha256": "9165147de311bdf7349dd632f9ebe0f068a78c26949fc34fa419f31160943493"
+    },
+    {
+      "path": "assets/mobs/robo-explorador-turbo.png",
+      "size": 8109,
+      "sha256": "7d4aa744c071de8b17869759b1d85698480cd6ec5167a59a1b8f58265282b161"
+    },
+    {
+      "path": "assets/mobs/robo-explorador.png",
+      "size": 8295,
+      "sha256": "e3eae94e6f1b102402dd982a2ebfdef52b8f8ae81e7fc9756df36cf7e20a9c8e"
+    },
+    {
+      "path": "assets/mobs/robo-reparador-turbo.png",
+      "size": 8527,
+      "sha256": "03e4d1da77ba7ef3901160a85fa5c8bb6916845bb85e6bab5fb26417ae4831e0"
     },
     {
       "path": "assets/mobs/rochoso.png",
@@ -730,13 +830,13 @@
     },
     {
       "path": "monster-sprites.js",
-      "size": 6752,
-      "sha256": "e440682f974fbde3fa5bf1f963c262b4ba19a266fbbf2380ca6a884d078fb5c3"
+      "size": 7836,
+      "sha256": "12cd1e03de1e0477a95bdc70184d39d3d00e4e60d732be34187f0e49bb7497b4"
     },
     {
       "path": "quests.json",
       "size": 516782,
-      "sha256": "8c39a84591139de4047b27d49f3609edabceab7c0c2b89517c4f759d76c6d509"
+      "sha256": "59d89e86a5bddacd6ef2a3c911c57bc2390b61d101a4b547f73e2d029f23081d"
     },
     {
       "path": "route-engine.js",
