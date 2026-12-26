@@ -27,6 +27,7 @@ Se já houver checkout, conserve alterações locais do proprietário; faça fet
 | `web/filter-engine.js` | Filtros combináveis, pesquisa, elegibilidade de missão e caçadas. |
 | `web/route-engine.js` | Ordenação, agrupamento e planejamento por conexões documentadas. |
 | `web/booster-guides.json`, `web/booster-engine.js`, `web/booster-ui.js` | Guias de classe, roteiros e associação de missões por código exato de mapa. |
+| `web/episodes.json`, `web/episode-ui.js` | Campanhas em ordem, checklist de passos, extras/diárias, equipamentos e fontes LATAM. |
 | `web/assets/mobs/*.png` | Miniaturas estáticas locais, com nomes normalizados. |
 | `web/monster-sprites.js` | Índice gerado automaticamente de nomes de alvo para arquivos. |
 | `web/manifest.json` | Versão do catálogo, tamanho e SHA-256 de todos os arquivos de conteúdo web. |
@@ -44,6 +45,13 @@ Se já houver checkout, conserve alterações locais do proprietário; faça fet
 - Não invente distância física, tempos, portais, XP/hora ou requisitos de acesso. Os comandos /navi são copiáveis, não enviados ao jogo. Caçadas complementares são associadas por código exato de mapa; progresso é manual.
 - Prefira menus expansíveis, poucas informações visíveis por vez e layout responsivo, evitando rolagem longa desnecessária. Teste estado vazio, busca sem resultados, objetivos sem imagem, textos longos e uso em tela pequena.
 - Não mude o contrato de sincronização, esquema ou persistência sem necessidade documentada; não coloque dados de usuário ou credenciais no GitHub.
+
+### Episódios e quests
+
+- Adicione novos episódios ao array `episodes` de `web/episodes.json` (schema 1). Cada entrada tem ID fixo, requisitos, níveis, notas e listas `main`, `side`, `daily`, `equipment`, `sources`. Fases e passos têm IDs estáveis; os comandos de NPC devem utilizar código de mapa e coordenadas confirmadas (`mapa x/y`). Não invente valores ou traduções. Indique explicitamente lacunas, opcionais e sequência de pré-requisitos. Os dados de 17.1 são a referência de estrutura, não a fonte dos dados de outros episódios.
+- O progresso fica em `profile.episodeChecks`, incluído pelo backup e sanitizado por `cleanState`. IDs são montados com episódio, fase e passo; as diárias usam fase `daily`. Não mude IDs de etapas existentes. O progresso de campanhas não é apagado por limpar a rota do Éden. Reiniciar as diárias afeta somente as atividades do episódio selecionado; não supor reset de servidor.
+- Valide os dados com `node scripts/test-episode-flow.js` e a interface com `node scripts/test-episode-browser.js`. Os testes de navegador cobrem largura mobile e desktop, offline, comandos, marcações e restauração. Preserve a apresentação em seções expansíveis e o próximo passo pendente. Fontes aparecem em links explícitos; não use assets copiados do jogo.
+- Para o próximo episódio, consulte primeiro anúncios oficiais LATAM e depois guias comunitários LATAM para NPCs, coordenadas e detalhes. Quando fontes divergirem (ex.: preço de Grácil), mostre a divergência e requeira confirmação no jogo.
 
 ### Atualizador e progresso (APK-base 2)
 

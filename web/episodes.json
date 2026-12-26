@@ -1,0 +1,613 @@
+{
+  "schema": 1,
+  "server": "LATAM / Nidhogg",
+  "updated": "2026-12-26",
+  "episodes": [
+    {
+      "id": "17-1",
+      "title": "17.1 · Ilusión",
+      "minLevel": 110,
+      "equipmentLevel": 130,
+      "requirement": "Terra Gloria (16.2) concluído ou Passe do Episódio 16 utilizado. Com o passe, comece em Einbech.",
+      "main": [
+        {
+          "id": "intro",
+          "title": "Ilusión — iniciar",
+          "summary": "Chegue ao Miado de Bala e abra o acesso a Rudus.",
+          "steps": [
+            {
+              "id": "nihil",
+              "title": "Convocação no Palácio",
+              "text": "No quarto real, procure Nihil. Se usou o Passe do Episódio 16, marque esta etapa como dispensada. Se Nihil não aparecer, confira o final de Terra Gloria.",
+              "navi": [
+                "prt_cas_q 21/39"
+              ]
+            },
+            {
+              "id": "einbech",
+              "title": "Encontrar a Rebelião",
+              "text": "Aproxime-se do acesso à Clana Nemieri; o membro da Rebelião aparece ao chegar.",
+              "navi": [
+                "einbech 219/80"
+              ]
+            },
+            {
+              "id": "tess",
+              "title": "Tess no Miado de Bala",
+              "text": "Em Einbroch, entre na taverna Miado de Bala e converse com Philophontess (Tess).",
+              "navi": [
+                "pub_cat 93/105"
+              ]
+            },
+            {
+              "id": "rudus",
+              "title": "Abrir Rudus",
+              "text": "Procure o guarda rebelde no campo de Einbroch e peça acesso a Rudus.",
+              "navi": [
+                "ein_fild05 156/288"
+              ]
+            }
+          ],
+          "unlock": "Rudus e diária de Morning"
+        },
+        {
+          "id": "investigar",
+          "title": "Investigando Rudus",
+          "summary": "Investigue a área, faça a caçada e reporte à Rebelião.",
+          "steps": [
+            {
+              "id": "elena",
+              "title": "Elena Bolkova",
+              "text": "Fale com Elena dentro de Rudus.",
+              "navi": [
+                "sp_rudus 184/360"
+              ]
+            },
+            {
+              "id": "lukie",
+              "title": "Lukie",
+              "text": "Receba a investigação do muro.",
+              "navi": [
+                "sp_rudus 193/284"
+              ]
+            },
+            {
+              "id": "pontos",
+              "title": "Inspecionar três pontos",
+              "text": "Interaja com os dois membros da Rebelião e o buraco no muro.",
+              "navi": [
+                "sp_rudus 304/266",
+                "sp_rudus 121/286",
+                "sp_rudus 27/300"
+              ]
+            },
+            {
+              "id": "dolor",
+              "title": "Caçar 10 Dolor",
+              "text": "Faça a contagem da missão em Rudus.",
+              "navi": []
+            },
+            {
+              "id": "venenum",
+              "title": "Caçar 10 Venenum",
+              "text": "Faça a contagem da missão em Rudus.",
+              "navi": []
+            },
+            {
+              "id": "caput",
+              "title": "Caçar 10 Caput",
+              "text": "Faça a contagem da missão em Rudus.",
+              "navi": []
+            },
+            {
+              "id": "reportar",
+              "title": "Reportar a investigação",
+              "text": "Retorne a Lukie e depois a Elena. Confirme a entrega e a recompensa.",
+              "navi": [
+                "sp_rudus 193/284",
+                "sp_rudus 184/360"
+              ]
+            },
+            {
+              "id": "sala",
+              "title": "Sala secreta",
+              "text": "Retorne ao Miado de Bala: Tess, Aposentado (entrada secreta), Tess e Cavalheiro, nessa ordem.",
+              "navi": [
+                "pub_cat 93/105"
+              ]
+            }
+          ],
+          "unlock": "Passagem no muro de Rudus e acesso à Invasão na Regenschirm",
+          "rewards": "15 Núcleos COR"
+        },
+        {
+          "id": "regenschirm",
+          "title": "Invasão na Regenschirm",
+          "summary": "Instância de história em Lighthalzen (não repetível após finalizar).",
+          "steps": [
+            {
+              "id": "oscar",
+              "title": "Entrada da instância",
+              "text": "Em Lighthalzen, fale com o Guarda da República e depois Oscar; gere a instância.",
+              "navi": [
+                "lighthalzen 56/270",
+                "lighthalzen 55/278"
+              ]
+            },
+            {
+              "id": "refens",
+              "title": "Libertar cientistas",
+              "text": "Dentro da instância, fale com Oscar/Ace, derrote os Traidores, acione o controle da lanchonete, elimine os Gases Letais e converse com os três cientistas. Visite também o quarto restante.",
+              "navi": []
+            },
+            {
+              "id": "painel",
+              "title": "Liberar o painel",
+              "text": "Siga até Est no norte e use o código 0315 no Painel de Controle.",
+              "navi": []
+            },
+            {
+              "id": "docs",
+              "title": "Documentos Dispersos",
+              "text": "Volte ao último quarto, fale com Ace e examine os documentos atrás dela. Dirija-se ao auditório.",
+              "navi": []
+            },
+            {
+              "id": "botoes",
+              "title": "Auditório e controladores",
+              "text": "Fale com os NPCs no auditório e entre com Ace. Aproxime-se da cobaia. Nos quatro controladores use, em sequência: azul, vermelho, branco, amarelo.",
+              "navi": []
+            },
+            {
+              "id": "chefe",
+              "title": "Derrotar a Cobaia Detida",
+              "text": "Finalize o combate e fale com Ace no centro do auditório para retornar a Einbroch.",
+              "navi": []
+            },
+            {
+              "id": "tess2",
+              "title": "Reportar a Tess",
+              "text": "Fale novamente com Tess no Miado de Bala até encerrar a missão.",
+              "navi": [
+                "pub_cat 93/105"
+              ]
+            }
+          ],
+          "rewards": "25 Chips Misteriosos"
+        },
+        {
+          "id": "rekenber",
+          "title": "Crise na Rekenber",
+          "summary": "Investigue Patrick Kaufman e a corporação.",
+          "steps": [
+            {
+              "id": "nalandro",
+              "title": "Nalandro no Miado de Bala",
+              "text": "Continue os diálogos indicados na sala, passando por Wilde.",
+              "navi": [
+                "pub_cat 106/69"
+              ]
+            },
+            {
+              "id": "aeroporto",
+              "title": "Aeroporto de Einbroch",
+              "text": "Encontre Nalandro antes de seguir para Lighthalzen.",
+              "navi": [
+                "einbroch 42/208"
+              ]
+            },
+            {
+              "id": "favela",
+              "title": "Investigar a favela",
+              "text": "Fale com Nalandro na entrada e novamente dentro da favela.",
+              "navi": [
+                "lighthalzen 259/215"
+              ]
+            },
+            {
+              "id": "sede",
+              "title": "Sede da Rekenber",
+              "text": "Encontre Nalandro na entrada, entre, fale com a funcionária e suba para o funcionário.",
+              "navi": [
+                "lighthalzen 108/163",
+                "lhz_in01 163/258"
+              ]
+            },
+            {
+              "id": "laboratorio",
+              "title": "Regenschirm",
+              "text": "Visite o laboratório anexo e procure o Cientista e Sammy.",
+              "navi": [
+                "lighthalzen 53/277",
+                "rgsr_in 158/83",
+                "rgsr_in 18/49"
+              ]
+            },
+            {
+              "id": "arquivo",
+              "title": "Consultar a Rekenber",
+              "text": "Retorne para o Secretário e depois o funcionário na sala de arquivo.",
+              "navi": [
+                "lhz_in01 80/210",
+                "lhz_in01 33/263"
+              ]
+            },
+            {
+              "id": "kaya",
+              "title": "Kaya Toss",
+              "text": "Encontre Kaya nos arredores de Einbroch.",
+              "navi": [
+                "ein_fild01 95/146"
+              ]
+            }
+          ],
+          "rewards": "20 Núcleos COR"
+        },
+        {
+          "id": "os",
+          "title": "Como nos velhos tempos / OS Restrito",
+          "summary": "Faça a instância OS e abra o caminho para COR.",
+          "steps": [
+            {
+              "id": "tess3",
+              "title": "Nova missão de Tess",
+              "text": "Retorne ao Miado de Bala.",
+              "navi": [
+                "pub_cat 93/105"
+              ]
+            },
+            {
+              "id": "rebeldes",
+              "title": "Investigar o campo",
+              "text": "Encontre o rebelde e visite os três pontos indicados. Volte ao NPC para gerar a instância.",
+              "navi": [
+                "ein_fild03 278/269",
+                "ein_fild03 347/219",
+                "ein_fild03 268/207",
+                "ein_fild03 218/266"
+              ]
+            },
+            {
+              "id": "maquina",
+              "title": "OS Restrito — início",
+              "text": "Converse com Ridsh, derrote os dois monstros e destrua a máquina suspeita atrás dos NPCs.",
+              "navi": []
+            },
+            {
+              "id": "fios",
+              "title": "Abrir a passagem",
+              "text": "Siga os trilhos e interaja com os três fios grossos ao redor do portão. Retorne pelos trilhos ao portal norte.",
+              "navi": []
+            },
+            {
+              "id": "dien",
+              "title": "Concluir a instância",
+              "text": "Encontre Ridsh próximo de Dien, fale com Est e prossiga pelos trilhos até Dien no final, derrotando os monstros que surgirem.",
+              "navi": []
+            },
+            {
+              "id": "envelope",
+              "title": "Envelope de Dien",
+              "text": "Saia, retorne à Clana Nemieri, converse com a rebelde e examine a Caixa Decorada no quarto das Veteranas. Pegue o envelope.",
+              "navi": [
+                "einbech 219/80",
+                "rebel_in 68/41"
+              ]
+            },
+            {
+              "id": "cor",
+              "title": "Entregar o envelope",
+              "text": "Entregue a Dien no Distrito OS para ser levado ao Distrito COR. Converse com Est; a Ocupação OS é opcional para a rota de equipamento.",
+              "navi": [
+                "sp_os 252/358"
+              ]
+            }
+          ],
+          "unlock": "Distrito OS, Distrito COR e Ocupação OS",
+          "rewards": "25 Chips Misteriosos"
+        },
+        {
+          "id": "elyumina",
+          "title": "Capturando Elyumina / Memorial COR",
+          "summary": "Última fase obrigatória para obter os equipamentos.",
+          "steps": [
+            {
+              "id": "trabalhadores",
+              "title": "Rebelde e trabalhadores",
+              "text": "Inicie os diálogos na entrada de COR. Após a aparição de Elyumina, siga para Tess e Ace.",
+              "navi": [
+                "sp_cor 168/81",
+                "sp_cor 122/140",
+                "sp_cor 135/147"
+              ]
+            },
+            {
+              "id": "elena2",
+              "title": "Preparar Memorial COR",
+              "text": "Fale com o Insurgente para chamar Elena e depois com ela no ponto de entrada. Gere a versão de história, solo.",
+              "navi": [
+                "sp_cor 108/130",
+                "sp_cor 180/169"
+              ]
+            },
+            {
+              "id": "caixas",
+              "title": "Memorial COR — quatro pontos",
+              "text": "Fale com Elena dentro da instância, vá aos marcadores do minimapa, acione as caixas, derrote os inimigos invocados e fale com os insurgentes. Biobaterias e Venenos Químicos não são alvos obrigatórios.",
+              "navi": []
+            },
+            {
+              "id": "ela17t",
+              "title": "Memorial COR — EL-A17T",
+              "text": "Vá ao centro após o aviso, fale com Elena e entre pela abertura. Derrote EL-A17T e use o diálogo de saída.",
+              "navi": []
+            },
+            {
+              "id": "entrega",
+              "title": "Receber recompensa",
+              "text": "Fale com Elena do lado de fora da instância.",
+              "navi": [
+                "sp_cor 180/169"
+              ]
+            },
+            {
+              "id": "gonie",
+              "title": "Investigar o desfecho",
+              "text": "Procure Gonie e converse com Lukie quando aparecer.",
+              "navi": [
+                "sp_cor 137/210"
+              ]
+            },
+            {
+              "id": "final",
+              "title": "Finalizar com Lukie",
+              "text": "Encontre Lukie ao norte de COR. Só marque quando a conversa final estiver concluída e a troca de equipamentos estiver disponível.",
+              "navi": [
+                "sp_cor 255/284"
+              ]
+            }
+          ],
+          "unlock": "Equipamentos Ilusión, Armas OS e Memorial COR repetível",
+          "rewards": "5 Núcleos COR + 1 Arma Danificada"
+        }
+      ],
+      "side": [
+        {
+          "id": "patrick",
+          "title": "Procurando Patrick",
+          "summary": "Opcional e não repetível. Recompensa suficiente para ultrapassar os 50 Núcleos COR da primeira peça após a campanha.",
+          "steps": [
+            {
+              "id": "kaya",
+              "title": "Aceitar com Kaya Toss",
+              "text": "Após chegar a COR e conversar com Ace, procure Kaya; a recomendação é finalizar a campanha antes desta quest.",
+              "navi": [
+                "sp_cor 136/146"
+              ]
+            },
+            {
+              "id": "testemunhas",
+              "title": "Conversar com quatro testemunhas",
+              "text": "Fale com a trabalhadora, pesquisadora e dois trabalhadores.",
+              "navi": [
+                "sp_cor 132/144",
+                "sp_cor 224/77",
+                "sp_cor 151/180",
+                "sp_cor 70/263"
+              ]
+            },
+            {
+              "id": "rudus",
+              "title": "Investigar Rudus",
+              "text": "Examine o vestígio suspeito e encontre a pessoa abandonada.",
+              "navi": [
+                "sp_rudus 228/350",
+                "sp_rudus 15/280"
+              ]
+            },
+            {
+              "id": "tracos",
+              "title": "Obter o Bracelete de Identificação",
+              "text": "Examine os traços marcados até receber o bracelete (não é garantido em cada ponto).",
+              "navi": [
+                "sp_rudus 55/137",
+                "sp_rudus 236/46",
+                "sp_rudus 221/165",
+                "sp_rudus 332/235",
+                "sp_rudus 364/134"
+              ]
+            },
+            {
+              "id": "terminar",
+              "title": "Entregar o bracelete",
+              "text": "Volte a Kaya e finalize a missão.",
+              "navi": [
+                "sp_cor 136/146"
+              ]
+            }
+          ],
+          "unlock": "Diária Descanse em Paz",
+          "rewards": "20 Núcleos COR"
+        },
+        {
+          "id": "ocupacao-os",
+          "title": "Ocupação OS",
+          "summary": "Instância opcional de história; nível 110, Como nos velhos tempos concluída e À Beira de Ocupar OS em andamento. Não repetível.",
+          "steps": [
+            {
+              "id": "est",
+              "title": "Iniciar com Est",
+              "text": "Após chegar ao Distrito COR, encontre Est para abrir a instância.",
+              "navi": [
+                "sp_cor 164/56"
+              ]
+            },
+            {
+              "id": "final",
+              "title": "Finalizar Ocupação OS",
+              "text": "Siga os objetivos e os NPCs da instância até concluí-la. O roteiro interno e a recompensa ainda precisam de confirmação LATAM.",
+              "navi": []
+            }
+          ]
+        }
+      ],
+      "daily": [
+        {
+          "id": "morning",
+          "title": "Café da Morning",
+          "npc": "Morning",
+          "navi": [
+            "sp_rudus 130/200"
+          ],
+          "requirement": "Rudus liberado",
+          "text": "Entregue 10 unidades do item do dia pedido pela Morning. Consulte o diálogo antes de coletar.",
+          "reward": "1 Núcleo COR + 5 Chips Misteriosos"
+        },
+        {
+          "id": "fazenda",
+          "title": "Dia na Fazenda / Trabalhando na Fazenda",
+          "npc": "Fazendeiro",
+          "navi": [
+            "sp_cor 246/97"
+          ],
+          "requirement": "Ajudar os trabalhadores em COR",
+          "text": "Cuide das três plantas, escolhendo para cada uma a ação indicada pelo NPC: retirar pulgões, remover ervas daninhas ou fertilizar.",
+          "reward": "1 Núcleo COR + 5 Chips Misteriosos"
+        },
+        {
+          "id": "cacadores",
+          "title": "Caça aos Caçadores",
+          "npc": "Yuslan",
+          "navi": [
+            "sp_cor 155/94"
+          ],
+          "requirement": "Ajudar os trabalhadores em COR",
+          "text": "Derrote 15 Bellare e 15 Sanare. Retorne para entregar.",
+          "reward": "1 Núcleo COR + 5 Chips Misteriosos"
+        },
+        {
+          "id": "paz",
+          "title": "Descanse em Paz",
+          "npc": "Ace",
+          "navi": [
+            "sp_cor 135/147"
+          ],
+          "requirement": "Procurando Patrick concluída",
+          "text": "Derrote 20 Dolor e recolha 10 Braceletes de Identificação que entram no inventário durante a caça.",
+          "reward": "1 Núcleo COR + 5 Chips Misteriosos"
+        },
+        {
+          "id": "memorial",
+          "title": "Memorial COR — repetível",
+          "npc": "Insurgente",
+          "navi": [
+            "sp_cor 113/130"
+          ],
+          "requirement": "Campanha 17.1 concluída",
+          "text": "Gere a instância, resolva as quatro caixas e derrote EL-A17T. Fale com Elena para retirar o prêmio. A versão repetível pode ser feita em grupo.",
+          "reward": "Aleatório: 1 Arma Danificada OU (1 Núcleo COR + 5 Chips Misteriosos)"
+        }
+      ],
+      "equipment": [
+        {
+          "id": "set",
+          "title": "Equipamentos Ilusión A/B",
+          "navi": [
+            "sp_cor 108/130",
+            "sp_cor 111/130"
+          ],
+          "cost": "50 Núcleos COR por peça",
+          "text": "Chame Elyumina através do Insurgente e escolha a peça. A troca de armadura não é aleatória. Tipo A: foco físico; tipo B: foco mágico. Escolha a variante conforme os efeitos de cada peça.",
+          "items": [
+            "Colete Ilusión A/B (armadura)",
+            "Motor Ilusión A/B (capa)",
+            "Perna Ilusión A/B (calçado)",
+            "Soquete Ilusión A/B (acessório)",
+            "Turbina Ilusión A/B (acessório)"
+          ],
+          "note": "Cinco peças custam 250 Núcleos COR. Ilusión de Apoio do Booster e Ilusión normal não formam combo entre si."
+        },
+        {
+          "id": "os",
+          "title": "Armas OS",
+          "navi": [
+            "sp_cor 108/130",
+            "sp_cor 111/130"
+          ],
+          "cost": "1 Arma Danificada + 50 Chips Misteriosos",
+          "text": "Elyumina entrega uma arma OS aleatória. A campanha fornece a primeira Arma Danificada; Memorial COR repetível também pode fornecer. Consulte compatibilidade com sua classe.",
+          "items": [
+            "Ultio-OS: AB de Adoramus",
+            "Safira-OS: Bioquímico de Canhão de Prótons",
+            "Propulsora-OS: Guardião Real de Toque do Oblívio (não específica de Luz da Criação)"
+          ],
+          "note": "O modulador físico ou mágico de arma OS custa 1.000.000 zeny ou 5 Núcleos COR; o resultado é aleatório e pode ser refeito."
+        },
+        {
+          "id": "modules",
+          "title": "Encantamentos do conjunto",
+          "navi": [
+            "sp_cor 108/130",
+            "sp_cor 106/136"
+          ],
+          "cost": "30 Chips Misteriosos + 5 Núcleos COR por sorteio de módulo",
+          "text": "Troque materiais com o Insurgente para receber um módulo aleatório. Leve o módulo apropriado a RS26 com a peça equipada. A aplicação do módulo não apresenta chance de falha, mas a obtenção é aleatória.",
+          "note": "Até três encaixes por peça, conforme a categoria e os limites do módulo. Encantamentos das peças Ilusión não podem ser redefinidos; planeje antes de aplicar."
+        },
+        {
+          "id": "gracil",
+          "title": "Equipamentos de Honra — Grácil",
+          "navi": [
+            "sp_cor 136/156"
+          ],
+          "cost": "Anúncio oficial: 20 Chips Misteriosos por peça",
+          "text": "Alternativa de nível 150 com o Mascate Grácil. Escolha a versão física ou mágica e confira a restrição de classe da armadura. Não confunda com Ilusión. Há divergência com um guia comunitário quanto ao preço; confirme a troca de cada peça no NPC."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Atualização oficial LATAM (20/01/2026)",
+          "url": "https://ro.gnjoyamericas.com/pt/news/notice/242"
+        },
+        {
+          "name": "Roteiro da campanha · bROWiki LATAM",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilusi%C3%B3n"
+        },
+        {
+          "name": "Procurando Patrick · bROWiki LATAM",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Procurando_Patrick"
+        },
+        {
+          "name": "Diárias · bROWiki LATAM",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Aventuras_no_Distrito"
+        },
+        {
+          "name": "Memorial COR · bROWiki LATAM",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Memorial_COR"
+        },
+        {
+          "name": "Equipamentos e encantamentos · bROWiki LATAM",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Equipamentos_Ilusi%C3%B3n"
+        },
+        {
+          "name": "Ilusión normal e de Apoio · myROverse",
+          "url": "https://myroverse.com/ro-latam-guia-de-equipamentos-equipamentos-ilusion/"
+        },
+        {
+          "name": "Armas OS por classe · myROverse",
+          "url": "https://myroverse.com/ro-latam-guia-de-equipamentos-armas-os/"
+        },
+        {
+          "name": "Equipamentos de Honra · referência comunitária",
+          "url": "https://myroverse.com/ro-latam-guia-de-equipamentos-equipamentos-de-honra/"
+        }
+      ],
+      "campaignNote": "A campanha registra 40 Núcleos COR, 50 Chips Misteriosos e 1 Arma Danificada; confira o saldo real.",
+      "equipmentNote": "Campanha + Procurando Patrick: 60 Núcleos COR de referência, suficientes para a primeira peça de 50. Saldo e trocas são manuais.",
+      "sideNote": "Procurando Patrick rende 20 Núcleos COR e abre uma diária. Ocupação OS é uma instância opcional e não é necessária para desbloquear Ilusión.",
+      "completeNote": "Campanha marcada como concluída. Confirme a troca com Elyumina.",
+      "equipmentRequirement": "A troca requer a conversa final da campanha.",
+      "equipmentLabel": "Ilusión e OS"
+    }
+  ]
+}

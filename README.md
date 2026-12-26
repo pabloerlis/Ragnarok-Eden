@@ -10,6 +10,14 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidade no mesmo commit das mudanças. Se o proprietário disser apenas **Continue**, a próxima etapa registrada deve ser executada. Ao final de cada sessão, deixe o próximo passo explícito tanto no Git quanto na resposta.
 
+## Episódios e quests (v1.18.0)
+
+- **Episódios → 17.1 · Ilusión**: seis fases da história, 40 passos individuais marcáveis, níveis de acesso/equipamento, NPCs, comandos /navi copiáveis, instruções das três instâncias da campanha e liberações.
+- **Extras e diárias**: Procurando Patrick (cinco passos, 20 Núcleos COR), Ocupação OS (entrada/requisitos oficiais; roteiro interno pendente de validação), quatro diárias e Memorial COR repetível. A marcação das diárias é manual por ciclo e pode ser reiniciada sem apagar a campanha.
+- **Equipamentos**: Ilusión normal A/B, Armas OS, módulos e Grácil, custos e NPCs. Ilusión normal e de Apoio do Booster são conjuntos distintos. A campanha (nível 110, Terra Gloria ou passe) é separada do nível de uso das peças Ilusión/OS (130).
+- Os passos têm IDs estáveis e ficam em `profiles[personagem].episodeChecks` no backup local; não são misturados à rota de caçadas do Éden. O catálogo de 343 missões permanece intacto. Tudo funciona com o pacote web local; links de referência são abertos somente por ação do usuário.
+- O arquivo `web/episodes.json` permite ampliar o seletor com novos episódios, sem alterar o catálogo de placas ou o APK. As indicações são pesquisadas em fontes LATAM, não consultam a conta do jogo.
+
 ## Progresso de atualização (v1.17.1 / APK-base 2)
 
 - O cabeçalho exibe a etapa atual, uma barra de progresso e o ícone de atualização animado. O APK-base 2 informa bytes recebidos, total do manifesto, arquivos verificados e arquivo corrente; o percentual mede a transferência, **não** o tempo total. Validar e instalar continuam sendo etapas distintas mesmo com os dados em 100%.

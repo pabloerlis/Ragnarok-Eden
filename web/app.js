@@ -61,6 +61,7 @@ function cleanState(raw) {
     }
     profiles[key] = {name:p.name.trim().slice(0,40),level:p.level,progress};
     if(Array.isArray(p.unlocked))profiles[key].unlocked=safeMaps(p.unlocked);
+    if(Array.isArray(p.episodeChecks))profiles[key].episodeChecks=safeIds(p.episodeChecks).filter(id=>id.startsWith('ep-'));
   }
   const prefs = fresh().prefs, old = isRecord(raw.prefs) ? raw.prefs : {};
   const compact=Number.isInteger(old.boardLimit)&&old.boardLimit>=0&&old.boardLimit<=boards.length-1&&Number.isInteger(old.missionLimit)&&old.missionLimit>=0&&old.missionLimit<=20;
@@ -956,7 +957,7 @@ function refreshSide() {
     b.classList.toggle('active',active);
     if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
-  $('#breadcrumb').textContent={catalog:'Quadro de missões · '+(selectedBoards().length>1?selectedBoards().length+' placas':boardName(selectedBoards()[0]||'Todas')),plan:'Minha rota',access:'Acessos',settings:'Configurações',optimizer:'Planejador de XP',guides:'Builds e guias'}[view];
+  $('#breadcrumb').textContent={catalog:'Quadro de missões · '+(selectedBoards().length>1?selectedBoards().length+' placas':boardName(selectedBoards()[0]||'Todas')),plan:'Minha rota',access:'Acessos',settings:'Configurações',optimizer:'Planejador de XP',guides:'Builds e guias',episodes:'Episódios e quests'}[view];
 }
 function focusKey(el) {
   if(!el||el===document.body)return null;
@@ -983,7 +984,7 @@ function render() {
   const saved=$('.saved-disclosure');if(typeof saved?.open==='boolean')savedFiltersOpen=saved.open;
   const oldTools=$('.catalog-tools');if(typeof oldTools?.open==='boolean')toolsOpen=oldTools.open;
   setThemes();refreshSide();
-  $('#page').innerHTML=view==='guides'?boosterPage():({catalog,plan:route,access:accessPage,settings,optimizer:optimizerPage})[view]();
+  $('#page').innerHTML=view==='guides'?boosterPage():view==='episodes'?episodePage():({catalog,plan:route,access:accessPage,settings,optimizer:optimizerPage})[view]();
   syncingUI();
   if(focus) $(focus)?.focus?.({preventScroll:true});
   if(view==='catalog'){const chip=$('.filters .chip.active'),parent=chip?.parentElement;if(parent&&parent.scrollWidth>parent.clientWidth)parent.scrollLeft=Math.max(0,chip.offsetLeft-parent.offsetLeft-(parent.clientWidth-chip.offsetWidth)/2);}
@@ -1005,9 +1006,9 @@ function renderResults(resetLimit=true) {
   const clear=$('[data-action="clear-search"]');if(clear)clear.hidden=!getPrefs().query;
 }
 function switchView(v) {
-  if(!['catalog','plan','access','settings','optimizer','guides'].includes(v)||!db)return;
+  if(!['catalog','plan','access','settings','optimizer','guides','episodes'].includes(v)||!db)return;
   const changed=v!==view;
-  if(changed)clearSelection();view=v;if(v==='guides')boosterLoad();render();window.scrollTo(0,0);
+  if(changed)clearSelection();view=v;if(v==='guides')boosterLoad();if(v==='episodes'){if(changed)episodeResetStage();episodeLoad();}render();window.scrollTo(0,0);
   if(changed) $('#page').focus?.({preventScroll:true});
 }
 // Bridge v2 reports actual transferred bytes; v1 only reports the final result.
@@ -1101,7 +1102,7 @@ async function copy(text,notice) {
 }
 function setProfile(k) {
   if(hasOwn(state.profiles,k)) {
-    state.active=k;routeQuery='';clearSelection();guideKey='';optimizer.target=0;if(typeof boosterResetStage==='function')boosterResetStage();pages.clear();openDetails.clear();openMissions.clear();openBoards.clear();openSteps.clear();persist();render();
+    state.active=k;routeQuery='';clearSelection();guideKey='';optimizer.target=0;if(typeof boosterResetStage==='function')boosterResetStage();if(typeof episodeResetStage==='function')episodeResetStage();pages.clear();openDetails.clear();openMissions.clear();openBoards.clear();openSteps.clear();persist();render();
   }
 }
 function changeLevel(value) {
@@ -1157,7 +1158,7 @@ function resetProgress() {
 function deleteProfile() {
   if(Object.keys(state.profiles).length<2)return;
   if(!confirm('Excluir "'+profile().name+'" e todo o seu progresso local? Esta ação não pode ser desfeita sem backup.'))return;
-  undoByProfile.delete(state.active);routeQuery='';clearSelection();guideKey='';delete state.profiles[state.active];state.active=Object.keys(state.profiles)[0];persist();render();toast('Personagem excluído.');
+  undoByProfile.delete(state.active);routeQuery='';clearSelection();guideKey='';delete state.profiles[state.active];state.active=Object.keys(state.profiles)[0];if(typeof episodeResetStage==='function')episodeResetStage();persist();render();toast('Personagem excluído.');
 }
 document.addEventListener('click',ev=>{
   const b=ev.target.closest?.('button');if(!b)return;
@@ -1167,6 +1168,7 @@ document.addEventListener('click',ev=>{
   }
   const a=b.dataset.action,id=b.dataset.id,q=db?.quests.find(q=>q.id===id);
   if(a?.startsWith('booster-')){boosterAction(b);return;}
+  if(a?.startsWith('episode-')){episodeAction(b);return;}
   switch(a){
     case 'board-toggle':if(missionBoards.includes(b.dataset.key)){toggleItem(openBoards,b.dataset.key,getPrefs().boardLimit);renderResults(false);revealBoardContents(b.id);}break;
     case 'mission-toggle':if(q){toggleItem(openMissions,q.id,getPrefs().missionLimit);render();keepHeaderInView(b.id);}break;
@@ -1261,6 +1263,7 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('change',ev=>{
   const t=ev.target,id=t.id,p=getPrefs();
+  if(id==='episode-select'||t.dataset.action==='episode-check'){episodeChange(t);return;}
   if(id==='booster-stage-select'){boosterSelectStage(t.value);return;}
   if(id==='booster-equipment-path'){boosterSetPath(t.value);return;}
   if(t.dataset.action==='pick-mission'){
@@ -1321,7 +1324,7 @@ $('#profile-form').addEventListener('submit',ev=>{
   const name=$('#profile-name').value.trim(),level=Number($('#profile-level').value);
   if(!name||!Number.isInteger(level)||level<1||level>300){toast('Informe nome e nível válido.');return;}
   const id='p'+Date.now().toString(36);
-  state.profiles[id]={name,level,progress:{}};state.active=id;routeQuery='';clearSelection();guideKey='';optimizer.target=0;persist();
+  state.profiles[id]={name,level,progress:{}};state.active=id;routeQuery='';clearSelection();guideKey='';optimizer.target=0;if(typeof episodeResetStage==='function')episodeResetStage();persist();
   $('#profile-dialog').close();render();toast('Personagem criado.');
 });
 $('#backup-form').addEventListener('submit',ev=>{
@@ -1331,7 +1334,7 @@ $('#backup-form').addEventListener('submit',ev=>{
     if(data.length>8000000)throw Error('Arquivo muito grande');
     const next=cleanState(JSON.parse(data));
     if(!confirm('Substituir os personagens e progresso atuais pelo backup?'))return;
-    state=next;routeQuery='';undoByProfile.clear();clearSelection();guideKey='';optimizer.target=0;pages.clear();state.prefs.facets=F.validForIndex(state.prefs.facets,facetIndex);if(state.prefs.sort==='proximity'&&!state.prefs.facets.nearMap)state.prefs.sort='level';openDetails.clear();openBoards.clear();openMissions.clear();openSteps.clear();reconcileProgress();persist();
+    state=next;if(typeof episodeResetStage==='function')episodeResetStage();routeQuery='';undoByProfile.clear();clearSelection();guideKey='';optimizer.target=0;pages.clear();state.prefs.facets=F.validForIndex(state.prefs.facets,facetIndex);if(state.prefs.sort==='proximity'&&!state.prefs.facets.nearMap)state.prefs.sort='level';openDetails.clear();openBoards.clear();openMissions.clear();openSteps.clear();reconcileProgress();persist();
     $('#backup-dialog').close();render();toast('Backup importado.');
   }catch {
     const error=$('#backup-error');error.textContent='Backup inválido. Confira se copiou o JSON completo.';error.hidden=false;

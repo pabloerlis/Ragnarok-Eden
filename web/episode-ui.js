@@ -1,0 +1,123 @@
+'use strict';
+
+// Episode checklists are separate from the unordered Eden route. Each tick
+// records an in-game action manually and is included in the character backup.
+let episodeData=null, episodeLoading=false,episodeError=false;
+let episodeId='',episodeTab='main',episodePhaseId='',episodeSideId='';
+const episodeKey=(ep,phase,step)=>'ep-'+ep.id+'--'+phase.id+'--'+step.id;
+const episodeDailyKey=(ep,d)=>episodeKey(ep,{id:'daily'},d);
+const episodeChecks=()=>new Set(profile().episodeChecks||[]);
+const episodeNavi=coords=>(coords||[]).map(c=>'<button type="button" class="secondary episode-navi" data-action="copy" data-value="'+esc('/navi '+c)+'" aria-label="'+esc('Copiar /navi '+c)+'"><code>'+esc('/navi '+c)+'</code> ⧉</button>').join('');
+const episodeValidCoord=c=>typeof c==='string'&&/^[a-z0-9_]+(?: \d{1,3}\/\d{1,3})?$/.test(c);
+function episodeValidate(data){
+  const id=x=>typeof x==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x);
+  const str=x=>typeof x==='string'&&x.trim().length>0;
+  const arr=(x,valid)=>Array.isArray(x)&&x.every(valid);
+  const unique=a=>new Set(a.map(x=>x.id)).size===a.length;
+  const coords=x=>arr(x,episodeValidCoord);
+  const steps=x=>arr(x,s=>s&&id(s.id)&&str(s.title)&&str(s.text)&&coords(s.navi))&&x.length>0&&unique(x);
+  const phases=x=>arr(x,p=>p&&id(p.id)&&p.id!=='daily'&&str(p.title)&&str(p.summary)&&steps(p.steps)&&(!p.unlock||str(p.unlock))&&(!p.rewards||str(p.rewards)));
+  return !!(data?.schema===1&&arr(data.episodes,e=>e&&id(e.id)&&str(e.title)&&str(e.requirement)&&str(e.campaignNote)&&str(e.equipmentNote)&&str(e.sideNote)&&str(e.completeNote)&&str(e.equipmentRequirement)&&str(e.equipmentLabel)&&Number.isInteger(e.minLevel)&&e.minLevel>0&&e.minLevel<=300&&Number.isInteger(e.equipmentLevel)&&e.equipmentLevel>=e.minLevel&&e.equipmentLevel<=300&&phases(e.main)&&e.main.length>0&&phases(e.side)&&unique([...e.main,...e.side])&&arr(e.daily,d=>d&&id(d.id)&&str(d.title)&&str(d.npc)&&str(d.requirement)&&str(d.text)&&str(d.reward)&&coords(d.navi))&&unique(e.daily)&&arr(e.equipment,g=>g&&id(g.id)&&str(g.title)&&str(g.cost)&&str(g.text)&&coords(g.navi)&&(!g.items||arr(g.items,str))&&(!g.note||str(g.note)))&&unique(e.equipment)&&arr(e.sources,s=>s&&str(s.name)&&typeof s.url==='string'&&/^https:\/\/(?:ro\.gnjoyamericas\.com|ragnaplace\.com|myroverse\.com)\/[^\s<>]+$/.test(s.url))&&e.sources.length>0)&&data.episodes.length>0&&unique(data.episodes));
+}
+function episodeLoad(){
+  if(episodeData||episodeLoading||episodeError)return;
+  episodeLoading=true;
+  fetch('episodes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();})
+    .then(data=>{if(!episodeValidate(data))throw Error('Dados de episódio inválidos');episodeData=data;})
+    .catch(()=>{episodeError=true;})
+    .finally(()=>{episodeLoading=false;if(view==='episodes')render();});
+}
+function episodeCurrent(){return episodeData?.episodes.find(e=>e.id===episodeId)||episodeData?.episodes[0];}
+function episodeResetStage(){episodePhaseId='';episodeSideId='';}
+function episodeProgress(ep,phases=ep.main,checks=episodeChecks()){
+  const all=phases.flatMap(p=>p.steps.map(s=>episodeKey(ep,p,s)));
+  const done=all.filter(k=>checks.has(k)).length;
+  return {done,total:all.length,complete:all.length>0&&done===all.length};
+}
+function episodeNext(ep,phases=ep.main,checks=episodeChecks()){
+  return phases.find(p=>p.steps.some(s=>!checks.has(episodeKey(ep,p,s))))||null;
+}
+function episodeTick(ep,phase,step,checks,disabled=false){
+  const key=episodeKey(ep,phase,step), done=checks.has(key);
+  return '<div class="episode-step'+(done?' episode-done':'')+'"><label for="'+esc(key)+'"><input type="checkbox" id="'+esc(key)+'" data-action="episode-check" data-id="'+esc(key)+'" '+(done?'checked ':'')+(disabled?'disabled ':'')+'><span><strong>'+esc(step.title)+'</strong><small>'+esc(step.text)+'</small></span></label>'+(step.navi.length?'<div class="episode-commands">'+episodeNavi(step.navi)+'</div>':'')+'</div>';
+}
+function episodePhase(ep,phase,checks,open,mode){
+  const n=episodeProgress(ep,[phase],checks),disabled=profile().level<ep.minLevel;
+  return '<section class="episode-phase"><button type="button" id="episode-phase-'+esc(phase.id)+'" class="episode-phase-toggle" aria-expanded="'+open+'" data-action="episode-phase" data-key="'+esc(phase.id)+'" data-mode="'+mode+'"><span><strong>'+esc(phase.title)+'</strong><small>'+esc(phase.summary)+'</small></span><span class="episode-phase-count">'+n.done+'/'+n.total+(n.complete?' ✓':'')+'</span><span aria-hidden="true">'+(open?'−':'+')+'</span></button>'+
+    (open?'<div class="episode-phase-body">'+phase.steps.map(s=>episodeTick(ep,phase,s,checks,disabled)).join('')+(phase.rewards?'<p class="episode-reward">Moeda/item: '+esc(phase.rewards)+'</p>':'')+(phase.unlock?'<p class="episode-reward">Libera: '+esc(phase.unlock)+'</p>':'')+
+    (n.complete?'<p class="episode-reward">Etapa marcada como concluída.</p>':'')+'</div>':'')+'</section>';
+}
+function episodeStory(ep,checks){
+  const n=episodeProgress(ep,ep.main,checks),next=episodeNext(ep,ep.main,checks);
+  const open=episodePhaseId||(next?.id||ep.main.at(-1).id);
+  return '<section class="episode-overview"><div class="episode-progress-heading"><strong>Campanha principal</strong><span>'+n.done+' de '+n.total+' passos</span></div><progress max="'+n.total+'" value="'+n.done+'" aria-label="Progresso da campanha"></progress><p>'+esc(n.complete?ep.completeNote:'Próxima etapa pendente: '+next.title)+'</p>'+
+    (next?'<button type="button" class="primary" data-action="episode-next">Ir à próxima etapa</button>':'<button type="button" class="primary" data-action="episode-tab" data-key="equipment">Ver equipamentos</button>')+
+    '<small>Marque cada passo após concluí-lo no jogo. '+esc(ep.campaignNote)+'</small></section>'+
+    ep.main.map(p=>episodePhase(ep,p,checks,open===p.id,'main')).join('');
+}
+function episodeDaily(ep,checks){
+  const dailyDone=ep.daily.filter(d=>checks.has(episodeDailyKey(ep,d))).length;
+  const sideOpen=episodeSideId||'';
+  return '<section class="episode-overview"><strong>Missões complementares</strong><p>'+esc(ep.sideNote)+'</p></section>'+
+    ep.side.map(p=>episodePhase(ep,p,checks,sideOpen===p.id,'side')).join('')+
+    '<section class="episode-overview"><div class="episode-progress-heading"><strong>Diárias e instâncias repetíveis</strong><span>'+dailyDone+'/'+ep.daily.length+'</span></div><p>Controle manual do ciclo. Confirme o reinício no jogo antes de limpar as marcações; a campanha não é alterada.</p><button type="button" class="secondary" data-action="episode-reset-daily" '+(!dailyDone?'disabled':'')+'>Reiniciar marcações das diárias</button></section>'+
+    ep.daily.map(d=>{
+      const key=episodeDailyKey(ep,d),done=checks.has(key);
+      return '<details name="episode-daily" class="episode-phase"><summary><span><strong>'+esc(d.title)+'</strong><small>'+esc(d.npc)+(done?' · Concluída':'')+'</small></span></summary><div class="episode-phase-body"><p><strong>Requisito:</strong> '+esc(d.requirement)+'</p><p>'+esc(d.text)+'</p><div class="episode-commands">'+episodeNavi(d.navi)+'</div><p class="episode-reward">'+esc(d.reward)+'</p><label class="episode-daily-check" for="'+esc(key)+'"><input id="'+esc(key)+'" type="checkbox" data-action="episode-check" data-id="'+esc(key)+'" '+(done?'checked ':'')+(profile().level<ep.minLevel?'disabled ':'')+'> Concluída neste ciclo</label></div></details>';
+    }).join('');
+}
+function episodeEquipment(ep,checks){
+  const done=episodeProgress(ep,ep.main,checks).complete,available=profile().level>=ep.equipmentLevel;
+  return '<section class="episode-overview"><strong>'+esc(ep.equipmentLabel)+' · nível '+ep.equipmentLevel+'</strong><p>'+esc(done?'Campanha marcada como concluída.':ep.equipmentRequirement+' Seu checklist ainda tem passos pendentes.')+' '+esc(available?'Nível para equipar atingido.':'Seu personagem ainda não atingiu o nível para equipar.')+'</p><p>'+esc(ep.equipmentNote)+'</p></section>'+
+    ep.equipment.map(g=>'<details name="episode-equipment" class="episode-phase"><summary><span><strong>'+esc(g.title)+'</strong><small>'+esc(g.cost)+'</small></span></summary><div class="episode-phase-body"><p>'+esc(g.text)+'</p><div class="episode-commands">'+episodeNavi(g.navi)+'</div>'+(g.items?'<ul>'+g.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(g.note?'<p class="episode-reward">'+esc(g.note)+'</p>':'')+'</div></details>').join('');
+}
+function episodePage(){
+  const head='<div class="episode-page"><div class="heading"><div><h1>Episódios e quests</h1><p>Campanhas, instâncias e equipamentos</p></div></div>'+mobileProfile();
+  if(!episodeData)return head+(episodeError?'<div class="episode-overview"><p role="alert">Não foi possível ler o catálogo de episódios.</p><button data-action="episode-retry">Tentar novamente</button></div>':'<div class="loading" role="status">Carregando episódios…</div>')+'</div>';
+  const ep=episodeCurrent(),checks=episodeChecks();
+  const nav='<div class="episode-tabs">'+[['main','História'],['daily','Extras e diárias'],['equipment','Equipamentos']].map(([key,name])=>'<button type="button" data-action="episode-tab" data-key="'+key+'" aria-pressed="'+(episodeTab===key)+'">'+name+'</button>').join('')+'</div>';
+  const selected='<label class="episode-select">Episódio<select id="episode-select">'+episodeData.episodes.map(e=>'<option value="'+esc(e.id)+'" '+(e.id===ep.id?'selected':'')+'>'+esc(e.title)+'</option>').join('')+'</select></label>';
+  return head+selected+'<section class="episode-overview"><div class="episode-progress-heading"><strong>Requisito · Nv. '+ep.minLevel+'</strong><span>'+esc(profile().level>=ep.minLevel?'Nível atingido':'Nível insuficiente')+'</span></div><p>'+esc(ep.requirement)+'</p><small>Progresso local por personagem; não consulta o servidor nem valida pré-requisitos automaticamente.</small></section>'+nav+
+    (episodeTab==='daily'?episodeDaily(ep,checks):episodeTab==='equipment'?episodeEquipment(ep,checks):episodeStory(ep,checks))+
+    '<details class="episode-phase episode-sources"><summary>Fontes LATAM e referências</summary><div class="episode-phase-body">'+ep.sources.map(s=>externalLink(s.url,s.name)).join('')+'<small>Dados pesquisados em '+esc(episodeData.updated)+'. As fontes comunitárias complementam os requisitos oficiais; confirme diálogos e recompensas em jogo.</small></div></details></div>';
+}
+function episodeAction(b){
+  const ep=episodeCurrent(),action=b.dataset.action;
+  if(action==='episode-retry'){episodeError=false;episodeLoad();render();return;}
+  if(!ep)return;
+  if(action==='episode-tab'&&['main','daily','equipment'].includes(b.dataset.key)){episodeTab=b.dataset.key;render();return;}
+  if(action==='episode-phase'){
+    const key=b.dataset.key,side=b.dataset.mode==='side',phases=side?ep.side:ep.main;
+    if(!phases.some(p=>p.id===key))return;
+    if(side)episodeSideId=episodeSideId===key?'':key;
+    else {const active=episodePhaseId||(episodeNext(ep)?.id||ep.main.at(-1).id);episodePhaseId=active===key?'closed':key;}
+    render();return;
+  }
+  if(action==='episode-next'){
+    episodePhaseId=episodeNext(ep)?.id||'closed';render();$('#episode-phase-'+episodePhaseId)?.scrollIntoView?.({block:'start'});return;
+  }
+  if(action==='episode-reset-daily'&&confirm('Reiniciar somente as marcações das diárias deste episódio?')){
+    const keys=new Set(ep.daily.map(d=>episodeDailyKey(ep,d)));
+    const old=profile().episodeChecks;profile().episodeChecks=(old||[]).filter(k=>!keys.has(k));
+    if(!persist())profile().episodeChecks=old;
+    render();
+  }
+}
+function episodeChange(t){
+  if(t.id==='episode-select'){
+    if(episodeData?.episodes.some(x=>x.id===t.value)){episodeId=t.value;episodeResetStage();episodeTab='main';render();}
+    return;
+  }
+  const ep=episodeCurrent();if(!ep||profile().level<ep.minLevel)return;
+  const key=t.dataset.id;
+  const phase=[...ep.main,...ep.side].find(p=>p.steps.some(s=>episodeKey(ep,p,s)===key));
+  const daily=ep.daily.find(d=>episodeDailyKey(ep,d)===key);
+  if(!phase&&!daily)return;
+  const old=profile().episodeChecks,checks=episodeChecks();
+  if(t.checked)checks.add(key);else checks.delete(key);
+  profile().episodeChecks=[...checks];
+  if(!persist())profile().episodeChecks=old;
+  // Keep the selected section expanded on successful tick, including last step.
+  if(phase){if(ep.main.includes(phase))episodePhaseId=phase.id;else episodeSideId=phase.id;render();}
+  else {const details=t.closest?.('details');render();const checkbox=document.getElementById(key);if(details?.open&&checkbox?.closest('details')){checkbox.closest('details').open=true;checkbox.focus({preventScroll:true});}}
+}
