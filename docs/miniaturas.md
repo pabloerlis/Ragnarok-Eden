@@ -139,12 +139,89 @@ As variantes Dimik e Venatu foram associadas pelos elementos e identificadores d
 
 Pendentes (22): Barão Coruja, Carat, Cornus, Deletério, Drosera, Exterminador, Gazeti, Larva de Centopeia, Leão de Vinhas, Lobo do Deserto, Magmaring, Muscipular, Naga, Nepenthes, Palavra Morta, Pinguicula, Pinguicula Sombria, Sting, Titã de Gelo, Vento da Colina, Vespa Vagalume, Yeti.
 
+## Expansão v1.14.0 (25/12/2026)
+
+43 novos PNGs. Além do guia, foram usadas imagens de referência publicadas em uma nota oficial de 2012; os JPEGs foram apenas convertidos para PNG. Nenhuma imagem foi extraída do cliente.
+
+### Complemento da placa 70–99
+
+37 de 62 alvos com imagens de referência; 2 novas miniaturas nesta atualização.
+As duas variantes de Novus foram identificadas na mesma nota oficial.
+
+| Alvo | Arquivo | Fonte |
+|---|---|---|
+| Novus Dourado | novus-dourado.png | [Nota oficial](https://ragnarokonline.gungho.jp/news/information/kue8e6000000phgz-img/monster13a.jpg) |
+| Novus Escarlate | novus-escarlate.png | [Nota oficial](https://ragnarokonline.gungho.jp/news/information/kue8e6000000phgz-img/monster13b.jpg) |
+
+Pendentes (25): Alarme, Aquecedor, Batedor, Breeze, Coelho, Congelador, Deviruchi, Esqueleto Prisioneiro, Fornalha Velha, Holden, Injustiçado, Kikimora, Lavadeira, Pesadelo, Punk, Relógio, Rideword, Roween, Rybio, Sacerdote Maldito Feroz, Shinobi, Siroma, Solidificador, Zumbi Atirador, Zumbi Prisioneiro.
+
+### Complemento da placa 100–110
+
+24 de 42 alvos com imagens de referência; 4 novas miniaturas nesta atualização.
+As imagens dos dragões Exterminador Voador (1384) e Deletério terrestre (1385), do Lobo do Deserto adulto e do Vento da Colina sem lança (1680) constam na [nota oficial de diferenciação de variantes](https://ragnarokonline.gungho.jp/news/information/kue8e6000000phgz.html).
+
+| Alvo | Arquivo | Fonte |
+|---|---|---|
+| Deletério | deleterio.png | [Nota oficial](https://ragnarokonline.gungho.jp/news/information/kue8e6000000phgz-img/monster12b.jpg) |
+| Exterminador | exterminador.png | [Nota oficial](https://ragnarokonline.gungho.jp/news/information/kue8e6000000phgz-img/monster12a.jpg) |
+| Lobo do Deserto | lobo-do-deserto.png | [Nota oficial](https://ragnarokonline.gungho.jp/news/information/kue8e6000000phgz-img/monster02a.jpg) |
+| Vento da Colina | vento-da-colina.png | [Nota oficial](https://ragnarokonline.gungho.jp/news/information/kue8e6000000phgz-img/monster03a.jpg) |
+
+Pendentes (18): Barão Coruja, Carat, Cornus, Drosera, Gazeti, Larva de Centopeia, Leão de Vinhas, Magmaring, Muscipular, Naga, Nepenthes, Palavra Morta, Pinguicula, Pinguicula Sombria, Sting, Titã de Gelo, Vespa Vagalume, Yeti.
+
+## Quinta placa (120–140) — v1.14.0
+
+37 de 53 alvos com imagens de referência; 37 novas miniaturas nesta atualização.
+Inclui os seis alvos normais do Biolaboratório 3, os quatro Scarabas, as duas variantes de Skeggiold e as quatro Sombras de Morroc (1918–1921). As imagens do Biolaboratório 3 são as referências das variantes normais, não MVP.
+
+| Alvo | Arquivo | Fonte |
+|---|---|---|
+| Abrigo | abrigo.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-071.gif) |
+| Acidus Azul | acidus-azul.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-088.gif) |
+| Acidus Dourado | acidus-dourado.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-039.gif) |
+| Agav | agav.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-002.gif) |
+| Banshee | banshee.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-066.gif) |
+| Cecil Damon | cecil-damon.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-049.gif) |
+| Chifres Duplos | chifres-duplos.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-046.gif) |
+| Conforto | conforto.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-061.gif) |
+| Echio | echio.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-014.gif) |
+| Eremes Guile | eremes-guile.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-020.gif) |
+| Ferus Escarlate | ferus-escarlate.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-116.gif) |
+| Ferus Verde | ferus-verde.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-037.gif) |
+| Frus | frus.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/8-008.gif) |
+| Golem de Fogo | golem-de-fogo.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-105.gif) |
+| Harword Alteisen | harword-alteisen.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-076.gif) |
+| Hydrolancer | hydrolancer.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-063.gif) |
+| Incubus | incubus.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-013.gif) |
+| Kathryne Keyron | kathryne-keyron.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-031.gif) |
+| Margaretha Sorin | margaretha-sorin.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-098.gif) |
+| Massacre | massacre.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-054.gif) |
+| Necromante | necromante.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-062.gif) |
+| Observação | observacao.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-022.gif) |
+| Pequeno Fatum | pequeno-fatum.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-113.gif) |
+| Retribuição | retribuicao.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-038.gif) |
+| Scaraba Ancinho | scaraba-ancinho.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-028.gif) |
+| Scaraba Chifre | scaraba-chifre.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-010.gif) |
+| Scaraba Galhado | scaraba-galhado.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-082.gif) |
+| Seyren Windsor | seyren-windsor.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/6-046.gif) |
+| Skeggiold Azul | skeggiold-azul.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/8-013.gif) |
+| Skeggiold Marrom | skeggiold-marrom.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/8-012.gif) |
+| Skogul | skogul.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/8-014.gif) |
+| Sombra da Gula | sombra-da-gula.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-080.gif) |
+| Sombra da Inveja | sombra-da-inveja.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-079.gif) |
+| Sombra da Ira | sombra-da-ira.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-078.gif) |
+| Sombra da Vaidade | sombra-da-vaidade.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-077.gif) |
+| Succubus | succubus.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-034.gif) |
+| Zumbi Dilacerado | zumbi-dilacerado.png | [Guia oficial](https://ragnarokonline.gungho.jp/navi/gamedata/images/monster/5-081.gif) |
+
+Pendentes (16): Arenoso de Fogo, Armeyer Dinze, Centopeia, Condor de Fogo, Dolomedes, Egnigem Cenia, Errende Ebecee, Frilldora de Fogo, Hodremlin, Isilla, Kavach Icarus, Laurell Weinder, Plagiador, Tatacho, Vanberk, Wickebine Tres.
+
 ## Direitos e créditos
 
 © Gravity Co., Ltd. & Lee MyoungJin(studio DTDS). All Rights Reserved.  
 Published by GungHo Online Entertainment, Inc.
 
-As imagens de terceiros não integram a licença do código. São usadas somente como referências visuais neste guia de fãs não comercial, nos termos das [diretrizes oficiais de direitos autorais](https://ragnarokonline.gungho.jp/support/play-manner/copyright.html), consultadas em 25/12/2026. A fonte de todas as miniaturas é o [guia oficial de monstros](https://ragnarokonline.gungho.jp/navi/gamedata/monster/). Não se trata de um pacote de recursos do jogo; não usar as imagens fora das permissões dos titulares.
+As imagens de terceiros não integram a licença do código. São usadas somente como referências visuais neste guia de fãs não comercial, nos termos das [diretrizes oficiais de direitos autorais](https://ragnarokonline.gungho.jp/support/play-manner/copyright.html), consultadas em 25/12/2026. As fontes são o [guia oficial de monstros](https://ragnarokonline.gungho.jp/navi/gamedata/monster/) e a [nota oficial de variantes](https://ragnarokonline.gungho.jp/news/information/kue8e6000000phgz.html). É proibida a reutilização ou redistribuição das miniaturas, inclusive fora do guia. Não se trata de um pacote de recursos do jogo; não usar as imagens fora das permissões dos titulares.
 
 ## Expansão e empacotamento
 

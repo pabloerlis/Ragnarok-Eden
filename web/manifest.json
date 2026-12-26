@@ -1,12 +1,32 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.13.0",
+  "catalogVersion": "1.14.0",
   "files": [
     {
       "path": "app.js",
-      "size": 127653,
-      "sha256": "3ff0d8701d0fa77b432e400361cdae31d07f539f1310f8608bd2f5a0ac295f51"
+      "size": 127698,
+      "sha256": "266351c24fc831f30e1c07d926600531bd29ec78ea88ee3fe5ca73a34a2f9e0d"
+    },
+    {
+      "path": "assets/mobs/abrigo.png",
+      "size": 7609,
+      "sha256": "64cc49712de1881e27ceff89f53f0af2938eadb74701469b399b2517271d34ef"
+    },
+    {
+      "path": "assets/mobs/acidus-azul.png",
+      "size": 9312,
+      "sha256": "3217f90588f158582dc9bab2849f1534fd57610cdf9306125b47fe7662e479ca"
+    },
+    {
+      "path": "assets/mobs/acidus-dourado.png",
+      "size": 4469,
+      "sha256": "681aae724bbbd849169d6c8c30dcfd01e3df0f32a488b1e0d79fa9c4c455e8c0"
+    },
+    {
+      "path": "assets/mobs/agav.png",
+      "size": 5689,
+      "sha256": "5002ce92ca2d3a61e00351a167944daf67ae9300cc8848fd596198bf342d15dd"
     },
     {
       "path": "assets/mobs/agressor.png",
@@ -44,6 +64,11 @@
       "sha256": "616d60cb915963fcbaac6a5caa5d37d9cc75fd85f7b450a94cb681378d2f93a4"
     },
     {
+      "path": "assets/mobs/banshee.png",
+      "size": 13693,
+      "sha256": "ca96ee215964ce388fca6044773e574113043e992a97febb5c812fb1c5dd441e"
+    },
+    {
       "path": "assets/mobs/bathory.png",
       "size": 5992,
       "sha256": "f9b0b9c64f0867c4db47e9c16e133defa519074ab827b2580ce1578c147f3c44"
@@ -67,6 +92,26 @@
       "path": "assets/mobs/cavalo-marinho.png",
       "size": 3697,
       "sha256": "db212dc2d320d8656888a4668e4b127acf40202c34f470be9a3b357a1a1f96d4"
+    },
+    {
+      "path": "assets/mobs/cecil-damon.png",
+      "size": 5833,
+      "sha256": "fcfe7bf94ed9207fde5b1ceff82293fe7dde57daf807c48caa866f9f5ce9b705"
+    },
+    {
+      "path": "assets/mobs/chifres-duplos.png",
+      "size": 5243,
+      "sha256": "1fd5ed2a20b6e2a6aeadef927e236617ba3208bcbdac1c283d9201f170f62c10"
+    },
+    {
+      "path": "assets/mobs/conforto.png",
+      "size": 5832,
+      "sha256": "85dfc404eb7134d6a11bb800c1705bbbf75ac9e70e6856c162c856f0929c2f70"
+    },
+    {
+      "path": "assets/mobs/deleterio.png",
+      "size": 7141,
+      "sha256": "5ff528bc7603f0af502b29ee92641c06d63a84f87a586b434470ced35e47f529"
     },
     {
       "path": "assets/mobs/dimik-azul.png",
@@ -94,6 +139,16 @@
       "sha256": "9714aa38b968c3cc80f6ba5047ddbea14e99999439b90e68fe667fb67712ebb3"
     },
     {
+      "path": "assets/mobs/echio.png",
+      "size": 5334,
+      "sha256": "652a0d80a092c86ba319f4caedc07c343ac38f45217050dd97ff2bf8561db37c"
+    },
+    {
+      "path": "assets/mobs/eremes-guile.png",
+      "size": 7050,
+      "sha256": "4442c3af8206ce3d60aef804be3d299b2cf6156aae99ceca60b330ad5d534740"
+    },
+    {
       "path": "assets/mobs/ermitao-maligno.png",
       "size": 19205,
       "sha256": "df7a5d4de4a1376c6fbda3088518a2b1591368f0e8de22b8057210e41f76e5ee"
@@ -119,6 +174,21 @@
       "sha256": "39c118f85d75f6c3bdfb4b61c0b00676bdff57136bcb019bf294e1e5d0cc720b"
     },
     {
+      "path": "assets/mobs/exterminador.png",
+      "size": 7454,
+      "sha256": "ea10f5ef9ca08978c475a16fdf0c2c8da8599e9ddfa5dec0dd757731e0242d9b"
+    },
+    {
+      "path": "assets/mobs/ferus-escarlate.png",
+      "size": 14816,
+      "sha256": "3abd587001e88305db5f53af4a0e083f16ab2989ba9823b2481ea93eb5fbac43"
+    },
+    {
+      "path": "assets/mobs/ferus-verde.png",
+      "size": 5168,
+      "sha256": "99e92dbdce4fc9ed93ea4913127dc315333b50ee382fd281663f965a9d3c343e"
+    },
+    {
       "path": "assets/mobs/filhote-de-orc.png",
       "size": 3726,
       "sha256": "133e09cf8d5e8ff86be828e3077c9f5d547c16efdb9ae1d9b640d1d6677ea5a1"
@@ -127,6 +197,11 @@
       "path": "assets/mobs/foca.png",
       "size": 6019,
       "sha256": "66ad1b441fb857d93f31b1633cc3f5f97307a9cefc9b953e42dbe233e5b7ba10"
+    },
+    {
+      "path": "assets/mobs/frus.png",
+      "size": 5566,
+      "sha256": "62f07f7ba0680491c5d35aeddfa97f946f3873effbfbbb58b2f68b3922da081f"
     },
     {
       "path": "assets/mobs/goblin-arqueiro.png",
@@ -159,6 +234,11 @@
       "sha256": "14a4e1f6a607a3687989f269349d81221d4e219fa2c6d2496f29db4519e00056"
     },
     {
+      "path": "assets/mobs/golem-de-fogo.png",
+      "size": 17845,
+      "sha256": "081d968db3c94f8ef993d31ca8708c6244dc37020c34486c9bd147e63e79e1b0"
+    },
+    {
       "path": "assets/mobs/grand-peco.png",
       "size": 6130,
       "sha256": "34df81767284ec2c0a3e2b3f89eb418cd173cc807c93a26e9d33ed512cffad04"
@@ -174,9 +254,24 @@
       "sha256": "911eaeb32c7b67e6cdc2b363c632a5af4344ea403f7216c28a1a02e8c1975cda"
     },
     {
+      "path": "assets/mobs/harword-alteisen.png",
+      "size": 6213,
+      "sha256": "c6057a5b6834722b77496682e381887fbc912e3f4ad43f0d32e7661535fd75e9"
+    },
+    {
       "path": "assets/mobs/hidra.png",
       "size": 4435,
       "sha256": "919b5f0d55528e47ad68df3166fecc982c0513633d28ccb3b09167f22aa691d0"
+    },
+    {
+      "path": "assets/mobs/hydrolancer.png",
+      "size": 18500,
+      "sha256": "a06f4783065a9a5361b5a822587baa06bf452a098e218cbca15498383eb67395"
+    },
+    {
+      "path": "assets/mobs/incubus.png",
+      "size": 6250,
+      "sha256": "3df96a64261712344c763db073d999a8cc773ff0299023f7ae676c0b24bc3bad"
     },
     {
       "path": "assets/mobs/jiboia.png",
@@ -187,6 +282,11 @@
       "path": "assets/mobs/jing-guai.png",
       "size": 4744,
       "sha256": "a669c125db73e821ac250514ba3cdae15506118ea4fa86b6cc0230262ddcb784"
+    },
+    {
+      "path": "assets/mobs/kathryne-keyron.png",
+      "size": 5999,
+      "sha256": "bc1771059daaae0a9227a025ae5ba91313c0d15272b16fb0d3a141d172ba46c4"
     },
     {
       "path": "assets/mobs/khalitzburg.png",
@@ -214,6 +314,11 @@
       "sha256": "4cd3fd1cc76528a86c2b0c700a07c2256fc3e46d99c6cec813c3ca3854f83bcb"
     },
     {
+      "path": "assets/mobs/lobo-do-deserto.png",
+      "size": 10114,
+      "sha256": "65fba8db76d9758af8583a0107665fb5db7f9bdea753c635b32a4218360af036"
+    },
+    {
       "path": "assets/mobs/louva-a-deus.png",
       "size": 2843,
       "sha256": "74ad405bc0b5afcb095659739f8d181ac62ee47a9218f82a2fd4ccaea556c520"
@@ -229,6 +334,11 @@
       "sha256": "57f35d5496305e0c0856d0973335256c888448523b8bff599d55df4ece111763"
     },
     {
+      "path": "assets/mobs/margaretha-sorin.png",
+      "size": 5220,
+      "sha256": "b6facea72c497f042f904cbf7c38afd8f46c7246238a531bbae02dd3b073a37b"
+    },
+    {
       "path": "assets/mobs/marina.png",
       "size": 2507,
       "sha256": "c19240ee8bfdf3760805eb3865c1820974a5b8046734fcb224fbfe019485009e"
@@ -242,6 +352,11 @@
       "path": "assets/mobs/marse.png",
       "size": 2648,
       "sha256": "73dc54ad104393a0532412b995420fe981792ccd64ac5ea342af146b1bd26f71"
+    },
+    {
+      "path": "assets/mobs/massacre.png",
+      "size": 7961,
+      "sha256": "a5c7b383c0d64a54ac352d33fa2179370f9e723696da283994271f7452c7a121"
     },
     {
       "path": "assets/mobs/metaling.png",
@@ -289,9 +404,24 @@
       "sha256": "9c89beab48af2bcd5885aea28133985a4628e6eb95b13e0b5b84be0cf8026fa2"
     },
     {
+      "path": "assets/mobs/necromante.png",
+      "size": 14745,
+      "sha256": "e7b2f7a81bf13ec8eb9ea3922c68b9d1dea6441f7d1f3eff3d445fea4f4aab3a"
+    },
+    {
       "path": "assets/mobs/ninfa-perversa.png",
       "size": 13226,
       "sha256": "b051d34c029558cb5f2ed6bc0ae132a0effd81338810e6176ff224f0e9e4ad05"
+    },
+    {
+      "path": "assets/mobs/novus-dourado.png",
+      "size": 5909,
+      "sha256": "2bcdd3fecdc03dda76e008b7aade885804b7728fddb4104e3ab9756c4d5a4d33"
+    },
+    {
+      "path": "assets/mobs/novus-escarlate.png",
+      "size": 10012,
+      "sha256": "18bb28abe154633256d019d6325567443bf1140b606c4cf5037d1f10278c8551"
     },
     {
       "path": "assets/mobs/nuvem-toxica.png",
@@ -307,6 +437,11 @@
       "path": "assets/mobs/obeaune.png",
       "size": 3290,
       "sha256": "b347311638c1bc644a52caed8b967b66df0a1d5305c3132691ce842b1b9005da"
+    },
+    {
+      "path": "assets/mobs/observacao.png",
+      "size": 6541,
+      "sha256": "84423acf78e9ba782e4db531e505b339d54ecca45bab97df752d7f58c8d92efc"
     },
     {
       "path": "assets/mobs/obsidiana.png",
@@ -337,6 +472,11 @@
       "path": "assets/mobs/peixe-espada.png",
       "size": 3792,
       "sha256": "3cb58610442505115e2d3ff38971957978a7e497fc2ff5cc1b4839f04d523fba"
+    },
+    {
+      "path": "assets/mobs/pequeno-fatum.png",
+      "size": 5043,
+      "sha256": "4ef9cd589438e5c39b2f349a50d85dd4e8a0d45503adbcb4b5454e011a3c27e8"
     },
     {
       "path": "assets/mobs/pesadelo-sombrio.png",
@@ -384,6 +524,11 @@
       "sha256": "29094fe78fa4dc68d2eefb84faffaeb9abdfcb13c148700c3de1cf9fc57056b5"
     },
     {
+      "path": "assets/mobs/retribuicao.png",
+      "size": 13737,
+      "sha256": "f7142f1a4063b335c9c5f8d03004ba480d701eb8b0c18b39ae258aec805b121e"
+    },
+    {
       "path": "assets/mobs/rochoso.png",
       "size": 1537,
       "sha256": "88ab41712f2b3bc7b085103beb335e9b1ba707ee0d43afd77e600dbb3e390b40"
@@ -404,9 +549,64 @@
       "sha256": "c5513c6cb164b73fc527630576de35376019d3848c76fa9d030b1df86bf131eb"
     },
     {
+      "path": "assets/mobs/scaraba-ancinho.png",
+      "size": 6541,
+      "sha256": "971c0bcc72f09ea295ce79fb3dead93c3c3309c4b95a33ba021a6db77bbe9eee"
+    },
+    {
+      "path": "assets/mobs/scaraba-chifre.png",
+      "size": 4892,
+      "sha256": "e8cc7954fe823fc07547c7e534c0922abc009bad148e353b562163934a5156b4"
+    },
+    {
+      "path": "assets/mobs/scaraba-galhado.png",
+      "size": 5586,
+      "sha256": "7879fc81e295b1ea71b6ac03dc9c05007683d77cedf4a59457603d09742d9c8d"
+    },
+    {
       "path": "assets/mobs/senhora-orc.png",
       "size": 5751,
       "sha256": "7145370625767a6150ab163dd606818c9e7e4151f0af7243f6c7f933957c6de2"
+    },
+    {
+      "path": "assets/mobs/seyren-windsor.png",
+      "size": 6620,
+      "sha256": "e3cf7fd174f82dd4fc2b7bb2a9bdf0e7ad0a986ba676fc5074fcf440c9e8c43a"
+    },
+    {
+      "path": "assets/mobs/skeggiold-azul.png",
+      "size": 2258,
+      "sha256": "ab5ea1ba7f87017da734dfc7f7d9ea5e7635d8170b6d2c973c8d55fe9be32830"
+    },
+    {
+      "path": "assets/mobs/skeggiold-marrom.png",
+      "size": 2349,
+      "sha256": "18e1327a7718ad889bddc5d985136186deadef687f6303f358acadbd6437f7d2"
+    },
+    {
+      "path": "assets/mobs/skogul.png",
+      "size": 8901,
+      "sha256": "df355fe1818c729f8bc6041bf23fa6a31fd0196bf83122351a125504d7be428f"
+    },
+    {
+      "path": "assets/mobs/sombra-da-gula.png",
+      "size": 4837,
+      "sha256": "5a8c8dd15df2d8bafc6c14879e8b2170fed62bc797bb0960f77545c17cf1d947"
+    },
+    {
+      "path": "assets/mobs/sombra-da-inveja.png",
+      "size": 19579,
+      "sha256": "8df9d757398fdc56e371a6ad22077fb22c33ce5d947d4aac8f62a0aefca992fc"
+    },
+    {
+      "path": "assets/mobs/sombra-da-ira.png",
+      "size": 4843,
+      "sha256": "fb190fdf9ff4fc3cea4a912a01222ea124012eacd39c302c0553dd1025c47d3d"
+    },
+    {
+      "path": "assets/mobs/sombra-da-vaidade.png",
+      "size": 4480,
+      "sha256": "13a880ae7fa3c79beddcd6e8cfd8aa7f91ace30db134e7c3964ece4e45dae199"
     },
     {
       "path": "assets/mobs/stapo.png",
@@ -417,6 +617,11 @@
       "path": "assets/mobs/strouf.png",
       "size": 8234,
       "sha256": "47df37d95148f474a11b28dd85f45929af96387dc1664d9c0903237427c6f9ab"
+    },
+    {
+      "path": "assets/mobs/succubus.png",
+      "size": 6218,
+      "sha256": "bba14878e9639955a08ff68a75aa959dd688c8145b5978e9bc27dac847f2ac4f"
     },
     {
       "path": "assets/mobs/sussurro.png",
@@ -469,6 +674,11 @@
       "sha256": "969f31b8090b39e109d02579de9f9289063e05210b14bb56e44f01b8af58ea58"
     },
     {
+      "path": "assets/mobs/vento-da-colina.png",
+      "size": 11228,
+      "sha256": "e9396350350c807b34e06ce750d73b577e2de71daa0cddaa5d198738af105780"
+    },
+    {
       "path": "assets/mobs/yao-jun.png",
       "size": 3712,
       "sha256": "0726f15d877d0a755d768d1e334911b7da412eb206151594e9049a26a90d62b4"
@@ -482,6 +692,11 @@
       "path": "assets/mobs/zenorc.png",
       "size": 5686,
       "sha256": "58e9ee3b5e3d680283e3e52852b4fc14299eef8537cfe53cdef94d3d0845c59b"
+    },
+    {
+      "path": "assets/mobs/zumbi-dilacerado.png",
+      "size": 6527,
+      "sha256": "9ca87416575d3d8ee007a50e4baaacec5a911111e0d83665d287ea6d94b6fb88"
     },
     {
       "path": "assets/mobs/zumbi.png",
@@ -515,13 +730,13 @@
     },
     {
       "path": "monster-sprites.js",
-      "size": 4591,
-      "sha256": "404297a0ca442b5108ced82b1717ff94b0120f612db4564747eee22bcebf4f62"
+      "size": 6752,
+      "sha256": "e440682f974fbde3fa5bf1f963c262b4ba19a266fbbf2380ca6a884d078fb5c3"
     },
     {
       "path": "quests.json",
       "size": 516782,
-      "sha256": "134f0a653bc2f409245e87d5fde7c12c4d6cb1f00b36d61cea5589f3cfbeb82b"
+      "sha256": "8c39a84591139de4047b27d49f3609edabceab7c0c2b89517c4f759d76c6d509"
     },
     {
       "path": "route-engine.js",
