@@ -5,13 +5,14 @@
 ## Estado confirmado — 26/12/2026
 
 - Repositório: [pabloerlis/Ragnarok-Eden](https://github.com/pabloerlis/Ragnarok-Eden), branch `main`.
-- Pacote web vigente: **1.16.0**; o commit anterior de conteúdo 1.15.0 foi [cdb4de15](https://github.com/pabloerlis/Ragnarok-Eden/commit/cdb4de15b1fc8607704ca45597c893e4cf33b2f2). Consulte o histórico da main para o SHA desta atualização.
+- Pacote web vigente: **1.16.1**; o commit anterior de conteúdo 1.16.0 foi [62f77599](https://github.com/pabloerlis/Ragnarok-Eden/commit/62f77599b751fd3b9fb99354e8dfa019d436d380). Consulte o histórico da main para o SHA desta atualização.
 - 343 missões (304 do Éden + 39 caçadas complementares); 159 miniaturas distintas de 237 espécies/alvos nomeados distintos nas placas.
 - A versão 1.15.0 adicionou 20 imagens: 14 na placa 130+ e 6 pendências das placas anteriores. Todas foram baixadas de páginas oficiais do Ragnarok Online de PC, convertidas para PNG estático e conferidas visualmente; não são imagens de Ragnarok Mobile.
 - Manifesto da versão anterior 1.15.0: 169 arquivos, 1.882.054 bytes. Índice de miniaturas e manifesto foram verificados no GitHub após a publicação. Validador e as cinco suítes JavaScript passaram; não houve teste em dispositivo Android físico.
 - Sessão de 26/12: documentado o protocolo de retomada, o fluxo técnico e o planejamento. Alterações somente de documentação não mudam a versão web nem requerem APK ou manifesto novo.
 - **1.16.0:** 23 fichas externas verificadas por nome e ID LATAM (três da placa 1–39 e vinte da 40–69). Quando não existe PNG local, a missão expandida oferece “Ficha e imagem online”. Não são miniaturas offline: nenhum arquivo de imagem novo foi publicado. O catálogo mantém as 159 miniaturas anteriores. Referências são links por ação do usuário, não hotlinks de imagens e não são carregadas automaticamente.
 - Manifesto 1.16.0: 169 arquivos, 1.885.545 bytes. Validador e cinco suítes JS passaram, inclusive todos os 23 links, deduplicação, objetivos genéricos e prioridade do PNG local. Teste em navegador headless iniciado, mas o executável Chromium estava ausente; não houve validação visual em navegador nem em Android físico.
+- **1.16.1:** corrigido o título da caçada especial nível 130 para “Laurell Weinder Alfa — Cobaia Mago”. O objetivo preserva o nome do campeão, distinto da versão regular (RAWREL / 1657); a variante Alfa (C3_RAWREL / 2692) foi confirmada na [ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/2692). Incluídos aliases de busca “Laura Wendell Alfa” e “Laura Wendel Alpha”. IDs, quantidade, mapa, recompensas e progresso permanecem intactos. Manifesto: 169 arquivos, 1.885.648 bytes; validador e cinco suítes JS passaram, inclusive regressão específica de título, identidade e busca. Sem teste em Android físico.
 - **Bloqueio de imagens:** as três espécies foram identificadas, mas não foi encontrada permissão específica para distribuir seus PNGs no repositório público. Ver as [diretrizes do jRO](https://ragnarokonline.gungho.jp/support/play-manner/copyright.html) e o [aviso Gravity Game Hub de 18/12/2026](https://www.gnjoy.asia/news/detail.php?id=215) sobre uso de IP, IA e guias. Esse aviso anuncia diretrizes futuras, não constitui autorização de redistribuição. Não baixar/copiar novas imagens sem comprovar a autorização pertinente; revisar também a permissão das miniaturas existentes separadamente.
 - Layout intencionalmente compacto; dados, filtros combináveis, seleção em lote, rota, progresso por personagem, guias de evolução e sincronização por HTTPS devem ser preservados.
 
@@ -62,6 +63,8 @@ Acrescente uma entrada a cada sessão significativa, inclusive se abortada. Regi
 - **26/12/2026 — documentação:** criada a convenção permanente de retomada e planejamento; nenhuma mudança de conteúdo web nem de camada nativa. Cobertura recalculada com o catálogo e o manifesto do GitHub.
 
 - **26/12/2026 — 1.16.0:** confirmou referências LATAM por nome e ID dos 23 alvos pendentes das placas 1–39 e 40–69; implementou links externos somente quando não existe miniatura, com validação de domínios e ID correspondente; preservou os 159 PNGs e todas as missões. Sem permissão específica para novos arquivos, não houve download/publicação de sprites. Testes automatizados passaram; Chromium não estava executável e Android não foi testado.
+
+- **26/12/2026 — 1.16.1:** correção solicitada pelo proprietário na nomenclatura da caçada especial Laurell Weinder Alfa, mantendo o padrão Cobaia Mago e a identidade do campeão. Validação automatizada concluída. Etapas das miniaturas e próximo passo da placa 70–99 preservados.
 
 ## Próximo passo
 

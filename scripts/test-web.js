@@ -120,6 +120,17 @@ setImmediate(()=>{
   assert.equal(run("filtered()[0].id"),"120-140-130-cobaia-mago");
   run("state.prefs.query='laurell weinder';var bioQuest=db.quests.find(q=>q.id==='120-140-130-cobaia-mago');setEntry(bioQuest,e=>{e.selected=true;e.checks=[0]});reconcileProgress()");
   assert.equal(run("status(bioQuest)"),"ready");
+  // The level 130 champion keeps its distinct identity, class label and search aliases.
+  const champion=data.quests.find(q=>q.id==='especial-laurell-weinder-alfa');
+  assert.equal(champion.name,'Laurell Weinder Alfa — Cobaia Mago');
+  assert.equal(champion.board,'Especiais');
+  assert.equal(champion.level,130);
+  assert.equal(champion.objectives[0].target,'Laurell Weinder Alfa');
+  assert.equal(champion.objectives[0].count,null);
+  assert.deepEqual(champion.maps,['lhz_dun02']);
+  run("state.prefs.query='laura wendel alpha'");
+  assert.equal(run("filtered().find(q=>q.id==='especial-laurell-weinder-alfa').name"),champion.name);
+  assert.ok(run("card(db.quests.find(q=>q.id==='especial-laurell-weinder-alfa'),true).includes('Laurell Weinder Alfa — Cobaia Mago')"));
   // The route search is temporary, accent-insensitive and limited to accepted quests.
   run("profile().progress={}; profile().level=131; state.prefs.query='magmaring'; var testBio=db.quests.find(q=>q.id==='120-140-130-cobaia-mago'); setEntry(testBio,e=>{e.selected=true;e.checks=[0];e.delivered=true}); var testMagma=db.quests.find(q=>q.id==='100-110-100-mutacao-vulcanica');setEntry(testMagma,e=>e.selected=true); routeQuery='biolab 2 laur'");
   assert.equal(run("searchedRoute().length"),1);

@@ -10,6 +10,9 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidade no mesmo commit das mudanças. Se o proprietário disser apenas **Continue**, a próxima etapa registrada deve ser executada. Ao final de cada sessão, deixe o próximo passo explícito tanto no Git quanto na resposta.
 
+## Correção de nomenclatura de BioLab (v1.16.1)
+- A caçada especial nível 130 exibe **Laurell Weinder Alfa — Cobaia Mago**; buscas pelos nomes alternativos Laura Wendell Alfa e Laura Wendel Alpha também encontram a missão. O objetivo exato, o ID e o progresso permanecem inalterados.
+
 ## Referências visuais complementares (v1.16.0)
 - 23 monstros ainda sem imagem local (3 da placa 1–39 e 20 da 40–69) agora têm ficha individual LATAM verificada por nome e ID. Ao expandir a missão, o link **Ficha e imagem online** permite abrir a página da base de dados. Não são imagens baixadas, não há hotlink nem carregamento externo automático; a consulta do link requer Internet.
 - As 159 miniaturas locais existentes permanecem disponíveis offline; as missões, os IDs, os filtros e o progresso não foram alterados. A incorporação de novos arquivos exige confirmação de permissão compatível. Fontes e bloqueios em [Miniaturas de referência](docs/miniaturas.md).
