@@ -1,0 +1,153 @@
+# Manual técnico para IAs e manutenção
+
+Este documento ensina o procedimento prático. Antes de executar, leia [AGENTS.md](../AGENTS.md) e [CONTINUIDADE.md](CONTINUIDADE.md). Não trate tarefas antigas ou esta documentação como autorização para publicar fora do escopo solicitado.
+
+## 1. Acessar a versão certa
+
+Repositório público: https://github.com/pabloerlis/Ragnarok-Eden. Branch de distribuição: `main`.
+
+Com Git e credenciais autorizadas:
+
+```bash
+git clone https://github.com/pabloerlis/Ragnarok-Eden.git
+cd Ragnarok-Eden
+git status --short
+git branch --show-current
+git log -1 --oneline
+```
+
+Se já houver checkout, conserve alterações locais do proprietário; faça fetch e compare a main remota, sem reset destrutivo. Leia o histórico recente, AGENTS.md e docs/CONTINUIDADE.md. Se o ambiente não tiver acesso ao clone, use o conector GitHub para ler os arquivos e obter um checkout/materialização por um canal autorizado. Não presuma que um diretório de uma sessão anterior é a versão atual.
+
+## 2. Arquitetura e invariantes
+
+| Arquivo/caminho | Papel |
+|---|---|
+| `web/quests.json` | Catálogo versionado, objetivos, nomes, mapas, fontes, acessos, conexões, EXP. |
+| `web/index.html`, `web/styles.css`, `web/app.js` | Apresentação, filtros, placas expansíveis, personagens, rota, persistência e navegação. |
+| `web/filter-engine.js` | Filtros combináveis, pesquisa, elegibilidade de missão e caçadas. |
+| `web/route-engine.js` | Ordenação, agrupamento e planejamento por conexões documentadas. |
+| `web/booster-guides.json`, `web/booster-engine.js`, `web/booster-ui.js` | Guias de classe, roteiros e associação de missões por código exato de mapa. |
+| `web/assets/mobs/*.png` | Miniaturas estáticas locais, com nomes normalizados. |
+| `web/monster-sprites.js` | Índice gerado automaticamente de nomes de alvo para arquivos. |
+| `web/manifest.json` | Versão do catálogo, tamanho e SHA-256 de todos os arquivos de conteúdo web. |
+| `scripts/prepare-sprites.py`, `scripts/manifest.py`, `scripts/validate.py` | Registro das imagens, empacotamento e validação. |
+| `scripts/test-*.js` | Regressões do catálogo, filtros, rotas, aceitação/fluxo e guias. |
+| `android/` | Casca nativa WebView com atualização por manifesto; não modificar por atualizações apenas web. |
+| `docs/miniaturas.md` | Inventário histórico de miniaturas, URLs e condições. |
+| `docs/CONTINUIDADE.md` | Estado atual, roteiro de evolução e uma próxima ação concreta. |
+
+### Regras de dados e UX
+
+- LATAM / Nidhogg é a referência de dados. Dados de bRO, kRO, jRO ou servidores privados não devem ser importados como EXP, mapa, requisito, nível ou nome LATAM sem verificação. O visual oficial clássico publicado no jRO é uma referência visual, não uma fonte de balanceamento LATAM.
+- Identifique monstros pelo nome exato, alias e ID/código quando possível. Preserve IDs de missões: eles sustentam o progresso do usuário. Distinguir objetivo, nome da missão e monstro real (por exemplo, BioLab 2 tem títulos de cobaia e nomes específicos).
+- Mantenha busca por monstro, mapa e missão, nível do personagem, filtros combináveis (OU dentro da categoria, E entre categorias), lotes e ordenação de rota consistentes. Filtro na rota é visual e não elimina progresso; limpar rota exige confirmação.
+- Não invente distância física, tempos, portais, XP/hora ou requisitos de acesso. Os comandos /navi são copiáveis, não enviados ao jogo. Caçadas complementares são associadas por código exato de mapa; progresso é manual.
+- Prefira menus expansíveis, poucas informações visíveis por vez e layout responsivo, evitando rolagem longa desnecessária. Teste estado vazio, busca sem resultados, objetivos sem imagem, textos longos e uso em tela pequena.
+- Não mude o contrato de sincronização, esquema ou persistência sem necessidade documentada; não coloque dados de usuário ou credenciais no GitHub.
+
+## 3. Procedimento para os sprites
+
+O usuário solicitou uma representação visual por monstro, não uma folha de animações. A preferência é pelo visual 2D do Ragnarok Online clássico de PC, nunca derivados mobile. Não é necessário GIF animado no aplicativo; um quadro estático é suficiente.
+
+### 3.1. Descobrir o lote
+
+Use a lista do próprio gerador; substitua a placa pelos nomes literais `1–39`, `40–69`, `70–99`, `100–110`, `120–140`, `130+`.
+
+```bash
+python3 scripts/prepare-sprites.py --list '1–39'
+# Listar somente pendências (Bash):
+python3 scripts/prepare-sprites.py --list '1–39' |
+  while IFS=$'\t' read -r monstro arquivo; do
+    if [ "$monstro" != 'Monstros do mapa' ] && [ ! -f "web/assets/mobs/$arquivo" ]; then
+      printf '%s\t%s\n' "$monstro" "$arquivo"
+    fi
+  done
+```
+
+O comando imprime nome exato e nome ASCII esperado. Conte alvos nomeados por faixa e no conjunto das placas, eliminando duplicatas no total. “Monstros do mapa” e objetivos genéricos não representam espécie e não devem receber imagem. Se um monstro já tem uma miniatura correta, reutilize-a automaticamente; não duplique o PNG por placa.
+
+### 3.2. Confirmar identidade e permissão
+
+1. Confirme a espécie LATAM por nome, ID interno/Aegis e mapas relevantes. Para variantes de fogo, turbos, BioLab e monstros semelhantes, exija identificação individual. Busque nomes em inglês ou japonês quando necessário.
+2. Procure a imagem em páginas de dados, episódios ou atualizações oficiais do Ragnarok Online clássico; use a imagem associada ao nome/ID confirmado, não uma ilustração de carta, wallpaper, arte de outro jogo ou ícone de item.
+3. Confira os termos/licença da imagem e a possibilidade de uso no guia público, incluindo o pacote local/offline e repositório. A publicação de uma imagem na web ou no GitHub, inclusive em Ragnarok Offline, **não** concede automaticamente direito de redistribuição. O código do projeto não licencia imagens de terceiros. Não extraia arquivos proprietários do cliente nem copie pacotes não autorizados. Se a autorização não estiver clara para a finalidade, mantenha a lacuna ou obtenha uma referência devidamente autorizada.
+4. Faça a correspondência visual individual. Compare nome, silhueta, arma, cor ou variante com a fonte. Nunca use placeholder de outra espécie para preencher a contagem.
+
+### Referências já utilizadas ou úteis
+
+- [Ragnarok LATAM oficial](https://ro.gnjoyamericas.com/pt/) — anúncios de placas, acessos, episódios e mudanças no servidor.
+- [RagnaPlace LATAM](https://ragnaplace.com/pt/ro/latam/) — base comunitária de monstros/mapas; confirmar dados e evidências.
+- [Grupo do Éden](https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den) — catálogo comunitário, não confirmação ao vivo do servidor.
+- [Catálogo oficial japonês de monstros](https://ragnarokonline.gungho.jp/navi/gamedata/monster/) — referência visual clássica.
+- [Diretrizes oficiais de direitos autorais do jRO](https://ragnarokonline.gungho.jp/support/play-manner/copyright.html) — ler e verificar escopo vigente antes de incluir novas imagens; respeitar condições e atribuição.
+- [Memory Record / Verus](https://ragnarokonline.gungho.jp/special/episode/memory-record/databook/) (aba monstros), [Torre do Relógio nightmare](https://ragnarokonline.gungho.jp/special/clocktower-in-nightmare/), [Glast Heim](https://ragnarokonline.gungho.jp/special/episode/glastheim/databook/monster.html), [Awakening](https://ragnarokonline.gungho.jp/special/awakening-update/data/etc.html), [Direction of Prayer](https://ragnarokonline.gungho.jp/special/episode/direction-of-prayer/), [atualização 1702](https://ragnarokonline.gungho.jp/news/information/map-adjustment1702.html), [atualização 1609](https://ragnarokonline.gungho.jp/news/information/map-adjustment1609.html). Essas páginas foram consultadas na etapa 1.15.0; as imagens incorporadas e URLs individuais estão listadas em miniaturas.md.
+
+Procure primeiro em fontes oficiais do titular. Quando a busca textual localizar páginas mas não retornar os arquivos, abra a página pública de referência em um navegador permitido e confira o nome junto à imagem, a URL real do elemento, dimensões e formato. Baixe a mídia pelo recurso de download do navegador, se o ambiente permitir; importe somente o arquivo baixado real no checkout. Não suponha URLs, não contorne bloqueios de rede/anti-bot, não use fontes duvidosas nem declare download por ter encontrado uma URL. Registre bloqueios e fontes consultadas quando não conseguir obter o arquivo.
+
+### 3.3. Empacotar a referência
+
+- Empregue somente o quadro estático selecionado de uma imagem autorizada. Limite: 512×512 px, 512 KiB por PNG. Preserve transparência, proporções, cores, pixel art e enquadramento; não reconstrua arte. Não use nomes arbitrários.
+- Exemplo de conversão de imagem comprovadamente autorizada e baixada, com ImageMagick (instalado no ambiente):
+
+```bash
+# Substituir caminho e nome pelo resultado confirmado do gerador.
+entrada="/caminho/da/imagem-baixada.gif"
+saida="web/assets/mobs/nome-exato.png"
+test ! -e "$saida" && magick "${entrada}[0]" -trim +repage "PNG32:$saida"
+magick identify "$saida"
+```
+
+- Se a origem já for PNG, a mesma conversão pode remover apenas margens externas, respeitando o conteúdo e sua permissão. Não estique ou aplique interpolação que descaracterize o sprite.
+- Inspecione todos os arquivos individualmente e, para lotes grandes, visualize também uma montagem de conferência local. Não confunda montagem de validação com recurso final a distribuir.
+- Registre em `docs/miniaturas.md` as novas referências com: nome LATAM exato, arquivo, link da página de origem, link direto da imagem quando disponível, identidade/variantes relevantes, créditos, autorização/escopo e versão. Registre os alvos não atendidos em CONTINUIDADE.md.
+- O gerador `scripts/prepare-sprites.py` valida assinatura PNG, tamanho, dimensões, final do arquivo, rejeita APNG, nomes desconhecidos e colisões; gera `web/monster-sprites.js`. A aplicação reutiliza os arquivos entre placas e carrega sob demanda, inclusive em Minha rota. Não introduza hotlinks nem dependência de Internet para usar imagens sincronizadas.
+
+## 4. Atualizar catálogo e preparar pacote
+
+Para qualquer alteração em `web/`:
+
+1. Confirme a versão atual de `web/quests.json` e incremente de forma coerente; lotes de imagens como os anteriores podem avançar o próximo minor da série 1.x (após 1.15.0, 1.16.0), correções pontuais podem avançar patch. Preserve `schema` e `minShell` quando não houver alteração de contrato. Atualize a data do catálogo, se pertinente, no formato ISO local.
+2. Atualize a seção pertinente do README, as fontes e a continuidade. Documentação exclusiva fora de web/ não altera o pacote nem a versão.
+3. Execute, a partir da raiz:
+
+```bash
+python3 scripts/manifest.py
+python3 scripts/validate.py
+for teste in scripts/test-*.js; do node "$teste" || exit 1; done
+```
+
+O primeiro comando chama o gerador de miniaturas e escreve o manifesto SHA-256; não edite esses arquivos gerados à mão. O validador confere a consistência da estrutura e os hashes. As cinco suítes JS existentes são test-web, test-mission-flow, test-route-engine, test-filter-engine e test-booster-engine. Se forem adicionados testes, execute-os também. Não pule falhas ou masque resultados.
+
+Para inspeção web local (quando há checkout e servidor):
+```bash
+python3 -m http.server 8080 --directory web
+```
+Abra http://localhost:8080, confira placa/objetivos expandidos, lista/rota, filtros, busca, estado sem miniatura, responsividade, erros JS e carregamento dos arquivos. Se houver ambiente Android autorizado, teste sincronização, conservação de progresso e abertura offline após atualização. Declare explicitamente quais testes foram de fato executados; passar testes automatizados não prova que funcionou no dispositivo.
+
+Não recompile o APK para alterações exclusivamente web. Somente para mudanças nativas/segurança/protocolo requeridas, siga as instruções de build do README (Java 17, Gradle 8.9, SDK 35 e Build Tools 35.0.0, conforme versão atual).
+
+## 5. Publicação Git e verificação
+
+- Antes de publicar, compare seu diff com a main verificada. Inclua apenas arquivos de escopo e as documentações atualizadas. Confirme que o manifesto corresponde explicitamente ao conteúdo do pacote. Não exponha dados locais de progresso ou imagens que não possam ser distribuídas.
+- Com checkout, revise `git status --short` e `git diff --stat`, adicione explicitamente os arquivos envolvidos, faça um único commit descritivo (versão e escopo), publique via push normal para a main quando autorizado. Nunca use force push, reset destrutivo ou escreva sobre mudanças concorrentes.
+- Sem Git CLI, o conector permite ler arquivo/base, criar blobs em UTF-8 (texto) ou base64 (binários), conferir SHA dos blobs, criar uma árvore sobre o commit/árvore base, criar um commit filho, comparar o diff, atualizar ref main sem force e com SHA esperado e verificar o novo head. Evite commits separados por arquivo. O cliente pode tentar sincronizar a qualquer instante.
+- Após publicar, confira via leitura remota da main o commit, versão do manifesto, índice, arquivos e documentação de continuidade; compare SHA(s) e confirme que a referência mudou como esperado. Se o head tiver avançado, reconcilie sem sobrescrever.
+- Ao usuário: informe versão, mudanças, cobertura, validações, lacunas reais e orientação de atualização dentro do APK (sem APK novo quando apenas web). Não diga que enviou ao dispositivo se apenas publicou no GitHub.
+
+## 6. Protocolo de continuidade entre chats
+
+Ao receber apenas “Continue”, siga AGENTS.md. Leia o estado atual de `docs/CONTINUIDADE.md`, execute sua seção final e planeje as etapas seguintes. Ao concluir uma sessão:
+
+1. Recalcule o estado com os arquivos reais e registre a versão atual, alterações, confirmação/limitações de testes, fontes, bloqueios e pendências.
+2. Atualize as etapas realizadas e previstas. Escolha a próxima tarefa de forma específica: placa/arquivos/alvos, objetivo, modo de validação e critério de conclusão. Não escreva apenas “continuar melhorando”.
+3. Acrescente uma entrada de sessão ao histórico e deixe a última seção intitulada **Próximo passo**.
+4. Inclua a documentação no mesmo commit de trabalho; se for uma sessão apenas de planejamento, publique a documentação sem modificar o catálogo. Se a publicação não puder ocorrer, indique isso e mantenha as alterações recuperáveis.
+5. Repita o próximo passo na resposta ao proprietário.
+
+### Instrução de projeto ChatGPT para garantir a descoberta do Git
+
+Caso o projeto ChatGPT não tenha uma orientação de retomada, acrescente este texto nas instruções do próprio projeto:
+
+> O repositório oficial deste projeto é https://github.com/pabloerlis/Ragnarok-Eden (branch main). No início de cada chat de trabalho e sempre que eu disser apenas “Continue”, leia AGENTS.md e docs/CONTINUIDADE.md na branch main. Execute o Próximo passo registrado, usando docs/MANUAL_IA.md. Ao concluir, mantenha estado, plano, pendências e Próximo passo atualizados no Git no mesmo commit e termine a resposta com o próximo passo. Use o Git como fonte de verdade, não a memória do chat. Preserve o fluxo de atualização sem recompilar o APK.
+
+A instrução acima é uma ponte adicional para chats que não estejam automaticamente associados ao repositório; estes arquivos não alteram, por si sós, as configurações externas do ChatGPT.

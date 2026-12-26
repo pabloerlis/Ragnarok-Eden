@@ -2,6 +2,14 @@
 
 Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em português. Interface web responsiva e APK-base Android com dados locais.
 
+## Retomada do projeto por IA
+
+- [AGENTS.md](AGENTS.md): instruções permanentes, incluindo o comando **Continue**.
+- [docs/CONTINUIDADE.md](docs/CONTINUIDADE.md): estado atual, registro das sessões, roteiro de etapas e próximo passo concreto.
+- [docs/MANUAL_IA.md](docs/MANUAL_IA.md): procedimentos para pesquisa de alvos, miniaturas, dados, testes, publicação e atualização sem recompilar o APK.
+
+A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidade no mesmo commit das mudanças. Se o proprietário disser apenas **Continue**, a próxima etapa registrada deve ser executada. Ao final de cada sessão, deixe o próximo passo explícito tanto no Git quanto na resposta.
+
 ## Miniaturas de monstros (v1.15.0)
 - Uma miniatura 2D do visual clássico de PC por alvo, exibida ao expandir a missão nas placas e na rota, com carregamento local após sincronizar.
 - Placas 1–39: 11/14; 40–69: 33/53; 70–99: 39/62; 100–110: 26/42; 120–140: 37/53; 130+: 14/14 monstros identificados (objetivo genérico sem imagem). Total: 159 imagens clássicas distintas, 20 novas nesta versão. Fontes, créditos e condições em [Miniaturas de referência](docs/miniaturas.md).
