@@ -10,8 +10,9 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidade no mesmo commit das mudanças. Se o proprietário disser apenas **Continue**, a próxima etapa registrada deve ser executada. Ao final de cada sessão, deixe o próximo passo explícito tanto no Git quanto na resposta.
 
-## Correção de nomenclatura de BioLab (v1.16.1)
+## Correção de nomenclatura de BioLab (v1.16.1–1.16.2)
 - A caçada especial nível 130 exibe **Laurell Weinder Alfa — Cobaia Mago**; buscas pelos nomes alternativos Laura Wendell Alfa e Laura Wendel Alpha também encontram a missão. O objetivo exato, o ID e o progresso permanecem inalterados.
+- A variante Alfa tem 3 exemplares cadastrados no BioLab 2, com respawn de 3 min nas bases LATAM; a nota do objetivo diferencia a população do mapa da meta da caçada especial, que ainda depende de confirmação em jogo. A Cobaia Mago regular exige 30 abates.
 
 ## Referências visuais complementares (v1.16.0)
 - 23 monstros ainda sem imagem local (3 da placa 1–39 e 20 da 40–69) agora têm ficha individual LATAM verificada por nome e ID. Ao expandir a missão, o link **Ficha e imagem online** permite abrir a página da base de dados. Não são imagens baixadas, não há hotlink nem carregamento externo automático; a consulta do link requer Internet.

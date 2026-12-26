@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.16.1",
+  "version": "1.16.2",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-26",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -12001,6 +12001,7 @@
           "action": "caçar",
           "count": null,
           "target": "Laurell Weinder Alfa",
+          "note": "População do mapa: 3 Laurell Weinder Alfa; respawn de 3 min. A meta de abates da missão especial não foi confirmada.",
           "element": "Fantasma",
           "elementLevel": 2,
           "elementSource": "https://ragnaplace.com/pt/ro/latam/map/lhz_dun02"

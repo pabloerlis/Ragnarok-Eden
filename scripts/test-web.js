@@ -127,6 +127,11 @@ setImmediate(()=>{
   assert.equal(champion.level,130);
   assert.equal(champion.objectives[0].target,'Laurell Weinder Alfa');
   assert.equal(champion.objectives[0].count,null);
+  assert.ok(champion.objectives[0].note.includes('3 Laurell Weinder Alfa; respawn de 3 min'));
+  assert.ok(champion.objectives[0].note.includes('meta de abates da missão especial não foi confirmada'));
+  assert.ok(run("card(db.quests.find(q=>q.id==='especial-laurell-weinder-alfa'),true).includes('Quantidade a confirmar')"));
+  assert.ok(run("card(db.quests.find(q=>q.id==='especial-laurell-weinder-alfa'),true).includes('População do mapa: 3 Laurell Weinder Alfa')"));
+
   assert.deepEqual(champion.maps,['lhz_dun02']);
   run("state.prefs.query='laura wendel alpha'");
   assert.equal(run("filtered().find(q=>q.id==='especial-laurell-weinder-alfa').name"),champion.name);
