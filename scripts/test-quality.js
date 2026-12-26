@@ -151,6 +151,21 @@ async function testFlow(browser, viewport, name, mobile=false) {
     await page.waitForFunction(()=>window.__qaSyncCalls===1 && !document.querySelector('#sync').disabled);
     assert.equal(await page.evaluate(id=>JSON.parse(localStorage.getItem('eden.state.v1')).profiles.default.progress[id].delivered,QUEST),true);
     assert.ok((await page.locator('#toast').textContent()).includes('versão local foi preservada'));
+    assert.ok(await page.locator('#sync-progress').isVisible());
+    assert.match(await page.locator('#sync-stage').textContent(),/não aplicada/i);
+    assert.ok(await page.locator('#sync-progress-bar').isHidden());
+    await page.locator('#sync-dismiss').click();
+    assert.ok(await page.locator('#sync-progress').isHidden());
+    // Simulated shell-2 stream checks the actual accessible progress element, including small screens.
+    await page.evaluate(()=>window.edenSyncProgress({phase:'downloading',bytes:50,totalBytes:100,files:1,totalFiles:3,file:'assets/mobs/example.png'}));
+    assert.equal(await page.locator('#sync-progress-bar').evaluate(p=>p.value),50);
+    assert.match(await page.locator('#sync-percent').textContent(),/50% dos dados/);
+    assert.equal(await page.locator('#sync').isDisabled(),true);
+    await noOverflow(page,name+' sync progress');
+    await page.evaluate(()=>window.edenSyncProgress({phase:'installed',bytes:100,totalBytes:100,files:3,totalFiles:3,message:'Atualização instalada com sucesso.'}));
+    assert.equal(await page.locator('#sync').isEnabled(),true);
+    await page.locator('#sync-dismiss').click();
+
     // Accessibility basics: each mission checkbox has a label, linked source URLs use HTTPS,
     // buttons are navigable, no uncaught exceptions or violations of the shell CSP.
     await clickView(page,'catalog');await waitForList(page);await scopeBoard(page);await expandQuest(page);

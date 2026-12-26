@@ -1080,6 +1080,7 @@ window.edenSyncResult=function(msg) {
   if(syncSnapshot&&syncTerminal.has(syncSnapshot.phase)&&typeof window.EdenHost?.getSyncProgress==='function')return;
   const message=String(msg||'Sincronização concluída.');
   receiveSyncProgress({phase:/não aplicada|falha/i.test(message)?'error':/versão mais recente/i.test(message)?'current':'result',message});
+  toast(message);
 };
 $('#sync-dismiss').addEventListener('click',()=>{if(!syncing){syncSnapshot=null;syncingUI();}});
 restoreNativeSync();

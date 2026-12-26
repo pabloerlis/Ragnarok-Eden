@@ -10,10 +10,10 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidade no mesmo commit das mudanças. Se o proprietário disser apenas **Continue**, a próxima etapa registrada deve ser executada. Ao final de cada sessão, deixe o próximo passo explícito tanto no Git quanto na resposta.
 
-## Progresso de atualização (v1.17.0 / APK-base 2)
+## Progresso de atualização (v1.17.1 / APK-base 2)
 
 - O cabeçalho exibe a etapa atual, uma barra de progresso e o ícone de atualização animado. O APK-base 2 informa bytes recebidos, total do manifesto, arquivos verificados e arquivo corrente; o percentual mede a transferência, **não** o tempo total. Validar e instalar continuam sendo etapas distintas mesmo com os dados em 100%.
-- No APK-base 1, a interface usa uma barra indeterminada sem inventar percentual; a camada nativa antiga só informa o resultado final. O pacote web mantém `minShell: 1`. Para progresso completo, é necessário instalar o APK-base 2 uma única vez, quando compilado e assinado de forma compatível. Exporte o backup antes; não desinstale o APK anterior sem backup. Depois, as atualizações apenas web continuam pelo botão Atualizar.
+- No APK-base 1, a interface usa uma barra indeterminada sem inventar percentual; a camada nativa antiga só informa o resultado final. O pacote web mantém `minShell: 1`. Para progresso completo, é necessário instalar o APK-base 2 uma única vez, disponível em [Actions](https://github.com/pabloerlis/Ragnarok-Eden/actions/runs/51932129656), desde que a assinatura seja compatível. Exporte o backup antes; não desinstale o APK anterior sem backup. Depois, as atualizações apenas web continuam pelo botão Atualizar.
 - O protocolo preserva a origem WebView, as verificações SHA-256, o armazenamento local e a instalação em staging. A interface bloqueia o botão durante a operação, mostra falhas/versão atual e restaura o último resultado após recarregar a WebView.
 
 ## Correção de nomenclatura de BioLab (v1.16.1–1.16.2)

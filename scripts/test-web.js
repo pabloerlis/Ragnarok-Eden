@@ -152,3 +152,6 @@ setImmediate(()=>{
   assert.equal(run("searchedRoute().length"),2);
   console.log("OK: catálogo, filtros, busca, estados do checklist, persistência, comando navi, acesso e entradas inválidas.");
 });
+
+// Run the isolated sync bridge regression in the existing CI unit-test job.
+require('./test-sync-progress.js');
