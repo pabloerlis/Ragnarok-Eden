@@ -73,6 +73,23 @@ async function test(browser,width,mobile){
     assert.ok(await p.locator('#ep-17-1--intro--nihil').isChecked(),'progress after reload');
     await p.locator('#episode-select').selectOption('17-2');
     assert.ok(await prep.isChecked(),'17.2 progress after reload');
+    await p.locator('#episode-select').selectOption('16-1');
+    assert.match(await p.locator('.episode-progress-heading').nth(1).textContent(),/0 de 27/);
+    assert.equal(await p.getByRole('link',{name:'Andarilho Real',exact:true}).getAttribute('href'),'https://ragnaplace.com/pt/ro/latam/npc/5883/andarilho-real');
+    await p.locator('#ep-16-1--convite--andarilho').check();
+    await p.locator('[data-action="episode-tab"][data-key="daily"]').click();
+    await p.locator('#episode-phase-conflito').click();
+    const major=p.locator('.episode-visual img[src="assets/mobs/majoruros.png"]');
+    await major.scrollIntoViewIfNeeded();await p.waitForFunction(()=>{const i=document.querySelector(".episode-visual img[src='assets/mobs/majoruros.png']");return i?.complete&&i.naturalWidth>0;});
+    const fort=p.locator('details.episode-phase').filter({hasText:'Invasão da Fortaleza Voadora'});
+    await fort.locator('summary').click();assert.ok(await p.locator('#ep-16-1--daily--fortaleza').isDisabled());
+    await noOverflow();
+    await p.locator('[data-action="episode-tab"][data-key="equipment"]').click();
+    const nobre=p.locator('details.episode-phase').filter({hasText:'Equipamentos Nobres'});
+    await nobre.locator('summary').click();
+    assert.match(await nobre.textContent(),/10 Marcas de Honra por peça/);
+    assert.equal(await nobre.getByRole('link',{name:'Marca de Honra',exact:true}).getAttribute('href'),'https://ragnaplace.com/pt/ro/latam/item/6919');
+    await noOverflow();await p.screenshot({path:path.join(out,'episode-161-equipment-'+width+'.png')});
     await nav('plan').click();assert.deepEqual(Object.keys((await saved()).profiles.default.progress),[]);
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   }finally{await ctx.close();}

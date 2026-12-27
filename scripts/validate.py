@@ -171,6 +171,41 @@ print(f"Cobertura de imagens incorporadas: monstros {len(sprites)}/{len(named_ta
 print(f"Somente ficha online: {len(set(monster_refs)-set(sprites))} monstros; "
       f"{len(npc_refs)-npc_local} pontos de NPC/objeto; {len(board_refs)-board_local} placas.")
 
+# Validate structured episode visual entities and report independent coverage.
+episode_catalog = read_json(root / "episodes.json")
+episode_images = set()
+for ep in episode_catalog["episodes"]:
+    entries = [x for ph in ep["main"] + ep["side"] for x in ph["steps"]] + ep["daily"] + ep["equipment"]
+    entities = {}
+    for entry in entries:
+        visuals = entry.get("visuals", [])
+        require(isinstance(visuals, list), f"Inventário visual inválido: {ep['id']}/{entry['id']}")
+        seen_visuals = set()
+        for v in visuals:
+            require(isinstance(v, dict) and v.get("kind") in {"mob", "item", "npc"} and nonempty(v.get("name")), f"Entidade inválida: {ep['id']}/{entry['id']}")
+            key = (v["kind"], v.get("id", v["name"]))
+            require(key not in seen_visuals, f"Entidade duplicada em {ep['id']}/{entry['id']}: {key}")
+            seen_visuals.add(key)
+            if "id" not in v:
+                require("url" not in v and "image" not in v, f"Entidade sem ID com recurso: {v['name']}")
+            else:
+                require(integer(v["id"], 1), f"ID de entidade inválido: {v['name']}")
+                pattern = rf"https://ragnaplace\.com/(?:pt|en|es)/ro/latam/{v['kind']}/{v['id']}(?:/[a-z0-9-]+)?/?"
+                require(isinstance(v.get("url"),str) and bool(re.fullmatch(pattern,v["url"])), f"URL de entidade inválida: {v['name']}")
+            if "image" in v:
+                img = v["image"]
+                require(isinstance(img,dict) and img.get("path")==f"assets/episode-visuals/{v['kind']}-{v['id']}.png" and nonempty(img.get("source")) and nonempty(img.get("permission")), f"Imagem de episódio sem procedência: {v['name']}")
+                require((root / img["path"]).is_file(), f"Imagem de episódio não encontrada: {v['name']}")
+                check_png(root / img["path"])
+                episode_images.add(img["path"])
+            entities[key] = v
+    def embedded(v):
+        return "image" in v or ("id" in v and v["kind"]=="mob" and v["name"] in sprites) or (v["kind"]=="npc" and "id" in v and any(r["id"]==v["id"] and "image" in r for r in npc_refs.values()))
+    local = sum(embedded(v) for v in entities.values())
+    links = sum("url" in v and not embedded(v) for v in entities.values())
+    print(f"Episódio {ep['id']} — inventário parcial: {local} imagens existentes, {links} fichas online, {len(entities)-local-links} identificações pendentes ({len(entities)} entidades estruturadas).")
+require(episode_images == {p.relative_to(root).as_posix() for p in (root / "assets" / "episode-visuals").glob("*.png")}, "Imagem de episódio sem registro")
+
 adj = data.get("mapAdjacency",{})
 adjSources = data.get("mapAdjacencySources",{})
 require(isinstance(adj,dict) and isinstance(adjSources,dict) and set(adj)==set(adjSources), "Grafo ou fontes inconsistentes")

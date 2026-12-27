@@ -330,3 +330,16 @@ node scripts/test-booster-engine.js
 ```
 
 O gerador indexa os PNGs disponíveis. O atualizador do APK entrega os arquivos pelo mesmo manifesto SHA-256, sem recompilar o APK. Alvos sem imagem mantêm a apresentação original; as imagens são carregadas sob demanda e reutilizadas entre placas.
+
+
+## 1.21.0 — inventário dos episódios
+
+Além das 159 miniaturas existentes do catálogo e dos links anteriores, os episódios registram entidades nomeadas diretamente nos passos, diárias e equipamentos. Validação atual de entidades estruturadas (não é auditoria integral de todos os nomes em texto):
+
+| Episódio | Miniatura local existente | Referências online | Identidade pendente |
+|---|---:|---:|---:|
+| 17.1 | 0 | 23 | 0 |
+| 17.2 | 0 | 51 | 0 |
+| 16.1 | 1 (Majoruros, ID 1310) | 101 | 10 |
+
+Os pontos de NPC/objeto sob `npcReferences` aumentaram de 86 para 130, todos com ficha; placas permanecem 7; nenhuma dessas categorias recebeu PNG novo. Os campos `visuals` em episodes.json guardam IDs e URLs individuais. Fontes: base RagnaPlace LATAM, guias de campanha/diárias, tabelas Ilusión/Automatron/Nobres e mapas dos aposentos e prisão. O app reutiliza o sprite já existente de Majoruros. Não foram baixadas ou incluídas novas imagens; o requisito visual continua pendente. Próxima etapa: completar o inventário, considerar importação local privada de recursos fornecidos pelo jogador, registrar procedência e revisar cobertura antes de declarar conclusão.

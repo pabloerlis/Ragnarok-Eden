@@ -85,19 +85,43 @@
               "id": "dolor",
               "title": "Caçar 10 Dolor",
               "text": "Faça a contagem da missão em Rudus.",
-              "navi": []
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Dolor",
+                  "id": 20361,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20361"
+                }
+              ]
             },
             {
               "id": "venenum",
               "title": "Caçar 10 Venenum",
               "text": "Faça a contagem da missão em Rudus.",
-              "navi": []
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Venenum",
+                  "id": 20363,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20363"
+                }
+              ]
             },
             {
               "id": "caput",
               "title": "Caçar 10 Caput",
               "text": "Faça a contagem da missão em Rudus.",
-              "navi": []
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Caput",
+                  "id": 20365,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20365"
+                }
+              ]
             },
             {
               "id": "reportar",
@@ -106,6 +130,14 @@
               "navi": [
                 "sp_rudus 193/284",
                 "sp_rudus 184/360"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Núcleo COR",
+                  "id": 25723,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25723"
+                }
               ]
             },
             {
@@ -138,7 +170,21 @@
               "id": "refens",
               "title": "Libertar cientistas",
               "text": "Dentro da instância, fale com Oscar/Ace, derrote os Traidores, acione o controle da lanchonete, elimine os Gases Letais e converse com os três cientistas. Visite também o quarto restante.",
-              "navi": []
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Caça-Coração (Traidor)",
+                  "id": 3627,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Gás Venenoso (Gás Letal)",
+                  "id": 20352,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20352"
+                }
+              ]
             },
             {
               "id": "painel",
@@ -162,7 +208,15 @@
               "id": "chefe",
               "title": "Derrotar a Cobaia Detida",
               "text": "Finalize o combate e fale com Ace no centro do auditório para retornar a Einbroch.",
-              "navi": []
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Vítima (Cobaia Detida)",
+                  "id": 20353,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20353"
+                }
+              ]
             },
             {
               "id": "tess2",
@@ -170,6 +224,14 @@
               "text": "Fale novamente com Tess no Miado de Bala até encerrar a missão.",
               "navi": [
                 "pub_cat 93/105"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Chip Misterioso",
+                  "id": 25669,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25669"
+                }
               ]
             }
           ],
@@ -340,7 +402,15 @@
               "id": "ela17t",
               "title": "Memorial COR — EL-A17T",
               "text": "Vá ao centro após o aviso, fale com Elena e entre pela abertura. Derrote EL-A17T e use o diálogo de saída.",
-              "navi": []
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "EL-A17T",
+                  "id": 20340,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20340"
+                }
+              ]
             },
             {
               "id": "entrega",
@@ -348,6 +418,20 @@
               "text": "Fale com Elena do lado de fora da instância.",
               "navi": [
                 "sp_cor 180/169"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Núcleo COR",
+                  "id": 25723,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25723"
+                },
+                {
+                  "kind": "item",
+                  "name": "Arma Danificada",
+                  "id": 25668,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25668"
+                }
               ]
             },
             {
@@ -483,7 +567,21 @@
           ],
           "requirement": "Ajudar os trabalhadores em COR",
           "text": "Derrote 15 Bellare e 15 Sanare. Retorne para entregar.",
-          "reward": "1 Núcleo COR + 5 Chips Misteriosos"
+          "reward": "1 Núcleo COR + 5 Chips Misteriosos",
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Bellare",
+              "id": 20355,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20355"
+            },
+            {
+              "kind": "mob",
+              "name": "Sanare",
+              "id": 20357,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20357"
+            }
+          ]
         },
         {
           "id": "paz",
@@ -494,7 +592,21 @@
           ],
           "requirement": "Procurando Patrick concluída",
           "text": "Derrote 20 Dolor e recolha 10 Braceletes de Identificação que entram no inventário durante a caça.",
-          "reward": "1 Núcleo COR + 5 Chips Misteriosos"
+          "reward": "1 Núcleo COR + 5 Chips Misteriosos",
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Dolor",
+              "id": 20361,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20361"
+            },
+            {
+              "kind": "item",
+              "name": "Bracelete de Identificação",
+              "id": 25666,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25666"
+            }
+          ]
         },
         {
           "id": "memorial",
@@ -505,7 +617,15 @@
           ],
           "requirement": "Campanha 17.1 concluída",
           "text": "Gere a instância, resolva as quatro caixas e derrote EL-A17T. Fale com Elena para retirar o prêmio. A versão repetível pode ser feita em grupo.",
-          "reward": "Aleatório: 1 Arma Danificada OU (1 Núcleo COR + 5 Chips Misteriosos)"
+          "reward": "Aleatório: 1 Arma Danificada OU (1 Núcleo COR + 5 Chips Misteriosos)",
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "EL-A17T",
+              "id": 20340,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20340"
+            }
+          ]
         }
       ],
       "equipment": [
@@ -525,7 +645,75 @@
             "Soquete Ilusión A/B (acessório)",
             "Turbina Ilusión A/B (acessório)"
           ],
-          "note": "Cinco peças custam 250 Núcleos COR. Ilusión de Apoio do Booster e Ilusión normal não formam combo entre si."
+          "note": "Cinco peças custam 250 Núcleos COR. Ilusión de Apoio do Booster e Ilusión normal não formam combo entre si.",
+          "visuals": [
+            {
+              "kind": "item",
+              "name": "Núcleo COR",
+              "id": 25723,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25723"
+            },
+            {
+              "kind": "item",
+              "name": "Colete Ilusión A",
+              "id": 15376,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/15376"
+            },
+            {
+              "kind": "item",
+              "name": "Colete Ilusión B",
+              "id": 15377,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/15377"
+            },
+            {
+              "kind": "item",
+              "name": "Motor Ilusión A",
+              "id": 20933,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/20933"
+            },
+            {
+              "kind": "item",
+              "name": "Motor Ilusión B",
+              "id": 20934,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/20934"
+            },
+            {
+              "kind": "item",
+              "name": "Perna Ilusión A",
+              "id": 22196,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/22196"
+            },
+            {
+              "kind": "item",
+              "name": "Perna Ilusión B",
+              "id": 22197,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/22197"
+            },
+            {
+              "kind": "item",
+              "name": "Soquete Ilusión A",
+              "id": 32209,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/32209"
+            },
+            {
+              "kind": "item",
+              "name": "Soquete Ilusión B",
+              "id": 32210,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/32210"
+            },
+            {
+              "kind": "item",
+              "name": "Turbina Ilusión A",
+              "id": 32207,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/32207"
+            },
+            {
+              "kind": "item",
+              "name": "Turbina Ilusión B",
+              "id": 32208,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/32208"
+            }
+          ]
         },
         {
           "id": "os",
@@ -541,7 +729,21 @@
             "Safira-OS: Bioquímico de Canhão de Prótons",
             "Propulsora-OS: Guardião Real de Toque do Oblívio (não específica de Luz da Criação)"
           ],
-          "note": "O modulador físico ou mágico de arma OS custa 1.000.000 zeny ou 5 Núcleos COR; o resultado é aleatório e pode ser refeito."
+          "note": "O modulador físico ou mágico de arma OS custa 1.000.000 zeny ou 5 Núcleos COR; o resultado é aleatório e pode ser refeito.",
+          "visuals": [
+            {
+              "kind": "item",
+              "name": "Arma Danificada",
+              "id": 25668,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25668"
+            },
+            {
+              "kind": "item",
+              "name": "Chip Misterioso",
+              "id": 25669,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25669"
+            }
+          ]
         },
         {
           "id": "modules",
@@ -552,7 +754,21 @@
           ],
           "cost": "30 Chips Misteriosos + 5 Núcleos COR por sorteio de módulo",
           "text": "Troque materiais com o Insurgente para receber um módulo aleatório. Leve o módulo apropriado a RS26 com a peça equipada. A aplicação do módulo não apresenta chance de falha, mas a obtenção é aleatória.",
-          "note": "Até três encaixes por peça, conforme a categoria e os limites do módulo. Encantamentos das peças Ilusión não podem ser redefinidos; planeje antes de aplicar."
+          "note": "Até três encaixes por peça, conforme a categoria e os limites do módulo. Encantamentos das peças Ilusión não podem ser redefinidos; planeje antes de aplicar.",
+          "visuals": [
+            {
+              "kind": "item",
+              "name": "Núcleo COR",
+              "id": 25723,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25723"
+            },
+            {
+              "kind": "item",
+              "name": "Chip Misterioso",
+              "id": 25669,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25669"
+            }
+          ]
         },
         {
           "id": "gracil",
@@ -561,7 +777,15 @@
             "sp_cor 136/156"
           ],
           "cost": "Anúncio oficial: 20 Chips Misteriosos por peça",
-          "text": "Alternativa de nível 150 com o Mascate Grácil. Escolha a versão física ou mágica e confira a restrição de classe da armadura. Não confunda com Ilusión. Há divergência com um guia comunitário quanto ao preço; confirme a troca de cada peça no NPC."
+          "text": "Alternativa de nível 150 com o Mascate Grácil. Escolha a versão física ou mágica e confira a restrição de classe da armadura. Não confunda com Ilusión. Há divergência com um guia comunitário quanto ao preço; confirme a troca de cada peça no NPC.",
+          "visuals": [
+            {
+              "kind": "item",
+              "name": "Chip Misterioso",
+              "id": 25669,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25669"
+            }
+          ]
         }
       ],
       "sources": [
@@ -600,6 +824,10 @@
         {
           "name": "Equipamentos de Honra · referência comunitária",
           "url": "https://myroverse.com/ro-latam-guia-de-equipamentos-equipamentos-de-honra/"
+        },
+        {
+          "name": "Rudus (1) — IDs de Dolor, Venenum e Caput",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/sp_rudus/rudus-deposito-de-rejeitos-1"
         }
       ],
       "campaignNote": "A campanha registra 40 Núcleos COR, 50 Chips Misteriosos e 1 Arma Danificada; confira o saldo real.",
@@ -631,7 +859,27 @@
               "id": "itens",
               "title": "Separar materiais",
               "text": "Tenha 1 Folha de Yggdrasil, 10 Espadas Chanfradas e 10 Líquidos Fluorescentes no inventário.",
-              "navi": []
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Folha de Yggdrasil",
+                  "id": 610,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/610"
+                },
+                {
+                  "kind": "item",
+                  "name": "Espada Chanfrada",
+                  "id": 7110,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/7110"
+                },
+                {
+                  "kind": "item",
+                  "name": "Líquido Fluorescente",
+                  "id": 7326,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/7326"
+                }
+              ]
             },
             {
               "id": "lukie",
@@ -711,6 +959,20 @@
               "text": "Mate Betas Quebradas no jardim até que a missão registre o Comunicador de Autômato no inventário. Não confunda com o material de 10 unidades da diária.",
               "navi": [
                 "ba_maison"
+              ],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Beta Quebrada",
+                  "id": 20630,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20630"
+                },
+                {
+                  "kind": "item",
+                  "name": "Comunicador de Autômato",
+                  "id": 1000232,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/1000232"
+                }
               ]
             },
             {
@@ -857,6 +1119,14 @@
                 "ba_maison 275/313",
                 "ba_maison 338/267",
                 "ba_maison 131/197"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Núcleo de Autômata Quebrada",
+                  "id": 1000226,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/1000226"
+                }
               ]
             },
             {
@@ -1149,6 +1419,14 @@
               "text": "Derrote 5 Ômega Quebrada e volte à Sibila.",
               "navi": [
                 "ba_2whs01 150/51"
+              ],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Ômega Quebrada",
+                  "id": 20641,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20641"
+                }
               ]
             },
             {
@@ -1308,6 +1586,20 @@
           "reward": "2 Vale Varmida",
           "navi": [
             "ba_maison 74/150"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Beta Quebrada",
+              "id": 20630,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20630"
+            },
+            {
+              "kind": "item",
+              "name": "Comunicador de Autômato",
+              "id": 1000232,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000232"
+            }
           ]
         },
         {
@@ -1320,6 +1612,26 @@
           "reward": "2 Vale Varmida pelo conjunto",
           "navi": [
             "ba_in01 22/326"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Cachoeira Poluída",
+              "id": 20687,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20687"
+            },
+            {
+              "kind": "mob",
+              "name": "Cãibra Poluído",
+              "id": 20686,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20686"
+            },
+            {
+              "kind": "mob",
+              "name": "Venenum Poluído",
+              "id": 20685,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20685"
+            }
           ]
         },
         {
@@ -1332,6 +1644,26 @@
           "reward": "2 Vale Varmida pelo conjunto",
           "navi": [
             "ba_in01 22/326"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Bellare Elite",
+              "id": 20699,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20699"
+            },
+            {
+              "kind": "mob",
+              "name": "Dolor Viciada",
+              "id": 20689,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20689"
+            },
+            {
+              "kind": "mob",
+              "name": "Magia Liberta",
+              "id": 20690,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20690"
+            }
           ]
         },
         {
@@ -1344,6 +1676,38 @@
           "reward": "2 Vale Varmida",
           "navi": [
             "ba_maison 306/206"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Pitaya Amarela",
+              "id": 20650,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20650"
+            },
+            {
+              "kind": "mob",
+              "name": "Pitaya Azul",
+              "id": 20651,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20651"
+            },
+            {
+              "kind": "mob",
+              "name": "Pitaya Vermelha",
+              "id": 20649,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20649"
+            },
+            {
+              "kind": "mob",
+              "name": "Pitaya Roxa",
+              "id": 20652,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20652"
+            },
+            {
+              "kind": "mob",
+              "name": "Pitaya Verde",
+              "id": 20653,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20653"
+            }
           ]
         },
         {
@@ -1356,6 +1720,14 @@
           "reward": "1 Vale Varmida",
           "navi": [
             "ba_maison 79/278"
+          ],
+          "visuals": [
+            {
+              "kind": "item",
+              "name": "Chip de Batata",
+              "id": 1000225,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000225"
+            }
           ]
         },
         {
@@ -1368,6 +1740,14 @@
           "reward": "2 Vale Varmida",
           "navi": [
             "ba_lib 157/19"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Traça-de-Livro",
+              "id": 20683,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20683"
+            }
           ]
         },
         {
@@ -1380,6 +1760,14 @@
           "reward": "2 Vale Varmida",
           "navi": [
             "ba_lib 157/19"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Grimório Errante",
+              "id": 20684,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20684"
+            }
           ]
         },
         {
@@ -1392,6 +1780,14 @@
           "reward": "2 Vale Varmida",
           "navi": [
             "ba_maison 70/145"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Parte de Guardião",
+              "id": 20679,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20679"
+            }
           ]
         },
         {
@@ -1404,6 +1800,14 @@
           "reward": "1 Vale Varmida",
           "navi": [
             "ba_2whs01 150/51"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Caçador de Coração do Tártaro",
+              "id": 20682,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20682"
+            }
           ]
         },
         {
@@ -1416,6 +1820,14 @@
           "reward": "1 Vale Varmida segundo guia de diárias; a página da quest cita 2. Confirme no jogo.",
           "navi": [
             "ba_2whs01 150/51"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Almoxarife",
+              "id": 20637,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20637"
+            }
           ]
         },
         {
@@ -1428,6 +1840,26 @@
           "reward": "2 Vale Varmida; guia comunitário cita 2 Sais de Banho B",
           "navi": [
             "ba_bath 286/68"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Empregada Quebrada (balde)",
+              "id": 20634,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20634"
+            },
+            {
+              "kind": "mob",
+              "name": "Empregada Quebrada (cano)",
+              "id": 20633,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20633"
+            },
+            {
+              "kind": "item",
+              "name": "Peça de Autômata Quebrada",
+              "id": 1000231,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000231"
+            }
           ]
         },
         {
@@ -1440,6 +1872,20 @@
           "reward": "2 Vale Varmida",
           "navi": [
             "ba_bath 288/68"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Marc Escaldado",
+              "id": 20644,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20644"
+            },
+            {
+              "kind": "mob",
+              "name": "Carpa Escaldada",
+              "id": 20646,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20646"
+            }
           ]
         },
         {
@@ -1452,6 +1898,14 @@
           "reward": "4 Vale Varmida por ciclo; primeira entrega adicional de 20 segundo guia comunitário.",
           "navi": [
             "ba_maison 311/206"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Árvore de Pitaya",
+              "id": 20659,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20659"
+            }
           ]
         },
         {
@@ -1464,6 +1918,20 @@
           "reward": "6 Vale Varmida",
           "navi": [
             "ba_in01 28/255"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Sweety",
+              "id": 20642,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20642"
+            },
+            {
+              "kind": "item",
+              "name": "Núcleo de Autômata Quebrada",
+              "id": 1000226,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000226"
+            }
           ]
         },
         {
@@ -1476,6 +1944,20 @@
           "reward": "Normal: 6 Vale Varmida; difícil: caixa aleatória H, conforme guia comunitário.",
           "navi": [
             "ba_maison 120/321"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Kappa",
+              "id": 20620,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20620"
+            },
+            {
+              "kind": "mob",
+              "name": "Lambda",
+              "id": 20621,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20621"
+            }
           ]
         },
         {
@@ -1489,6 +1971,26 @@
           "navi": [
             "ba_maison 239/47",
             "ba_maison 238/44"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Papilia Violeta",
+              "id": 20667,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20667"
+            },
+            {
+              "kind": "mob",
+              "name": "Papilia Rubra",
+              "id": 20668,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20668"
+            },
+            {
+              "kind": "item",
+              "name": "Biscoito da Jardineira",
+              "id": 1000099,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000099"
+            }
           ]
         }
       ],
@@ -1509,7 +2011,75 @@
             "Cinco peças: 3.990 ou 5.700 Vales, além das peças Ilusión necessárias.",
             "Escudos Automatron são de origem distinta; a loja de JoyCoins é citada na literatura, disponibilidade atual não confirmada."
           ],
-          "note": "Não compre ou refine uma peça apenas para a troca antes de olhar o preço e requisitos atuais no NPC. Não foi possível confirmar qual tabela de preços está vigente no Nidhogg."
+          "note": "Não compre ou refine uma peça apenas para a troca antes de olhar o preço e requisitos atuais no NPC. Não foi possível confirmar qual tabela de preços está vigente no Nidhogg.",
+          "visuals": [
+            {
+              "kind": "item",
+              "name": "Colete Automatron A [1]",
+              "id": 450127,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450127"
+            },
+            {
+              "kind": "item",
+              "name": "Vale Varmida",
+              "id": 1000103,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000103"
+            },
+            {
+              "kind": "item",
+              "name": "Colete Automatron B",
+              "id": 450128,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450128"
+            },
+            {
+              "kind": "item",
+              "name": "Motor Automatron A",
+              "id": 480020,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/480020"
+            },
+            {
+              "kind": "item",
+              "name": "Motor Automatron B",
+              "id": 480021,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/480021"
+            },
+            {
+              "kind": "item",
+              "name": "Perna Automatron A",
+              "id": 470022,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/470022"
+            },
+            {
+              "kind": "item",
+              "name": "Perna Automatron B",
+              "id": 470023,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/470023"
+            },
+            {
+              "kind": "item",
+              "name": "Soquete Automatron A",
+              "id": 490026,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/490026"
+            },
+            {
+              "kind": "item",
+              "name": "Soquete Automatron B",
+              "id": 490027,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/490027"
+            },
+            {
+              "kind": "item",
+              "name": "Turbina Automatron A",
+              "id": 490024,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/490024"
+            },
+            {
+              "kind": "item",
+              "name": "Turbina Automatron B",
+              "id": 490025,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/490025"
+            }
+          ]
         },
         {
           "id": "automodulos",
@@ -1526,7 +2096,21 @@
             "Mágico: considere dano mágico, MATQ e conjuração conforme a habilidade.",
             "Para sustain, avalie HP/SP e redução de custo; não encante por sorte sem verificar a descrição."
           ],
-          "note": "A aplicação do módulo escolhido é indicada como segura e preserva refino/cartas; o sorteio da caixa é aleatório. Os encantos aplicados não são resetáveis pelo sistema comum."
+          "note": "A aplicação do módulo escolhido é indicada como segura e preserva refino/cartas; o sorteio da caixa é aleatório. Os encantos aplicados não são resetáveis pelo sistema comum.",
+          "visuals": [
+            {
+              "kind": "item",
+              "name": "Caixa de Automódulos",
+              "id": 100160,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/100160"
+            },
+            {
+              "kind": "item",
+              "name": "Vale Varmida",
+              "id": 1000103,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000103"
+            }
+          ]
         },
         {
           "id": "refino",
@@ -1541,7 +2125,21 @@
             "Colete, Motor e Perna A/B da família correspondente.",
             "Acessórios não constam nas listas de compatibilidade."
           ],
-          "note": "Confirme valores no NPC; para converter a peça Ilusión ainda será preciso obter +9."
+          "note": "Confirme valores no NPC; para converter a peça Ilusión ainda será preciso obter +9.",
+          "visuals": [
+            {
+              "kind": "item",
+              "name": "Refinador de Ilusión",
+              "id": 100251,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/100251"
+            },
+            {
+              "kind": "item",
+              "name": "Refinador de Automatron",
+              "id": 100252,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/100252"
+            }
+          ]
         },
         {
           "id": "pecado",
@@ -1569,7 +2167,15 @@
             "Não misture peças comuns e de Apoio esperando o mesmo combo.",
             "Não use os Vales ou zeny do conjunto comum sem verificar se o benefício do evento cobre a peça desejada."
           ],
-          "note": "O guia oficial do Booster atual indica período até 04/01/2027; confira a disponibilidade no jogo. Não foi confirmado o custo exato no menu do evento."
+          "note": "O guia oficial do Booster atual indica período até 04/01/2027; confira a disponibilidade no jogo. Não foi confirmado o custo exato no menu do evento.",
+          "visuals": [
+            {
+              "kind": "item",
+              "name": "[Apoio] Refinador de Automatron",
+              "id": 101455,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/101455"
+            }
+          ]
         }
       ],
       "sources": [
@@ -1696,6 +2302,1977 @@
         {
           "name": "Evento de Evolução — guia oficial de dezembro",
           "url": "https://ro.gnjoyamericas.com/pt/news/notice/463"
+        }
+      ]
+    },
+    {
+      "id": "16-1",
+      "title": "16.1 · Banquete Real",
+      "minLevel": 100,
+      "equipmentLevel": 100,
+      "requirement": "Nível 100 e ter visitado o Novo Mundo. Comece pelo Andarilho Real em Prontera.",
+      "campaignNote": "A campanha libera Terra Gloria (16.2). Faça Ritual de Coroação em Extras para liberar o Salão de Ymir e Prontera destruída.",
+      "equipmentNote": "Marcas de Honra são obtidas na campanha e nas atividades do palácio. O conjunto Nobre tem versões por classe e tipo de dano.",
+      "sideNote": "As famílias, cozinha e Ritual de Coroação são complementares. Algumas diárias exigem nível 140 e a Fortaleza exige 145; confirme os desbloqueios no jogo.",
+      "completeNote": "Campanha marcada como concluída. Verifique Terra Gloria e faça o Ritual de Coroação nas extras.",
+      "equipmentRequirement": "Apresente-se no palácio e obtenha Marcas de Honra; confirme a disponibilidade do mascate.",
+      "equipmentLabel": "Equipamentos Nobres",
+      "main": [
+        {
+          "id": "convite",
+          "title": "O convite real",
+          "summary": "Visite o Novo Mundo antes de iniciar; receba seu aposento.",
+          "steps": [
+            {
+              "id": "novo-mundo",
+              "title": "Pré-requisito: Novo Mundo",
+              "text": "Se já visitou o Novo Mundo, pode marcar este passo. Caso contrário, complete o acesso ao Acampamento da Expedição antes de voltar a Prontera.",
+              "navi": []
+            },
+            {
+              "id": "andarilho",
+              "title": "Andarilho Real",
+              "text": "Converse até receber o convite do banquete; aceite o transporte para o palácio se preferir.",
+              "navi": [
+                "prontera 121/72"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Convite pro Banquete",
+                  "id": 6933,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6933"
+                }
+              ]
+            },
+            {
+              "id": "camareiro",
+              "title": "Entrar no palácio",
+              "text": "Encontre o Camareiro e siga a orientação de Belle para os aposentos.",
+              "navi": [
+                "prt_cas 217/150"
+              ]
+            },
+            {
+              "id": "belle",
+              "title": "Camareiro Belle",
+              "text": "Entre no seu quarto e converse com Belle para iniciar a apresentação às sete famílias.",
+              "navi": [
+                "prt_cas_q 26/30"
+              ]
+            }
+          ],
+          "unlock": "Aposentos reais e missões das famílias"
+        },
+        {
+          "id": "familias",
+          "title": "Visitar as sete famílias",
+          "summary": "Faça as apresentações; as tarefas extras são opcionais para a campanha.",
+          "steps": [
+            {
+              "id": "heine",
+              "title": "Heine",
+              "text": "Entre nos aposentos, aproxime-se e aguarde a cena. Fale com Kronecker G. Heine.",
+              "navi": [
+                "prt_cas_q 19/85"
+              ]
+            },
+            {
+              "id": "nerius",
+              "title": "Nerius",
+              "text": "Assista à cena no corredor e procure Spica Nerius nos aposentos.",
+              "navi": [
+                "prt_cas_q 142/38",
+                "prt_cas_q 20/139"
+              ]
+            },
+            {
+              "id": "walther",
+              "title": "Walther",
+              "text": "Converse com Ian Walther e Isenhonor Walther no quarto da família.",
+              "navi": [
+                "prt_cas_q 20/184",
+                "prt_cas_q 14/184"
+              ]
+            },
+            {
+              "id": "wigner",
+              "title": "Wigner",
+              "text": "Atravesse o corredor indicado e entre no quarto dos Wigner. Converse com Levuiere e Jurgen.",
+              "navi": [
+                "prt_cas_q 135/119",
+                "prt_cas_q 82/21",
+                "prt_cas_q 80/23"
+              ]
+            },
+            {
+              "id": "richard",
+              "title": "Richard",
+              "text": "Fale com o Mordomo e depois com Po Richard. A tarefa Os Richard é opcional.",
+              "navi": [
+                "prt_cas_q 80/80",
+                "prt_cas_q 93/74"
+              ]
+            },
+            {
+              "id": "gaebolg",
+              "title": "Gaebolg",
+              "text": "Após a abordagem dos guardas, fale com a Rainha Catherine D. Gaebolg e pergunte sobre a família.",
+              "navi": [
+                "prt_cas_q 93/129"
+              ]
+            },
+            {
+              "id": "lugenburg",
+              "title": "Lugenburg",
+              "text": "Converse com Maximilian e Wolf.",
+              "navi": [
+                "prt_cas_q 90/186",
+                "prt_cas_q 96/186"
+              ]
+            },
+            {
+              "id": "retorno",
+              "title": "Voltar para Belle",
+              "text": "Confirme a apresentação a todas as famílias e receba a recompensa.",
+              "navi": [
+                "prt_cas_q 26/30"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Marca de Honra",
+                  "id": 6919,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+                }
+              ]
+            }
+          ],
+          "rewards": "10 Marcas de Honra"
+        },
+        {
+          "id": "banquete",
+          "title": "O banquete e o incidente",
+          "summary": "Investigue o que aconteceu no salão.",
+          "steps": [
+            {
+              "id": "salao",
+              "title": "Ouvir a conversa suspeita",
+              "text": "Passe diante do quarto de Nihil no corredor; aguarde a cena.",
+              "navi": [
+                "prt_cas 174/163"
+              ]
+            },
+            {
+              "id": "spica",
+              "title": "Spica Nerius",
+              "text": "Converse com Spica no salão do banquete.",
+              "navi": [
+                "prt_cas 106/240"
+              ]
+            },
+            {
+              "id": "nihil",
+              "title": "Conversar com Nihil",
+              "text": "Aproxime-se do quarto de Nihil; ouça a nova conversa antes de entrar.",
+              "navi": [
+                "prt_cas 27/38"
+              ]
+            },
+            {
+              "id": "belle",
+              "title": "Retornar a Belle",
+              "text": "Fale com Belle; aguarde Mago Nillem e aceite ser transportado ao Memorial Real.",
+              "navi": [
+                "prt_cas_q 26/30",
+                "prt_cas_q 28/28"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ymir-historia",
+          "title": "Ataque ao Salão de Ymir",
+          "summary": "Instância de história; não confundir com a diária Salão de Ymir.",
+          "steps": [
+            {
+              "id": "reservar",
+              "title": "Gerar a instância",
+              "text": "No Memorial das Famílias Reais, crie um grupo, fale com Mago Nillem e entre pelo teleportador.",
+              "navi": []
+            },
+            {
+              "id": "skia",
+              "title": "Skia e Poe Richard",
+              "text": "Converse com Skia e siga para Poe Richard.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Skia Nerius"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Po Richard"
+                }
+              ]
+            },
+            {
+              "id": "invasores",
+              "title": "Eliminar os invasores",
+              "text": "Aguarde o diálogo terminar e elimine os Intrusos (denominados Invasores no guia).",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Intruso",
+                  "id": 3454,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3454"
+                }
+              ]
+            },
+            {
+              "id": "kronecker",
+              "title": "Sair da instância",
+              "text": "Fale com Kronecker e retorne pela entrada.",
+              "navi": []
+            }
+          ]
+        },
+        {
+          "id": "investigacao",
+          "title": "A investigação e a biblioteca",
+          "summary": "Descubra o que ocorreu e libere a continuação.",
+          "steps": [
+            {
+              "id": "memorial",
+              "title": "Ian e Nillem",
+              "text": "Converse com Ian Walther e Mago Nillem no Memorial Real.",
+              "navi": []
+            },
+            {
+              "id": "lindt",
+              "title": "Bibliotecário Lindt",
+              "text": "Fale com Lindt e depois novamente com Nillem.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Bibliotecário Lindt"
+                }
+              ]
+            },
+            {
+              "id": "cavaleiro",
+              "title": "Cavaleiro Real",
+              "text": "Procure o Cavaleiro Real na biblioteca.",
+              "navi": [
+                "prt_lib 57/61"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Cavaleiro Real"
+                }
+              ]
+            },
+            {
+              "id": "terketh",
+              "title": "Terketh na prisão",
+              "text": "Fale com Observador Terketh para sair da Carceragem.",
+              "navi": [
+                "prt_pri00 58/128"
+              ]
+            },
+            {
+              "id": "belle",
+              "title": "Relatar a Belle",
+              "text": "De volta ao aposento pessoal, diga a Belle que visitará os Nerius.",
+              "navi": [
+                "prt_cas_q 26/30"
+              ]
+            },
+            {
+              "id": "spica",
+              "title": "Spica Nerius",
+              "text": "Converse com Spica no quarto dos Nerius.",
+              "navi": [
+                "prt_cas_q 18/135"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Spica Nerius",
+                  "id": 6117,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6117/spica-nerius"
+                }
+              ]
+            },
+            {
+              "id": "kronecker",
+              "title": "Entrega final",
+              "text": "Volte para Kronecker e conclua os diálogos. Verifique no jogo o desbloqueio de Terra Gloria e do Ritual de Coroação.",
+              "navi": [
+                "prt_cas_q 19/85"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Marca de Honra",
+                  "id": 6919,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+                }
+              ]
+            }
+          ],
+          "rewards": "20 Marcas de Honra",
+          "unlock": "16.2 Terra Gloria, Ritual de Coroação e atividades relacionadas"
+        }
+      ],
+      "side": [
+        {
+          "id": "ritual",
+          "title": "Ritual de Coroação",
+          "summary": "A missão abre a Prontera destruída e a instância repetível do Salão de Ymir.",
+          "steps": [
+            {
+              "id": "belle",
+              "title": "Chamar Mago Nillem",
+              "text": "Volte a Belle, peça a presença de Nillem e fale com ele no Memorial Real.",
+              "navi": [
+                "prt_cas_q 26/30"
+              ]
+            },
+            {
+              "id": "maquina",
+              "title": "Máquina do Tempo",
+              "text": "Use a máquina temporal e converse com Nillem no passado para reservar a instância.",
+              "navi": []
+            },
+            {
+              "id": "fenrir",
+              "title": "Entrar na distorção",
+              "text": "Entre na instância solo e fale com Fenrir e Iris.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Fenrir"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Iris"
+                }
+              ]
+            },
+            {
+              "id": "mortos",
+              "title": "Primeira batalha",
+              "text": "Derrote Arqueiro Imortal, Esqueleto Imortal e Soldado Imortal conforme surgirem; volte a falar com Iris.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Arqueiro Imortal",
+                  "id": 3445,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3445"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Esqueleto Imortal",
+                  "id": 3446,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3446"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Soldado Imortal",
+                  "id": 3447,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3447"
+                }
+              ]
+            },
+            {
+              "id": "amd",
+              "title": "Amdarais Imortal",
+              "text": "Derrote Amdarais Imortal e converse com Iris.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Amdarais Imortal",
+                  "id": 3448,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3448"
+                }
+              ]
+            },
+            {
+              "id": "bijou",
+              "title": "Bijou",
+              "text": "Enfrente Bijou; após a primeira luta, acompanhe a cena com Sarah e derrote a nova forma. Aproxime-se dos aliados quando a mecânica da luta indicar.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Bijou",
+                  "id": 3450,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3450"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Sarah Irine"
+                }
+              ]
+            },
+            {
+              "id": "iris",
+              "title": "Concluir a instância",
+              "text": "Fale com Iris e Nillem após a vitória.",
+              "navi": []
+            },
+            {
+              "id": "destruida",
+              "title": "Liberar Prontera destruída",
+              "text": "Visite a Prontera destruída pela passagem da biblioteca do passado; confira o acesso ao Sussurro Sombrio.",
+              "navi": [
+                "prt_lib_q 9/28"
+              ]
+            },
+            {
+              "id": "presente",
+              "title": "Voltar ao presente",
+              "text": "Peça o retorno a Nillem, reporte a ele no Memorial Real e depois a Kronecker.",
+              "navi": [
+                "prt_cas_q 19/85"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Marca de Honra",
+                  "id": 6919,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+                }
+              ]
+            },
+            {
+              "id": "friedrich",
+              "title": "Friedrich S. Heine",
+              "text": "Converse com Nillem e depois com Friedrich para liberar a versão repetível do Salão de Ymir.",
+              "navi": [
+                "prt_cas_q 21/83"
+              ]
+            },
+            {
+              "id": "spica",
+              "title": "Spica Nerius",
+              "text": "Finalize a conversa no aposento dos Nerius.",
+              "navi": [
+                "prt_cas_q 18/135"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Spica Nerius",
+                  "id": 6117,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6117/spica-nerius"
+                }
+              ]
+            }
+          ],
+          "rewards": "30 Marcas de Honra",
+          "unlock": "Prontera destruída, Salão de Ymir e acesso a atividades do passado"
+        },
+        {
+          "id": "cozinha",
+          "title": "Emergência Culinária",
+          "summary": "A partir dos aposentos do Banquete Real; libera três diárias na cozinha.",
+          "steps": [
+            {
+              "id": "inicio",
+              "title": "Chef Real",
+              "text": "Aproxime-se do Chef Real no palácio e siga até a cozinha; fale com a Chef Mestra.",
+              "navi": [
+                "prt_cas 213/177",
+                "prt_cas 309/200"
+              ]
+            },
+            {
+              "id": "molhos",
+              "title": "Ajudar no molho",
+              "text": "Converse com o Mestre dos Molhos. Escolha o ingrediente conforme a descrição: Manteiga para suavidade, Geleia de Poring para textura, Suco de Muka para refrescar e Planta Brilhante para brilho. Volte à Chef Mestra.",
+              "navi": [
+                "prt_cas 319/211",
+                "prt_cas 309/200"
+              ]
+            },
+            {
+              "id": "grifo",
+              "title": "Servir o grifo",
+              "text": "Passe pelo ponto da cozinha, procure o Grifo Grelhado e Tamarin no salão.",
+              "navi": [
+                "prt_cas 314/199",
+                "prt_cas 358/124",
+                "prt_cas 361/142"
+              ]
+            },
+            {
+              "id": "convidados",
+              "title": "Servir convidados",
+              "text": "Converse com Du Lian e Magi Steen; depois Mark Esha e Alice. Retorne a Tamarin.",
+              "navi": [
+                "prt_cas 111/235",
+                "prt_cas 111/234",
+                "prt_cas 82/268",
+                "prt_cas 83/270",
+                "prt_cas 361/142"
+              ]
+            },
+            {
+              "id": "pratos",
+              "title": "Recolher 15 Pratos Luxuosos",
+              "text": "Na área de refeições, ataque os Pratos Luxuosos até registrar 15 no inventário.",
+              "navi": [
+                "prt_cas 370/170"
+              ],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Prato Luxuoso",
+                  "id": 3455,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3455"
+                },
+                {
+                  "kind": "item",
+                  "name": "Prato Luxuoso",
+                  "id": 6935,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6935"
+                }
+              ]
+            },
+            {
+              "id": "entrega",
+              "title": "Entregar e finalizar",
+              "text": "Fale com o Lavador de Pratos e volte à Chef Mestra.",
+              "navi": [
+                "prt_cas 302/205",
+                "prt_cas 309/200"
+              ]
+            }
+          ],
+          "rewards": "10 Marcas de Honra",
+          "unlock": "Aventuras na Cozinha"
+        },
+        {
+          "id": "sentimental",
+          "title": "Valor Sentimental — Wigner",
+          "summary": "Separe 1 Água Benta, 1 Pó de Bolor, 1 Laranja, 1 Álcool, 1 Limão, 1 Areia Fina, 3 Medalhões de Carne e 2 Rosas Eternas.",
+          "steps": [
+            {
+              "id": "katrin",
+              "title": "Katrin Wigner",
+              "text": "Fale com Katrin nos aposentos Wigner; procure a empregada no palácio para obter as três esponjas.",
+              "navi": [
+                "prt_cas_q 96/7",
+                "prt_cas 322/216"
+              ]
+            },
+            {
+              "id": "limpeza",
+              "title": "Limpar três pontos",
+              "text": "Mofo: Água Benta e Pó de Bolor. Mancha: Laranja e Álcool. Piso: Limão e Areia Fina. Reporte à empregada.",
+              "navi": [
+                "prt_cas 339/212",
+                "prt_cas 339/198",
+                "prt_cas 309/215",
+                "prt_cas 322/216"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Água Benta",
+                  "id": 523,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/523"
+                },
+                {
+                  "kind": "item",
+                  "name": "Pó de Bolor",
+                  "id": 7001,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/7001"
+                },
+                {
+                  "kind": "item",
+                  "name": "Laranja",
+                  "id": 582,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/582"
+                },
+                {
+                  "kind": "item",
+                  "name": "Álcool",
+                  "id": 970,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/970"
+                },
+                {
+                  "kind": "item",
+                  "name": "Limão",
+                  "id": 568,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/568"
+                },
+                {
+                  "kind": "item",
+                  "name": "Areia Fina",
+                  "id": 7043,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/7043"
+                }
+              ]
+            },
+            {
+              "id": "carne",
+              "title": "Encomenda de carne",
+              "text": "Pegue a entrega com o Entregador em Prontera e retorne a Jurgen com 3 Medalhões de Carne.",
+              "navi": [
+                "prontera 68/68",
+                "prt_cas_q 95/9"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Medalhão de Carne",
+                  "id": 6254,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6254"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Entregador"
+                }
+              ]
+            },
+            {
+              "id": "pedras",
+              "title": "Coletar 10 Pedras do Mar e uma rosa",
+              "text": "Caçe Medusas para obter as Pedras do Mar; entregue 10 e uma Rosa Eterna a Jurgen. O diálogo pode retirar todas as pedras do inventário.",
+              "navi": [
+                "prt_cas_q 95/9"
+              ],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Medusa",
+                  "id": 1148,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/1148"
+                },
+                {
+                  "kind": "item",
+                  "name": "Pedra do Mar",
+                  "id": 6927,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6927"
+                },
+                {
+                  "kind": "item",
+                  "name": "Rosa Eterna",
+                  "id": 748,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/748"
+                }
+              ]
+            },
+            {
+              "id": "segunda",
+              "title": "Nova encomenda",
+              "text": "Continue a conversa com Jurgen e a empregada. Reúna 15 Pedras do Mar e outra Rosa Eterna, entregue à empregada e reporte a Jurgen.",
+              "navi": [
+                "prt_cas_q 95/9",
+                "prt_cas_q 93/10"
+              ],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Medusa",
+                  "id": 1148,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/1148"
+                },
+                {
+                  "kind": "item",
+                  "name": "Pedra do Mar",
+                  "id": 6927,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6927"
+                },
+                {
+                  "kind": "item",
+                  "name": "Rosa Eterna",
+                  "id": 748,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/748"
+                }
+              ]
+            }
+          ],
+          "rewards": "14 Marcas de Honra",
+          "unlock": "Diária Os Wigner"
+        },
+        {
+          "id": "conflito",
+          "title": "Conflito Familiar — Lugenburg",
+          "summary": "Separe 12 Sedas Macias, 50 Plumas, 3 Pérolas; prepare-se para caçar 33 Majoruros.",
+          "steps": [
+            {
+              "id": "wolf",
+              "title": "Wolf Lugenburg",
+              "text": "Fale com Wolf, procure Isaac Wigner e volte ao Wolf com o Baú de Negócios. Informe 1618.",
+              "navi": [
+                "prt_cas_q 96/186",
+                "prt_cas_q 94/7"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Baú de Negócios",
+                  "id": 6930,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6930"
+                }
+              ]
+            },
+            {
+              "id": "criancas",
+              "title": "As crianças",
+              "text": "Aceite os favores: caçar 33 Majoruros, coletar 12 Sedas Macias e buscar o livro sobre Rune-Midgard.",
+              "navi": [
+                "prontera 270/69"
+              ],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Majoruros",
+                  "id": 1310,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/1310"
+                },
+                {
+                  "kind": "item",
+                  "name": "Seda Macia",
+                  "id": 7166,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/7166"
+                },
+                {
+                  "kind": "item",
+                  "name": "A História de Rune-Midgard",
+                  "id": 6926,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6926"
+                }
+              ]
+            },
+            {
+              "id": "livro",
+              "title": "Bibliotecária Séria",
+              "text": "Responda ao questionário: derrota de Morroc; sete famílias; Gaebolg e Walther; Gaebolg na questão da maldição.",
+              "navi": [
+                "prt_cas 343/67"
+              ]
+            },
+            {
+              "id": "documento",
+              "title": "Investigar o documento",
+              "text": "Fale com as crianças, Wolf, Isaac e Wolf novamente. Receba o passaporte para Prontera, mas guarde-o até visitar Helmut.",
+              "navi": [
+                "prontera 270/69",
+                "prt_cas_q 96/186",
+                "prt_cas_q 94/7"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Documento Secreto",
+                  "id": 6931,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6931"
+                },
+                {
+                  "kind": "item",
+                  "name": "Passaporte para Prontera",
+                  "id": 22847,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/22847"
+                }
+              ]
+            },
+            {
+              "id": "helmut",
+              "title": "Helmut Lugenburg",
+              "text": "Converse com Helmut na fronteira de Schwartz; só depois retorne a Prontera.",
+              "navi": [
+                "yuno_fild01 242/175"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Helmut Lugenburg"
+                }
+              ]
+            },
+            {
+              "id": "maxi",
+              "title": "Entregar a Maximilian",
+              "text": "Fale com Maximilian, com as crianças e volte a Maximilian para receber 10 Marcas de Honra.",
+              "navi": [
+                "prt_cas_q 90/186",
+                "prontera 267/69"
+              ]
+            },
+            {
+              "id": "agnes",
+              "title": "Agnes Lugenburg",
+              "text": "Entregue 3 Pérolas e 50 Plumas para receber outras 4 Marcas de Honra.",
+              "navi": [
+                "prt_cas_q 96/184"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Pérola",
+                  "id": 722,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/722"
+                },
+                {
+                  "kind": "item",
+                  "name": "Pluma",
+                  "id": 949,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/949"
+                }
+              ]
+            }
+          ],
+          "rewards": "14 Marcas de Honra",
+          "unlock": "Diária Os Lugenburg"
+        },
+        {
+          "id": "gaebolg",
+          "title": "As Famílias Reais — Gaebolg",
+          "summary": "Investigação no salão do banquete.",
+          "steps": [
+            {
+              "id": "jared",
+              "title": "Jared Gaebolg",
+              "text": "Converse com Jared no aposento e procure Scarlet Jaha no palácio.",
+              "navi": [
+                "prt_cas_q 85/127",
+                "prt_cas 73/244"
+              ]
+            },
+            {
+              "id": "lidion",
+              "title": "Lidion",
+              "text": "Fale com Lidion perto de Scarlet e retorne a ela.",
+              "navi": [
+                "prt_cas 82/240",
+                "prt_cas 73/244"
+              ]
+            },
+            {
+              "id": "pontos",
+              "title": "Sete pontos do salão",
+              "text": "Passe por todos os pontos de investigação indicados.",
+              "navi": [
+                "prt_cas 77/258",
+                "prt_cas 87/235",
+                "prt_cas 109/240",
+                "prt_cas 108/221",
+                "prt_cas 90/221",
+                "prt_cas 78/220",
+                "prt_cas 90/229"
+              ]
+            },
+            {
+              "id": "entrega",
+              "title": "Scarlet Jaha",
+              "text": "Finalize o diálogo de investigação.",
+              "navi": [
+                "prt_cas 73/244"
+              ]
+            }
+          ],
+          "rewards": "10 Marcas de Honra"
+        },
+        {
+          "id": "walther",
+          "title": "As Famílias Reais — Walther",
+          "summary": "Tenha 1 Salada Verde e 3 Pães de Carne Picante.",
+          "steps": [
+            {
+              "id": "isenhonor",
+              "title": "Isenhonor Walther",
+              "text": "Aceite a tarefa no aposento.",
+              "navi": [
+                "prt_cas_q 14/184"
+              ]
+            },
+            {
+              "id": "alberta",
+              "title": "Investigar Alberta",
+              "text": "Converse com o Mordomo e o Cavaleiro.",
+              "navi": [
+                "alberta 48/30",
+                "alberta 187/147"
+              ]
+            },
+            {
+              "id": "pe-grande",
+              "title": "Pé Grande",
+              "text": "Na prisão, entregue 1 Salada Verde e 3 Pães de Carne Picante.",
+              "navi": [
+                "prt_pri00 55/119"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Pé Grande",
+                  "id": 6471,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6471/pe-grande"
+                },
+                {
+                  "kind": "item",
+                  "name": "Salada Verde",
+                  "id": 12065,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/12065"
+                },
+                {
+                  "kind": "item",
+                  "name": "Pão de Carne Picante",
+                  "id": 12055,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/12055"
+                }
+              ]
+            },
+            {
+              "id": "k",
+              "title": "K",
+              "text": "Procure K em Veins para receber a carta.",
+              "navi": [
+                "veins 156/160"
+              ]
+            },
+            {
+              "id": "entrega",
+              "title": "Isenhonor Walther",
+              "text": "Volte ao aposento para entregar a carta.",
+              "navi": [
+                "prt_cas_q 14/184"
+              ]
+            }
+          ],
+          "rewards": "10 Marcas de Honra"
+        },
+        {
+          "id": "prisao",
+          "title": "Patrulha Prisional",
+          "summary": "Visite os setores da prisão; desbloqueia tarefas de prisioneiros.",
+          "steps": [
+            {
+              "id": "ellond",
+              "title": "Guarda Ellond",
+              "text": "Aceite a patrulha na entrada da prisão.",
+              "navi": [
+                "prt_pri00 51/117"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Ellond Lawrence",
+                  "id": 6469,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6469/ellond-lawrence"
+                }
+              ]
+            },
+            {
+              "id": "ab",
+              "title": "Setores A e B",
+              "text": "Converse com os prisioneiros nos pontos listados.",
+              "navi": [
+                "prt_prison 243/259",
+                "prt_prison 268/188"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Prisioneiro 243AD265",
+                  "id": 6477,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6477/prisioneiro-243ad265"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Prisioneiro 267BD184",
+                  "id": 6483,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6483/prisioneiro-267bd184"
+                }
+              ]
+            },
+            {
+              "id": "cd",
+              "title": "Setores C e D",
+              "text": "Continue a ronda.",
+              "navi": [
+                "prt_prison 260/153",
+                "prt_prison 236/16"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Prisioneiro 265CM154",
+                  "id": 6484,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6484/prisioneiro-265cm154"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Prisioneiro 243DV17",
+                  "id": 6515,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6515/prisioneiro-243dv17"
+                }
+              ]
+            },
+            {
+              "id": "ef",
+              "title": "Setores E e F",
+              "text": "Continue a ronda.",
+              "navi": [
+                "prt_prison 101/71",
+                "prt_prison 111/187"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Prisioneiro 95EB72",
+                  "id": 6516,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6516/prisioneiro-95eb72"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Prisioneiro 117FM188",
+                  "id": 6517,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6517/prisioneiro-117fm188"
+                }
+              ]
+            },
+            {
+              "id": "gh",
+              "title": "Setores G e H",
+              "text": "Visite os últimos dois pontos da lista.",
+              "navi": [
+                "prt_prison 98/215",
+                "prt_prison 54/118"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Prisioneiro 103GD214",
+                  "id": 6518,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6518/prisioneiro-103gd214"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Prisioneiro 55HK115",
+                  "id": 6519,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6519/prisioneiro-55hk115"
+                }
+              ]
+            },
+            {
+              "id": "entrega",
+              "title": "Voltar a Ellond",
+              "text": "Reporte a patrulha e confirme as tarefas liberadas.",
+              "navi": [
+                "prt_pri00 51/117"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Ellond Lawrence",
+                  "id": 6469,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6469/ellond-lawrence"
+                }
+              ]
+            }
+          ],
+          "rewards": "2 Marcas de Honra",
+          "unlock": "Diárias da prisão",
+          "minLevel": 140
+        }
+      ],
+      "daily": [
+        {
+          "id": "ymir",
+          "title": "Salão de Ymir",
+          "npc": "Friedrich S. Heine",
+          "requirement": "Ritual de Coroação concluído",
+          "text": "Aceite a missão de Friedrich, volte ao quarto pessoal, invoque Nillem e viaje ao passado. Reserve a instância solo (1 hora), siga as batalhas do Ritual e entregue a Friedrich após a vitória.",
+          "reward": "10 Marcas de Honra por ciclo",
+          "navi": [
+            "prt_cas_q 21/83",
+            "prt_cas_q 26/30",
+            "prt_cas_q 28/28"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Arqueiro Imortal",
+              "id": 3445,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3445"
+            },
+            {
+              "kind": "mob",
+              "name": "Esqueleto Imortal",
+              "id": 3446,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3446"
+            },
+            {
+              "kind": "mob",
+              "name": "Soldado Imortal",
+              "id": 3447,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3447"
+            },
+            {
+              "kind": "mob",
+              "name": "Amdarais Imortal",
+              "id": 3448,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3448"
+            },
+            {
+              "kind": "mob",
+              "name": "Bijou",
+              "id": 3450,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3450"
+            },
+            {
+              "kind": "item",
+              "name": "Marca de Honra",
+              "id": 6919,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+            }
+          ]
+        },
+        {
+          "id": "molhos",
+          "title": "Emergência: Molhos",
+          "npc": "Mestre dos Molhos",
+          "requirement": "Emergência Culinária",
+          "text": "Leia a indicação e escolha o ingrediente correspondente: Manteiga (suave), Geleia de Poring (textura), Suco de Muka (refrescante), Planta Brilhante (brilho). Retorne ao Mestre dos Molhos.",
+          "reward": "4 Marcas de Honra",
+          "navi": [
+            "prt_cas 319/211"
+          ]
+        },
+        {
+          "id": "grifo",
+          "title": "Emergência: Grifo Grelhado",
+          "npc": "Chef Mestra",
+          "requirement": "Emergência Culinária",
+          "text": "Fale com a Chef Mestra, caminhe nas proximidades de 314/199 para preparar o prato e depois procure Grifo Grelhado.",
+          "reward": "4 Marcas de Honra",
+          "navi": [
+            "prt_cas 309/200",
+            "prt_cas 314/199",
+            "prt_cas 358/124"
+          ]
+        },
+        {
+          "id": "pratos",
+          "title": "Emergência: Louça Suja",
+          "npc": "Lavador de Louças",
+          "requirement": "Emergência Culinária",
+          "text": "Inicie com o Lavador, elimine os Pratos Luxuosos na sala de jantar até obter 15 itens e volte ao Lavador.",
+          "reward": "4 Marcas de Honra",
+          "navi": [
+            "prt_cas 302/205",
+            "prt_cas 370/170"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Prato Luxuoso",
+              "id": 3455,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3455"
+            },
+            {
+              "kind": "item",
+              "name": "Prato Luxuoso",
+              "id": 6935,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/6935"
+            }
+          ]
+        },
+        {
+          "id": "wigner",
+          "title": "Os Wigner",
+          "npc": "Jurgen Wigner",
+          "requirement": "Valor Sentimental",
+          "text": "Entregue 15 Pedras do Mar obtidas de Medusas e 1 Rosa Eterna conforme o diálogo. Confira se a entrega é à empregada.",
+          "reward": "4 Marcas de Honra",
+          "navi": [
+            "prt_cas_q 95/9",
+            "prt_cas 322/216"
+          ],
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Medusa",
+              "id": 1148,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/1148"
+            },
+            {
+              "kind": "item",
+              "name": "Pedra do Mar",
+              "id": 6927,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/6927"
+            },
+            {
+              "kind": "item",
+              "name": "Rosa Eterna",
+              "id": 748,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/748"
+            }
+          ]
+        },
+        {
+          "id": "lugenburg",
+          "title": "Os Lugenburg",
+          "npc": "Agnes Lugenburg",
+          "requirement": "Conflito Familiar",
+          "text": "A receita do vestido varia. Leia o pedido de Agnes antes de procurar os materiais; entregue a solicitação do ciclo.",
+          "reward": "4 Marcas de Honra",
+          "navi": [
+            "prt_cas_q 96/184"
+          ]
+        },
+        {
+          "id": "richard",
+          "title": "Os Richard",
+          "npc": "Mordomo",
+          "requirement": "Apresentação à família Richard",
+          "text": "Escolha a raça indicada pelo diálogo e elimine 50 monstros dessa raça de nível 140 ou superior. Retorne ao Mordomo.",
+          "reward": "4 Marcas de Honra",
+          "navi": [
+            "prt_cas_q 80/80"
+          ],
+          "minLevel": 140
+        },
+        {
+          "id": "prisao-a",
+          "title": "Prisão A — velho amigo",
+          "npc": "Prisioneiro 243AD265",
+          "requirement": "Patrulha Prisional",
+          "text": "Procure a Forma Escura que aparece em um dos cinco pontos de referência; retorne ao prisioneiro.",
+          "reward": "4 Marcas de Honra",
+          "navi": [
+            "prt_prison 243/259",
+            "prt_prison 167/81",
+            "prt_prison 203/213",
+            "prt_prison 161/224",
+            "prt_prison 153/173",
+            "prt_prison 205/138"
+          ],
+          "minLevel": 140,
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Prisioneiro 243AD265",
+              "id": 6477,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6477/prisioneiro-243ad265"
+            }
+          ]
+        },
+        {
+          "id": "prisao-b",
+          "title": "Prisão B — olhos",
+          "npc": "Prisioneiro 267BD184",
+          "requirement": "Patrulha Prisional",
+          "text": "Reúna 20 Olhos de Sangue dos Observadores e entregue.",
+          "reward": "4 Marcas de Honra",
+          "navi": [
+            "prt_prison 268/188"
+          ],
+          "minLevel": 140,
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Prisioneiro 267BD184",
+              "id": 6483,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6483/prisioneiro-267bd184"
+            },
+            {
+              "kind": "mob",
+              "name": "Observador",
+              "id": 3444,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3444"
+            },
+            {
+              "kind": "item",
+              "name": "Olho de Sangue",
+              "id": 6924,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/6924"
+            }
+          ]
+        },
+        {
+          "id": "prisao-c",
+          "title": "Prisão C — lixo",
+          "npc": "Prisioneiro 265CM154",
+          "requirement": "Patrulha Prisional",
+          "text": "Limpe as pilhas de lixo até o diálogo registrar o objetivo; retorne à prisioneira.",
+          "reward": "4 Marcas de Honra",
+          "navi": [
+            "prt_prison 260/153"
+          ],
+          "minLevel": 140,
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Prisioneiro 265CM154",
+              "id": 6484,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6484/prisioneiro-265cm154"
+            }
+          ]
+        },
+        {
+          "id": "prisao-e",
+          "title": "Prisão E — chama",
+          "npc": "Prisioneiro 95EB72",
+          "requirement": "Patrulha Prisional",
+          "text": "Colete 1 Luz Flamejante nas tochas espalhadas pela prisão e entregue ao prisioneiro.",
+          "reward": "4 Marcas de Honra",
+          "navi": [
+            "prt_prison 101/71"
+          ],
+          "minLevel": 140,
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Prisioneiro 95EB72",
+              "id": 6516,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6516/prisioneiro-95eb72"
+            },
+            {
+              "kind": "item",
+              "name": "Luz Flamejante",
+              "id": 6923,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/6923"
+            }
+          ]
+        },
+        {
+          "id": "prisao-f",
+          "title": "Prisão F — desumidificador",
+          "npc": "Prisioneiro 117FM188",
+          "requirement": "Patrulha Prisional",
+          "text": "Obtenha 20 Desumidificadores de Lobos de Gelo e entregue.",
+          "reward": "4 Marcas de Honra",
+          "navi": [
+            "prt_prison 111/187"
+          ],
+          "minLevel": 140,
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Prisioneiro 117FM188",
+              "id": 6517,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6517/prisioneiro-117fm188"
+            },
+            {
+              "kind": "mob",
+              "name": "Lobo de Gelo",
+              "id": 3442,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3442"
+            },
+            {
+              "kind": "item",
+              "name": "Desumidificador",
+              "id": 6921,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/6921"
+            }
+          ]
+        },
+        {
+          "id": "prisao-g",
+          "title": "Prisão G — flor",
+          "npc": "Prisioneiro 103GD214",
+          "requirement": "Patrulha Prisional",
+          "text": "Entregue uma flor. Flor das Ilusões: 100% de chance; outras flores podem falhar e ser consumidas. Confirme o resultado com o NPC.",
+          "reward": "4 Marcas de Honra",
+          "navi": [
+            "prt_prison 98/215"
+          ],
+          "minLevel": 140,
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Prisioneiro 103GD214",
+              "id": 6518,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6518/prisioneiro-103gd214"
+            },
+            {
+              "kind": "item",
+              "name": "Flor das Ilusões",
+              "id": 710,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/710"
+            }
+          ]
+        },
+        {
+          "id": "prisao-h",
+          "title": "Prisão H — lixas",
+          "npc": "Prisioneiro 55HK115",
+          "requirement": "Patrulha Prisional",
+          "text": "Obtenha 20 Lixas dos Tappys e entregue.",
+          "reward": "4 Marcas de Honra",
+          "navi": [
+            "prt_prison 54/118"
+          ],
+          "minLevel": 140,
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Prisioneiro 55HK115",
+              "id": 6519,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6519/prisioneiro-55hk115"
+            },
+            {
+              "kind": "mob",
+              "name": "Tappy",
+              "id": 3443,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3443"
+            },
+            {
+              "kind": "item",
+              "name": "Lixa",
+              "id": 6922,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/6922"
+            }
+          ]
+        },
+        {
+          "id": "vidas",
+          "title": "Salvando Vidas — invasão de Prontera",
+          "npc": "Guarda Spiegel",
+          "requirement": "Ritual de Coroação concluído",
+          "text": "Uma das quatro rotas por ciclo, conforme o pedido. Ingrato: cidadão 221/193, estilista 76/98, refinaria 177/185 e cidadão. Soldado: 141/304, cavalaria 67/336 e estilista 79/103. Amante: Eryus 39/260, igreja 231/309, moça 109/164 e igreja; siga o pedido de remédio. Garota: 275/242, igreja 230/316 e cavalaria 55/346. Todos em prt_q. Volte ao guarda.",
+          "reward": "4 Marcas de Honra",
+          "navi": [
+            "prt_q 153/323"
+          ],
+          "minLevel": 140,
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Guarda Spiegel",
+              "id": 6521,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6521/guarda"
+            }
+          ]
+        },
+        {
+          "id": "fortaleza",
+          "title": "Invasão da Fortaleza Voadora",
+          "npc": "Cientista Doyeon",
+          "requirement": "Salão de Ymir concluído; nível 145",
+          "text": "Reserve com Doyeon em Prontera destruída. Entre e enfrente Jack Wolf até ele recuar; elimine os zumbis e suba os andares. Guardiões da Chave podem liberar salas secretas opcionais. No topo, derrote Jack Wolf; afaste-se dos círculos roxos que indicam o golpe fatal. Saia pelo Portal de Fuga. Para retorno antecipado, confira o Ticket de Acesso com Doyeon no Espaço Dimensional.",
+          "reward": "Possíveis drops: armas Sobrenaturais, Lindy Hop, Jovem Girassol e Juliette de Rachel. Ciclo de 3 dias.",
+          "navi": [
+            "prt_q 249/79",
+            "dali02 121/63"
+          ],
+          "minLevel": 145,
+          "visuals": [
+            {
+              "kind": "mob",
+              "name": "Jack Wolf",
+              "id": 3473,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3473"
+            },
+            {
+              "kind": "mob",
+              "name": "Zumbi Imortal",
+              "id": 3476,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3476"
+            },
+            {
+              "kind": "mob",
+              "name": "Guardião da Chave",
+              "id": 3478,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3478"
+            },
+            {
+              "kind": "mob",
+              "name": "Cavaleiro Imortal",
+              "id": 3474,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3474"
+            },
+            {
+              "kind": "mob",
+              "name": "Xamã Imortal",
+              "id": 3475,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3475"
+            },
+            {
+              "kind": "item",
+              "name": "Chave da Fortaleza",
+              "id": 6960,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/6960"
+            },
+            {
+              "kind": "item",
+              "name": "Acesso à Fortaleza",
+              "id": 14505,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/14505"
+            }
+          ]
+        }
+      ],
+      "equipment": [
+        {
+          "id": "nobres",
+          "title": "Equipamentos Nobres",
+          "cost": "10 Marcas de Honra por peça",
+          "text": "O Nobre Mascate troca equipamentos para nível 100. Armaduras específicas da classe são listadas no cartão seguinte; para capa, botas e anéis, escolha o tipo físico ou mágico.",
+          "navi": [
+            "prt_cas 165/260"
+          ],
+          "items": [
+            "Armadura Nobre específica de classe (ver próximo cartão)",
+            "Nobre Capa Física / Mágica",
+            "Nobre Bota Física / Mágica",
+            "Nobre Anel Físico / Mágico"
+          ],
+          "note": "Confirme o nome e o encaixe da peça antes da troca; há ticket de refino +9 específico dos Nobres.",
+          "visuals": [
+            {
+              "kind": "item",
+              "name": "Marca de Honra",
+              "id": 6919,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Capa Física",
+              "id": 480012,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/480012"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Capa Mágica",
+              "id": 480014,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/480014"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Bota Física",
+              "id": 470016,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/470016"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Bota Mágica",
+              "id": 470017,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/470017"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Anel Físico",
+              "id": 490014,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/490014"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Anel Mágico",
+              "id": 490015,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/490015"
+            }
+          ]
+        },
+        {
+          "id": "armaduras-nobres",
+          "title": "Armaduras Nobres por habilidade/classe",
+          "cost": "10 Marcas de Honra por armadura",
+          "text": "O mascate limita a compra à classe do personagem. Consulte a ficha do traje apropriado à habilidade utilizada (ex.: Loki ou Crítico no Sicário, Escarlate/Gélido no Arcano); confira as pré-condições na ficha antes de trocar.",
+          "navi": [
+            "prt_cas 165/260"
+          ],
+          "visuals": [
+            {
+              "kind": "item",
+              "name": "Nobre Traje Draconiano",
+              "id": 450018,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450018"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Flamejante",
+              "id": 450019,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450019"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Perfurante",
+              "id": 450020,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450020"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Exorcista",
+              "id": 450021,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450021"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Escarlate",
+              "id": 450040,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450040"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Gélido",
+              "id": 450041,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450041"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Psíquico",
+              "id": 450042,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450042"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Diamante",
+              "id": 450043,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450043"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Preciso",
+              "id": 450022,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450022"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Certeiro",
+              "id": 450023,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450023"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Temporal",
+              "id": 450024,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450024"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Musical",
+              "id": 450025,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450025"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Furacão",
+              "id": 450028,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450028"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Mecânico",
+              "id": 450029,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450029"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Prótons",
+              "id": 450030,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450030"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Tornado",
+              "id": 450031,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450031"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Loki",
+              "id": 450032,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450032"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Crítico",
+              "id": 450033,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450033"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Fatal",
+              "id": 450034,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450034"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Meteórico",
+              "id": 450035,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450035"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Adoramus",
+              "id": 450026,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450026"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Lumen",
+              "id": 450027,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450027"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Corporal",
+              "id": 450050,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450050"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Lutador",
+              "id": 450051,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450051"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Solar",
+              "id": 450044,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450044"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Lunar",
+              "id": 450045,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450045"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Eswhoo",
+              "id": 450048,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450048"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Sombrio",
+              "id": 450049,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450049"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Ninpou",
+              "id": 450046,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450046"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Togatana",
+              "id": 450047,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450047"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Expurgante",
+              "id": 450038,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450038"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Labareda",
+              "id": 450039,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450039"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Físico",
+              "id": 450121,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450121"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Mágico",
+              "id": 450122,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450122"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Animal",
+              "id": 450036,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450036"
+            },
+            {
+              "kind": "item",
+              "name": "Nobre Traje Florestal",
+              "id": 450037,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450037"
+            }
+          ]
+        },
+        {
+          "id": "refino",
+          "title": "Refino seguro dos Nobres",
+          "cost": "Ticket de refino específico",
+          "text": "O anúncio oficial confirma ticket que leva a peça Nobre compatível a +9. Confira preço e estado exigido no menu antes de comprar.",
+          "navi": [
+            "prt_cas 165/260"
+          ],
+          "items": [
+            "Ticket Nobre de Refino"
+          ],
+          "note": "Não confundir com refinadores Ilusión, Automatron ou equipamentos de Apoio.",
+          "visuals": [
+            {
+              "kind": "item",
+              "name": "Marca de Honra",
+              "id": 6919,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+            },
+            {
+              "kind": "item",
+              "name": "Ticket Nobre de Refino",
+              "id": 100128,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/100128"
+            }
+          ]
+        },
+        {
+          "id": "reais",
+          "title": "Equipamentos reais e encantamentos",
+          "cost": "Trocas e encantos no NPC do palácio",
+          "text": "O comerciante da família de equipamentos originais de Banquete Real fica próximo ao mascate. Confira o custo de cada peça no menu. A armadura pode receber encantamento aleatório.",
+          "navi": [
+            "prt_cas 165/255"
+          ],
+          "items": [
+            "Escudo da Realeza",
+            "Vestimenta Arrogante",
+            "Vestimenta Exuberante",
+            "Consumíveis e visuais"
+          ],
+          "note": "A remoção de encantos da armadura é segura segundo a nota oficial; acessórios podem ser destruídos. Confira as condições no menu.",
+          "visuals": [
+            {
+              "kind": "item",
+              "name": "Marca de Honra",
+              "id": 6919,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+            },
+            {
+              "kind": "item",
+              "name": "Escudo da Realeza"
+            },
+            {
+              "kind": "item",
+              "name": "Vestimenta Arrogante",
+              "id": 15146,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/15146"
+            },
+            {
+              "kind": "item",
+              "name": "Vestimenta Exuberante",
+              "id": 15147,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/15147"
+            }
+          ]
+        },
+        {
+          "id": "farm",
+          "title": "Rota de farm para os Nobres",
+          "cost": "10 Marcas por peça; 30 para armadura, capa e calçado",
+          "text": "Conclua a campanha e as extras de nível 100. A cozinha oferece três tarefas de 4 Marcas por ciclo e Ymir oferece 10 após Ritual de Coroação. No nível 140, acrescente as tarefas da prisão, Richard e Salvando Vidas.",
+          "navi": [
+            "prt_cas 165/260",
+            "prt_cas 309/200",
+            "prt_cas_q 21/83"
+          ],
+          "items": [
+            "30 Marcas pelas duas entregas de história",
+            "30 Marcas na conclusão do Ritual; 10 por ciclo do Salão de Ymir",
+            "Até 12 Marcas nas três diárias da cozinha"
+          ],
+          "visuals": [
+            {
+              "kind": "item",
+              "name": "Marca de Honra",
+              "id": 6919,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Nota oficial LATAM — Banquete Real",
+          "url": "https://ro.gnjoyamericas.com/pt/news/notice/168"
+        },
+        {
+          "name": "Nota oficial LATAM — Equipamentos de Honra",
+          "url": "https://ro.gnjoyamericas.com/pt/news/notice/242"
+        },
+        {
+          "name": "RagnaPlace LATAM / Banquete Real",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Banquete_Real"
+        },
+        {
+          "name": "RagnaPlace LATAM / Ritual de Coroação",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Ritual_de_Coroa%C3%A7%C3%A3o"
+        },
+        {
+          "name": "RagnaPlace LATAM / Salão de Ymir",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Sal%C3%A3o_de_Ymir"
+        },
+        {
+          "name": "RagnaPlace LATAM / Emergência Culinária",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Emerg%C3%AAncia_Culin%C3%A1ria"
+        },
+        {
+          "name": "RagnaPlace LATAM / Aventuras na Cozinha",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Aventuras_na_Cozinha"
+        },
+        {
+          "name": "RagnaPlace LATAM / Valor Sentimental",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Valor_Sentimental"
+        },
+        {
+          "name": "RagnaPlace LATAM / Conflito Familiar",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Conflito_Familiar"
+        },
+        {
+          "name": "RagnaPlace LATAM / As Famílias Reais",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/As_Fam%C3%ADlias_Reais"
+        },
+        {
+          "name": "RagnaPlace LATAM / Patrulha Prisional",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Patrulha_Prisional"
+        },
+        {
+          "name": "RagnaPlace LATAM / Salvando Vidas",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Salvando_Vidas"
+        },
+        {
+          "name": "RagnaPlace LATAM / Equipamentos de Honra",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Equipamentos_de_Honra"
+        },
+        {
+          "name": "Aventuras na Prisão",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Aventuras_na_Pris%C3%A3o"
+        },
+        {
+          "name": "Fortaleza Voadora",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Fortaleza_Voadora"
+        },
+        {
+          "name": "Palácio de Prontera — NPCs",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/prt_cas/palacio-de-prontera"
+        },
+        {
+          "name": "Aposentos dos Nobres — NPCs",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/prt_cas_q/aposentos-dos-nobres"
+        },
+        {
+          "name": "Carceragem — NPCs",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/prt_pri00/carceragem-de-prontera"
+        },
+        {
+          "name": "Prisão de Prontera — NPCs e monstros",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/prt_prison"
         }
       ]
     }

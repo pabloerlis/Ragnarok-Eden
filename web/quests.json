@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.20.1",
+  "version": "1.21.0",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-27",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -17976,6 +17976,226 @@
       "id": 578,
       "name": "Chave de Emergência",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/578/chave-de-emergencia"
+    },
+    "prontera 121/72": {
+      "name": "Andarilho Real",
+      "id": 5883,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5883/andarilho-real"
+    },
+    "prt_cas 217/150": {
+      "name": "Camareiro",
+      "id": 5987,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5987/camareiro"
+    },
+    "prt_cas_q 26/30": {
+      "name": "Camareiro Belle",
+      "id": 6103,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6103/camareiro"
+    },
+    "prt_cas_q 19/85": {
+      "name": "Kronecker G. Heine",
+      "id": 6107,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6107/kronecker-g-heine"
+    },
+    "prt_cas_q 20/139": {
+      "name": "Spica Nerius",
+      "id": 6114,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6114/spica-nerius"
+    },
+    "prt_cas_q 18/136": {
+      "name": "Spica Nerius",
+      "id": 6117,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6117/spica-nerius"
+    },
+    "prt_cas_q 20/184": {
+      "name": "Ian Walther",
+      "id": 6119,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6119/ian-walther"
+    },
+    "prt_cas_q 14/184": {
+      "name": "Isenhonor Walther",
+      "id": 6121,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6121/isenhonor-walther"
+    },
+    "prt_cas_q 82/21": {
+      "name": "Levuiere Wigner",
+      "id": 6122,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6122/levuiere-wigner"
+    },
+    "prt_cas_q 80/23": {
+      "name": "Jurgen Wigner",
+      "id": 6124,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6124/jurgen-wigner"
+    },
+    "prt_cas_q 95/9": {
+      "name": "Jurgen Wigner",
+      "id": 6125,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6125/jurgen-wigner"
+    },
+    "prt_cas_q 80/80": {
+      "name": "Mordomo",
+      "id": 6099,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6099/mordomo"
+    },
+    "prt_cas_q 93/74": {
+      "name": "Po Richard",
+      "id": 6100,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6100/po-richard"
+    },
+    "prt_cas_q 93/129": {
+      "name": "Rainha",
+      "id": 6142,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6142/rainha"
+    },
+    "prt_cas_q 90/186": {
+      "name": "Maximilian Lugenburg",
+      "id": 6093,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6093/maximilian-lugenburg"
+    },
+    "prt_cas_q 96/186": {
+      "name": "Wolf Lugenburg",
+      "id": 6096,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6096/wolf-lugenburg"
+    },
+    "prt_cas_q 28/28": {
+      "name": "Mago Nillem",
+      "id": 6104,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6104/mago-nillem"
+    },
+    "prt_pri00 58/128": {
+      "name": "Observador Terketh",
+      "id": 6470,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6470/observador-terketh"
+    },
+    "prt_cas_q 21/83": {
+      "name": "Friedrich S. Heine",
+      "id": 6108,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6108/friedrich-s-heine"
+    },
+    "prt_cas_q 96/7": {
+      "name": "Katrin Wigner",
+      "id": 6126,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6126/katrin-wigner"
+    },
+    "prt_cas_q 93/10": {
+      "name": "Empregada",
+      "id": 6128,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6128/empregada"
+    },
+    "prt_cas_q 94/7": {
+      "name": "Isaac Wigner",
+      "id": 6127,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6127/isaac-wigner"
+    },
+    "prt_cas_q 96/184": {
+      "name": "Agnes Lugenburg",
+      "id": 6098,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6098/agnes-lugenburg"
+    },
+    "prt_cas_q 85/127": {
+      "name": "Guarda Jared",
+      "id": 6144,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6144/guarda"
+    },
+    "prt_pri00 57/119": {
+      "name": "Pé Grande",
+      "id": 6471,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6471/pe-grande"
+    },
+    "prt_pri00 51/116": {
+      "name": "Ellond Lawrence",
+      "id": 6469,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6469/ellond-lawrence"
+    },
+    "prt_cas 165/260": {
+      "name": "Nobre Mascate",
+      "id": 5955,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5955/nobre-mascate"
+    },
+    "prt_q 156/324": {
+      "name": "Guarda",
+      "id": 6521,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6521/guarda"
+    },
+    "prt_q 249/79": {
+      "name": "Cientista Doyeon",
+      "id": 6591,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6591/cientista-doyeon"
+    },
+    "prt_cas_q 21/39": {
+      "name": "Nihil M. Heine",
+      "id": 6145,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6145/nihil-m-heine"
+    },
+    "prt_cas 213/177": {
+      "id": 6020,
+      "name": "Chef Real",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6020/chef-real"
+    },
+    "prt_cas 309/200": {
+      "id": 6021,
+      "name": "Chef Mestra",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6021/chef-mestra"
+    },
+    "prt_cas 319/211": {
+      "id": 6028,
+      "name": "Mestre dos Molhos",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6028/mestre-dos-molhos"
+    },
+    "prt_cas 302/205": {
+      "id": 6033,
+      "name": "Lavador de Louças",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6033/lavador-de-loucas"
+    },
+    "prt_cas 358/124": {
+      "id": 6034,
+      "name": "Grifo Grelhado",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6034/grifo-grelhado"
+    },
+    "prt_cas 361/142": {
+      "id": 6035,
+      "name": "Tamarin",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6035/tamarin"
+    },
+    "prt_cas 111/235": {
+      "id": 6036,
+      "name": "Du Lian",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6036/du-lian"
+    },
+    "prt_cas 111/234": {
+      "id": 6037,
+      "name": "Maggi Steen",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6037/maggi-steen"
+    },
+    "prt_cas 82/268": {
+      "id": 6038,
+      "name": "Mark Esha",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6038/mark-esha"
+    },
+    "prt_cas 83/270": {
+      "id": 6039,
+      "name": "Alice",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6039/alice"
+    },
+    "prt_cas 322/216": {
+      "id": 6001,
+      "name": "Empregada",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6001/empregada"
+    },
+    "prt_cas 106/240": {
+      "id": 5991,
+      "name": "Spica Nerius",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5991/spica-nerius"
+    },
+    "prt_cas 73/244": {
+      "id": 6018,
+      "name": "Scarlet Jaha",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6018/scarlet-jaha"
+    },
+    "prt_cas 82/240": {
+      "id": 6019,
+      "name": "Lidion Gaebolg",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6019/lidion-gaebolg"
     }
   },
   "boardReferences": {

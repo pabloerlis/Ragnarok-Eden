@@ -17,7 +17,7 @@ Se houver uma tarefa explícita diferente, ela tem prioridade: realize-a e atual
 
 ## Contexto do produto
 
-- Guia independente e não comercial de missões do Grupo do Éden para Ragnarok Online **LATAM / Nidhogg**, em português (Brasil). Não é um cliente do jogo e não interage automaticamente com o servidor.
+- Guia independente, não comercial e de uso pessoal do proprietário, de missões do Grupo do Éden para Ragnarok Online **LATAM / Nidhogg**, em português (Brasil). Não é um cliente do jogo e não interage automaticamente com o servidor.
 - WebView Android como laboratório: o conteúdo web é atualizado pelo GitHub sem recompilar o APK, com manifesto SHA-256 e cache local. Evite mudanças na camada Android ou protocolo de atualização sem motivo explícito.
 - Preserve interface minimalista, menus expansíveis com baixa densidade visual, poucos elementos simultâneos, filtros combináveis e busca em tempo real. Preserve seleções de rota e progresso por personagem. Não introduza dependências sem necessidade.
 - Mantenha IDs de missão e formatos compatíveis com progresso e backup. Não invente mapas, portais, quantidades, elementos, XP, requisitos ou nomes de monstros. Identifique dados inconclusivos.

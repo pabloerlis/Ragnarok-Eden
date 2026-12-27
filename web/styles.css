@@ -1469,3 +1469,9 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 .npc-reference.has-thumbnail{display:inline-flex;align-items:center;gap:8px;max-width:100%}
 .board-reference{align-items:center;flex-wrap:wrap;font-size:12px;margin:0 0 8px}
 .board-reference a{color:var(--text);text-decoration:underline;text-underline-offset:2px}
+
+/* Compact entity references within the currently expanded episode card. */
+.episode-visuals{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
+.episode-visual{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%;border-radius:8px;padding:4px 7px;background:var(--surface-2,transparent);border:1px solid var(--line,#8884);font-size:.82rem;overflow-wrap:anywhere}
+.episode-visual .monster-thumbnail{width:36px;height:36px;object-fit:contain}
+.episode-visual small{display:block;font-size:.68rem;opacity:.72}

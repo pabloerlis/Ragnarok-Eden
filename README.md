@@ -10,13 +10,14 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidade no mesmo commit das mudanças. Se o proprietário disser apenas **Continue**, a próxima etapa registrada deve ser executada. Ao final de cada sessão, deixe o próximo passo explícito tanto no Git quanto na resposta.
 
-## Episódios e quests (v1.20.0)
+## Episódios e quests (v1.21.0)
 
 - **Episódios → 17.1 · Ilusión**: seis fases da história, 40 passos individuais marcáveis, níveis de acesso/equipamento, NPCs, comandos /navi copiáveis, instruções das três instâncias da campanha e liberações.
 - **Extras e diárias**: Procurando Patrick (cinco passos, 20 Núcleos COR), Ocupação OS (entrada/requisitos oficiais; roteiro interno pendente de validação), quatro diárias e Memorial COR repetível. A marcação das diárias é manual por ciclo e pode ser reiniciada sem apagar a campanha.
 - **Equipamentos**: Ilusión normal A/B, Armas OS, módulos e Grácil, custos e NPCs. Ilusión normal e de Apoio do Booster são conjuntos distintos. A campanha (nível 110, Terra Gloria ou passe) é separada do nível de uso das peças Ilusión/OS (130).
 - **17.2 · Legado do Sábio**: nível 130 após 17.1, seis fases e 41 passos da campanha, cinco missões complementares (30 passos), 16 cartões de atividades repetíveis, incluindo as quatro instâncias. Os níveis específicos das atividades e dos equipamentos aparecem no guia; passos e diárias ficam indisponíveis abaixo do nível exigido.
 - **Automatron**: evolução dos equipamentos Ilusión comuns, Automódulos, refinadores, armas do Pecado (150) e distinção das peças de Apoio. O conjunto comum requer nível 160. As duas tabelas comunitárias de preços em Vale Varmida divergem e ficam identificadas; confirme o menu de troca no Nidhogg.
+- **16.1 · Banquete Real**: nível 100 e visita ao Novo Mundo; 27 passos de campanha, sete missões complementares (44 passos), 16 cartões repetíveis e instâncias, incluindo Salão de Ymir e Fortaleza Voadora. Equipamentos Nobres por 10 Marcas de Honra, 36 opções de armadura por habilidade/classe, capas, botas, anéis e ticket de refino.
 - Os passos têm IDs estáveis e ficam em `profiles[personagem].episodeChecks` no backup local; não são misturados à rota de caçadas do Éden. O catálogo de 343 missões permanece intacto. Tudo funciona com o pacote web local; links de referência são abertos somente por ação do usuário.
 - O arquivo `web/episodes.json` permite ampliar o seletor com novos episódios, sem alterar o catálogo de placas ou o APK. As indicações são pesquisadas em fontes LATAM, não consultam a conta do jogo.
 
@@ -33,7 +34,7 @@ A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidad
 ## Regra de cobertura visual (v1.20.1)
 
 - O objetivo é exibir a imagem correta de cada NPC, monstro, variante, placa, chefe, item e equipamento relevante no próprio guia, não somente um link externo.
-- O app aceita miniaturas locais autorizadas de NPCs e placas por ID exato. A cobertura atual permanece 159/345 monstros, 0/86 pontos de NPC/objeto e 0/7 placas com imagem local; os demais registros online são fallback e as lacunas de episódios precisam de inventário.
+- O app aceita miniaturas locais autorizadas de NPCs e placas por ID exato. A cobertura atual permanece 159/345 monstros, 0/130 pontos de NPC/objeto e 0/7 placas com imagem local. Desde 1.21.0, episódios também têm inventário estruturado de entidades em texto livre (23 referências 17.1, 51 referências 17.2, 112 entidades 16.1 incluindo um PNG existente, 101 fichas e 10 identificações pendentes). Inventário parcial: não representa todos os NPCs, itens e objetos mencionados. Links são fallback, não imagens incorporadas.
 - Recursos adicionais dependem de identificação e autorização compatível com o guia; o pacote mantém o uso offline, e a expansão total deve respeitar os limites do shell (300 arquivos/32 MiB).
 
 ## Referências visuais complementares (v1.19.0)

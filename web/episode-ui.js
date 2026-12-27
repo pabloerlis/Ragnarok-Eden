@@ -11,16 +11,36 @@ const episodeNavi=coords=>(coords||[]).map(c=>'<button type="button" class="seco
 const episodeEntryLevel=(ep,entry)=>entry.minLevel??ep.minLevel;
 const episodeLevelLabel=(ep,entry)=>entry.minLevel===undefined?'':' · Nv. '+episodeEntryLevel(ep,entry)+(profile().level<episodeEntryLevel(ep,entry)?' · Nível insuficiente':'');
 const episodeValidCoord=c=>typeof c==='string'&&/^[a-z0-9_]+(?: \d{1,3}\/\d{1,3})?$/.test(c);
+// Structured entity inventory for quest text that does not have a map point.
+// A verified link is not counted as an embedded thumbnail.
+function episodeVisualValid(v){
+  if(!v||!['mob','item','npc'].includes(v.kind)||typeof v.name!=='string'||!v.name.trim())return false;
+  if(v.id===undefined)return v.url===undefined&&v.image===undefined;
+  if(!Number.isInteger(v.id)||v.id<1||typeof v.url!=='string'||!new RegExp('^https://ragnaplace\\.com/(?:pt|en|es)/ro/latam/'+v.kind+'/'+v.id+'(?:/[a-z0-9-]+)?/?$').test(v.url))return false;
+  const img=v.image;
+  return img===undefined||(img&&img.path==='assets/episode-visuals/'+v.kind+'-'+v.id+'.png'&&typeof img.source==='string'&&img.source.trim()&&typeof img.permission==='string'&&img.permission.trim());
+}
+function episodeVisuals(entry){
+  if(!entry.visuals?.length)return '';
+  return '<div class="episode-visuals" aria-label="Entidades da missão">'+entry.visuals.map(v=>{
+    const valid=episodeVisualValid(v);
+    const npc=valid&&v.kind==='npc'&&v.id?Object.values(db?.npcReferences||{}).find(r=>r.id===v.id&&r.image):null;
+    const local=valid&&v.image?'<img class="monster-thumbnail" src="'+esc(v.image.path)+'" alt="" width="56" height="56" loading="lazy" decoding="async">':valid&&v.id&&v.kind==='mob'?monsterThumbnail({action:'caçar',target:v.name}):npc?referenceThumbnail(npc,'npcs'):'';
+    const link=valid&&v.url?externalLink(v.url,v.name):esc(v.name);
+    return '<span class="episode-visual">'+local+'<span>'+link+(!local?'<small>'+((valid&&v.url)?'Ficha online':'Imagem e ficha pendentes')+'</small>':'')+'</span></span>';
+  }).join('')+'</div>';
+}
 function episodeValidate(data){
   const id=x=>typeof x==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x);
   const str=x=>typeof x==='string'&&x.trim().length>0;
   const arr=(x,valid)=>Array.isArray(x)&&x.every(valid);
   const unique=a=>new Set(a.map(x=>x.id)).size===a.length;
   const coords=x=>arr(x,episodeValidCoord);
-  const steps=x=>arr(x,s=>s&&id(s.id)&&str(s.title)&&str(s.text)&&coords(s.navi))&&x.length>0&&unique(x);
+  const visuals=x=>x.visuals===undefined||arr(x.visuals,episodeVisualValid)&&new Set(x.visuals.map(v=>v.kind+':'+(v.id??v.name))).size===x.visuals.length;
+  const steps=x=>arr(x,s=>s&&id(s.id)&&str(s.title)&&str(s.text)&&coords(s.navi)&&visuals(s))&&x.length>0&&unique(x);
   const level=(e,x)=>x.minLevel===undefined||(Number.isInteger(x.minLevel)&&x.minLevel>=e.minLevel&&x.minLevel<=300);
   const phases=x=>arr(x,p=>p&&id(p.id)&&p.id!=='daily'&&str(p.title)&&str(p.summary)&&steps(p.steps)&&(!p.unlock||str(p.unlock))&&(!p.rewards||str(p.rewards)));
-  return !!(data?.schema===1&&arr(data.episodes,e=>e&&id(e.id)&&str(e.title)&&str(e.requirement)&&str(e.campaignNote)&&str(e.equipmentNote)&&str(e.sideNote)&&str(e.completeNote)&&str(e.equipmentRequirement)&&str(e.equipmentLabel)&&Number.isInteger(e.minLevel)&&e.minLevel>0&&e.minLevel<=300&&Number.isInteger(e.equipmentLevel)&&e.equipmentLevel>=e.minLevel&&e.equipmentLevel<=300&&phases(e.main)&&e.main.length>0&&phases(e.side)&&[...e.main,...e.side].every(p=>level(e,p))&&unique([...e.main,...e.side])&&arr(e.daily,d=>d&&id(d.id)&&level(e,d)&&str(d.title)&&str(d.npc)&&str(d.requirement)&&str(d.text)&&str(d.reward)&&coords(d.navi))&&unique(e.daily)&&arr(e.equipment,g=>g&&id(g.id)&&level(e,g)&&str(g.title)&&str(g.cost)&&str(g.text)&&coords(g.navi)&&(!g.items||arr(g.items,str))&&(!g.note||str(g.note)))&&unique(e.equipment)&&arr(e.sources,s=>s&&str(s.name)&&typeof s.url==='string'&&/^https:\/\/(?:ro\.gnjoyamericas\.com|ragnaplace\.com|myroverse\.com)\/[^\s<>]+$/.test(s.url))&&e.sources.length>0)&&data.episodes.length>0&&unique(data.episodes));
+  return !!(data?.schema===1&&arr(data.episodes,e=>e&&id(e.id)&&str(e.title)&&str(e.requirement)&&str(e.campaignNote)&&str(e.equipmentNote)&&str(e.sideNote)&&str(e.completeNote)&&str(e.equipmentRequirement)&&str(e.equipmentLabel)&&Number.isInteger(e.minLevel)&&e.minLevel>0&&e.minLevel<=300&&Number.isInteger(e.equipmentLevel)&&e.equipmentLevel>=e.minLevel&&e.equipmentLevel<=300&&phases(e.main)&&e.main.length>0&&phases(e.side)&&[...e.main,...e.side].every(p=>level(e,p))&&unique([...e.main,...e.side])&&arr(e.daily,d=>d&&id(d.id)&&level(e,d)&&str(d.title)&&str(d.npc)&&str(d.requirement)&&str(d.text)&&str(d.reward)&&coords(d.navi)&&visuals(d))&&unique(e.daily)&&arr(e.equipment,g=>g&&id(g.id)&&level(e,g)&&str(g.title)&&str(g.cost)&&str(g.text)&&coords(g.navi)&&visuals(g)&&(!g.items||arr(g.items,str))&&(!g.note||str(g.note)))&&unique(e.equipment)&&arr(e.sources,s=>s&&str(s.name)&&typeof s.url==='string'&&/^https:\/\/(?:ro\.gnjoyamericas\.com|ragnaplace\.com|myroverse\.com)\/[^\s<>]+$/.test(s.url))&&e.sources.length>0)&&data.episodes.length>0&&unique(data.episodes));
 }
 function episodeLoad(){
   if(episodeData||episodeLoading||episodeError)return;
@@ -42,7 +62,7 @@ function episodeNext(ep,phases=ep.main,checks=episodeChecks()){
 }
 function episodeTick(ep,phase,step,checks,disabled=false){
   const key=episodeKey(ep,phase,step), done=checks.has(key);
-  return '<div class="episode-step'+(done?' episode-done':'')+'"><label for="'+esc(key)+'"><input type="checkbox" id="'+esc(key)+'" data-action="episode-check" data-id="'+esc(key)+'" '+(done?'checked ':'')+(disabled?'disabled ':'')+'><span><strong>'+esc(step.title)+'</strong><small>'+esc(step.text)+'</small></span></label>'+(step.navi.length?'<div class="episode-commands">'+episodeNavi(step.navi)+'</div>':'')+'</div>';
+  return '<div class="episode-step'+(done?' episode-done':'')+'"><label for="'+esc(key)+'"><input type="checkbox" id="'+esc(key)+'" data-action="episode-check" data-id="'+esc(key)+'" '+(done?'checked ':'')+(disabled?'disabled ':'')+'><span><strong>'+esc(step.title)+'</strong><small>'+esc(step.text)+'</small></span></label>'+episodeVisuals(step)+(step.navi.length?'<div class="episode-commands">'+episodeNavi(step.navi)+'</div>':'')+'</div>';
 }
 function episodePhase(ep,phase,checks,open,mode){
   const n=episodeProgress(ep,[phase],checks),disabled=profile().level<episodeEntryLevel(ep,phase);
@@ -66,13 +86,13 @@ function episodeDaily(ep,checks){
     '<section class="episode-overview"><div class="episode-progress-heading"><strong>Diárias e instâncias repetíveis</strong><span>'+dailyDone+'/'+ep.daily.length+'</span></div><p>Controle manual do ciclo. Confirme o reinício no jogo antes de limpar as marcações; a campanha não é alterada.</p><button type="button" class="secondary" data-action="episode-reset-daily" '+(!dailyDone?'disabled':'')+'>Reiniciar marcações das diárias</button></section>'+
     ep.daily.map(d=>{
       const key=episodeDailyKey(ep,d),done=checks.has(key);
-      return '<details name="episode-daily" class="episode-phase"><summary><span><strong>'+esc(d.title)+'</strong><small>'+esc(d.npc+episodeLevelLabel(ep,d))+(done?' · Concluída':'')+'</small></span></summary><div class="episode-phase-body"><p><strong>Requisito:</strong> '+esc(d.requirement)+'</p><p>'+esc(d.text)+'</p><div class="episode-commands">'+episodeNavi(d.navi)+'</div><p class="episode-reward">'+esc(d.reward)+'</p><label class="episode-daily-check" for="'+esc(key)+'"><input id="'+esc(key)+'" type="checkbox" data-action="episode-check" data-id="'+esc(key)+'" '+(done?'checked ':'')+(profile().level<episodeEntryLevel(ep,d)?'disabled ':'')+'> Concluída neste ciclo</label></div></details>';
+      return '<details name="episode-daily" class="episode-phase"><summary><span><strong>'+esc(d.title)+'</strong><small>'+esc(d.npc+episodeLevelLabel(ep,d))+(done?' · Concluída':'')+'</small></span></summary><div class="episode-phase-body"><p><strong>Requisito:</strong> '+esc(d.requirement)+'</p><p>'+esc(d.text)+'</p>'+episodeVisuals(d)+'<div class="episode-commands">'+episodeNavi(d.navi)+'</div><p class="episode-reward">'+esc(d.reward)+'</p><label class="episode-daily-check" for="'+esc(key)+'"><input id="'+esc(key)+'" type="checkbox" data-action="episode-check" data-id="'+esc(key)+'" '+(done?'checked ':'')+(profile().level<episodeEntryLevel(ep,d)?'disabled ':'')+'> Concluída neste ciclo</label></div></details>';
     }).join('');
 }
 function episodeEquipment(ep,checks){
   const done=episodeProgress(ep,ep.main,checks).complete,available=profile().level>=ep.equipmentLevel;
   return '<section class="episode-overview"><strong>'+esc(ep.equipmentLabel)+' · nível '+ep.equipmentLevel+'</strong><p>'+esc(done?'Campanha marcada como concluída.':ep.equipmentRequirement+' Seu checklist ainda tem passos pendentes.')+' '+esc(available?'Nível para equipar o conjunto atingido.':'Seu personagem ainda não atingiu o nível para equipar o conjunto.')+'</p><p>'+esc(ep.equipmentNote)+'</p></section>'+
-    ep.equipment.map(g=>'<details name="episode-equipment" class="episode-phase"><summary><span><strong>'+esc(g.title)+'</strong><small>'+esc(g.cost+episodeLevelLabel(ep,g))+'</small></span></summary><div class="episode-phase-body"><p>'+esc(g.text)+'</p><div class="episode-commands">'+episodeNavi(g.navi)+'</div>'+(g.items?'<ul>'+g.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(g.note?'<p class="episode-reward">'+esc(g.note)+'</p>':'')+'</div></details>').join('');
+    ep.equipment.map(g=>'<details name="episode-equipment" class="episode-phase"><summary><span><strong>'+esc(g.title)+'</strong><small>'+esc(g.cost+episodeLevelLabel(ep,g))+'</small></span></summary><div class="episode-phase-body"><p>'+esc(g.text)+'</p>'+episodeVisuals(g)+'<div class="episode-commands">'+episodeNavi(g.navi)+'</div>'+(g.items?'<ul>'+g.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(g.note?'<p class="episode-reward">'+esc(g.note)+'</p>':'')+'</div></details>').join('');
 }
 function episodePage(){
   const head='<div class="episode-page"><div class="heading"><div><h1>Episódios e quests</h1><p>Campanhas, instâncias e equipamentos</p></div></div>'+mobileProfile();
