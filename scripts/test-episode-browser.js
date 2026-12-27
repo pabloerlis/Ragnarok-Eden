@@ -53,8 +53,26 @@ async function test(browser,width,mobile){
     await p.locator('details.episode-phase').filter({hasText:'Equipamentos Ilusión A/B'}).locator('summary').click();
     assert.match(await p.locator('.episode-phase-body:visible').textContent(),/250 Núcleos COR/);
     await noOverflow();await p.screenshot({path:path.join(out,'episode-equipment-'+width+'.png')});
+    await p.locator('#episode-select').selectOption('17-2');
+    assert.match(await p.locator('.episode-progress-heading').nth(1).textContent(),/0 de 41/);
+    const prep=p.locator('#ep-17-2--preparacao--itens');
+    assert.ok(await prep.isEnabled());await prep.check();
+    assert.match(await p.locator('.episode-progress-heading').nth(1).textContent(),/1 de 41/);
+    await p.locator('[data-action="episode-tab"][data-key="daily"]').click();
+    await p.locator('#episode-phase-armazem').click();assert.ok(await p.locator('#ep-17-2--armazem--sibila').isDisabled());
+    const bio=p.locator('details.episode-phase').filter({hasText:'Interferência Bioeletrônica'});
+    await bio.locator('summary').click();assert.ok(await p.locator('#ep-17-2--daily--bioeletronica').isDisabled());
+    await noOverflow();
+    await p.locator('[data-action="episode-tab"][data-key="equipment"]').click();
+    const autom=p.locator('details.episode-phase').filter({hasText:'Evoluir Ilusión em Automatron A/B'});
+    await autom.locator('summary').click();
+    assert.match(await autom.textContent(),/630 ou 900/);
+    assert.equal(await autom.getByRole('link',{name:'Epsilon',exact:true}).getAttribute('href'),'https://ragnaplace.com/pt/ro/latam/npc/697/epsilon');
+    await noOverflow();await p.screenshot({path:path.join(out,'episode-172-equipment-'+width+'.png')});
     await p.reload();await p.waitForSelector('.board-list');await nav('episodes').click();await p.locator('#episode-select').waitFor();
     assert.ok(await p.locator('#ep-17-1--intro--nihil').isChecked(),'progress after reload');
+    await p.locator('#episode-select').selectOption('17-2');
+    assert.ok(await prep.isChecked(),'17.2 progress after reload');
     await nav('plan').click();assert.deepEqual(Object.keys((await saved()).profiles.default.progress),[]);
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   }finally{await ctx.close();}

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "server": "LATAM / Nidhogg",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "episodes": [
     {
       "id": "17-1",
@@ -608,6 +608,1096 @@
       "completeNote": "Campanha marcada como concluída. Confirme a troca com Elyumina.",
       "equipmentRequirement": "A troca requer a conversa final da campanha.",
       "equipmentLabel": "Ilusión e OS"
+    },
+    {
+      "id": "17-2",
+      "title": "17.2 · Legado do Sábio",
+      "minLevel": 130,
+      "equipmentLevel": 160,
+      "requirement": "Nível base 130 e campanha 17.1 (Ilusión) concluída. Prepare 1 Folha de Yggdrasil, 10 Espadas Chanfradas e 10 Líquidos Fluorescentes antes de partir.",
+      "campaignNote": "Complete os diálogos na sequência. Os pontos /navi incluem entradas e gatilhos de história, não apenas NPCs. Quando o NPC é dinâmico, aproxime-se e confira o balão de missão.",
+      "equipmentNote": "O conjunto comum Automatron A/B é para nível 160; armas do Pecado são de nível 150. As versões [Apoio] do Booster são itens distintos. Use os requisitos e preços como planejamento; confirme o menu de troca antes de entregar equipamentos.",
+      "sideNote": "Priorize as três liberações de diárias (Biblioteca, Sauna e Armazém). O Armazém exige nível 160; algumas diárias têm níveis próprios. Zona Restrita e Salvando Elyumina são únicas e liberam instâncias. Os ciclos não se reiniciam automaticamente no aplicativo.",
+      "completeNote": "Campanha marcada como concluída. Confira o desbloqueio de Sweety e das atividades em Varmunt; use Extras e diárias para acumular Vale Varmida.",
+      "equipmentRequirement": "Acesse o refeitório de Varmunt depois do registro e finalize a campanha se o diálogo de troca estiver indisponível.",
+      "equipmentLabel": "Automatron comum A/B",
+      "main": [
+        {
+          "id": "preparacao",
+          "title": "Preparar a entrada",
+          "summary": "Do Distrito COR à Mansão de Varmunt.",
+          "steps": [
+            {
+              "id": "itens",
+              "title": "Separar materiais",
+              "text": "Tenha 1 Folha de Yggdrasil, 10 Espadas Chanfradas e 10 Líquidos Fluorescentes no inventário.",
+              "navi": []
+            },
+            {
+              "id": "lukie",
+              "title": "Lukie no Distrito COR",
+              "text": "Converse até abrir o caminho pelo esgoto.",
+              "navi": [
+                "sp_cor 255/285"
+              ]
+            },
+            {
+              "id": "esgoto",
+              "title": "Resgatar no esgoto",
+              "text": "Ache o ponto de diálogo perto de Du Lian e entregue a Folha de Yggdrasil. A posição de aproximação do roteiro é 93/92; o NPC consta em 93/93.",
+              "navi": [
+                "ba_pw02 93/93"
+              ]
+            },
+            {
+              "id": "usina",
+              "title": "Passagem pela Usina Mágica",
+              "text": "Aproxime-se do grupo na usina para iniciar a conversa. Siga o diálogo de Alp para ser transportado; o NPC pode mudar de posição conforme a história.",
+              "navi": [
+                "ba_pw01 14/115"
+              ]
+            },
+            {
+              "id": "larcis",
+              "title": "Chegar à Mansão",
+              "text": "Converse com Larcis e use a saída às suas costas para o jardim.",
+              "navi": [
+                "ba_in01 20/319"
+              ]
+            },
+            {
+              "id": "tamarin",
+              "title": "Encontrar Tamarin",
+              "text": "Procure o grupo na entrada do jardim e converse com Tamarin.",
+              "navi": [
+                "ba_maison 70/145"
+              ]
+            },
+            {
+              "id": "alpha",
+              "title": "Registrar-se como convidado",
+              "text": "Conclua o registro com a Gerente Alpha. O acesso aos mapas da mansão e às quests complementares começa nesta etapa.",
+              "navi": [
+                "ba_maison 74/150"
+              ]
+            }
+          ],
+          "unlock": "Jardim, Usina Mágica, Estação de Esgoto e atividades de Varmunt."
+        },
+        {
+          "id": "transmissores",
+          "title": "Os transmissores",
+          "summary": "Ajudar as autômatas e desbloquear a primeira diária.",
+          "steps": [
+            {
+              "id": "pedido",
+              "title": "Aceitar a investigação",
+              "text": "Volte à Gerente Alpha e siga a conversa até receber a tarefa dos transmissores.",
+              "navi": [
+                "ba_maison 74/150"
+              ]
+            },
+            {
+              "id": "mazang",
+              "title": "Mazang",
+              "text": "Receba a solicitação de um Comunicador de Autômato.",
+              "navi": [
+                "ba_maison 146/109"
+              ]
+            },
+            {
+              "id": "comunicador",
+              "title": "Coletar 1 Comunicador",
+              "text": "Mate Betas Quebradas no jardim até que a missão registre o Comunicador de Autômato no inventário. Não confunda com o material de 10 unidades da diária.",
+              "navi": [
+                "ba_maison"
+              ]
+            },
+            {
+              "id": "retorno-mazang",
+              "title": "Entregar a Mazang",
+              "text": "Retorne após obter o comunicador.",
+              "navi": [
+                "ba_maison 146/109"
+              ]
+            },
+            {
+              "id": "transmissor",
+              "title": "Verificar o Transmissor",
+              "text": "Converse no ponto registrado da base LATAM.",
+              "navi": [
+                "ba_maison 334/143"
+              ]
+            },
+            {
+              "id": "gaduri",
+              "title": "Falar com Gaduri",
+              "text": "Complete a verificação com Gaduri.",
+              "navi": [
+                "ba_maison 245/206"
+              ]
+            },
+            {
+              "id": "relatorio",
+              "title": "Relatar a Alpha",
+              "text": "Finalize a investigação com a Gerente Alpha.",
+              "navi": [
+                "ba_maison 74/150"
+              ]
+            }
+          ],
+          "unlock": "Transmissor sem Sinal"
+        },
+        {
+          "id": "depoimentos",
+          "title": "Casa de Chá e depoimentos",
+          "summary": "Investigue a história da Rebelião e retorne ao grupo.",
+          "steps": [
+            {
+              "id": "casa",
+              "title": "Entrar na Casa de Chá",
+              "text": "Acesse a casa de chá pelo jardim; fale com Philopontess e Dien no interior.",
+              "navi": [
+                "ba_maison 102/65",
+                "ba_in01 206/106",
+                "ba_in01 203/103"
+              ]
+            },
+            {
+              "id": "yunas",
+              "title": "Depoimento: Yunas",
+              "text": "Pergunte sobre o Sr. H.",
+              "navi": [
+                "ba_maison 189/56"
+              ]
+            },
+            {
+              "id": "skippy",
+              "title": "Depoimento: Skippy",
+              "text": "Converse e registre as informações.",
+              "navi": [
+                "ba_maison 318/169"
+              ]
+            },
+            {
+              "id": "voavoa",
+              "title": "Depoimento: VoaVoa",
+              "text": "Explore as três alternativas de diálogo.",
+              "navi": [
+                "ba_maison 232/310"
+              ]
+            },
+            {
+              "id": "adoren",
+              "title": "Depoimento: Adoren",
+              "text": "Converse com Adoren.",
+              "navi": [
+                "ba_maison 249/161"
+              ]
+            },
+            {
+              "id": "robo",
+              "title": "Depoimento: Robô de Limpeza",
+              "text": "Converse com o robô no canto do jardim.",
+              "navi": [
+                "ba_maison 357/291"
+              ]
+            },
+            {
+              "id": "lukie",
+              "title": "Reunir as provas",
+              "text": "Volte à Casa de Chá. Na conversa com Lukie, indique a Rebelião e apresente os indícios da ligação com a corporação; continue pelos diálogos sinalizados.",
+              "navi": [
+                "ba_in01 202/108"
+              ]
+            },
+            {
+              "id": "kaya",
+              "title": "Kaya Toss e veteranas",
+              "text": "Encontre Kaya no jardim e siga os diálogos do grupo recém-chegado.",
+              "navi": [
+                "ba_maison 103/92"
+              ]
+            },
+            {
+              "id": "tatio",
+              "title": "Retornar à Casa de Chá",
+              "text": "Converse com Tatio e escolha a saída quando o diálogo terminar.",
+              "navi": [
+                "ba_in01 205/109"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nucleos",
+          "title": "Recuperar as autômatas",
+          "summary": "Cinco núcleos e materiais para o radar.",
+          "steps": [
+            {
+              "id": "lukie",
+              "title": "Receber a missão de recuperação",
+              "text": "Encontre Lukie do lado de fora.",
+              "navi": [
+                "ba_maison 116/67"
+              ]
+            },
+            {
+              "id": "nucleos",
+              "title": "Obter 5 Núcleos de Autômata Quebrada",
+              "text": "Interaja com as autômatas quebradas sinalizadas no jardim; pare quando tiver 5. Os pontos são de referência da busca, não dez objetivos cumulativos.",
+              "navi": [
+                "ba_maison 150/47",
+                "ba_maison 221/193",
+                "ba_maison 208/87",
+                "ba_maison 314/146",
+                "ba_maison 207/276",
+                "ba_maison 70/256",
+                "ba_maison 64/187",
+                "ba_maison 275/313",
+                "ba_maison 338/267",
+                "ba_maison 131/197"
+              ]
+            },
+            {
+              "id": "elena",
+              "title": "Entregar os 5 núcleos",
+              "text": "Fale com Elena Bolkova.",
+              "navi": [
+                "ba_maison 303/141"
+              ]
+            },
+            {
+              "id": "dormitorio",
+              "title": "Chegar ao dormitório",
+              "text": "Peça acesso ao rebelde próximo da entrada marcada e procure Elena dentro do prédio.",
+              "navi": [
+                "ba_maison 101/321",
+                "ba_in01 20/145"
+              ]
+            },
+            {
+              "id": "materiais",
+              "title": "Fabricar o radar",
+              "text": "Entregue 10 Espadas Chanfradas e 10 Líquidos Fluorescentes para Elyumina. Confirme que recebeu o Radar da Elyumina.",
+              "navi": [
+                "ba_in01 15/147"
+              ]
+            },
+            {
+              "id": "est",
+              "title": "Preparar a missão de Est",
+              "text": "Converse com Est e reserve a instância de história. Se jogar em grupo, os participantes precisam estar no mesmo ponto da missão.",
+              "navi": [
+                "ba_in01 51/157"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "jardim-anoitecer",
+          "title": "Instância: Jardim ao Anoitecer",
+          "summary": "Operação de história; não confundir com o duelo diário.",
+          "steps": [
+            {
+              "id": "entrada",
+              "title": "Iniciar com Est",
+              "text": "Dentro da instância, converse com Est e siga o caminho indicado.",
+              "navi": []
+            },
+            {
+              "id": "invasores",
+              "title": "Enfrentar os invasores",
+              "text": "Avance após combater os monstros que surgirem no primeiro trecho.",
+              "navi": []
+            },
+            {
+              "id": "radar",
+              "title": "Ativar o radar",
+              "text": "Fale novamente com Est e use a indicação de navegação da missão.",
+              "navi": []
+            },
+            {
+              "id": "amendoa",
+              "title": "Acompanhar Amêndoa",
+              "text": "Siga a autômata, interagindo quando ela parar, e avance pelos combates e conversas.",
+              "navi": []
+            },
+            {
+              "id": "ponte",
+              "title": "Buscar o grupo",
+              "text": "Reencontre Est, atravesse até o Rebelde indicado e siga ao mini aeroporto.",
+              "navi": []
+            },
+            {
+              "id": "sweety",
+              "title": "Vencer Sweety",
+              "text": "Elimine a Sweety da campanha. Se houver grupo, mantenha os participantes no alcance do combate para que registrem a conclusão.",
+              "navi": []
+            },
+            {
+              "id": "sair",
+              "title": "Finalizar a instância",
+              "text": "Converse com Est e deixe a instância pelo portal de saída.",
+              "navi": []
+            }
+          ]
+        },
+        {
+          "id": "desfecho",
+          "title": "Desfecho e acesso ao duelo",
+          "summary": "Encerrar 17.2 e habilitar o Duelo com Sweety.",
+          "steps": [
+            {
+              "id": "est",
+              "title": "Relatar no dormitório",
+              "text": "Regresse ao dormitório e conclua a conversa com Est.",
+              "navi": [
+                "ba_maison 101/321"
+              ]
+            },
+            {
+              "id": "elly",
+              "title": "Encontrar Elly",
+              "text": "Vá ao mini aeroporto, entre e fale com Elly.",
+              "navi": [
+                "ba_maison 33/222",
+                "ba_in01 26/266"
+              ]
+            },
+            {
+              "id": "amendoa",
+              "title": "Liberar o duelo",
+              "text": "Converse com Beta Amêndoa sobre Sweety e depois com Sweety.",
+              "navi": [
+                "ba_in01 28/255",
+                "ba_in01 32/250"
+              ]
+            },
+            {
+              "id": "crux",
+              "title": "Convocação de Crux",
+              "text": "Saia a pé para encontrar Crux junto de Philopontess. Caso adie a viagem, o contato fica no dormitório.",
+              "navi": [
+                "ba_maison 38/219",
+                "ba_in01 48/146"
+              ]
+            },
+            {
+              "id": "palacio",
+              "title": "Cena no Palácio de Prontera",
+              "text": "Aceite viajar com Crux e acompanhe a cena. Nihil é uma conversa opcional; procure o Camareiro Belle para sair.",
+              "navi": [
+                "prt_cas 320/267",
+                "prt_cas 140/344"
+              ]
+            }
+          ],
+          "unlock": "Duelo com Sweety; ponte para o Episódio 18."
+        }
+      ],
+      "side": [
+        {
+          "id": "biblioteca",
+          "title": "Silêncio na Biblioteca",
+          "summary": "Nível 130 · acesso ao Corredor das Memórias.",
+          "steps": [
+            {
+              "id": "tamarin",
+              "title": "Iniciar com Tamarin",
+              "text": "Receba a investigação da biblioteca.",
+              "navi": [
+                "ba_maison 70/145"
+              ]
+            },
+            {
+              "id": "fonte",
+              "title": "Encontrar o grupo na fonte",
+              "text": "Siga até a fonte e converse com o grupo.",
+              "navi": [
+                "ba_maison 85/111"
+              ]
+            },
+            {
+              "id": "portal",
+              "title": "Entrar na biblioteca",
+              "text": "Acesse o interior da biblioteca pelo jardim e o portal do Corredor das Memórias.",
+              "navi": [
+                "ba_maison 197/103",
+                "ba_in01 211/183"
+              ]
+            },
+            {
+              "id": "registro",
+              "title": "Registro com Bibliotecária Beta",
+              "text": "Fale com a bibliotecária para obter a tarefa.",
+              "navi": [
+                "ba_lib 157/19"
+              ]
+            },
+            {
+              "id": "grupo",
+              "title": "Localizar o grupo de Du Lian",
+              "text": "Encontre Mark, Maggi, Alp, Tamarin e Oliver nos pontos indicados.",
+              "navi": [
+                "ba_lib 84/85",
+                "ba_lib 112/266",
+                "ba_lib 293/234",
+                "ba_lib 96/208",
+                "ba_lib 199/233"
+              ]
+            },
+            {
+              "id": "entrega",
+              "title": "Retornar à bibliotecária",
+              "text": "Entregue o resultado da investigação.",
+              "navi": [
+                "ba_lib 157/19"
+              ]
+            }
+          ],
+          "minLevel": 130,
+          "unlock": "Limpeza na Biblioteca, Organizando Livros e Coletando Sucata",
+          "rewards": "5 Vale Varmida (guia comunitário LATAM)"
+        },
+        {
+          "id": "sauna",
+          "title": "Mistério na Sauna",
+          "summary": "Nível 130 · entrada na Sauna Meditatio.",
+          "steps": [
+            {
+              "id": "esfriga",
+              "title": "Iniciar no interior da Mansão",
+              "text": "Fale com Esfriga e entre na sauna.",
+              "navi": [
+                "ba_in01 384/38"
+              ]
+            },
+            {
+              "id": "entrada",
+              "title": "Falar com Esfriga na sauna",
+              "text": "Siga o diálogo na entrada.",
+              "navi": [
+                "ba_bath 165/43"
+              ]
+            },
+            {
+              "id": "caldeira",
+              "title": "Investigar a caldeira",
+              "text": "Encontre Caldira e conclua a conversa.",
+              "navi": [
+                "ba_bath 286/68"
+              ]
+            },
+            {
+              "id": "lukie",
+              "title": "Encontrar Lukie",
+              "text": "Saia da caldeira e avance até Lukie.",
+              "navi": [
+                "ba_bath 270/94"
+              ]
+            },
+            {
+              "id": "vestiario",
+              "title": "Voltar à entrada e ao vestiário",
+              "text": "Relate a Esfriga; procure Lukie no vestiário para receber as armadilhas.",
+              "navi": [
+                "ba_bath 165/43",
+                "ba_bath 203/58"
+              ]
+            },
+            {
+              "id": "armadilhas",
+              "title": "Instalar 4 armadilhas",
+              "text": "Siga esta ordem de pontos: sudoeste, leste, noroeste, norte. Confirme cada instalação antes de ir ao próximo.",
+              "navi": [
+                "ba_bath 55/55",
+                "ba_bath 306/121",
+                "ba_bath 21/276",
+                "ba_bath 155/305"
+              ]
+            },
+            {
+              "id": "fonte",
+              "title": "Resolver o mistério",
+              "text": "Siga o chamado para a fonte e conclua a história.",
+              "navi": [
+                "ba_bath 286/298"
+              ]
+            }
+          ],
+          "minLevel": 130,
+          "unlock": "Entre Água Quente e Fria e Peixe de Água Fervida",
+          "rewards": "Vale Varmida; total conflitante no guia comunitário, confira a entrega."
+        },
+        {
+          "id": "armazem",
+          "title": "Segredo no Armazém",
+          "summary": "Nível 160 · acesso ao segundo andar do Tártaro.",
+          "steps": [
+            {
+              "id": "sibila",
+              "title": "Sibila",
+              "text": "Inicie no Armazém Tártaro.",
+              "navi": [
+                "ba_2whs01 150/51"
+              ]
+            },
+            {
+              "id": "omega",
+              "title": "Caçar e relatar",
+              "text": "Derrote 5 Ômega Quebrada e volte à Sibila.",
+              "navi": [
+                "ba_2whs01 150/51"
+              ]
+            },
+            {
+              "id": "portao",
+              "title": "Verificar o portão",
+              "text": "Inspecione o portão e relate a situação.",
+              "navi": [
+                "ba_2whs01 277/290",
+                "ba_2whs01 150/51"
+              ]
+            },
+            {
+              "id": "chaves",
+              "title": "Encontrar 3 chaves",
+              "text": "Inspecione o globo, a câmara fria e o duto de ventilação.",
+              "navi": [
+                "ba_2whs01 110/217",
+                "ba_2whs01 14/282",
+                "ba_2whs01 222/257"
+              ]
+            },
+            {
+              "id": "abrir",
+              "title": "Abrir o segundo andar",
+              "text": "Use as três chaves no portão.",
+              "navi": [
+                "ba_2whs01 277/290"
+              ]
+            },
+            {
+              "id": "cabeca",
+              "title": "Encontrar a cabeça",
+              "text": "Examine a cabeça da autômata no segundo piso.",
+              "navi": [
+                "ba_2whs02 37/312"
+              ]
+            },
+            {
+              "id": "partes",
+              "title": "Recuperar as peças",
+              "text": "Procure corpo, braços e pernas no tempo indicado pela missão (guia: 5 minutos). Volte à cabeça com as peças.",
+              "navi": [
+                "ba_2whs02 31/50",
+                "ba_2whs02 129/82",
+                "ba_2whs02 222/257",
+                "ba_2whs02 37/312"
+              ]
+            },
+            {
+              "id": "final",
+              "title": "Finalizar com Sibila",
+              "text": "Volte ao primeiro piso para concluir.",
+              "navi": [
+                "ba_2whs01 150/51"
+              ]
+            }
+          ],
+          "minLevel": 160,
+          "unlock": "Limpeza do Armazém; Vigiar o Subsolo a partir de 170",
+          "rewards": "15 Vale Varmida (guia comunitário LATAM)"
+        },
+        {
+          "id": "zona-restrita",
+          "title": "Zona Restrita",
+          "summary": "Missão de história individual · nível 130.",
+          "steps": [
+            {
+              "id": "reserva",
+              "title": "Reservar a instância",
+              "text": "Aproxime-se da entrada do jardim secreto e converse com a gerente.",
+              "navi": [
+                "ba_maison 120/321"
+              ]
+            },
+            {
+              "id": "automata",
+              "title": "Iniciar o registro interno",
+              "text": "Interaja com a tela da autômata, mencione o encontro com Varmunt e aceite a gerência temporária.",
+              "navi": []
+            },
+            {
+              "id": "percurso",
+              "title": "Acompanhar a visita",
+              "text": "Siga a autômata, examine a horta, converse com os robôs e derrote os inimigos que aparecem. Pergunte sobre a zona de segurança quando a opção surgir.",
+              "navi": []
+            },
+            {
+              "id": "final",
+              "title": "Concluir a história",
+              "text": "Complete os últimos diálogos sobre Sigma, Kappa e Lambda. Receba a recompensa e desbloqueie a instância repetível.",
+              "navi": []
+            }
+          ],
+          "minLevel": 130,
+          "unlock": "Jardim Secreto",
+          "rewards": "20 Vale Varmida (guia comunitário LATAM)"
+        },
+        {
+          "id": "salvar-elyumina",
+          "title": "Salvando Elyumina",
+          "summary": "Nível 130 · desbloqueio de Ortus Aqua.",
+          "steps": [
+            {
+              "id": "rensiz",
+              "title": "Investigar com Rensiz",
+              "text": "Encontre Rensiz na Estação de Esgoto.",
+              "navi": [
+                "ba_pw02 42/267"
+              ]
+            },
+            {
+              "id": "nid",
+              "title": "Falar com Nid no jardim",
+              "text": "Procure o grupo no jardim.",
+              "navi": [
+                "ba_maison 169/270"
+              ]
+            },
+            {
+              "id": "seiyu",
+              "title": "Aceitar a missão com Seiyu",
+              "text": "Fale com Seiyu e procure Harad para reservar o Jardim Suspenso.",
+              "navi": [
+                "ba_maison 239/47",
+                "ba_maison 238/44"
+              ]
+            },
+            {
+              "id": "papilia",
+              "title": "Derrotar Papilia Violeta",
+              "text": "Conclua Ortus Aqua no modo normal para obter a missão do antídoto. Consulte as instruções da instância na seção de diárias.",
+              "navi": []
+            },
+            {
+              "id": "entrega",
+              "title": "Entregar o antídoto",
+              "text": "Retorne a Seiyu e entregue a cura a Elyumina. A versão repetível se inicia no próximo ciclo.",
+              "navi": [
+                "ba_maison 239/47",
+                "ba_maison 234/51"
+              ]
+            }
+          ],
+          "minLevel": 130,
+          "unlock": "Ortus Aqua",
+          "rewards": "20 Vale Varmida (guia comunitário LATAM)"
+        }
+      ],
+      "daily": [
+        {
+          "id": "transmissor",
+          "title": "Transmissor sem Sinal",
+          "npc": "Gerente Alpha",
+          "minLevel": 130,
+          "requirement": "Investigação dos transmissores concluída.",
+          "text": "No Jardim da Mansão (ba_maison), obtenha 10 Comunicadores de Autômato de Betas Quebradas; volte à gerente.",
+          "reward": "2 Vale Varmida",
+          "navi": [
+            "ba_maison 74/150"
+          ]
+        },
+        {
+          "id": "faxina-esgoto",
+          "title": "Faxina no Esgoto I–III",
+          "npc": "Faxineira Ømega",
+          "minLevel": 130,
+          "requirement": "Registro de visitante liberado.",
+          "text": "Aceite as três missões. Na Estação de Esgoto (ba_pw02) derrote 44 Cachoeira Poluída, 44 Cãibra Poluído e 44 Venenum Poluído. A entrega exige as três contagens completas.",
+          "reward": "2 Vale Varmida pelo conjunto",
+          "navi": [
+            "ba_in01 22/326"
+          ]
+        },
+        {
+          "id": "faxina-usina",
+          "title": "Faxina na Usina I–III",
+          "npc": "Faxineira Ømega",
+          "minLevel": 130,
+          "requirement": "Registro de visitante liberado.",
+          "text": "Na Usina Mágica (ba_pw01), elimine 44 Bellare Elite, 44 Dolor Viciada e 44 Magia Liberta. Retorne após completar as três.",
+          "reward": "2 Vale Varmida pelo conjunto",
+          "navi": [
+            "ba_in01 22/326"
+          ]
+        },
+        {
+          "id": "pitayas",
+          "title": "Brincando com Pitayas",
+          "npc": "Macieza",
+          "minLevel": 150,
+          "requirement": "Estufa liberada; anúncio oficial informa nível 150 para a diária.",
+          "text": "Aceite a cor solicitada no diálogo e elimine 20 Pitayas dessa cor na Estufa (ba_lost). Não é a instância Fazenda de Pitayas.",
+          "reward": "2 Vale Varmida",
+          "navi": [
+            "ba_maison 306/206"
+          ]
+        },
+        {
+          "id": "bioeletronica",
+          "title": "Interferência Bioeletrônica",
+          "npc": "Eorfa",
+          "minLevel": 180,
+          "requirement": "Usina Mágica II; nível 180.",
+          "text": "Consiga 10 Chips de Batata na Usina Mágica II (ba_pw03) e entregue a Eorfa.",
+          "reward": "1 Vale Varmida",
+          "navi": [
+            "ba_maison 79/278"
+          ]
+        },
+        {
+          "id": "tracas",
+          "title": "Limpeza na Biblioteca",
+          "npc": "Bibliotecária Beta",
+          "minLevel": 130,
+          "requirement": "Silêncio na Biblioteca.",
+          "text": "Derrote 20 Traças-de-Livro no Corredor das Memórias (ba_lib).",
+          "reward": "2 Vale Varmida",
+          "navi": [
+            "ba_lib 157/19"
+          ]
+        },
+        {
+          "id": "livros",
+          "title": "Organizando Livros",
+          "npc": "Bibliotecária Beta",
+          "minLevel": 130,
+          "requirement": "Silêncio na Biblioteca.",
+          "text": "Derrote 20 Grimórios Errantes no Corredor das Memórias (ba_lib).",
+          "reward": "2 Vale Varmida",
+          "navi": [
+            "ba_lib 157/19"
+          ]
+        },
+        {
+          "id": "sucata",
+          "title": "Coletando Sucata",
+          "npc": "Tamarin",
+          "minLevel": 130,
+          "requirement": "Silêncio na Biblioteca.",
+          "text": "Destrua 20 Partes de Guardião no Jardim da Mansão (ba_maison).",
+          "reward": "2 Vale Varmida",
+          "navi": [
+            "ba_maison 70/145"
+          ]
+        },
+        {
+          "id": "armazem",
+          "title": "Limpeza do Armazém",
+          "npc": "Sibila",
+          "minLevel": 160,
+          "requirement": "Segredo no Armazém.",
+          "text": "Derrote 20 Caçadores de Coração do Tártaro (ba_2whs01).",
+          "reward": "1 Vale Varmida",
+          "navi": [
+            "ba_2whs01 150/51"
+          ]
+        },
+        {
+          "id": "subsolo",
+          "title": "Vigiar o Subsolo",
+          "npc": "Sibila",
+          "minLevel": 170,
+          "requirement": "Segredo no Armazém; nível 170.",
+          "text": "Derrote 20 Almoxarifes no segundo piso (ba_2whs02).",
+          "reward": "1 Vale Varmida segundo guia de diárias; a página da quest cita 2. Confirme no jogo.",
+          "navi": [
+            "ba_2whs01 150/51"
+          ]
+        },
+        {
+          "id": "agua",
+          "title": "Entre Água Quente e Fria",
+          "npc": "Caldira",
+          "minLevel": 130,
+          "requirement": "Mistério na Sauna.",
+          "text": "Na Sauna (ba_bath), elimine 10 Empregadas Quebradas de balde e 10 de cano; colete também 5 Peças de Autômata Quebrada registradas pela missão.",
+          "reward": "2 Vale Varmida; guia comunitário cita 2 Sais de Banho B",
+          "navi": [
+            "ba_bath 286/68"
+          ]
+        },
+        {
+          "id": "peixes",
+          "title": "Peixe de Água Fervida",
+          "npc": "Vahida",
+          "minLevel": 130,
+          "requirement": "Mistério na Sauna.",
+          "text": "Na Sauna (ba_bath), derrote 15 Marc Escaldado e 15 Carpa Escaldada.",
+          "reward": "2 Vale Varmida",
+          "navi": [
+            "ba_bath 288/68"
+          ]
+        },
+        {
+          "id": "fazenda",
+          "title": "Fazenda de Pitayas",
+          "npc": "Luynan",
+          "minLevel": 130,
+          "requirement": "Legado do Sábio; instância repetível, solo ou grupo.",
+          "text": "Reserve com Luynan. Acompanhe Silka pelas caixas e derrote as ondas de Pitayas. Nas roseiras, interaja com a caixa de madeira para invocar a Árvore de Pitaya. Derrote o chefe, fale com Silka e entregue a Luynan.",
+          "reward": "4 Vale Varmida por ciclo; primeira entrega adicional de 20 segundo guia comunitário.",
+          "navi": [
+            "ba_maison 311/206"
+          ]
+        },
+        {
+          "id": "sweety",
+          "title": "Duelo com Sweety",
+          "npc": "Beta Amêndoa",
+          "minLevel": 130,
+          "requirement": "Desfecho da campanha até liberar o duelo.",
+          "text": "Pegue Coletar Núcleos antes de reservar. Enfrente Sweety, saindo da célula marcada para evitar o Laser Rastreador. Após derrotá-la, obtenha 10 Núcleos de Autômata Quebrada nos pontos da instância e conclua a entrega com Amêndoa.",
+          "reward": "6 Vale Varmida",
+          "navi": [
+            "ba_in01 28/255"
+          ]
+        },
+        {
+          "id": "jardim",
+          "title": "Jardim Secreto",
+          "npc": "Gerente da Zona Restrita / Autômata",
+          "minLevel": 130,
+          "requirement": "Zona Restrita concluída. Normal 130+, difícil 180+.",
+          "text": "Reserve a dificuldade adequada. Limpe as salas e enfrente Kappa (normal) ou Lambda (difícil). Elimine as peças de guardião nos cantos para reduzir a proteção do chefe; permaneça na tela até a vitória. Conclua com Sigma.",
+          "reward": "Normal: 6 Vale Varmida; difícil: caixa aleatória H, conforme guia comunitário.",
+          "navi": [
+            "ba_maison 120/321"
+          ]
+        },
+        {
+          "id": "ortus",
+          "title": "Ortus Aqua / Jardim Suspenso",
+          "npc": "Seiyu e Harad",
+          "minLevel": 130,
+          "requirement": "Salvando Elyumina; normal 130+, difícil 180+. Apenas um modo por ciclo.",
+          "text": "Aceite primeiro Caçar Papilia Violeta (ou Rubra no difícil) e Encontrar Jardineiras com Seiyu. Reserve com Harad. Avance pelas salas eliminando os monstros e obtenha o Biscoito da Jardineira. No chefe, conduza as papilas aos pilares da cor correspondente para evitar penalidade. Fale com a Jardineira para sair e entregue as duas tarefas.",
+          "reward": "4 Vale Varmida por missão (8 se entregar chefe e jardineiras).",
+          "navi": [
+            "ba_maison 239/47",
+            "ba_maison 238/44"
+          ]
+        }
+      ],
+      "equipment": [
+        {
+          "id": "evolucao",
+          "title": "Evoluir Ilusión em Automatron A/B",
+          "cost": "630 ou 900 / 1.050 ou 1.500 Vale Varmida (fontes divergentes)",
+          "text": "Fale com Epsilon no refeitório. A armadura, capa e calçado exigem a peça Ilusión comum correspondente +9; acessórios exigem o Ilusión correspondente. A troca consome a peça antiga: cartas, módulos e refino não passam para a nova. Tipo A orientado a dano físico; B a dano mágico, mas escolha pelo conjunto e atributos da build.",
+          "navi": [
+            "ba_maison 137/96",
+            "ba_in01 87/383"
+          ],
+          "minLevel": 160,
+          "items": [
+            "Colete, Motor e Perna: 630 por peça (bROWiki LATAM atual) ou 900 (guia myROverse de novembro).",
+            "Soquete e Turbina: 1.050 cada (bROWiki LATAM) ou 1.500 (myROverse).",
+            "Cinco peças: 3.990 ou 5.700 Vales, além das peças Ilusión necessárias.",
+            "Escudos Automatron são de origem distinta; a loja de JoyCoins é citada na literatura, disponibilidade atual não confirmada."
+          ],
+          "note": "Não compre ou refine uma peça apenas para a troca antes de olhar o preço e requisitos atuais no NPC. Não foi possível confirmar qual tabela de preços está vigente no Nidhogg."
+        },
+        {
+          "id": "automodulos",
+          "title": "Encantar com Automódulos",
+          "cost": "90 Vale Varmida por caixa aleatória",
+          "text": "Troque com Upsilon para obter uma caixa de Automódulos. Depois leve o módulo escolhido a Liza com a peça equipada. Limite geral: 3 encantos por peça; limites por tipo e slot variam. Até dois Fantásticos distintos quando a peça permite. Confira compatibilidade antes de aplicar.",
+          "navi": [
+            "ba_in01 87/380",
+            "ba_in01 87/370"
+          ],
+          "minLevel": 160,
+          "items": [
+            "Físico: priorize o tipo de dano efetivo da sua habilidade, crítico quando aplicável, ATQ e redução de pós-conjuração conforme a build.",
+            "Mágico: considere dano mágico, MATQ e conjuração conforme a habilidade.",
+            "Para sustain, avalie HP/SP e redução de custo; não encante por sorte sem verificar a descrição."
+          ],
+          "note": "A aplicação do módulo escolhido é indicada como segura e preserva refino/cartas; o sorteio da caixa é aleatório. Os encantos aplicados não são resetáveis pelo sistema comum."
+        },
+        {
+          "id": "refino",
+          "title": "Refinadores do refeitório",
+          "cost": "Preço de referência: 10kk Ilusión / 30kk Automatron",
+          "text": "Chuvubo vende cubos comuns. Nas fichas LATAM, Refinador de Ilusión (100251) e Refinador de Automatron (100252) transformam a peça comum compatível refinada em +4 em +7. Não é um cubo +9 nem o de Apoio do Booster.",
+          "navi": [
+            "ba_in01 87/376"
+          ],
+          "minLevel": 160,
+          "items": [
+            "Colete, Motor e Perna A/B da família correspondente.",
+            "Acessórios não constam nas listas de compatibilidade."
+          ],
+          "note": "Confirme valores no NPC; para converter a peça Ilusión ainda será preciso obter +9."
+        },
+        {
+          "id": "pecado",
+          "title": "Armas do Pecado",
+          "cost": "Drop dos monstros da Mansão",
+          "text": "As armas são de nível 150 e podem vir com opções aleatórias. Escolha a arma específica da classe e procure o monstro que a derruba nas fichas LATAM. Upsilon oferece aprimoradores de opções aleatórias; a troca comunitária informa 45 Vales ou 1,5kk, confirme o menu.",
+          "navi": [
+            "ba_in01 87/380"
+          ],
+          "minLevel": 150,
+          "items": [
+            "O tipo de aprimorador depende da arma e da build.",
+            "Rerrolar muda as opções aleatórias, não equivale a encantar a armadura."
+          ],
+          "note": "Antes de comprar ou gastar o aprimorador, confira as opções e a descrição atual do item."
+        },
+        {
+          "id": "booster",
+          "title": "Automatron [Apoio] do Booster",
+          "cost": "Evento de evolução · obtenção separada",
+          "text": "Se estiver usando um personagem Booster, priorize verificar o menu de equipamentos de Apoio. O Automatron [Apoio] é uma família com IDs e restrições próprias, não a evolução comum de Epsilon. O item [Apoio] Refinador de Automatron (101455) eleva Colete, Motor e Perna A/B de Apoio a +11; a ficha LATAM confirma nível 160.",
+          "navi": [],
+          "minLevel": 160,
+          "items": [
+            "Não misture peças comuns e de Apoio esperando o mesmo combo.",
+            "Não use os Vales ou zeny do conjunto comum sem verificar se o benefício do evento cobre a peça desejada."
+          ],
+          "note": "O guia oficial do Booster atual indica período até 04/01/2027; confira a disponibilidade no jogo. Não foi confirmado o custo exato no menu do evento."
+        }
+      ],
+      "sources": [
+        {
+          "name": "Notas oficiais: 17.2, missões e instâncias (31/03/2026)",
+          "url": "https://ro.gnjoyamericas.com/pt/news/notice/308"
+        },
+        {
+          "name": "Notas de desenvolvimento: requisito 17.1 e níveis 150/160",
+          "url": "https://ro.gnjoyamericas.com/pt/news/update/11"
+        },
+        {
+          "name": "Campanha — guia comunitário LATAM",
+          "url": "https://ragnaplace.com/en/ro/wiki/browiki/Legado_do_S%C3%A1bio"
+        },
+        {
+          "name": "Cliente LATAM: coleta de 5 núcleos (quest 18002)",
+          "url": "https://ragnaplace.com/pt/ro/latam/quest/18002/o-legado-do-sabio"
+        },
+        {
+          "name": "Estação de Esgoto — NPCs",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/ba_pw02/estacao-de-esgoto"
+        },
+        {
+          "name": "Usina Mágica — NPCs",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/ba_pw01/usina-magica-1"
+        },
+        {
+          "name": "Jardim da Mansão — mapa e NPCs LATAM",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/ba_maison"
+        },
+        {
+          "name": "Interior da Mansão — NPCs LATAM",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/ba_in01/interior-da-mansao"
+        },
+        {
+          "name": "Beta Quebrada — objetivos do cliente e drops",
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/20630/beta-quebrada"
+        },
+        {
+          "name": "Silêncio na Biblioteca — roteiro",
+          "url": "https://ragnaplace.com/zh-s/ro/wiki/browiki/Sil%C3%AAncio_na_Biblioteca"
+        },
+        {
+          "name": "Corredor das Memórias — mapa e NPCs",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/ba_lib/corredor-das-memorias"
+        },
+        {
+          "name": "Mistério na Sauna — roteiro",
+          "url": "https://ragnaplace.com/en/ro/wiki/browiki/Mist%C3%A9rio_na_Sauna"
+        },
+        {
+          "name": "Sauna Meditatio — mapa e NPCs",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/ba_bath"
+        },
+        {
+          "name": "Segredo no Armazém — roteiro",
+          "url": "https://ragnaplace.com/ja/ro/wiki/browiki/Segredo_no_Armaz%C3%A9m"
+        },
+        {
+          "name": "Armazém Tártaro — mapa e NPCs",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/ba_2whs01"
+        },
+        {
+          "name": "Zona Restrita — roteiro",
+          "url": "https://ragnaplace.com/en/ro/wiki/browiki/Zona_Restrita"
+        },
+        {
+          "name": "Salvando Elyumina — roteiro",
+          "url": "https://ragnaplace.com/pt/wiki/browiki/Salvando_Elyumina"
+        },
+        {
+          "name": "Aventuras na Mansão — diárias e objetivos",
+          "url": "https://ragnaplace.com/en/ro/wiki/browiki/Aventuras_na_Mans%C3%A3o"
+        },
+        {
+          "name": "Cliente LATAM: Faxina no Esgoto II",
+          "url": "https://ragnaplace.com/pt/ro/latam/quest/5894/faxina-no-esgoto-ii"
+        },
+        {
+          "name": "Fazenda de Pitayas",
+          "url": "https://ragnaplace.com/zh-t/ro/wiki/browiki/Fazenda_de_Pitayas"
+        },
+        {
+          "name": "Duelo com Sweety",
+          "url": "https://ragnaplace.com/de/ro/wiki/browiki/Duelo_com_Sweety"
+        },
+        {
+          "name": "Jardim Secreto",
+          "url": "https://ragnaplace.com/zh-s/ro/wiki/browiki/Jardim_Secreto"
+        },
+        {
+          "name": "Ortus Aqua",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Ortus_Aqua"
+        },
+        {
+          "name": "Automatron — preços e encantamentos (bROWiki LATAM)",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Equipamentos_Automatron"
+        },
+        {
+          "name": "Automatron — preços divergentes (myROverse, 04/11/2026)",
+          "url": "https://myroverse.com/ro-latam-guia-de-equipamentos-equipamentos-automatron/"
+        },
+        {
+          "name": "Armas do Pecado — obtenção (myROverse)",
+          "url": "https://myroverse.com/ro-latam-guia-de-equipamentos-armas-do-pecado/"
+        },
+        {
+          "name": "Colete Automatron normal — nível 160",
+          "url": "https://ragnaplace.com/pt/ro/latam/item/450127"
+        },
+        {
+          "name": "Refinador de Ilusión comum",
+          "url": "https://ragnaplace.com/pt/ro/latam/item/100251"
+        },
+        {
+          "name": "Refinador de Automatron comum",
+          "url": "https://ragnaplace.com/pt/ro/latam/item/100252/refinador-de-automatron"
+        },
+        {
+          "name": "[Apoio] Refinador de Automatron +11 — ficha LATAM",
+          "url": "https://ragnaplace.com/pt/ro/latam/item/101455/apoio-refinador-de-automatron"
+        },
+        {
+          "name": "Evento de Evolução — guia oficial de dezembro",
+          "url": "https://ro.gnjoyamericas.com/pt/news/notice/463"
+        }
+      ]
     }
   ]
 }

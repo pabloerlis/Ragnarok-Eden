@@ -49,9 +49,10 @@ Se já houver checkout, conserve alterações locais do proprietário; faça fet
 ### Episódios e quests
 
 - Adicione novos episódios ao array `episodes` de `web/episodes.json` (schema 1). Cada entrada tem ID fixo, requisitos, níveis, notas e listas `main`, `side`, `daily`, `equipment`, `sources`. Fases e passos têm IDs estáveis; os comandos de NPC devem utilizar código de mapa e coordenadas confirmadas (`mapa x/y`). Não invente valores ou traduções. Indique explicitamente lacunas, opcionais e sequência de pré-requisitos. Os dados de 17.1 são a referência de estrutura, não a fonte dos dados de outros episódios.
+- Desde 1.20.0, fases, diárias e equipamentos podem declarar `minLevel` inteiro entre o nível de acesso do episódio e 300. Ausente, a fase/diária usa o nível geral; o nível de uso do conjunto permanece em `equipmentLevel`. O nível por equipamento é informativo. O nível por fase/diária bloqueia marcação tanto no HTML quanto no handler; não automatize a validação de requisitos de história.
 - O progresso fica em `profile.episodeChecks`, incluído pelo backup e sanitizado por `cleanState`. IDs são montados com episódio, fase e passo; as diárias usam fase `daily`. Não mude IDs de etapas existentes. O progresso de campanhas não é apagado por limpar a rota do Éden. Reiniciar as diárias afeta somente as atividades do episódio selecionado; não supor reset de servidor.
 - Valide os dados com `node scripts/test-episode-flow.js` e a interface com `node scripts/test-episode-browser.js`. Os testes de navegador cobrem largura mobile e desktop, offline, comandos, marcações e restauração. Preserve a apresentação em seções expansíveis e o próximo passo pendente. Fontes aparecem em links explícitos; não use assets copiados do jogo.
-- Para o próximo episódio, consulte primeiro anúncios oficiais LATAM e depois guias comunitários LATAM para NPCs, coordenadas e detalhes. Quando fontes divergirem (ex.: preço de Grácil), mostre a divergência e requeira confirmação no jogo.
+- Para o próximo episódio, consulte primeiro anúncios oficiais LATAM e depois guias comunitários LATAM para NPCs, coordenadas e detalhes. Quando fontes divergirem (ex.: preço de Grácil ou de Automatron comum), mostre a divergência e requeira confirmação no jogo.
 
 ### Atualizador e progresso (APK-base 2)
 

@@ -10,11 +10,13 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidade no mesmo commit das mudanças. Se o proprietário disser apenas **Continue**, a próxima etapa registrada deve ser executada. Ao final de cada sessão, deixe o próximo passo explícito tanto no Git quanto na resposta.
 
-## Episódios e quests (v1.18.0)
+## Episódios e quests (v1.20.0)
 
 - **Episódios → 17.1 · Ilusión**: seis fases da história, 40 passos individuais marcáveis, níveis de acesso/equipamento, NPCs, comandos /navi copiáveis, instruções das três instâncias da campanha e liberações.
 - **Extras e diárias**: Procurando Patrick (cinco passos, 20 Núcleos COR), Ocupação OS (entrada/requisitos oficiais; roteiro interno pendente de validação), quatro diárias e Memorial COR repetível. A marcação das diárias é manual por ciclo e pode ser reiniciada sem apagar a campanha.
 - **Equipamentos**: Ilusión normal A/B, Armas OS, módulos e Grácil, custos e NPCs. Ilusión normal e de Apoio do Booster são conjuntos distintos. A campanha (nível 110, Terra Gloria ou passe) é separada do nível de uso das peças Ilusión/OS (130).
+- **17.2 · Legado do Sábio**: nível 130 após 17.1, seis fases e 41 passos da campanha, cinco missões complementares (30 passos), 16 cartões de atividades repetíveis, incluindo as quatro instâncias. Os níveis específicos das atividades e dos equipamentos aparecem no guia; passos e diárias ficam indisponíveis abaixo do nível exigido.
+- **Automatron**: evolução dos equipamentos Ilusión comuns, Automódulos, refinadores, armas do Pecado (150) e distinção das peças de Apoio. O conjunto comum requer nível 160. As duas tabelas comunitárias de preços em Vale Varmida divergem e ficam identificadas; confirme o menu de troca no Nidhogg.
 - Os passos têm IDs estáveis e ficam em `profiles[personagem].episodeChecks` no backup local; não são misturados à rota de caçadas do Éden. O catálogo de 343 missões permanece intacto. Tudo funciona com o pacote web local; links de referência são abertos somente por ação do usuário.
 - O arquivo `web/episodes.json` permite ampliar o seletor com novos episódios, sem alterar o catálogo de placas ou o APK. As indicações são pesquisadas em fontes LATAM, não consultam a conta do jogo.
 
@@ -30,7 +32,7 @@ A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidad
 
 ## Referências visuais complementares (v1.19.0)
 - Todos os 345 alvos de caça nomeados do catálogo têm recurso de consulta: 159 miniaturas existentes offline e 186 fichas LATAM online com IDs específicos. Inclui placas regulares, campeões e caçadas diárias. Objetivos genéricos não recebem imagem inventada.
-- As sete placas regulares/especial têm link para ficha visual e comando /navi no menu expandido. As missões e o episódio 17.1 exibem links online para NPCs em 27 posições verificadas, incluindo os pontos das cinco diárias/repetíveis do episódio.
+- As sete placas regulares/especial têm link para ficha visual e comando /navi no menu expandido. As missões e o episódio 17.1 exibem links online para NPCs em 27 posições verificadas até a versão 1.19.0, incluindo os pontos das cinco diárias/repetíveis do episódio. A versão 1.20.0 adiciona 59 pontos para o 17.2 (86 posições totais).
 - Links são voluntários; exigem Internet e não embutem imagens externas. Nenhum novo PNG foi publicado. As missões, IDs, filtros e progresso permanecem intactos. Fontes e bloqueios em [Miniaturas de referência](docs/miniaturas.md).
 
 ## Miniaturas de monstros (v1.15.0)
