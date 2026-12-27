@@ -30,6 +30,12 @@ A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidad
 - A caçada especial nível 130 exibe **Laurell Weinder Alfa — Cobaia Mago**; buscas pelos nomes alternativos Laura Wendell Alfa e Laura Wendel Alpha também encontram a missão. O objetivo exato, o ID e o progresso permanecem inalterados.
 - A variante Alfa tem 3 exemplares cadastrados no BioLab 2, com respawn de 3 min nas bases LATAM; a nota do objetivo diferencia a população do mapa da meta da caçada especial, que ainda depende de confirmação em jogo. A Cobaia Mago regular exige 30 abates.
 
+## Regra de cobertura visual (v1.20.1)
+
+- O objetivo é exibir a imagem correta de cada NPC, monstro, variante, placa, chefe, item e equipamento relevante no próprio guia, não somente um link externo.
+- O app aceita miniaturas locais autorizadas de NPCs e placas por ID exato. A cobertura atual permanece 159/345 monstros, 0/86 pontos de NPC/objeto e 0/7 placas com imagem local; os demais registros online são fallback e as lacunas de episódios precisam de inventário.
+- Recursos adicionais dependem de identificação e autorização compatível com o guia; o pacote mantém o uso offline, e a expansão total deve respeitar os limites do shell (300 arquivos/32 MiB).
+
 ## Referências visuais complementares (v1.19.0)
 - Todos os 345 alvos de caça nomeados do catálogo têm recurso de consulta: 159 miniaturas existentes offline e 186 fichas LATAM online com IDs específicos. Inclui placas regulares, campeões e caçadas diárias. Objetivos genéricos não recebem imagem inventada.
 - As sete placas regulares/especial têm link para ficha visual e comando /navi no menu expandido. As missões e o episódio 17.1 exibem links online para NPCs em 27 posições verificadas até a versão 1.19.0, incluindo os pontos das cinco diárias/repetíveis do episódio. A versão 1.20.0 adiciona 59 pontos para o 17.2 (86 posições totais).

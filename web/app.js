@@ -361,19 +361,28 @@ function verifiedNpcLink(ref,label) {
   const valid=new RegExp('^https://ragnaplace\\.com/(?:pt|en|es)/ro/latam/npc/'+ref.id+'(?:/[a-z0-9-]+)?/?$');
   return valid.test(ref.url)?externalLink(ref.url,label||ref.name):'';
 }
+// Local reference portraits must match the exact database ID. A link alone
+// is not a portrait. Assets are included only after provenance validation.
+function referenceThumbnail(ref,kind) {
+  if(!ref||!Number.isInteger(ref.id)||ref.id<=0||!['npcs','boards'].includes(kind))return '';
+  const img=ref.image;
+  if(!img||img.path!=='assets/'+kind+'/'+ref.id+'.png'||typeof img.source!=='string'||!img.source.trim()||typeof img.permission!=='string'||!img.permission.trim())return '';
+  return '<img class="monster-thumbnail reference-thumbnail" src="'+esc(img.path)+'" alt="'+esc(ref.name)+'" width="56" height="56" loading="lazy" decoding="async">';
+}
 function npcReferenceLink(coord) {
   if(typeof coord!=='string')return '';
   const key=coord.trim().replace(/^(\S+)\s+(\d+)\s+(\d+)$/,'$1 $2/$3');
   const refs=db?.npcReferences;
   const ref=refs&&Object.prototype.hasOwnProperty.call(refs,key)?refs[key]:null;
   const link=verifiedNpcLink(ref);
-  return link?'<span class="monster-reference npc-reference">Ver referência online: '+link+'</span>':'';
+  const thumbnail=link?referenceThumbnail(ref,'npcs'):'';
+  return link?'<span class="monster-reference npc-reference'+(thumbnail?' has-thumbnail':'')+'">'+thumbnail+'<span>Ver referência online: '+link+'</span></span>':'';
 }
 function boardReferenceLink(board) {
   const refs=db?.boardReferences;
   const ref=refs&&Object.prototype.hasOwnProperty.call(refs,board)?refs[board]:null;
   const link=verifiedNpcLink(ref,'Ver placa online');
-  return link?'<div class="board-reference map-line">'+link+mapButton(ref.coord)+'</div>':'';
+  return link?'<div class="board-reference map-line">'+referenceThumbnail(ref,'boards')+link+mapButton(ref.coord)+'</div>':'';
 }
 function sourceLabel(id) {
   if (db.sourceLabels?.[id]) return db.sourceLabels[id];

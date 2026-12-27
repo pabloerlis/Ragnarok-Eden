@@ -65,6 +65,14 @@ Se já houver checkout, conserve alterações locais do proprietário; faça fet
 
 O usuário solicitou uma representação visual por monstro, não uma folha de animações. A preferência é pelo visual 2D do Ragnarok Online clássico de PC, nunca derivados mobile. Não é necessário GIF animado no aplicativo; um quadro estático é suficiente.
 
+### Critério obrigatório de entrega visual
+
+A solicitação de 27/12/2026 estende a cobertura a **todos** os elementos identificáveis: monstros (inclusive caçadas especiais e repetíveis), NPCs, placas, objetos, chefes, itens e equipamentos de acesso/troca, nos episódios e nas demais telas. Levante cada entidade com a missão, nome, ID e, quando relevante, coordenada. Para episódios, as entidades em texto livre precisam de inventário estruturado; coordenadas de passagem não são personagens. Para cada entidade, registre uma imagem incorporada, somente ficha externa ou lacuna de identificação/autorização. O status "completo" exige arquivo ou região de atlas de imagem efetivamente visível, correto, com origem e uso autorizado; não basta uma ficha online.
+
+Desde 1.20.1, `npcReferences` e `boardReferences` aceitam opcionalmente o campo `image`: `{"path":"assets/npcs/ID.png","source":"origem verificável","permission":"evidência de permissão e escopo"}` (para placas, `assets/boards/ID.png`). Use o ID exato numérico do registro; ambos os campos de procedência são obrigatórios quando existir imagem. O validador rejeita caminho/ID incorreto, PNG ausente ou inválido e arquivos soltos sem registro. O app mostra a miniatura compacta ao lado do link em missões e episódios ou placa expandida, sem dependência de rede; não exibe imagem se os dados forem inválidos. A validação dos campos não comprova a autorização legal: verificar e registrar evidência antes da incorporação. O gerador de monstros agora aceita as especiais/diárias além das placas regulares.
+
+Quando a quantidade de imagens ultrapassar a capacidade do shell (300 arquivos, 32 MiB), projetar atlas com índices de recorte por ID, tamanhos moderados, carregamento sob demanda e validação de cada região. Não exceder os limites atuais nem usar atlas como justificativa para redistribuir sprites não autorizados. Reaproveite a miniatura do mesmo ID quando apropriado; não confunda variantes nem conte transparência, ícone genérico, ligação ou placeholder como imagem. A [orientação preliminar da Gravity de 18/12/2026](https://www.gnjoy.asia/news/detail.php?id=215) admite guias baseados em capturas próprias do usuário ou materiais aos quais tenha direito de uso; não é uma autorização geral para extrair ou redistribuir sprites de terceiros.
+
 ### 3.1. Descobrir o lote
 
 Use a lista do próprio gerador; substitua a placa pelos nomes literais `1–39`, `40–69`, `70–99`, `100–110`, `120–140`, `130+`.
@@ -80,7 +88,7 @@ python3 scripts/prepare-sprites.py --list '1–39' |
   done
 ```
 
-O comando imprime nome exato e nome ASCII esperado. Conte alvos nomeados por faixa e no conjunto das placas, eliminando duplicatas no total. “Monstros do mapa” e objetivos genéricos não representam espécie e não devem receber imagem. Se um monstro já tem uma miniatura correta, reutilize-a automaticamente; não duplique o PNG por placa.
+O comando imprime nome exato e nome ASCII esperado. O gerador sem argumentos abrange todas as categorias de caçadas nomeadas, inclusive especiais, SJM e diárias. Conte alvos nomeados por faixa e no conjunto das placas, eliminando duplicatas no total. “Monstros do mapa” e objetivos genéricos não representam espécie e não devem receber imagem. Se um monstro já tem uma miniatura correta, reutilize-a automaticamente; não duplique o PNG por placa.
 
 ### 3.2. Confirmar identidade e permissão
 

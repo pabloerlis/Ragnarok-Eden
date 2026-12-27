@@ -4,6 +4,7 @@ from collections import Counter
 import hashlib
 import json
 import re
+import runpy
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -128,10 +129,22 @@ require(set(sprites) | set(monster_refs) == named_targets, "Alvo nomeado sem min
 require(all((root/file).is_file() for file in sprites.values()), "Arquivo de miniatura ausente")
 require(len({ref["id"] for ref in monster_refs.values()}) == len(monster_refs), "ID de referência de monstro duplicado")
 
-def check_npc_ref(ref, label):
+check_png = runpy.run_path(str(Path(__file__).with_name("prepare-sprites.py")))["check_png"]
+registered_reference_images = set()
+
+def check_npc_ref(ref, label, kind):
     require(isinstance(ref, dict) and integer(ref.get("id"), 1) and nonempty(ref.get("name")) and nonempty(ref.get("url")), f"NPC inválido: {label}")
     pattern = rf"https://ragnaplace\.com/(?:pt|en|es)/ro/latam/npc/{ref['id']}(?:/[a-z0-9-]+)?/?"
     require(bool(re.fullmatch(pattern, ref["url"])), f"URL de NPC inválida: {label}")
+    if "image" in ref:
+        img = ref["image"]
+        require(isinstance(img, dict) and img.get("path") == f"assets/{kind}/{ref['id']}.png"
+                and nonempty(img.get("source")) and nonempty(img.get("permission")),
+                f"Imagem sem identidade, origem ou autorização documentada: {label}")
+        path = root / img["path"]
+        require(path.is_file(), f"Imagem cadastrada não encontrada: {label}")
+        check_png(path)
+        registered_reference_images.add(img["path"])
 
 def exact_coord(coord):
     return isinstance(coord, str) and bool(re.fullmatch(r"[a-z0-9_]+ \d{1,3}/\d{1,3}", coord))
@@ -140,14 +153,23 @@ npc_refs = data.get("npcReferences", {})
 require(isinstance(npc_refs, dict), "Referências de NPC inválidas")
 for coord, ref in npc_refs.items():
     require(exact_coord(coord), f"Coordenada de referência NPC inválida: {coord}")
-    check_npc_ref(ref, coord)
+    check_npc_ref(ref, coord, "npcs")
 board_refs = data.get("boardReferences", {})
 require(isinstance(board_refs, dict), "Referências de placa inválidas")
 require(set(board_refs) == {"1–39","40–69","70–99","100–110","120–140","130+","Especiais"}, "Placas sem referência")
 for board, ref in board_refs.items():
-    check_npc_ref(ref, board)
+    check_npc_ref(ref, board, "boards")
     require(exact_coord(ref.get("coord")), f"Placa sem coordenada: {board}")
-print(f"Cobertura visual: {len(named_targets)} alvos nomeados / {len(sprites)} PNG / {len(monster_refs)} fichas; {len(board_refs)} placas e {len(npc_refs)} locais de NPC.")
+actual_reference_images = {p.relative_to(root).as_posix() for kind in ("npcs", "boards")
+                           for p in (root / "assets" / kind).glob("*.png")}
+require(actual_reference_images == registered_reference_images, "Imagem de NPC/placa sem registro correspondente")
+# Report local coverage separately from reference-only coverage.
+npc_local = sum("image" in ref for ref in npc_refs.values())
+board_local = sum("image" in ref for ref in board_refs.values())
+print(f"Cobertura de imagens incorporadas: monstros {len(sprites)}/{len(named_targets)}; "
+      f"NPCs/objetos cadastrados {npc_local}/{len(npc_refs)}; placas {board_local}/{len(board_refs)}.")
+print(f"Somente ficha online: {len(set(monster_refs)-set(sprites))} monstros; "
+      f"{len(npc_refs)-npc_local} pontos de NPC/objeto; {len(board_refs)-board_local} placas.")
 
 adj = data.get("mapAdjacency",{})
 adjSources = data.get("mapAdjacencySources",{})
