@@ -110,13 +110,44 @@ for q in quests:
 # External visual references are data page links, not embedded third-party images.
 monster_refs = data.get("monsterReferences", {})
 require(isinstance(monster_refs, dict), "Referências de monstros inválidas")
-named_targets = {o["target"] for q in quests if q["kind"] == "plate" for o in q["objectives"] if o["action"] == "caçar" and not o.get("anyMonster") and o["target"] != "Monstros do mapa"}
+named_targets = {o["target"] for q in quests for o in q["objectives"] if o["action"] == "caçar" and not o.get("anyMonster") and o["target"] != "Monstros do mapa"}
 for target, ref in monster_refs.items():
     require(target in named_targets and isinstance(ref, dict), f"Referência de monstro fora do catálogo: {target}")
     require(integer(ref.get("id"), 1) and nonempty(ref.get("url")), f"Referência de monstro incompleta: {target}")
     ident = ref["id"]
     pattern = rf"https://(?:ragnaplace\.com/(?:pt|en|es)/ro/latam/mob/{ident}(?:/[a-z0-9-]+)?/?|latamro\.com/monstro/{ident}/?)"
     require(bool(re.fullmatch(pattern, ref["url"])), f"Referência de monstro inválida: {target}")
+
+
+# All individually named targets need a local image or a verified reference.
+sprites_match = re.fullmatch(r'window\.EdenMobSprites = Object\.freeze\((\{.*\})\);\s*', (root/"monster-sprites.js").read_text(), re.S)
+require(sprites_match is not None, "Índice de miniaturas inválido")
+sprites = json.loads(sprites_match[1])
+require(set(sprites) <= named_targets, "Miniaturas fora dos objetivos nomeados")
+require(set(sprites) | set(monster_refs) == named_targets, "Alvo nomeado sem miniatura nem ficha")
+require(all((root/file).is_file() for file in sprites.values()), "Arquivo de miniatura ausente")
+require(len({ref["id"] for ref in monster_refs.values()}) == len(monster_refs), "ID de referência de monstro duplicado")
+
+def check_npc_ref(ref, label):
+    require(isinstance(ref, dict) and integer(ref.get("id"), 1) and nonempty(ref.get("name")) and nonempty(ref.get("url")), f"NPC inválido: {label}")
+    pattern = rf"https://ragnaplace\.com/(?:pt|en|es)/ro/latam/npc/{ref['id']}(?:/[a-z0-9-]+)?/?"
+    require(bool(re.fullmatch(pattern, ref["url"])), f"URL de NPC inválida: {label}")
+
+def exact_coord(coord):
+    return isinstance(coord, str) and bool(re.fullmatch(r"[a-z0-9_]+ \d{1,3}/\d{1,3}", coord))
+
+npc_refs = data.get("npcReferences", {})
+require(isinstance(npc_refs, dict), "Referências de NPC inválidas")
+for coord, ref in npc_refs.items():
+    require(exact_coord(coord), f"Coordenada de referência NPC inválida: {coord}")
+    check_npc_ref(ref, coord)
+board_refs = data.get("boardReferences", {})
+require(isinstance(board_refs, dict), "Referências de placa inválidas")
+require(set(board_refs) == {"1–39","40–69","70–99","100–110","120–140","130+","Especiais"}, "Placas sem referência")
+for board, ref in board_refs.items():
+    check_npc_ref(ref, board)
+    require(exact_coord(ref.get("coord")), f"Placa sem coordenada: {board}")
+print(f"Cobertura visual: {len(named_targets)} alvos nomeados / {len(sprites)} PNG / {len(monster_refs)} fichas; {len(board_refs)} placas e {len(npc_refs)} locais de NPC.")
 
 adj = data.get("mapAdjacency",{})
 adjSources = data.get("mapAdjacencySources",{})

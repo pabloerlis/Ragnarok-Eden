@@ -19,7 +19,21 @@ setImmediate(()=>{
   assert.equal(run("db.quests.length"),data.quests.length);
   assert.equal(run("filtered().length"),data.quests.filter(q=>q.level<=100).length);
   // A reference is a voluntary external link only if an exact local thumbnail is unavailable.
-  assert.ok(Object.keys(data.monsterReferences).length>=23);
+  assert.equal(Object.keys(data.monsterReferences).length,186);
+  const sprites=JSON.parse(fs.readFileSync('web/monster-sprites.js','utf8').match(/Object.freeze\((\{[\s\S]*\})\)/)[1]);
+  const targets=new Set(data.quests.flatMap(q=>q.objectives.filter(o=>o.action==='caçar'&&!o.anyMonster&&o.target!=='Monstros do mapa').map(o=>o.target)));
+  assert.equal(targets.size,345);
+  assert.equal(Object.keys(sprites).length,159);
+  for(const target of targets)assert.ok(sprites[target]||data.monsterReferences[target],target);
+  assert.equal(data.monsterReferences['Golem Ancestral'].id,20271);
+  assert.equal(data.monsterReferences['Ursinho Azul'].id,20259);
+  assert.match(run("npcReferenceLink('moc_para01 29 35')"),/4559.*Estoquista/);
+  assert.equal(run("npcReferenceLink('moc_para01 29/34')"),'');
+  assert.match(run("boardReferenceLink('130+')"),/4551.*Ver placa online/);
+  assert.match(run("boardReferenceLink('130+')"),/44\/38/);
+  assert.equal(run("boardReferenceLink('Diárias')"),'');
+  assert.equal(run("verifiedNpcLink({id:4559,name:'Estoquista',url:'https://ragnaplace.com/pt/ro/latam/npc/4560'})"),'');
+
   for(const [target,reference] of Object.entries(data.monsterReferences)){
     context.refTarget=target; context.refURL=reference.url;
     assert.ok(run("monsterReferenceLinks({objectives:[{action:'caçar',target:refTarget}]}).includes(refURL)"), target);

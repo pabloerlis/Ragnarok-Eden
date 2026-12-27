@@ -28,9 +28,10 @@ A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidad
 - A caçada especial nível 130 exibe **Laurell Weinder Alfa — Cobaia Mago**; buscas pelos nomes alternativos Laura Wendell Alfa e Laura Wendel Alpha também encontram a missão. O objetivo exato, o ID e o progresso permanecem inalterados.
 - A variante Alfa tem 3 exemplares cadastrados no BioLab 2, com respawn de 3 min nas bases LATAM; a nota do objetivo diferencia a população do mapa da meta da caçada especial, que ainda depende de confirmação em jogo. A Cobaia Mago regular exige 30 abates.
 
-## Referências visuais complementares (v1.16.0)
-- 23 monstros ainda sem imagem local (3 da placa 1–39 e 20 da 40–69) agora têm ficha individual LATAM verificada por nome e ID. Ao expandir a missão, o link **Ficha e imagem online** permite abrir a página da base de dados. Não são imagens baixadas, não há hotlink nem carregamento externo automático; a consulta do link requer Internet.
-- As 159 miniaturas locais existentes permanecem disponíveis offline; as missões, os IDs, os filtros e o progresso não foram alterados. A incorporação de novos arquivos exige confirmação de permissão compatível. Fontes e bloqueios em [Miniaturas de referência](docs/miniaturas.md).
+## Referências visuais complementares (v1.19.0)
+- Todos os 345 alvos de caça nomeados do catálogo têm recurso de consulta: 159 miniaturas existentes offline e 186 fichas LATAM online com IDs específicos. Inclui placas regulares, campeões e caçadas diárias. Objetivos genéricos não recebem imagem inventada.
+- As sete placas regulares/especial têm link para ficha visual e comando /navi no menu expandido. As missões e o episódio 17.1 exibem links online para NPCs em 27 posições verificadas, incluindo os pontos das cinco diárias/repetíveis do episódio.
+- Links são voluntários; exigem Internet e não embutem imagens externas. Nenhum novo PNG foi publicado. As missões, IDs, filtros e progresso permanecem intactos. Fontes e bloqueios em [Miniaturas de referência](docs/miniaturas.md).
 
 ## Miniaturas de monstros (v1.15.0)
 - Uma miniatura 2D do visual clássico de PC por alvo, exibida ao expandir a missão nas placas e na rota, com carregamento local após sincronizar.

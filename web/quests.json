@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "version": "1.18.0",
+  "version": "1.19.0",
   "server": "LATAM / Nidhogg",
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
   "monsterReferences": {
     "Megalodon": {
@@ -96,6 +96,658 @@
     "Zerom": {
       "id": 1178,
       "url": "https://ragnaplace.com/en/ro/latam/mob/1178"
+    },
+    "Alarme": {
+      "id": 1193,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1193/alarme"
+    },
+    "Batedor": {
+      "id": 1314,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1314/batedor"
+    },
+    "Breeze": {
+      "id": 1692,
+      "url": "https://ragnaplace.com/en/ro/latam/mob/1692/breeze"
+    },
+    "Coelho": {
+      "id": 1322,
+      "url": "https://ragnaplace.com/en/ro/latam/mob/1322/spring-rabbit"
+    },
+    "Congelador": {
+      "id": 1319,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1319/congelador"
+    },
+    "Esqueleto Prisioneiro": {
+      "id": 1196,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1196/esqueleto-prisioneiro"
+    },
+    "Fornalha Velha": {
+      "id": 1617,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1617"
+    },
+    "Holden": {
+      "id": 1628,
+      "url": "https://ragnaplace.com/en/ro/latam/mob/1628/holden"
+    },
+    "Injustiçado": {
+      "id": 1257,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1257/injusticado"
+    },
+    "Kikimora": {
+      "id": 1883,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1883"
+    },
+    "Lavadeira": {
+      "id": 1321,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1321"
+    },
+    "Punk": {
+      "id": 1199,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1199/punk"
+    },
+    "Rideword": {
+      "id": 1195,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1195/rideword"
+    },
+    "Roween": {
+      "id": 1782,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1782/roween"
+    },
+    "Rybio": {
+      "id": 1201,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1201/rybio"
+    },
+    "Shinobi": {
+      "id": 1401,
+      "url": "https://ragnaplace.com/en/ro/latam/mob/1401/shinobi"
+    },
+    "Zumbi Prisioneiro": {
+      "id": 1197,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1197/zumbi-prisioneiro"
+    },
+    "Conforto Fugaz": {
+      "id": 2650,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/2650/conforto-fugaz"
+    },
+    "Observação Alfa": {
+      "id": 2726,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/2726/observacao-alfa"
+    },
+    "Pirralho Alfa": {
+      "id": 2683,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/2683"
+    },
+    "Rochoso Ágil": {
+      "id": 2656,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/2656/rochoso-agil"
+    },
+    "Ursinho Brilhante": {
+      "id": 20260,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/20260/ursinho-brilhante"
+    },
+    "Golem Ancestral": {
+      "id": 20271,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/20271/golem-estalactitico-ancestral"
+    },
+    "Minerador": {
+      "id": 20261,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/20261/mineradores"
+    },
+    "Ursinho Azul": {
+      "id": 20259,
+      "url": "https://ragnaplace.com/en/ro/latam/mob/20259/blue-teddy-bear"
+    },
+    "Arenoso Feroz": {
+      "id": 2674,
+      "url": "https://latamro.com/monstro/2674/"
+    },
+    "Cecil Damon Brutal": {
+      "id": 2667,
+      "url": "https://latamro.com/monstro/2667/"
+    },
+    "Bafinho Caótico": {
+      "id": 20525,
+      "url": "https://latamro.com/monstro/20525/"
+    },
+    "Ambernite Fugaz": {
+      "id": 2905,
+      "url": "https://latamro.com/monstro/2905/"
+    },
+    "Besouro-Chifre Brutal": {
+      "id": 2800,
+      "url": "https://latamro.com/monstro/2800/"
+    },
+    "Banshee Ágil": {
+      "id": 2887,
+      "url": "https://latamro.com/monstro/2887/"
+    },
+    "Andarilho Feroz": {
+      "id": 2620,
+      "url": "https://latamro.com/monstro/2620/"
+    },
+    "Carat Fugaz": {
+      "id": 2877,
+      "url": "https://latamro.com/monstro/2877/"
+    },
+    "Agav Ágil": {
+      "id": 2911,
+      "url": "https://latamro.com/monstro/2911/"
+    },
+    "Centopéia Ágil": {
+      "id": 2873,
+      "url": "https://latamro.com/monstro/2873/"
+    },
+    "Acidus Brutal": {
+      "id": 2912,
+      "url": "https://latamro.com/monstro/2912/"
+    },
+    "Dimik Ágil": {
+      "id": 2853,
+      "url": "https://latamro.com/monstro/2853/"
+    },
+    "Deviace Abismal": {
+      "id": 20803,
+      "url": "https://latamro.com/monstro/20803/"
+    },
+    "Dramoh Abismal": {
+      "id": 20810,
+      "url": "https://latamro.com/monstro/20810/"
+    },
+    "Dríade Ágil": {
+      "id": 2843,
+      "url": "https://latamro.com/monstro/2843/"
+    },
+    "Echio Alfa": {
+      "id": 2841,
+      "url": "https://latamro.com/monstro/2841/"
+    },
+    "Bode Alfa": {
+      "id": 2816,
+      "url": "https://latamro.com/monstro/2816/"
+    },
+    "Disparador de Pedras": {
+      "id": 20274,
+      "url": "https://latamro.com/monstro/20274/"
+    },
+    "Arqueiro Wootan": {
+      "id": 20275,
+      "url": "https://latamro.com/monstro/20275/"
+    },
+    "Foca Ágil": {
+      "id": 2829,
+      "url": "https://latamro.com/monstro/2829/"
+    },
+    "Espírito do Vento Feroz": {
+      "id": 2630,
+      "url": "https://latamro.com/monstro/2630/"
+    },
+    "Fragmento de Alma": {
+      "id": 20262,
+      "url": "https://latamro.com/monstro/20262/"
+    },
+    "Goblin Fugaz": {
+      "id": 2813,
+      "url": "https://latamro.com/monstro/2813/"
+    },
+    "Dolomedes Alfa": {
+      "id": 2850,
+      "url": "https://latamro.com/monstro/2850/"
+    },
+    "Crocodilo Brutal": {
+      "id": 2907,
+      "url": "https://latamro.com/monstro/2907/"
+    },
+    "Goblin Ágil": {
+      "id": 2814,
+      "url": "https://latamro.com/monstro/2814/"
+    },
+    "Ferus Feroz": {
+      "id": 2832,
+      "url": "https://latamro.com/monstro/2832/"
+    },
+    "Grove Fugaz": {
+      "id": 2808,
+      "url": "https://latamro.com/monstro/2808/"
+    },
+    "Grand Peco Alfa": {
+      "id": 2811,
+      "url": "https://latamro.com/monstro/2811/"
+    },
+    "Fen Abismal": {
+      "id": 20809,
+      "url": "https://latamro.com/monstro/20809/"
+    },
+    "Guerreiro Wootan Feroz": {
+      "id": 2611,
+      "url": "https://latamro.com/monstro/2611/"
+    },
+    "Guerreiro Andre": {
+      "id": 21387,
+      "url": "https://latamro.com/monstro/21387/"
+    },
+    "Guerreiro Orc Feroz": {
+      "id": 2722,
+      "url": "https://latamro.com/monstro/2722/"
+    },
+    "Karakasa Ágil": {
+      "id": 2789,
+      "url": "https://latamro.com/monstro/2789/"
+    },
+    "Fumacento Feroz": {
+      "id": 2654,
+      "url": "https://latamro.com/monstro/2654/"
+    },
+    "Kobold Brutal": {
+      "id": 2785,
+      "url": "https://latamro.com/monstro/2785/"
+    },
+    "Koko Brutal": {
+      "id": 2869,
+      "url": "https://latamro.com/monstro/2869/"
+    },
+    "Ghostring Caótico": {
+      "id": 20529,
+      "url": "https://latamro.com/monstro/20529/"
+    },
+    "Magnólia Fugaz": {
+      "id": 2768,
+      "url": "https://latamro.com/monstro/2768/"
+    },
+    "Lutador Wootan": {
+      "id": 20276,
+      "url": "https://latamro.com/monstro/20276/"
+    },
+    "Isilla Alfa": {
+      "id": 2791,
+      "url": "https://latamro.com/monstro/2791/"
+    },
+    "Majoruros Feroz": {
+      "id": 2767,
+      "url": "https://latamro.com/monstro/2767/"
+    },
+    "Louva-Caos": {
+      "id": 20528,
+      "url": "https://latamro.com/monstro/20528/"
+    },
+    "Holden Brutal": {
+      "id": 2745,
+      "url": "https://latamro.com/monstro/2745/"
+    },
+    "Mantis Caótico": {
+      "id": 20530,
+      "url": "https://latamro.com/monstro/20530/"
+    },
+    "Massacre Ágil": {
+      "id": 2603,
+      "url": "https://latamro.com/monstro/2603/"
+    },
+    "Laurell Weinder Alfa": {
+      "id": 2692,
+      "url": "https://latamro.com/monstro/2692/"
+    },
+    "Kobold Arqueiro Ágil": {
+      "id": 2784,
+      "url": "https://latamro.com/monstro/2784/"
+    },
+    "Megalith Ancestral": {
+      "id": 20272,
+      "url": "https://latamro.com/monstro/20272/"
+    },
+    "Muka Alfa": {
+      "id": 2741,
+      "url": "https://latamro.com/monstro/2741/"
+    },
+    "Mosca Caótica": {
+      "id": 20527,
+      "url": "https://latamro.com/monstro/20527/"
+    },
+    "Necromante Alfa": {
+      "id": 2736,
+      "url": "https://latamro.com/monstro/2736/"
+    },
+    "Mi Gao Fugaz": {
+      "id": 2793,
+      "url": "https://latamro.com/monstro/2793/"
+    },
+    "Molusco Ágil": {
+      "id": 2666,
+      "url": "https://latamro.com/monstro/2666/"
+    },
+    "Mímico Antigo Alfa": {
+      "id": 2903,
+      "url": "https://latamro.com/monstro/2903/"
+    },
+    "Pequeno Fatum Feroz": {
+      "id": 2777,
+      "url": "https://latamro.com/monstro/2777/"
+    },
+    "Nuvem Tóxica Feroz": {
+      "id": 2727,
+      "url": "https://latamro.com/monstro/2727/"
+    },
+    "Pesadelo Sombrio Feroz": {
+      "id": 2732,
+      "url": "https://latamro.com/monstro/2732/"
+    },
+    "Marse Abismal": {
+      "id": 20804,
+      "url": "https://latamro.com/monstro/20804/"
+    },
+    "Peixe Abismal": {
+      "id": 20807,
+      "url": "https://latamro.com/monstro/20807/"
+    },
+    "Nuvem Venenosa Alfa": {
+      "id": 2624,
+      "url": "https://latamro.com/monstro/2624/"
+    },
+    "Petite Brutal": {
+      "id": 2715,
+      "url": "https://latamro.com/monstro/2715/"
+    },
+    "Petite Ágil": {
+      "id": 2714,
+      "url": "https://latamro.com/monstro/2714/"
+    },
+    "Piere Diligente": {
+      "id": 21390,
+      "url": "https://latamro.com/monstro/21390/"
+    },
+    "Pé-Grande Alfa": {
+      "id": 2884,
+      "url": "https://latamro.com/monstro/2884/"
+    },
+    "Pinguicula Brutal": {
+      "id": 2710,
+      "url": "https://latamro.com/monstro/2710/"
+    },
+    "Planta Carnívora Brutal": {
+      "id": 2825,
+      "url": "https://latamro.com/monstro/2825/"
+    },
+    "Novus Fugaz": {
+      "id": 2728,
+      "url": "https://latamro.com/monstro/2728/"
+    },
+    "Obsidiana Sinistra": {
+      "id": 20263,
+      "url": "https://latamro.com/monstro/20263/"
+    },
+    "Palavra Morta Brutal": {
+      "id": 2859,
+      "url": "https://latamro.com/monstro/2859/"
+    },
+    "Salgueiro Ancião Ágil": {
+      "id": 2839,
+      "url": "https://latamro.com/monstro/2839/"
+    },
+    "Rafflesia Ágil": {
+      "id": 2695,
+      "url": "https://latamro.com/monstro/2695/"
+    },
+    "Raydric Brutal": {
+      "id": 2691,
+      "url": "https://latamro.com/monstro/2691/"
+    },
+    "Raydric Ágil": {
+      "id": 2690,
+      "url": "https://latamro.com/monstro/2690/"
+    },
+    "Scaraba Galhado Fugaz": {
+      "id": 2896,
+      "url": "https://latamro.com/monstro/2896/"
+    },
+    "Rocker Fugaz": {
+      "id": 2680,
+      "url": "https://latamro.com/monstro/2680/"
+    },
+    "Roween Brutal": {
+      "id": 2677,
+      "url": "https://latamro.com/monstro/2677/"
+    },
+    "Plagiador Alfa": {
+      "id": 2751,
+      "url": "https://latamro.com/monstro/2751/"
+    },
+    "Sedora Abismal": {
+      "id": 20806,
+      "url": "https://latamro.com/monstro/20806/"
+    },
+    "Poporing Caótico": {
+      "id": 20531,
+      "url": "https://latamro.com/monstro/20531/"
+    },
+    "Sorrateiro Brutal": {
+      "id": 2662,
+      "url": "https://latamro.com/monstro/2662/"
+    },
+    "Sropho Abismal": {
+      "id": 20801,
+      "url": "https://latamro.com/monstro/20801/"
+    },
+    "Stapo Alfa": {
+      "id": 2643,
+      "url": "https://latamro.com/monstro/2643/"
+    },
+    "Strouf Abismal": {
+      "id": 20808,
+      "url": "https://latamro.com/monstro/20808/"
+    },
+    "Talo Caótico": {
+      "id": 20532,
+      "url": "https://latamro.com/monstro/20532/"
+    },
+    "Sorrateiro Caótico": {
+      "id": 20526,
+      "url": "https://latamro.com/monstro/20526/"
+    },
+    "Titã de Gelo Ágil": {
+      "id": 2794,
+      "url": "https://latamro.com/monstro/2794/"
+    },
+    "Talo de Verme Ágil": {
+      "id": 2641,
+      "url": "https://latamro.com/monstro/2641/"
+    },
+    "Trilobita Ancestral": {
+      "id": 20270,
+      "url": "https://latamro.com/monstro/20270/"
+    },
+    "Ursinho Amarelo": {
+      "id": 20256,
+      "url": "https://latamro.com/monstro/20256/"
+    },
+    "Ursinho Verde": {
+      "id": 20257,
+      "url": "https://latamro.com/monstro/20257/"
+    },
+    "Ursinho Vermelho": {
+      "id": 20255,
+      "url": "https://latamro.com/monstro/20255/"
+    },
+    "Vitata Diligente": {
+      "id": 21394,
+      "url": "https://latamro.com/monstro/21394/"
+    },
+    "Vespa Vagalume Fugaz": {
+      "id": 2773,
+      "url": "https://latamro.com/monstro/2773/"
+    },
+    "Yeti Brutal": {
+      "id": 2652,
+      "url": "https://latamro.com/monstro/2652/"
+    },
+    "Vento da Colina Ágil": {
+      "id": 2804,
+      "url": "https://latamro.com/monstro/2804/"
+    },
+    "Zangão Fugaz": {
+      "id": 2798,
+      "url": "https://latamro.com/monstro/2798/"
+    },
+    "Venatu Feroz": {
+      "id": 2625,
+      "url": "https://latamro.com/monstro/2625/"
+    },
+    "Yoyo Ágil": {
+      "id": 2608,
+      "url": "https://latamro.com/monstro/2608/"
+    },
+    "Ursinho Branco": {
+      "id": 20258,
+      "url": "https://latamro.com/monstro/20258/"
+    },
+    "Aquecedor": {
+      "id": 1318,
+      "url": "https://latamro.com/monstro/1318/"
+    },
+    "Relógio": {
+      "id": 1269,
+      "url": "https://latamro.com/monstro/1269/"
+    },
+    "Sacerdote Maldito Feroz": {
+      "id": 2861,
+      "url": "https://latamro.com/monstro/2861/"
+    },
+    "Siroma": {
+      "id": 1776,
+      "url": "https://latamro.com/monstro/1776/"
+    },
+    "Solidificador": {
+      "id": 1316,
+      "url": "https://latamro.com/monstro/1316/"
+    },
+    "Zumbi Atirador": {
+      "id": 1403,
+      "url": "https://latamro.com/monstro/1403/"
+    },
+    "Barão Coruja": {
+      "id": 1295,
+      "url": "https://latamro.com/monstro/1295/"
+    },
+    "Carat": {
+      "id": 1267,
+      "url": "https://latamro.com/monstro/1267/"
+    },
+    "Cornus": {
+      "id": 1992,
+      "url": "https://latamro.com/monstro/1992/"
+    },
+    "Gazeti": {
+      "id": 1778,
+      "url": "https://latamro.com/monstro/1778/"
+    },
+    "Larva de Centopeia": {
+      "id": 1999,
+      "url": "https://latamro.com/monstro/1999/"
+    },
+    "Leão de Vinhas": {
+      "id": 1991,
+      "url": "https://latamro.com/monstro/1991/"
+    },
+    "Muscipular": {
+      "id": 1780,
+      "url": "https://latamro.com/monstro/1780/"
+    },
+    "Naga": {
+      "id": 1993,
+      "url": "https://latamro.com/monstro/1993/"
+    },
+    "Nepenthes": {
+      "id": 1988,
+      "url": "https://latamro.com/monstro/1988/"
+    },
+    "Palavra Morta": {
+      "id": 1698,
+      "url": "https://latamro.com/monstro/1698/"
+    },
+    "Pinguicula": {
+      "id": 1995,
+      "url": "https://latamro.com/monstro/1995/"
+    },
+    "Pinguicula Sombria": {
+      "id": 2015,
+      "url": "https://latamro.com/monstro/2015/"
+    },
+    "Sting": {
+      "id": 1207,
+      "url": "https://latamro.com/monstro/1207/"
+    },
+    "Titã de Gelo": {
+      "id": 1777,
+      "url": "https://latamro.com/monstro/1777/"
+    },
+    "Vespa Vagalume": {
+      "id": 1994,
+      "url": "https://latamro.com/monstro/1994/"
+    },
+    "Yeti": {
+      "id": 1775,
+      "url": "https://latamro.com/monstro/1775/"
+    },
+    "Arenoso de Fogo": {
+      "id": 3021,
+      "url": "https://latamro.com/monstro/3021/"
+    },
+    "Armeyer Dinze": {
+      "id": 1654,
+      "url": "https://latamro.com/monstro/1654/"
+    },
+    "Centopeia": {
+      "id": 1987,
+      "url": "https://latamro.com/monstro/1987/"
+    },
+    "Condor de Fogo": {
+      "id": 3020,
+      "url": "https://latamro.com/monstro/3020/"
+    },
+    "Dolomedes": {
+      "id": 2092,
+      "url": "https://latamro.com/monstro/2092/"
+    },
+    "Egnigem Cenia": {
+      "id": 1652,
+      "url": "https://latamro.com/monstro/1652/"
+    },
+    "Errende Ebecee": {
+      "id": 1655,
+      "url": "https://latamro.com/monstro/1655/"
+    },
+    "Frilldora de Fogo": {
+      "id": 3022,
+      "url": "https://latamro.com/monstro/3022/"
+    },
+    "Hodremlin": {
+      "id": 1773,
+      "url": "https://latamro.com/monstro/1773/"
+    },
+    "Isilla": {
+      "id": 1772,
+      "url": "https://latamro.com/monstro/1772/"
+    },
+    "Kavach Icarus": {
+      "id": 1656,
+      "url": "https://latamro.com/monstro/1656/"
+    },
+    "Laurell Weinder": {
+      "id": 1657,
+      "url": "https://latamro.com/monstro/1657/"
+    },
+    "Plagiador": {
+      "id": 2137,
+      "url": "https://latamro.com/monstro/2137/"
+    },
+    "Tatacho": {
+      "id": 1986,
+      "url": "https://latamro.com/monstro/1986/"
+    },
+    "Vanberk": {
+      "id": 1771,
+      "url": "https://latamro.com/monstro/1771/"
+    },
+    "Wickebine Tres": {
+      "id": 1653,
+      "url": "https://latamro.com/monstro/1653/"
     }
   },
   "sources": {
@@ -16893,5 +17545,186 @@
     "portalEdges": 283,
     "questMapsInGraph": 86,
     "note": "Correspondências por nome/alias explícito no mapa da missão, sem inferir a propriedade pelo nome. Maldito e Morto-vivo correspondem à mesma propriedade. Portais dirigidos com código de mapa explícito no diretório LATAM da RagnaPlace; cobertura parcial, sem garantia de acesso, tempo de caminhada ou conexão em tempo real."
+  },
+  "npcReferences": {
+    "moc_para01 16/33": {
+      "id": 4507,
+      "name": "Missões Especiais",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4507/missoes-especiais"
+    },
+    "moc_para01 29/35": {
+      "id": 4559,
+      "name": "Estoquista",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4559/estoquista"
+    },
+    "moc_para01 18/35": {
+      "id": 4508,
+      "name": "Monstrólogo",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4508/monstrologo"
+    },
+    "mid_camp 271/244": {
+      "id": 4412,
+      "name": "Zeca",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4412/zeca"
+    },
+    "mid_camp 273/242": {
+      "id": 4413,
+      "name": "Téo",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4413/teo"
+    },
+    "prt_maze01 97/21": {
+      "id": 6413,
+      "name": "Andrea",
+      "url": "https://ragnaplace.com/en/ro/latam/npc/6413/andrea"
+    },
+    "pub_cat 93/105": {
+      "id": 6600,
+      "name": "Tess (Philopontess)",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6600/philopontess"
+    },
+    "pub_cat 106/69": {
+      "id": 6609,
+      "name": "Nalandro",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6609/nalandro"
+    },
+    "einbroch 42/208": {
+      "id": 1735,
+      "name": "Nalandro",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1735/nalandro"
+    },
+    "lighthalzen 259/215": {
+      "id": 3912,
+      "name": "Nalandro",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3912/nalandro"
+    },
+    "ein_fild01 95/146": {
+      "id": 1529,
+      "name": "Kaya Toss",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1529/kaya-toss"
+    },
+    "sp_rudus 184/360": {
+      "id": 7350,
+      "name": "Elena Bolkova",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7350/elena-bolkova"
+    },
+    "sp_rudus 193/284": {
+      "id": 7351,
+      "name": "Lukie",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7351/lukie"
+    },
+    "sp_rudus 130/200": {
+      "id": 7345,
+      "name": "Morning",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7345/morning"
+    },
+    "sp_rudus 304/266": {
+      "id": 7352,
+      "name": "Membro da Rebelião",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7352/membro-da-rebeliao"
+    },
+    "sp_rudus 121/286": {
+      "id": 7353,
+      "name": "Membro da Rebelião",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7353/membro-da-rebeliao"
+    },
+    "sp_rudus 15/280": {
+      "id": 7356,
+      "name": "Pessoa Abandonada",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7356/pessoa-abandonada"
+    },
+    "sp_cor 246/97": {
+      "id": 7237,
+      "name": "Fazendeiro",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7237/fazendeiro"
+    },
+    "sp_cor 155/94": {
+      "id": 7266,
+      "name": "Yuslan",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7266/yuslan"
+    },
+    "sp_cor 135/147": {
+      "id": 7302,
+      "name": "Ace",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7302/ace"
+    },
+    "sp_cor 113/130": {
+      "id": 7236,
+      "name": "Insurgente",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7236/insurgente"
+    },
+    "sp_cor 108/130": {
+      "id": 7234,
+      "name": "Insurgente",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7234/insurgente"
+    },
+    "sp_cor 111/130": {
+      "id": 7235,
+      "name": "Elyumina",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7235/elyumina"
+    },
+    "sp_cor 180/169": {
+      "id": 7230,
+      "name": "Elena Bolkova",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7230/elena-bolkova"
+    },
+    "sp_cor 136/146": {
+      "id": 7308,
+      "name": "Kaya Toss",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7308/kaya-toss"
+    },
+    "lhz_in01 33/263": {
+      "id": 3681,
+      "name": "Nalandro",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3681/nalandro"
+    },
+    "lighthalzen 108/163": {
+      "id": 3922,
+      "name": "Nalandro",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3922/nalandro"
+    }
+  },
+  "boardReferences": {
+    "1–39": {
+      "id": 4541,
+      "name": "Missões 1–39",
+      "coord": "moc_para01 34/38",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4541/missoes-1-39"
+    },
+    "40–69": {
+      "id": 4543,
+      "name": "Missões 40–69",
+      "coord": "moc_para01 36/38",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4543/missoes-40-69"
+    },
+    "70–99": {
+      "id": 4545,
+      "name": "Missões 70–99",
+      "coord": "moc_para01 38/38",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4545/missoes-70-99"
+    },
+    "100–110": {
+      "id": 4547,
+      "name": "Missões 100–110",
+      "coord": "moc_para01 40/38",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4547/missoes-100-110"
+    },
+    "120–140": {
+      "id": 4549,
+      "name": "Missões 120–140",
+      "coord": "moc_para01 42/38",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4549/missoes-120-140"
+    },
+    "130+": {
+      "id": 4551,
+      "name": "Missões Avançadas",
+      "coord": "moc_para01 44/38",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4551/missoes-avancadas"
+    },
+    "Especiais": {
+      "id": 4507,
+      "name": "Missões Especiais",
+      "coord": "moc_para01 16/33",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4507/missoes-especiais"
+    }
   }
 }

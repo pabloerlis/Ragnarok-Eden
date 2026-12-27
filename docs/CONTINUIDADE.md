@@ -2,11 +2,11 @@
 
 > Ponto de retomada para humanos e IAs. Este arquivo é a fonte de verdade operacional do trabalho pendente. Leia-o no início de qualquer nova tarefa e atualize-o no mesmo commit que concluir ou interromper uma etapa. Se houver divergência, consulte os arquivos efetivos e o histórico da branch `main`; não trate a documentação como prova de uma alteração que ainda não foi publicada.
 
-## Estado confirmado — 26/12/2026
+## Estado confirmado — 27/12/2026
 
 - Repositório: [pabloerlis/Ragnarok-Eden](https://github.com/pabloerlis/Ragnarok-Eden), branch `main`.
-- Pacote web vigente: **1.18.0**; o commit-base 1.16.2 foi [918ba6d1](https://github.com/pabloerlis/Ragnarok-Eden/commit/918ba6d1d8f78f53ed44ed0e707827d341c2d12a). Consulte o histórico da main para o SHA desta atualização.
-- 343 missões (304 do Éden + 39 caçadas complementares); 159 miniaturas distintas de 237 espécies/alvos nomeados distintos nas placas.
+- Pacote web vigente: **1.19.0**; o commit-base 1.16.2 foi [918ba6d1](https://github.com/pabloerlis/Ragnarok-Eden/commit/918ba6d1d8f78f53ed44ed0e707827d341c2d12a). Consulte o histórico da main para o SHA desta atualização.
+- 343 missões (304 do Éden + 39 caçadas complementares); 345 alvos de caça nomeados distintos no catálogo inteiro: 159 PNGs locais existentes, 186 fichas individuais LATAM. Nas placas regulares são 237 alvos distintos, 159 PNGs e 78 fichas.
 - A versão 1.15.0 adicionou 20 imagens: 14 na placa 130+ e 6 pendências das placas anteriores. Todas foram baixadas de páginas oficiais do Ragnarok Online de PC, convertidas para PNG estático e conferidas visualmente; não são imagens de Ragnarok Mobile.
 - Manifesto da versão anterior 1.15.0: 169 arquivos, 1.882.054 bytes. Índice de miniaturas e manifesto foram verificados no GitHub após a publicação. Validador e as cinco suítes JavaScript passaram; não houve teste em dispositivo Android físico.
 - Sessão de 26/12: documentado o protocolo de retomada, o fluxo técnico e o planejamento. Alterações somente de documentação não mudam a versão web nem requerem APK ou manifesto novo.
@@ -17,7 +17,8 @@
 - **1.17.0 / APK-base 2:** implementado painel fixo de progresso da atualização, com animação, fase, bytes recebidos/total, arquivos verificados, arquivo atual e resultado. APK-base 1 mantém barra indeterminada; protocolo web continua minShell 1. APK-base 2 no código Android reporta eventos e snapshot, mantém hashes/limites/staging e a origem/formatos existentes. Manifesto: 169 arquivos, 1.891.565 bytes. Validador e seis suítes JS passaram. Gradle/SDK Android ausentes localmente; [compilação e publicação Android por Actions](https://github.com/pabloerlis/Ragnarok-Eden/actions/runs/51932129656) concluídas com sucesso; ainda não há verificação de assinatura compatível ou teste físico. A [regressão de navegador da 1.17.0](https://github.com/pabloerlis/Ragnarok-Eden/actions/runs/51932129645) falhou: o contrato anterior esperava também o toast de falha; corrigido em 1.17.1. O log do job não pôde ser recuperado pelo conector; a regressão identificada foi localizada no teste de browser existente.
 - **1.17.1:** toast legado restaurado junto do painel persistente, regressão da ponte integrada ao test-web e teste de navegador ampliado para a barra real e ausência de overflow. Manifesto 169 arquivos, 1.891.583 bytes; validador de catálogo, 17 cenários de pacote inválido e as sete suítes JS unitárias passaram localmente. Nova regressão de navegador disparada ao publicar; verificar conclusão no Actions.
 - **1.18.0:** adicionada a seção Episódios e quests, começando pelo 17.1 Ilusión (nível 110; Terra Gloria ou passe). Seis fases da campanha, 40 passos, 5 passos de Procurando Patrick, 2 de Ocupação OS (entrada e conclusão de referência, sem roteiro interno confirmado), quatro diárias e Memorial COR repetível, quatro guias de troca/encantamento (Ilusión A/B, armas OS, módulos, Grácil). Progresso por personagem no backup, totalmente separado de 343 missões Éden/caçadas. Consultadas [notas oficiais 17.1](https://ro.gnjoyamericas.com/pt/news/notice/242) e fontes LATAM listadas em `web/episodes.json`. Testes unitários e validador passaram; Chromium não está instalado no ambiente local, teste de navegador incluído no Actions. Sem teste físico Android. A troca e as recompensas não são verificadas no personagem real.
-- **Bloqueio de imagens:** as três espécies foram identificadas, mas não foi encontrada permissão específica para distribuir seus PNGs no repositório público. Ver as [diretrizes do jRO](https://ragnarokonline.gungho.jp/support/play-manner/copyright.html) e o [aviso Gravity Game Hub de 18/12/2026](https://www.gnjoy.asia/news/detail.php?id=215) sobre uso de IP, IA e guias. Esse aviso anuncia diretrizes futuras, não constitui autorização de redistribuição. Não baixar/copiar novas imagens sem comprovar a autorização pertinente; revisar também a permissão das miniaturas existentes separadamente.
+- **1.19.0:** completadas as 163 fichas que faltavam (55 de placas regulares, 108 de especiais/diárias); somadas às 23 já cadastradas, todas as 186 lacunas de PNG têm consulta externa por ID. Adicionadas as sete placas (seis regulares e especiais) com ficha e /navi no menu expandido e 27 locais de NPC/quadros vinculados ao mapa/coord, abrangendo 120 registros de missão e 21 dos 55 pontos /navi do 17.1 (incluindo as cinco diárias/repetíveis). Não incorporados novos arquivos de imagem nem alterados os objetivos, recompensas ou progresso. Manifesto: 171 arquivos, 1.956.096 bytes. Validador estrutural, 17 cenários inválidos de empacotamento e todas as oito suítes unitárias passaram; Chromium local ausente, regressão do navegador será executada no Actions; teste Android físico segue pendente.
+- **Bloqueio de imagens:** todos os alvos nomeados foram identificados, mas não foi encontrada permissão específica para distribuir seus PNGs no repositório público. Ver as [diretrizes do jRO](https://ragnarokonline.gungho.jp/support/play-manner/copyright.html) e o [aviso Gravity Game Hub de 18/12/2026](https://www.gnjoy.asia/news/detail.php?id=215) sobre uso de IP, IA e guias. Esse aviso anuncia diretrizes futuras, não constitui autorização de redistribuição. Não baixar/copiar novas imagens sem comprovar a autorização pertinente; revisar também a permissão das miniaturas existentes separadamente.
 - Layout intencionalmente compacto; dados, filtros combináveis, seleção em lote, rota, progresso por personagem, guias de evolução e sincronização por HTTPS devem ser preservados.
 
 ## Cobertura atual das miniaturas
@@ -26,16 +27,19 @@
 |---|---:|---:|---:|---:|
 | 1–39 | 11 | 14 | 3 | 3/3 |
 | 40–69 | 33 | 53 | 20 | 20/20 |
-| 70–99 | 39 | 62 | 23 | 0/23 |
-| 100–110 | 26 | 42 | 16 | 0/16 |
-| 120–140 | 37 | 53 | 16 | 0/16 |
+| 70–99 | 39 | 62 | 23 | 23/23 |
+| 100–110 | 26 | 42 | 16 | 16/16 |
+| 120–140 | 37 | 53 | 16 | 16/16 |
 | 130+ | 14 | 14 | 0 | — |
+| Especiais | 0 | 74 | 74 | 74/74 |
+| Diárias | 0 | 34 | 34 | 34/34 |
+| **Total distinto** | **159** | **345** | **186** | **186/186** |
 
 As contagens por placa não devem ser somadas para obter o total geral (um alvo pode ocorrer em mais de uma placa). A expressão “Monstros do mapa” na placa 130+ não identifica espécie e **não** entra no denominador desta tabela; nenhum sprite genérico deve ser inventado.
 
 ### Fila de alvos pendentes de PNG local
 
-Os 23 da primeira e segunda placas têm ficha externa cadastrada em `web/quests.json` (`monsterReferences`), documentada em [miniaturas.md](miniaturas.md). São uma solução de consulta, não conclusão das miniaturas. Os demais ainda precisam de fichas/identificação específica.
+Todos os 186 alvos pendentes de PNG têm ficha externa cadastrada em `web/quests.json` (`monsterReferences`), documentada em [miniaturas.md](miniaturas.md). São uma solução de consulta, não conclusão das miniaturas. A lista inclui também os 74 campeões e os 34 alvos de diárias; consulte o dicionário por nome exato. Nenhum PNG adicional deve ser incorporado sem autorização.
 
 - **1–39 (3):** Megalodon, Muka, Sapo de Thara.
 - **40–69 (20):** Arenoso, Caranguejo, Crocodilo, Estrela do Mar, Golem Estalactítico, Grove, Isis, Lontra, Magnólia, Marinheiro Ágil, Megalith, Metaller, Minorous, Molusco, Múmia, Réquiem, Sohee, Trilobita, Verit, Zerom.
@@ -52,10 +56,10 @@ Cada lote deve ser independente, verificável e publicado atomicamente. Não int
 | 0 | Registrar instruções e plano do projeto | AGENTS.md, manual e continuidade na main | Concluída |
 | 1 | Placa 1–39 | Buscar Megalodon, Muka e Sapo de Thara; completar os três com imagem correta/permitida ou registrar bloqueios por alvo | IDs e referências 3/3; PNG bloqueado |
 | 2 | Placa 40–69 | Resolver as 20 lacunas em lotes de 5–15, deduplicando por nome exato; atualizar cobertura e fontes | IDs e referências 20/20; PNG aguardando autorização |
-| 3 | Placa 70–99 | Resolver as 23 lacunas, com atenção às variantes e identificação de cada Tartaruga, Relógio e Prisão; cadastrar fichas verificadas quando não houver PNG autorizado | A iniciar |
-| 4 | Placa 100–110 | Resolver as 16 lacunas, priorizando Novo Mundo, Caverna de Gelo e monstros de Thanatos/Relógio | Pendente |
-| 5 | Placa 120–140 | Resolver as 16 lacunas, priorizando BioLab 2 e as variantes de fogo; não usar imagens de outro monstro semelhante | Pendente |
-| 6 | Verificação integral | Recalcular cobertura de espécies distintas; investigar todas as lacunas restantes permitidas; checar correspondência visual, origem, duplicação, desempenho e fallback sem imagem | Pendente |
+| 3 | Placa 70–99 | Resolver as 23 lacunas, com atenção às variantes e identificação de cada Tartaruga, Relógio e Prisão; cadastrar fichas verificadas quando não houver PNG autorizado | 23/23 fichas; PNG aguardando autorização |
+| 4 | Placa 100–110 | Resolver as 16 lacunas, priorizando Novo Mundo, Caverna de Gelo e monstros de Thanatos/Relógio | 16/16 fichas; PNG aguardando autorização |
+| 5 | Placa 120–140 | Resolver as 16 lacunas, priorizando BioLab 2 e as variantes de fogo; não usar imagens de outro monstro semelhante | 16/16 fichas; PNG aguardando autorização |
+| 6 | Verificação integral | Recalcular cobertura de espécies distintas; investigar todas as lacunas restantes permitidas; checar correspondência visual, origem, duplicação, desempenho e fallback sem imagem | 345/345 alvos com PNG ou ficha; auditoria visual e autorização ainda pendentes |
 | 7 | Revisão web/Android | Testar expansão, rota, filtros, busca, atualização, carregamento offline e persistência; registrar testes em navegador/dispositivo realmente realizados | Pendente |
 | 8 | Episódios e quests | 17.1, 17.2, 16.1/16.2, quests variadas e equipamentos | 17.1 implementado; 17.2 a iniciar |
 | 9 | Próxima evolução | Reavaliar dados LATAM/Nidhogg, mapas/acessos e caçadas; planejar novos guias de classe quando a cobertura estiver estabilizada ou o proprietário solicitar outra prioridade | Proposta |
@@ -77,8 +81,10 @@ Acrescente uma entrada a cada sessão significativa, inclusive se abortada. Regi
 
 - **26/12/2026 — 1.18.0:** priorizado o pedido de incorporar quests de episódio. Implementado o primeiro lote 17.1, preservadas as placas e a fila de miniaturas. Regressão unitária nova inclui níveis, progressão, backup, troca de personagem, diárias e dados inválidos. Regressão real de navegador incluída na pipeline, execução local bloqueada por executável ausente. Não é necessário novo APK.
 
+- **27/12/2026 — 1.19.0:** concluída a cobertura de fichas individuais, com conferência das variantes, nomes alternativos, placas e primeiro lote de referências de NPC. Testes de cobertura e de URLs incluídos. Preservados os episódios, catálogo e IDs de progresso. Nenhum PNG adicional redistribuído.
+
 ## Próximo passo
 
 **Episódio 17.2 — Legado do Sábio:** levantar os pré-requisitos oficiais LATAM e o roteiro da Mansão de Varmunt, com NPCs e /navi exatos; cadastrar a campanha em `web/episodes.json` com fases, IDs estáveis, desbloqueios, diárias e obtenção/encantamentos Automatron. Seguir o modelo de 17.1, validar e publicar no mesmo pacote. Depois, adicionar os episódios 16.1 (Banquete Real) e 16.2 (Terra Gloria), incluindo seus equipamentos de Honra e a rota que permite iniciar o 17.1.
 
-Conferir a regressão de navegador da 1.18.0 (incluindo a barra de atualização), corrigir qualquer regressão confirmada e registrar no histórico. A Ocupação OS ainda precisa de roteiro interno e recompensa confirmados para completar o guia; não copiar dados de bRO sem validação LATAM. Após os episódios solicitados, retomar a fila de miniaturas (etapa 3, 23 alvos da placa 70–99) e a verificação de assinatura do APK-base 2; manter as lacunas da caçada Laurell Weinder Alfa e permissões de imagens registradas.
+Conferir a regressão de navegador da 1.19.0 (incluindo a barra de atualização e episódios), corrigir qualquer regressão confirmada e registrar no histórico. A Ocupação OS ainda precisa de roteiro interno e recompensa confirmados; não copiar dados de bRO sem validação LATAM. Em paralelo à expansão dos episódios por etapas, completar a identificação dos NPCs ainda sem referência no catálogo e 17.1, usando coordenadas exatas. A fonte de Vestígios (lighthalzen 328/202) redirecionou a outro NPC e foi excluída; Monstrólogo/placa especial têm duas posições distintas documentadas. Reavaliar permissões dos 159 PNGs existentes e dos 186 pendentes, sem redistribuir novos arquivos até confirmação. Verificar assinatura do APK-base 2 e manter a lacuna de quantidade na caçada Laurell Weinder Alfa.

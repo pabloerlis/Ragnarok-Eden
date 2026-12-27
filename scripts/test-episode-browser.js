@@ -43,7 +43,10 @@ async function test(browser,width,mobile){
     await noOverflow();await p.screenshot({path:path.join(out,'episode-story-'+width+'.png')});
     await p.locator('[data-action="episode-tab"][data-key="daily"]').click();
     const morning=p.locator('details.episode-phase').filter({hasText:'Café da Morning'});
-    await morning.locator('summary').click();await p.locator('#ep-17-1--daily--morning').check();
+    await morning.locator('summary').click();
+    assert.equal(await morning.getByRole('link',{name:'Morning',exact:true}).getAttribute('href'),'https://ragnaplace.com/pt/ro/latam/npc/7345/morning');
+    await noOverflow();
+    await p.locator('#ep-17-1--daily--morning').check();
     assert.ok(await p.locator('#ep-17-1--daily--morning').isChecked());
     await p.locator('[data-action="episode-reset-daily"]').click();assert.deepEqual((await saved()).profiles.default.episodeChecks,['ep-17-1--intro--nihil']);
     await p.locator('[data-action="episode-tab"][data-key="equipment"]').click();

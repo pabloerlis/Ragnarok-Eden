@@ -286,6 +286,20 @@ A investigação da placa 1–39 confirmou Megalodon (1064 / MEGALODON), Muka (1
 
 Consultado em 26/12/2026: as [diretrizes de uso do jRO](https://ragnarokonline.gungho.jp/support/play-manner/copyright.html) permitem determinados usos não comerciais com atribuição e condições, mas também limitam reutilização/distribuição e atividades criativas com IA baseadas em seus materiais. O [aviso preliminar da Gravity Game Hub de 18/12/2026](https://www.gnjoy.asia/news/detail.php?id=215) distingue guias e obras próprias e condiciona o uso ao direito sobre o material; diretrizes detalhadas ainda serão publicadas. A consulta de uma ficha não equivale a permissão para republicar seus arquivos. O escopo das autorizações dos materiais existentes deve ser revisado à parte.
 
+## Expansão v1.19.0 — cobertura de consulta do catálogo inteiro
+
+Em 27/12/2026, foram identificados os 163 alvos que faltavam (55 regulares e 108 especiais/diárias), sem republicar arquivos de imagem. O inventário de **186 fichas** é mantido no dicionário `monsterReferences` de `web/quests.json`, cada registro com alvo, ID e URL individual LATAM. Há 159 miniaturas locais anteriores; 345 alvos têm uma miniatura ou uma ficha, nunca confundir ficha online com PNG local. Nenhuma imagem de Ragnarok Mobile foi adicionada. Objetivos genéricos não têm representação específica.
+
+Identidades alternativas confirmadas sem alterar os nomes dos objetivos:
+- Golem Ancestral → ID 20271, Golem Estalactítico Ancestral na [ficha LATAM](https://ragnaplace.com/pt/ro/latam/mob/20271/golem-estalactitico-ancestral); nome curto na [nota oficial LATAM](https://ro.gnjoyamericas.com/pt/news/notice/188).
+- Minerador → ID 20261, Mineradores / ILL_PITMAN; Ursinho Azul → ID 20259, variação de grafia Urzinho Azul / ILL_TEDDY_BEAR_B. Ambos cadastrados no [mapa Ilusão do Ursinho](https://ragnaplace.com/pt/ro/latam/map/ein_d02_i/ilusao-do-ursinho).
+- Variantes Alfa, Brutal, Ágil, Fugaz e Feroz têm IDs próprios; nenhuma foi substituída pela versão comum.
+
+### Referências dos quadros e NPCs
+
+As sete placas físicas do primeiro salão foram confirmadas no [mapa LATAM do Éden](https://ragnaplace.com/pt/ro/latam/map/moc_para01/grupo-do-eden). As posições e fichas individuais ficam em `boardReferences`. O quadro Missões Especiais fica em 16/33 (4507) e o Monstrólogo em 18/35 (4508); o catálogo legado chama o solicitante de Monstrólogo mas contém a posição do quadro. A interface informa a diferença e oferece os dois comandos, preservando os dados e o progresso.
+Os 27 pontos em `npcReferences` foram consultados por coordenada e ID, incluindo fontes de [Distrito COR](https://ragnaplace.com/pt/ro/latam/map/sp_cor/distrito-cor) e [Rudus](https://ragnaplace.com/pt/ro/latam/map/sp_rudus). As posições de Tess/Philopontess e Nalandro foram verificadas nas fichas correspondentes. A cobertura inicial é de 120 missões e 21 dos 55 pontos de navegação de 17.1. Nem todos os pontos de navegação são personagens. Referências não são imagens locais e não substituem verificação de permissões. A ficha antes indexada como Vestígios (3894, lighthalzen 328/202) redirecionou para Leno sem confirmação da posição; foi excluída. As coordenadas aproximadas de Est (164/56 versus 163/56) e vestígio de Patrick (228/350 versus 227/351) precisam de confirmação antes de vincular fichas. Outras posições ainda sem associação continuam pendentes.
+
 ## Direitos e créditos
 
 © Gravity Co., Ltd. & Lee MyoungJin(studio DTDS). All Rights Reserved.  

@@ -16,6 +16,10 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.deepEqual(plain('episodeProgress(episodeCurrent())'),{done:0,total:40,complete:false});
   assert.match(run('episodePage()'),/Terra Gloria/);
   assert.match(run('episodePage()'),/Nível insuficiente/);
+  assert.match(run("episodeNavi(['pub_cat 93/105'])"),/6600.*Tess/);
+  assert.match(run("episodeNavi(['sp_rudus 130/200'])"),/7345.*Morning/);
+  assert.doesNotMatch(run("episodeNavi(['sp_rudus 130/201'])"),/Ver referência online/);
+
   assert.match(run('episodePage()'),/\/navi prt_cas_q 21\/39/);
   const key='ep-17-1--intro--nihil';
   run("episodeChange({dataset:{id:'"+key+"'},checked:true})");

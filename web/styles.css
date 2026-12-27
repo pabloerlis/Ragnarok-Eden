@@ -1464,3 +1464,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 .episode-sources a{color:var(--gold-2);overflow-wrap:anywhere}
 .episode-phase-toggle{scroll-margin-top:80px}
 @media(max-width:500px){.bottom-nav button{font-size:10px;padding-inline:1px}.bottom-nav button>span:first-child{font-size:20px}.episode-tabs button{font-size:.78rem}.episode-overview,.episode-phase-body,.episode-phase-toggle,.episode-phase>summary{padding:9px 10px}}
+
+.npc-reference{display:inline-block;align-self:center}
+.board-reference{align-items:center;flex-wrap:wrap;font-size:12px;margin:0 0 8px}
+.board-reference a{color:var(--text);text-decoration:underline;text-underline-offset:2px}

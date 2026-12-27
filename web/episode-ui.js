@@ -7,7 +7,7 @@ let episodeId='',episodeTab='main',episodePhaseId='',episodeSideId='';
 const episodeKey=(ep,phase,step)=>'ep-'+ep.id+'--'+phase.id+'--'+step.id;
 const episodeDailyKey=(ep,d)=>episodeKey(ep,{id:'daily'},d);
 const episodeChecks=()=>new Set(profile().episodeChecks||[]);
-const episodeNavi=coords=>(coords||[]).map(c=>'<button type="button" class="secondary episode-navi" data-action="copy" data-value="'+esc('/navi '+c)+'" aria-label="'+esc('Copiar /navi '+c)+'"><code>'+esc('/navi '+c)+'</code> ⧉</button>').join('');
+const episodeNavi=coords=>(coords||[]).map(c=>'<button type="button" class="secondary episode-navi" data-action="copy" data-value="'+esc('/navi '+c)+'" aria-label="'+esc('Copiar /navi '+c)+'"><code>'+esc('/navi '+c)+'</code> ⧉</button>'+npcReferenceLink(c)).join('');
 const episodeValidCoord=c=>typeof c==='string'&&/^[a-z0-9_]+(?: \d{1,3}\/\d{1,3})?$/.test(c);
 function episodeValidate(data){
   const id=x=>typeof x==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x);

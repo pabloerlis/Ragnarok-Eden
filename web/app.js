@@ -355,6 +355,26 @@ function externalLink(url,label) {
   // Main frame navigation on the native WebView hands HTTPS links off to Android.
   return '<a href="'+esc(url)+'" '+(window.EdenHost?'':'target="_blank" ')+'rel="noopener noreferrer">'+esc(label)+'</a>';
 }
+// External reference by exact location; never infer an NPC from its name.
+function verifiedNpcLink(ref,label) {
+  if(!ref||!Number.isInteger(ref.id)||ref.id<=0||typeof ref.name!=='string'||typeof ref.url!=='string')return '';
+  const valid=new RegExp('^https://ragnaplace\\.com/(?:pt|en|es)/ro/latam/npc/'+ref.id+'(?:/[a-z0-9-]+)?/?$');
+  return valid.test(ref.url)?externalLink(ref.url,label||ref.name):'';
+}
+function npcReferenceLink(coord) {
+  if(typeof coord!=='string')return '';
+  const key=coord.trim().replace(/^(\S+)\s+(\d+)\s+(\d+)$/,'$1 $2/$3');
+  const refs=db?.npcReferences;
+  const ref=refs&&Object.prototype.hasOwnProperty.call(refs,key)?refs[key]:null;
+  const link=verifiedNpcLink(ref);
+  return link?'<span class="monster-reference npc-reference">Ver referência online: '+link+'</span>':'';
+}
+function boardReferenceLink(board) {
+  const refs=db?.boardReferences;
+  const ref=refs&&Object.prototype.hasOwnProperty.call(refs,board)?refs[board]:null;
+  const link=verifiedNpcLink(ref,'Ver placa online');
+  return link?'<div class="board-reference map-line">'+link+mapButton(ref.coord)+'</div>':'';
+}
 function sourceLabel(id) {
   if (db.sourceLabels?.[id]) return db.sourceLabels[id];
   if (sourcesLabels[id]) return sourcesLabels[id];
@@ -454,7 +474,8 @@ function card(q,forceOpen=false,rewardKind='base') {
     '<div class="details" id="details-'+id+'" '+(expanded?'':'hidden')+'><strong>Acesso</strong><p>'+esc(access.note||'Requisito não documentado. Confirme no jogo.')+'</p>'+
     (access.navi?'<div class="map-line">'+mapButton(access.navi)+'</div>':'')+
     (q.npc?'<strong>Solicitante / modo história</strong><p>'+esc(q.npc)+'</p>':'')+
-    (q.npcCoord?'<div class="map-line">'+mapButton(q.npcCoord)+'</div>':'')+
+    (q.npcCoord?'<div class="map-line">'+mapButton(q.npcCoord)+'</div>'+npcReferenceLink(q.npcCoord):'')+
+    (q.npc==='Monstrólogo'&&q.npcCoord==='moc_para01 16 33'?'<p class="monster-reference">O quadro de Missões Especiais fica em 16/33; o Monstrólogo aparece em 18/35 na base LATAM.</p><div class="map-line">'+mapButton('moc_para01 18/35')+'</div>'+npcReferenceLink('moc_para01 18/35'):'')+
     '<strong>Confiabilidade do mapa</strong><p>'+(!q.maps.length?'O catálogo não registrou um mapa válido para esta missão. Confira fontes e a placa no jogo.':mapSourced?'Mapa registrado em fonte consultada. A citação não confirma, por si só, todos os objetivos ou regras de acesso do Nidhogg.':'Mapa sugerido por associação de monstros ou área. Verifique a presença dos objetivos no LATAM.')+'</p>'+
     (links.length?'<strong>Referências de mapa</strong><div class="source-list">'+links.join(' · ')+'</div>':'')+
     (q.objectiveEvidence?'<strong>Confiabilidade dos objetivos</strong><p>'+esc(q.objectiveEvidence==='client'?'Descrição do cliente PT-LATAM encontrada. Confira nomes, quantidades e eventuais divergências com o contador da missão.':'Objetivos de referência comunitária; confirme na placa.')+'</p>':'')+
@@ -506,7 +527,7 @@ function boardAccordion(quests) {
       '<span class="mini-plaque board-plaque" aria-hidden="true"><strong>▤</strong></span>'+
       '<span class="board-preview"><strong>'+esc(title)+'</strong><small>'+(rows.length===0?all.length+' no catálogo · 0 disponíveis':eligible===rows.length?rows.length+' disponíveis':rows.length+' missões · '+eligible+' novas')+(active?' · '+active+' na rota':'')+'</small>'+(unavailable?'<small class="board-level-warning">'+unavailable+' '+(unavailable===1?'indisponível':'indisponíveis')+' para seu nível</small>':'')+'</span>'+
       (recommended?'<span class="board-recommended">Seu nível</span>':'')+'<span class="disclosure-chevron" aria-hidden="true"></span></button>'+
-      '<div class="board-body" id="board-body-'+key+'" '+(open?'':'hidden')+'>'+(open?
+      '<div class="board-body" id="board-body-'+key+'" '+(open?'':'hidden')+'>'+(open?boardReferenceLink(b)+
         (rows.length?'<div class="board-body-tools"><label class="board-sort-control" for="board-sort-'+key+'"><span>Ordenar</span><select id="board-sort-'+key+'" data-action="board-sort" data-key="'+esc(b)+'" aria-label="Ordenar missões de '+esc(plaqueLabel(b))+'">'+options(boardSortOptions,order)+'</select></label><div class="board-batch-actions">'+(filteredScope?'<button class="primary" data-action="accept-board-filtered" data-key="'+esc(b)+'" '+(!eligible?'disabled':'')+'>Aceitar filtradas · '+eligible+'</button>':'')+'<button class="'+(filteredScope?'secondary':'primary')+'" data-action="accept-board" data-key="'+esc(b)+'" '+(!allAvailable?'disabled':'')+'>'+ (filteredScope?'Placa inteira':'Aceitar placa')+' · '+allAvailable+'</button></div></div>'+pager(pageKey,rows)+'<div class="mission-list" role="list" aria-label="Missões de '+esc(plaqueLabel(b))+'">'+pageOf(pageKey,rows).rows.map(q=>'<div class="mission-list-item" role="listitem">'+card(q,false,rewardKind)+'</div>').join('')+'</div>'+pager(pageKey,rows):'<p class="board-empty">Nenhuma missão para o nível ou filtros atuais. Selecione “Todos os níveis” para planejar outras missões.</p>'):'')+'</div></section>';
   }).join('')+'</div>';
 }
