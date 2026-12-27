@@ -10,6 +10,10 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidade no mesmo commit das mudanças. Se o proprietário disser apenas **Continue**, a próxima etapa registrada deve ser executada. Ao final de cada sessão, deixe o próximo passo explícito tanto no Git quanto na resposta.
 
+## Imagens offline (v1.22.0)
+
+Em **Ajustes → Imagens → Importar pacote de imagens**, selecione o JSON ou cole o texto de um lote. A importação associa o ID LATAM exato à miniatura, mantém os lotes anteriores e armazena os dados separadamente do progresso. A interface mostra a cobertura neste dispositivo. O APK existente aceita atualização web; quando o seletor de arquivos não funcionar, use a colagem. Mantenha cópias dos lotes; limpar dados/desinstalar o aplicativo pode apagar as imagens. Em seguida, as imagens aparecem nas placas, missões e episódios, mesmo offline.
+
 ## Episódios e quests (v1.21.0)
 
 - **Episódios → 17.1 · Ilusión**: seis fases da história, 40 passos individuais marcáveis, níveis de acesso/equipamento, NPCs, comandos /navi copiáveis, instruções das três instâncias da campanha e liberações.

@@ -1475,3 +1475,16 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 .episode-visual{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%;border-radius:8px;padding:4px 7px;background:var(--surface-2,transparent);border:1px solid var(--line,#8884);font-size:.82rem;overflow-wrap:anywhere}
 .episode-visual .monster-thumbnail{width:36px;height:36px;object-fit:contain}
 .episode-visual small{display:block;font-size:.68rem;opacity:.72}
+
+/* The real board thumbnail replaces the generic collapsed plaque, including mobile. */
+.board-plaque.visual-plaque{display:flex!important;align-items:center;justify-content:center;background:transparent;border:0;padding:0;min-width:0}
+.board-plaque.visual-plaque>strong{display:none}
+.board-plaque.visual-plaque .monster-thumbnail{width:32px;height:42px;flex:0 0 32px;background:transparent;padding:0}
+.board-toggle:has(.visual-plaque){grid-template-columns:32px minmax(0,1fr) 12px!important}
+.board-toggle:has(.visual-plaque)>.board-preview{grid-column:2;grid-row:1}
+.board-toggle:has(.visual-plaque)>.disclosure-chevron{grid-column:3;grid-row:1}
+.board-toggle:has(.visual-plaque)>.board-recommended{grid-column:2;grid-row:2}
+.visual-coverage{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
+.visual-coverage span{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;background:var(--surface-inset);border-radius:6px;padding:8px;font-size:12px}
+#visual-import-progress{width:100%}
+#visual-import-dialog input[type=file]{max-width:100%;font-size:12px}

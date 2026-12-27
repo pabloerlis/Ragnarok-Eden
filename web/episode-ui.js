@@ -25,7 +25,8 @@ function episodeVisuals(entry){
   return '<div class="episode-visuals" aria-label="Entidades da missão">'+entry.visuals.map(v=>{
     const valid=episodeVisualValid(v);
     const npc=valid&&v.kind==='npc'&&v.id?Object.values(db?.npcReferences||{}).find(r=>r.id===v.id&&r.image):null;
-    const local=valid&&v.image?'<img class="monster-thumbnail" src="'+esc(v.image.path)+'" alt="" width="56" height="56" loading="lazy" decoding="async">':valid&&v.id&&v.kind==='mob'?monsterThumbnail({action:'caçar',target:v.name}):npc?referenceThumbnail(npc,'npcs'):'';
+    const imported=valid&&v.id?privateVisualThumbnail(v.kind,v.id,v.name):'';
+    const local=imported||(valid&&v.image?'<img class="monster-thumbnail" src="'+esc(v.image.path)+'" alt="" width="56" height="56" loading="lazy" decoding="async">':valid&&v.id&&v.kind==='mob'?monsterThumbnail({action:'caçar',target:v.name}):npc?referenceThumbnail(npc,'npcs'):'');
     const link=valid&&v.url?externalLink(v.url,v.name):esc(v.name);
     return '<span class="episode-visual">'+local+'<span>'+link+(!local?'<small>'+((valid&&v.url)?'Ficha online':'Imagem e ficha pendentes')+'</small>':'')+'</span></span>';
   }).join('')+'</div>';

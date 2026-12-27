@@ -1,6 +1,20 @@
 // Lightweight offline unit test of the application state/rendering logic.
 const assert = require("node:assert/strict"), fs = require("node:fs"), vm = require("node:vm");
 const data = JSON.parse(fs.readFileSync("web/quests.json","utf8"));
+// The offline pack validates signature, type, exact LATAM ID, and unique keys.
+const visualSandbox=vm.createContext({window:{},atob});
+vm.runInContext(fs.readFileSync("web/private-visuals.js","utf8"),visualSandbox);
+const visuals=visualSandbox.window.EdenVisuals;
+const visualRow={key:'mob:1310',name:'Fixture',source:'https://ragnaplace.com/pt/ro/latam/mob/1310',imageSource:'https://render.ragnaplace.com/test-fixture.png',mime:'image/png',data:fs.readFileSync('web/assets/mobs/majoruros.png').toString('base64')};
+const visualPack=(images)=>JSON.stringify({schema:1,images});
+assert.equal(visuals.parse(visualPack([visualRow]))[0].key,'mob:1310');
+assert.throws(()=>visuals.parse(visualPack([visualRow,visualRow])),/duplicado/);
+assert.throws(()=>visuals.parse(visualPack([{...visualRow,source:'https://ragnaplace.com/pt/ro/latam/mob/1311'}])),/corresponde/);
+assert.throws(()=>visuals.parse(visualPack([{...visualRow,mime:'image/svg+xml'}])),/Formato/);
+assert.throws(()=>visuals.parse(visualPack([{...visualRow,imageSource:'https://example.com/test.png'}])),/Origem/);
+assert.throws(()=>visuals.parse(visualPack([{...visualRow,data:'AAAA'.repeat(100)}])),/Formato/);
+assert.equal(visuals.get('mob',1310),'');
+
 const elements = new Map();
 function element(k) {
   if (!elements.has(k)) elements.set(k,{innerHTML:"",textContent:"",value:"",hidden:true,classList:{toggle(){}},addEventListener(){},showModal(){},close(){}});

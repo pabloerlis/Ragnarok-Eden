@@ -13,6 +13,7 @@
   <script src="booster-ui.js" defer></script>
   <script src="monster-sprites.js" defer></script>
   <script src="episode-ui.js" defer></script>
+  <script src="private-visuals.js" defer></script>
   <script src="app.js" defer></script>
 </head>
 <body>
@@ -91,6 +92,22 @@
     <div class="dialog-actions">
       <button type="button" data-action="close-backup">Cancelar</button>
       <button type="submit" class="primary">Importar</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="visual-import-dialog" aria-labelledby="visual-import-title">
+  <form id="visual-import-form">
+    <h2 id="visual-import-title">Importar imagens</h2>
+    <p>Importe um pacote visual preparado para Ragnarok Eden. Os arquivos serão mantidos neste aparelho e não alteram seu progresso.</p>
+    <label for="visual-file">Arquivo JSON (navegador)</label>
+    <input id="visual-file" type="file" accept=".json,application/json">
+    <label for="visual-text">Ou cole o conteúdo do pacote JSON</label>
+    <textarea id="visual-text" rows="5" spellcheck="false" autocomplete="off" placeholder="Cole o pacote de imagens aqui"></textarea>
+    <p id="visual-import-status" role="status" aria-live="polite"></p>
+    <progress id="visual-import-progress" max="1" value="0" hidden aria-label="Validação das imagens"></progress>
+    <div class="dialog-actions">
+      <button type="button" data-action="close-visual-import" id="visual-cancel">Cancelar</button>
+      <button type="submit" class="primary" id="visual-submit">Importar</button>
     </div>
   </form>
 </dialog>

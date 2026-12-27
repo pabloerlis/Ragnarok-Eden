@@ -184,3 +184,9 @@ Caso o projeto ChatGPT não tenha uma orientação de retomada, acrescente este 
 > O repositório oficial deste projeto é https://github.com/pabloerlis/Ragnarok-Eden (branch main). No início de cada chat de trabalho e sempre que eu disser apenas “Continue”, leia AGENTS.md e docs/CONTINUIDADE.md na branch main. Execute o Próximo passo registrado, usando docs/MANUAL_IA.md. Ao concluir, mantenha estado, plano, pendências e Próximo passo atualizados no Git no mesmo commit e termine a resposta com o próximo passo. Use o Git como fonte de verdade, não a memória do chat. Preserve o fluxo de atualização sem recompilar o APK.
 
 A instrução acima é uma ponte adicional para chats que não estejam automaticamente associados ao repositório; estes arquivos não alteram, por si sós, as configurações externas do ChatGPT.
+
+
+### Importação de imagens privadas (1.22.0)
+- O importador em `web/private-visuals.js` aceita `{"schema":1,"images":[{"key":"npc:4541","name":"…","source":"https://ragnaplace.com/pt/ro/latam/npc/4541","imageSource":"https://render.ragnaplace.com/…","mime":"image/png","data":"BASE64"}]}`. As chaves começam por npc, mob ou item e seguem ID LATAM numérico; placas também são NPC. Valida origem por ID, assinatura raster e decodificação/dimensões. O formato não contém HTML/SVG executável.
+- Importação transacional, cumulativa por chave, com progresso separado. IndexedDB `eden.visuals.v1` nunca integra manifesto web ou backup do personagem. Nenhuma consulta remota automática. Limpar apenas imagens por comando explícito. Manter cópia JSON privada dos lotes. No APK sem seletor, use os botões de copiar os lotes do assistente HTML (cada texto abaixo de 250 mil caracteres).
+- Após a atualização, testar importação em navegador e telefone quando possível. Uma imagem só conta como disponível no dispositivo depois de importada; medir cobertura por alvos/IDs reais e distinguir os PNGs históricos.

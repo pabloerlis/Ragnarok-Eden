@@ -363,8 +363,15 @@ function verifiedNpcLink(ref,label) {
 }
 // Local reference portraits must match the exact database ID. A link alone
 // is not a portrait. Assets are included only after provenance validation.
+function privateVisualThumbnail(kind,id,name){
+  if(!Number.isInteger(id)||id<1)return '';
+  const uri=window.EdenVisuals?.get(kind,id);
+  return uri?'<img class="monster-thumbnail private-visual" src="'+esc(uri)+'" alt="'+esc(name||'')+'" width="56" height="56" loading="lazy" decoding="async">':'';
+}
 function referenceThumbnail(ref,kind) {
   if(!ref||!Number.isInteger(ref.id)||ref.id<=0||!['npcs','boards'].includes(kind))return '';
+  const imported=privateVisualThumbnail('npc',ref.id,ref.name);
+  if(imported)return imported;
   const img=ref.image;
   if(!img||img.path!=='assets/'+kind+'/'+ref.id+'.png'||typeof img.source!=='string'||!img.source.trim()||typeof img.permission!=='string'||!img.permission.trim())return '';
   return '<img class="monster-thumbnail reference-thumbnail" src="'+esc(img.path)+'" alt="'+esc(ref.name)+'" width="56" height="56" loading="lazy" decoding="async">';
@@ -414,6 +421,9 @@ function relatedHuntPanel(q,hunts){
 }
 function monsterThumbnail(o) {
   if(o.action!=='caçar'||o.anyMonster)return '';
+  const refs=db?.monsterReferences;const ref=refs&&Object.prototype.hasOwnProperty.call(refs,o.target)?refs[o.target]:null;
+  const imported=ref?privateVisualThumbnail('mob',ref.id,o.target):'';
+  if(imported)return imported;
   const sprites=window.EdenMobSprites;
   const file=sprites&&Object.prototype.hasOwnProperty.call(sprites,o.target)?sprites[o.target]:null;
   if(typeof file!=='string'||!/^assets\/mobs\/[a-z0-9-]+\.png$/.test(file))return '';
@@ -533,7 +543,7 @@ function boardAccordion(quests) {
     const title=plaqueLabel(b);
     return '<section class="board-accordion'+(open?' expanded':'')+(recommended?' recommended-board':'')+'">'+
       '<button type="button" class="board-toggle" id="board-toggle-'+key+'" data-action="board-toggle" data-key="'+esc(b)+'" aria-expanded="'+open+'" aria-controls="board-body-'+key+'">'+
-      '<span class="mini-plaque board-plaque" aria-hidden="true"><strong>▤</strong></span>'+
+      '<span class="mini-plaque board-plaque'+(db.boardReferences?.[b]&&referenceThumbnail(db.boardReferences[b],'boards')?' visual-plaque':'')+'" aria-hidden="true">'+(db.boardReferences?.[b]?referenceThumbnail(db.boardReferences[b],'boards'):'')+'<strong>▤</strong></span>'+
       '<span class="board-preview"><strong>'+esc(title)+'</strong><small>'+(rows.length===0?all.length+' no catálogo · 0 disponíveis':eligible===rows.length?rows.length+' disponíveis':rows.length+' missões · '+eligible+' novas')+(active?' · '+active+' na rota':'')+'</small>'+(unavailable?'<small class="board-level-warning">'+unavailable+' '+(unavailable===1?'indisponível':'indisponíveis')+' para seu nível</small>':'')+'</span>'+
       (recommended?'<span class="board-recommended">Seu nível</span>':'')+'<span class="disclosure-chevron" aria-hidden="true"></span></button>'+
       '<div class="board-body" id="board-body-'+key+'" '+(open?'':'hidden')+'>'+(open?boardReferenceLink(b)+
@@ -961,12 +971,23 @@ function updateAccessSearch(){
   $('#access-results').innerHTML=accessResults();
   const clear=$('.access-search [data-action="clear-access-search"]');if(clear)clear.hidden=!accessQuery;
 }
+function visualSettings(){
+  const stats=window.EdenVisuals?.stats();
+  if(!stats)return '<p>Importação de imagens indisponível.</p>';
+  const boardCount=Object.values(db.boardReferences||{}).filter(r=>window.EdenVisuals.get('npc',r.id)||r.image).length;
+  const npcCount=Object.values(db.npcReferences||{}).filter(r=>window.EdenVisuals.get('npc',r.id)||r.image).length;
+  const totalMonsters=Object.keys(window.EdenMobSprites||{}).length+Object.entries(db.monsterReferences||{}).filter(([name,r])=>!window.EdenMobSprites?.[name]&&window.EdenVisuals.get('mob',r.id)).length;
+  return '<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+Object.keys(db.boardReferences||{}).length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+Object.keys(db.npcReferences||{}).length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+new Set([...Object.keys(window.EdenMobSprites||{}),...Object.keys(db.monsterReferences||{})]).size+'</b></span><span>Itens de episódios <b>'+stats.counts.item+'</b></span></div>'+
+    (stats.problem?'<p class="error-text">'+esc(stats.problem)+'</p>':'')+
+    '<button data-action="visual-import" class="primary" '+(!stats.ready||stats.problem?'disabled':'')+'>Importar pacote de imagens</button><button data-action="visual-clear" class="secondary danger" '+(!stats.total?'disabled':'')+'>Remover imagens importadas</button><small>As imagens importadas ficam separadas do backup dos personagens. Mantenha uma cópia dos pacotes.</small>';
+}
 function settings() {
   const panel=(key,title)=>'<details name="settings-sections" class="settings-panel disclosure-section panel" data-settings="'+key+'" '+(settingsOpen===key?'open':'')+'><summary>'+title+'</summary><div class="settings-content">';
   return '<div class="heading"><div><h1>Configurações</h1><p>Gerencie personagens, backups e atualizações.</p></div></div><div class="settings-grid">'+
     panel('profiles','Personagens')+'<label>Personagem ativo<select id="settings-profile">'+listOfProfiles()+'</select></label><label>Nível base<input id="settings-level" type="number" inputmode="numeric" min="1" max="300" value="'+profile().level+'"></label><button data-action="new-profile" class="primary">Criar outro personagem</button><button data-action="rename-profile" class="secondary">Renomear personagem</button><button data-action="reset-progress" class="secondary danger">Reiniciar objetivos (manter missões)</button>'+clearRouteButton()+'<button data-action="delete-profile" class="secondary danger" '+(Object.keys(state.profiles).length<2?'disabled':'')+'>Excluir personagem ativo</button></div></details>'+
     panel('interface','Interface')+disclosureControls()+'</div></details>'+
     panel('updates','Atualizações')+'<p><strong>Catálogo v'+esc(db.version)+'</strong> · '+esc(db.updated)+'</p><p>'+db.quests.length+' missões cadastradas. '+(window.EdenHost?'O APK atualiza a interface e os dados do GitHub, sem reinstalar.':'Atualize a página para obter o catálogo mais recente hospedado neste endereço.')+'</p><button class="primary" data-action="sync" '+(syncing?'disabled':'')+'>'+(syncing?'Atualizando…':'Verificar atualização')+'</button><p id="sync-status" role="status"></p>'+externalLink('https://github.com/pabloerlis/Ragnarok-Eden','Repositório do projeto')+'</div></details>'+
+    panel('visuals','Imagens')+visualSettings()+'</div></details>'+
     panel('backup','Backup do progresso')+'<p>Seu progresso fica neste dispositivo por personagem, separado do catálogo. Copie o backup antes de desinstalar ou limpar os dados do aplicativo.</p><button data-action="copy-backup">Copiar backup JSON</button><button data-action="import-backup">Importar backup JSON</button></div></details>'+
     panel('sources','Fontes e cobertura')+'<p>Guia independente, com XP de referência. A indicação “mapa citado em fonte” não garante que o acesso ou os objetivos sejam iguais no Nidhogg. Confira o jogo em caso de divergência.</p>'+
     '<p>'+esc(db.note)+'</p><div class="settings-sources">'+Object.keys(db.sources).filter(s=>s==='eden'||s==='route'||/gnjoyamericas\.com\//i.test(db.sources[s])).map(s=>externalLink(db.sources[s],sourceLabel(s))).filter(Boolean).join('')+'</div></div></details></div>';
@@ -1284,6 +1305,11 @@ document.addEventListener('click',ev=>{
       if(!maps.length)toast('Nenhum mapa pendente.');else copy(maps.map(m=>'/navi '+m).join('\n'),maps.length+' comando(s) /navi copiados na ordem sugerida.');
       break;
     }
+    case 'visual-import':{
+      $('#visual-file').value='';$('#visual-text').value='';$('#visual-import-status').textContent='';$('#visual-import-progress').hidden=true;$('#visual-import-dialog').showModal();break;
+    }
+    case 'close-visual-import':if(!$('#visual-submit').disabled)$('#visual-import-dialog').close();break;
+    case 'visual-clear':if(confirm('Remover somente as imagens importadas? O catálogo e seu progresso serão mantidos.'))window.EdenVisuals.clear().then(()=>{render();toast('Imagens importadas removidas.');}).catch(e=>toast(e.message));break;
     case 'copy-backup':copy(JSON.stringify(state),'Backup JSON copiado. Guarde-o em um local seguro.');break;
     case 'import-backup':$('#backup-text').value='';$('#backup-error').hidden=true;$('#backup-dialog').showModal();break;
     case 'close-backup':$('#backup-dialog').close();break;
@@ -1357,6 +1383,21 @@ $('#profile-form').addEventListener('submit',ev=>{
   state.profiles[id]={name,level,progress:{}};state.active=id;routeQuery='';clearSelection();guideKey='';optimizer.target=0;if(typeof episodeResetStage==='function')episodeResetStage();persist();
   $('#profile-dialog').close();render();toast('Personagem criado.');
 });
+$('#visual-file')?.addEventListener('change',async ev=>{
+  const f=ev.target.files?.[0];if(!f)return;
+  if(f.size>16000000){$('#visual-import-status').textContent='Arquivo muito grande.';return;}
+  try{$('#visual-text').value=await f.text();$('#visual-import-status').textContent='Arquivo carregado. Toque em Importar.';}catch{$('#visual-import-status').textContent='Não foi possível ler o arquivo.';}
+});
+$('#visual-import-form')?.addEventListener('submit',async ev=>{
+  ev.preventDefault();const btn=$('#visual-submit'),cancel=$('#visual-cancel'),status=$('#visual-import-status'),bar=$('#visual-import-progress');
+  if(btn.disabled||!window.EdenVisuals)return;
+  btn.disabled=true;cancel.disabled=true;bar.hidden=false;bar.value=0;bar.max=1;status.textContent='Lendo pacote…';
+  try{
+    const r=await window.EdenVisuals.importPack($('#visual-text').value,(done,total)=>{bar.max=total;bar.value=done;status.textContent='Validando '+done+' de '+total+' imagens…';});
+    $('#visual-text').value='';$('#visual-file').value='';$('#visual-import-dialog').close();render();toast(r.added+' novas imagens, '+r.replaced+' atualizadas.');
+  }catch(e){status.textContent=e.message||'Não foi possível importar as imagens.';bar.hidden=true;}
+  finally{btn.disabled=false;cancel.disabled=false;}
+});
 $('#backup-form').addEventListener('submit',ev=>{
   ev.preventDefault();
   try {
@@ -1375,6 +1416,7 @@ fetch('quests.json',{cache:'no-cache'}).then(r=>{
 }).then(d=>{
   if(d.schema!==1||!Array.isArray(d.quests)||!isRecord(d.sources)||!d.quests.every(q=>validId(q.id)&&Array.isArray(q.objectives)&&q.objectives.length&&Array.isArray(q.maps)&&isRecord(q.access)))throw Error('Dados inválidos');
   db=d;facetIndex=F.createIndex(db);state.prefs.facets=F.validForIndex(state.prefs.facets,facetIndex);if(state.prefs.sort==='proximity'&&!state.prefs.facets.nearMap)state.prefs.sort='level';const adjusted=reconcileProgress();maybeRevealMatchingBoard(filtered());render();
+  window.EdenVisuals?.load().then(()=>render());
   if(restoreWarning)toast('Não foi possível ler o progresso anterior. Confira seu backup antes de adicionar missões.');
   else if(adjusted)toast('Alguns objetivos mudaram na atualização. Confira as missões da sua rota.');
 }).catch(e=>{

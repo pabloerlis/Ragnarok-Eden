@@ -343,3 +343,8 @@ Além das 159 miniaturas existentes do catálogo e dos links anteriores, os epis
 | 16.1 | 1 (Majoruros, ID 1310) | 101 | 10 |
 
 Os pontos de NPC/objeto sob `npcReferences` aumentaram de 86 para 130, todos com ficha; placas permanecem 7; nenhuma dessas categorias recebeu PNG novo. Os campos `visuals` em episodes.json guardam IDs e URLs individuais. Fontes: base RagnaPlace LATAM, guias de campanha/diárias, tabelas Ilusión/Automatron/Nobres e mapas dos aposentos e prisão. O app reutiliza o sprite já existente de Majoruros. Não foram baixadas ou incluídas novas imagens; o requisito visual continua pendente. Próxima etapa: completar o inventário, considerar importação local privada de recursos fornecidos pelo jogador, registrar procedência e revisar cobertura antes de declarar conclusão.
+
+
+## Lote privado 01 (1.22.0)
+
+155 registros raster, 7 placas + 71 NPCs adicionais + 20 entidades 17.1 + 29 entidades 17.2 + 12 entidades 16.1 + 16 monstros Éden, com fichas individuais e URL de miniatura em cada registro do JSON privado. Os bytes foram conferidos por decodificação, limites de dimensão, assinatura e pixels não vazios; a associação é feita pelo ID LATAM e não pelo nome aproximado. Não confundir cobertura do lote com a cobertura incorporada ao pacote web. Após a importação: 7/7 placas, 72/130 pontos de NPC/objeto e 175/345 monstros do Éden. Ver lista de registros já cobertos no JSON para planejar o lote seguinte.
