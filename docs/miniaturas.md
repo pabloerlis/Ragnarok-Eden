@@ -348,3 +348,7 @@ Os pontos de NPC/objeto sob `npcReferences` aumentaram de 86 para 130, todos com
 ## Lote privado 01 (1.22.0)
 
 155 registros raster, 7 placas + 71 NPCs adicionais + 20 entidades 17.1 + 29 entidades 17.2 + 12 entidades 16.1 + 16 monstros Éden, com fichas individuais e URL de miniatura em cada registro do JSON privado. Os bytes foram conferidos por decodificação, limites de dimensão, assinatura e pixels não vazios; a associação é feita pelo ID LATAM e não pelo nome aproximado. Não confundir cobertura do lote com a cobertura incorporada ao pacote web. Após a importação: 7/7 placas, 72/130 pontos de NPC/objeto e 175/345 monstros do Éden. Ver lista de registros já cobertos no JSON para planejar o lote seguinte.
+
+### Lote reaproveitado — 1.26.9
+
+16 PNGs adicionais de monstros e 68 referências NPC/objeto com imagem (67 do lote pessoal 01 e a reutilização do sprite do NPC 4508 para o NPC 5647, explicitamente identificados no mesmo grupo visual LATAM). Consulte [registro por ID, origem, caminho e SHA-256](visual-lote-01-reuso-1.26.9.json). Os bytes do lote foram preservados e os PNGs verificados. Não foi feita nova coleta de imagens nem alegada licença de redistribuição.

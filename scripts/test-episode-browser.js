@@ -52,7 +52,9 @@ async function test(browser,width,mobile){
     await p.locator('[data-action="episode-tab"][data-key="daily"]').click();
     const morning=p.locator('details.episode-phase').filter({hasText:'Café da Morning'});
     await morning.locator('summary').click();
-    assert.equal(await morning.getByRole('link',{name:'Morning',exact:true}).getAttribute('href'),'https://ragnaplace.com/pt/ro/latam/npc/7345/morning');
+    const npc7345=morning.locator('img[src="assets/npcs/7345.png"]');
+    await npc7345.scrollIntoViewIfNeeded();
+    await npc7345.evaluate(async img=>{await img.decode();if(!img.naturalWidth)throw Error('Imagem NPC ausente');});
     await noOverflow();
     await p.locator('#ep-17-1--daily--morning').check();
     assert.ok(await p.locator('#ep-17-1--daily--morning').isChecked());
@@ -75,7 +77,9 @@ async function test(browser,width,mobile){
     const autom=p.locator('details.episode-phase').filter({hasText:'Evoluir Ilusión em Automatron A/B'});
     await autom.locator('summary').click();
     assert.match(await autom.textContent(),/630 ou 900/);
-    assert.equal(await autom.getByRole('link',{name:'Epsilon',exact:true}).getAttribute('href'),'https://ragnaplace.com/pt/ro/latam/npc/697/epsilon');
+    const npc697=autom.locator('img[src="assets/npcs/697.png"]');
+    await npc697.scrollIntoViewIfNeeded();
+    await npc697.evaluate(async img=>{await img.decode();if(!img.naturalWidth)throw Error('Imagem NPC ausente');});
     await noOverflow();await p.screenshot({path:path.join(out,'episode-172-equipment-'+width+'.png')});
     await p.reload();await p.waitForSelector('.board-list');await nav('episodes').click();await p.locator('#episode-select').waitFor();
     assert.ok(await p.locator('#ep-17-1--intro--nihil').isChecked(),'progress after reload');
@@ -83,7 +87,9 @@ async function test(browser,width,mobile){
     assert.ok(await prep.isChecked(),'17.2 progress after reload');
     await p.locator('#episode-select').selectOption('16-1');
     assert.match(await p.locator('.episode-progress-heading').nth(1).textContent(),/0 de 27/);
-    assert.equal(await p.getByRole('link',{name:'Andarilho Real',exact:true}).getAttribute('href'),'https://ragnaplace.com/pt/ro/latam/npc/5883/andarilho-real');
+    const npc5883=p.locator('img[src="assets/npcs/5883.png"]');
+    await npc5883.scrollIntoViewIfNeeded();
+    await npc5883.evaluate(async img=>{await img.decode();if(!img.naturalWidth)throw Error('Imagem NPC ausente');});
     await p.locator('#ep-16-1--convite--andarilho').check();
     await p.locator('[data-action="episode-tab"][data-key="daily"]').click();
     await p.locator('#episode-phase-conflito').click();
