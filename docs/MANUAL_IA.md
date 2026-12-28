@@ -64,6 +64,8 @@ Se já houver checkout, conserve alterações locais do proprietário; faça fet
 
 ## 3. Procedimento para os sprites
 
+**Fluxo preferido para todas as novas imagens:** execute o [pipeline visual incremental](PIPELINE_VISUAL.md), primeiro com `plan --next 15`. Ele calcula a fila e registra os contextos sem chamadas externas. Alimente o registro de fontes apenas com imagens de identidade e autorização conferidas; `build` baixa/cacheia, valida e empacota, evitando tarefas repetidas e preservando os IDs. Use `--apply` para atualizar o checkout antes de validar no CI e publicar.
+
 O usuário solicitou uma representação visual por monstro, não uma folha de animações. A preferência é pelo visual 2D do Ragnarok Online clássico de PC, nunca derivados mobile. Não é necessário GIF animado no aplicativo; um quadro estático é suficiente.
 
 ### Critério obrigatório de entrega visual

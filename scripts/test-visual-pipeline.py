@@ -1,0 +1,84 @@
+#!/usr/bin/env python3
+"""Offline regression: approved synthetic PNGs, no external/third-party art."""
+import copy
+import io
+import json
+import runpy
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+from PIL import Image
+
+root = Path(__file__).resolve().parents[1]
+m = runpy.run_path(str(root/"scripts/visual-pipeline.py"))
+plan, baseline = m["inventory"](root)
+assert plan["coverage"]["historicalNamedMonsters"] == len(list((root/"web/assets/mobs").glob("*.png")))
+assert plan["coverage"]["missingUnique"] == len(plan["pending"])
+assert len({r["key"] for r in plan["pending"]}) == len(plan["pending"])
+assert all(not r["historicalLocal"] for r in plan["pending"])
+assert len(plan["identified"]) == plan["coverage"]["unique"]
+if len(plan["pending"]) < 2:
+    raise AssertionError("Need two pending entities for offline fixture.")
+target = plan["pending"][0]
+img = io.BytesIO()
+Image.new("RGBA",(8,8),(12,34,56,255)).save(img,format="PNG")
+raw = img.getvalue()
+entry = {"key":target["key"],"url":"https://example.org/fixture.png","sha256":m["digest"](raw),
+         "approved":True,"permission":"Original test fixture for this regression only",
+         "rightsHolder":"Test fixture","evidence":"https://example.org/fixture-license"}
+registry = {"schema":1,"images":[entry]}
+calls = []
+def fake_download(url):
+    calls.append(url)
+    return raw
+
+with tempfile.TemporaryDirectory() as d:
+    local = Path(d)
+    cache = local/"cache"
+    empty = {"schema":1,"images":[]}
+    pack, stats = m["build"](registry,plan,empty,cache,local,fake_download)
+    assert stats["new"] == 1 and stats["total"] == 1 and stats["cacheHits"] == 0
+    assert pack["images"][0]["key"] == target["key"] and len(calls) == 1
+    assert pack["images"][0]["mime"] == "image/png"
+    # Real app parser accepts the exact generated wire format.
+    subprocess.run(["node","-e","const fs=require('fs'),vm=require('vm');const c=vm.createContext({window:{},atob});vm.runInContext(fs.readFileSync('web/private-visuals.js','utf8'),c);if(c.window.EdenVisuals.parseBundle(fs.readFileSync(0,'utf8')).length!==1)process.exit(1);"],input=m["wire"](pack),cwd=root,check=True)
+    again,stats=m["build"](registry,plan,empty,cache,local,fake_download)
+    assert again == pack and stats["cacheHits"] == 1 and len(calls) == 1
+    again,stats=m["build"](registry,plan,pack,cache,local,fake_download)
+    assert again == pack and stats["new"] == 0 and len(calls) == 1
+    # Local source and remote source are accepted through the same exact-ID path.
+    (local/"fixture.png").write_bytes(raw)
+    local_entry={k:v for k,v in entry.items() if k!="url"}|{"file":"fixture.png"}
+    local_pack,_=m["build"]({"schema":1,"images":[local_entry]},plan,empty,local/"local-cache",local,fake_download)
+    assert local_pack["images"][0]["key"] == target["key"] and len(calls) == 1
+    # Rejected before any download: no permission, duplicate, unconfirmed IDs, unsafe URL.
+    cases=[
+      [entry|{"approved":False}],
+      [entry|{"permission":""}],
+      [entry,entry],
+      [entry|{"key":"npc:999999999"}],
+      [entry|{"url":"http://example.org/fixture.png"}],
+      [entry|{"url":"https://user:password@example.org/fixture.png"}],
+      [entry|{"file":"fixture.png"}],
+    ]
+    for rows in cases:
+        old=len(calls)
+        try:m["build"]({"schema":1,"images":rows},plan,empty,cache,local,fake_download)
+        except ValueError:pass
+        else:raise AssertionError(rows)
+        assert len(calls)==old
+    # Corruption and hash mismatch are rejected and do not create a cache entry.
+    bad=entry|{"sha256":"0"*64}
+    try:m["build"]({"schema":1,"images":[bad]},plan,empty,cache,local,fake_download)
+    except ValueError:pass
+    else:raise AssertionError("wrong checksum accepted")
+    assert not (cache/("0"*64+".raster")).exists()
+    try:m["inspect"](b"<html>not an image</html>")
+    except Exception:pass
+    else:raise AssertionError("non-raster accepted")
+    (cache/(entry["sha256"]+".raster")).write_bytes(b"corrupt")
+    try:m["build"](registry,plan,empty,cache,local,fake_download)
+    except ValueError:pass
+    else:raise AssertionError("corrupted cache accepted")
+print("OK: inventário real deduplicado; pacote sintético, origem aprovada, cache, repetição, ID, SHA-256, raster e parser do aplicativo.")

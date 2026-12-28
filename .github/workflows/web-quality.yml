@@ -39,7 +39,7 @@ jobs:
           distribution: temurin
           java-version: '17'
       - name: Preparar teste de criptografia
-        run: python3 -m pip install 'cryptography>=45,<51'
+        run: python3 -m pip install 'cryptography>=45,<51' 'Pillow>=11,<14'
       - name: Validar manifesto e catálogo
         run: |
           python3 scripts/validate.py
@@ -48,6 +48,8 @@ jobs:
           node scripts/test-visual-encrypted.js
           node scripts/test-application-key.js
           python3 scripts/test-visual-crypto.py
+          python3 scripts/test-visual-pipeline.py
+          python3 scripts/visual-pipeline.py plan --out test-results/visual-queue.json
           node scripts/test-mission-flow.js
           node scripts/test-route-engine.js
           node scripts/test-filter-engine.js

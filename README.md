@@ -204,3 +204,7 @@ atualização protegidos. Se as imagens já estavam publicadas em claro,
 a criptografia posterior não remove cópias nem histórico. O shell atual
 consulta o endpoint público; tornar o repositório privado exige resolver
 a autenticação da sincronização separadamente.
+
+### Pipeline visual incremental
+
+A manutenção de miniaturas agora usa `python3 scripts/visual-pipeline.py plan --next 15` para obter a fila deduplicada, e `build` para preparar e validar os rasters aprovados em lote, com cache por SHA-256, mesclagem, opção de cifragem e atualização do manifesto. Veja [o procedimento completo](docs/PIPELINE_VISUAL.md). O registro de fontes começa vazio, sem novas imagens ou credenciais publicadas.

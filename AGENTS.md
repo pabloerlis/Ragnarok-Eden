@@ -35,6 +35,8 @@ Se houver uma tarefa explícita diferente, ela tem prioridade: realize-a e atual
 
 ## Disciplina de implementação e publicação
 
+- **Automação visual (28/12/2026):** iniciar com `python3 scripts/visual-pipeline.py plan --next 15`, não reconstruir inventário ou tarefas mecânicas no chat. Registrar uma vez as fontes aprovadas por ID em `docs/visual-sources.json`; usar `build` para download com cache SHA-256, validação raster, mesclagem e, se solicitado, cifragem RSA com a chave pública existente. Usar `--apply --version X.Y.Z` somente depois de verificar o lote; publicar o pacote e manifesto juntos. O [manual do pipeline](docs/PIPELINE_VISUAL.md) detalha todo o processo, inclusive IDs ainda sem imagem e itens sem identidade. Não contabilizar uma ficha ou fixture de teste como imagem.
+
 - Leia o manual de manutenção e o README antes de alterar arquivos. Faça mudanças pequenas e revisáveis. Confirme o branch e commit-base; nunca sobrescreva alterações concorrentes.
 - Quando mudar conteúdo de `web/`, aumente a versão de `web/quests.json`, regenere `web/manifest.json` com `python3 scripts/manifest.py`, rode `python3 scripts/validate.py` e todas as suítes `scripts/test-*.js`. Teste a interface em navegador quando a mudança afetar a apresentação/interação. Não declare teste Android que não tenha feito.
 - Para sprites de monstros, ponha PNGs estáticos válidos em `web/assets/mobs/` com os nomes exatos gerados por `scripts/prepare-sprites.py --list '1–39'` (substitua pela placa real). Não edite o índice gerado manualmente. Registre as URLs e créditos em `docs/miniaturas.md`. Imagens de NPCs/placas usam `web/assets/npcs/ID.png` ou `web/assets/boards/ID.png` e o registro `image` correspondente (manual).

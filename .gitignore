@@ -9,3 +9,6 @@ node_modules/
 *chave-privada*.txt
 *.pem
 *.key
+
+# Local visual-pipeline cache and staging (never commit)
+.visual-cache/

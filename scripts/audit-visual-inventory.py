@@ -29,7 +29,7 @@ def read_packs(paths):
         keys.update(current)
     return keys, metadata
 
-def inventory(q, episodes, owned, packs, commit, sprite_names):
+def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=False):
     all_rows, unresolved = {}, []
     def add(kind, ident, name, url, context, local=False):
         if not isinstance(ident, int) or isinstance(ident, bool) or ident <= 0:
@@ -53,8 +53,9 @@ def inventory(q, episodes, owned, packs, commit, sprite_names):
             for i,v in enumerate(value): visit(v,ep,path+(str(i),))
         elif isinstance(value,dict):
             for v in value.get("visuals",[]):
-                # The known 16.1 Majoruros (mob:1310) reuses its historical PNG.
-                local = bool(v.get("image") or (v.get("kind"),v.get("id"),v.get("name")) == ("mob",1310,"Majoruros") and "Majoruros" in sprite_names)
+                # Mirror episodeVisuals: reuse exact-name historical sprites only
+                # for entities with a confirmed ID; never infer a similar variant.
+                local = bool(v.get("image") or (v.get("kind") == "mob" and v.get("id") and v.get("name") in sprite_names))
                 add(v["kind"],v.get("id"),v["name"],v.get("url"),{"type":"episode","episode":ep["id"],"episodeTitle":ep["title"],"section":path[0] if path else "", "path":".".join(path),"card":value.get("id"),"title":value.get("title")},local)
             for k,v in value.items():
                 if k not in ("visuals","sources"): visit(v,ep,path+(k,))
@@ -79,12 +80,12 @@ def inventory(q, episodes, owned, packs, commit, sprite_names):
         subset=[r for r in rows if any(x.get("episode")==ep["id"] for x in r["contexts"])]
         ep_stats.append({"id":ep["id"],"identified":len(subset),"covered":sum(map(covered,subset)),"unresolved":sum(x["context"].get("episode")==ep["id"] for x in unresolved),"historical":[r["key"] for r in subset if r["historicalLocal"]]})
     stats={"npcPoints":len(q["npcReferences"]),"npcCovered":sum(("npc:"+str(v["id"])) in owned or bool(v.get("image")) for v in q["npcReferences"].values()),"boards":len(q["boardReferences"]),"boardCovered":sum(("npc:"+str(v["id"])) in owned or bool(v.get("image")) for v in q["boardReferences"].values()),"edenRefs":len(q["monsterReferences"]),"edenRefsCovered":sum(("mob:"+str(v["id"])) in owned for v in q["monsterReferences"].values()),"episodes":ep_stats,"unique":len(rows),"missingUnique":len(missing),"unresolved":len(unresolved)}
-    return {"schema":1,"type":"eden-visual-inventory","catalogVersion":q["version"],"catalogCommit":commit,"baseline":{"packs":packs,"keys":sorted(owned)},"coverage":stats,"pendingByPriority":dict(Counter(r["priority"] for r in missing)),"pending":missing,"unresolved":unresolved}
+    return {"schema":1,"type":"eden-visual-inventory","catalogVersion":q["version"],"catalogCommit":commit,"baseline":{"packs":packs,"keys":sorted(owned)},"coverage":stats,"pendingByPriority":dict(Counter(r["priority"] for r in missing)),"pending":missing,"unresolved":unresolved,**({"identified":rows} if include_rows else {})}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parent.parent)
-    p.add_argument("--pack",type=Path,action="append",required=True,help="JSON de imagens próprio; pode repetir")
+    p.add_argument("--pack",type=Path,action="append",default=[],help="JSON de imagens próprio; pode repetir (opcional)")
     p.add_argument("--commit",required=True)
     p.add_argument("--out",type=Path,required=True)
     p.add_argument("--helper",type=Path,help="Gera o HTML local a partir do template; nunca incorpora imagens")

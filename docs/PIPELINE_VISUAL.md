@@ -1,0 +1,93 @@
+# Pipeline visual incremental — execução em lote
+
+Este fluxo substitui a repetição manual de buscas, downloads, cadastros de IDs,
+empacotamento e regeneração do manifesto. A aplicação continua exibindo os
+arquivos locais, inclusive offline. Não altera a chave global do APK-base 3.
+
+## Comandos usados pela próxima IA
+
+Na raiz do checkout atualizado da main:
+
+```bash
+python3 scripts/visual-pipeline.py plan --next 15
+```
+
+A saída é curta. O inventário completo fica em `.visual-cache/queue.json`
+(ignorado pelo Git): IDs e nomes deduplicados, fichas, locais de uso, lacunas
+de identidade, cobertura real e 43 nomes de itens dos objetivos do Éden ainda
+sem correspondência por ID. Os 159 PNGs históricos não são baixados novamente.
+Não confundir a fila por ID com a contagem de monstros por nome; elas se cruzam.
+
+### Entrada revisada
+
+`docs/visual-sources.json` é o registro persistente de imagens **com direito
+de uso e distribuição documentado**. Começa vazio. Cada registro precisa de:
+
+- `key`: o ID existente na fila; por exemplo `npc:123` (exemplo fictício).
+- `url` ou `file`: URL HTTPS direta de um raster ou arquivo local aprovado.
+- `sha256`: hash exato dos bytes verificados; calcular com `sha256sum arquivo`.
+- `approved: true`, `rightsHolder`, `permission` e `evidence` (URL do
+  registro específico de autorização, titular e escopo de distribuição).
+
+Preencha apenas entradas reais e verificadas por lote. A flag não é uma licença
+e o script não certifica direitos: a pesquisa de identidade e a autorização
+são decisões humanas, feitas uma vez. Nunca usar os exemplos como autorização.
+O script não descobre URLs de sprites nem extrai o cliente do jogo. A
+[orientação da Gravity para guias de jogadores](https://www.gnjoy.asia/news/detail.php?id=215)
+distingue capturas próprias e materiais cujo uso é autorizado.
+
+### Preparar e instalar
+
+```bash
+python3 -m pip install Pillow cryptography
+python3 scripts/visual-pipeline.py build --registry docs/visual-sources.json
+# Depois de conferir a saída e os rasters, aplicar (versão de exemplo):
+python3 scripts/visual-pipeline.py build --registry docs/visual-sources.json --apply --version 1.26.2
+```
+
+O lote é mesclado por tipo:ID. O cache por SHA-256 evita downloads repetidos.
+Se um arquivo estiver faltando, o hash divergir, a imagem não decodificar,
+a ficha não corresponder ou o pacote exceder o limite, não substituir o
+pacote publicado. A validação usa Pillow e o próprio parser JS da aplicação;
+`--apply` trabalha numa cópia temporária, roda os validadores e testes
+unitários e só então instala o bundle, versão e manifesto no checkout.
+A publicação deve ser atômica com as evidências, registro de continuidade
+e testes do navegador no CI. Não há push automático.
+
+### Pacote criptografado usando a chave global
+
+Use a **chave pública** do aplicativo, nunca a chave privada. Mantenha um
+registro cumulativo separado das imagens públicas. Aplique somente após
+revisar o lote.
+
+```bash
+python3 scripts/visual-pipeline.py build --registry /caminho/registro-aprovado.json \
+  --public-key /caminho/chave-publica.txt --out .visual-cache/visual-encrypted.json
+# Para instalar no checkout, acrescente --apply --version X.Y.Z
+```
+
+O pacote cifrado permanece compatível com o APK-base 3. O recibo
+`docs/visual-encrypted-index.json` contém hashes e IDs, não a chave ou imagens
+em claro; só é gerado ao instalar um envelope. Um próximo lote cifrado
+reutiliza o arquivo de registro cumulativo e a mesma chave pública; o script
+recusa perda de IDs anteriores ou troca de chave. A saída cifrada não demonstra
+que imagens foram efetivamente exibidas no dispositivo. Informe separadamente
+a cobertura confirmada.
+
+Limites: imagens ≤262.500 bytes e 1024×1024, até 1.800 entradas; bundle
+em claro ≤8 MB, plaintext cifrado ≤5,9 MB, SHA-256, manifesto ≤300 arquivos
+e ≤32 MiB. Se um limite for atingido, projetar segmentação/atlas compatível
+antes de publicar; não truncar silenciosamente.
+
+## Testes
+
+```bash
+python3 scripts/test-visual-pipeline.py
+python3 scripts/validate.py
+python3 scripts/test-package.py
+```
+
+Os testes usam PNG sintético original e URL simulada; não baixam arte do jogo
+nem exigem chaves privadas. O CI roda o teste e gera o inventário atualizado
+como artefato. A cobertura contabilizada é somente a do catálogo local;
+a fila de IDs é o ponto de partida da próxima sessão.
