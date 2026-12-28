@@ -190,3 +190,14 @@ A instrução acima é uma ponte adicional para chats que não estejam automatic
 - O importador em `web/private-visuals.js` aceita `{"schema":1,"images":[{"key":"npc:4541","name":"…","source":"https://ragnaplace.com/pt/ro/latam/npc/4541","imageSource":"https://render.ragnaplace.com/…","mime":"image/png","data":"BASE64"}]}`. As chaves começam por npc, mob ou item e seguem ID LATAM numérico; placas também são NPC. Valida origem por ID, assinatura raster e decodificação/dimensões. O formato não contém HTML/SVG executável.
 - Importação transacional, cumulativa por chave, com progresso separado. IndexedDB `eden.visuals.v1` nunca integra manifesto web ou backup do personagem. Nenhuma consulta remota automática. Limpar apenas imagens por comando explícito. Manter cópia JSON privada dos lotes. No APK sem seletor, use os botões de copiar os lotes do assistente HTML (cada texto abaixo de 250 mil caracteres).
 - Após a atualização, testar importação em navegador e telefone quando possível. Uma imagem só conta como disponível no dispositivo depois de importada; medir cobertura por alvos/IDs reais e distinguir os PNGs históricos.
+
+### Auditoria e preparação incremental (lote 02)
+
+- `scripts/audit-visual-inventory.py` lê somente o catálogo, episódios, índice histórico e as chaves dos lotes privados já existentes. Não exporta bytes de imagens. Para atualizar a fila, informe todos os pacotes anteriores, repetindo `--pack`:
+
+```sh
+python3 scripts/audit-visual-inventory.py --pack /caminho/lote-01.json --commit $(git rev-parse HEAD) --out docs/inventario-visual-lote-02.json --helper /caminho/assistente-local.html
+```
+
+- O HTML é gerado a partir de `scripts/visual-lot-helper.template.html`, funciona localmente e só prepara um JSON depois de receber um arquivo raster local, a ficha por ID e a URL original compatível com o importador 1.22.0. Não faz downloads de imagens nem instala no app. Não confundir chaves identificadas, chaves existentes num JSON e imagens efetivamente instaladas. A fila deduplica por tipo:ID e mantém os contextos de todas as missões.
+- O importador 1.22.0 não aceita fichas Database LATAM em `source`, nem arquivo de origem local/captura sem URL original RagnaPlace. Nunca preencher esses campos com URLs inventadas. A próxima modificação deve ampliar a representação de proveniência e testar de modo retrocompatível os pacotes existentes, sem baixar imagens automaticamente.

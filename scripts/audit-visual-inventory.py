@@ -1,0 +1,104 @@
+#!/usr/bin/env python3
+"""Create a metadata-only visual-gap inventory for the LATAM catalog.
+Pass one or more already-owned private image packs. Never export image bytes.
+"""
+import argparse
+import hashlib
+import json
+import re
+from pathlib import Path
+from collections import Counter
+
+KEY = re.compile(r"^(npc|mob|item):[1-9][0-9]{0,8}$")
+PRIORITIES = ("NPC/objeto", "Episódio 17.1", "Episódio 17.2", "Éden", "Episódio 16.1", "Outros episódios")
+
+def read_packs(paths):
+    keys, metadata = set(), []
+    for path in paths:
+        raw = path.read_bytes()
+        pack = json.loads(raw)
+        if pack.get("schema") != 1 or not isinstance(pack.get("images"), list):
+            raise ValueError(f"Pacote incompatível: {path.name}")
+        current = set()
+        for row in pack["images"]:
+            key = row.get("key", "")
+            if not KEY.fullmatch(key) or key in current:
+                raise ValueError(f"Chave inválida/duplicada: {key}")
+            current.add(key)
+        metadata.append({"file":path.name,"sha256":hashlib.sha256(raw).hexdigest(),"keys":sorted(current)})
+        keys.update(current)
+    return keys, metadata
+
+def inventory(q, episodes, owned, packs, commit, sprite_names):
+    all_rows, unresolved = {}, []
+    def add(kind, ident, name, url, context, local=False):
+        if not isinstance(ident, int) or isinstance(ident, bool) or ident <= 0:
+            unresolved.append({"kind":kind,"name":name,"context":context})
+            return
+        key = f"{kind}:{ident}"
+        if not KEY.fullmatch(key): raise ValueError(f"ID inválido: {key}")
+        row = all_rows.setdefault(key, {"key":key,"kind":kind,"id":ident,"name":name,"names":[],"sources":[],"contexts":[],"coveredByPack":key in owned,"historicalLocal":False})
+        if name not in row["names"]: row["names"].append(name)
+        if url and url not in row["sources"]: row["sources"].append(url)
+        if local: row["historicalLocal"] = True
+        row["contexts"].append(context)
+    for coord, v in q["npcReferences"].items():
+        add("npc",v["id"],v["name"],v["url"],{"type":"npc-point","coord":coord},bool(v.get("image")))
+    for board,v in q["boardReferences"].items():
+        add("npc",v["id"],v["name"],v["url"],{"type":"board","board":board,"coord":v["coord"]},bool(v.get("image")))
+    for name,v in q["monsterReferences"].items():
+        add("mob",v["id"],name,v["url"],{"type":"eden-monster","name":name})
+    def visit(value, ep, path=()):
+        if isinstance(value,list):
+            for i,v in enumerate(value): visit(v,ep,path+(str(i),))
+        elif isinstance(value,dict):
+            for v in value.get("visuals",[]):
+                # The known 16.1 Majoruros (mob:1310) reuses its historical PNG.
+                local = bool(v.get("image") or (v.get("kind"),v.get("id"),v.get("name")) == ("mob",1310,"Majoruros") and "Majoruros" in sprite_names)
+                add(v["kind"],v.get("id"),v["name"],v.get("url"),{"type":"episode","episode":ep["id"],"episodeTitle":ep["title"],"section":path[0] if path else "", "path":".".join(path),"card":value.get("id"),"title":value.get("title")},local)
+            for k,v in value.items():
+                if k not in ("visuals","sources"): visit(v,ep,path+(k,))
+    for ep in episodes["episodes"]: visit(ep,ep)
+    def category(row):
+        c=row["contexts"]
+        if any(x["type"]=="npc-point" for x in c): return PRIORITIES[0]
+        if any(x.get("episode")=="17-1" for x in c): return PRIORITIES[1]
+        if any(x.get("episode")=="17-2" for x in c): return PRIORITIES[2]
+        if any(x["type"]=="eden-monster" for x in c): return PRIORITIES[3]
+        if any(x.get("episode")=="16-1" for x in c): return PRIORITIES[4]
+        return PRIORITIES[5]
+    rows=list(all_rows.values())
+    missing=[]
+    for r in rows:
+        if r["historicalLocal"] or r["coveredByPack"]: continue
+        missing.append({**r,"priority":category(r),"filename":r["key"].replace(":","-")+".png"})
+    missing.sort(key=lambda r:(PRIORITIES.index(r["priority"]),r["name"].casefold(),r["key"]))
+    def covered(row): return row["coveredByPack"] or row["historicalLocal"]
+    ep_stats=[]
+    for ep in episodes["episodes"]:
+        subset=[r for r in rows if any(x.get("episode")==ep["id"] for x in r["contexts"])]
+        ep_stats.append({"id":ep["id"],"identified":len(subset),"covered":sum(map(covered,subset)),"unresolved":sum(x["context"].get("episode")==ep["id"] for x in unresolved),"historical":[r["key"] for r in subset if r["historicalLocal"]]})
+    stats={"npcPoints":len(q["npcReferences"]),"npcCovered":sum(("npc:"+str(v["id"])) in owned or bool(v.get("image")) for v in q["npcReferences"].values()),"boards":len(q["boardReferences"]),"boardCovered":sum(("npc:"+str(v["id"])) in owned or bool(v.get("image")) for v in q["boardReferences"].values()),"edenRefs":len(q["monsterReferences"]),"edenRefsCovered":sum(("mob:"+str(v["id"])) in owned for v in q["monsterReferences"].values()),"episodes":ep_stats,"unique":len(rows),"missingUnique":len(missing),"unresolved":len(unresolved)}
+    return {"schema":1,"type":"eden-visual-inventory","catalogVersion":q["version"],"catalogCommit":commit,"baseline":{"packs":packs,"keys":sorted(owned)},"coverage":stats,"pendingByPriority":dict(Counter(r["priority"] for r in missing)),"pending":missing,"unresolved":unresolved}
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--repo",type=Path,default=Path(__file__).resolve().parent.parent)
+    p.add_argument("--pack",type=Path,action="append",required=True,help="JSON de imagens próprio; pode repetir")
+    p.add_argument("--commit",required=True)
+    p.add_argument("--out",type=Path,required=True)
+    p.add_argument("--helper",type=Path,help="Gera o HTML local a partir do template; nunca incorpora imagens")
+    a=p.parse_args()
+    keys,packs=read_packs(a.pack)
+    sprite_text=(a.repo/"web/monster-sprites.js").read_text()
+    sprites=json.loads(sprite_text[sprite_text.index("{"):sprite_text.rindex("}")+1])
+    result=inventory(json.loads((a.repo/"web/quests.json").read_text()),json.loads((a.repo/"web/episodes.json").read_text()),keys,packs,a.commit,sprites)
+    a.out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
+    if a.helper:
+        template=(a.repo/"scripts/visual-lot-helper.template.html").read_text(encoding="utf-8")
+        if template.count("__INVENTORY__")!=1: raise ValueError("Template inválido.")
+        embedded=json.dumps(result,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
+        a.helper.write_text(template.replace("__INVENTORY__",embedded),encoding="utf-8")
+    print(json.dumps(result["coverage"],ensure_ascii=False))
+    print(json.dumps(result["pendingByPriority"],ensure_ascii=False))
+if __name__=="__main__": main()
