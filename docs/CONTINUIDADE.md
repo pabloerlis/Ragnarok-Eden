@@ -5,7 +5,7 @@
 ## Estado confirmado — 28/12/2026
 
 - Repositório: [pabloerlis/Ragnarok-Eden](https://github.com/pabloerlis/Ragnarok-Eden), branch `main`.
-- Pacote web: **1.26.5**; o commit-base 1.16.2 foi [918ba6d1](https://github.com/pabloerlis/Ragnarok-Eden/commit/918ba6d1d8f78f53ed44ed0e707827d341c2d12a). Consulte o histórico da main para o SHA desta atualização.
+- Pacote web: **1.26.6**; o commit-base 1.16.2 foi [918ba6d1](https://github.com/pabloerlis/Ragnarok-Eden/commit/918ba6d1d8f78f53ed44ed0e707827d341c2d12a). Consulte o histórico da main para o SHA desta atualização.
 - 343 missões (304 do Éden + 39 caçadas complementares); 345 alvos de caça nomeados distintos no catálogo inteiro: 159 PNGs locais existentes, 186 fichas individuais LATAM. Nas placas regulares são 237 alvos distintos, 159 PNGs e 78 fichas.
 - A versão 1.15.0 adicionou 20 imagens: 14 na placa 130+ e 6 pendências das placas anteriores. Todas foram baixadas de páginas oficiais do Ragnarok Online de PC, convertidas para PNG estático e conferidas visualmente; não são imagens de Ragnarok Mobile.
 - Manifesto da versão anterior 1.15.0: 169 arquivos, 1.882.054 bytes. Índice de miniaturas e manifesto foram verificados no GitHub após a publicação. Validador e as cinco suítes JavaScript passaram; não houve teste em dispositivo Android físico.
@@ -129,7 +129,11 @@ Acrescente uma entrada a cada sessão significativa, inclusive se abortada. Regi
 
 - **28/12/2026 — 1.26.5:** primeiro lote da placa 1–39: sprites de Zangão (1004), Muka (1055), Sapo de Thara (1034), Megalodon (1064) e imagens dos itens Pata Pegajosa (918) e Tentáculo (962). Arquivos obtidos por ID de `latamro.com/img/monstros/ID.png` e `latamro.com/img/colecao/ID.png`; confira o trabalho visual no dispositivo. Os objetivos da placa ainda incluem Tronco Estéril sem identificação de item confirmada; NPCs, placas e mapas permanecem incompletos. O índice total contém 162 miniaturas de monstros e quatro imagens de itens, com 343 missões. Verificados manifesto, catálogo, regressões JS e pacote local; navegador e Android físico pendentes.
 
+- **28/12/2026 — 1.26.6:** Tronco Estéril confirmado como item 1068 e imagem anexada; adicionados 11 minimapas reais para todos os códigos de mapa citados nas 12 missões da placa 1–39. Fontes `latamro.com/img/colecao/1068.png` e `latamro.com/img/mapas-192/CODIGO.webp`; arquivos validados e índice de mapas restrito aos códigos exatos. Catálogo de 343 missões, 195 arquivos; testes locais de manifesto, pacote e JS aprovados. Android físico e navegador pendentes. NPCs, imagem da placa, mapas de outras placas e objetivos não presentes continuam pendentes.
+
 ## Próximo passo
+
+**Cobertura de imagens:** continuar placa por placa. Placa 1–39: itens e mapas dos objetivos têm imagem; identificar e anexar NPCs individuais e a placa. Depois completar 40–69 e seguintes. Não afirmar cobertura de NPCs/placas sem imagem verificada.
 
 **Placas em sequência:** resolver o ID exato de Tronco Estéril e anexar sua imagem; verificar os NPCs e mapas da placa 1–39, depois prosseguir para a placa 40–69, missão por missão. Não considerar cobertura completa sem imagem real.
 

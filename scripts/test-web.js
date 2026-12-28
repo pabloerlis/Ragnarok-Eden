@@ -120,6 +120,9 @@ setImmediate(()=>{
   assert.match(run("monsterThumbnail({action:'entregar',target:'Perna de Gafanhoto'})"),/assets\/items\/940.png/);
   assert.match(run("monsterThumbnail({action:'coletar',target:'Coração de Sereia'})"),/assets\/items\/950.png/);
   assert.equal(run("monsterThumbnail({action:'entregar',target:'Item inexistente'})"),'');
+  assert.match(run("monsterThumbnail({action:'coletar',target:'Tronco Estéril'})"),/assets\/items\/1068.png/);
+  assert.match(run("gitVisualThumbnail('map','pay_fild03','Payon')"),/assets\/maps\/pay_fild03.webp/);
+  assert.doesNotMatch(run("gitVisualThumbnail('map','../pay_fild03','Payon')"),/assets\/maps/);
   // APK-base 4: an indexed entity renders an image directly, not an external link.
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='mob'&&id===1064?'git-visuals/mob-1064.png':kind==='npc'&&id===4559?'git-visuals/npc-4559.png':'',stats:()=>({available:159,saved:0,running:false,total:0})}");
   assert.match(run("card(missingQuest,true)"),/<img[^>]+src="git-visuals\/mob-1064.png"/);

@@ -1,12 +1,17 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.26.5",
+  "catalogVersion": "1.26.6",
   "files": [
     {
       "path": "app.js",
-      "size": 151366,
-      "sha256": "4b1443ea24ca16ec3565f1b4e5e2d9bc959b0fe395f33fd820977349246e27a9"
+      "size": 151638,
+      "sha256": "43a9104185a215330a3aee1efe1dd77cd7b788ee0abb1b17882fdfaa275fbf53"
+    },
+    {
+      "path": "assets/items/1068.png",
+      "size": 6624,
+      "sha256": "f4e1e8b7cb5eea36ce8fbf0f0f38c219511133b001c33229dc8a119bedd08621"
     },
     {
       "path": "assets/items/918.png",
@@ -27,6 +32,61 @@
       "path": "assets/items/962.png",
       "size": 7768,
       "sha256": "f408df724f8e1c8d3f1e012641d2f01b203bd735eb2fb82c766ecb11beb5c3f1"
+    },
+    {
+      "path": "assets/maps/beach_dun3.webp",
+      "size": 3486,
+      "sha256": "9eb16c267df47e0c0db263e2296c10d34a2fae903d6bbfbb32b6224621e582b8"
+    },
+    {
+      "path": "assets/maps/iz_dun01.webp",
+      "size": 9842,
+      "sha256": "01a7c119ee2fb50cc91ec6c5f49f53a8b2659ad6f19fdc12e4f2c5ce6e80de01"
+    },
+    {
+      "path": "assets/maps/moc_fild01.webp",
+      "size": 8608,
+      "sha256": "2bb9ccbddc455d37ded14853bc0c27261e7fbf71b65eeb8e43c435963d7305a6"
+    },
+    {
+      "path": "assets/maps/moc_fild02.webp",
+      "size": 9468,
+      "sha256": "6315108b3194081e1412c6966c3846f9c84ba1bde688e3b08629973a29a46f4b"
+    },
+    {
+      "path": "assets/maps/pay_dun00.webp",
+      "size": 6518,
+      "sha256": "19b40f9c55365b79542d3d9204186f268591cd3ec99ee121505e7ff68e4af012"
+    },
+    {
+      "path": "assets/maps/pay_fild02.webp",
+      "size": 6978,
+      "sha256": "1187e75d360abc8cc83ed59e4f1092b45f13e8bd86aaf0f664c941b5625b8f02"
+    },
+    {
+      "path": "assets/maps/pay_fild03.webp",
+      "size": 6434,
+      "sha256": "089a02b1769aab010bae742eb6a88acf0b7a98064f8c9435409079f62f86d5ab"
+    },
+    {
+      "path": "assets/maps/pay_fild08.webp",
+      "size": 6470,
+      "sha256": "e55d0512470e11c9308148162ce022f08e953bc3688db2c4082bbc4c124dfebd"
+    },
+    {
+      "path": "assets/maps/prt_fild04.webp",
+      "size": 7726,
+      "sha256": "39cee9a37262f95df71a075ac42f1aa9ea9216de3d854fde317c786e83aacab1"
+    },
+    {
+      "path": "assets/maps/prt_fild05.webp",
+      "size": 11730,
+      "sha256": "beccdf6dd58540a0035e45c3b2297311f99e6b0eff367f9f6a868af342e136c2"
+    },
+    {
+      "path": "assets/maps/prt_fild07.webp",
+      "size": 11508,
+      "sha256": "11665c66546b4b707ee61313df8b3e0cb90519e4a712a50edb038a349be65079"
     },
     {
       "path": "assets/mobs/abrigo.png",
@@ -896,7 +956,7 @@
     {
       "path": "quests.json",
       "size": 564963,
-      "sha256": "c8fb6fc053e003f18bd581e35d8426cf1019b66d44f63ab4c80acaba94801929"
+      "sha256": "0619c480b202a4cdd7159aa6d21c27f629355ee4fdb8222b35504098da4cd907"
     },
     {
       "path": "route-engine.js",
