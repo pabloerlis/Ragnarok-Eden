@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.24.0",
+  "catalogVersion": "1.25.0",
   "files": [
     {
       "path": "app.js",
-      "size": 144429,
-      "sha256": "b933ecd6593c075adffbc5a02a914ccd55c3cb165af670457aab31405292b9a7"
+      "size": 145329,
+      "sha256": "e49f4ed2e2f1d9efde19d8061a00204c997c783040779bbbbafd8019e9a6a80e"
     },
     {
       "path": "assets/mobs/abrigo.png",
@@ -820,8 +820,8 @@
     },
     {
       "path": "episode-ui.js",
-      "size": 15643,
-      "sha256": "e882b87b3c0d9579d6a207f55667359f7794d21ad8d2f8068f32aa3b365201b4"
+      "size": 15702,
+      "sha256": "c9428ec7ea28be964106c3994a2f88792a8bbf4d344308953f970a570e898295"
     },
     {
       "path": "episodes.json",
@@ -845,13 +845,13 @@
     },
     {
       "path": "private-visuals.js",
-      "size": 10365,
-      "sha256": "1d158194e7acd8fd869caab026d15569981815df97623a21ba58c795bf87ae25"
+      "size": 12084,
+      "sha256": "178e823d92497316d4625f5cf36547697ec5c6928caab2be1adbf2e420cae7fc"
     },
     {
       "path": "quests.json",
       "size": 564963,
-      "sha256": "25605be9b4ad971831957aedf9c513b8fcfae2cbe2ec9ce27291a78162812a35"
+      "sha256": "fc3d86a532c4ca3b931f19fbe405c41cff0dfbdf36e4606fddef00a05d83abc5"
     },
     {
       "path": "route-engine.js",
@@ -860,8 +860,13 @@
     },
     {
       "path": "styles.css",
-      "size": 108046,
-      "sha256": "fff94a9ecf5423027d49869a5187706554a4b40ee4a095a27e9381ba2afc2b48"
+      "size": 108060,
+      "sha256": "e21c8ca2a585557b357363146e2f1c8c56ae93e93867aaf9309771ee3203f474"
+    },
+    {
+      "path": "visual-bundle.json",
+      "size": 25,
+      "sha256": "6fb57f2405e16b0949bab5a8c93d8586fce5490bc7764526ab22e8a1c6cd02f4"
     }
   ]
 }

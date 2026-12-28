@@ -2,6 +2,8 @@
 """Validate catalogue, references and Android-compatible web package."""
 from collections import Counter
 import hashlib
+import base64
+import binascii
 import json
 import re
 import runpy
@@ -163,17 +165,49 @@ for board, ref in board_refs.items():
 actual_reference_images = {p.relative_to(root).as_posix() for kind in ("npcs", "boards")
                            for p in (root / "assets" / kind).glob("*.png")}
 require(actual_reference_images == registered_reference_images, "Imagem de NPC/placa sem registro correspondente")
+# Published bundle is a local resource with documented permission for every
+# raster. Personal packs are not allowed into this public build.
+bundle_file = root / "visual-bundle.json"
+bundle = read_json(bundle_file)
+require(bundle.get("schema") == 1 and isinstance(bundle.get("images"), list)
+        and bundle_file.stat().st_size <= 8_000_000 and len(bundle["images"]) <= 1800, "Pacote visual incorporado inválido")
+bundle_keys = set()
+for rec in bundle["images"]:
+    key = rec.get("key") if isinstance(rec, dict) else None
+    require(isinstance(key, str) and bool(re.fullmatch(r"(npc|mob|item):[1-9]\d{0,8}", key))
+            and key not in bundle_keys, "Identidade visual incorporada inválida/duplicada")
+    bundle_keys.add(key)
+    kind, ident = key.split(":")
+    require(nonempty(rec.get("name")) and nonempty(rec.get("permission")) and len(rec["permission"]) <= 500,
+            "Imagem incorporada sem nome ou autorização")
+    src = rec.get("source")
+    pattern = rf"https://ragnaplace\.com/(?:pt|en|es|de|zh-s|zh-t|ja)/ro/latam/{kind}/{ident}(?:/[a-z0-9-]+)?/?"
+    require(isinstance(src,str) and (bool(re.fullmatch(pattern,src)) or
+            (kind=="mob" and src in (f"https://latamro.com/monstro/{ident}",f"https://latamro.com/monstro/{ident}/"))), "Ficha visual não corresponde ao ID")
+    require(isinstance(rec.get("data"),str) and 20<=len(rec["data"])<=350000, "Imagem incorporada acima do limite")
+    try:
+        payload = base64.b64decode(rec["data"], validate=True)
+    except (ValueError,binascii.Error) as e:
+        raise ValueError("Bytes de imagem incorporada inválidos") from e
+    kind_mime = ("image/png" if payload.startswith(b"\x89PNG\r\n\x1a\n") else
+                 "image/jpeg" if payload.startswith(b"\xff\xd8\xff") else
+                 "image/gif" if payload.startswith((b"GIF87a",b"GIF89a")) else
+                 "image/webp" if payload[:4]==b"RIFF" and payload[8:12]==b"WEBP" else "")
+    require(kind_mime and rec.get("mime")==kind_mime, "Formato de imagem incorporada não corresponde")
+print(f"Pacote visual incorporado adicional: {len(bundle_keys)} IDs.")
 # Report local coverage separately from reference-only coverage.
-npc_local = sum("image" in ref for ref in npc_refs.values())
-board_local = sum("image" in ref for ref in board_refs.values())
-print(f"Cobertura de imagens incorporadas: monstros {len(sprites)}/{len(named_targets)}; "
+npc_local = sum("image" in ref or f"npc:{ref['id']}" in bundle_keys for ref in npc_refs.values())
+board_local = sum("image" in ref or f"npc:{ref['id']}" in bundle_keys for ref in board_refs.values())
+mob_local = len(set(sprites) | {name for name, ref in monster_refs.items() if f"mob:{ref['id']}" in bundle_keys})
+print(f"Cobertura de imagens incorporadas: monstros {mob_local}/{len(named_targets)}; "
       f"NPCs/objetos cadastrados {npc_local}/{len(npc_refs)}; placas {board_local}/{len(board_refs)}.")
-print(f"Somente ficha online: {len(set(monster_refs)-set(sprites))} monstros; "
+print(f"Somente ficha online: {len(named_targets)-mob_local} monstros; "
       f"{len(npc_refs)-npc_local} pontos de NPC/objeto; {len(board_refs)-board_local} placas.")
 
 # Validate structured episode visual entities and report independent coverage.
 episode_catalog = read_json(root / "episodes.json")
 episode_images = set()
+known_bundle_keys = {f"npc:{ref['id']}" for ref in [*npc_refs.values(), *board_refs.values()]} | {f"mob:{ref['id']}" for ref in monster_refs.values()}
 for ep in episode_catalog["episodes"]:
     entries = [x for ph in ep["main"] + ep["side"] for x in ph["steps"]] + ep["daily"] + ep["equipment"]
     entities = {}
@@ -190,6 +224,7 @@ for ep in episode_catalog["episodes"]:
                 require("url" not in v and "image" not in v, f"Entidade sem ID com recurso: {v['name']}")
             else:
                 require(integer(v["id"], 1), f"ID de entidade inválido: {v['name']}")
+                known_bundle_keys.add(f"{v['kind']}:{v['id']}")
                 pattern = rf"https://ragnaplace\.com/(?:pt|en|es)/ro/latam/{v['kind']}/{v['id']}(?:/[a-z0-9-]+)?/?"
                 require(isinstance(v.get("url"),str) and bool(re.fullmatch(pattern,v["url"])), f"URL de entidade inválida: {v['name']}")
             if "image" in v:
@@ -200,10 +235,11 @@ for ep in episode_catalog["episodes"]:
                 episode_images.add(img["path"])
             entities[key] = v
     def embedded(v):
-        return "image" in v or ("id" in v and v["kind"]=="mob" and v["name"] in sprites) or (v["kind"]=="npc" and "id" in v and any(r["id"]==v["id"] and "image" in r for r in npc_refs.values()))
+        return "image" in v or f"{v['kind']}:{v.get('id')}" in bundle_keys or ("id" in v and v["kind"]=="mob" and v["name"] in sprites) or (v["kind"]=="npc" and "id" in v and any(r["id"]==v["id"] and "image" in r for r in npc_refs.values()))
     local = sum(embedded(v) for v in entities.values())
     links = sum("url" in v and not embedded(v) for v in entities.values())
     print(f"Episódio {ep['id']} — inventário parcial: {local} imagens existentes, {links} fichas online, {len(entities)-local-links} identificações pendentes ({len(entities)} entidades estruturadas).")
+require(bundle_keys <= known_bundle_keys, "Imagem incorporada sem identidade cadastrada")
 require(episode_images == {p.relative_to(root).as_posix() for p in (root / "assets" / "episode-visuals").glob("*.png")}, "Imagem de episódio sem registro")
 
 adj = data.get("mapAdjacency",{})

@@ -8,6 +8,12 @@ const visuals=visualSandbox.window.EdenVisuals;
 const visualRow={key:'mob:1310',name:'Fixture',source:'https://ragnaplace.com/pt/ro/latam/mob/1310',imageSource:'https://render.ragnaplace.com/test-fixture.png',mime:'image/png',data:fs.readFileSync('web/assets/mobs/majoruros.png').toString('base64')};
 const visualPack=(images)=>JSON.stringify({schema:1,images});
 assert.equal(visuals.parse(visualPack([visualRow]))[0].key,'mob:1310');
+assert.equal(visuals.parseBundle(visualPack([])).length,0);
+assert.throws(()=>visuals.parseBundle(visualPack([visualRow])),/autorização/);
+assert.equal(visuals.parseBundle(visualPack([{...visualRow,permission:'Imagem sintética de teste'}]))[0].key,'mob:1310');
+assert.equal(visuals.parseBundle(visualPack([visualRow]),true)[0].key,'mob:1310');
+assert.throws(()=>visuals.parseBundle(visualPack([visualRow,visualRow]),true),/duplicado/);
+
 assert.throws(()=>visuals.parse(visualPack([visualRow,visualRow])),/duplicado/);
 assert.throws(()=>visuals.parse(visualPack([{...visualRow,source:'https://ragnaplace.com/pt/ro/latam/mob/1311'}])),/corresponde/);
 assert.throws(()=>visuals.parse(visualPack([{...visualRow,mime:'image/svg+xml'}])),/Formato/);
