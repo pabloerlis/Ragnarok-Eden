@@ -1473,7 +1473,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 /* Compact entity references within the currently expanded episode card. */
 .episode-visuals{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;align-items:center}
 .episode-visual{display:inline-flex;align-items:center;gap:5px;min-width:0;max-width:100%;border-radius:8px;padding:4px 7px;background:var(--surface-2,transparent);border:1px solid var(--line,#8884);font-size:.82rem;overflow-wrap:anywhere}
-.episode-visual .monster-thumbnail{width:36px;height:36px;object-fit:contain}
+.episode-visual .monster-thumbnail{width:52px;height:52px;flex:0 0 52px;object-fit:contain}
 .episode-visual small{display:block;font-size:.68rem;opacity:.72}
 
 /* The real board thumbnail replaces the generic collapsed plaque, including mobile. */

@@ -2,9 +2,13 @@
 // Test the user-facing episode view against the WebView-like offline origin.
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),os=require('node:os');
 const {chromium}=require('playwright');
+const {execFileSync}=require('node:child_process');
+const {pathToFileURL}=require('node:url');
 const root=path.join(__dirname,'..','web'),origin='https://eden.local';
 const out=process.env.QUALITY_ARTIFACTS||path.join(os.tmpdir(),'ragnarok-eden-episode');
 const mime={'.html':'text/html','.js':'application/javascript','.css':'text/css','.json':'application/json','.png':'image/png'};
+const fixturePNG='iVBORw0KGgoAAAANSUhEUgAAAAYAAAAGCAYAAADgzO9IAAAAFUlEQVR4nGP8sNToPwMWwIRNkF4SAJ1hAtJfS0CzAAAAAElFTkSuQmCC';
+const bundleRecord=(kind,id,name)=>({key:kind+':'+id,name,source:'https://ragnaplace.com/pt/ro/latam/'+kind+'/'+id,imageSource:'https://render.ragnaplace.com/test-fixture.png',mime:'image/png',data:fixturePNG,permission:'Fixture sintética criada apenas para teste.'});
 const csp="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'";
 async function test(browser,width,mobile){
   const ctx=await browser.newContext({viewport:{width,height:850},deviceScaleFactor:1,isMobile:mobile,hasTouch:mobile,locale:'pt-BR'});
@@ -13,6 +17,7 @@ async function test(browser,width,mobile){
     const u=new URL(route.request().url());
     if(u.origin!==origin){external.push(u.href);return route.abort();}
     const name=u.pathname.slice(1)||'index.html',file=path.join(root,name),type=mime[path.extname(file)];
+    if(name==='visual-bundle.json')return route.fulfill({status:200,body:JSON.stringify({schema:1,images:[bundleRecord('npc',4543,'Missões 40–69')]}),contentType:'application/json'});
     if(name.includes('..')||!type||!fs.existsSync(file))return route.fulfill({status:404,body:''});
     return route.fulfill({status:200,body:fs.readFileSync(file),headers:{'Content-Type':type,...(name==='index.html'?{'Content-Security-Policy':csp}:{})}});
   });
@@ -24,6 +29,9 @@ async function test(browser,width,mobile){
   const saved=()=>p.evaluate(()=>JSON.parse(localStorage.getItem('eden.state.v1')));
   try{
     await p.goto(origin+'/index.html');await p.waitForSelector('.board-list');
+    await p.waitForFunction(()=>window.EdenVisuals?.stats().bundled===1);
+    assert.match(await p.evaluate(()=>window.EdenVisuals.get('npc',4543)),/^data:image\/png;base64,/);
+    assert.equal(await p.evaluate(()=>window.EdenVisuals.stats().total),0);
     await nav('episodes').click();await p.locator('#episode-select').waitFor();
     assert.equal(await nav('episodes').getAttribute('aria-current'),'page');
     assert.match(await p.locator('.episode-overview').first().textContent(),/Nível insuficiente/);
@@ -189,6 +197,8 @@ async function test(browser,width,mobile){
     await p.locator('#visual-cancel').click();
     await visuals.locator('[data-action="visual-clear"]').click();
     await p.waitForFunction(()=>window.EdenVisuals?.stats().total===0);
+    assert.equal(await p.evaluate(()=>window.EdenVisuals.stats().bundled),1);
+    assert.ok(await p.evaluate(()=>!!window.EdenVisuals.get('npc',4543)));
     assert.deepEqual((await saved()).profiles,beforeVisuals.profiles);
     await nav('plan').click();assert.deepEqual(Object.keys((await saved()).profiles.default.progress),[]);
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
@@ -229,8 +239,38 @@ async function testHelper(browser){
     assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);
   }finally{await page.close();}
 }
+// The real HTML generator is tested with synthetic images, not the owner's
+// private pack. All data and pixels must be readable from a single local file.
+async function testPersonalCopy(browser){
+  const temp=fs.mkdtempSync(path.join(os.tmpdir(),'eden-personal-'));
+  const pack=path.join(temp,'pack.json'),html=path.join(temp,'guide.html');
+  fs.writeFileSync(pack,JSON.stringify({schema:1,images:[bundleRecord('npc',4541,'Placa 1–39'),bundleRecord('npc',5883,'Andarilho Real'),bundleRecord('item',6919,'Marca de Honra')].map(({permission,...r})=>r)}));
+  execFileSync('python3',[path.join(root,'../scripts/build-personal-offline.py'),'--pack',pack,'--output',html]);
+  const ctx=await browser.newContext({viewport:{width:360,height:850},isMobile:true,hasTouch:true});
+  const page=await ctx.newPage(),errors=[],remote=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await ctx.route(/^https?:\/\//,route=>{remote.push(route.request().url());return route.abort();});
+  await ctx.setOffline(true);
+  try{
+    await page.goto(pathToFileURL(html).href);
+    await page.waitForFunction(()=>window.EdenVisuals?.stats().bundled===3);
+    assert.ok(await page.locator('#sync').isDisabled());
+    await page.waitForFunction(()=>document.querySelector('.board-plaque.visual-plaque img')?.naturalWidth>0);
+    await page.locator('.bottom-nav [data-view="episodes"]').click();
+    await page.locator('#episode-select').selectOption('16-1');
+    await page.waitForFunction(()=>document.querySelector('.npc-reference img[alt="Andarilho Real"]')?.naturalWidth>0);
+    await page.locator('#episode-phase-familias').click();
+    await page.locator('#episode-phase-convite').click();
+    await page.locator('[data-action="episode-tab"][data-key="equipment"]').click();
+    await page.locator('details.episode-phase').filter({hasText:'Equipamentos Nobres'}).locator('summary').click();
+    await page.waitForFunction(()=>document.querySelector('.episode-visual img[alt="Marca de Honra"]')?.naturalWidth>0);
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1));
+    assert.deepEqual(remote,[]);assert.deepEqual(errors,[]);
+    await page.screenshot({path:path.join(out,'personal-offline.png')});
+  }finally{await ctx.close();fs.rmSync(temp,{recursive:true,force:true});}
+}
 (async()=>{
  fs.mkdirSync(out,{recursive:true});
  const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader']});
- try{await test(browser,360,true);await test(browser,1200,false);await testHelper(browser);console.log('Episódios: mobile/desktop offline, navegação, checklist, restauração, imagens locais, Database LATAM e assistente OK.');}finally{await browser.close();}
+ try{await test(browser,360,true);await test(browser,1200,false);await testHelper(browser);await testPersonalCopy(browser);console.log('Episódios: mobile/desktop offline, navegação, checklist, restauração, imagens locais, Database LATAM e assistente OK.');}finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

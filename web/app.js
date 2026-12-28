@@ -363,6 +363,10 @@ function verifiedNpcLink(ref,label) {
 }
 // Local reference portraits must match the exact database ID. A link alone
 // is not a portrait. Assets are included only after provenance validation.
+function visualAssetSrc(path){
+  const uri=window.EdenPersonalOffline===true&&window.EdenOfflineAssets?.[path];
+  return typeof uri==='string'&&/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(uri)?uri:path;
+}
 function privateVisualThumbnail(kind,id,name){
   if(!Number.isInteger(id)||id<1)return '';
   const uri=window.EdenVisuals?.get(kind,id);
@@ -374,7 +378,7 @@ function referenceThumbnail(ref,kind) {
   if(imported)return imported;
   const img=ref.image;
   if(!img||img.path!=='assets/'+kind+'/'+ref.id+'.png'||typeof img.source!=='string'||!img.source.trim()||typeof img.permission!=='string'||!img.permission.trim())return '';
-  return '<img class="monster-thumbnail reference-thumbnail" src="'+esc(img.path)+'" alt="'+esc(ref.name)+'" width="56" height="56" loading="lazy" decoding="async">';
+  return '<img class="monster-thumbnail reference-thumbnail" src="'+esc(visualAssetSrc(img.path))+'" alt="'+esc(ref.name)+'" width="56" height="56" loading="lazy" decoding="async">';
 }
 function npcReferenceLink(coord) {
   if(typeof coord!=='string')return '';
@@ -383,13 +387,14 @@ function npcReferenceLink(coord) {
   const ref=refs&&Object.prototype.hasOwnProperty.call(refs,key)?refs[key]:null;
   const link=verifiedNpcLink(ref);
   const thumbnail=link?referenceThumbnail(ref,'npcs'):'';
-  return link?'<span class="monster-reference npc-reference'+(thumbnail?' has-thumbnail':'')+'">'+thumbnail+'<span>Ver referência online: '+link+'</span></span>':'';
+  return link?'<span class="monster-reference npc-reference'+(thumbnail?' has-thumbnail':'')+'">'+thumbnail+'<span>'+(thumbnail?'<strong>'+esc(ref.name)+'</strong>': 'Imagem não instalada · Ver referência online: '+link)+'</span></span>':'';
 }
 function boardReferenceLink(board) {
   const refs=db?.boardReferences;
   const ref=refs&&Object.prototype.hasOwnProperty.call(refs,board)?refs[board]:null;
   const link=verifiedNpcLink(ref,'Ver placa online');
-  return link?'<div class="board-reference map-line">'+referenceThumbnail(ref,'boards')+link+mapButton(ref.coord)+'</div>':'';
+  const thumbnail=link?referenceThumbnail(ref,'boards'):'';
+  return link?'<div class="board-reference map-line">'+thumbnail+(thumbnail?'<span>'+esc(ref.name)+'</span>':'<span>Imagem não instalada · '+link+'</span>')+mapButton(ref.coord)+'</div>':'';
 }
 function sourceLabel(id) {
   if (db.sourceLabels?.[id]) return db.sourceLabels[id];
@@ -427,7 +432,7 @@ function monsterThumbnail(o) {
   const sprites=window.EdenMobSprites;
   const file=sprites&&Object.prototype.hasOwnProperty.call(sprites,o.target)?sprites[o.target]:null;
   if(typeof file!=='string'||!/^assets\/mobs\/[a-z0-9-]+\.png$/.test(file))return '';
-  return '<img class="monster-thumbnail" src="'+esc(file)+'" alt="" width="56" height="56" loading="lazy" decoding="async">';
+  return '<img class="monster-thumbnail" src="'+esc(visualAssetSrc(file))+'" alt="" width="56" height="56" loading="lazy" decoding="async">';
 }
 document.addEventListener('error',ev=>{
   if(ev.target?.classList?.contains('monster-thumbnail'))ev.target.hidden=true;
@@ -442,7 +447,7 @@ function monsterReferenceLinks(q) {
     const validURL=new RegExp('^https://(?:ragnaplace\\.com/(?:pt|en|es)/ro/latam/mob/'+ref.id+'(?:/[a-z0-9-]+)?/?|latamro\\.com/monstro/'+ref.id+'/?)$');
     return validURL.test(ref.url)?externalLink(ref.url,target):'';
   }).filter(Boolean);
-  return links.length?'<p class="monster-reference">Ficha e imagem online: '+links.join(' · ')+'</p>':'';
+  return links.length?'<p class="monster-reference">Imagem não instalada · Ficha e imagem online: '+links.join(' · ')+'</p>':'';
 }
 
 function card(q,forceOpen=false,rewardKind='base') {
@@ -977,8 +982,8 @@ function visualSettings(){
   const boardCount=Object.values(db.boardReferences||{}).filter(r=>window.EdenVisuals.get('npc',r.id)||r.image).length;
   const npcCount=Object.values(db.npcReferences||{}).filter(r=>window.EdenVisuals.get('npc',r.id)||r.image).length;
   const totalMonsters=Object.keys(window.EdenMobSprites||{}).length+Object.entries(db.monsterReferences||{}).filter(([name,r])=>!window.EdenMobSprites?.[name]&&window.EdenVisuals.get('mob',r.id)).length;
-  return '<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+Object.keys(db.boardReferences||{}).length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+Object.keys(db.npcReferences||{}).length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+new Set([...Object.keys(window.EdenMobSprites||{}),...Object.keys(db.monsterReferences||{})]).size+'</b></span><span>Itens de episódios <b>'+stats.counts.item+'</b></span></div>'+
-    (stats.problem?'<p class="error-text">'+esc(stats.problem)+'</p>':'')+
+  return '<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+Object.keys(db.boardReferences||{}).length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+Object.keys(db.npcReferences||{}).length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+new Set([...Object.keys(window.EdenMobSprites||{}),...Object.keys(db.monsterReferences||{})]).size+'</b></span><span>Itens de episódios <b>'+stats.availableCounts.item+'</b></span></div>'+
+    (stats.problem?'<p class="error-text">'+esc(stats.problem)+'</p>':'')+(stats.bundleProblem?'<p class="error-text">'+esc(stats.bundleProblem)+'</p>':'')+
     (stats.local?'<small>'+stats.local+' imagem(ns) com procedência de arquivo local.</small>':'')+
     '<button data-action="visual-import" class="primary" '+(!stats.ready||stats.problem?'disabled':'')+'>Importar pacote de imagens</button><button data-action="visual-clear" class="secondary danger" '+(!stats.total?'disabled':'')+'>Remover imagens importadas</button><small>As imagens importadas ficam separadas do backup dos personagens. Mantenha uma cópia dos pacotes.</small>';
 }
@@ -1046,7 +1051,7 @@ function settings() {
   return '<div class="heading"><div><h1>Configurações</h1><p>Gerencie personagens, backups e atualizações.</p></div></div><div class="settings-grid">'+
     panel('profiles','Personagens')+'<label>Personagem ativo<select id="settings-profile">'+listOfProfiles()+'</select></label><label>Nível base<input id="settings-level" type="number" inputmode="numeric" min="1" max="300" value="'+profile().level+'"></label><button data-action="new-profile" class="primary">Criar outro personagem</button><button data-action="rename-profile" class="secondary">Renomear personagem</button><button data-action="reset-progress" class="secondary danger">Reiniciar objetivos (manter missões)</button>'+clearRouteButton()+'<button data-action="delete-profile" class="secondary danger" '+(Object.keys(state.profiles).length<2?'disabled':'')+'>Excluir personagem ativo</button></div></details>'+
     panel('interface','Interface')+disclosureControls()+'</div></details>'+
-    panel('updates','Atualizações')+'<p><strong>Catálogo v'+esc(db.version)+'</strong> · '+esc(db.updated)+'</p><p>'+db.quests.length+' missões cadastradas. '+(window.EdenHost?'O APK atualiza a interface e os dados do GitHub, sem reinstalar.':'Atualize a página para obter o catálogo mais recente hospedado neste endereço.')+'</p><button class="primary" data-action="sync" '+(syncing?'disabled':'')+'>'+(syncing?'Atualizando…':'Verificar atualização')+'</button><p id="sync-status" role="status"></p>'+externalLink('https://github.com/pabloerlis/Ragnarok-Eden','Repositório do projeto')+'</div></details>'+
+    panel('updates','Atualizações')+'<p><strong>Catálogo v'+esc(db.version)+'</strong> · '+esc(db.updated)+'</p><p>'+db.quests.length+' missões cadastradas. '+(window.EdenHost?'O APK atualiza a interface, dados e imagens incorporadas do GitHub, sem reinstalar.':window.EdenPersonalOffline?'Cópia pessoal integral, funciona sem Internet. Para receber uma versão nova, abra o APK ou substitua esta cópia.':'Atualize a página para obter o catálogo mais recente hospedado neste endereço.')+'</p><button class="primary" data-action="sync" '+(syncing?'disabled':'')+'>'+(syncing?'Atualizando…':'Verificar atualização')+'</button><p id="sync-status" role="status"></p>'+externalLink('https://github.com/pabloerlis/Ragnarok-Eden','Repositório do projeto')+'</div></details>'+
     panel('visuals','Imagens')+visualSettings()+'</div></details>'+
     panel('backup','Backup do progresso')+'<p>Seu progresso fica neste dispositivo por personagem, separado do catálogo. Copie o backup antes de desinstalar ou limpar os dados do aplicativo.</p><button data-action="copy-backup">Copiar backup JSON</button><button data-action="import-backup">Importar backup JSON</button></div></details>'+
     panel('sources','Fontes e cobertura')+'<p>Guia independente, com XP de referência. A indicação “mapa citado em fonte” não garante que o acesso ou os objetivos sejam iguais no Nidhogg. Confira o jogo em caso de divergência.</p>'+
@@ -1149,10 +1154,10 @@ function syncView(snapshot){
   return {phase,terminal,percent,detail,label:syncLabels[phase]};
 }
 function syncingUI() {
-  $('#sync').disabled=syncing;
+  $('#sync').disabled=syncing||window.EdenPersonalOffline===true;
   $('#sync-label').textContent=syncing?'Atualizando…':'Atualizar';
   $('#sync-icon').classList.toggle('sync-spinning',syncing);
-  $$('[data-action="sync"]').forEach(b=>{b.disabled=syncing;if(view==='settings')b.textContent=syncing?'Atualizando…':'Verificar atualização';});
+  $$('[data-action="sync"]').forEach(b=>{b.disabled=syncing||window.EdenPersonalOffline===true;if(view==='settings')b.textContent=syncing?'Atualizando…':'Verificar atualização';});
   const panel=$('#sync-progress');
   panel.hidden=!syncSnapshot;
   if(!syncSnapshot){const status=$('#sync-status');if(status)status.textContent='';return;}
@@ -1181,7 +1186,7 @@ function restoreNativeSync(){
   }catch{/* Old shell or unavailable native snapshot. */}
 }
 function sync() {
-  if(syncing)return;
+  if(syncing||window.EdenPersonalOffline===true)return;
   if(window.EdenHost){
     receiveSyncProgress({phase:typeof window.EdenHost.getSyncProgress==='function'?'checking':'legacy'});
     try {window.EdenHost.sync();} catch {receiveSyncProgress({phase:'error',message:'Falha ao iniciar atualização.'});}
