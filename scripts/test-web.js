@@ -13,6 +13,36 @@ assert.throws(()=>visuals.parse(visualPack([{...visualRow,source:'https://ragnap
 assert.throws(()=>visuals.parse(visualPack([{...visualRow,mime:'image/svg+xml'}])),/Formato/);
 assert.throws(()=>visuals.parse(visualPack([{...visualRow,imageSource:'https://example.com/test.png'}])),/Origem/);
 assert.throws(()=>visuals.parse(visualPack([{...visualRow,data:'AAAA'.repeat(100)}])),/Formato/);
+// 1.22.1: an exact Database LATAM monster ID and explicit local provenance.
+const latamRow={...visualRow,source:'https://latamro.com/monstro/1310/',imageSource:'https://latamro.com/fixture.png'};
+assert.equal(visuals.parse(visualPack([latamRow]))[0].source,latamRow.source);
+assert.throws(()=>visuals.parse(visualPack([{...latamRow,source:'https://latamro.com/monstro/1311/'}])),/corresponde/);
+assert.throws(()=>visuals.parse(visualPack([{...latamRow,key:'npc:1310'}])),/corresponde/);
+assert.throws(()=>visuals.parse(visualPack([{...latamRow,source:'https://latamro.com.evil.example/monstro/1310/'}])),/corresponde/);
+assert.throws(()=>visuals.parse(visualPack([{...latamRow,source:'https://latamro.com/monstro/1310/?x=1'}])),/corresponde/);
+assert.throws(()=>visuals.parse(visualPack([{...visualRow,source:visualRow.source+'\n'}])),/corresponde/);
+const localRow={...latamRow,provenance:{type:'local',filename:'captura.png',description:'captura própria de teste',confirmed:true}};
+delete localRow.imageSource;
+const acceptedLocal=visuals.parse(visualPack([localRow]))[0];
+assert.equal(acceptedLocal.provenance.filename,'captura.png');
+assert.equal(acceptedLocal.provenance.description,'captura própria de teste');
+assert.equal(acceptedLocal.imageSource,undefined);
+assert.throws(()=>visuals.parse(visualPack([{...localRow,imageSource:visualRow.imageSource}])),/única procedência/);
+for(const patch of [{confirmed:false},{filename:'C:\\Users\\capture.png'},{filename:'../captura.png'},{filename:' .. '},{description:''},{description:'x'.repeat(301)},{type:'remote'}]){
+  assert.throws(()=>visuals.parse(visualPack([{...localRow,provenance:{...localRow.provenance,...patch}}])),/Procedência/);
+}
+assert.throws(()=>visuals.parse(visualPack([{...localRow,mime:'image/svg+xml'}])),/Formato/);
+assert.throws(()=>visuals.parse(visualPack([{...localRow,key:['mob:1310']} ])),/Identificação/);
+assert.throws(()=>visuals.parse(visualPack([visualRow,localRow])),/duplicado/);
+assert.throws(()=>visuals.parse(visualPack([{...latamRow,imageSource:'https://latamro.com.evil.example/a.png'}])),/Origem/);
+const episodeData=JSON.parse(fs.readFileSync('web/episodes.json','utf8'));
+const knownRefs=visuals.references(data,episodeData),knownKeys=new Set(knownRefs.map(r=>r.key));
+assert.equal(knownRefs.length,knownKeys.size);
+for(const [name,r] of Object.entries(data.monsterReferences))assert.ok(knownKeys.has('mob:'+r.id),name);
+assert.ok(knownKeys.has('npc:4541'));assert.ok(knownKeys.has('item:6919'));
+const audit=JSON.parse(fs.readFileSync('docs/inventario-visual-lote-02.json','utf8'));
+assert.equal(audit.pending.length,339);
+assert.equal(audit.pending.filter(r=>r.sources.some(s=>visuals.sourceMatches(r.key,s))).length,339);
 assert.equal(visuals.get('mob',1310),'');
 
 const elements = new Map();

@@ -7,11 +7,37 @@
   const cache=new Map();
   let dbPromise=null,loadPromise=null,ready=false,problem='',busy=false;
   const fail=message=>{throw Error(message);};
+  // A database link identifies the entity, while provenance identifies the
+  // actual raster supplied by the user. Neither URL is ever fetched here.
+  function sourceMatches(key,source){
+    if(typeof key!=='string'||!KEY.test(key)||typeof source!=='string'||source.length>1024||/\s/.test(source))return false;
+    const [kind,id]=key.split(':');
+    const ragna=new RegExp('^https://ragnaplace\\.com/(?:pt|en|es|de|zh-s|zh-t|ja)/ro/latam/'+kind+'/'+id+'(?:/[a-z0-9-]+)?/?$');
+    return ragna.test(source)||(kind==='mob'&&(source==='https://latamro.com/monstro/'+id+'/'||source==='https://latamro.com/monstro/'+id));
+  }
+  function imageSourceValid(url){
+    return typeof url==='string'&&url.length<=1024&&!/\s/.test(url)&&/^https:\/\/(?:(?:render|game)\.ragnaplace\.com|latamro\.com)\/[^\s<>"']+$/.test(url);
+  }
+  function localProvenance(p){
+    // Do not retain directory paths or arbitrary objects from uploaded JSON.
+    if(!p||typeof p!=='object'||Array.isArray(p)||p.type!=='local'||p.confirmed!==true||
+      typeof p.filename!=='string'||!p.filename.trim()||p.filename.length>180||
+      /[\\/\x00-\x1f\x7f]/.test(p.filename)||p.filename.trim()==='.'||p.filename.trim()==='..'||
+      typeof p.description!=='string'||!p.description.trim()||p.description.length>300||
+      /[\x00-\x1f\x7f]/.test(p.description))fail('Procedência do arquivo local inválida.');
+    return {type:'local',filename:p.filename.trim(),description:p.description.trim(),confirmed:true};
+  }
   function validateRecord(row){
-    if(!row||typeof row!=='object'||!KEY.test(row.key)||typeof row.name!=='string'||!row.name.trim()||row.name.length>160)fail('Identificação de imagem inválida.');
-    const [kind,id]=row.key.split(':');
-    if(typeof row.source!=='string'||!new RegExp('^https://ragnaplace\\.com/(?:pt|en|es|de|zh-s|zh-t|ja)/ro/latam/'+kind+'/'+id+'(?:/[a-z0-9-]+)?/?$').test(row.source))fail('A ficha não corresponde ao ID '+row.key+'.');
-    if(typeof row.imageSource!=='string'||!/^https:\/\/(?:render|game)\.ragnaplace\.com\/[^\s<>"']+$/.test(row.imageSource)||row.imageSource.length>1024)fail('Origem da imagem inválida.');
+    if(!row||typeof row!=='object'||typeof row.key!=='string'||!KEY.test(row.key)||typeof row.name!=='string'||!row.name.trim()||row.name.length>160)fail('Identificação de imagem inválida.');
+    if(!sourceMatches(row.key,row.source))fail('A ficha não corresponde ao ID '+row.key+'.');
+    let origin;
+    if(row.provenance!==undefined){
+      if(row.imageSource!==undefined)fail('Escolha uma única procedência para a imagem.');
+      origin={provenance:localProvenance(row.provenance)};
+    }else{
+      if(!imageSourceValid(row.imageSource))fail('Origem da imagem inválida.');
+      origin={imageSource:row.imageSource};
+    }
     if(typeof row.data!=='string'||row.data.length<20||row.data.length>MAX_IMAGE||row.data.length%4!==0||!/^[A-Za-z0-9+/]+={0,2}$/.test(row.data))fail('Imagem inválida ou muito grande: '+row.key+'.');
     const bytes=atob(row.data.slice(0,32));
     const b=i=>bytes.charCodeAt(i);
@@ -22,7 +48,7 @@
     const webp=bytes.startsWith('RIFF')&&bytes.slice(8,12)==='WEBP';
     const mime=png?'image/png':jpg?'image/jpeg':gif?'image/gif':webp?'image/webp':'';
     if(!mime||mime!==row.mime)fail('Formato de imagem incompatível: '+row.key+'.');
-    return {key:row.key,name:row.name,source:row.source,imageSource:row.imageSource,mime,data:row.data};
+    return {key:row.key,name:row.name,source:row.source,...origin,mime,data:row.data};
   }
   function parse(text){
     if(typeof text!=='string'||text.length>MAX_PACK)fail('Pacote de imagens muito grande.');
@@ -57,6 +83,42 @@
     img.onload=()=>finish(img.naturalWidth>0&&img.naturalHeight>0&&img.naturalWidth<=1024&&img.naturalHeight<=1024);
     img.onerror=()=>finish(false);img.src='data:'+row.mime+';base64,'+row.data;
   });}
+  async function readLocalFile(file){
+    if(!file||typeof file.arrayBuffer!=='function'||!Number.isInteger(file.size)||file.size<12||file.size>Math.floor(MAX_IMAGE*3/4))fail('Arquivo fora do limite de tamanho das imagens.');
+    const bytes=new Uint8Array(await file.arrayBuffer());
+    if(bytes.length!==file.size)fail('Não foi possível ler a imagem completa.');
+    const ascii=(start,count)=>String.fromCharCode(...bytes.slice(start,start+count));
+    const mime=bytes[0]===137&&ascii(1,3)==='PNG'&&ascii(4,4)==='\r\n\x1a\n'?'image/png':
+      bytes[0]===255&&bytes[1]===216&&bytes[2]===255?'image/jpeg':
+      ['GIF87a','GIF89a'].includes(ascii(0,6))?'image/gif':
+      ascii(0,4)==='RIFF'&&ascii(8,4)==='WEBP'?'image/webp':'';
+    if(!mime)fail('Formato raster inválido.');
+    let binary='';for(let i=0;i<bytes.length;i+=8192)binary+=String.fromCharCode(...bytes.slice(i,i+8192));
+    const data=btoa(binary);
+    if(data.length>MAX_IMAGE)fail('Imagem acima do limite de armazenamento.');
+    await inspectImage({key:'arquivo local',mime,data});
+    return {mime,data,filename:file.name};
+  }
+  // Collect only entities that already have an exact database identity in
+  // the downloaded catalog. Repeated locations and episode entries share IDs.
+  function references(catalog,episodes){
+    const records=new Map();
+    function add(kind,id,name,source){
+      const key=kind+':'+id;
+      if(typeof name!=='string'||!name.trim()||name.length>160||!sourceMatches(key,source))return;
+      const old=records.get(key);
+      if(old){if(!old.names.includes(name))old.names.push(name);return;}
+      records.set(key,{key,kind,id,name,source,names:[name]});
+    }
+    for(const r of Object.values(catalog?.npcReferences||{}))add('npc',r.id,r.name,r.url);
+    for(const r of Object.values(catalog?.boardReferences||{}))add('npc',r.id,r.name,r.url);
+    for(const [name,r] of Object.entries(catalog?.monsterReferences||{}))add('mob',r.id,name,r.url);
+    for(const e of episodes?.episodes||[]){
+      const entries=[...(e.main||[]).flatMap(p=>p.steps||[]),...(e.side||[]).flatMap(p=>p.steps||[]),...(e.daily||[]),...(e.equipment||[])];
+      for(const entry of entries)for(const r of entry.visuals||[])add(r.kind,r.id,r.name,r.url);
+    }
+    return [...records.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')||a.key.localeCompare(b.key));
+  }
   function write(db,rows,clear=false){return new Promise((resolve,reject)=>{
     const tx=db.transaction('images','readwrite'),store=tx.objectStore('images');
     tx.oncomplete=()=>resolve();tx.onerror=()=>reject(Error('Falha ao salvar o pacote de imagens.'));tx.onabort=()=>reject(Error('Nenhuma imagem foi alterada; armazenamento indisponível.'));
@@ -85,6 +147,6 @@
     const row=cache.get(kind+':'+id);
     return row?'data:'+row.mime+';base64,'+row.data:'';
   }
-  function stats(){const counts={npc:0,mob:0,item:0};for(const k of cache.keys())counts[k.split(':')[0]]++;return {ready,problem,total:cache.size,counts};}
-  root.EdenVisuals=Object.freeze({load,importPack,clear,get,stats,parse,validateRecord});
+  function stats(){const counts={npc:0,mob:0,item:0};let local=0;for(const [k,row] of cache){counts[k.split(':')[0]]++;if(row.provenance?.type==='local')local++;}return {ready,problem,total:cache.size,counts,local};}
+  root.EdenVisuals=Object.freeze({load,importPack,clear,get,stats,parse,validateRecord,sourceMatches,imageSourceValid,readLocalFile,references});
 })(typeof window!=='undefined'?window:globalThis);

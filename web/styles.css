@@ -1488,3 +1488,13 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 .visual-coverage span{display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap;background:var(--surface-inset);border-radius:6px;padding:8px;font-size:12px}
 #visual-import-progress{width:100%}
 #visual-import-dialog input[type=file]{max-width:100%;font-size:12px}
+.visual-local-panel{border:1px solid var(--line);border-radius:8px;padding:10px;min-width:0}
+.visual-local-panel summary{cursor:pointer;font-size:13px;font-weight:600}
+.visual-local-fields{display:grid;gap:8px;margin-top:12px;min-width:0}
+.visual-local-fields input:not([type=checkbox]),.visual-local-fields select{width:100%;max-width:100%;min-width:0}
+.visual-local-fields small{overflow-wrap:anywhere;color:var(--muted)}
+.visual-local-fields p{margin:0;overflow-wrap:anywhere}
+.visual-local-confirm{display:flex;align-items:flex-start;gap:8px}
+.visual-local-confirm input{flex-shrink:0;margin-top:3px}
+#visual-local-preview{max-height:112px;max-width:112px;object-fit:contain;border-radius:7px;image-rendering:pixelated;background:var(--surface-inset)}
+#visual-local-preview[hidden]{display:none}

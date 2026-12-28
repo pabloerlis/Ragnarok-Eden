@@ -10,9 +10,9 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidade no mesmo commit das mudanças. Se o proprietário disser apenas **Continue**, a próxima etapa registrada deve ser executada. Ao final de cada sessão, deixe o próximo passo explícito tanto no Git quanto na resposta.
 
-## Imagens offline (v1.22.0)
+## Imagens offline (v1.22.1)
 
-Em **Ajustes → Imagens → Importar pacote de imagens**, selecione o JSON ou cole o texto de um lote. A importação associa o ID LATAM exato à miniatura, mantém os lotes anteriores e armazena os dados separadamente do progresso. A interface mostra a cobertura neste dispositivo. O APK existente aceita atualização web; quando o seletor de arquivos não funcionar, use a colagem. Mantenha cópias dos lotes; limpar dados/desinstalar o aplicativo pode apagar as imagens. Em seguida, as imagens aparecem nas placas, missões e episódios, mesmo offline.
+Em **Configurações → Imagens → Importar pacote de imagens**, selecione o JSON ou cole o texto de um lote. Desde 1.22.1, são aceitas fichas de monstros do Database LATAM por ID exato e arquivos locais com procedência explícita; os pacotes 1.22.0 continuam válidos. No navegador, abra **Preparar imagem avulsa**, busque a entidade pelo nome/ID, selecione o arquivo raster, informe sua procedência, confira a prévia e toque em Preparar JSON e depois Importar. O app usa somente fichas já cadastradas e não consulta imagens pela rede. Para capturas, recorte primeiro para os limites de 1024 × 1024 e 262.500 bytes. O assistente externo de lote pode preparar vários arquivos e exportar partes JSON para colagem no APK. A importação associa o ID LATAM exato à miniatura, mantém os lotes anteriores e armazena os dados separadamente do progresso. A interface mostra a cobertura neste dispositivo. O APK existente aceita atualização web; quando o seletor de arquivos não funcionar, use a colagem. Mantenha cópias dos lotes; limpar dados/desinstalar o aplicativo pode apagar as imagens. Em seguida, as imagens aparecem nas placas, missões e episódios, mesmo offline.
 
 ## Episódios e quests (v1.21.0)
 

@@ -98,7 +98,26 @@
 <dialog id="visual-import-dialog" aria-labelledby="visual-import-title">
   <form id="visual-import-form">
     <h2 id="visual-import-title">Importar imagens</h2>
-    <p>Importe um pacote visual preparado para Ragnarok Eden. Os arquivos serão mantidos neste aparelho e não alteram seu progresso.</p>
+    <p>Importe um pacote visual compatível, com fichas RagnaPlace ou Database LATAM. As imagens permanecem neste aparelho e não alteram seu progresso.</p>
+    <details id="visual-local-panel" class="visual-local-panel">
+      <summary>Preparar imagem avulsa (navegador)</summary>
+      <div class="visual-local-fields">
+        <label for="visual-local-query">Buscar entidade por nome ou ID</label>
+        <input id="visual-local-query" type="search" autocomplete="off" placeholder="Nome, NPC, monstro ou ID">
+        <label for="visual-local-id">Entidade LATAM</label>
+        <select id="visual-local-id"><option value="">Escolher entidade</option></select>
+        <small id="visual-local-match"></small>
+        <label for="visual-local-file">Arquivo de imagem</label>
+        <input id="visual-local-file" type="file" accept="image/png,image/jpeg,image/gif,image/webp">
+        <small>PNG, JPEG, GIF ou WebP · até 262.500 bytes e 1024 × 1024.</small>
+        <img id="visual-local-preview" alt="Prévia da imagem selecionada" hidden>
+        <label for="visual-local-description">Procedência do arquivo</label>
+        <input id="visual-local-description" type="text" maxlength="300" autocomplete="off" placeholder="Ex.: captura própria no Nidhogg">
+        <label class="visual-local-confirm"><input id="visual-local-confirm" type="checkbox"> Conferi a imagem, o ID da entidade e meu direito de uso.</label>
+        <button id="visual-local-prepare" type="button" class="secondary">Preparar JSON de uma imagem</button>
+        <p id="visual-local-status" role="status" aria-live="polite"></p>
+      </div>
+    </details>
     <label for="visual-file">Arquivo JSON (navegador)</label>
     <input id="visual-file" type="file" accept=".json,application/json">
     <label for="visual-text">Ou cole o conteúdo do pacote JSON</label>
