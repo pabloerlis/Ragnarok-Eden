@@ -96,9 +96,11 @@ def main():
     a.out.write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n",encoding="utf-8")
     if a.helper:
         template=(a.repo/"scripts/visual-lot-helper.template.html").read_text(encoding="utf-8")
-        if template.count("__INVENTORY__")!=1: raise ValueError("Template inválido.")
+        if template.count("__INVENTORY__")!=1 or template.count("__VISUAL_VALIDATOR__")!=1: raise ValueError("Template inválido.")
+        validator=(a.repo/"web/private-visuals.js").read_text(encoding="utf-8")
+        if "</script" in validator.lower(): raise ValueError("Script incompatível com HTML inline.")
         embedded=json.dumps(result,ensure_ascii=False,separators=(",",":")).replace("<","\\u003c")
-        a.helper.write_text(template.replace("__INVENTORY__",embedded),encoding="utf-8")
+        a.helper.write_text(template.replace("__INVENTORY__",embedded).replace("__VISUAL_VALIDATOR__",validator),encoding="utf-8")
     print(json.dumps(result["coverage"],ensure_ascii=False))
     print(json.dumps(result["pendingByPriority"],ensure_ascii=False))
 if __name__=="__main__": main()

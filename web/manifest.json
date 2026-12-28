@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.22.0",
+  "catalogVersion": "1.22.1",
   "files": [
     {
       "path": "app.js",
-      "size": 139364,
-      "sha256": "01bbacead8f990eb57ed3a0c0c3dff48e393b7d2385d20b7672e76cfb0b2f43e"
+      "size": 144429,
+      "sha256": "b933ecd6593c075adffbc5a02a914ccd55c3cb165af670457aab31405292b9a7"
     },
     {
       "path": "assets/mobs/abrigo.png",
@@ -835,8 +835,8 @@
     },
     {
       "path": "index.html",
-      "size": 7787,
-      "sha256": "21170c0383bcfbf0c89e939a108e27033d046b69a32dfcd74d81648e42613cc1"
+      "size": 9283,
+      "sha256": "403281b628518cf4c344a2a2a0d4ba197d8846f41529507c5934347f26194c36"
     },
     {
       "path": "monster-sprites.js",
@@ -845,13 +845,13 @@
     },
     {
       "path": "private-visuals.js",
-      "size": 6408,
-      "sha256": "646de290a3dfd8c0b3ecd7e24364646d59ce73ef7405db04616d4f16214bca84"
+      "size": 10365,
+      "sha256": "1d158194e7acd8fd869caab026d15569981815df97623a21ba58c795bf87ae25"
     },
     {
       "path": "quests.json",
       "size": 556272,
-      "sha256": "05c961b2190ff6222fda517a551a5f2d64a7f97bdadb383ba8601d5cdd5a6bb2"
+      "sha256": "2ce8abdbd9f5cc729940778a5ee1d05194be4e9c247bb2f8076ecb5b6102cc89"
     },
     {
       "path": "route-engine.js",
@@ -860,8 +860,8 @@
     },
     {
       "path": "styles.css",
-      "size": 107246,
-      "sha256": "8cde48f0d3b36c3560c2ac914a66e69ee6509a4391a37d14db9d83c27c360b3a"
+      "size": 108046,
+      "sha256": "fff94a9ecf5423027d49869a5187706554a4b40ee4a095a27e9381ba2afc2b48"
     }
   ]
 }

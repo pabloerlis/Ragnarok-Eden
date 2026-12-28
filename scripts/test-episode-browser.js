@@ -94,7 +94,9 @@ async function test(browser,width,mobile){
     const beforeVisuals=await saved();
     const png=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=6;c.height=6;const g=c.getContext('2d');g.fillStyle='#e9a83b';g.fillRect(1,1,4,4);return c.toDataURL('image/png').split(',')[1];});
     const row=(kind,id,name)=>({key:kind+':'+id,name,source:'https://ragnaplace.com/pt/ro/latam/'+kind+'/'+id,imageSource:'https://render.ragnaplace.com/test-fixture.png',mime:'image/png',data:png});
-    const pack=JSON.stringify({schema:1,images:[row('npc',4541,'Placa 1–39'),row('npc',5883,'Andarilho Real'),row('item',6919,'Marca de Honra')]});
+    const ownItem={...row('item',6919,'Marca de Honra'),provenance:{type:'local',filename:'fixture.png',description:'captura de teste',confirmed:true}};
+    delete ownItem.imageSource;
+    const pack=JSON.stringify({schema:1,images:[row('npc',4541,'Placa 1–39'),row('npc',5883,'Andarilho Real'),ownItem]});
     await nav('settings').click();
     const visuals=p.locator('[data-settings="visuals"]');
     await visuals.locator('summary').click();
@@ -103,12 +105,43 @@ async function test(browser,width,mobile){
     await p.locator('#visual-submit').click();
     await p.waitForFunction(()=>!document.querySelector('#visual-import-dialog').open);
     assert.match(await visuals.textContent(),/3 imagens privadas/);
+    assert.equal(await p.evaluate(()=>window.EdenVisuals.stats().local),1);
+    assert.deepEqual((await saved()).profiles,beforeVisuals.profiles);
+    // Prepare an exact Database LATAM monster from a local raster. The
+    // browser picker uses the catalog reference (not a fabricated RagnaPlace URL).
+    await visuals.locator('[data-action="visual-import"]').click();
+    await p.locator('#visual-local-panel summary').click();
+    await p.locator('#visual-local-query').fill('2912');
+    await p.locator('#visual-local-id option[value="mob:2912"]').waitFor({state:'attached'});
+    await p.locator('#visual-local-id').selectOption('mob:2912');
+    assert.match(await p.locator('#visual-local-match').textContent(),/https:\/\/latamro\.com\/monstro\/2912\//);
+    await p.locator('#visual-local-file').setInputFiles({name:'invalid.png',mimeType:'image/png',buffer:Buffer.from('<svg xmlns="http://www.w3.org/2000/svg"></svg>')});
+    await p.waitForFunction(()=>document.querySelector('#visual-local-status').textContent.includes('Formato raster inválido'));
+    await p.locator('#visual-local-file').setInputFiles({name:'fixture.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});
+    await p.waitForFunction(()=>{const img=document.querySelector('#visual-local-preview');return !img.hidden&&img.complete&&img.naturalWidth>0;});
+    await p.locator('#visual-local-description').fill('captura de teste no Nidhogg');
+    await p.locator('#visual-local-prepare').click();
+    assert.match(await p.locator('#visual-local-status').textContent(),/confirme/);
+    await p.locator('#visual-local-confirm').check();
+    assert.ok(await p.locator('#visual-import-dialog').evaluate(d=>d.scrollWidth<=d.clientWidth+1),'local visual picker overflow');
+    await p.locator('#visual-local-prepare').click();
+    const prepared=JSON.parse(await p.locator('#visual-text').inputValue()).images[0];
+    assert.equal(prepared.key,'mob:2912');
+    assert.equal(prepared.source,'https://latamro.com/monstro/2912/');
+    assert.equal(prepared.provenance.filename,'fixture.png');
+    assert.equal(prepared.imageSource,undefined);
+    await p.locator('#visual-submit').click();
+    await p.waitForFunction(()=>!document.querySelector('#visual-import-dialog').open);
+    assert.match(await visuals.textContent(),/4 imagens privadas/);
+    assert.equal(await p.evaluate(()=>window.EdenVisuals.stats().local),2);
     assert.deepEqual((await saved()).profiles,beforeVisuals.profiles);
     await nav('catalog').click();
     const board=p.locator('.board-plaque.visual-plaque img').first();
     await board.waitFor();await p.waitForFunction(()=>document.querySelector('.board-plaque.visual-plaque img')?.naturalWidth>0);
     await noOverflow();
-    await p.reload();await p.waitForFunction(()=>window.EdenVisuals?.stats().total===3);
+    await p.reload();await p.waitForFunction(()=>window.EdenVisuals?.stats().total===4);
+    assert.equal(await p.evaluate(()=>window.EdenVisuals.stats().local),2);
+    assert.match(await p.evaluate(()=>window.EdenVisuals.get('mob',2912)),/^data:image\/png;base64,/);
     assert.ok(await p.locator('.board-plaque.visual-plaque img').first().isVisible());
     await nav('episodes').click();await p.locator('#episode-select').selectOption('16-1');
     const npc=p.locator('.npc-reference img[alt="Andarilho Real"]');
@@ -129,8 +162,43 @@ async function test(browser,width,mobile){
     assert.deepEqual(errors,[]);assert.deepEqual(external,[]);
   }finally{await ctx.close();}
 }
+// The standalone helper shares the actual app validator, so no separate list
+// of accepted hosts or fabricated source URLs can drift from the importer.
+async function testHelper(browser){
+  const page=await browser.newPage({viewport:{width:360,height:800},acceptDownloads:true});
+  const errors=[],remote=[];
+  page.on('pageerror',e=>errors.push(e.message));
+  await page.route(/^https?:\/\//,route=>{remote.push(route.request().url());return route.abort();});
+  const project=path.join(root,'..'),inventory=JSON.parse(fs.readFileSync(path.join(project,'docs/inventario-visual-lote-02.json'),'utf8'));
+  const html=fs.readFileSync(path.join(project,'scripts/visual-lot-helper.template.html'),'utf8')
+    .replace('__INVENTORY__',()=>JSON.stringify(inventory).replace(/</g,'\\u003c'))
+    .replace('__VISUAL_VALIDATOR__',()=>fs.readFileSync(path.join(root,'private-visuals.js'),'utf8'));
+  try{
+    await page.setContent(html);
+    assert.match(await page.locator('#pendingCount').textContent(),/339 pendentes/);
+    await page.locator('#q').fill('2912');
+    const entry=page.locator('#results details').filter({hasText:'Acidus Brutal'});
+    await entry.locator('summary').click();
+    assert.equal(await entry.locator('input[type=text]').first().inputValue(),'https://latamro.com/monstro/2912/');
+    const png=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=6;c.height=6;c.getContext('2d').fillRect(1,1,4,4);return c.toDataURL('image/png').split(',')[1]});
+    await entry.locator('input[type=file]').setInputFiles({name:'fixture-local.png',mimeType:'image/png',buffer:Buffer.from(png,'base64')});
+    await page.waitForFunction(()=>{const img=document.querySelector('#results img.preview');return img&&!img.hidden&&img.complete&&img.naturalWidth>0;});
+    await entry.getByRole('textbox',{name:'Procedência do arquivo local'}).fill('captura de teste');
+    await entry.locator('input[type=checkbox]').check();
+    await entry.getByRole('button',{name:'Preparar neste lote'}).click();
+    assert.match(await page.locator('#readyCount').textContent(),/1 preparadas/);
+    const dl=page.waitForEvent('download');
+    await page.locator('#exportPack').click();
+    assert.equal((await dl).suggestedFilename(),'Ragnarok-Eden-imagens-lote-02.json');
+    const record=JSON.parse(await page.locator('#chunks textarea').first().inputValue()).images[0];
+    assert.equal(record.key,'mob:2912');assert.equal(record.source,'https://latamro.com/monstro/2912/');assert.equal(record.provenance.filename,'fixture-local.png');
+    assert.equal(await page.evaluate(record=>window.EdenVisuals.validateRecord(record).key,record),'mob:2912');
+    assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=document.documentElement.clientWidth+1),'helper mobile overflow');
+    assert.deepEqual(errors,[]);assert.deepEqual(remote,[]);
+  }finally{await page.close();}
+}
 (async()=>{
  fs.mkdirSync(out,{recursive:true});
  const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader']});
- try{await test(browser,360,true);await test(browser,1200,false);console.log('Episódios: mobile/desktop offline, navegação, cópia, checklist, restauração e layout OK.');}finally{await browser.close();}
+ try{await test(browser,360,true);await test(browser,1200,false);await testHelper(browser);console.log('Episódios: mobile/desktop offline, navegação, checklist, restauração, imagens locais, Database LATAM e assistente OK.');}finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

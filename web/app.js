@@ -979,7 +979,67 @@ function visualSettings(){
   const totalMonsters=Object.keys(window.EdenMobSprites||{}).length+Object.entries(db.monsterReferences||{}).filter(([name,r])=>!window.EdenMobSprites?.[name]&&window.EdenVisuals.get('mob',r.id)).length;
   return '<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+Object.keys(db.boardReferences||{}).length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+Object.keys(db.npcReferences||{}).length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+new Set([...Object.keys(window.EdenMobSprites||{}),...Object.keys(db.monsterReferences||{})]).size+'</b></span><span>Itens de episódios <b>'+stats.counts.item+'</b></span></div>'+
     (stats.problem?'<p class="error-text">'+esc(stats.problem)+'</p>':'')+
+    (stats.local?'<small>'+stats.local+' imagem(ns) com procedência de arquivo local.</small>':'')+
     '<button data-action="visual-import" class="primary" '+(!stats.ready||stats.problem?'disabled':'')+'>Importar pacote de imagens</button><button data-action="visual-clear" class="secondary danger" '+(!stats.total?'disabled':'')+'>Remover imagens importadas</button><small>As imagens importadas ficam separadas do backup dos personagens. Mantenha uma cópia dos pacotes.</small>';
+}
+// The optional browser picker prepares an ordinary schema-1 pack; the same
+// transactional importer is used whether the user selects a file or pastes JSON.
+let localVisualRefs=[],localVisualRaster=null,localVisualRead=0,localVisualEpisodes=null,localVisualLoading=null;
+function visualLocalMatch(){
+  const ref=localVisualRefs.find(r=>r.key===$('#visual-local-id').value);
+  $('#visual-local-match').textContent=ref?ref.key+' · '+ref.source:'Escolha uma entidade com ID confirmado.';
+  $('#visual-local-confirm').checked=false;
+}
+function visualLocalChoices(){
+  const select=$('#visual-local-id'),current=select.value,terms=norm($('#visual-local-query').value).trim().split(/\s+/).filter(Boolean);
+  const results=localVisualRefs.filter(r=>terms.every(t=>norm([r.key,...r.names].join(' ')).includes(t))).slice(0,40);
+  select.innerHTML='<option value="">'+(results.length?'Escolher entidade (até 40 resultados)':'Nenhum resultado')+'</option>'+results.map(r=>'<option value="'+esc(r.key)+'">'+esc(r.name+' · '+r.key)+(window.EdenVisuals.get(r.kind,r.id)?' · já possui imagem':'')+'</option>').join('');
+  select.value=results.some(r=>r.key===current)?current:'';
+  visualLocalMatch();
+}
+function loadVisualLocalRefs(){
+  if(!window.EdenVisuals||!db)return;
+  const known=typeof episodeData!=='undefined'&&episodeData?episodeData:localVisualEpisodes;
+  localVisualRefs=window.EdenVisuals.references(db,known);
+  visualLocalChoices();
+  if(known||localVisualLoading)return;
+  localVisualLoading=fetch('episodes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('Episódios indisponíveis.');return r.json();})
+    .then(data=>{if(typeof episodeValidate!=='function'||!episodeValidate(data))throw Error('Episódios inválidos.');localVisualEpisodes=data;localVisualRefs=window.EdenVisuals.references(db,data);if($('#visual-local-panel').open)visualLocalChoices();})
+    .catch(()=>{if($('#visual-local-panel').open)$('#visual-local-status').textContent='O catálogo do Éden está disponível; não foi possível carregar os itens dos episódios.';})
+    .finally(()=>{localVisualLoading=null;});
+}
+function resetVisualLocal(){
+  localVisualRead++;localVisualRaster=null;
+  $('#visual-local-panel').open=false;
+  $('#visual-local-query').value='';$('#visual-local-id').innerHTML='<option value="">Escolher entidade</option>';
+  $('#visual-local-file').value='';$('#visual-local-description').value='';$('#visual-local-confirm').checked=false;
+  $('#visual-local-preview').hidden=true;$('#visual-local-preview').removeAttribute?.('src');$('#visual-local-status').textContent='';$('#visual-local-match').textContent='';
+}
+async function visualLocalFileChanged(ev){
+  const token=++localVisualRead,preview=$('#visual-local-preview'),status=$('#visual-local-status');
+  localVisualRaster=null;preview.hidden=true;preview.removeAttribute?.('src');$('#visual-local-confirm').checked=false;
+  const file=ev.target.files?.[0];if(!file){status.textContent='';return;}
+  status.textContent='Validando imagem local…';
+  try{
+    const raster=await window.EdenVisuals.readLocalFile(file);
+    if(token!==localVisualRead)return;
+    localVisualRaster=raster;preview.src='data:'+raster.mime+';base64,'+raster.data;preview.hidden=false;
+    status.textContent='Confira a prévia, o ID e a procedência.';
+  }catch(e){if(token===localVisualRead)status.textContent=e.message||'Não foi possível ler a imagem.';}
+}
+function prepareVisualLocal(){
+  const status=$('#visual-local-status');
+  try{
+    if($('#visual-submit').disabled)throw Error('Aguarde a importação.');
+    if($('#visual-text').value.trim())throw Error('Importe ou limpe o pacote já escrito antes de preparar outra imagem.');
+    const ref=localVisualRefs.find(r=>r.key===$('#visual-local-id').value);
+    if(!ref||!localVisualRaster||!$('#visual-local-confirm').checked)throw Error('Selecione a entidade, o arquivo e confirme a identificação.');
+    const {mime,data,filename}=localVisualRaster;
+    const record=window.EdenVisuals.validateRecord({key:ref.key,name:ref.name,source:ref.source,mime,data,provenance:{type:'local',filename,description:$('#visual-local-description').value,confirmed:true}});
+    $('#visual-text').value=JSON.stringify({schema:1,images:[record]});
+    $('#visual-import-status').textContent='Imagem preparada. Toque em Importar para salvar neste dispositivo.';
+    resetVisualLocal();
+  }catch(e){status.textContent=e.message||'Não foi possível preparar a imagem.';}
 }
 function settings() {
   const panel=(key,title)=>'<details name="settings-sections" class="settings-panel disclosure-section panel" data-settings="'+key+'" '+(settingsOpen===key?'open':'')+'><summary>'+title+'</summary><div class="settings-content">';
@@ -1306,7 +1366,7 @@ document.addEventListener('click',ev=>{
       break;
     }
     case 'visual-import':{
-      $('#visual-file').value='';$('#visual-text').value='';$('#visual-import-status').textContent='';$('#visual-import-progress').hidden=true;$('#visual-import-dialog').showModal();break;
+      $('#visual-file').value='';$('#visual-text').value='';$('#visual-import-status').textContent='';$('#visual-import-progress').hidden=true;resetVisualLocal();$('#visual-import-dialog').showModal();break;
     }
     case 'close-visual-import':if(!$('#visual-submit').disabled)$('#visual-import-dialog').close();break;
     case 'visual-clear':if(confirm('Remover somente as imagens importadas? O catálogo e seu progresso serão mantidos.'))window.EdenVisuals.clear().then(()=>{render();toast('Imagens importadas removidas.');}).catch(e=>toast(e.message));break;
@@ -1388,6 +1448,12 @@ $('#visual-file')?.addEventListener('change',async ev=>{
   if(f.size>16000000){$('#visual-import-status').textContent='Arquivo muito grande.';return;}
   try{$('#visual-text').value=await f.text();$('#visual-import-status').textContent='Arquivo carregado. Toque em Importar.';}catch{$('#visual-import-status').textContent='Não foi possível ler o arquivo.';}
 });
+$('#visual-local-panel')?.addEventListener('toggle',()=>{if($('#visual-local-panel').open)loadVisualLocalRefs();});
+$('#visual-local-query')?.addEventListener('input',visualLocalChoices);
+$('#visual-local-id')?.addEventListener('change',visualLocalMatch);
+$('#visual-local-file')?.addEventListener('change',visualLocalFileChanged);
+$('#visual-local-prepare')?.addEventListener('click',prepareVisualLocal);
+$('#visual-import-dialog')?.addEventListener('close',resetVisualLocal);
 $('#visual-import-form')?.addEventListener('submit',async ev=>{
   ev.preventDefault();const btn=$('#visual-submit'),cancel=$('#visual-cancel'),status=$('#visual-import-status'),bar=$('#visual-import-progress');
   if(btn.disabled||!window.EdenVisuals)return;
