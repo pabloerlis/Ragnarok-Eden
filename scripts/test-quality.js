@@ -817,10 +817,47 @@ async function testLiveRouteSearch(browser){
     console.log('OK: busca por caracteres, monstro, missão e mapa, nomes sem acento, estados, guia/expedição, cópia filtrada e progresso preservado.');
   }finally{await ctx.close();}
 }
+async function testApplicationKey(browser) {
+  const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
+  try {
+    // Simulated APK-base 3; no private key or network traffic is used.
+    await page.evaluate(()=>{
+      let loaded=false;
+      Object.assign(window.EdenHost,{
+        hasVisualKey:()=>loaded,
+        createVisualKey(){},
+        importVisualKey(){loaded=true;window.edenVisualKeyChanged('Chave privada importada.');},
+        decryptVisualBundle:()=>JSON.stringify({status:loaded?'empty':'locked'})
+      });
+    });
+    await clickView(page,'settings');
+    const key=page.locator('.application-key');
+    assert.ok(await key.isVisible());
+    const action=key.locator('[data-action="visual-key-import"]');
+    assert.equal(await action.textContent(),'Carregar chave');
+    assert.equal(await page.locator('[data-settings="visuals"] [data-action="visual-key-import"]').count(),0);
+    assert.equal(await key.locator('details').evaluate(e=>e.open),false);
+    await noOverflow(page,'chave global antes da importação');
+    await screenshot(page,'mobile-chave-global');
+    await action.tap();
+    await page.waitForFunction(()=>window.__qaSyncCalls===1);
+    await page.waitForFunction(()=>document.querySelector('#application-key-status').textContent.includes('Chave instalada'));
+    await page.waitForFunction(()=>!document.querySelector('#sync').disabled);
+    assert.equal(await action.textContent(),'Carregar chave novamente');
+    assert.equal(await page.evaluate(()=>window.__qaSyncCalls),1);
+    await page.evaluate(()=>window.edenVisualKeyChanged('Chave pública copiada. Somente ela pode ser compartilhada.'));
+    assert.equal(await page.evaluate(()=>window.__qaSyncCalls),1);
+    await noOverflow(page,'chave global instalada');
+    await screenshot(page,'mobile-chave-instalada');
+    assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
+    console.log('OK: chave global visível em mobile, importação dispara sync, controles avançados recolhidos.');
+  }finally{await ctx.close();}
+}
 (async()=>{
   fs.mkdirSync(out,{recursive:true});
   const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader']});
   try {
+    await testApplicationKey(browser);
     await testLiveRouteSearch(browser);
     await testMultiBoardRoute(browser);
     await testComplementaryHunts(browser);

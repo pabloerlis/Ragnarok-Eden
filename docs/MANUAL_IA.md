@@ -215,6 +215,8 @@ A cópia pessoal HTML é gerada com `python scripts/build-personal-offline.py --
 
 ## Pacote visual criptografado — APK-base 3
 
+- Desde 1.26.1, **Configurações → Chave de criptografia → Carregar chave** é a entrada única, fora de Imagens. O callback de sucesso do APK-base 3 dispara a sincronização normal após recarregar o cache local; erro, cancelamento, cópia e remoção não iniciam atualização. Não criar uma chave por funcionalidade: novos formatos protegidos devem usar o mesmo cofre, preservando o protocolo e a chave pública do proprietário. O único formato protegido implementado hoje é o visual. Autenticação de Git privado é independente da chave de decifração.
+
 - Formato separado do bundle público: `web/visual-encrypted.json` com
   schema 1, algoritmo `RSA-OAEP-256+A256GCM`, `wrappedKey` (RSA-3072,
   OAEP SHA-256/MGF1 SHA-256), `nonce` (12 bytes) e `ciphertext` (AES-GCM,

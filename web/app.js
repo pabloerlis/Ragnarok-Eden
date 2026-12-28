@@ -976,20 +976,36 @@ function updateAccessSearch(){
   $('#access-results').innerHTML=accessResults();
   const clear=$('.access-search [data-action="clear-access-search"]');if(clear)clear.hidden=!accessQuery;
 }
-function encryptedVisualSettings(stats){
-  const host=window.EdenHost;
-  if(typeof host?.createVisualKey!=='function')return '<p><small>Pacotes criptografados requerem APK-base 3.</small></p>';
-  const hasKey=host.hasVisualKey();
-  const states={empty:'Nenhum pacote cifrado publicado.',locked:'Pacote bloqueado: importe a chave privada.',ready:stats.encrypted+' imagens desbloqueadas.',error:'Pacote não pôde ser aberto.',unsupported:'Pacote indisponível.'};
-  return '<details class="disclosure-section"><summary>Chave das imagens <small>'+(hasKey?'Instalada':'Não instalada')+'</small></summary><p>'+esc(states[stats.encryptedStatus]||'Carregando pacote…')+'</p>'+
-    (stats.encryptedProblem?'<p class="error-text">'+esc(stats.encryptedProblem)+'</p>':'')+
-    '<button class="primary" data-action="visual-key-create">Gerar chave privada TXT</button>'+
-    '<button class="secondary" data-action="visual-key-import">Importar chave TXT</button>'+
+// One persistent application key; the native APK-base 3 vault remains the
+// source of truth. The encrypted visual envelope is the first protected payload.
+function applicationKeySettings(){
+  const host=window.EdenHost,stats=window.EdenVisuals?.stats();
+  const heading='<section class="panel application-key"><h2>Chave de criptografia</h2>';
+  if(typeof host?.importVisualKey!=='function')return heading+'<p>Para carregar uma chave, use o APK-base 3 ou superior.</p></section>';
+  const hasKey=host.hasVisualKey(),status=stats?.encryptedStatus;
+  const message=!hasKey?'Carregue o arquivo TXT uma única vez. O aplicativo baixa e instala as atualizações automaticamente após a importação.':
+    status==='error'||status==='locked'?'Chave armazenada, mas o pacote protegido não foi desbloqueado. Verifique se a chave corresponde ao pacote.':
+    status==='ready'?'Chave instalada · '+stats.encrypted+' imagens protegidas disponíveis.':
+    status==='empty'?'Chave instalada. Os próximos pacotes protegidos compatíveis serão desbloqueados automaticamente.':
+    'Chave instalada. Verificando conteúdo protegido…';
+  return heading+'<p role="status" id="application-key-status">'+esc(message)+'</p>'+
+    '<button class="primary" data-action="visual-key-import" '+(syncing?'disabled':'')+'>Carregar chave'+(hasKey?' novamente':'')+'</button>'+
+    '<details class="disclosure-section application-key-options"><summary>Gerenciar chave</summary><div class="settings-content">'+
+    '<button class="secondary" data-action="visual-key-create">Gerar nova chave TXT</button>'+
     '<button class="secondary" data-action="visual-key-public" '+(!hasKey?'disabled':'')+'>Copiar chave pública</button>'+
     '<button class="secondary danger" data-action="visual-key-remove" '+(!hasKey?'disabled':'')+'>Remover chave do aparelho</button>'+
-    '<small>Compartilhe somente a chave pública. Guarde o TXT privado em local seguro; ele não entra no backup do progresso.</small></details>';
+    '<small>Arquivo TXT RSA-3072/PKCS#8. Guarde-o em local seguro; somente a chave pública pode ser compartilhada.</small></div></details></section>';
 }
-window.edenVisualKeyChanged=(message)=>{window.EdenVisuals?.reloadEncrypted().then(()=>{render();toast(message);});};
+// APK-base 3 reports the result with these exact success strings. Only a
+// successful import/creation triggers sync; errors, removal and copy do not.
+window.edenVisualKeyChanged=async(message)=>{
+  const installed=message==='Chave privada importada.'||message==='Chave privada criada e protegida. Guarde o TXT em local seguro.';
+  try{await window.EdenVisuals?.reloadEncrypted();}finally{
+    render();
+    if(installed){toast('Chave carregada. Buscando atualizações…');sync();}
+    else toast(message);
+  }
+};
 function visualSettings(){
   const stats=window.EdenVisuals?.stats();
   if(!stats)return '<p>Importação de imagens indisponível.</p>';
@@ -998,7 +1014,7 @@ function visualSettings(){
   const totalMonsters=Object.keys(window.EdenMobSprites||{}).length+Object.entries(db.monsterReferences||{}).filter(([name,r])=>!window.EdenMobSprites?.[name]&&window.EdenVisuals.get('mob',r.id)).length;
   return '<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+Object.keys(db.boardReferences||{}).length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+Object.keys(db.npcReferences||{}).length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+new Set([...Object.keys(window.EdenMobSprites||{}),...Object.keys(db.monsterReferences||{})]).size+'</b></span><span>Itens de episódios <b>'+stats.availableCounts.item+'</b></span></div>'+
     (stats.problem?'<p class="error-text">'+esc(stats.problem)+'</p>':'')+(stats.bundleProblem?'<p class="error-text">'+esc(stats.bundleProblem)+'</p>':'')+
-    (stats.local?'<small>'+stats.local+' imagem(ns) com procedência de arquivo local.</small>':'')+encryptedVisualSettings(stats)+
+    (stats.local?'<small>'+stats.local+' imagem(ns) com procedência de arquivo local.</small>':'')+
     '<button data-action="visual-import" class="primary" '+(!stats.ready||stats.problem?'disabled':'')+'>Importar pacote de imagens</button><button data-action="visual-clear" class="secondary danger" '+(!stats.total?'disabled':'')+'>Remover imagens importadas</button><small>As imagens importadas ficam separadas do backup dos personagens. Mantenha uma cópia dos pacotes.</small>';
 }
 // The optional browser picker prepares an ordinary schema-1 pack; the same
@@ -1063,7 +1079,7 @@ function prepareVisualLocal(){
 function settings() {
   const panel=(key,title)=>'<details name="settings-sections" class="settings-panel disclosure-section panel" data-settings="'+key+'" '+(settingsOpen===key?'open':'')+'><summary>'+title+'</summary><div class="settings-content">';
   return '<div class="heading"><div><h1>Configurações</h1><p>Gerencie personagens, backups e atualizações.</p></div></div><div class="settings-grid">'+
-    panel('profiles','Personagens')+'<label>Personagem ativo<select id="settings-profile">'+listOfProfiles()+'</select></label><label>Nível base<input id="settings-level" type="number" inputmode="numeric" min="1" max="300" value="'+profile().level+'"></label><button data-action="new-profile" class="primary">Criar outro personagem</button><button data-action="rename-profile" class="secondary">Renomear personagem</button><button data-action="reset-progress" class="secondary danger">Reiniciar objetivos (manter missões)</button>'+clearRouteButton()+'<button data-action="delete-profile" class="secondary danger" '+(Object.keys(state.profiles).length<2?'disabled':'')+'>Excluir personagem ativo</button></div></details>'+
+    applicationKeySettings()+panel('profiles','Personagens')+'<label>Personagem ativo<select id="settings-profile">'+listOfProfiles()+'</select></label><label>Nível base<input id="settings-level" type="number" inputmode="numeric" min="1" max="300" value="'+profile().level+'"></label><button data-action="new-profile" class="primary">Criar outro personagem</button><button data-action="rename-profile" class="secondary">Renomear personagem</button><button data-action="reset-progress" class="secondary danger">Reiniciar objetivos (manter missões)</button>'+clearRouteButton()+'<button data-action="delete-profile" class="secondary danger" '+(Object.keys(state.profiles).length<2?'disabled':'')+'>Excluir personagem ativo</button></div></details>'+
     panel('interface','Interface')+disclosureControls()+'</div></details>'+
     panel('updates','Atualizações')+'<p><strong>Catálogo v'+esc(db.version)+'</strong> · '+esc(db.updated)+'</p><p>'+db.quests.length+' missões cadastradas. '+(window.EdenHost?'O APK atualiza a interface, dados e imagens incorporadas do GitHub, sem reinstalar.':window.EdenPersonalOffline?'Cópia pessoal integral, funciona sem Internet. Para receber uma versão nova, abra o APK ou substitua esta cópia.':'Atualize a página para obter o catálogo mais recente hospedado neste endereço.')+'</p><button class="primary" data-action="sync" '+(syncing?'disabled':'')+'>'+(syncing?'Atualizando…':'Verificar atualização')+'</button><p id="sync-status" role="status"></p>'+externalLink('https://github.com/pabloerlis/Ragnarok-Eden','Repositório do projeto')+'</div></details>'+
     panel('visuals','Imagens')+visualSettings()+'</div></details>'+
@@ -1171,6 +1187,7 @@ function syncingUI() {
   $('#sync').disabled=syncing||window.EdenPersonalOffline===true;
   $('#sync-label').textContent=syncing?'Atualizando…':'Atualizar';
   $('#sync-icon').classList.toggle('sync-spinning',syncing);
+  $$('[data-action="visual-key-import"]').forEach(b=>{b.disabled=syncing;});
   $$('[data-action="sync"]').forEach(b=>{b.disabled=syncing||window.EdenPersonalOffline===true;if(view==='settings')b.textContent=syncing?'Atualizando…':'Verificar atualização';});
   const panel=$('#sync-progress');
   panel.hidden=!syncSnapshot;

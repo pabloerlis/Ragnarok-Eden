@@ -180,22 +180,21 @@ O atualizador verifica integridade (SHA-256), limites, protocolo HTTPS e arquivo
 
 Não afiliado à Gravity. Ragnarok Online pertence aos respectivos titulares.
 
-### APK-base 3 — chave visual local (1.26.0)
+### Chave de criptografia do aplicativo (1.26.1 / APK-base 3)
 
-Em **Ajustes → Imagens → Chave das imagens**, gere uma chave privada TXT
-RSA-3072 ou importe um TXT PKCS#8 gerado anteriormente por esta versão.
+Em **Configurações → Chave de criptografia → Carregar chave**, selecione uma única vez o TXT privado RSA-3072/PKCS#8 compatível com o APK-base 3. A importação bem-sucedida inicia **Atualizar** automaticamente e desbloqueia os pacotes compatíveis publicados para a mesma chave, inclusive nas próximas sincronizações. Não é preciso importar imagens manualmente nem repetir a chave. A seção opcional **Gerenciar chave** contém geração, cópia pública e remoção. Se a rede falhar, a chave permanece armazenada; basta tocar em Atualizar quando a conexão voltar.
 O arquivo privado é escolhido pelo proprietário no seletor de documentos
 do Android; guarde-o offline. O aplicativo envolve a chave localmente com
 uma chave AES-256 do Android Keystore. Nunca envie o TXT privado ao Git.
 
-Use **Copiar chave pública** para transferir exclusivamente a chave pública
+Em **Gerenciar chave**, use **Copiar chave pública** para transferir exclusivamente a chave pública
 ao responsável pelo empacotamento. Para imagens com autorização de
 publicação documentada, `scripts/encrypt-visual-pack.py` cria um envelope
 RSA-OAEP-SHA256 + AES-256-GCM para aquele dispositivo. O pacote é
 `web/visual-encrypted.json`, incluído no manifesto normal; a partir do
 APK-base 3, Atualizar baixa o envelope e a chave local permite a exibição
 offline. O formato anterior de importação de imagens e o progresso
-continuam separados. O envelope inicial é vazio.
+continuam separados. O envelope inicial é vazio. O primeiro tipo de conteúdo protegido é o pacote visual; futuras categorias devem reutilizar a mesma chave global, com suporte explícito de formato no atualizador.
 
 O ciphertext pode ser baixado por qualquer pessoa se o Git for público,
 mas a chave privada correspondente é necessária para decifrá-lo.

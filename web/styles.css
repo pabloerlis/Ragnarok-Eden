@@ -1498,3 +1498,9 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 .visual-local-confirm input{flex-shrink:0;margin-top:3px}
 #visual-local-preview{max-height:112px;max-width:112px;object-fit:contain;border-radius:7px;image-rendering:pixelated;background:var(--surface-inset)}
 #visual-local-preview[hidden]{display:none}
+
+/* Global encryption key: primary action visible; advanced operations collapsed. */
+.application-key{display:grid;gap:10px;min-width:0;padding:14px}
+.application-key h2,.application-key p{margin:0}
+.application-key h2{font-size:1rem}
+.application-key-options>.settings-content{padding:10px 0 0;border:0}
