@@ -521,18 +521,99 @@
             {
               "id": "est",
               "title": "Iniciar com Est",
-              "text": "Após chegar ao Distrito COR, encontre Est para abrir a instância.",
+              "text": "Após chegar ao Distrito COR, fale com Est e reserve a instância de história.",
               "navi": [
-                "sp_cor 164/56"
+                "sp_cor 163/56"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Est (Distrito COR)",
+                  "id": 7263,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7263"
+                }
+              ]
+            },
+            {
+              "id": "entrada",
+              "title": "Defender o ponto inicial",
+              "text": "Dentro da instância, aguarde os diálogos e elimine as ondas de inimigos. Não confunda com a missão repetível.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Mutantes (história)"
+                }
+              ]
+            },
+            {
+              "id": "eco",
+              "title": "Equipe Eco",
+              "text": "Quando a Equipe Eco se comunicar, interaja com o robô e aguarde o avanço da equipe antibomba.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Robô da Equipe Eco"
+                }
+              ]
+            },
+            {
+              "id": "avanco",
+              "title": "Seguir a equipe",
+              "text": "Após derrotar os mutantes, siga o robô e a luz azul; aguarde o NPC indicar a próxima área.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Robô guia"
+                }
+              ]
+            },
+            {
+              "id": "miguel",
+              "title": "Derrotar Miguel",
+              "text": "Enfrente a versão de história de Miguel; siga os diálogos após a batalha.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Miguel (história)"
+                }
               ]
             },
             {
               "id": "final",
               "title": "Finalizar Ocupação OS",
-              "text": "Siga os objetivos e os NPCs da instância até concluí-la. O roteiro interno e a recompensa ainda precisam de confirmação LATAM.",
-              "navi": []
+              "text": "Volte a Est e converse duas vezes para encerrar a história.",
+              "navi": [
+                "sp_cor 163/56"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Est (Distrito COR)",
+                  "id": 7263,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7263"
+                },
+                {
+                  "kind": "item",
+                  "name": "Núcleo COR",
+                  "id": 25723,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25723"
+                },
+                {
+                  "kind": "item",
+                  "name": "Arma Danificada",
+                  "id": 25668,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25668"
+                }
+              ]
             }
-          ]
+          ],
+          "minLevel": 110,
+          "rewards": "1.200.000 EXP base / 1.080.000 classe ao longo de seis entregas; 5 Núcleos COR e 1 Arma Danificada.",
+          "unlock": "Missão OS repetível com o Oficial de Operações."
         }
       ],
       "daily": [
@@ -624,6 +705,68 @@
               "name": "EL-A17T",
               "id": 20340,
               "url": "https://ragnaplace.com/pt/ro/latam/mob/20340"
+            }
+          ]
+        },
+        {
+          "id": "missao-os",
+          "title": "Missão OS (repetível)",
+          "npc": "Oficial de Operações",
+          "minLevel": 110,
+          "requirement": "Nível 110, Ocupação OS concluída; grupo de 1 ou mais; duração de 1h, intervalo de 4h.",
+          "text": "Elimine os inimigos das cinco bases e enfrente Miguel. Inimigos de instância: A013-Caput, Dolor e Bellare. O combate e a EXP dependem dos CP acumulados. Durante Miguel, evite os discos de fogo e não se afaste da zona de combate: pode recuperar HP e aumentar o ATQ do chefe. Retorne ao Oficial para receber a recompensa.",
+          "reward": "1 Arma Danificada OU 1 Núcleo COR + 5 Chips Misteriosos; EXP conforme CP (5 a 25): 50.000–1.250.000 base / 47.500–1.187.500 classe.",
+          "navi": [
+            "sp_cor 160/55"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Oficial de Operações",
+              "id": 7264,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7264"
+            },
+            {
+              "kind": "mob",
+              "name": "A013-Caput (Missão OS)",
+              "id": 20348,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20348"
+            },
+            {
+              "kind": "mob",
+              "name": "Dolor (Missão OS)",
+              "id": 20349,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20349"
+            },
+            {
+              "kind": "mob",
+              "name": "Bellare (Missão OS)",
+              "id": 20350,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20350"
+            },
+            {
+              "kind": "mob",
+              "name": "Miguel (Missão OS)",
+              "id": 20346,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20346"
+            },
+            {
+              "kind": "item",
+              "name": "Arma Danificada",
+              "id": 25668,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25668"
+            },
+            {
+              "kind": "item",
+              "name": "Núcleo COR",
+              "id": 25723,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25723"
+            },
+            {
+              "kind": "item",
+              "name": "Chip Misterioso",
+              "id": 25669,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25669"
             }
           ]
         }
@@ -828,6 +971,18 @@
         {
           "name": "Rudus (1) — IDs de Dolor, Venenum e Caput",
           "url": "https://ragnaplace.com/pt/ro/latam/map/sp_rudus/rudus-deposito-de-rejeitos-1"
+        },
+        {
+          "name": "Ocupação OS — roteiro de história LATAM",
+          "url": "https://ragnaplace.com/th/ro/wiki/browiki/Ocupa%C3%A7%C3%A3o_OS"
+        },
+        {
+          "name": "Missão OS — instância repetível LATAM",
+          "url": "https://ragnaplace.com/es/ro/wiki/browiki/Miss%C3%A3o_OS"
+        },
+        {
+          "name": "Distrito COR — mapa LATAM",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/sp_cor"
         }
       ],
       "campaignNote": "A campanha registra 40 Núcleos COR, 50 Chips Misteriosos e 1 Arma Danificada; confira o saldo real.",
@@ -2326,7 +2481,7 @@
             {
               "id": "novo-mundo",
               "title": "Pré-requisito: Novo Mundo",
-              "text": "Se já visitou o Novo Mundo, pode marcar este passo. Caso contrário, complete o acesso ao Acampamento da Expedição antes de voltar a Prontera.",
+              "text": "Se já visitou o Novo Mundo, pode marcar este passo. Caso contrário, complete o acesso ao Acampamento da Expedição antes de voltar a Prontera. No seletor Episódio ou acesso, escolha Novo Mundo · acesso rápido (nível 80) ou Outra Dimensão (nível 70). Basta uma das rotas.",
               "navi": []
             },
             {
@@ -2554,11 +2709,15 @@
               "id": "lindt",
               "title": "Bibliotecário Lindt",
               "text": "Fale com Lindt e depois novamente com Nillem.",
-              "navi": [],
+              "navi": [
+                "prt_lib 76/80"
+              ],
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Bibliotecário Lindt"
+                  "name": "Bibliotecário Lindt",
+                  "id": 6401,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6401"
                 }
               ]
             },
@@ -2941,7 +3100,9 @@
                 },
                 {
                   "kind": "npc",
-                  "name": "Entregador"
+                  "name": "Entregador de Móveis",
+                  "id": 5886,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/5886"
                 }
               ]
             },
@@ -3098,7 +3259,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Helmut Lugenburg"
+                  "name": "Helmut Lugenburg",
+                  "id": 8368,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/8368"
                 }
               ]
             },
@@ -4156,7 +4319,9 @@
             },
             {
               "kind": "item",
-              "name": "Escudo da Realeza"
+              "name": "Escudo da Realeza",
+              "id": 28900,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/28900"
             },
             {
               "kind": "item",
@@ -4409,7 +4574,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Pessoa Incomum"
+                  "name": "Pessoa Incomum",
+                  "id": 1732,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1732"
                 }
               ]
             },
@@ -4418,12 +4585,15 @@
               "title": "Pequeno Buraco",
               "text": "Encontre Nalandro e use a passagem.",
               "navi": [
+                "einbroch 270/268",
                 "einbroch 267/266"
               ],
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Nalandro"
+                  "name": "Nalandro (Einbroch)",
+                  "id": 1734,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1734"
                 },
                 {
                   "kind": "npc",
@@ -4434,14 +4604,31 @@
             {
               "id": "einbech",
               "title": "Acompanhar Nalandro",
-              "text": "Siga os pontos indicados no próprio jogo em Einbech; ajude a pessoa desacordada a chegar ao esconderijo.",
+              "text": "Siga Nalandro nos três pontos na ordem indicada e ajude a pessoa desacordada a entrar no esconderijo. 215/83 é o ponto da entrada.",
               "navi": [
+                "einbech 46/208",
+                "einbech 76/131",
+                "einbech 217/82",
                 "einbech 215/83"
               ],
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Nalandro"
+                  "name": "Nalandro (Einbech 1)",
+                  "id": 1666,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1666"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Nalandro (Einbech 2)",
+                  "id": 1667,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1667"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Nalandro (Einbech 3)",
+                  "id": 1670,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1670"
                 },
                 {
                   "kind": "npc",
@@ -4459,7 +4646,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Nalandro (Clana Nemieri)"
+                  "name": "Nalandro (Clana Nemieri)",
+                  "id": 7043,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7043"
                 }
               ]
             }
@@ -4493,7 +4682,9 @@
                 },
                 {
                   "kind": "npc",
-                  "name": "Sorita Doritas"
+                  "name": "Sorita Doritas",
+                  "id": 7013,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7013"
                 },
                 {
                   "kind": "item",
@@ -4513,7 +4704,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Rupert, Líder dos Insurgentes"
+                  "name": "Rupert, Líder dos Insurgentes",
+                  "id": 7025,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7025"
                 }
               ]
             },
@@ -4522,16 +4715,22 @@
               "title": "Veteranas",
               "text": "Ao se aproximar da sala de guardas, aguarde a cena e fale com Dien até mencionar Est.",
               "navi": [
-                "rebel_in 123/41"
+                "rebel_in 123/41",
+                "rebel_in 121/43",
+                "rebel_in 164/88"
               ],
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Dien"
+                  "name": "Dien (veteranas)",
+                  "id": 7027,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7027"
                 },
                 {
                   "kind": "npc",
-                  "name": "Guarda Larcis"
+                  "name": "Guarda Larcis (entrada)",
+                  "id": 7031,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7031"
                 }
               ]
             },
@@ -4546,11 +4745,15 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Est Loveloy"
+                  "name": "Est Loveloy",
+                  "id": 7026,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7026"
                 },
                 {
                   "kind": "npc",
-                  "name": "Rupert, Líder dos Insurgentes"
+                  "name": "Rupert, Líder dos Insurgentes",
+                  "id": 7025,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7025"
                 }
               ]
             },
@@ -4559,20 +4762,28 @@
               "title": "Conversa dos líderes",
               "text": "Fale com Larcis e Rupert; quando Dien aparecer, converse e aguarde a cena de confronto.",
               "navi": [
-                "rebel_in 122/71"
+                "rebel_in 122/71",
+                "rebel_in 119/68",
+                "rebel_in 121/69"
               ],
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Guarda Larcis"
+                  "name": "Guarda Larcis (líderes)",
+                  "id": 7034,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7034"
                 },
                 {
                   "kind": "npc",
-                  "name": "Rupert, Líder dos Insurgentes"
+                  "name": "Rupert, Líder dos Insurgentes",
+                  "id": 7025,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7025"
                 },
                 {
                   "kind": "npc",
-                  "name": "Dien"
+                  "name": "Dien (líderes)",
+                  "id": 7028,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7028"
                 }
               ]
             },
@@ -4586,7 +4797,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Nalandro (Clana Nemieri)"
+                  "name": "Nalandro (Clana Nemieri)",
+                  "id": 7043,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7043"
                 },
                 {
                   "kind": "item",
@@ -4615,21 +4828,25 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Combatente"
+                  "name": "Combatente",
+                  "id": 7075,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7075"
                 }
               ]
             },
             {
               "id": "nihil",
               "title": "Hotel em Einbroch",
-              "text": "Converse com Nihil. A posição do guia atual é 269/285; a wiki antiga indica 274/243. Confira o NPC no hotel.",
+              "text": "Converse com Nihil no hotel de Einbroch. A ficha LATAM atual confirma 269/285.",
               "navi": [
                 "ein_in01 269/285"
               ],
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Nihil (hotel de Einbroch)"
+                  "name": "Nihil (hotel de Einbroch)",
+                  "id": 1613,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1613"
                 }
               ]
             },
@@ -4905,7 +5122,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Nihil (hotel de Einbroch)"
+                  "name": "Nihil (hotel de Einbroch)",
+                  "id": 1613,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1613"
                 },
                 {
                   "kind": "item",
@@ -4925,7 +5144,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Skia Nerius"
+                  "name": "Skia Nerius",
+                  "id": 6147,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6147"
                 },
                 {
                   "kind": "item",
@@ -5043,11 +5264,15 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Milo River"
+                  "name": "Milo River",
+                  "id": 7021,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7021"
                 },
                 {
                   "kind": "npc",
-                  "name": "Mason Bender"
+                  "name": "Mason Bender",
+                  "id": 7023,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7023"
                 },
                 {
                   "kind": "npc",
@@ -5074,7 +5299,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Ericsson Adler"
+                  "name": "Ericsson Adler",
+                  "id": 7017,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7017"
                 },
                 {
                   "kind": "npc",
@@ -5084,7 +5311,9 @@
                 },
                 {
                   "kind": "item",
-                  "name": "Bolacha Caseira"
+                  "name": "Bolacha Caseira",
+                  "id": 25161,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25161"
                 }
               ]
             },
@@ -5287,7 +5516,9 @@
                 },
                 {
                   "kind": "npc",
-                  "name": "Rupert, Líder dos Insurgentes"
+                  "name": "Rupert, Líder dos Insurgentes",
+                  "id": 7025,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7025"
                 },
                 {
                   "kind": "item",
@@ -5438,12 +5669,15 @@
               "title": "Sala das veteranas",
               "text": "Aproxime-se da porta, ouça a conversa e fale com Dien.",
               "navi": [
-                "rebel_in 123/41"
+                "rebel_in 123/41",
+                "rebel_in 164/88"
               ],
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Dien"
+                  "name": "Dien (veteranas)",
+                  "id": 7027,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7027"
                 }
               ]
             },
@@ -5452,12 +5686,15 @@
               "title": "Guarda Larcis",
               "text": "Converse com o guarda para poder aceitar os três pedidos.",
               "navi": [
-                "rebel_in 121/43"
+                "rebel_in 121/43",
+                "rebel_in 162/87"
               ],
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Guarda Larcis"
+                  "name": "Guarda Larcis (veteranas)",
+                  "id": 7032,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7032"
                 }
               ]
             }
@@ -5480,15 +5717,21 @@
           "visuals": [
             {
               "kind": "npc",
-              "name": "Rachel Smith"
+              "name": "Rachel Smith",
+              "id": 7022,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7022"
             },
             {
               "kind": "npc",
-              "name": "Ferreiro Jack"
+              "name": "Ferreiro Jack",
+              "id": 1612,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/1612"
             },
             {
               "kind": "item",
-              "name": "Revólver de Rachel"
+              "name": "Revólver da Rachel",
+              "id": 25151,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25151"
             },
             {
               "kind": "item",
@@ -5532,15 +5775,21 @@
           "visuals": [
             {
               "kind": "npc",
-              "name": "Mason Bender"
+              "name": "Mason Bender",
+              "id": 7023,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7023"
             },
             {
               "kind": "npc",
-              "name": "Idosa Sonolenta"
+              "name": "Idosa Sonolenta",
+              "id": 1665,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/1665"
             },
             {
               "kind": "npc",
-              "name": "Homem Cansado"
+              "name": "Homem Cansado",
+              "id": 1663,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/1663"
             },
             {
               "kind": "npc",
@@ -5548,7 +5797,9 @@
             },
             {
               "kind": "item",
-              "name": "Panfleto de Loja"
+              "name": "Panfleto de Loja",
+              "id": 25163,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25163"
             },
             {
               "kind": "item",
@@ -5567,21 +5818,27 @@
           "reward": "10 Brasões na primeira conclusão; depois 3 + 200 mil EXP base/classe",
           "navi": [
             "rebel_in 91/67",
-            "einbroch 168/160",
-            "einbroch 163/152"
+            "einbroch 167/160",
+            "einbroch 162/153"
           ],
           "visuals": [
             {
               "kind": "npc",
-              "name": "Ericsson Adler"
+              "name": "Ericsson Adler",
+              "id": 7017,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7017"
             },
             {
               "kind": "npc",
-              "name": "Menina Florista"
+              "name": "Menina Florista",
+              "id": 1729,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/1729"
             },
             {
               "kind": "npc",
-              "name": "Grande Árvore"
+              "name": "Grande Árvore",
+              "id": 1731,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/1731"
             },
             {
               "kind": "item",
@@ -5591,7 +5848,9 @@
             },
             {
               "kind": "item",
-              "name": "Buquê"
+              "name": "Buquê Cerimonial",
+              "id": 25152,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25152"
             },
             {
               "kind": "item",
@@ -5606,10 +5865,11 @@
           "title": "Pedidos de Lukie",
           "npc": "Lukie na Clana",
           "requirement": "Terra Gloria concluído; reinício às 4h",
-          "text": "Uma opção aleatória: Denny — 10 Fornalhas Velhas, 5 Aços e 15 Placas de Ferro Usado; Cyan — 10 Fornalhas Velhas, 10 Madeiras Queimadas e 3 Carvões; Magenta — 5 Obsidianas, 5 Minerais, 10 Fragmentos de Cristal e 10 Fragmentos de Cristal Negro. Confira a opção recebida.",
+          "text": "Uma opção aleatória: Denny — 10 Fornalhas Velhas, 5 Aços e 15 Placas de Ferro Usado; Cyan — 10 Fornalhas Velhas, 10 Madeiras Queimadas e 3 Carvões; Magenta — 5 Obsidianas, 5 Minerais, 10 Fragmentos de Cristal e 10 Fragmentos de Cristal Negro. Confira a opção recebida. As três espécies Fornalha Velha, Obsidiana e Mineral são encontradas no segundo andar da Mina de Einbech (ein_dun02). Denny e Cyan têm variantes na Clana: confirme o NPC indicado pelo Lukie.",
           "reward": "3 Brasões + 200 mil EXP base/classe",
           "navi": [
-            "rebel_in 88/61"
+            "rebel_in 88/61",
+            "ein_dun02"
           ],
           "visuals": [
             {
@@ -5628,7 +5888,9 @@
             },
             {
               "kind": "npc",
-              "name": "Magenta"
+              "name": "Magenta",
+              "id": 7060,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7060"
             },
             {
               "kind": "mob",
@@ -5638,11 +5900,15 @@
             },
             {
               "kind": "mob",
-              "name": "Obsidiana"
+              "name": "Obsidiana",
+              "id": 1615,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/1615"
             },
             {
               "kind": "mob",
-              "name": "Mineral"
+              "name": "Mineral",
+              "id": 1614,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/1614"
             },
             {
               "kind": "item",
@@ -5701,7 +5967,9 @@
           "visuals": [
             {
               "kind": "npc",
-              "name": "Milo River"
+              "name": "Milo River",
+              "id": 7021,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7021"
             },
             {
               "kind": "item",
@@ -5758,7 +6026,9 @@
           "visuals": [
             {
               "kind": "npc",
-              "name": "Milo River"
+              "name": "Milo River",
+              "id": 7021,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7021"
             },
             {
               "kind": "npc",
@@ -5770,7 +6040,9 @@
             },
             {
               "kind": "item",
-              "name": "Anchova Crocante"
+              "name": "Anchova Crocante",
+              "id": 25162,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25162"
             },
             {
               "kind": "item",
@@ -5803,7 +6075,9 @@
           "visuals": [
             {
               "kind": "npc",
-              "name": "Chefe"
+              "name": "Chefe",
+              "id": 7061,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7061"
             },
             {
               "kind": "npc",
@@ -5811,11 +6085,15 @@
             },
             {
               "kind": "item",
-              "name": "Resto de Arma Quebrada"
+              "name": "Resto de Arma Quebrada",
+              "id": 25153,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25153"
             },
             {
               "kind": "mob",
-              "name": "Rancor de Arma"
+              "name": "Rancor de Arma",
+              "id": 3629,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3629"
             },
             {
               "kind": "item",
@@ -5850,7 +6128,9 @@
             },
             {
               "kind": "npc",
-              "name": "Sorita Doritas"
+              "name": "Sorita Doritas",
+              "id": 7013,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7013"
             },
             {
               "kind": "item",
@@ -5865,7 +6145,7 @@
           "title": "Gêmeos: pedido aleatório",
           "npc": "Jana Levedev",
           "requirement": "Gêmeos Levedev concluído; uma opção aleatória, reinício às 4h",
-          "text": "Apenas um pedido por ciclo: Culinária — leve bolachas a Milo, Elena, Ericsson, Rachel e Mason; Livro — anote o título e retire com a bibliotecária; Mineradores — 30 Mineiros e 1 Mistura de Pólvora; Ar Poluído — 20 Nuvens Venenosas, 20 Nuvens Tóxicas e 1 Pó Explosivo. Entregue a Jana. Os possíveis títulos são Enjoado de Tanto Girar, Rebelião, a história da liberdade e Horizonte de Nifflheim.",
+          "text": "Apenas um pedido por ciclo: Culinária — leve bolachas a Milo, Elena, Ericsson, Rachel e Mason; Livro — anote o título e retire com a bibliotecária; Mineradores — 30 Mineiros e 1 Mistura de Pólvora; Ar Poluído — 20 Nuvens Venenosas, 20 Nuvens Tóxicas e 1 Pó Explosivo. Entregue a Jana. Os possíveis títulos são Enjoado de Tanto Girar, Rebelião, a história da liberdade e Horizonte de Nifflheim. Mineiros: primeiro andar da Mina de Einbech. Nuvens Tóxicas e Venenosas: Campo de Einbroch 04 (ein_fild04).",
           "reward": "3 Brasões + 200 mil EXP base/classe",
           "navi": [
             "rebel_in 109/54",
@@ -5874,7 +6154,9 @@
             "rebel_in 91/67",
             "rebel_in 90/51",
             "rebel_in 19/48",
-            "prt_in 165/89"
+            "prt_in 165/89",
+            "ein_dun01",
+            "ein_fild04"
           ],
           "visuals": [
             {
@@ -5885,7 +6167,9 @@
             },
             {
               "kind": "npc",
-              "name": "Milo River"
+              "name": "Milo River",
+              "id": 7021,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7021"
             },
             {
               "kind": "npc",
@@ -5895,15 +6179,21 @@
             },
             {
               "kind": "npc",
-              "name": "Ericsson Adler"
+              "name": "Ericsson Adler",
+              "id": 7017,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7017"
             },
             {
               "kind": "npc",
-              "name": "Rachel Smith"
+              "name": "Rachel Smith",
+              "id": 7022,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7022"
             },
             {
               "kind": "npc",
-              "name": "Mason Bender"
+              "name": "Mason Bender",
+              "id": 7023,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7023"
             },
             {
               "kind": "npc",
@@ -5911,11 +6201,15 @@
             },
             {
               "kind": "item",
-              "name": "Bolacha Caseira"
+              "name": "Bolacha Caseira",
+              "id": 25161,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25161"
             },
             {
               "kind": "item",
-              "name": "Livro Alugado"
+              "name": "Livro Alugado",
+              "id": 25160,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25160"
             },
             {
               "kind": "mob",
@@ -6032,12 +6326,15 @@
           "reward": "3 Brasões + 150 mil EXP base/classe",
           "navi": [
             "rebel_in 123/41",
+            "rebel_in 164/88",
             "ein_fild04 281/337"
           ],
           "visuals": [
             {
               "kind": "npc",
-              "name": "Dien"
+              "name": "Dien (veteranas)",
+              "id": 7027,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7027"
             },
             {
               "kind": "mob",
@@ -6066,12 +6363,15 @@
           "reward": "3 Brasões + 150 mil EXP base/classe",
           "navi": [
             "rebel_in 123/41",
+            "rebel_in 166/86",
             "ein_fild04 281/337"
           ],
           "visuals": [
             {
               "kind": "npc",
-              "name": "Ridsh"
+              "name": "Ridsh",
+              "id": 7029,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7029"
             },
             {
               "kind": "mob",
@@ -6100,12 +6400,15 @@
           "reward": "3 Brasões + 150 mil EXP base/classe",
           "navi": [
             "rebel_in 123/41",
+            "rebel_in 166/88",
             "ein_fild04 281/337"
           ],
           "visuals": [
             {
               "kind": "npc",
-              "name": "Cotnes"
+              "name": "Cotnes",
+              "id": 7030,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7030"
             },
             {
               "kind": "mob",
@@ -6994,6 +7297,477 @@
         {
           "name": "Ficha de Jana Levedev (mesmo sprite e posições)",
           "url": "https://ragnaplace.com/en/ro/latam/npc/6216"
+        },
+        {
+          "name": "Clana Nemieri — mapa LATAM",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/rebel_in/clana-nemieri"
+        },
+        {
+          "name": "Hotel e ferreiro — mapa LATAM",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/ein_in01/interior-da-cidade"
+        },
+        {
+          "name": "Einbroch — mapa LATAM",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/einbroch"
+        },
+        {
+          "name": "Einbech — mapa LATAM",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/einbech"
+        },
+        {
+          "name": "Mina de Einbech 2 — mapa LATAM",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/ein_dun02"
+        }
+      ]
+    },
+    {
+      "id": "novo-mundo",
+      "kind": "access",
+      "title": "Novo Mundo · acesso rápido",
+      "minLevel": 80,
+      "equipmentLevel": 80,
+      "requirement": "Nível 80 e 50.000 zenys (pagamento único). Você não precisa concluir Outra Dimensão se já liberou o acesso por esta rota.",
+      "campaignNote": "Rota alternativa de acesso: não é necessário concluir as duas. O desbloqueio real deve ser confirmado no jogo.",
+      "equipmentNote": "Não se aplica.",
+      "sideNote": "Não se aplica.",
+      "completeNote": "Acesso marcado como concluído. Confirme a chegada ao Acampamento da Expedição; depois prossiga ao episódio 16.1, se for seu objetivo.",
+      "equipmentRequirement": "Não se aplica.",
+      "equipmentLabel": "Não se aplica.",
+      "main": [
+        {
+          "id": "acesso",
+          "title": "Travessia para o Novo Mundo",
+          "summary": "Grupo Éden → Ruptura Dimensional → Acampamento da Expedição.",
+          "steps": [
+            {
+              "id": "agente",
+              "title": "Agente Pata de Gato",
+              "text": "No Grupo Éden, pergunte por que ele não vai e ofereça ajuda aos comerciantes. Digite a resposta solicitada e pague 50.000 zenys uma única vez.",
+              "navi": [
+                "moc_para01 44/19"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Agente Pata de Gato",
+                  "id": 4501,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/4501"
+                }
+              ]
+            },
+            {
+              "id": "gato",
+              "title": "Gato na Ruptura Dimensional",
+              "text": "Fale com o Gato e aceite atravessar.",
+              "navi": [
+                "moc_fild20 368/197"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Gato",
+                  "id": 4484,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/4484"
+                }
+              ]
+            },
+            {
+              "id": "tat",
+              "title": "Agente Tat",
+              "text": "Fale com Tat e escolha ir para outro mundo.",
+              "navi": [
+                "moc_fild22b 182/179"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Agente Tat"
+                }
+              ]
+            },
+            {
+              "id": "acampamento",
+              "title": "Confirmar chegada",
+              "text": "Chegue ao Acampamento da Expedição (mid_camp). Após desbloquear, o agente do Éden permite o retorno direto sem nova taxa.",
+              "navi": [
+                "mid_camp"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Agente Pata de Gato",
+                  "id": 4501,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/4501"
+                }
+              ]
+            }
+          ],
+          "unlock": "Novo Mundo; requisito de visita do Banquete Real no nível 100."
+        }
+      ],
+      "side": [],
+      "daily": [],
+      "equipment": [],
+      "sources": [
+        {
+          "name": "Para o Novo Mundo — guia LATAM",
+          "url": "https://ragnaplace.com/en/ro/wiki/browiki/Para_o_Novo_Mundo"
+        },
+        {
+          "name": "Grupo Éden — mapa LATAM",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/moc_para01/grupo-do-eden"
+        },
+        {
+          "name": "Ruptura — mapa LATAM",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/moc_fild20"
+        }
+      ]
+    },
+    {
+      "id": "outra-dimensao",
+      "kind": "access",
+      "title": "Outra Dimensão · acesso clássico",
+      "minLevel": 70,
+      "equipmentLevel": 70,
+      "requirement": "Nível 70; 300 Jellopys, 1 Esmeralda e 1 Rubi. Alternativa ao acesso rápido de nível 80.",
+      "campaignNote": "Rota alternativa de acesso: não é necessário concluir as duas. O desbloqueio real deve ser confirmado no jogo.",
+      "equipmentNote": "Não se aplica.",
+      "sideNote": "Não se aplica.",
+      "completeNote": "Acesso marcado como concluído. Confirme a chegada ao Acampamento da Expedição; depois prossiga ao episódio 16.1, se for seu objetivo.",
+      "equipmentRequirement": "Não se aplica.",
+      "equipmentLabel": "Não se aplica.",
+      "main": [
+        {
+          "id": "recrutamento",
+          "title": "Recrutamento",
+          "summary": "Separe os materiais antes de sair.",
+          "steps": [
+            {
+              "id": "recrutador",
+              "title": "Recrutador em Prontera",
+              "text": "Fale com o Recrutador no castelo.",
+              "navi": [
+                "prt_cas 207/166"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Recrutador"
+                }
+              ]
+            },
+            {
+              "id": "aldebaran",
+              "title": "Membro em Aldebaran",
+              "text": "Entregue 300 Jellopys.",
+              "navi": [
+                "aldebaran 127/138"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Membro de Promoções (Aldebaran)"
+                },
+                {
+                  "kind": "item",
+                  "name": "Jellopy",
+                  "id": 909,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/909"
+                }
+              ]
+            },
+            {
+              "id": "geffen",
+              "title": "Membro em Geffen",
+              "text": "Entregue uma Esmeralda e um Rubi. Se necessário, procure um vendedor de joias antes.",
+              "navi": [
+                "geffen 90/67",
+                "moc_ruins 110/105",
+                "lhz_in02 105/21"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Membro de Promoções (Geffen)"
+                },
+                {
+                  "kind": "item",
+                  "name": "Esmeralda",
+                  "id": 721,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/721"
+                },
+                {
+                  "kind": "item",
+                  "name": "Rubi",
+                  "id": 723,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/723"
+                }
+              ]
+            },
+            {
+              "id": "izlude",
+              "title": "Membro em Izlude",
+              "text": "Fale com o membro de promoções. Use a posição LATAM, que difere de guias antigos.",
+              "navi": [
+                "izlude 98/136"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Membro de Promoções (Izlude)"
+                }
+              ]
+            },
+            {
+              "id": "retorno",
+              "title": "Voltar ao Recrutador",
+              "text": "Retorne ao castelo de Prontera.",
+              "navi": [
+                "prt_cas 207/166"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Recrutador"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alianca",
+          "title": "Aliança",
+          "summary": "Reúna as autorizações das três nações.",
+          "steps": [
+            {
+              "id": "guarda",
+              "title": "Guarda em Lighthalzen",
+              "text": "Entre na sede e fale com os guardas.",
+              "navi": [
+                "lhz_in01 124/234"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Guarda da sede"
+                }
+              ]
+            },
+            {
+              "id": "sikaiz",
+              "title": "Sikaiz",
+              "text": "Fale com Sikaiz, escute e aceite colaborar para a Aliança.",
+              "navi": [
+                "lhz_in01 132/259"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Sikaiz",
+                  "id": 3592,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3592"
+                }
+              ]
+            },
+            {
+              "id": "prontera",
+              "title": "Coordenador de Prontera",
+              "text": "Fale com o coordenador no castelo.",
+              "navi": [
+                "prt_cas 19/98"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Coordenador (Prontera)"
+                }
+              ]
+            },
+            {
+              "id": "retorno-prt",
+              "title": "Relatar a Sikaiz",
+              "text": "Volte à sede.",
+              "navi": [
+                "lhz_in01 132/259"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Sikaiz",
+                  "id": 3592,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3592"
+                }
+              ]
+            },
+            {
+              "id": "rachel",
+              "title": "Coordenador em Rachel",
+              "text": "Fale com o coordenador no templo.",
+              "navi": [
+                "ra_temple 119/113"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Coordenador (Rachel)",
+                  "id": 6830,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6830"
+                }
+              ]
+            },
+            {
+              "id": "nome",
+              "title": "Confirmar seu nome",
+              "text": "Volte a Sikaiz e informe exatamente o nome do personagem quando solicitado.",
+              "navi": [
+                "lhz_in01 132/259"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Sikaiz",
+                  "id": 3592,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3592"
+                }
+              ]
+            },
+            {
+              "id": "oficiais",
+              "title": "Oficiais da sede",
+              "text": "Fale com os oficiais.",
+              "navi": [
+                "lhz_in01 32/22"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Oficiais"
+                }
+              ]
+            },
+            {
+              "id": "munkenro",
+              "title": "Encontrar Munkenro",
+              "text": "Tente passar pela porta dos guardas; siga o corredor e encontre Munkenro.",
+              "navi": [
+                "lhz_in01 124/234",
+                "lhz_in01 148/259",
+                "lhz_in01 136/260"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Munkenro (sede)",
+                  "id": 3591,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3591"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "travessia",
+          "title": "Prova e travessia",
+          "summary": "Siga o contador da missão dentro do jogo.",
+          "steps": [
+            {
+              "id": "portao",
+              "title": "Entrar na Ruptura",
+              "text": "Fale com o guarda da sede para ser teleportado à Ruptura.",
+              "navi": [
+                "lhz_in01 130/231"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Guarda de transporte"
+                }
+              ]
+            },
+            {
+              "id": "fenda",
+              "title": "Guarda da Fenda",
+              "text": "Fale com o guarda para atravessar.",
+              "navi": [
+                "moc_fild20 349/179"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Guarda da Fenda",
+                  "id": 4482,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/4482"
+                }
+              ]
+            },
+            {
+              "id": "prova",
+              "title": "Munkenro — prova de caça",
+              "text": "Aceite a prova de 15 minutos. O guia LATAM menciona 30–50 soldados no roteiro e 50 no resumo; siga a meta no contador do jogo. Se já houver uma prova ativa, espere a próxima.",
+              "navi": [
+                "moc_fild22b 230/197"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Munkenro (Ruptura)",
+                  "id": 4495,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/4495"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Soldado (prova)"
+                }
+              ]
+            },
+            {
+              "id": "relatorio",
+              "title": "Relatar a Munkenro",
+              "text": "Depois de cumprir o contador, retorne a Munkenro.",
+              "navi": [
+                "moc_fild22b 230/197"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Munkenro (Ruptura)",
+                  "id": 4495,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/4495"
+                }
+              ]
+            },
+            {
+              "id": "acampamento",
+              "title": "Confirmar chegada",
+              "text": "Confirme que chegou ao Acampamento da Expedição.",
+              "navi": [
+                "mid_camp"
+              ]
+            }
+          ],
+          "rewards": "Referência comunitária: 132.000 EXP base e 42.000 classe.",
+          "unlock": "Novo Mundo."
+        }
+      ],
+      "side": [],
+      "daily": [],
+      "equipment": [],
+      "sources": [
+        {
+          "name": "Outra Dimensão — guia LATAM",
+          "url": "https://ragnaplace.com/en/ro/wiki/browiki/Outra_Dimens%C3%A3o"
+        },
+        {
+          "name": "Sede da Corporação — mapa LATAM",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/lhz_in01"
+        },
+        {
+          "name": "Ruptura — mapa LATAM",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/moc_fild20"
+        },
+        {
+          "name": "Templo de Rachel — mapa LATAM",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/ra_temple"
         }
       ]
     }

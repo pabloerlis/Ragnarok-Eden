@@ -109,6 +109,19 @@ async function test(browser,width,mobile){
     await ilustre.locator('summary').click();
     assert.match(await ilustre.textContent(),/10 Brasões de Honra por peça/);
     await noOverflow();await p.screenshot({path:path.join(out,'episode-162-equipment-'+width+'.png')});
+    // Alternative access paths have separate checklists and no empty tabs.
+    await p.locator('#episode-select').selectOption('novo-mundo');
+    assert.match(await p.locator('.episode-progress-heading').nth(1).textContent(),/Roteiro de acesso.*0 de 4/);
+    assert.equal(await p.locator('.episode-tabs').count(),0);
+    await p.locator('[data-value="/navi moc_para01 44/19"]').click();
+    assert.equal(await p.evaluate(()=>window.__copied),'/navi moc_para01 44/19');
+    await p.locator('#ep-novo-mundo--acesso--agente').check();
+    await p.locator('#episode-select').selectOption('outra-dimensao');
+    assert.match(await p.locator('.episode-progress-heading').nth(1).textContent(),/0 de 18/);
+    await p.locator('#ep-outra-dimensao--recrutamento--recrutador').check();
+    await p.locator('#episode-select').selectOption('novo-mundo');
+    assert.ok(await p.locator('#ep-novo-mundo--acesso--agente').isChecked());
+    await noOverflow();await p.screenshot({path:path.join(out,'episode-new-world-'+width+'.png')});
     // Import only raster test fixtures, preserving character and episode progress.
     const beforeVisuals=await saved();
     const png=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=6;c.height=6;const g=c.getContext('2d');g.fillStyle='#e9a83b';g.fillRect(1,1,4,4);return c.toDataURL('image/png').split(',')[1];});

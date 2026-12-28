@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.23.0",
+  "version": "1.24.0",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-28",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -18291,6 +18291,216 @@
       "name": "Lixeira Suspeita",
       "id": 7226,
       "url": "https://ragnaplace.com/pt/ro/latam/npc/7226"
+    },
+    "rebel_in 21/45": {
+      "name": "Nalandro (Clana Nemieri)",
+      "id": 7043,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7043"
+    },
+    "rebel_in 122/71": {
+      "name": "Rupert, Líder dos Insurgentes",
+      "id": 7025,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7025"
+    },
+    "rebel_in 210/89": {
+      "name": "Est Loveloy",
+      "id": 7026,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7026"
+    },
+    "rebel_in 65/46": {
+      "name": "Combatente",
+      "id": 7075,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7075"
+    },
+    "rebel_in 108/27": {
+      "name": "Milo River",
+      "id": 7021,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7021"
+    },
+    "rebel_in 19/48": {
+      "name": "Mason Bender",
+      "id": 7023,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7023"
+    },
+    "rebel_in 91/67": {
+      "name": "Ericsson Adler",
+      "id": 7017,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7017"
+    },
+    "rebel_in 90/51": {
+      "name": "Rachel Smith",
+      "id": 7022,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7022"
+    },
+    "rebel_in 108/36": {
+      "name": "Chefe",
+      "id": 7061,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7061"
+    },
+    "rebel_in 177/30": {
+      "name": "Sorita Doritas",
+      "id": 7013,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7013"
+    },
+    "rebel_in 90/60": {
+      "name": "Magenta",
+      "id": 7060,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7060"
+    },
+    "rebel_in 166/86": {
+      "name": "Ridsh",
+      "id": 7029,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7029"
+    },
+    "rebel_in 166/88": {
+      "name": "Cotnes",
+      "id": 7030,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7030"
+    },
+    "ein_in01 269/285": {
+      "name": "Nihil (hotel de Einbroch)",
+      "id": 1613,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1613"
+    },
+    "ein_in01 38/21": {
+      "name": "Ferreiro Jack",
+      "id": 1612,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1612"
+    },
+    "einbroch 239/269": {
+      "name": "Pessoa Incomum",
+      "id": 1732,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1732"
+    },
+    "einbroch 167/160": {
+      "name": "Menina Florista",
+      "id": 1729,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1729"
+    },
+    "einbroch 162/153": {
+      "name": "Grande Árvore",
+      "id": 1731,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1731"
+    },
+    "einbech 170/143": {
+      "name": "Idosa Sonolenta",
+      "id": 1665,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1665"
+    },
+    "einbech 71/168": {
+      "name": "Homem Cansado",
+      "id": 1663,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1663"
+    },
+    "prt_cas_q 18/37": {
+      "name": "Skia Nerius",
+      "id": 6147,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6147"
+    },
+    "einbroch 270/268": {
+      "name": "Nalandro (Einbroch)",
+      "id": 1734,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1734"
+    },
+    "einbech 46/208": {
+      "name": "Nalandro (Einbech 1)",
+      "id": 1666,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1666"
+    },
+    "einbech 76/131": {
+      "name": "Nalandro (Einbech 2)",
+      "id": 1667,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1667"
+    },
+    "einbech 217/82": {
+      "name": "Nalandro (Einbech 3)",
+      "id": 1670,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1670"
+    },
+    "rebel_in 164/88": {
+      "name": "Dien (veteranas)",
+      "id": 7027,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7027"
+    },
+    "rebel_in 121/43": {
+      "name": "Guarda Larcis (entrada)",
+      "id": 7031,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7031"
+    },
+    "rebel_in 162/87": {
+      "name": "Guarda Larcis (veteranas)",
+      "id": 7032,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7032"
+    },
+    "rebel_in 119/68": {
+      "name": "Guarda Larcis (líderes)",
+      "id": 7034,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7034"
+    },
+    "rebel_in 121/69": {
+      "name": "Dien (líderes)",
+      "id": 7028,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7028"
+    },
+    "prt_lib 76/80": {
+      "name": "Bibliotecário Lindt",
+      "id": 6401,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6401"
+    },
+    "prontera 68/68": {
+      "name": "Entregador de Móveis",
+      "id": 5886,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5886"
+    },
+    "yuno_fild01 242/175": {
+      "name": "Helmut Lugenburg",
+      "id": 8368,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/8368"
+    },
+    "sp_cor 163/56": {
+      "name": "Est (Distrito COR)",
+      "id": 7263,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7263"
+    },
+    "sp_cor 160/55": {
+      "name": "Oficial de Operações",
+      "id": 7264,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7264"
+    },
+    "moc_para01 44/19": {
+      "name": "Agente Pata de Gato",
+      "id": 4501,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4501"
+    },
+    "moc_fild20 368/197": {
+      "name": "Gato",
+      "id": 4484,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4484"
+    },
+    "lhz_in01 132/259": {
+      "name": "Sikaiz",
+      "id": 3592,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3592"
+    },
+    "ra_temple 119/113": {
+      "name": "Coordenador (Rachel)",
+      "id": 6830,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6830"
+    },
+    "lhz_in01 136/260": {
+      "name": "Munkenro (sede)",
+      "id": 3591,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3591"
+    },
+    "moc_fild20 349/179": {
+      "name": "Guarda da Fenda",
+      "id": 4482,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4482"
+    },
+    "moc_fild22b 230/197": {
+      "name": "Munkenro (Ruptura)",
+      "id": 4495,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4495"
     }
   },
   "boardReferences": {
