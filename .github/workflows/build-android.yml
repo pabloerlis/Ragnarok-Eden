@@ -43,19 +43,31 @@ jobs:
           node scripts/test-web.js
       - name: Compilar
         run: gradle -p android --no-daemon assembleDebug
+      - name: Verificar que miniaturas não estão no APK
+        run: |
+          python3 - <<'PY_CHECK'
+          import zipfile
+          apk='android/app/build/outputs/apk/debug/app-debug.apk'
+          with zipfile.ZipFile(apk) as z:
+              names=set(z.namelist())
+              assert 'assets/manifest.json' in names
+              assert 'assets/git-visuals.json' in names
+              assert not any(p.startswith(('assets/assets/mobs/','assets/assets/npcs/','assets/assets/boards/','assets/assets/episode-visuals/')) for p in names)
+          print('APK contém índice, sem miniaturas deferidas.')
+          PY_CHECK
       - name: Preparar instalador
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Ragnarok-Eden-Lab-3.0.0.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Ragnarok-Eden-Lab-4.0.0.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Ragnarok-Eden-Lab-3.0.0
-          path: Ragnarok-Eden-Lab-3.0.0.apk
-      - name: Publicar instalador-base 3
+          name: Ragnarok-Eden-Lab-4.0.0
+          path: Ragnarok-Eden-Lab-4.0.0.apk
+      - name: Publicar instalador-base 4
         if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v3.0.0-lab >/dev/null 2>&1; then
+          if gh release view v4.0.0-lab >/dev/null 2>&1; then
             echo "Versão-base já publicada. O APK instalado atualiza conteúdo pelo GitHub."
           else
-            gh release create v3.0.0-lab Ragnarok-Eden-Lab-3.0.0.apk --target "${GITHUB_SHA}" --title "Ragnarok Eden Lab 3.0.0" --notes "Instalador-base WebView com chave visual TXT local. Atualizações futuras do conteúdo continuam pelo botão Atualizar. Exporte o backup antes de trocar de APK; a assinatura pode ser diferente."
+            gh release create v4.0.0-lab Ragnarok-Eden-Lab-4.0.0.apk --target "${GITHUB_SHA}" --title "Ragnarok Eden Lab 4.0.0" --notes "Instalador-base WebView com cache Git de imagens sob demanda e chave TXT local. Atualizações futuras do conteúdo continuam pelo botão Atualizar. Exporte o backup antes de trocar de APK; a assinatura pode ser diferente."
           fi

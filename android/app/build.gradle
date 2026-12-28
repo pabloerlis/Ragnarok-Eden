@@ -1,4 +1,12 @@
 plugins { id 'com.android.application' }
+
+def stagedWeb = file("$buildDir/generated/labWeb")
+def stageWeb = tasks.register('stageLabWeb', Sync) {
+    from rootProject.file('../web')
+    into stagedWeb
+    exclude 'assets/mobs/**', 'assets/npcs/**', 'assets/boards/**', 'assets/episode-visuals/**'
+}
+
 android {
     namespace 'com.pabloerlis.ragnarokeden'
     compileSdk 35
@@ -6,12 +14,14 @@ android {
         applicationId 'com.pabloerlis.ragnarokeden'
         minSdk 23
         targetSdk 34
-        versionCode 3
-        versionName '3.0.0-lab'
+        versionCode 4
+        versionName '4.0.0-lab'
     }
-    sourceSets { main { assets.srcDirs = [rootProject.file('../web')] } }
+    sourceSets { main { assets.srcDirs = [stagedWeb] } }
     compileOptions {
         sourceCompatibility JavaVersion.VERSION_17
         targetCompatibility JavaVersion.VERSION_17
     }
 }
+
+tasks.named('preBuild').configure { dependsOn stageWeb }

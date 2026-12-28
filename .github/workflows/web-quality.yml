@@ -47,8 +47,10 @@ jobs:
           node scripts/test-web.js
           node scripts/test-visual-encrypted.js
           node scripts/test-application-key.js
+          node scripts/test-git-visuals.js
           python3 scripts/test-visual-crypto.py
           python3 scripts/test-visual-pipeline.py
+          python3 scripts/test-git-visual-index.py
           python3 scripts/visual-pipeline.py plan --out test-results/visual-queue.json
           node scripts/test-mission-flow.js
           node scripts/test-route-engine.js
