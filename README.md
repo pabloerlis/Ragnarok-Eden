@@ -212,3 +212,8 @@ A manutenção de miniaturas agora usa `python3 scripts/visual-pipeline.py plan 
 ### APK-base 4 — imagens individuais no Git sob demanda (1.26.2)
 
 PNG de uma entidade aparece diretamente ao abrir a missão, sem transferir todos os arquivos durante a atualização do catálogo. A camada nativa solicita o arquivo listado no GitHub, valida SHA-256 e conserva os bytes localmente para uso offline. Em **Configurações → Imagens → Baixar todas as imagens do Git**, faça o pré-download de todos os PNGs cadastrados, com andamento e falhas reais. As 159 miniaturas históricas continuam no Git; arquivos novos ficam em `visuals/`, identificados por tipo/ID, e o catálogo somente recebe o índice. O APK-base 4 não inclui miniaturas diferidas; o APK anterior segue compatível com o manifesto. Após o novo APK-base, não recompilar por adição de imagem: publicar bytes e índice juntos no Git. Nenhuma imagem é enviada do dispositivo.
+
+
+### Recuperação de imagens — 1.26.3
+
+O APK-base 4 apresentou falhas sistemáticas ao solicitar as miniaturas diferidas em um dispositivo real. Na versão 1.26.3, **Atualizar** instala os 159 PNGs existentes (aprox. 1 MB) pelo sincronizador normal, com tamanho e SHA-256 verificados. Não é preciso trocar o APK. Em Ajustes → Imagens → Verificar imagens baixadas, o app confere as respostas PNG locais e informa o resultado. A arquitetura por ID permanece para novas imagens, mas o modo diferido dos PNGs históricos só deve voltar após validação real da entrega nativa.

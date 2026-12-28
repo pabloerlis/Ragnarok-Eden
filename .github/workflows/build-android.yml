@@ -43,17 +43,25 @@ jobs:
           node scripts/test-web.js
       - name: Compilar
         run: gradle -p android --no-daemon assembleDebug
-      - name: Verificar que miniaturas não estão no APK
+      - name: Verificar consistência entre manifesto e conteúdo do APK
         run: |
           python3 - <<'PY_CHECK'
-          import zipfile
+          import hashlib, json, zipfile
           apk='android/app/build/outputs/apk/debug/app-debug.apk'
           with zipfile.ZipFile(apk) as z:
               names=set(z.namelist())
               assert 'assets/manifest.json' in names
               assert 'assets/git-visuals.json' in names
-              assert not any(p.startswith(('assets/assets/mobs/','assets/assets/npcs/','assets/assets/boards/','assets/assets/episode-visuals/')) for p in names)
-          print('APK contém índice, sem miniaturas deferidas.')
+              manifest=json.loads(z.read('assets/manifest.json'))
+              for entry in manifest['files']:
+                  path='assets/'+entry['path']
+                  if entry.get('deferred'):
+                      assert path not in names, path
+                  else:
+                      assert path in names, path
+                      content=z.read(path)
+                      assert len(content)==entry['size'] and hashlib.sha256(content).hexdigest()==entry['sha256'], path
+          print('APK consistente: todo arquivo normal está presente; os diferidos estão ausentes.')
           PY_CHECK
       - name: Preparar instalador
         run: cp android/app/build/outputs/apk/debug/app-debug.apk Ragnarok-Eden-Lab-4.0.0.apk

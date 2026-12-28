@@ -1021,12 +1021,14 @@ function gitVisualSettings(){
   const api=window.EdenGitVisuals;
   if(!api?.supported())return '<p><small>Imagens sob demanda do Git requerem APK-base 4.</small></p>';
   const s=api.stats();
-  return '<p><strong>Imagens do GitHub</strong> · '+s.available+' arquivos cadastrados. Carregam ao abrir a missão e ficam no aparelho.</p>'+
-    '<button class="primary" data-action="git-visual-download" '+(s.running||!s.available?'disabled':'')+'>Baixar todas as imagens do Git</button><p id="git-visual-progress" role="status">'+esc(gitVisualProgress(s))+'</p>';
+  return '<p><strong>Imagens do GitHub</strong> · '+s.available+' arquivos cadastrados.</p>'+
+    (s.installed?'<p>'+s.installed+' PNGs incluídos na atualização normal do catálogo. Não é necessário baixá-los novamente.</p>':'')+
+    (s.onDemand?'<p>'+s.onDemand+' imagens sob demanda.</p>':'')+
+    '<button class="primary" data-action="git-visual-download" '+(s.running||!s.available?'disabled':'')+'>'+((s.onDemand??s.available)>0?'Baixar todas as imagens do Git':'Verificar imagens baixadas')+'</button><p id="git-visual-progress" role="status">'+esc(gitVisualProgress(s))+'</p>';
 }
 function gitVisualProgress(s){
-  return s.running?'Baixando: '+(s.done+s.failed)+'/'+s.total+' · '+s.failed+' falhas':
-    s.total?'Concluído: '+s.done+'/'+s.total+' · '+s.failed+' indisponíveis · '+s.saved+' salvas':s.saved+' imagens no cache local.';
+  return s.running?(s.onDemand?'Baixando/verificando: ':'Verificando: ')+(s.done+s.failed)+'/'+s.total+' · '+s.failed+' falhas':
+    s.total?'Concluído: '+s.done+'/'+s.total+' · '+s.failed+' indisponíveis · '+s.saved+' verificadas':s.saved?s.saved+' imagens verificadas no aparelho.':s.installed?'Toque em Verificar para confirmar a leitura dos PNGs.':'Nenhuma imagem confirmada no aparelho.';
 }
 function paintGitVisualProgress(s){
   const el=$('#git-visual-progress');if(el)el.textContent=gitVisualProgress(s);
