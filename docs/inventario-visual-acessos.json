@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.24.0",
+  "episode": "acessos",
+  "baseline": "inventario-visual-lote-02.json",
+  "note": "Inventário parcial de entidades estruturadas. Lote 01 existente não implica instalação. Não contém gráficos; referências não são miniaturas. Pontos de navegação no catálogo.",
+  "counts": {
+    "ficha-sem-imagem": 10,
+    "identidade-pendente": 10
+  },
+  "entities": [
+    {
+      "kind": "item",
+      "name": "Esmeralda",
+      "id": 721,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/721",
+      "contexts": [
+        "outra-dimensao/recrutamento/geffen"
+      ],
+      "key": "item:721",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Rubi",
+      "id": 723,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/723",
+      "contexts": [
+        "outra-dimensao/recrutamento/geffen"
+      ],
+      "key": "item:723",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Jellopy",
+      "id": 909,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/909",
+      "contexts": [
+        "outra-dimensao/recrutamento/aldebaran"
+      ],
+      "key": "item:909",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "mob",
+      "name": "Soldado (prova)",
+      "contexts": [
+        "outra-dimensao/travessia/prova"
+      ],
+      "key": "mob:Soldado (prova)",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Munkenro (sede)",
+      "id": 3591,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3591",
+      "contexts": [
+        "outra-dimensao/alianca/munkenro"
+      ],
+      "key": "npc:3591",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Sikaiz",
+      "id": 3592,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3592",
+      "contexts": [
+        "outra-dimensao/alianca/sikaiz",
+        "outra-dimensao/alianca/retorno-prt",
+        "outra-dimensao/alianca/nome"
+      ],
+      "key": "npc:3592",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Guarda da Fenda",
+      "id": 4482,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4482",
+      "contexts": [
+        "outra-dimensao/travessia/fenda"
+      ],
+      "key": "npc:4482",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Gato",
+      "id": 4484,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4484",
+      "contexts": [
+        "novo-mundo/acesso/gato"
+      ],
+      "key": "npc:4484",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Munkenro (Ruptura)",
+      "id": 4495,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4495",
+      "contexts": [
+        "outra-dimensao/travessia/prova",
+        "outra-dimensao/travessia/relatorio"
+      ],
+      "key": "npc:4495",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Agente Pata de Gato",
+      "id": 4501,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4501",
+      "contexts": [
+        "novo-mundo/acesso/agente",
+        "novo-mundo/acesso/acampamento"
+      ],
+      "key": "npc:4501",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Coordenador (Rachel)",
+      "id": 6830,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6830",
+      "contexts": [
+        "outra-dimensao/alianca/rachel"
+      ],
+      "key": "npc:6830",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Agente Tat",
+      "contexts": [
+        "novo-mundo/acesso/tat"
+      ],
+      "key": "npc:Agente Tat",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Coordenador (Prontera)",
+      "contexts": [
+        "outra-dimensao/alianca/prontera"
+      ],
+      "key": "npc:Coordenador (Prontera)",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Guarda da sede",
+      "contexts": [
+        "outra-dimensao/alianca/guarda"
+      ],
+      "key": "npc:Guarda da sede",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Guarda de transporte",
+      "contexts": [
+        "outra-dimensao/travessia/portao"
+      ],
+      "key": "npc:Guarda de transporte",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Membro de Promoções (Aldebaran)",
+      "contexts": [
+        "outra-dimensao/recrutamento/aldebaran"
+      ],
+      "key": "npc:Membro de Promoções (Aldebaran)",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Membro de Promoções (Geffen)",
+      "contexts": [
+        "outra-dimensao/recrutamento/geffen"
+      ],
+      "key": "npc:Membro de Promoções (Geffen)",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Membro de Promoções (Izlude)",
+      "contexts": [
+        "outra-dimensao/recrutamento/izlude"
+      ],
+      "key": "npc:Membro de Promoções (Izlude)",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Oficiais",
+      "contexts": [
+        "outra-dimensao/alianca/oficiais"
+      ],
+      "key": "npc:Oficiais",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Recrutador",
+      "contexts": [
+        "outra-dimensao/recrutamento/recrutador",
+        "outra-dimensao/recrutamento/retorno"
+      ],
+      "key": "npc:Recrutador",
+      "status": "identidade-pendente"
+    }
+  ]
+}

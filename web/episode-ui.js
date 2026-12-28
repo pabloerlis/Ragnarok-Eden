@@ -8,6 +8,7 @@ const episodeKey=(ep,phase,step)=>'ep-'+ep.id+'--'+phase.id+'--'+step.id;
 const episodeDailyKey=(ep,d)=>episodeKey(ep,{id:'daily'},d);
 const episodeChecks=()=>new Set(profile().episodeChecks||[]);
 const episodeNavi=coords=>(coords||[]).map(c=>'<button type="button" class="secondary episode-navi" data-action="copy" data-value="'+esc('/navi '+c)+'" aria-label="'+esc('Copiar /navi '+c)+'"><code>'+esc('/navi '+c)+'</code> ⧉</button>'+npcReferenceLink(c)).join('');
+const episodeTabs=ep=>[['main',ep.kind==='access'?'Passos':'História'],...((ep.side.length||ep.daily.length)?[['daily','Extras e diárias']]:[]),...(ep.equipment.length?[['equipment','Equipamentos']]:[])];
 const episodeEntryLevel=(ep,entry)=>entry.minLevel??ep.minLevel;
 const episodeLevelLabel=(ep,entry)=>entry.minLevel===undefined?'':' · Nv. '+episodeEntryLevel(ep,entry)+(profile().level<episodeEntryLevel(ep,entry)?' · Nível insuficiente':'');
 const episodeValidCoord=c=>typeof c==='string'&&/^[a-z0-9_]+(?: \d{1,3}\/\d{1,3})?$/.test(c);
@@ -74,8 +75,8 @@ function episodePhase(ep,phase,checks,open,mode){
 function episodeStory(ep,checks){
   const n=episodeProgress(ep,ep.main,checks),next=episodeNext(ep,ep.main,checks);
   const open=episodePhaseId||(next?.id||ep.main.at(-1).id);
-  return '<section class="episode-overview"><div class="episode-progress-heading"><strong>Campanha principal</strong><span>'+n.done+' de '+n.total+' passos</span></div><progress max="'+n.total+'" value="'+n.done+'" aria-label="Progresso da campanha"></progress><p>'+esc(n.complete?ep.completeNote:'Próxima etapa pendente: '+next.title)+'</p>'+
-    (next?'<button type="button" class="primary" data-action="episode-next">Ir à próxima etapa</button>':'<button type="button" class="primary" data-action="episode-tab" data-key="equipment">Ver equipamentos</button>')+
+  return '<section class="episode-overview"><div class="episode-progress-heading"><strong>'+ (ep.kind==='access'?'Roteiro de acesso':'Campanha principal') +'</strong><span>'+n.done+' de '+n.total+' passos</span></div><progress max="'+n.total+'" value="'+n.done+'" aria-label="Progresso da campanha"></progress><p>'+esc(n.complete?ep.completeNote:'Próxima etapa pendente: '+next.title)+'</p>'+
+    (next?'<button type="button" class="primary" data-action="episode-next">Ir à próxima etapa</button>':ep.equipment.length?'<button type="button" class="primary" data-action="episode-tab" data-key="equipment">Ver equipamentos</button>':'')+
     '<small>Marque cada passo após concluí-lo no jogo. '+esc(ep.campaignNote)+'</small></section>'+
     ep.main.map(p=>episodePhase(ep,p,checks,open===p.id,'main')).join('');
 }
@@ -99,8 +100,10 @@ function episodePage(){
   const head='<div class="episode-page"><div class="heading"><div><h1>Episódios e quests</h1><p>Campanhas, instâncias e equipamentos</p></div></div>'+mobileProfile();
   if(!episodeData)return head+(episodeError?'<div class="episode-overview"><p role="alert">Não foi possível ler o catálogo de episódios.</p><button data-action="episode-retry">Tentar novamente</button></div>':'<div class="loading" role="status">Carregando episódios…</div>')+'</div>';
   const ep=episodeCurrent(),checks=episodeChecks();
-  const nav='<div class="episode-tabs">'+[['main','História'],['daily','Extras e diárias'],['equipment','Equipamentos']].map(([key,name])=>'<button type="button" data-action="episode-tab" data-key="'+key+'" aria-pressed="'+(episodeTab===key)+'">'+name+'</button>').join('')+'</div>';
-  const selected='<label class="episode-select">Episódio<select id="episode-select">'+episodeData.episodes.map(e=>'<option value="'+esc(e.id)+'" '+(e.id===ep.id?'selected':'')+'>'+esc(e.title)+'</option>').join('')+'</select></label>';
+  const tabs=episodeTabs(ep);
+  if(!tabs.some(([key])=>key===episodeTab))episodeTab='main';
+  const nav=tabs.length>1?'<div class="episode-tabs">'+tabs.map(([key,name])=>'<button type="button" data-action="episode-tab" data-key="'+key+'" aria-pressed="'+(episodeTab===key)+'">'+name+'</button>').join('')+'</div>':'';
+  const selected='<label class="episode-select">Episódio ou acesso<select id="episode-select">'+episodeData.episodes.map(e=>'<option value="'+esc(e.id)+'" '+(e.id===ep.id?'selected':'')+'>'+esc(e.title)+'</option>').join('')+'</select></label>';
   return head+selected+'<section class="episode-overview"><div class="episode-progress-heading"><strong>Requisito · Nv. '+ep.minLevel+'</strong><span>'+esc(profile().level>=ep.minLevel?'Nível atingido':'Nível insuficiente')+'</span></div><p>'+esc(ep.requirement)+'</p><small>Progresso local por personagem; não consulta o servidor nem valida pré-requisitos automaticamente.</small></section>'+nav+
     (episodeTab==='daily'?episodeDaily(ep,checks):episodeTab==='equipment'?episodeEquipment(ep,checks):episodeStory(ep,checks))+
     '<details class="episode-phase episode-sources"><summary>Fontes LATAM e referências</summary><div class="episode-phase-body">'+ep.sources.map(s=>externalLink(s.url,s.name)).join('')+'<small>Dados pesquisados em '+esc(episodeData.updated)+'. As fontes comunitárias complementam os requisitos oficiais; confirme diálogos e recompensas em jogo.</small></div></details></div>';
@@ -109,7 +112,7 @@ function episodeAction(b){
   const ep=episodeCurrent(),action=b.dataset.action;
   if(action==='episode-retry'){episodeError=false;episodeLoad();render();return;}
   if(!ep)return;
-  if(action==='episode-tab'&&['main','daily','equipment'].includes(b.dataset.key)){episodeTab=b.dataset.key;render();return;}
+  if(action==='episode-tab'&&episodeTabs(ep).some(([key])=>key===b.dataset.key)){episodeTab=b.dataset.key;render();return;}
   if(action==='episode-phase'){
     const key=b.dataset.key,side=b.dataset.mode==='side',phases=side?ep.side:ep.main;
     if(!phases.some(p=>p.id===key))return;
