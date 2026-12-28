@@ -158,7 +158,17 @@ def check_npc_ref(ref, label, kind):
     require(bool(re.fullmatch(pattern, ref["url"])), f"URL de NPC inválida: {label}")
     if "image" in ref:
         img = ref["image"]
-        require(isinstance(img, dict) and img.get("path") == f"assets/{kind}/{ref['id']}.png"
+        direct = f"assets/{kind}/{ref['id']}.png"
+        alias = img.get("sharedSpriteFromNpc") if isinstance(img, dict) else None
+        expected = direct
+        if kind == "npcs" and integer(alias, 1) and alias != ref["id"] and img.get("path") != direct:
+            donor = next((r for r in npc_refs.values() if r["id"] == alias), {})
+            donor_img = donor.get("image", {})
+            expected = f"assets/npcs/{alias}.png"
+            require(donor_img.get("path") == expected and img.get("spriteEvidence") == donor.get("url")
+                    and img.get("source") == donor_img.get("source") and img.get("permission") == donor_img.get("permission"),
+                    f"Alias de sprite sem doador/evidência correspondentes: {label}")
+        require(isinstance(img, dict) and img.get("path") == expected
                 and nonempty(img.get("source")) and nonempty(img.get("permission")),
                 f"Imagem sem identidade, origem ou autorização documentada: {label}")
         path = asset_file(img["path"])
