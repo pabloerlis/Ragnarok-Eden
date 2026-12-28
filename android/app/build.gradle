@@ -1,10 +1,14 @@
 plugins { id 'com.android.application' }
 
 def stagedWeb = file("$buildDir/generated/labWeb")
+def webRoot = rootProject.file('../web')
+def deferredVisuals = new groovy.json.JsonSlurper().parse(new File(webRoot, 'manifest.json')).files.findAll { it.deferred == true }.collect { it.path }
 def stageWeb = tasks.register('stageLabWeb', Sync) {
-    from rootProject.file('../web')
+    from webRoot
     into stagedWeb
-    exclude 'assets/mobs/**', 'assets/npcs/**', 'assets/boards/**', 'assets/episode-visuals/**'
+    // Only omit files actually deferred by this manifest. Otherwise a fresh
+    // build could report current while its local assets are missing.
+    deferredVisuals.each { exclude it }
 }
 
 android {

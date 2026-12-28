@@ -1,29 +1,50 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
 const manifest=JSON.parse(fs.readFileSync('web/manifest.json'));
-const deferred=manifest.files.filter(f=>f.deferred);
-assert.ok(deferred.length>=159);
-assert.ok(deferred.every(f=>/^assets\/(?:mobs|npcs|boards|episode-visuals)\/[a-z0-9-]+\.png$/.test(f.path)));
+const pattern=/^assets\/(?:mobs|npcs|boards|episode-visuals)\/[a-z0-9-]+\.png$/;
+const historical=manifest.files.filter(f=>pattern.test(f.path));
+assert.equal(historical.length,159);
+assert.ok(historical.every(f=>!f.deferred),'APK 4 recovery must download every historical PNG through normal sync');
 assert.ok(!manifest.files.some(f=>f.deferred&&['index.html','quests.json','app.js','git-visuals.js'].includes(f.path)));
-const sample=deferred[0].path, fixture='git-visuals/npc-123.png';
-let calls=[],saved=[];
-const responses={'manifest.json':{schema:1,files:[{path:sample,deferred:true},{path:'quests.json',deferred:false}]},'git-visuals.json':{schema:1,images:[{key:'npc-123',path:fixture}]},'git-visual-status.json':{paths:saved}};
-const window={EdenHost:{supportsGitVisuals:()=>true},fetch:async p=>{
+const code=fs.readFileSync('web/git-visuals.js','utf8');
+function setup(records,images=[],bad=new Set()){
+ const calls=[],saved=[];
+ const responses={'manifest.json':{schema:1,files:records},'git-visuals.json':{schema:1,images},'git-visual-status.json':{paths:saved}};
+ const window={EdenHost:{supportsGitVisuals:()=>true},fetch:async p=>{
   calls.push(p);
-  return p in responses?{ok:true,json:async()=>responses[p]}:
-    {ok:p===sample||p===fixture,arrayBuffer:async()=>{saved.push(p);return new Uint8Array([1]).buffer;}};
-}};
-const c=vm.createContext({window});vm.runInContext(fs.readFileSync('web/git-visuals.js','utf8'),c);
-const api=window.EdenGitVisuals;
+  if(p in responses)return {ok:true,json:async()=>responses[p]};
+  if(bad.has(p))return {ok:true,arrayBuffer:async()=>new Uint8Array([1,2,3]).buffer};
+  const f=records.find(r=>r.path===p)||images.find(r=>r.path===p);
+  if(!f)return {ok:false};
+  const bytes=fs.readFileSync('web/'+(fs.existsSync('web/'+p)?p:historical[0].path));
+  if(f.deferred||images.includes(f))saved.push(p);
+  return {ok:true,arrayBuffer:async()=>bytes};
+ }};
+ const c=vm.createContext({window});vm.runInContext(code,c);
+ return {api:window.EdenGitVisuals,calls,window};
+}
 (async()=>{
- await api.load();
- assert.deepEqual(calls,['manifest.json','git-visuals.json','git-visual-status.json']);
- assert.equal(api.get('npc',123),fixture);assert.equal(api.get('npc','../123'),'');
- assert.equal(api.stats().available,2);assert.equal(api.stats().saved,0);
- const snapshots=[];await api.downloadAll(s=>snapshots.push({...s}));
- assert.equal(api.stats().saved,2);assert.equal(api.stats().done,2);assert.equal(api.stats().failed,0);
+ const recovery=setup(historical);
+ await recovery.api.load();
+ assert.equal(recovery.api.stats().available,159);
+ assert.equal(recovery.api.stats().installed,159);
+ assert.equal(recovery.api.stats().onDemand,0);
+ assert.equal(recovery.api.stats().saved,0,'do not report unverified files as read');
+ const snapshots=[];await recovery.api.downloadAll(s=>snapshots.push({...s}));
+ assert.equal(recovery.api.stats().done,159);
+ assert.equal(recovery.api.stats().saved,159);
+ assert.equal(recovery.api.stats().failed,0);
  assert.equal(snapshots[0].running,true);assert.equal(snapshots.at(-1).running,false);
- assert.ok(!calls.includes('quests.json'));
- window.EdenHost={};assert.equal(api.get('npc',123),'');assert.equal(api.supported(),false);
- console.log('OK: manifesto sob demanda, caminhos por ID, download em lote, progresso, cache e APK antigo.');
+ const sample=historical[0],next=historical[1],fixture='git-visuals/npc-123.png';
+ const mixed=setup([sample,{...next,deferred:true},{path:'quests.json'}],[{key:'npc-123',path:fixture,size:sample.size}]);
+ await mixed.api.load();
+ assert.deepEqual(mixed.calls,['manifest.json','git-visuals.json','git-visual-status.json']);
+ assert.equal(mixed.api.get('npc',123),fixture);assert.equal(mixed.api.get('npc','../123'),'');
+ assert.equal(mixed.api.stats().installed,1);assert.equal(mixed.api.stats().onDemand,2);
+ await mixed.api.downloadAll();assert.equal(mixed.api.stats().saved,3);assert.equal(mixed.api.stats().failed,0);
+ assert.ok(!mixed.calls.includes('quests.json'));
+ const broken=setup([sample],[],new Set([sample.path]));await broken.api.downloadAll();
+ assert.equal(broken.api.stats().failed,1);assert.equal(broken.api.stats().saved,0);
+ mixed.window.EdenHost={};assert.equal(mixed.api.get('npc',123),'');assert.equal(mixed.api.supported(),false);
+ console.log('OK: recuperação dos 159 PNGs reais, modo misto futuro, PNG inválido, progresso, cache e APK antigo.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Regenerate web/manifest.json after every interface or dataset edit."""
-import hashlib, json, subprocess, sys, re
+import hashlib, json, subprocess, sys
 from pathlib import Path
 root = Path(__file__).resolve().parents[1] / "web"
 subprocess.run([sys.executable, str(Path(__file__).resolve().with_name('prepare-sprites.py'))], check=True)
@@ -12,8 +12,9 @@ for path in sorted(root.rglob("*")):
     data = path.read_bytes()
     rel = path.relative_to(root).as_posix()
     entry = {"path": rel, "size": len(data), "sha256": hashlib.sha256(data).hexdigest()}
-    if re.fullmatch(r"assets/(?:mobs|npcs|boards|episode-visuals)/[a-z0-9-]+\.png", rel):
-        entry["deferred"] = True
+    # Recovery: APK-base 4 reported failures for all deferred legacy PNGs.
+    # Keep existing assets in the verified normal Git update until native
+    # on-demand delivery is proven on Android. New indexed images remain separate.
     files.append(entry)
 catalog = json.loads((root / "quests.json").read_text(encoding="utf-8"))
 manifest = {"schema": 1, "minShell": 1, "catalogVersion": catalog["version"], "files": files}
