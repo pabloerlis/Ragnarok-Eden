@@ -90,6 +90,25 @@ async function test(browser,width,mobile){
     assert.match(await nobre.textContent(),/10 Marcas de Honra por peça/);
     assert.equal(await nobre.getByRole('link',{name:'Marca de Honra',exact:true}).getAttribute('href'),'https://ragnaplace.com/pt/ro/latam/item/6919');
     await noOverflow();await p.screenshot({path:path.join(out,'episode-161-equipment-'+width+'.png')});
+    await p.locator('#episode-select').selectOption('16-2');
+    assert.match(await p.locator('.episode-progress-heading').nth(1).textContent(),/0 de 33/);
+    await p.locator('#ep-16-2--investigacao--nihil').check();
+    await p.locator('#episode-phase-werner-historia').click();
+    assert.match(await p.locator('.episode-phase-body:visible').textContent(),/Aurora, Sonho, Eternidade, Pureza/);
+    await noOverflow();
+    await p.locator('[data-action="episode-tab"][data-key="daily"]').click();
+    const quim=p.locator('details.episode-phase').filter({hasText:'Pesquisa de Quimeras'});
+    await quim.locator('summary').click();
+    assert.equal(await quim.getByRole('link',{name:'Quimera Humana',exact:true}).getAttribute('href'),'https://ragnaplace.com/pt/ro/latam/mob/3631');
+    await quim.locator('#ep-16-2--daily--quimeras').check();
+    await p.locator('[data-action="episode-reset-daily"]').click();
+    assert.ok(!(await saved()).profiles.default.episodeChecks.includes('ep-16-2--daily--quimeras'));
+    assert.ok((await saved()).profiles.default.episodeChecks.includes('ep-16-2--investigacao--nihil'));
+    await p.locator('[data-action="episode-tab"][data-key="equipment"]').click();
+    const ilustre=p.locator('details.episode-phase').filter({hasText:'Equipamentos Ilustres'}).first();
+    await ilustre.locator('summary').click();
+    assert.match(await ilustre.textContent(),/10 Brasões de Honra por peça/);
+    await noOverflow();await p.screenshot({path:path.join(out,'episode-162-equipment-'+width+'.png')});
     // Import only raster test fixtures, preserving character and episode progress.
     const beforeVisuals=await saved();
     const png=await p.evaluate(()=>{const c=document.createElement('canvas');c.width=6;c.height=6;const g=c.getContext('2d');g.fillStyle='#e9a83b';g.fillRect(1,1,4,4);return c.toDataURL('image/png').split(',')[1];});
