@@ -179,3 +179,29 @@ O app registra a aceitação **localmente**, sem automatizar comandos no jogo. O
 O atualizador verifica integridade (SHA-256), limites, protocolo HTTPS e arquivos obrigatórios antes de ativar uma versão. Isso não é uma assinatura criptográfica independente da conta GitHub; a confiança permanece na origem do repositório. A validação de regressões antes de publicar é indispensável, pois o shell atual não faz rollback automático após a ativação de um pacote cuja lógica web apresente erros. Melhorias da camada nativa exigem um novo APK. O manifesto mantém o esquema 1 e minShell 1; o APK-base 2 acrescenta eventos de progresso sem mudar os formatos de catálogo ou backup.
 
 Não afiliado à Gravity. Ragnarok Online pertence aos respectivos titulares.
+
+### APK-base 3 — chave visual local (1.26.0)
+
+Em **Ajustes → Imagens → Chave das imagens**, gere uma chave privada TXT
+RSA-3072 ou importe um TXT PKCS#8 gerado anteriormente por esta versão.
+O arquivo privado é escolhido pelo proprietário no seletor de documentos
+do Android; guarde-o offline. O aplicativo envolve a chave localmente com
+uma chave AES-256 do Android Keystore. Nunca envie o TXT privado ao Git.
+
+Use **Copiar chave pública** para transferir exclusivamente a chave pública
+ao responsável pelo empacotamento. Para imagens com autorização de
+publicação documentada, `scripts/encrypt-visual-pack.py` cria um envelope
+RSA-OAEP-SHA256 + AES-256-GCM para aquele dispositivo. O pacote é
+`web/visual-encrypted.json`, incluído no manifesto normal; a partir do
+APK-base 3, Atualizar baixa o envelope e a chave local permite a exibição
+offline. O formato anterior de importação de imagens e o progresso
+continuam separados. O envelope inicial é vazio.
+
+O ciphertext pode ser baixado por qualquer pessoa se o Git for público,
+mas a chave privada correspondente é necessária para decifrá-lo.
+Criptografia não confere permissão para redistribuir recursos. O algoritmo
+não autentica o editor do repositório; mantenha a conta e o fluxo de
+atualização protegidos. Se as imagens já estavam publicadas em claro,
+a criptografia posterior não remove cópias nem histórico. O shell atual
+consulta o endpoint público; tornar o repositório privado exige resolver
+a autenticação da sincronização separadamente.

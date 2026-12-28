@@ -212,3 +212,35 @@ python3 scripts/audit-visual-inventory.py --pack /caminho/lote-01.json --commit 
 `web/visual-bundle.json` segue schema 1 com `images` no formato do importador, mais `permission` obrigatório por registro publicado. O manifesto sincroniza o pacote com os demais arquivos; o WebView lê somente o JSON local, valida os dados, decodifica os rasters e exibe por tipo:ID. Não depende de URLs de imagens externas. Limite de 8.000.000 bytes (compatível com o shell), no máximo 1800 IDs únicos e 350.000 caracteres base64 por imagem. A ausência ou corrupção de um pacote não apaga o progresso nem os PNGs anteriores. Dados privados em IndexedDB têm prioridade e o botão de remover imagens privadas não remove o bundle. Validar origens e direitos antes de incorporar; não incluir lotes pessoais no Git.
 
 A cópia pessoal HTML é gerada com `python scripts/build-personal-offline.py --pack ARQUIVO_PRIVADO.json --output /caminho/fora/do/repo/guia.html`. O gerador incorpora JSONs, JS, CSS e PNGs do pacote web, e o lote pessoal fornecido por parâmetro, com CSP sem requisições externas. Não publicar nem colocar o HTML no repositório. O teste de navegador utiliza imagens sintéticas, não o pacote pessoal. A cópia não compartilha automaticamente o armazenamento de personagens com o APK; usar backup JSON se for necessário transferir progresso. O botão Atualizar fica desabilitado na cópia pessoal.
+
+## Pacote visual criptografado — APK-base 3
+
+- Formato separado do bundle público: `web/visual-encrypted.json` com
+  schema 1, algoritmo `RSA-OAEP-256+A256GCM`, `wrappedKey` (RSA-3072,
+  OAEP SHA-256/MGF1 SHA-256), `nonce` (12 bytes) e `ciphertext` (AES-GCM,
+  tag de 16 bytes concatenada), todos Base64. AAD UTF-8
+  `Ragnarok-Eden:visual-pack:v1`. Envelope inicial: `empty: true`.
+- O proprietário gera e guarda o TXT privado PEM/PKCS#8 pelo seletor
+  Android, ou importa um TXT nesse formato. O Android Keystore envolve
+  a chave privada armazenada em preferências; a ponte nunca retorna essa
+  chave ao JavaScript. O arquivo TXT externo é uma cópia de recuperação,
+  não criptografada: deve permanecer sob controle do proprietário.
+- A chave PÚBLICA (PEM/SPKI) pode ser copiada e usada por quem prepara um
+  pacote. `python scripts/encrypt-visual-pack.py --pack PACK.json
+  --public-key PUBLIC.txt --output ENVELOPE.json` gera ciphertext com uma
+  chave de conteúdo aleatória por execução. Requer `cryptography`; apenas
+  registros com autorização de publicação documentada são aceitos.
+  Não incluir chave privada ou arquivos pessoais no Git e não tratar
+  criptografia como autorização para distribuir recursos.
+- Após decifrar, o bundle usa o validador raster e registro de permissão
+  existente. Não é gravado em IndexedDB. Chave incorreta, pacote adulterado
+  ou ausência da chave não prejudicam o catálogo e progresso. A prioridade
+  é importação local, bundle criptografado e, por fim, bundle público.
+- Limite do plaintext: 5.900.000 bytes; envelope até 8.000.000 bytes. O
+  manifesto continua minShell 1; APKs antigos ignoram a função criptográfica.
+  O Git público ainda permite baixar ciphertext; não promete ocultar
+  imagens já públicas, confidencialidade contra root/debugger ou
+  segurança se o próprio código confiável de atualização for comprometido.
+- Antes de distribuir o APK-base 3, verificar CI, assinatura do APK anterior,
+  testes físicos de geração/importação, decifração offline, chave errada,
+  reinício e remoção. O backup do progresso não contém chave nem imagens.

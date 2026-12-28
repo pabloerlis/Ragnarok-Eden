@@ -976,6 +976,20 @@ function updateAccessSearch(){
   $('#access-results').innerHTML=accessResults();
   const clear=$('.access-search [data-action="clear-access-search"]');if(clear)clear.hidden=!accessQuery;
 }
+function encryptedVisualSettings(stats){
+  const host=window.EdenHost;
+  if(typeof host?.createVisualKey!=='function')return '<p><small>Pacotes criptografados requerem APK-base 3.</small></p>';
+  const hasKey=host.hasVisualKey();
+  const states={empty:'Nenhum pacote cifrado publicado.',locked:'Pacote bloqueado: importe a chave privada.',ready:stats.encrypted+' imagens desbloqueadas.',error:'Pacote não pôde ser aberto.',unsupported:'Pacote indisponível.'};
+  return '<details class="disclosure-section"><summary>Chave das imagens <small>'+(hasKey?'Instalada':'Não instalada')+'</small></summary><p>'+esc(states[stats.encryptedStatus]||'Carregando pacote…')+'</p>'+
+    (stats.encryptedProblem?'<p class="error-text">'+esc(stats.encryptedProblem)+'</p>':'')+
+    '<button class="primary" data-action="visual-key-create">Gerar chave privada TXT</button>'+
+    '<button class="secondary" data-action="visual-key-import">Importar chave TXT</button>'+
+    '<button class="secondary" data-action="visual-key-public" '+(!hasKey?'disabled':'')+'>Copiar chave pública</button>'+
+    '<button class="secondary danger" data-action="visual-key-remove" '+(!hasKey?'disabled':'')+'>Remover chave do aparelho</button>'+
+    '<small>Compartilhe somente a chave pública. Guarde o TXT privado em local seguro; ele não entra no backup do progresso.</small></details>';
+}
+window.edenVisualKeyChanged=(message)=>{window.EdenVisuals?.reloadEncrypted().then(()=>{render();toast(message);});};
 function visualSettings(){
   const stats=window.EdenVisuals?.stats();
   if(!stats)return '<p>Importação de imagens indisponível.</p>';
@@ -984,7 +998,7 @@ function visualSettings(){
   const totalMonsters=Object.keys(window.EdenMobSprites||{}).length+Object.entries(db.monsterReferences||{}).filter(([name,r])=>!window.EdenMobSprites?.[name]&&window.EdenVisuals.get('mob',r.id)).length;
   return '<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+Object.keys(db.boardReferences||{}).length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+Object.keys(db.npcReferences||{}).length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+new Set([...Object.keys(window.EdenMobSprites||{}),...Object.keys(db.monsterReferences||{})]).size+'</b></span><span>Itens de episódios <b>'+stats.availableCounts.item+'</b></span></div>'+
     (stats.problem?'<p class="error-text">'+esc(stats.problem)+'</p>':'')+(stats.bundleProblem?'<p class="error-text">'+esc(stats.bundleProblem)+'</p>':'')+
-    (stats.local?'<small>'+stats.local+' imagem(ns) com procedência de arquivo local.</small>':'')+
+    (stats.local?'<small>'+stats.local+' imagem(ns) com procedência de arquivo local.</small>':'')+encryptedVisualSettings(stats)+
     '<button data-action="visual-import" class="primary" '+(!stats.ready||stats.problem?'disabled':'')+'>Importar pacote de imagens</button><button data-action="visual-clear" class="secondary danger" '+(!stats.total?'disabled':'')+'>Remover imagens importadas</button><small>As imagens importadas ficam separadas do backup dos personagens. Mantenha uma cópia dos pacotes.</small>';
 }
 // The optional browser picker prepares an ordinary schema-1 pack; the same
@@ -1370,6 +1384,10 @@ document.addEventListener('click',ev=>{
       if(!maps.length)toast('Nenhum mapa pendente.');else copy(maps.map(m=>'/navi '+m).join('\n'),maps.length+' comando(s) /navi copiados na ordem sugerida.');
       break;
     }
+    case 'visual-key-create':window.EdenHost?.createVisualKey?.();break;
+    case 'visual-key-import':window.EdenHost?.importVisualKey?.();break;
+    case 'visual-key-public':window.EdenHost?.copyVisualPublicKey?.();break;
+    case 'visual-key-remove':window.EdenHost?.removeVisualKey?.();break;
     case 'visual-import':{
       $('#visual-file').value='';$('#visual-text').value='';$('#visual-import-status').textContent='';$('#visual-import-progress').hidden=true;resetVisualLocal();$('#visual-import-dialog').showModal();break;
     }
