@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.26.8",
+  "version": "1.26.9",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-28",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -17605,17 +17605,32 @@
     "pub_cat 93/105": {
       "id": 6600,
       "name": "Tess (Philopontess)",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/6600/philopontess"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6600/philopontess",
+      "image": {
+        "path": "assets/npcs/6600.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10182_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "pub_cat 106/69": {
       "id": 6609,
       "name": "Nalandro",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/6609/nalandro"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6609/nalandro",
+      "image": {
+        "path": "assets/npcs/6609.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10179_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "einbroch 42/208": {
       "id": 1735,
       "name": "Nalandro",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/1735/nalandro"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1735/nalandro",
+      "image": {
+        "path": "assets/npcs/1735.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10179_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "lighthalzen 259/215": {
       "id": 3912,
@@ -17625,7 +17640,12 @@
     "ein_fild01 95/146": {
       "id": 1529,
       "name": "Kaya Toss",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/1529/kaya-toss"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1529/kaya-toss",
+      "image": {
+        "path": "assets/npcs/1529.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10299_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "sp_rudus 184/360": {
       "id": 7350,
@@ -17635,22 +17655,42 @@
     "sp_rudus 193/284": {
       "id": 7351,
       "name": "Lukie",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7351/lukie"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7351/lukie",
+      "image": {
+        "path": "assets/npcs/7351.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10181_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "sp_rudus 130/200": {
       "id": 7345,
       "name": "Morning",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7345/morning"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7345/morning",
+      "image": {
+        "path": "assets/npcs/7345.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10302_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "sp_rudus 304/266": {
       "id": 7352,
       "name": "Membro da Rebelião",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7352/membro-da-rebeliao"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7352/membro-da-rebeliao",
+      "image": {
+        "path": "assets/npcs/7352.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10198_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "sp_rudus 121/286": {
       "id": 7353,
       "name": "Membro da Rebelião",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7353/membro-da-rebeliao"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7353/membro-da-rebeliao",
+      "image": {
+        "path": "assets/npcs/7353.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10202_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "sp_rudus 15/280": {
       "id": 7356,
@@ -17665,37 +17705,72 @@
     "sp_cor 155/94": {
       "id": 7266,
       "name": "Yuslan",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7266/yuslan"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7266/yuslan",
+      "image": {
+        "path": "assets/npcs/7266.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10196_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "sp_cor 135/147": {
       "id": 7302,
       "name": "Ace",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7302/ace"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7302/ace",
+      "image": {
+        "path": "assets/npcs/7302.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10300_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "sp_cor 113/130": {
       "id": 7236,
       "name": "Insurgente",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7236/insurgente"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7236/insurgente",
+      "image": {
+        "path": "assets/npcs/7236.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10198_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "sp_cor 108/130": {
       "id": 7234,
       "name": "Insurgente",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7234/insurgente"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7234/insurgente",
+      "image": {
+        "path": "assets/npcs/7234.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10202_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "sp_cor 111/130": {
       "id": 7235,
       "name": "Elyumina",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7235/elyumina"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7235/elyumina",
+      "image": {
+        "path": "assets/npcs/7235.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10301_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "sp_cor 180/169": {
       "id": 7230,
       "name": "Elena Bolkova",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7230/elena-bolkova"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7230/elena-bolkova",
+      "image": {
+        "path": "assets/npcs/7230.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10192_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "sp_cor 136/146": {
       "id": 7308,
       "name": "Kaya Toss",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7308/kaya-toss"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7308/kaya-toss",
+      "image": {
+        "path": "assets/npcs/7308.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10299_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "lhz_in01 33/263": {
       "id": 3681,
@@ -17710,97 +17785,192 @@
     "ba_maison 249/161": {
       "id": 746,
       "name": "Adoren",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/746/adoren"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/746/adoren",
+      "image": {
+        "path": "assets/npcs/746.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10345_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 38/219": {
       "id": 791,
       "name": "Crux",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/791/crux"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/791/crux",
+      "image": {
+        "path": "assets/npcs/791.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10118_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 303/141": {
       "id": 788,
       "name": "Elena Bolkova",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/788/elena-bolkova"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/788/elena-bolkova",
+      "image": {
+        "path": "assets/npcs/788.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10192_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 234/51": {
       "id": 769,
       "name": "Elyumina",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/769/elyumina"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/769/elyumina",
+      "image": {
+        "path": "assets/npcs/769.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10301_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 79/278": {
       "id": 762,
       "name": "Eorfa",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/762/eorfa"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/762/eorfa",
+      "image": {
+        "path": "assets/npcs/762.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10345_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 85/111": {
       "id": 796,
       "name": "Fonte",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/796/fonte"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/796/fonte",
+      "image": {
+        "path": "assets/npcs/796.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10043_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 245/206": {
       "id": 783,
       "name": "Gaduri",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/783/gaduri"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/783/gaduri",
+      "image": {
+        "path": "assets/npcs/783.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10346_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 74/150": {
       "id": 775,
       "name": "Gerente Alpha",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/775/gerente-alpha"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/775/gerente-alpha",
+      "image": {
+        "path": "assets/npcs/775.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10344_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 238/44": {
       "id": 768,
       "name": "Harad",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/768/harad"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/768/harad",
+      "image": {
+        "path": "assets/npcs/768.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10345_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 103/92": {
       "id": 758,
       "name": "Kaya Toss",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/758/kaya-toss"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/758/kaya-toss",
+      "image": {
+        "path": "assets/npcs/758.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10299_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 116/67": {
       "id": 784,
       "name": "Lukie",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/784/lukie"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/784/lukie",
+      "image": {
+        "path": "assets/npcs/784.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10181_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 311/206": {
       "id": 773,
       "name": "Luynan",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/773/luynan"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/773/luynan",
+      "image": {
+        "path": "assets/npcs/773.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10357_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 306/206": {
       "id": 774,
       "name": "Macieza",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/774/macieza"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/774/macieza",
+      "image": {
+        "path": "assets/npcs/774.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10357_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 146/109": {
       "id": 778,
       "name": "Mazang",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/778/mazang"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/778/mazang",
+      "image": {
+        "path": "assets/npcs/778.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10357_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 169/270": {
       "id": 763,
       "name": "Nid",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/763/nid"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/763/nid",
+      "image": {
+        "path": "assets/npcs/763.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10345_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 357/291": {
       "id": 756,
       "name": "Robô de Limpeza",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/756/robo-de-limpeza"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/756/robo-de-limpeza",
+      "image": {
+        "path": "assets/npcs/756.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10359_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 239/47": {
       "id": 767,
       "name": "Seiyu",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/767/seiyu"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/767/seiyu",
+      "image": {
+        "path": "assets/npcs/767.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10353_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 318/169": {
       "id": 743,
       "name": "Skippy",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/743/skippy"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/743/skippy",
+      "image": {
+        "path": "assets/npcs/743.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10345_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 70/145": {
       "id": 792,
       "name": "Tamarin",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/792/tamarin"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/792/tamarin",
+      "image": {
+        "path": "assets/npcs/792.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10352_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 334/143": {
       "id": 780,
@@ -17810,102 +17980,202 @@
     "ba_maison 232/310": {
       "id": 749,
       "name": "VoaVoa",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/749/voavoa"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/749/voavoa",
+      "image": {
+        "path": "assets/npcs/749.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10345_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_maison 189/56": {
       "id": 738,
       "name": "Yunas",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/738/yunas"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/738/yunas",
+      "image": {
+        "path": "assets/npcs/738.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10345_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 26/266": {
       "id": 693,
       "name": "Autômata Elly",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/693/automata-elly"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/693/automata-elly",
+      "image": {
+        "path": "assets/npcs/693.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10354_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 28/255": {
       "id": 691,
       "name": "Beta Amêndoa",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/691/beta-amendoa"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/691/beta-amendoa",
+      "image": {
+        "path": "assets/npcs/691.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10345_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 87/376": {
       "id": 699,
       "name": "Chuvubo",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/699/chuvubo"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/699/chuvubo",
+      "image": {
+        "path": "assets/npcs/699.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10346_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 48/146": {
       "id": 696,
       "name": "Crux",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/696/crux"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/696/crux",
+      "image": {
+        "path": "assets/npcs/696.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10118_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 203/103": {
       "id": 664,
       "name": "Dien",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/664/dien"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/664/dien",
+      "image": {
+        "path": "assets/npcs/664.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10185_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 20/145": {
       "id": 683,
       "name": "Elena Bolkova",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/683/elena-bolkova"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/683/elena-bolkova",
+      "image": {
+        "path": "assets/npcs/683.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10192_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 15/147": {
       "id": 684,
       "name": "Elyumina",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/684/elyumina"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/684/elyumina",
+      "image": {
+        "path": "assets/npcs/684.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10301_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 87/383": {
       "id": 697,
       "name": "Epsilon",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/697/epsilon"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/697/epsilon",
+      "image": {
+        "path": "assets/npcs/697.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10359_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 384/38": {
       "id": 672,
       "name": "Esfriga",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/672/esfriga"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/672/esfriga",
+      "image": {
+        "path": "assets/npcs/672.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10355_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 51/157": {
       "id": 687,
       "name": "Est",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/687/est"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/687/est",
+      "image": {
+        "path": "assets/npcs/687.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10183_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 20/319": {
       "id": 700,
       "name": "Larcis",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/700/larcis"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/700/larcis",
+      "image": {
+        "path": "assets/npcs/700.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10062_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 87/370": {
       "id": 671,
       "name": "Liza",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/671/liza"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/671/liza",
+      "image": {
+        "path": "assets/npcs/671.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-20622_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 202/108": {
       "id": 667,
       "name": "Lukie",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/667/lukie"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/667/lukie",
+      "image": {
+        "path": "assets/npcs/667.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10181_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 206/106": {
       "id": 663,
       "name": "Philopontess",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/663/philopontess"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/663/philopontess",
+      "image": {
+        "path": "assets/npcs/663.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10182_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 32/250": {
       "id": 692,
       "name": "Sweety",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/692/sweety"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/692/sweety",
+      "image": {
+        "path": "assets/npcs/692.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10349_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 205/109": {
       "id": 669,
       "name": "Tatio",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/669/tatio"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/669/tatio",
+      "image": {
+        "path": "assets/npcs/669.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10084_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_in01 87/380": {
       "id": 698,
       "name": "Upsilon",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/698/upsilon"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/698/upsilon",
+      "image": {
+        "path": "assets/npcs/698.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10359_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "sp_cor 255/285": {
       "id": 7233,
       "name": "Lukie",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7233/lukie"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7233/lukie",
+      "image": {
+        "path": "assets/npcs/7233.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10181_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_pw02 93/93": {
       "id": 821,
@@ -17950,67 +18220,132 @@
     "ba_bath 165/43": {
       "id": 583,
       "name": "Esfriga",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/583/esfriga"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/583/esfriga",
+      "image": {
+        "path": "assets/npcs/583.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10355_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_bath 286/68": {
       "id": 591,
       "name": "Caldira",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/591/caldira"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/591/caldira",
+      "image": {
+        "path": "assets/npcs/591.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10345_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_bath 270/94": {
       "id": 596,
       "name": "Lukie",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/596/lukie"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/596/lukie",
+      "image": {
+        "path": "assets/npcs/596.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10181_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_bath 203/58": {
       "id": 597,
       "name": "Lukie",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/597/lukie"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/597/lukie",
+      "image": {
+        "path": "assets/npcs/597.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10181_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_bath 286/298": {
       "id": 609,
       "name": "Criatura Aquática",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/609/criatura-aquatica"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/609/criatura-aquatica",
+      "image": {
+        "path": "assets/npcs/609.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10360_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_bath 288/68": {
       "id": 595,
       "name": "Vahida",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/595/vahida"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/595/vahida",
+      "image": {
+        "path": "assets/npcs/595.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10356_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_2whs01 150/51": {
       "id": 573,
       "name": "Sibila",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/573/sibila"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/573/sibila",
+      "image": {
+        "path": "assets/npcs/573.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10357_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_2whs01 277/290": {
       "id": 575,
       "name": "Portão",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/575/portao"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/575/portao",
+      "image": {
+        "path": "assets/npcs/575.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10043_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_2whs01 110/217": {
       "id": 576,
       "name": "Chave de Emergência",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/576/chave-de-emergencia"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/576/chave-de-emergencia",
+      "image": {
+        "path": "assets/npcs/576.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10044_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_2whs01 14/282": {
       "id": 577,
       "name": "Chave de Emergência",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/577/chave-de-emergencia"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/577/chave-de-emergencia",
+      "image": {
+        "path": "assets/npcs/577.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10044_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "ba_2whs01 222/257": {
       "id": 578,
       "name": "Chave de Emergência",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/578/chave-de-emergencia"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/578/chave-de-emergencia",
+      "image": {
+        "path": "assets/npcs/578.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10044_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "prontera 121/72": {
       "name": "Andarilho Real",
       "id": 5883,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/5883/andarilho-real"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5883/andarilho-real",
+      "image": {
+        "path": "assets/npcs/5883.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-833_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "prt_cas 217/150": {
       "name": "Camareiro",
       "id": 5987,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/5987/camareiro"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5987/camareiro",
+      "image": {
+        "path": "assets/npcs/5987.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-967_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "prt_cas_q 26/30": {
       "name": "Camareiro Belle",
@@ -18530,7 +18865,14 @@
     "payon 173/77": {
       "id": 5647,
       "name": "Pai Nervoso",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/5647/pai-nervoso"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5647/pai-nervoso",
+      "image": {
+        "path": "assets/npcs/5647.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-88_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5647/pai-nervoso",
+        "sharedSpriteFromNpc": 4508
+      }
     },
     "payon 217/94": {
       "id": 5648,

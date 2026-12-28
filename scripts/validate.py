@@ -312,7 +312,7 @@ require({"index.html","app.js","styles.css","quests.json"}<=paths, "Arquivos pri
 require(paths=={p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_file() and p.name!="manifest.json"}, "Manifesto não cobre todos os arquivos")
 external = runpy.run_path(str(Path(__file__).with_name("prepare-git-visuals.py")))["generate"](root.parent)
 require(read_json(root/"git-visuals.json")==external,"Índice de imagens Git divergente")
-normal_visuals = sum(bool(re.fullmatch(r'assets/(?:mobs|npcs|boards|episode-visuals)/[a-z0-9-]+[.]png', f['path'])) and not f.get('deferred',False) for f in files)
+normal_visuals = sum(bool(re.fullmatch(r'assets/(?:mobs|npcs|boards|episode-visuals|items)/[a-z0-9-]+[.]png|assets/maps/[a-z0-9_]+[.]webp', f['path'])) and not f.get('deferred',False) for f in files)
 print(f"Imagens Git: {normal_visuals} instaladas via atualização; {sum(bool(f.get('deferred')) for f in files)} diferidas; {len(external['images'])} externas.")
 print(f"OK: {len(quests)} missões únicas, {len(sources)} fontes, {len(paths)} arquivos íntegros ({total:,} bytes).")
 print("Placas:", dict(Counter(q["board"] for q in quests)))

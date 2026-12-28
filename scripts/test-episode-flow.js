@@ -76,7 +76,7 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   run("profile().level=150;episodeTab='equipment'");
   assert.match(run('episodePage()'),/Armas do Pecado<\/strong><small>[^<]*Nv. 150<\/small>/);
   assert.match(run('episodePage()'),/630 ou 900[^<]*Nv. 160 · Nível insuficiente/);
-  assert.match(run('episodePage()'),/697\/epsilon/);
+  assert.match(run('episodePage()'),/assets\/npcs\/697\.png/);
   assert.match(run('episodePage()'),/3.990 ou 5.700/);
   run("const badLevel=JSON.parse(JSON.stringify(episodeData));badLevel.episodes[1].daily[0].minLevel=1");
   assert.equal(run('episodeValidate(badLevel)'),false);
@@ -88,7 +88,7 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.equal(run('episodeCurrent().minLevel'),100);
   assert.deepEqual(plain('episodeProgress(episodeCurrent())'),{done:0,total:27,complete:false});
   assert.match(run('episodePage()'),/Andarilho Real/);
-  assert.match(run('episodePage()'),/5883\/andarilho-real/);
+  assert.match(run('episodePage()'),/assets\/npcs\/5883\.png/);
   const s161='ep-16-1--convite--andarilho',prison='ep-16-1--prisao--ellond',fort='ep-16-1--daily--fortaleza',ymir='ep-16-1--daily--ymir';
   tick(s161);assert.equal(run('episodeProgress(episodeCurrent()).done'),0);
   run('profile().level=100');tick(s161);tick(prison);tick(fort);tick(ymir);
