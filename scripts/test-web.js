@@ -70,6 +70,18 @@ setImmediate(()=>{
   assert.equal(run("db.quests.length"),data.quests.length);
   run("window.EdenPackedVisuals={'assets/npcs/697.png':[12,'iVBORw0KGgoAAAAA']}");
   assert.match(run("npcReferenceLink('ba_in01 87/383')"),/data:image\/png;base64,iVBORw0KGgoAAAAA/);
+  // Each verified alias must render an existing packed PNG, not an external link.
+  vm.runInContext(fs.readFileSync('web/packed-visuals-000.js','utf8'),context);
+  const aliasReceipt=JSON.parse(fs.readFileSync('docs/visual-reuso-sprites-1.27.1.json','utf8'));
+  for(const row of aliasReceipt.aliases){
+    context.aliasCoord=row.map+' '+row.x+'/'+row.y;
+    const html=run('npcReferenceLink(aliasCoord)');
+    assert.match(html,/<img[^>]+src="data:image\/png;base64,/);
+    assert.doesNotMatch(html,/href=/);
+  }
+  run("var aliasImg=db.npcReferences['einbech 217/82'].image;var evidence=aliasImg.spriteEvidence;aliasImg.spriteEvidence='https://example.com/'");
+  assert.doesNotMatch(run("npcReferenceLink('einbech 217/82')"),/<img/);
+  run("aliasImg.spriteEvidence=evidence");
   run("delete window.EdenPackedVisuals");
 
   assert.equal(Object.keys(data.itemReferences).length,43);

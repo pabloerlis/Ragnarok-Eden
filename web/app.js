@@ -386,7 +386,13 @@ function referenceThumbnail(ref,kind) {
   const imported=privateVisualThumbnail('npc',ref.id,ref.name);
   if(imported)return imported;
   const img=ref.image;
-  if(!img||img.path!=='assets/'+kind+'/'+ref.id+'.png'||typeof img.source!=='string'||!img.source.trim()||typeof img.permission!=='string'||!img.permission.trim())return '';
+  const direct='assets/'+kind+'/'+ref.id+'.png';
+  const aliasId=img?.sharedSpriteFromNpc;
+  const donor=kind==='npcs'&&Number.isInteger(aliasId)&&aliasId>0&&aliasId!==ref.id&&img.path!==direct
+    ?Object.values(db?.npcReferences||{}).find(r=>r.id===aliasId):null;
+  const aliasOk=donor&&img.path==='assets/npcs/'+aliasId+'.png'&&donor.image?.path===img.path
+    &&img.spriteEvidence===donor.url&&img.source===donor.image.source&&img.permission===donor.image.permission;
+  if(!img||(img.path!==direct&&!aliasOk)||typeof img.source!=='string'||!img.source.trim()||typeof img.permission!=='string'||!img.permission.trim())return '';
   return '<img class="monster-thumbnail reference-thumbnail" src="'+esc(visualAssetSrc(img.path))+'" alt="'+esc(ref.name)+'" width="56" height="56" loading="lazy" decoding="async">';
 }
 function npcReferenceLink(coord) {
