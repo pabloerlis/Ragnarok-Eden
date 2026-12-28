@@ -68,6 +68,10 @@ vm.runInContext(fs.readFileSync("web/app.js","utf8"),context);
 setImmediate(()=>{
   const run=code=>vm.runInContext(code,context);
   assert.equal(run("db.quests.length"),data.quests.length);
+  run("window.EdenPackedVisuals={'assets/npcs/697.png':[12,'iVBORw0KGgoAAAAA']}");
+  assert.match(run("npcReferenceLink('ba_in01 87/383')"),/data:image\/png;base64,iVBORw0KGgoAAAAA/);
+  run("delete window.EdenPackedVisuals");
+
   assert.equal(Object.keys(data.itemReferences).length,43);
   assert.match(run("monsterThumbnail({action:'coletar',target:'Coração de Sereia'})"),/assets\/items\/950.png/);
   assert.equal(run("monsterThumbnail({action:'coletar',target:'Dobrão'})"),'');

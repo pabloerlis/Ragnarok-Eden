@@ -111,3 +111,25 @@ python3 scripts/prepare-git-visuals.py --install-pack .visual-cache/visual-bundl
 ```
 
 O script preserva os bytes, indexa o ID exato, faz staging e valida o pacote. Publicar `visuals/`, `docs/git-visual-sources.json`, `web/git-visuals.json`, versão e manifesto no mesmo commit. O aplicativo busca o PNG no GitHub quando o cartão é aberto; o botão **Baixar todas as imagens do Git** preenche o cache offline. Nenhuma imagem é enviada pelo telefone. Os 159 PNGs históricos já no Git têm marcação deferida e a nova compilação não os embute. Arquivos novos no índice externo são limitados a 1.800 PNGs de até 512 KiB, dimensões até 512×512, cache privado de 128 MiB. Imagens ainda não cadastradas não são substituídas por outras.
+
+
+## Agrupamento de arquivos estáticos (1.27.0)
+
+O APK continua limitado a 300 entradas no manifesto. Para novas imagens, mantenha
+o raster individual no Git em `visuals/packed/assets/<categoria>/<arquivo>`
+usando o mesmo caminho lógico `assets/<categoria>/<arquivo>` no catálogo.
+O gerador `scripts/pack-static-visuals.py` divide os bytes em grupos estáticos
+`web/packed-visuals-NNN.js` de até 2 MB e registra as tags no HTML. O
+`scripts/manifest.py` chama o gerador automaticamente e inclui os grupos SHA-256.
+O navegador resolve o caminho original em um data URI, sem solicitar o arquivo
+individual nem depender do transporte sob demanda do APK. PNGs e WebPs ficam
+intactos e disponíveis individualmente pelo Git. Não duplique um arquivo em
+`web/assets` e `visuals/packed/assets`.
+
+Para incluir imagem já validada, transfira o raster para o arquivo individual
+correspondente, registre a identidade/origem no catálogo como antes e execute
+`python3 scripts/manifest.py`, `python3 scripts/validate.py` e
+`python3 scripts/test-static-visuals.py`. O verificador rejeita grupos divergentes,
+caminhos inválidos, duplicações e alteração dos bytes históricos. O limite total
+de 32 MiB do APK permanece. A operação não modifica chave, conteúdo criptografado
+ou imagens privadas; não constitui prova de autorização para nova arte.

@@ -13,7 +13,7 @@ from PIL import Image
 root = Path(__file__).resolve().parents[1]
 m = runpy.run_path(str(root/"scripts/visual-pipeline.py"))
 plan, baseline = m["inventory"](root)
-assert plan["coverage"]["historicalNamedMonsters"] == len(list((root/"web/assets/mobs").glob("*.png")))
+assert plan["coverage"]["historicalNamedMonsters"] == len(list((root/"web/assets/mobs").glob("*.png"))) + len(list((root/"visuals/packed/assets/mobs").glob("*.png")))
 assert plan["coverage"]["missingUnique"] == len(plan["pending"])
 assert len({r["key"] for r in plan["pending"]}) == len(plan["pending"])
 assert all(not r["historicalLocal"] for r in plan["pending"])

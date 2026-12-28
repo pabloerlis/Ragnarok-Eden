@@ -6,12 +6,14 @@ on:
     branches: [main]
     paths:
       - 'web/**'
+      - 'visuals/packed/**'
       - 'scripts/**'
       - '.github/workflows/web-quality.yml'
   pull_request:
     branches: [main]
     paths:
       - 'web/**'
+      - 'visuals/packed/**'
       - 'scripts/**'
       - '.github/workflows/web-quality.yml'
 
@@ -42,6 +44,7 @@ jobs:
         run: python3 -m pip install 'cryptography>=45,<51' 'Pillow>=11,<14'
       - name: Validar manifesto e catálogo
         run: |
+          python3 scripts/test-static-visuals.py
           python3 scripts/validate.py
           python3 scripts/test-package.py
           node scripts/test-web.js
