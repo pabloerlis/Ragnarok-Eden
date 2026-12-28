@@ -32,7 +32,8 @@ def main():
         parser.error("Visual pack exceeds the single-file limit.")
     catalog = {f: (WEB / f).read_text(encoding="utf-8") for f in ("quests.json", "episodes.json", "booster-guides.json", "manifest.json")}
     catalog["visual-bundle.json"] = json.dumps(pack, ensure_ascii=False, separators=(",", ":"))
-    assets = {p.relative_to(WEB).as_posix(): "data:image/png;base64," + base64.b64encode(p.read_bytes()).decode("ascii") for p in sorted((WEB / "assets").rglob("*.png"))}
+    assets = {p.relative_to(WEB).as_posix(): "data:image/" + ("webp" if p.suffix == ".webp" else "png") + ";base64," + base64.b64encode(p.read_bytes()).decode("ascii")
+              for p in sorted((WEB / "assets").rglob("*")) if p.is_file() and p.suffix in (".png", ".webp")}
     markup = (WEB / "index.html").read_text(encoding="utf-8")
     css = (WEB / "styles.css").read_text(encoding="utf-8")
     if re.search(r"</style", css, re.I):
@@ -60,6 +61,6 @@ def main():
     markup = markup.replace("</body>", "\n".join(scripts) + "\n</body>")
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(markup, encoding="utf-8")
-    print(f"Personal offline HTML: {len(assets)} PNG assets + {len(pack['images'])} private records; {out.stat().st_size} bytes.")
+    print(f"Personal offline HTML: {len(assets)} raster assets + {len(pack['images'])} private records; {out.stat().st_size} bytes.")
 if __name__ == "__main__":
     main()

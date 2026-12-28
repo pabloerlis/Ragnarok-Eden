@@ -133,6 +133,14 @@ pack_helper["sync"](root.parent,check=True)
 def asset_file(path):return pack_helper["asset_file"](root.parent,path)
 def asset_paths(kind):return set(pack_helper["asset_paths"](root.parent,kind))
 require(all(asset_file(file).is_file() for file in sprites.values()), "Arquivo de miniatura ausente")
+map_index_match = re.fullmatch(r'window\.EdenMapSprites = Object\.freeze\((\{.*\})\);\s*', (root/"map-sprites.js").read_text(),re.S)
+require(map_index_match is not None,"Índice de mapas inválido")
+map_index=json.loads(map_index_match[1])
+require(map_index=={Path(rel).stem:rel for rel in asset_paths("maps")},"Índice de mapas divergente")
+for code,rel in map_index.items():
+    raw=asset_file(rel).read_bytes()
+    require(raw[:4]==b"RIFF" and raw[8:12]==b"WEBP",f"Miniatura de mapa inválida: {code}")
+
 require(len({ref["id"] for ref in monster_refs.values()}) == len(monster_refs), "ID de referência de monstro duplicado")
 
 check_png = runpy.run_path(str(Path(__file__).with_name("prepare-sprites.py")))["check_png"]

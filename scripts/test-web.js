@@ -64,6 +64,7 @@ const context = vm.createContext({
    fetch:async()=>({ok:true,json:async()=>data}),
    window:{scrollTo(){},EdenFilters:require('../web/filter-engine.js')}, console, setTimeout:()=>0,clearTimeout:()=>{},confirm:()=>true
 });
+vm.runInContext(fs.readFileSync("web/map-sprites.js","utf8"),context);
 vm.runInContext(fs.readFileSync("web/app.js","utf8"),context);
 setImmediate(()=>{
   const run=code=>vm.runInContext(code,context);
@@ -87,6 +88,7 @@ setImmediate(()=>{
   run("delete window.EdenPackedVisuals");
 
   assert.equal(Object.keys(data.itemReferences).length,43);
+  assert.match(run("compactObjectiveSummary([{action:'coletar',target:'Coração de Sereia',count:2},{action:'coletar',target:'Dobrão',count:1}])"),/assets\/items\/950.png.*2 × Coração de Sereia.*1 × Dobrão/);
   assert.match(run("monsterThumbnail({action:'coletar',target:'Coração de Sereia'})"),/assets\/items\/950.png/);
   assert.equal(run("monsterThumbnail({action:'coletar',target:'Dobrão'})"),'');
   run("window.EdenGitVisuals={get:(kind,id)=>kind==='item'&&id===25074?'fixture.png':''}");
@@ -150,6 +152,10 @@ setImmediate(()=>{
   assert.match(run("monsterThumbnail({action:'coletar',target:'Tronco Estéril'})"),/assets\/items\/1068.png/);
   assert.match(run("gitVisualThumbnail('map','pay_fild03','Payon')"),/assets\/maps\/pay_fild03.webp/);
   assert.doesNotMatch(run("gitVisualThumbnail('map','../pay_fild03','Payon')"),/assets\/maps/);
+  run("window.EdenPersonalOffline=true;window.EdenOfflineAssets={'assets/maps/pay_fild03.webp':'data:image/webp;base64,UklGRg=='}");
+  assert.match(run("gitVisualThumbnail('map','pay_fild03','Payon')"),/data:image\/webp;base64,UklGRg==/);
+  run("delete window.EdenPersonalOffline;delete window.EdenOfflineAssets");
+
   // APK-base 4: an indexed entity renders an image directly, not an external link.
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='mob'&&id===1064?'git-visuals/mob-1064.png':kind==='npc'&&id===4559?'git-visuals/npc-4559.png':'',stats:()=>({available:159,saved:0,running:false,total:0})}");
   assert.match(run("card(missingQuest,true)"),/<img[^>]+src="git-visuals\/mob-1064.png"/);
@@ -158,6 +164,13 @@ setImmediate(()=>{
   assert.doesNotMatch(run("npcReferenceLink('moc_para01 29/35')"),/href=/);
   assert.match(run("gitVisualSettings()"),/Baixar todas as imagens do Git/);
   run("delete window.EdenGitVisuals");
+  vm.runInContext(fs.readFileSync('web/monster-sprites.js','utf8'),context);
+  run("window.EdenVisuals={get:()=>'',stats:()=>({total:0,bundled:0,availableCounts:{item:0}})}");
+  const coverage=run("visualSettings()");
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>105/206','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/195'])assert.ok(coverage.includes(value),value);
+  run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===25074?'git-visuals/item-25074.png':'',stats:()=>({available:1,onDemand:1})}");
+  assert.match(run("visualSettings()"),/Itens do Éden <b>6\/43/);
+  run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");
   // An exploratory text search includes above-level missions; bulk selection remains gated.
   run("profile().level=50; state.prefs.query='magmaring'");
   assert.equal(run("filtered().length"),1);
