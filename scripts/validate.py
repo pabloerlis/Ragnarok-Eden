@@ -132,6 +132,20 @@ require(all((root/file).is_file() for file in sprites.values()), "Arquivo de min
 require(len({ref["id"] for ref in monster_refs.values()}) == len(monster_refs), "ID de referência de monstro duplicado")
 
 check_png = runpy.run_path(str(Path(__file__).with_name("prepare-sprites.py")))["check_png"]
+item_refs = data.get("itemReferences", {})
+item_targets = {o["target"] for q in quests for o in q["objectives"] if o["action"] != "caçar"}
+require(isinstance(item_refs,dict) and set(item_refs)==item_targets, "Itens sem ID ou fora dos objetivos")
+item_paths=set()
+for name,ref in item_refs.items():
+    require(isinstance(ref,dict) and integer(ref.get("id"),1) and nonempty(ref.get("identitySource")), f"Identidade de item inválida: {name}")
+    require(ref.get("url")==f"https://ragnaplace.com/pt/ro/latam/item/{ref['id']}", f"URL de item inválida: {name}")
+    if "image" in ref:
+        img=ref["image"]
+        require(isinstance(img,dict) and img.get("path")==f"assets/items/{ref['id']}.png" and nonempty(img.get("source")) and nonempty(img.get("provenance")), f"Imagem de item inválida: {name}")
+        check_png(root/img["path"])
+        item_paths.add(img["path"])
+require(item_paths=={p.relative_to(root).as_posix() for p in (root/"assets/items").glob("*.png")}, "PNG de item sem registro")
+print(f"Itens do Éden: {len(item_refs)} identificados, {len(item_paths)} PNGs locais.")
 registered_reference_images = set()
 
 def check_npc_ref(ref, label, kind):

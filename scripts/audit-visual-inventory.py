@@ -47,7 +47,13 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
     for board,v in q["boardReferences"].items():
         add("npc",v["id"],v["name"],v["url"],{"type":"board","board":board,"coord":v["coord"]},bool(v.get("image")))
     for name,v in q["monsterReferences"].items():
-        add("mob",v["id"],name,v["url"],{"type":"eden-monster","name":name})
+        add("mob",v["id"],name,v["url"],{"type":"eden-monster","name":name},name in sprite_names)
+    for quest in q["quests"]:
+        for obj in quest["objectives"]:
+            if obj["action"] == "caçar": continue
+            ref=q.get("itemReferences",{}).get(obj["target"],{})
+            if ref:
+                add("item",ref["id"],obj["target"],ref["url"],{"type":"eden-item","board":quest["board"],"quest":quest["id"]},bool(ref.get("image")))
     def visit(value, ep, path=()):
         if isinstance(value,list):
             for i,v in enumerate(value): visit(v,ep,path+(str(i),))
@@ -65,7 +71,7 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
         if any(x["type"]=="npc-point" for x in c): return PRIORITIES[0]
         if any(x.get("episode")=="17-1" for x in c): return PRIORITIES[1]
         if any(x.get("episode")=="17-2" for x in c): return PRIORITIES[2]
-        if any(x["type"]=="eden-monster" for x in c): return PRIORITIES[3]
+        if any(x["type"] in ("eden-monster","eden-item") for x in c): return PRIORITIES[3]
         if any(x.get("episode")=="16-1" for x in c): return PRIORITIES[4]
         return PRIORITIES[5]
     rows=list(all_rows.values())
@@ -79,7 +85,7 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
     for ep in episodes["episodes"]:
         subset=[r for r in rows if any(x.get("episode")==ep["id"] for x in r["contexts"])]
         ep_stats.append({"id":ep["id"],"identified":len(subset),"covered":sum(map(covered,subset)),"unresolved":sum(x["context"].get("episode")==ep["id"] for x in unresolved),"historical":[r["key"] for r in subset if r["historicalLocal"]]})
-    stats={"npcPoints":len(q["npcReferences"]),"npcCovered":sum(("npc:"+str(v["id"])) in owned or bool(v.get("image")) for v in q["npcReferences"].values()),"boards":len(q["boardReferences"]),"boardCovered":sum(("npc:"+str(v["id"])) in owned or bool(v.get("image")) for v in q["boardReferences"].values()),"edenRefs":len(q["monsterReferences"]),"edenRefsCovered":sum(("mob:"+str(v["id"])) in owned for v in q["monsterReferences"].values()),"episodes":ep_stats,"unique":len(rows),"missingUnique":len(missing),"unresolved":len(unresolved)}
+    stats={"npcPoints":len(q["npcReferences"]),"npcCovered":sum(("npc:"+str(v["id"])) in owned or bool(v.get("image")) for v in q["npcReferences"].values()),"boards":len(q["boardReferences"]),"boardCovered":sum(("npc:"+str(v["id"])) in owned or bool(v.get("image")) for v in q["boardReferences"].values()),"edenRefs":len(q["monsterReferences"]),"edenRefsCovered":sum(("mob:"+str(v["id"])) in owned or name in sprite_names for name,v in q["monsterReferences"].items()),"episodes":ep_stats,"unique":len(rows),"missingUnique":len(missing),"unresolved":len(unresolved)}
     return {"schema":1,"type":"eden-visual-inventory","catalogVersion":q["version"],"catalogCommit":commit,"baseline":{"packs":packs,"keys":sorted(owned)},"coverage":stats,"pendingByPriority":dict(Counter(r["priority"] for r in missing)),"pending":missing,"unresolved":unresolved,**({"identified":rows} if include_rows else {})}
 
 def main():

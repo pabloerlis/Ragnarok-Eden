@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.26.7",
+  "version": "1.26.8",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-28",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -3190,7 +3190,7 @@
       "xpJob": 20000,
       "coins": 0,
       "npc": "Soldado",
-      "npcCoord": "comodo 170 346",
+      "npcCoord": "comodo 170 347",
       "id": "40-69-60-duro-como-pedra",
       "kind": "plate",
       "sources": [
@@ -18566,6 +18566,41 @@
       "id": 3018,
       "name": "Instrutora Pontis",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/3018/instrutora-pontis"
+    },
+    "izlu2dun 105/68": {
+      "id": 2973,
+      "name": "Biólogo",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2973"
+    },
+    "izlu2dun 108/68": {
+      "id": 2974,
+      "name": "Ambulante",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2974"
+    },
+    "payon 198/111": {
+      "id": 5646,
+      "name": "Pesquisador",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5646"
+    },
+    "geffen 126/113": {
+      "id": 1978,
+      "name": "Estudante de Magia",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1978"
+    },
+    "comodo 326/215": {
+      "id": 1080,
+      "name": "Soldado",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1080"
+    },
+    "comodo 170/347": {
+      "id": 1081,
+      "name": "Soldado",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1081"
+    },
+    "cmd_fild01 40/320": {
+      "id": 929,
+      "name": "Explorador",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/929"
     }
   },
   "boardReferences": {
@@ -18644,6 +18679,248 @@
         "path": "assets/boards/4507.png",
         "source": "https://render.ragnaplace.com/c/gateway-laro_job-857_action-0_enableShadow-false.png",
         "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
+    }
+  },
+  "itemReferences": {
+    "Amuleto": {
+      "id": 609,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/609",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Antigo Papiro": {
+      "id": 25073,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25073",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Areia Molhada": {
+      "id": 7124,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/7124",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Areia Seca": {
+      "id": 7264,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/7264",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Bico de Ave": {
+      "id": 925,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/925",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Cabelo Azul": {
+      "id": 1034,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1034",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Cabelos Morenos": {
+      "id": 1020,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1020",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Carne de Ostra": {
+      "id": 966,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/966",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Casco de Caramujo": {
+      "id": 946,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/946",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Casco de Tartaruga": {
+      "id": 967,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/967",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Cauda de Yoyo": {
+      "id": 942,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/942",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Chifre Místico": {
+      "id": 6023,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/6023",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Concha": {
+      "id": 961,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/961",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Coração Glacial": {
+      "id": 7561,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/7561",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Coração de Sereia": {
+      "id": 950,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/950",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/950.png",
+        "source": "https://latamro.com/img/colecao/950.png",
+        "provenance": "Arquivo histórico já publicado no catálogo 1.26.7."
+      }
+    },
+    "Crina": {
+      "id": 1028,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1028",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Célula Única": {
+      "id": 1052,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1052",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Dobrão": {
+      "id": 25074,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25074",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Espólio": {
+      "id": 934,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/934",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Farrapos": {
+      "id": 7071,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/7071",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Felpa": {
+      "id": 914,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/914",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Ferradura": {
+      "id": 944,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/944",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Garra de Crustáceo": {
+      "id": 960,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/960",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Lampião": {
+      "id": 1041,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1041",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Lenço de Menina": {
+      "id": 25188,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25188",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Licor de Lotus": {
+      "id": 25078,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25078",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Osso": {
+      "id": 932,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/932",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Pata Pegajosa": {
+      "id": 918,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/918",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/918.png",
+        "source": "https://latamro.com/img/colecao/918.png",
+        "provenance": "Arquivo histórico já publicado no catálogo 1.26.7."
+      }
+    },
+    "Pata de Inseto": {
+      "id": 1042,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1042",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Pata de Urso": {
+      "id": 948,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/948",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Pedra Pome": {
+      "id": 7096,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/7096",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Pele de Bode": {
+      "id": 7107,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/7107",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Pele de Verme": {
+      "id": 955,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/955",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Pena de Grand Peco": {
+      "id": 7101,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/7101",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Pequeno Chifre Maligno": {
+      "id": 1038,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1038",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Pergaminho Antigo": {
+      "id": 7099,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/7099",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Perna de Gafanhoto": {
+      "id": 940,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/940",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/940.png",
+        "source": "https://latamro.com/img/colecao/940.png",
+        "provenance": "Arquivo histórico já publicado no catálogo 1.26.7."
+      }
+    },
+    "Página Sangrenta": {
+      "id": 7449,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/7449",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Resina": {
+      "id": 907,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/907",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Tentáculo": {
+      "id": 962,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/962",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/962.png",
+        "source": "https://latamro.com/img/colecao/962.png",
+        "provenance": "Arquivo histórico já publicado no catálogo 1.26.7."
+      }
+    },
+    "Tinta de Polvo": {
+      "id": 1024,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1024",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Torrão de Areia": {
+      "id": 1056,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1056",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+    },
+    "Tronco Estéril": {
+      "id": 1068,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1068",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/1068.png",
+        "source": "https://latamro.com/img/colecao/1068.png",
+        "provenance": "Arquivo histórico já publicado no catálogo 1.26.7."
       }
     }
   }

@@ -45,6 +45,7 @@ const episodeData=JSON.parse(fs.readFileSync('web/episodes.json','utf8'));
 const knownRefs=visuals.references(data,episodeData),knownKeys=new Set(knownRefs.map(r=>r.key));
 assert.equal(knownRefs.length,knownKeys.size);
 for(const [name,r] of Object.entries(data.monsterReferences))assert.ok(knownKeys.has('mob:'+r.id),name);
+for(const r of Object.values(data.itemReferences))assert.ok(knownKeys.has('item:'+r.id));
 assert.ok(knownKeys.has('npc:4541'));assert.ok(knownKeys.has('item:6919'));
 const audit=JSON.parse(fs.readFileSync('docs/inventario-visual-lote-02.json','utf8'));
 assert.equal(audit.pending.length,339);
@@ -67,6 +68,14 @@ vm.runInContext(fs.readFileSync("web/app.js","utf8"),context);
 setImmediate(()=>{
   const run=code=>vm.runInContext(code,context);
   assert.equal(run("db.quests.length"),data.quests.length);
+  assert.equal(Object.keys(data.itemReferences).length,43);
+  assert.match(run("monsterThumbnail({action:'coletar',target:'Coração de Sereia'})"),/assets\/items\/950.png/);
+  assert.equal(run("monsterThumbnail({action:'coletar',target:'Dobrão'})"),'');
+  run("window.EdenGitVisuals={get:(kind,id)=>kind==='item'&&id===25074?'fixture.png':''}");
+  assert.match(run("monsterThumbnail({action:'esconder',target:'Dobrão'})"),/fixture\.png/);
+  assert.equal(run("monsterThumbnail({action:'coletar',target:'Dobrão falso'})"),'');
+  run("delete window.EdenGitVisuals");
+
   assert.equal(run("filtered().length"),data.quests.filter(q=>q.level<=100).length);
   // A reference is a voluntary external link only if an exact local thumbnail is unavailable.
   const sprites=JSON.parse(fs.readFileSync('web/monster-sprites.js','utf8').match(/Object.freeze\((\{[\s\S]*\})\)/)[1]);

@@ -18,6 +18,13 @@ assert plan["coverage"]["missingUnique"] == len(plan["pending"])
 assert len({r["key"] for r in plan["pending"]}) == len(plan["pending"])
 assert all(not r["historicalLocal"] for r in plan["pending"])
 assert len(plan["identified"]) == plan["coverage"]["unique"]
+assert plan["coverage"]["unresolvedQuestItemNames"]==0
+assert len(plan["missionsByBoard"]["40–69"])==34
+entities=[e for q in plan["missionsByBoard"]["40–69"] for e in q["entities"]]
+assert any(e["key"]=="item:25074" and e["status"]=="pending" for e in entities)
+assert any(e["key"]=="item:950" and e["status"]=="image" for e in entities)
+assert any(e["kind"]=="npc" and e["key"]=="npc:1081" for e in entities)
+
 if len(plan["pending"]) < 2:
     raise AssertionError("Need two pending entities for offline fixture.")
 target = plan["pending"][0]
