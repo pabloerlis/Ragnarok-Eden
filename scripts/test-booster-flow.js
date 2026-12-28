@@ -16,6 +16,7 @@ const context=vm.createContext({
   window:{scrollTo(){},EdenFilters:require('../web/filter-engine.js'),EdenBooster:engine},
   console,setTimeout:()=>0,clearTimeout:()=>{},confirm:()=>true
 });
+for(const f of ['web/map-sprites.js','web/monster-sprites.js'])vm.runInContext(fs.readFileSync(f,'utf8'),context);
 vm.runInContext(fs.readFileSync('web/booster-ui.js','utf8'),context);
 vm.runInContext(fs.readFileSync('web/app.js','utf8'),context);
 const run=code=>vm.runInContext(code,context);
@@ -29,6 +30,13 @@ setImmediate(()=>{
   setImmediate(()=>{
     assert.ok(run("boosterPage().includes('Guardião Imperial')"));
     const guide=guideData.guides[0];
+    const visualStage=guide.stages.find(s=>s.maps.some(m=>m.code==='pay_fild08'));
+    context.guideFixture=guide;context.stageFixture=visualStage;
+    const visual=run('boosterRoute(guideFixture,stageFixture)');
+    assert.match(visual,/assets\/maps\/pay_fild08.webp/);
+    assert.match(visual,/class="compact-objective"/);
+    assert.match(visual,/assets\/mobs\//);
+
     assert.equal(guide.stages[0].minLevel,1);assert.equal(guide.stages.at(-1).maxLevel,240);
     for(let n=1;n<=240;n++)assert.equal(engine.filterStages(guide,{level:n}).length,1,'coverage '+n);
     click('booster-open',{id:guide.id});

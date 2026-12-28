@@ -57,7 +57,9 @@ def index():
         result[expected[p.name]]=rel
     content = "window.EdenMobSprites = Object.freeze(" + json.dumps(result, ensure_ascii=True, sort_keys=True, indent=2) + ");\n"
     (ROOT / "monster-sprites.js").write_text(content, encoding="utf-8")
-    print(f"{len(result)} miniaturas disponíveis de {len(expected)} alvos únicos.")
+    maps = {Path(rel).stem: rel for rel in helper["asset_paths"](ROOT.parent, "maps")}
+    (ROOT / "map-sprites.js").write_text("window.EdenMapSprites = Object.freeze(" + json.dumps(maps, ensure_ascii=True, sort_keys=True, indent=2) + ");\n", encoding="utf-8")
+    print(f"{len(result)} miniaturas disponíveis de {len(expected)} alvos únicos; {len(maps)} mapas.")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()

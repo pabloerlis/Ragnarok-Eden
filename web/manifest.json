@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.27.2",
+  "catalogVersion": "1.27.3",
   "files": [
     {
       "path": "app.js",
-      "size": 153286,
-      "sha256": "affa7fbc8cede6f22cdb6c3a807dd94ac0c4394f44f9a56ab7a8be792abf1cdf"
+      "size": 153985,
+      "sha256": "ba646dc3210c59e2bee01ac4c76570ea7409da839a6786a69ca3c6c9c02445bd"
     },
     {
       "path": "assets/boards/4507.png",
@@ -1050,8 +1050,8 @@
     },
     {
       "path": "booster-ui.js",
-      "size": 18939,
-      "sha256": "d7603be3ab67569cfe634e3ac8e51430dae898871c26f23838bf25bee25f753f"
+      "size": 18941,
+      "sha256": "265ed4873fa4d716a2dae33a8adddfec0a597193027c92ee3cc47d77acd18035"
     },
     {
       "path": "episode-ui.js",
@@ -1080,8 +1080,13 @@
     },
     {
       "path": "index.html",
-      "size": 9446,
-      "sha256": "701c453d83c038b6e39ec36fa064ee1a4285519cd0ad5568c269bb8efee59551"
+      "size": 9493,
+      "sha256": "b705c44ad194871cdf7723049321aab13b85b0087893dac0a106a5ab04efdfaa"
+    },
+    {
+      "path": "map-sprites.js",
+      "size": 554,
+      "sha256": "ec272ec2b1c2ff2597f0feebfbb36dbe795c4ef95873ac421a51d68bf89745eb"
     },
     {
       "path": "monster-sprites.js",
@@ -1101,7 +1106,7 @@
     {
       "path": "quests.json",
       "size": 620089,
-      "sha256": "24e3229eff0805561b7c5bfd9463e7c24e70fa7bb01f9e31bc3348a686585c2c"
+      "sha256": "cc2daf709152b2fd48431c70387563c8da74b43f2e83fb1430072786f78981c9"
     },
     {
       "path": "route-engine.js",
@@ -1110,8 +1115,8 @@
     },
     {
       "path": "styles.css",
-      "size": 108436,
-      "sha256": "643d9e334acfd4128e21dcc861dfaa4102c3196937540ba8e968332670ed243e"
+      "size": 108964,
+      "sha256": "2406d35a7c5427ef35bc6b4046c9c8b3981dc60af54d4df82d0205b9ce5483a1"
     },
     {
       "path": "visual-bundle.json",

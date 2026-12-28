@@ -136,7 +136,7 @@ function boosterRoute(g,s){
     const all=result?.quests||[], candidates=result?boosterMapCandidates(s,m.code):[];
     const access=m.code&&accessSet().has(m.code);
     const mapTitle=esc(m.label||db.mapLabels?.[m.code]||m.code);
-    let body='<div class="booster-row"><div class="booster-row-copy"><strong>'+mapTitle+'</strong>'+
+    let body='<div class="booster-row">'+(m.code?gitVisualThumbnail('map',m.code,m.label||m.code):'')+'<div class="booster-row-copy"><strong>'+mapTitle+'</strong>'+
       (m.note?'<small>'+esc(m.note)+'</small>':'')+
       (m.code?'<small>'+esc(m.code)+' · '+(access?'Acesso marcado como liberado':'Acesso não confirmado por você')+'</small>':'<small>Código de mapa não confirmado</small>')+'</div>'+
       (m.code?mapButton(m.code):'')+'</div>'+boosterReference(m.source,'Referência do mapa');
@@ -144,7 +144,7 @@ function boosterRoute(g,s){
       const rows=all.map(q=>{
         const st=status(q), locked=q.level>profile().level;
         return '<div class="booster-row"><div class="booster-row-copy"><strong>'+esc(q.name)+'</strong><small>Nv. '+q.level+' · '+esc(plaqueLabel(q.board))+
-          (q.xpBase!=null?' · '+number(q.xpBase)+' XP base':'')+'</small><small>'+esc(q.objectives.map(o=>(o.count!=null?o.count+' × ':'')+o.target).join(' · '))+'</small>'+
+          (q.xpBase!=null?' · '+number(q.xpBase)+' XP base':'')+'</small>'+compactObjectiveSummary(q.objectives)+
           (q.repeat?'<small>Caçada repetível · confira o ciclo no jogo</small>':'')+'</div><button class="secondary" data-action="booster-add-one" data-id="'+esc(q.id)+'" data-key="'+esc(m.code)+'" '+(locked||st!=='available'?'disabled':'')+'>'+(locked?'Nv. '+q.level:st==='available'?'Adicionar':esc(statusLabels[st]))+'</button></div>';
       }).join('');
       body+=boosterSection('Missões no mesmo mapa','<p class="booster-note">Associação pelo mapa documentado no catálogo. Não garante crédito simultâneo, acesso ou disponibilidade no jogo.</p>'+

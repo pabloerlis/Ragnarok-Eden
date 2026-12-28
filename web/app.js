@@ -381,7 +381,8 @@ function visualAssetSrc(path){
   const row=packed&&Object.prototype.hasOwnProperty.call(packed,path)?packed[path]:null;
   if(Array.isArray(row)&&Number.isInteger(row[0])&&typeof row[1]==='string')return 'data:image/'+(path.endsWith('.webp')?'webp':'png')+';base64,'+row[1];
   const uri=window.EdenPersonalOffline===true&&window.EdenOfflineAssets?.[path];
-  return typeof uri==='string'&&/^data:image\/png;base64,[A-Za-z0-9+/]+={0,2}$/.test(uri)?uri:path;
+  const mime=path.endsWith('.webp')?'webp':'png';
+  return typeof uri==='string'&&new RegExp('^data:image/'+mime+';base64,[A-Za-z0-9+/]+={0,2}$').test(uri)?uri:path;
 }
 function privateVisualThumbnail(kind,id,name){
   if(!Number.isInteger(id)||id<1)return '';
@@ -390,8 +391,9 @@ function privateVisualThumbnail(kind,id,name){
   return gitVisualThumbnail(kind,id,name);
 }
 function gitVisualThumbnail(kind,id,name){
-  const localMaps=new Set(['beach_dun3','iz_dun01','moc_fild01','moc_fild02','pay_dun00','pay_fild02','pay_fild03','pay_fild08','prt_fild04','prt_fild05','prt_fild07']);
-  const path=(kind==='map'&&(localMaps.has(id)||Object.prototype.hasOwnProperty.call(window.EdenPackedVisuals||{},'assets/maps/'+id+'.webp')))?'assets/maps/'+id+'.webp':window.EdenGitVisuals?.get(kind,id);
+  const maps=window.EdenMapSprites||{};
+  const local=kind==='map'&&Object.prototype.hasOwnProperty.call(maps,id)&&maps[id]==='assets/maps/'+id+'.webp';
+  const path=local?maps[id]:window.EdenGitVisuals?.get(kind,id);
   return path?'<img class="monster-thumbnail git-visual" src="'+esc(visualAssetSrc(path))+'" alt="'+esc(name||'')+'" width="56" height="56" loading="lazy" decoding="async">':'';
 }
 function referenceThumbnail(ref,kind) {
@@ -449,7 +451,7 @@ function relatedHuntPanel(q,hunts){
   return '<details class="related-hunts" data-hunt-panel="'+esc(q.id)+'" '+(openHuntPanels.has(q.id)?'open':'')+'><summary>Caçadas extras no mesmo mapa <small>'+hunts.length+'</small></summary><div class="related-hunt-body">'+hunts.map(h=>{
     const locked=h.level>profile().level, st=status(h);
     const map=h.maps.find(m=>q.maps.includes(m));
-    return '<div class="related-hunt"><div><strong>'+esc(h.name)+'</strong><small>Nv. '+h.level+' · '+number(h.xpBase)+' XP base · '+esc(map)+'</small><small>'+esc(h.objectives.map(o=>number(o.count)+' × '+o.target).join(' · '))+'</small>'+(h.kind==='sjm'?'<small>Diária · reinício com 3 Águas Minerais</small>':'<small>Diária</small>')+'</div><div class="map-line">'+mapButton(h.npcCoord)+'</div>'+(locked?'<div class="level-warning"><strong>Indisponível para seu nível</strong><small>Requer nível '+h.level+'</small></div>':'')+'<button class="secondary" data-action="related-accept" data-id="'+esc(h.id)+'" '+(locked||st!=='available'?'disabled':'')+'>'+(st==='available'?'Adicionar caçada à rota':esc(statusLabels[st]))+'</button></div>';
+    return '<div class="related-hunt"><div><strong>'+esc(h.name)+'</strong><small>Nv. '+h.level+' · '+number(h.xpBase)+' XP base · '+esc(map)+'</small>'+compactObjectiveSummary(h.objectives)+(h.kind==='sjm'?'<small>Diária · reinício com 3 Águas Minerais</small>':'<small>Diária</small>')+'</div><div class="map-line">'+(map?gitVisualThumbnail('map',map,db.mapLabels?.[map]||map):'')+mapButton(h.npcCoord)+'</div>'+npcReferenceLink(h.npcCoord)+(locked?'<div class="level-warning"><strong>Indisponível para seu nível</strong><small>Requer nível '+h.level+'</small></div>':'')+'<button class="secondary" data-action="related-accept" data-id="'+esc(h.id)+'" '+(locked||st!=='available'?'disabled':'')+'>'+(st==='available'?'Adicionar caçada à rota':esc(statusLabels[st]))+'</button></div>';
   }).join('')+'<p class="muted">Confirme cada contador no jogo; compartilhar o mapa não garante que todos os abates contem para ambas.</p></div></details>';
 }
 function monsterThumbnail(o) {
@@ -469,6 +471,11 @@ function monsterThumbnail(o) {
   const file=sprites&&Object.prototype.hasOwnProperty.call(sprites,o.target)?sprites[o.target]:null;
   if(typeof file!=='string'||!/^assets\/mobs\/[a-z0-9-]+\.png$/.test(file))return '';
   return '<img class="monster-thumbnail" src="'+esc(visualAssetSrc(file))+'" alt="" width="56" height="56" loading="lazy" decoding="async">';
+}
+// The same verified objective images are also used in compact related-hunt
+// and Booster rows. Keep text even when the individual image is missing.
+function compactObjectiveSummary(objectives){
+  return '<div class="compact-objectives">'+(objectives||[]).map(o=>'<span class="compact-objective">'+monsterThumbnail(o)+'<span>'+esc((o.count!=null?number(o.count)+' × ':'')+o.target)+'</span></span>').join('')+'</div>';
 }
 document.addEventListener('error',ev=>{
   if(ev.target?.classList?.contains('monster-thumbnail')){
@@ -1068,10 +1075,15 @@ function paintGitVisualProgress(s){
 function visualSettings(){
   const stats=window.EdenVisuals?.stats();
   if(!stats)return '<p>Importação de imagens indisponível.</p>';
-  const boardCount=Object.values(db.boardReferences||{}).filter(r=>window.EdenVisuals.get('npc',r.id)||r.image).length;
-  const npcCount=Object.values(db.npcReferences||{}).filter(r=>window.EdenVisuals.get('npc',r.id)||r.image).length;
-  const totalMonsters=Object.keys(window.EdenMobSprites||{}).length+Object.entries(db.monsterReferences||{}).filter(([name,r])=>!window.EdenMobSprites?.[name]&&window.EdenVisuals.get('mob',r.id)).length;
-  return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+Object.keys(db.boardReferences||{}).length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+Object.keys(db.npcReferences||{}).length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+new Set([...Object.keys(window.EdenMobSprites||{}),...Object.keys(db.monsterReferences||{})]).size+'</b></span><span>Itens de episódios <b>'+stats.availableCounts.item+'</b></span></div>'+
+  const boards=Object.values(db.boardReferences||{}),npcs=Object.values(db.npcReferences||{});
+  const hasNpc=(r,kind)=>Boolean(referenceThumbnail(r,kind));
+  const boardCount=boards.filter(r=>hasNpc(r,'boards')).length;
+  const npcCount=npcs.filter(r=>hasNpc(r,'npcs')).length;
+  const targets=new Set([...Object.keys(window.EdenMobSprites||{}),...Object.keys(db.monsterReferences||{})]);
+  const totalMonsters=[...targets].filter(target=>Boolean(monsterThumbnail({action:'caçar',target}))).length;
+  const items=Object.keys(db.itemReferences||{}),itemCount=items.filter(target=>Boolean(monsterThumbnail({action:'coletar',target}))).length;
+  const maps=new Set(db.quests.flatMap(q=>q.maps||[])),mapCount=[...maps].filter(code=>Boolean(gitVisualThumbnail('map',code,code))).length;
+  return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+boards.length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+npcs.length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+targets.size+'</b></span><span>Itens do Éden <b>'+itemCount+'/'+items.length+'</b></span><span>Mapas de missões <b>'+mapCount+'/'+maps.size+'</b></span><span>Itens adicionais <b>'+stats.availableCounts.item+'</b></span></div>'+
     (stats.problem?'<p class="error-text">'+esc(stats.problem)+'</p>':'')+(stats.bundleProblem?'<p class="error-text">'+esc(stats.bundleProblem)+'</p>':'')+
     (stats.local?'<small>'+stats.local+' imagem(ns) com procedência de arquivo local.</small>':'')+
     '<button data-action="visual-import" class="primary" '+(!stats.ready||stats.problem?'disabled':'')+'>Importar pacote de imagens</button><button data-action="visual-clear" class="secondary danger" '+(!stats.total?'disabled':'')+'>Remover imagens importadas</button><small>As imagens importadas ficam separadas do backup dos personagens. Mantenha uma cópia dos pacotes.</small>';
