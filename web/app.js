@@ -370,7 +370,12 @@ function visualAssetSrc(path){
 function privateVisualThumbnail(kind,id,name){
   if(!Number.isInteger(id)||id<1)return '';
   const uri=window.EdenVisuals?.get(kind,id);
-  return uri?'<img class="monster-thumbnail private-visual" src="'+esc(uri)+'" alt="'+esc(name||'')+'" width="56" height="56" loading="lazy" decoding="async">':'';
+  if(uri)return '<img class="monster-thumbnail private-visual" src="'+esc(uri)+'" alt="'+esc(name||'')+'" width="56" height="56" loading="lazy" decoding="async">';
+  return gitVisualThumbnail(kind,id,name);
+}
+function gitVisualThumbnail(kind,id,name){
+  const path=window.EdenGitVisuals?.get(kind,id);
+  return path?'<img class="monster-thumbnail git-visual" src="'+esc(path)+'" alt="'+esc(name||'')+'" width="56" height="56" loading="lazy" decoding="async">':'';
 }
 function referenceThumbnail(ref,kind) {
   if(!ref||!Number.isInteger(ref.id)||ref.id<=0||!['npcs','boards'].includes(kind))return '';
@@ -387,14 +392,14 @@ function npcReferenceLink(coord) {
   const ref=refs&&Object.prototype.hasOwnProperty.call(refs,key)?refs[key]:null;
   const link=verifiedNpcLink(ref);
   const thumbnail=link?referenceThumbnail(ref,'npcs'):'';
-  return link?'<span class="monster-reference npc-reference'+(thumbnail?' has-thumbnail':'')+'">'+thumbnail+'<span>'+(thumbnail?'<strong>'+esc(ref.name)+'</strong>': 'Imagem não instalada · Ver referência online: '+link)+'</span></span>':'';
+  return link?'<span class="monster-reference npc-reference'+(thumbnail?' has-thumbnail':'')+'">'+thumbnail+'<span>'+(thumbnail?'<strong>'+esc(ref.name)+'</strong>':window.EdenGitVisuals?.supported()?'<strong>'+esc(ref.name)+'</strong> · Imagem ainda não cadastrada':'Imagem não instalada · Ver referência online: '+link)+'</span></span>':'';
 }
 function boardReferenceLink(board) {
   const refs=db?.boardReferences;
   const ref=refs&&Object.prototype.hasOwnProperty.call(refs,board)?refs[board]:null;
   const link=verifiedNpcLink(ref,'Ver placa online');
   const thumbnail=link?referenceThumbnail(ref,'boards'):'';
-  return link?'<div class="board-reference map-line">'+thumbnail+(thumbnail?'<span>'+esc(ref.name)+'</span>':'<span>Imagem não instalada · '+link+'</span>')+mapButton(ref.coord)+'</div>':'';
+  return link?'<div class="board-reference map-line">'+thumbnail+(thumbnail?'<span>'+esc(ref.name)+'</span>':window.EdenGitVisuals?.supported()?'<span>'+esc(ref.name)+' · Imagem ainda não cadastrada</span>':'<span>Imagem não instalada · '+link+'</span>')+mapButton(ref.coord)+'</div>':'';
 }
 function sourceLabel(id) {
   if (db.sourceLabels?.[id]) return db.sourceLabels[id];
@@ -435,12 +440,18 @@ function monsterThumbnail(o) {
   return '<img class="monster-thumbnail" src="'+esc(visualAssetSrc(file))+'" alt="" width="56" height="56" loading="lazy" decoding="async">';
 }
 document.addEventListener('error',ev=>{
-  if(ev.target?.classList?.contains('monster-thumbnail'))ev.target.hidden=true;
+  if(ev.target?.classList?.contains('monster-thumbnail')){
+    ev.target.hidden=true;
+    if(window.EdenGitVisuals?.supported()&&!ev.target.nextElementSibling?.classList?.contains('git-visual-error')){
+      const note=document.createElement('small');note.className='git-visual-error';note.textContent='Imagem indisponível';ev.target.after(note);
+    }
+  }
 },true);
 function monsterReferenceLinks(q) {
   const refs=db.monsterReferences;
   if(!refs)return '';
   const targets=[...new Set(q.objectives.filter(o=>o.action==='caçar'&&!o.anyMonster&&o.target!=='Monstros do mapa'&&!monsterThumbnail(o)).map(o=>o.target))];
+  if(window.EdenGitVisuals?.supported())return targets.length?'<p class="monster-reference">Imagem ainda não cadastrada: '+targets.map(esc).join(' · ')+'</p>':'';
   const links=targets.map(target=>{
     const ref=Object.prototype.hasOwnProperty.call(refs,target)?refs[target]:null;
     if(!ref||!Number.isInteger(ref.id)||ref.id<=0||typeof ref.url!=='string')return '';
@@ -489,7 +500,7 @@ function card(q,forceOpen=false,rewardKind='base') {
   return start+'<div class="quest-body" id="quest-body-'+id+'">'+
     '<div class="quest-context"><span>'+esc(title)+'</span></div>'+
     '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+nums+imageCredit+monsterReferenceLinks(q)+'</div>'+
-    '<div class="map-section"><div class="map-section-heading"><span>'+(q.kind==='delivery'?'Local da entrega':'Mapa'+(q.maps.length>1?'s':''))+'</span><span class="evidence '+(mapSourced?'sourced':'suggested')+'">'+esc(mapBadge)+'</span></div><div class="map-line">'+(q.maps.length?q.maps.map(mapButton).join(''):'<span class="muted">Mapa a confirmar</span>')+'</div></div>'+
+    '<div class="map-section"><div class="map-section-heading"><span>'+(q.kind==='delivery'?'Local da entrega':'Mapa'+(q.maps.length>1?'s':''))+'</span><span class="evidence '+(mapSourced?'sourced':'suggested')+'">'+esc(mapBadge)+'</span></div><div class="map-line">'+(q.maps.length?q.maps.map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)).join(''):'<span class="muted">Mapa a confirmar</span>')+'</div></div>'+
     repeatInfo(q)+relatedHuntPanel(q,relatedHunts)+
     '<div class="access-row"><span class="access-tag '+esc(access.type)+'">'+(access.type==='quest'?'⚿':access.type==='npc'?'⌖':access.type==='item'?'◈':'?')+' '+esc(accessible)+(access.title?' · '+esc(access.title):'')+'</span></div>'+
     (review?'<p class="review-note">'+esc(review)+'</p>':'')+
@@ -1006,13 +1017,28 @@ window.edenVisualKeyChanged=async(message)=>{
     else toast(message);
   }
 };
+function gitVisualSettings(){
+  const api=window.EdenGitVisuals;
+  if(!api?.supported())return '<p><small>Imagens sob demanda do Git requerem APK-base 4.</small></p>';
+  const s=api.stats();
+  return '<p><strong>Imagens do GitHub</strong> · '+s.available+' arquivos cadastrados. Carregam ao abrir a missão e ficam no aparelho.</p>'+
+    '<button class="primary" data-action="git-visual-download" '+(s.running||!s.available?'disabled':'')+'>Baixar todas as imagens do Git</button><p id="git-visual-progress" role="status">'+esc(gitVisualProgress(s))+'</p>';
+}
+function gitVisualProgress(s){
+  return s.running?'Baixando: '+(s.done+s.failed)+'/'+s.total+' · '+s.failed+' falhas':
+    s.total?'Concluído: '+s.done+'/'+s.total+' · '+s.failed+' indisponíveis · '+s.saved+' salvas':s.saved+' imagens no cache local.';
+}
+function paintGitVisualProgress(s){
+  const el=$('#git-visual-progress');if(el)el.textContent=gitVisualProgress(s);
+  const button=$('[data-action="git-visual-download"]');if(button)button.disabled=s.running||!s.available;
+}
 function visualSettings(){
   const stats=window.EdenVisuals?.stats();
   if(!stats)return '<p>Importação de imagens indisponível.</p>';
   const boardCount=Object.values(db.boardReferences||{}).filter(r=>window.EdenVisuals.get('npc',r.id)||r.image).length;
   const npcCount=Object.values(db.npcReferences||{}).filter(r=>window.EdenVisuals.get('npc',r.id)||r.image).length;
   const totalMonsters=Object.keys(window.EdenMobSprites||{}).length+Object.entries(db.monsterReferences||{}).filter(([name,r])=>!window.EdenMobSprites?.[name]&&window.EdenVisuals.get('mob',r.id)).length;
-  return '<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+Object.keys(db.boardReferences||{}).length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+Object.keys(db.npcReferences||{}).length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+new Set([...Object.keys(window.EdenMobSprites||{}),...Object.keys(db.monsterReferences||{})]).size+'</b></span><span>Itens de episódios <b>'+stats.availableCounts.item+'</b></span></div>'+
+  return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+Object.keys(db.boardReferences||{}).length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+Object.keys(db.npcReferences||{}).length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+new Set([...Object.keys(window.EdenMobSprites||{}),...Object.keys(db.monsterReferences||{})]).size+'</b></span><span>Itens de episódios <b>'+stats.availableCounts.item+'</b></span></div>'+
     (stats.problem?'<p class="error-text">'+esc(stats.problem)+'</p>':'')+(stats.bundleProblem?'<p class="error-text">'+esc(stats.bundleProblem)+'</p>':'')+
     (stats.local?'<small>'+stats.local+' imagem(ns) com procedência de arquivo local.</small>':'')+
     '<button data-action="visual-import" class="primary" '+(!stats.ready||stats.problem?'disabled':'')+'>Importar pacote de imagens</button><button data-action="visual-clear" class="secondary danger" '+(!stats.total?'disabled':'')+'>Remover imagens importadas</button><small>As imagens importadas ficam separadas do backup dos personagens. Mantenha uma cópia dos pacotes.</small>';
@@ -1405,6 +1431,7 @@ document.addEventListener('click',ev=>{
     case 'visual-key-import':window.EdenHost?.importVisualKey?.();break;
     case 'visual-key-public':window.EdenHost?.copyVisualPublicKey?.();break;
     case 'visual-key-remove':window.EdenHost?.removeVisualKey?.();break;
+    case 'git-visual-download':window.EdenGitVisuals?.downloadAll(paintGitVisualProgress).then(s=>toast('Imagens Git: '+s.done+' disponíveis; '+s.failed+' indisponíveis.'));break;
     case 'visual-import':{
       $('#visual-file').value='';$('#visual-text').value='';$('#visual-import-status').textContent='';$('#visual-import-progress').hidden=true;resetVisualLocal();$('#visual-import-dialog').showModal();break;
     }
@@ -1523,6 +1550,7 @@ fetch('quests.json',{cache:'no-cache'}).then(r=>{
   if(d.schema!==1||!Array.isArray(d.quests)||!isRecord(d.sources)||!d.quests.every(q=>validId(q.id)&&Array.isArray(q.objectives)&&q.objectives.length&&Array.isArray(q.maps)&&isRecord(q.access)))throw Error('Dados inválidos');
   db=d;facetIndex=F.createIndex(db);state.prefs.facets=F.validForIndex(state.prefs.facets,facetIndex);if(state.prefs.sort==='proximity'&&!state.prefs.facets.nearMap)state.prefs.sort='level';const adjusted=reconcileProgress();maybeRevealMatchingBoard(filtered());render();
   window.EdenVisuals?.load().then(()=>render());
+  window.EdenGitVisuals?.load().then(()=>render());
   if(restoreWarning)toast('Não foi possível ler o progresso anterior. Confira seu backup antes de adicionar missões.');
   else if(adjusted)toast('Alguns objetivos mudaram na atualização. Confira as missões da sua rota.');
 }).catch(e=>{

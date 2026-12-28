@@ -208,3 +208,7 @@ a autenticação da sincronização separadamente.
 ### Pipeline visual incremental
 
 A manutenção de miniaturas agora usa `python3 scripts/visual-pipeline.py plan --next 15` para obter a fila deduplicada, e `build` para preparar e validar os rasters aprovados em lote, com cache por SHA-256, mesclagem, opção de cifragem e atualização do manifesto. Veja [o procedimento completo](docs/PIPELINE_VISUAL.md). O registro de fontes começa vazio, sem novas imagens ou credenciais publicadas.
+
+### APK-base 4 — imagens individuais no Git sob demanda (1.26.2)
+
+PNG de uma entidade aparece diretamente ao abrir a missão, sem transferir todos os arquivos durante a atualização do catálogo. A camada nativa solicita o arquivo listado no GitHub, valida SHA-256 e conserva os bytes localmente para uso offline. Em **Configurações → Imagens → Baixar todas as imagens do Git**, faça o pré-download de todos os PNGs cadastrados, com andamento e falhas reais. As 159 miniaturas históricas continuam no Git; arquivos novos ficam em `visuals/`, identificados por tipo/ID, e o catálogo somente recebe o índice. O APK-base 4 não inclui miniaturas diferidas; o APK anterior segue compatível com o manifesto. Após o novo APK-base, não recompilar por adição de imagem: publicar bytes e índice juntos no Git. Nenhuma imagem é enviada do dispositivo.

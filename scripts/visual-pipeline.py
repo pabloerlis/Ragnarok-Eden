@@ -58,9 +58,16 @@ def inventory(repo):
     audit = runpy.run_path(str(repo / "scripts/audit-visual-inventory.py"))
     public = read(web / "visual-bundle.json")
     known_public = {r["key"] for r in public["images"]}
-    plan = audit["inventory"](catalog, episodes, known_public, [], "local-checkout", sprites, include_rows=True)
+    git_keys=set()
+    if (web/"git-visuals.json").is_file():
+        for row in read(web/"git-visuals.json")["images"]:
+            key=row["key"].replace("-",":",1)
+            file=repo/"visuals"/(row["key"]+".png")
+            if KEY.fullmatch(key) and file.is_file() and digest(file.read_bytes())==row["sha256"]:git_keys.add(key)
+    plan = audit["inventory"](catalog, episodes, known_public|git_keys, [], "local-checkout", sprites, include_rows=True)
     plan["coverage"]["historicalNamedMonsters"] = len(sprites)
     plan["coverage"]["publicBundle"] = len(known_public)
+    plan["coverage"]["gitIndexed"] = len(git_keys)
     plan["coverage"]["namedHuntTargets"] = len(set(sprites) | set(catalog["monsterReferences"]))
     plan["coverage"]["encryptedEnvelope"] = "empty" if read(web / "visual-encrypted.json").get("empty") is True else "unknown-without-key"
     # The current Eden catalog only models monster/NPC image IDs. Do not lose
@@ -248,8 +255,9 @@ def apply(repo, filename, payload, version, receipt=None):
     original = {path: (repo/path).read_bytes() if (repo/path).exists() else None for path in paths}
     with tempfile.TemporaryDirectory(prefix="eden-visual-stage-") as d:
         stage = Path(d)
-        for folder in ("web", "scripts", "docs"):
-            shutil.copytree(repo/folder, stage/folder, ignore=shutil.ignore_patterns("__pycache__", "node_modules"))
+        for folder in ("web", "scripts", "docs", "visuals"):
+            if (repo/folder).is_dir():
+                shutil.copytree(repo/folder, stage/folder, ignore=shutil.ignore_patterns("__pycache__", "node_modules"))
         target = stage/"web"/filename
         target.write_bytes(payload)
         if receipt is not None:
@@ -309,7 +317,7 @@ def main():
         if not 0 <= args.next <= 100:
             p.error("--next deve estar entre 0 e 100")
         c=report["coverage"]
-        print(f'Imagens históricas: {c["historicalNamedMonsters"]}; bundle público: {c["publicBundle"]}; IDs pendentes: {c["missingUnique"]}; ocorrências sem ID em episódios: {c["unresolved"]}; itens Éden sem ID: {c["unresolvedQuestItemNames"]}; envelope: {c["encryptedEnvelope"]}.')
+        print(f'Imagens históricas: {c["historicalNamedMonsters"]}; bundle público: {c["publicBundle"]}; Git por ID: {c["gitIndexed"]}; IDs pendentes: {c["missingUnique"]}; ocorrências sem ID em episódios: {c["unresolved"]}; itens Éden sem ID: {c["unresolvedQuestItemNames"]}; envelope: {c["encryptedEnvelope"]}.')
         for r in report["pending"][:args.next]:
             print(f"{r['key']}\t{r['name']}\t{r['sources'][0] if r['sources'] else ''}")
         return

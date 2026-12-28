@@ -43,6 +43,7 @@ public class MainActivity extends Activity {
     private volatile String latestProgress="null";
     private File store;
     private VisualKeyVault visualVault;
+    private GitVisualCache gitVisualCache;
     private static final int CREATE_VISUAL_KEY=301, IMPORT_VISUAL_KEY=302;
     private static final String VISUAL_ENVELOPE="visual-encrypted.json";
     private final AtomicBoolean keyBusy=new AtomicBoolean(false);
@@ -50,6 +51,7 @@ public class MainActivity extends Activity {
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
         visualVault=new VisualKeyVault(this);
+        gitVisualCache=new GitVisualCache(getFilesDir());
         prefs=getSharedPreferences("eden_lab", MODE_PRIVATE);
         store=new File(getFilesDir(),"web_versions"); store.mkdirs();
         String dir=prefs.getString("active","");
@@ -80,6 +82,20 @@ public class MainActivity extends Activity {
                 if(!validPath(p))return denied();
                 try {
                     File current=activeDir;
+                    if(p.equals("git-visual-status.json")){
+                        byte[] bytes=gitVisualCache.status().getBytes(StandardCharsets.UTF_8);
+                        return new WebResourceResponse("application/json","UTF-8",new ByteArrayInputStream(bytes));
+                    }
+                    GitVisualCache.Entry image=gitVisualCache.entry(p);
+                    if(image!=null){
+                        // Reuse verified bytes in the installed package (or APK) before network.
+                        try{
+                            InputStream local=current==null?getAssets().open(p):new FileInputStream(new File(current,p));
+                            gitVisualCache.preserve(image,local);
+                        }catch(Exception ignored){}
+                        return gitVisualCache.serve(image);
+                    }
+                    if(GitVisualCache.indexedPath(p))return denied();
                     InputStream in=current==null?getAssets().open(p):new FileInputStream(new File(current,p));
                     WebResourceResponse r=new WebResourceResponse(mime(p),textFile(p)?"UTF-8":null,in);
                     Map<String,String> headers=new HashMap<>();
@@ -87,7 +103,7 @@ public class MainActivity extends Activity {
                     if(p.endsWith(".html"))headers.put("Content-Security-Policy","default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'");
                     r.setResponseHeaders(headers);
                     return r;
-                } catch(IOException e) { return denied(); }
+                } catch(Exception e) { return denied(); }
             }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest r) {
                 Uri u=r.getUrl();
@@ -98,7 +114,19 @@ public class MainActivity extends Activity {
                 return true;
             }
         });
-        setContentView(web); loadHome();
+        setContentView(web); loadGitVisualIndex(); loadHome();
+    }
+    private byte[] installedFile(String path) throws Exception {
+        File current=activeDir;
+        return readLimited(current==null?getAssets().open(path):new FileInputStream(new File(current,path)),FILE_LIMIT);
+    }
+    private void loadGitVisualIndex(){
+        try{
+            JSONObject manifest=new JSONObject(new String(installedFile("manifest.json"),StandardCharsets.UTF_8));
+            JSONObject index=null;
+            try{index=new JSONObject(new String(installedFile("git-visuals.json"),StandardCharsets.UTF_8));}catch(FileNotFoundException ignored){}
+            gitVisualCache.install(GitVisualCache.parse(manifest,index));
+        }catch(Exception ignored){gitVisualCache.install(Collections.emptyMap());}
     }
     private void loadHome(){web.loadUrl(ORIGIN+"index.html?v="+installedHash);}
     private static boolean local(Uri u){return "https".equals(u.getScheme())&&"eden.local".equals(u.getHost())&&(u.getPort()==-1||u.getPort()==443);}
@@ -119,6 +147,7 @@ public class MainActivity extends Activity {
             }
         }
         @JavascriptInterface public String getSyncProgress(){return latestProgress;}
+        @JavascriptInterface public boolean supportsGitVisuals(){return true;}
         @JavascriptInterface public boolean hasVisualKey(){return visualVault.exists();}
         @JavascriptInterface public void createVisualKey(){runOnUiThread(()->pickVisualKey(true));}
         @JavascriptInterface public void importVisualKey(){runOnUiThread(()->pickVisualKey(false));}
@@ -239,20 +268,27 @@ public class MainActivity extends Activity {
             if(hash.equals(installedHash)){terminal="current";message="Você já está na versão mais recente.";return;}
             progress("manifest",0,0,0,0,"","");
             JSONObject m=new JSONObject(new String(manifest,StandardCharsets.UTF_8));
-            if(m.getInt("schema")!=1 || m.optInt("minShell",1)>3)throw new IOException("A versão requer um novo aplicativo-base.");
+            if(m.getInt("schema")!=1 || m.optInt("minShell",1)>4)throw new IOException("A versão requer um novo aplicativo-base.");
             JSONArray files=m.getJSONArray("files");numberOfFiles=files.length();if(numberOfFiles>300)throw new IOException("Manifesto excede o limite.");
             Set<String> paths=new HashSet<>();
+            int fullTotal=0, eagerFiles=0;
             // Validate every entry before using its size as the progress denominator.
             for(int i=0;i<numberOfFiles;i++){
                 JSONObject f=files.getJSONObject(i);String path=f.getString("path"),expected=f.getString("sha256");
                 int size=f.getInt("size");
-                if(!validPath(path)||!paths.add(path)||path.equals("manifest.json")||!expected.matches("[a-f0-9]{64}")||size<0||size>FILE_LIMIT||(total+=size)>TOTAL_LIMIT)throw new IOException("Manifesto inválido.");
+                if(!validPath(path)||!paths.add(path)||path.equals("manifest.json")||!expected.matches("[a-f0-9]{64}")||size<0||size>FILE_LIMIT||(fullTotal+=size)>TOTAL_LIMIT)throw new IOException("Manifesto inválido.");
+                boolean deferred=f.optBoolean("deferred",false);
+                if(deferred){
+                    if(!GitVisualCache.deferredPath(path)||size<45||size>GitVisualCache.MAX_FILE)throw new IOException("Imagem sob demanda inválida.");
+                }else{total+=size;eagerFiles++;}
             }
             if(!paths.containsAll(REQUIRED))throw new IOException("O pacote não contém os arquivos essenciais.");
-            final int totalBytes=total,totalFiles=numberOfFiles;
+            final int totalBytes=total,totalFiles=eagerFiles;
+            numberOfFiles=eagerFiles;
             tmp=new File(store,"staging-"+UUID.randomUUID());if(!tmp.mkdirs())throw new IOException("Armazenamento indisponível.");
-            for(int i=0;i<numberOfFiles;i++){
+            for(int i=0;i<files.length();i++){
                 JSONObject f=files.getJSONObject(i);final String path=f.getString("path");String expected=f.getString("sha256");
+                if(f.optBoolean("deferred",false))continue;
                 final int size=f.getInt("size"),base=completedBytes,done=completedFiles;
                 progress("downloading",base,totalBytes,done,totalFiles,path,"");
                 final long[] last={android.os.SystemClock.elapsedRealtime()};
@@ -272,6 +308,13 @@ public class MainActivity extends Activity {
             progress("validating",completedBytes,total,completedFiles,numberOfFiles,"","");
             JSONObject catalog=new JSONObject(new String(readLimited(new FileInputStream(new File(tmp,"quests.json")),FILE_LIMIT),StandardCharsets.UTF_8));
             if(catalog.optInt("schema")!=1||catalog.optJSONArray("quests")==null)throw new IOException("Catálogo inválido.");
+            File imageIndex=new File(tmp,"git-visuals.json");
+            JSONObject nextIndex=imageIndex.isFile()?new JSONObject(new String(readLimited(new FileInputStream(imageIndex),FILE_LIMIT),StandardCharsets.UTF_8)):null;
+            Map<String,GitVisualCache.Entry> next=GitVisualCache.parse(m,nextIndex);
+            // If a previous version had its PNG installed, keep matching bytes offline.
+            for(GitVisualCache.Entry e:next.values())if(GitVisualCache.deferredPath(e.path)){
+                try{File prior=activeDir;gitVisualCache.preserve(e,prior==null?getAssets().open(e.path):new FileInputStream(new File(prior,e.path)));}catch(Exception ignored){}
+            }
             try(FileOutputStream s=new FileOutputStream(new File(tmp,"manifest.json"))){s.write(manifest);s.getFD().sync();}
             progress("installing",completedBytes,total,completedFiles,numberOfFiles,"","");
             File finalDir=new File(store,hash);
@@ -279,7 +322,7 @@ public class MainActivity extends Activity {
             if(!tmp.renameTo(finalDir))throw new IOException("Não foi possível concluir a atualização.");
             tmp=null;
             if(!prefs.edit().putString("active",hash).commit())throw new IOException("Não foi possível salvar a versão.");
-            activeDir=finalDir;installedHash=hash;
+            activeDir=finalDir;installedHash=hash;gitVisualCache.install(next);
             terminal="installed";message="Atualização instalada com sucesso.";
             try{cleanup(hash);}catch(Exception ignored){/* Already activated; cleanup is best effort. */}
         }catch(Exception e){String msg=e.getMessage();message="Atualização não aplicada. A versão local foi preservada. "+(msg==null?"Verifique a conexão.":msg);}

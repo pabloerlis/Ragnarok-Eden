@@ -1,0 +1,54 @@
+'use strict';
+// Only validated repository paths, not arbitrary external URLs. The APK
+// verifies each response against the manifest/index and caches it privately.
+(function(root){
+  const deferred=/^assets\/(?:mobs|npcs|boards|episode-visuals)\/[a-z0-9-]+\.png$/;
+  const keyPattern=/^(?:(?:npc|mob|item)-[1-9]\d{0,8}|map-[a-z0-9_]{1,40})$/;
+  const entries=new Map();
+  let paths=[],promise=null,busy=false,progress={total:0,done:0,failed:0,running:false},saved=0;
+  function supported(){return root.EdenHost?.supportsGitVisuals?.()===true;}
+  function get(kind,id){
+    const key=kind+'-'+id;
+    return supported()&&keyPattern.test(key)?entries.get(key)||'':'';
+  }
+  async function read(path){const res=await root.fetch(path,{cache:'no-cache'});if(!res.ok)throw Error('Arquivo Git não disponível.');return res.json();}
+  async function status(){
+    if(!supported())return;
+    try{const result=await read('git-visual-status.json');if(Array.isArray(result.paths))saved=new Set(result.paths.filter(p=>paths.includes(p))).size;}catch{/* No false coverage. */}
+  }
+  function load(){
+    if(!supported())return Promise.resolve();
+    if(!promise)promise=(async()=>{
+      const [manifest,index]=await Promise.all([read('manifest.json'),read('git-visuals.json')]);
+      if(manifest.schema!==1||index.schema!==1||!Array.isArray(manifest.files)||!Array.isArray(index.images))throw Error('Índice Git inválido.');
+      const list=new Set();
+      for(const f of manifest.files)if(f.deferred===true&&typeof f.path==='string'&&deferred.test(f.path))list.add(f.path);
+      for(const row of index.images){
+        if(typeof row.key!=='string'||!keyPattern.test(row.key)||row.path!=='git-visuals/'+row.key+'.png'||entries.has(row.key))throw Error('Imagem Git inválida.');
+        entries.set(row.key,row.path);list.add(row.path);
+      }
+      paths=[...list];await status();
+    })().catch(()=>{paths=[];entries.clear();promise=null;});
+    return promise;
+  }
+  function stats(){return {supported:supported(),available:paths.length,saved,...progress};}
+  async function downloadAll(onProgress=()=>{}){
+    if(!supported()||busy)return stats();
+    busy=true;
+    try{
+      await load();progress={total:paths.length,done:0,failed:0,running:true};onProgress(stats());
+      // Sequential: do not flood GitHub or consume a burst of mobile data.
+      for(const path of paths){
+        try{
+          const r=await root.fetch(path,{cache:'no-cache'});
+          if(!r.ok||!(await r.arrayBuffer()).byteLength)throw Error('Imagem indisponível.');
+          progress.done++;
+        }catch{progress.failed++;}
+        onProgress(stats());
+      }
+      await status();
+    }finally{busy=false;progress.running=false;onProgress(stats());}
+    return stats();
+  }
+  root.EdenGitVisuals=Object.freeze({load,get,stats,downloadAll,supported,status});
+})(typeof window!=='undefined'?window:globalThis);

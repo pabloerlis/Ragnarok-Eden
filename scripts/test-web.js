@@ -117,6 +117,14 @@ setImmediate(()=>{
   run("var savedRef=db.monsterReferences.Megalodon; db.monsterReferences.Megalodon={id:1064,url:'https://example.com/mob/1064'}");
   assert.equal(run("monsterReferenceLinks({objectives:[{action:'caçar',target:'Megalodon'}]})"),"");
   run("db.monsterReferences.Megalodon=savedRef");
+  // APK-base 4: an indexed entity renders an image directly, not an external link.
+  run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='mob'&&id===1064?'git-visuals/mob-1064.png':kind==='npc'&&id===4559?'git-visuals/npc-4559.png':'',stats:()=>({available:159,saved:0,running:false,total:0})}");
+  assert.match(run("card(missingQuest,true)"),/<img[^>]+src="git-visuals\/mob-1064.png"/);
+  assert.doesNotMatch(run("monsterReferenceLinks({objectives:[{action:'caçar',target:'Megalodon'}]})"),/href=/);
+  assert.match(run("npcReferenceLink('moc_para01 29/35')"),/<img[^>]+src="git-visuals\/npc-4559.png"/);
+  assert.doesNotMatch(run("npcReferenceLink('moc_para01 29/35')"),/href=/);
+  assert.match(run("gitVisualSettings()"),/Baixar todas as imagens do Git/);
+  run("delete window.EdenGitVisuals");
   // An exploratory text search includes above-level missions; bulk selection remains gated.
   run("profile().level=50; state.prefs.query='magmaring'");
   assert.equal(run("filtered().length"),1);

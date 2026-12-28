@@ -91,3 +91,13 @@ Os testes usam PNG sintético original e URL simulada; não baixam arte do jogo
 nem exigem chaves privadas. O CI roda o teste e gera o inventário atualizado
 como artefato. A cobertura contabilizada é somente a do catálogo local;
 a fila de IDs é o ponto de partida da próxima sessão.
+
+## Git sob demanda (APK-base 4)
+
+Para colocar arquivos PNG verificados no próprio repositório, preparar o pacote pelo pipeline e executar:
+
+```bash
+python3 scripts/prepare-git-visuals.py --install-pack .visual-cache/visual-bundle.json --version 1.26.3
+```
+
+O script preserva os bytes, indexa o ID exato, faz staging e valida o pacote. Publicar `visuals/`, `docs/git-visual-sources.json`, `web/git-visuals.json`, versão e manifesto no mesmo commit. O aplicativo busca o PNG no GitHub quando o cartão é aberto; o botão **Baixar todas as imagens do Git** preenche o cache offline. Nenhuma imagem é enviada pelo telefone. Os 159 PNGs históricos já no Git têm marcação deferida e a nova compilação não os embute. Arquivos novos no índice externo são limitados a 1.800 PNGs de até 512 KiB, dimensões até 512×512, cache privado de 128 MiB. Imagens ainda não cadastradas não são substituídas por outras.

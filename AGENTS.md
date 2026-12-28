@@ -35,6 +35,8 @@ Se houver uma tarefa explícita diferente, ela tem prioridade: realize-a e atual
 
 ## Disciplina de implementação e publicação
 
+- **Git sob demanda / APK-base 4:** o GitHub é o repositório central dos PNGs. Novos arquivos ficam em `visuals/`, identificados por tipo/ID e validados por `scripts/prepare-git-visuals.py`; use o pacote conferido com `--install-pack` para preparar os arquivos de uma vez. Não incorporar imagens novas ao APK ou ao pacote web integral. O aplicativo carrega de Git por SHA-256, guarda cópia local e oferece download em lote; não enviar arquivos do dispositivo ao Git.
+
 - **Automação visual (28/12/2026):** iniciar com `python3 scripts/visual-pipeline.py plan --next 15`, não reconstruir inventário ou tarefas mecânicas no chat. Registrar uma vez as fontes aprovadas por ID em `docs/visual-sources.json`; usar `build` para download com cache SHA-256, validação raster, mesclagem e, se solicitado, cifragem RSA com a chave pública existente. Usar `--apply --version X.Y.Z` somente depois de verificar o lote; publicar o pacote e manifesto juntos. O [manual do pipeline](docs/PIPELINE_VISUAL.md) detalha todo o processo, inclusive IDs ainda sem imagem e itens sem identidade. Não contabilizar uma ficha ou fixture de teste como imagem.
 
 - Leia o manual de manutenção e o README antes de alterar arquivos. Faça mudanças pequenas e revisáveis. Confirme o branch e commit-base; nunca sobrescreva alterações concorrentes.

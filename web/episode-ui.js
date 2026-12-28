@@ -28,8 +28,8 @@ function episodeVisuals(entry){
     const npc=valid&&v.kind==='npc'&&v.id?Object.values(db?.npcReferences||{}).find(r=>r.id===v.id&&r.image):null;
     const imported=valid&&v.id?privateVisualThumbnail(v.kind,v.id,v.name):'';
     const local=imported||(valid&&v.image?'<img class="monster-thumbnail" src="'+esc(visualAssetSrc(v.image.path))+'" alt="" width="56" height="56" loading="lazy" decoding="async">':valid&&v.id&&v.kind==='mob'?monsterThumbnail({action:'caçar',target:v.name}):npc?referenceThumbnail(npc,'npcs'):'');
-    const link=local?esc(v.name):valid&&v.url?externalLink(v.url,v.name):esc(v.name);
-    return '<span class="episode-visual">'+local+'<span>'+link+(!local?'<small>'+((valid&&v.url)?'Imagem não instalada · ficha online':'Imagem e ficha pendentes')+'</small>':'')+'</span></span>';
+    const link=local||window.EdenGitVisuals?.supported()?esc(v.name):valid&&v.url?externalLink(v.url,v.name):esc(v.name);
+    return '<span class="episode-visual">'+local+'<span>'+link+(!local?'<small>'+(window.EdenGitVisuals?.supported()?'Imagem ainda não cadastrada':(valid&&v.url)?'Imagem não instalada · ficha online':'Imagem e ficha pendentes')+'</small>':'')+'</span></span>';
   }).join('')+'</div>';
 }
 function episodeValidate(data){
