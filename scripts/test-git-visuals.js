@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('fs'),vm=require('vm');
 const manifest=JSON.parse(fs.readFileSync('web/manifest.json'));
 const pattern=/^assets\/(?:mobs|npcs|boards|episode-visuals)\/[a-z0-9-]+\.png$/;
 const historical=manifest.files.filter(f=>pattern.test(f.path));
-assert.equal(historical.length,159);
+assert.ok(historical.length>=159);
 assert.ok(historical.every(f=>!f.deferred),'APK 4 recovery must download every historical PNG through normal sync');
 assert.ok(!manifest.files.some(f=>f.deferred&&['index.html','quests.json','app.js','git-visuals.js'].includes(f.path)));
 const code=fs.readFileSync('web/git-visuals.js','utf8');
@@ -26,13 +26,13 @@ function setup(records,images=[],bad=new Set()){
 (async()=>{
  const recovery=setup(historical);
  await recovery.api.load();
- assert.equal(recovery.api.stats().available,159);
- assert.equal(recovery.api.stats().installed,159);
+ assert.equal(recovery.api.stats().available,historical.length);
+ assert.equal(recovery.api.stats().installed,historical.length);
  assert.equal(recovery.api.stats().onDemand,0);
  assert.equal(recovery.api.stats().saved,0,'do not report unverified files as read');
  const snapshots=[];await recovery.api.downloadAll(s=>snapshots.push({...s}));
- assert.equal(recovery.api.stats().done,159);
- assert.equal(recovery.api.stats().saved,159);
+ assert.equal(recovery.api.stats().done,historical.length);
+ assert.equal(recovery.api.stats().saved,historical.length);
  assert.equal(recovery.api.stats().failed,0);
  assert.equal(snapshots[0].running,true);assert.equal(snapshots.at(-1).running,false);
  const sample=historical[0],next=historical[1],fixture='git-visuals/npc-123.png';

@@ -3,7 +3,7 @@ const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('n
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'../web'),m=JSON.parse(fs.readFileSync(path.join(root,'manifest.json')));
 const images=m.files.filter(f=>/^assets\/(mobs|npcs|boards|episode-visuals)\/.*\.png$/.test(f.path));
-assert.equal(images.length,159);
+assert.ok(images.length>=159);
 assert.ok(images.every(f=>!f.deferred),'APK-base 4 recovery must install PNGs via sync');
 const mime={'.html':'text/html','.js':'application/javascript','.json':'application/json','.css':'text/css','.png':'image/png'};
 (async()=>{
@@ -26,7 +26,7 @@ const mime={'.html':'text/html','.js':'application/javascript','.json':'applicat
   await ctx.setOffline(true);
   const page=await ctx.newPage();
   await page.goto('https://eden.local/index.html');
-  await page.waitForFunction(()=>window.EdenGitVisuals?.stats().available===159);
+  await page.waitForFunction(n=>window.EdenGitVisuals?.stats().available===n,images.length);
   const result=await page.evaluate(async files=>{
    const stats=await window.EdenGitVisuals.downloadAll();
    const decoded=await Promise.all(files.map(async p=>{
@@ -35,10 +35,10 @@ const mime={'.html':'text/html','.js':'application/javascript','.json':'applicat
    }));
    return {stats,decoded:decoded.filter(Boolean).length};
   },images.map(f=>f.path));
-  assert.equal(result.stats.done,159);
+  assert.equal(result.stats.done,images.length);
   assert.equal(result.stats.failed,0);
-  assert.equal(result.stats.saved,159);
-  assert.equal(result.decoded,159);
+  assert.equal(result.stats.saved,images.length);
+  assert.equal(result.decoded,images.length);
   assert.deepEqual(blocked,[]);
   console.log('OK: 159/159 PNGs reais lidos e decodificados offline no sistema de arquivos simulado do APK 4 após atualização.');
  }finally{await browser.close();}

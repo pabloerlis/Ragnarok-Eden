@@ -5,7 +5,7 @@
 ## Estado confirmado — 28/12/2026
 
 - Repositório: [pabloerlis/Ragnarok-Eden](https://github.com/pabloerlis/Ragnarok-Eden), branch `main`.
-- Pacote web: **1.26.4**; o commit-base 1.16.2 foi [918ba6d1](https://github.com/pabloerlis/Ragnarok-Eden/commit/918ba6d1d8f78f53ed44ed0e707827d341c2d12a). Consulte o histórico da main para o SHA desta atualização.
+- Pacote web: **1.26.5**; o commit-base 1.16.2 foi [918ba6d1](https://github.com/pabloerlis/Ragnarok-Eden/commit/918ba6d1d8f78f53ed44ed0e707827d341c2d12a). Consulte o histórico da main para o SHA desta atualização.
 - 343 missões (304 do Éden + 39 caçadas complementares); 345 alvos de caça nomeados distintos no catálogo inteiro: 159 PNGs locais existentes, 186 fichas individuais LATAM. Nas placas regulares são 237 alvos distintos, 159 PNGs e 78 fichas.
 - A versão 1.15.0 adicionou 20 imagens: 14 na placa 130+ e 6 pendências das placas anteriores. Todas foram baixadas de páginas oficiais do Ragnarok Online de PC, convertidas para PNG estático e conferidas visualmente; não são imagens de Ragnarok Mobile.
 - Manifesto da versão anterior 1.15.0: 169 arquivos, 1.882.054 bytes. Índice de miniaturas e manifesto foram verificados no GitHub após a publicação. Validador e as cinco suítes JavaScript passaram; não houve teste em dispositivo Android físico.
@@ -127,7 +127,11 @@ Acrescente uma entrada a cada sessão significativa, inclusive se abortada. Regi
 
 - **28/12/2026 — 1.26.4:** integradas ilustrações PNG dos itens Perna de Gafanhoto (940) e Coração de Sereia (950), obtidas das páginas correspondentes do Database LATAM (`https://latamro.com/img/colecao/940.png` e `https://latamro.com/img/colecao/950.png`). Aparecem em objetivos de coleta/entrega e são baixadas pelo atualizador comum. Preservados 343 objetivos e APK existente; 178 arquivos verificados no manifesto. Testes de catálogo, pacote e interface JS passaram; navegador e Android físico pendentes. 669 IDs estruturados, 67 ocorrências sem ID e demais itens/mapas permanecem pendentes; o transporte Git sob demanda ainda requer investigação.
 
+- **28/12/2026 — 1.26.5:** primeiro lote da placa 1–39: sprites de Zangão (1004), Muka (1055), Sapo de Thara (1034), Megalodon (1064) e imagens dos itens Pata Pegajosa (918) e Tentáculo (962). Arquivos obtidos por ID de `latamro.com/img/monstros/ID.png` e `latamro.com/img/colecao/ID.png`; confira o trabalho visual no dispositivo. Os objetivos da placa ainda incluem Tronco Estéril sem identificação de item confirmada; NPCs, placas e mapas permanecem incompletos. O índice total contém 162 miniaturas de monstros e quatro imagens de itens, com 343 missões. Verificados manifesto, catálogo, regressões JS e pacote local; navegador e Android físico pendentes.
+
 ## Próximo passo
+
+**Placas em sequência:** resolver o ID exato de Tronco Estéril e anexar sua imagem; verificar os NPCs e mapas da placa 1–39, depois prosseguir para a placa 40–69, missão por missão. Não considerar cobertura completa sem imagem real.
 
 **Próximo lote visual:** ampliar os itens das missões por ID exato com arquivos PNG no pacote, e depois NPCs, monstros e mapas; validar identidade e imagens reais, mantendo o fluxo de atualização sem APK novo. Os dois itens 940 e 950 já estão integrados.
 
