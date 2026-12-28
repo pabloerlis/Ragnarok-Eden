@@ -46,6 +46,7 @@ jobs:
           python3 scripts/test-package.py
           node scripts/test-web.js
           node scripts/test-visual-encrypted.js
+          node scripts/test-application-key.js
           python3 scripts/test-visual-crypto.py
           node scripts/test-mission-flow.js
           node scripts/test-route-engine.js
