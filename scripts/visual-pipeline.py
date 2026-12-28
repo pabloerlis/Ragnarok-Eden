@@ -109,7 +109,7 @@ def inventory(repo):
             ref=refs.get(name,{})
             record(kind,name,f"{kind}:{ref['id']}" if ref else None,name in sprites if kind=="mob" else bool(ref.get("image")))
         for code in quest["maps"]:
-            record("map",code,"map:"+code,(web/"assets/maps"/(code+".webp")).is_file())
+            record("map",code,"map:"+code,((web/"assets/maps"/(code+".webp")).is_file() or (repo/"visuals/packed/assets/maps"/(code+".webp")).is_file()))
         boards[board].append({"id":quest["id"],"name":quest["name"],"entities":entities})
     plan["missionsByBoard"]=dict(boards)
     return plan, public

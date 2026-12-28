@@ -128,7 +128,11 @@ require(sprites_match is not None, "Índice de miniaturas inválido")
 sprites = json.loads(sprites_match[1])
 require(set(sprites) <= named_targets, "Miniaturas fora dos objetivos nomeados")
 require(set(sprites) | set(monster_refs) == named_targets, "Alvo nomeado sem miniatura nem ficha")
-require(all((root/file).is_file() for file in sprites.values()), "Arquivo de miniatura ausente")
+pack_helper=runpy.run_path(str(Path(__file__).with_name("pack-static-visuals.py")))
+pack_helper["sync"](root.parent,check=True)
+def asset_file(path):return pack_helper["asset_file"](root.parent,path)
+def asset_paths(kind):return set(pack_helper["asset_paths"](root.parent,kind))
+require(all(asset_file(file).is_file() for file in sprites.values()), "Arquivo de miniatura ausente")
 require(len({ref["id"] for ref in monster_refs.values()}) == len(monster_refs), "ID de referência de monstro duplicado")
 
 check_png = runpy.run_path(str(Path(__file__).with_name("prepare-sprites.py")))["check_png"]
@@ -142,9 +146,9 @@ for name,ref in item_refs.items():
     if "image" in ref:
         img=ref["image"]
         require(isinstance(img,dict) and img.get("path")==f"assets/items/{ref['id']}.png" and nonempty(img.get("source")) and nonempty(img.get("provenance")), f"Imagem de item inválida: {name}")
-        check_png(root/img["path"])
+        check_png(asset_file(img["path"]))
         item_paths.add(img["path"])
-require(item_paths=={p.relative_to(root).as_posix() for p in (root/"assets/items").glob("*.png")}, "PNG de item sem registro")
+require(item_paths==asset_paths("items"), "PNG de item sem registro")
 print(f"Itens do Éden: {len(item_refs)} identificados, {len(item_paths)} PNGs locais.")
 registered_reference_images = set()
 
@@ -157,7 +161,7 @@ def check_npc_ref(ref, label, kind):
         require(isinstance(img, dict) and img.get("path") == f"assets/{kind}/{ref['id']}.png"
                 and nonempty(img.get("source")) and nonempty(img.get("permission")),
                 f"Imagem sem identidade, origem ou autorização documentada: {label}")
-        path = root / img["path"]
+        path = asset_file(img["path"])
         require(path.is_file(), f"Imagem cadastrada não encontrada: {label}")
         check_png(path)
         registered_reference_images.add(img["path"])
@@ -176,8 +180,7 @@ require(set(board_refs) == {"1–39","40–69","70–99","100–110","120–140"
 for board, ref in board_refs.items():
     check_npc_ref(ref, board, "boards")
     require(exact_coord(ref.get("coord")), f"Placa sem coordenada: {board}")
-actual_reference_images = {p.relative_to(root).as_posix() for kind in ("npcs", "boards")
-                           for p in (root / "assets" / kind).glob("*.png")}
+actual_reference_images = asset_paths("npcs") | asset_paths("boards")
 require(actual_reference_images == registered_reference_images, "Imagem de NPC/placa sem registro correspondente")
 # Published bundle is a local resource with documented permission for every
 # raster. Personal packs are not allowed into this public build.
@@ -261,8 +264,8 @@ for ep in episode_catalog["episodes"]:
             if "image" in v:
                 img = v["image"]
                 require(isinstance(img,dict) and img.get("path")==f"assets/episode-visuals/{v['kind']}-{v['id']}.png" and nonempty(img.get("source")) and nonempty(img.get("permission")), f"Imagem de episódio sem procedência: {v['name']}")
-                require((root / img["path"]).is_file(), f"Imagem de episódio não encontrada: {v['name']}")
-                check_png(root / img["path"])
+                require(asset_file(img["path"]).is_file(), f"Imagem de episódio não encontrada: {v['name']}")
+                check_png(asset_file(img["path"]))
                 episode_images.add(img["path"])
             entities[key] = v
     def embedded(v):
@@ -271,7 +274,7 @@ for ep in episode_catalog["episodes"]:
     links = sum("url" in v and not embedded(v) for v in entities.values())
     print(f"Episódio {ep['id']} — inventário parcial: {local} imagens existentes, {links} fichas online, {len(entities)-local-links} identificações pendentes ({len(entities)} entidades estruturadas).")
 require(bundle_keys <= known_bundle_keys, "Imagem incorporada sem identidade cadastrada")
-require(episode_images == {p.relative_to(root).as_posix() for p in (root / "assets" / "episode-visuals").glob("*.png")}, "Imagem de episódio sem registro")
+require(episode_images == asset_paths("episode-visuals"), "Imagem de episódio sem registro")
 
 adj = data.get("mapAdjacency",{})
 adjSources = data.get("mapAdjacencySources",{})
@@ -313,7 +316,8 @@ require(paths=={p.relative_to(root).as_posix() for p in root.rglob("*") if p.is_
 external = runpy.run_path(str(Path(__file__).with_name("prepare-git-visuals.py")))["generate"](root.parent)
 require(read_json(root/"git-visuals.json")==external,"Índice de imagens Git divergente")
 normal_visuals = sum(bool(re.fullmatch(r'assets/(?:mobs|npcs|boards|episode-visuals|items)/[a-z0-9-]+[.]png|assets/maps/[a-z0-9_]+[.]webp', f['path'])) and not f.get('deferred',False) for f in files)
-print(f"Imagens Git: {normal_visuals} instaladas via atualização; {sum(bool(f.get('deferred')) for f in files)} diferidas; {len(external['images'])} externas.")
+packed_count=sum(1 for p in (root.parent/"visuals/packed").rglob("*") if p.is_file())
+print(f"Imagens Git: {normal_visuals + packed_count} instaladas via atualização; {sum(bool(f.get('deferred')) for f in files)} diferidas; {len(external['images'])} externas.")
 print(f"OK: {len(quests)} missões únicas, {len(sources)} fontes, {len(paths)} arquivos íntegros ({total:,} bytes).")
 print("Placas:", dict(Counter(q["board"] for q in quests)))
 print("Evidência de mapa:", dict(Counter(q["mapEvidence"] for q in quests)))

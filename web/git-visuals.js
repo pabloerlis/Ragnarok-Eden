@@ -25,6 +25,10 @@
       for(const f of manifest.files)if(typeof f.path==='string'&&visualPath.test(f.path)){
         list.add(f.path);sizes.set(f.path,f.size);if(f.deferred!==true)installed.add(f.path);
       }
+      for(const [path,row] of Object.entries(root.EdenPackedVisuals||{})){
+        if(!visualPath.test(path)||!Array.isArray(row)||!Number.isInteger(row[0])||row[0]<12||row[0]>524288||typeof row[1]!=='string'||list.has(path))throw Error('Grupo visual inválido.');
+        list.add(path);sizes.set(path,row[0]);installed.add(path);
+      }
       for(const row of index.images){
         if(typeof row.key!=='string'||!keyPattern.test(row.key)||row.path!=='git-visuals/'+row.key+'.png'||entries.has(row.key))throw Error('Imagem Git inválida.');
         entries.set(row.key,row.path);list.add(row.path);sizes.set(row.path,row.size);
@@ -42,9 +46,16 @@
       // Sequential: do not flood GitHub or consume a burst of mobile data.
       for(const path of paths){
         try{
-          const r=await root.fetch(path,{cache:'no-cache'});
-          if(!r.ok)throw Error('Imagem indisponível.');
-          const bytes=new Uint8Array(await r.arrayBuffer()),expected=sizes.get(path);
+          const packed=root.EdenPackedVisuals;
+          let bytes;
+          if(packed&&Object.prototype.hasOwnProperty.call(packed,path)){
+            bytes=Uint8Array.from(atob(packed[path][1]),ch=>ch.charCodeAt(0));
+          }else{
+            const r=await root.fetch(path,{cache:'no-cache'});
+            if(!r.ok)throw Error('Imagem indisponível.');
+            bytes=new Uint8Array(await r.arrayBuffer());
+          }
+          const expected=sizes.get(path);
           const png=[137,80,78,71,13,10,26,10].every((n,i)=>bytes[i]===n),webp=bytes.length>=12&&[82,73,70,70].every((n,i)=>bytes[i]===n)&&[87,69,66,80].every((n,i)=>bytes[i+8]===n);
           if((Number.isInteger(expected)&&bytes.length!==expected)||!(path.endsWith('.webp')?webp:png))throw Error('Imagem inválida.');
           verified.add(path);progress.done++;

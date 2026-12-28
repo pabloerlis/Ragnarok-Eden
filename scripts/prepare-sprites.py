@@ -3,6 +3,7 @@
 import argparse
 import json
 import re
+import runpy
 import struct
 import unicodedata
 from pathlib import Path
@@ -46,14 +47,14 @@ def index():
         if f in expected and expected[f] != name:
             raise ValueError(f"Colisão de nomes: {name} / {expected[f]}")
         expected[f] = name
-    directory = ROOT / "assets" / "mobs"
+    helper=runpy.run_path(str(Path(__file__).with_name("pack-static-visuals.py")))
     result = {}
-    if directory.exists():
-        for p in sorted(directory.glob("*.png")):
-            if p.name not in expected:
-                raise ValueError(f"Monstro não cadastrado: {p.name}")
-            check_png(p)
-            result[expected[p.name]] = "assets/mobs/" + p.name
+    for rel in helper["asset_paths"](ROOT.parent,"mobs"):
+        p=helper["asset_file"](ROOT.parent,rel)
+        if p.name not in expected:
+            raise ValueError(f"Monstro não cadastrado: {p.name}")
+        check_png(p)
+        result[expected[p.name]]=rel
     content = "window.EdenMobSprites = Object.freeze(" + json.dumps(result, ensure_ascii=True, sort_keys=True, indent=2) + ");\n"
     (ROOT / "monster-sprites.js").write_text(content, encoding="utf-8")
     print(f"{len(result)} miniaturas disponíveis de {len(expected)} alvos únicos.")
