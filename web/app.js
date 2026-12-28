@@ -374,7 +374,8 @@ function privateVisualThumbnail(kind,id,name){
   return gitVisualThumbnail(kind,id,name);
 }
 function gitVisualThumbnail(kind,id,name){
-  const path=window.EdenGitVisuals?.get(kind,id);
+  const localMaps=new Set(['beach_dun3','iz_dun01','moc_fild01','moc_fild02','pay_dun00','pay_fild02','pay_fild03','pay_fild08','prt_fild04','prt_fild05','prt_fild07']);
+  const path=(kind==='map'&&localMaps.has(id))?'assets/maps/'+id+'.webp':window.EdenGitVisuals?.get(kind,id);
   return path?'<img class="monster-thumbnail git-visual" src="'+esc(path)+'" alt="'+esc(name||'')+'" width="56" height="56" loading="lazy" decoding="async">':'';
 }
 function referenceThumbnail(ref,kind) {
@@ -430,7 +431,7 @@ function relatedHuntPanel(q,hunts){
   }).join('')+'<p class="muted">Confirme cada contador no jogo; compartilhar o mapa não garante que todos os abates contem para ambas.</p></div></details>';
 }
 function monsterThumbnail(o) {
-  const itemImages={'Perna de Gafanhoto':'assets/items/940.png','Coração de Sereia':'assets/items/950.png','Pata Pegajosa':'assets/items/918.png','Tentáculo':'assets/items/962.png'};
+  const itemImages={'Perna de Gafanhoto':'assets/items/940.png','Coração de Sereia':'assets/items/950.png','Pata Pegajosa':'assets/items/918.png','Tentáculo':'assets/items/962.png','Tronco Estéril':'assets/items/1068.png'};
   if(o.action!=='caçar'&&Object.prototype.hasOwnProperty.call(itemImages,o.target))return '<img class="monster-thumbnail" src="'+esc(visualAssetSrc(itemImages[o.target]))+'" alt="" width="56" height="56" loading="lazy" decoding="async">';
   if(o.action!=='caçar'||o.anyMonster)return '';
   const refs=db?.monsterReferences;const ref=refs&&Object.prototype.hasOwnProperty.call(refs,o.target)?refs[o.target]:null;
