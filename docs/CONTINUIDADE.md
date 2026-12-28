@@ -5,7 +5,7 @@
 ## Estado confirmado — 28/12/2026
 
 - Repositório: [pabloerlis/Ragnarok-Eden](https://github.com/pabloerlis/Ragnarok-Eden), branch `main`.
-- Pacote web: **1.26.6**; o commit-base 1.16.2 foi [918ba6d1](https://github.com/pabloerlis/Ragnarok-Eden/commit/918ba6d1d8f78f53ed44ed0e707827d341c2d12a). Consulte o histórico da main para o SHA desta atualização.
+- Pacote web: **1.26.7**; o commit-base 1.16.2 foi [918ba6d1](https://github.com/pabloerlis/Ragnarok-Eden/commit/918ba6d1d8f78f53ed44ed0e707827d341c2d12a). Consulte o histórico da main para o SHA desta atualização.
 - 343 missões (304 do Éden + 39 caçadas complementares); 345 alvos de caça nomeados distintos no catálogo inteiro: 159 PNGs locais existentes, 186 fichas individuais LATAM. Nas placas regulares são 237 alvos distintos, 159 PNGs e 78 fichas.
 - A versão 1.15.0 adicionou 20 imagens: 14 na placa 130+ e 6 pendências das placas anteriores. Todas foram baixadas de páginas oficiais do Ragnarok Online de PC, convertidas para PNG estático e conferidas visualmente; não são imagens de Ragnarok Mobile.
 - Manifesto da versão anterior 1.15.0: 169 arquivos, 1.882.054 bytes. Índice de miniaturas e manifesto foram verificados no GitHub após a publicação. Validador e as cinco suítes JavaScript passaram; não houve teste em dispositivo Android físico.
@@ -131,7 +131,11 @@ Acrescente uma entrada a cada sessão significativa, inclusive se abortada. Regi
 
 - **28/12/2026 — 1.26.6:** Tronco Estéril confirmado como item 1068 e imagem anexada; adicionados 11 minimapas reais para todos os códigos de mapa citados nas 12 missões da placa 1–39. Fontes `latamro.com/img/colecao/1068.png` e `latamro.com/img/mapas-192/CODIGO.webp`; arquivos validados e índice de mapas restrito aos códigos exatos. Catálogo de 343 missões, 195 arquivos; testes locais de manifesto, pacote e JS aprovados. Android físico e navegador pendentes. NPCs, imagem da placa, mapas de outras placas e objetivos não presentes continuam pendentes.
 
+- **28/12/2026 — 1.26.7:** reaproveitadas imagens já existentes no lote pessoal 01, com fonte de cada sprite registrada no catálogo: sete placas (4541, 4543, 4545, 4547, 4549, 4551, 4507) e cinco referências NPC/objeto (4507, 4559, 4508, 4412, 4413). A placa especial também tem referência como NPC; as sete placas compartilham a mesma arte, de acordo com o lote. Origem e situação não verificada da licença registradas, sem alegar autorização de terceiros. Confirmados IDs e coordenadas dos oito NPCs da placa inicial (5647, 5648, 5649, 5650, 6238, 6239, 5431, 3018), ainda sem imagem: a obtenção direta da página consultada retornou HTTP 403. A verificação no app agora inclui todos os PNGs de itens e WebPs de mapas: 190 arquivos visuais no catálogo, 207 arquivos totais. Testes unitários JS, pacote e validador aprovados; Android físico e regressão de navegador ainda não confirmados. As 343 missões e IDs foram preservados.
+
 ## Próximo passo
+
+**Próximo lote:** completar retratos dos oito NPCs da placa inicial por ID/coord confirmados, resolver os três objetivos regionais de Comodo que não têm NPC individual, e prosseguir para a placa 40–69. Todas as placas agora têm referência visual; não confundir as cinco fichas com cobertura de todos os NPCs.
 
 **Cobertura de imagens:** continuar placa por placa. Placa 1–39: itens e mapas dos objetivos têm imagem; identificar e anexar NPCs individuais e a placa. Depois completar 40–69 e seguintes. Não afirmar cobertura de NPCs/placas sem imagem verificada.
 

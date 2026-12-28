@@ -2,10 +2,10 @@
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
 const {chromium}=require('playwright');
 const root=path.resolve(__dirname,'../web'),m=JSON.parse(fs.readFileSync(path.join(root,'manifest.json')));
-const images=m.files.filter(f=>/^assets\/(mobs|npcs|boards|episode-visuals)\/.*\.png$/.test(f.path));
+const images=m.files.filter(f=>/^assets\/(mobs|npcs|boards|episode-visuals|items)\/.*\.png$|^assets\/maps\/.*\.webp$/.test(f.path));
 assert.ok(images.length>=159);
 assert.ok(images.every(f=>!f.deferred),'APK-base 4 recovery must install PNGs via sync');
-const mime={'.html':'text/html','.js':'application/javascript','.json':'application/json','.css':'text/css','.png':'image/png'};
+const mime={'.html':'text/html','.js':'application/javascript','.json':'application/json','.css':'text/css','.png':'image/png','.webp':'image/webp'};
 (async()=>{
  const browser=await chromium.launch({headless:true});
  try{
@@ -40,6 +40,6 @@ const mime={'.html':'text/html','.js':'application/javascript','.json':'applicat
   assert.equal(result.stats.saved,images.length);
   assert.equal(result.decoded,images.length);
   assert.deepEqual(blocked,[]);
-  console.log('OK: 159/159 PNGs reais lidos e decodificados offline no sistema de arquivos simulado do APK 4 após atualização.');
+  console.log('OK: '+images.length+' imagens reais lidas e decodificadas offline após atualização simulada.');
  }finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1;});

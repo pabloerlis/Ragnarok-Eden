@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.26.6",
+  "version": "1.26.7",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-28",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -17550,27 +17550,52 @@
     "moc_para01 16/33": {
       "id": 4507,
       "name": "Missões Especiais",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/4507/missoes-especiais"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4507/missoes-especiais",
+      "image": {
+        "path": "assets/npcs/4507.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-857_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "moc_para01 29/35": {
       "id": 4559,
       "name": "Estoquista",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/4559/estoquista"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4559/estoquista",
+      "image": {
+        "path": "assets/npcs/4559.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-995_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "moc_para01 18/35": {
       "id": 4508,
       "name": "Monstrólogo",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/4508/monstrologo"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4508/monstrologo",
+      "image": {
+        "path": "assets/npcs/4508.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-88_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "mid_camp 271/244": {
       "id": 4412,
       "name": "Zeca",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/4412/zeca"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4412/zeca",
+      "image": {
+        "path": "assets/npcs/4412.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-538_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "mid_camp 273/242": {
       "id": 4413,
       "name": "Téo",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/4413/teo"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4413/teo",
+      "image": {
+        "path": "assets/npcs/4413.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-921_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "prt_maze01 97/21": {
       "id": 6413,
@@ -18501,6 +18526,46 @@
       "name": "Munkenro (Ruptura)",
       "id": 4495,
       "url": "https://ragnaplace.com/pt/ro/latam/npc/4495"
+    },
+    "payon 173/77": {
+      "id": 5647,
+      "name": "Pai Nervoso",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5647/pai-nervoso"
+    },
+    "payon 217/94": {
+      "id": 5648,
+      "name": "Moça Assustada",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5648/moca-assustada"
+    },
+    "payon 237/64": {
+      "id": 5649,
+      "name": "Vovozinha",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5649/vovozinha"
+    },
+    "payon 239/64": {
+      "id": 5650,
+      "name": "Vovozinho",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5650/vovozinho"
+    },
+    "prt_fild05 353/221": {
+      "id": 6238,
+      "name": "Paulinho",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6238/paulinho"
+    },
+    "prt_fild05 351/220": {
+      "id": 6239,
+      "name": "Aninha",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6239/aninha"
+    },
+    "pay_arche 41/133": {
+      "id": 5431,
+      "name": "Guarda",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5431/guarda"
+    },
+    "izlude 132/207": {
+      "id": 3018,
+      "name": "Instrutora Pontis",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3018/instrutora-pontis"
     }
   },
   "boardReferences": {
@@ -18508,43 +18573,78 @@
       "id": 4541,
       "name": "Missões 1–39",
       "coord": "moc_para01 34/38",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/4541/missoes-1-39"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4541/missoes-1-39",
+      "image": {
+        "path": "assets/boards/4541.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-857_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "40–69": {
       "id": 4543,
       "name": "Missões 40–69",
       "coord": "moc_para01 36/38",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/4543/missoes-40-69"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4543/missoes-40-69",
+      "image": {
+        "path": "assets/boards/4543.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-857_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "70–99": {
       "id": 4545,
       "name": "Missões 70–99",
       "coord": "moc_para01 38/38",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/4545/missoes-70-99"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4545/missoes-70-99",
+      "image": {
+        "path": "assets/boards/4545.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-857_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "100–110": {
       "id": 4547,
       "name": "Missões 100–110",
       "coord": "moc_para01 40/38",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/4547/missoes-100-110"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4547/missoes-100-110",
+      "image": {
+        "path": "assets/boards/4547.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-857_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "120–140": {
       "id": 4549,
       "name": "Missões 120–140",
       "coord": "moc_para01 42/38",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/4549/missoes-120-140"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4549/missoes-120-140",
+      "image": {
+        "path": "assets/boards/4549.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-857_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "130+": {
       "id": 4551,
       "name": "Missões Avançadas",
       "coord": "moc_para01 44/38",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/4551/missoes-avancadas"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4551/missoes-avancadas",
+      "image": {
+        "path": "assets/boards/4551.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-857_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     },
     "Especiais": {
       "id": 4507,
       "name": "Missões Especiais",
       "coord": "moc_para01 16/33",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/4507/missoes-especiais"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4507/missoes-especiais",
+      "image": {
+        "path": "assets/boards/4507.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-857_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada."
+      }
     }
   }
 }

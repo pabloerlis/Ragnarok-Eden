@@ -2,7 +2,7 @@
 // Only validated repository paths, not arbitrary external URLs. The APK
 // verifies each response against the manifest/index and caches it privately.
 (function(root){
-  const deferred=/^assets\/(?:mobs|npcs|boards|episode-visuals)\/[a-z0-9-]+\.png$/;
+  const visualPath=/^assets\/(?:mobs|npcs|boards|episode-visuals|items)\/[a-z0-9-]+\.png$|^assets\/maps\/[a-z0-9_]+\.webp$/;
   const keyPattern=/^(?:(?:npc|mob|item)-[1-9]\d{0,8}|map-[a-z0-9_]{1,40})$/;
   const entries=new Map();
   let paths=[],sizes=new Map(),installed=new Set(),verified=new Set(),cached=new Set(),promise=null,busy=false,progress={total:0,done:0,failed:0,running:false};
@@ -22,7 +22,7 @@
       const [manifest,index]=await Promise.all([read('manifest.json'),read('git-visuals.json')]);
       if(manifest.schema!==1||index.schema!==1||!Array.isArray(manifest.files)||!Array.isArray(index.images))throw Error('Índice Git inválido.');
       const list=new Set();
-      for(const f of manifest.files)if(typeof f.path==='string'&&deferred.test(f.path)){
+      for(const f of manifest.files)if(typeof f.path==='string'&&visualPath.test(f.path)){
         list.add(f.path);sizes.set(f.path,f.size);if(f.deferred!==true)installed.add(f.path);
       }
       for(const row of index.images){
@@ -45,7 +45,8 @@
           const r=await root.fetch(path,{cache:'no-cache'});
           if(!r.ok)throw Error('Imagem indisponível.');
           const bytes=new Uint8Array(await r.arrayBuffer()),expected=sizes.get(path);
-          if(bytes.length<8||(Number.isInteger(expected)&&bytes.length!==expected)||![137,80,78,71,13,10,26,10].every((n,i)=>bytes[i]===n))throw Error('PNG inválido.');
+          const png=[137,80,78,71,13,10,26,10].every((n,i)=>bytes[i]===n),webp=bytes.length>=12&&[82,73,70,70].every((n,i)=>bytes[i]===n)&&[87,69,66,80].every((n,i)=>bytes[i+8]===n);
+          if((Number.isInteger(expected)&&bytes.length!==expected)||!(path.endsWith('.webp')?webp:png))throw Error('Imagem inválida.');
           verified.add(path);progress.done++;
         }catch{verified.delete(path);cached.delete(path);progress.failed++;}
         onProgress(stats());

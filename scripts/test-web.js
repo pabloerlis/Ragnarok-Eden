@@ -78,7 +78,7 @@ setImmediate(()=>{
   assert.equal(data.monsterReferences['Ursinho Azul'].id,20259);
   assert.match(run("npcReferenceLink('moc_para01 29 35')"),/4559.*Estoquista/);
   assert.equal(run("npcReferenceLink('moc_para01 29/34')"),'');
-  assert.match(run("boardReferenceLink('130+')"),/4551.*Ver placa online/);
+  assert.match(run("boardReferenceLink('130+')"),/assets\/boards\/4551.png/);
   assert.match(run("boardReferenceLink('130+')"),/44\/38/);
   assert.equal(run("boardReferenceLink('Diárias')"),'');
   assert.equal(run("verifiedNpcLink({id:4559,name:'Estoquista',url:'https://ragnaplace.com/pt/ro/latam/npc/4560'})"),'');
