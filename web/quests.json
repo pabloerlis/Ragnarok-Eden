@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.1",
+  "version": "1.27.2",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-28",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -18213,12 +18213,26 @@
     "ba_pw02 42/267": {
       "id": 815,
       "name": "Rensiz",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/815/rensiz"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/815/rensiz",
+      "image": {
+        "path": "assets/npcs/746.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10345_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/746/adoren",
+        "sharedSpriteFromNpc": 746
+      }
     },
     "ba_lib 157/19": {
       "id": 726,
       "name": "Bibliotecária Beta",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/726/bibliotecaria-beta"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/726/bibliotecaria-beta",
+      "image": {
+        "path": "assets/npcs/746.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10345_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/746/adoren",
+        "sharedSpriteFromNpc": 746
+      }
     },
     "ba_lib 84/85": {
       "id": 728,
@@ -18385,7 +18399,14 @@
     "prt_cas_q 26/30": {
       "name": "Camareiro Belle",
       "id": 6103,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/6103/camareiro"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6103/camareiro",
+      "image": {
+        "path": "assets/npcs/5987.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-967_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5987/camareiro",
+        "sharedSpriteFromNpc": 5987
+      }
     },
     "prt_cas_q 19/85": {
       "name": "Kronecker G. Heine",
@@ -18612,7 +18633,14 @@
     "ein_fild04 275/342": {
       "name": "Comandante da Tropa",
       "id": 1535,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/1535"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1535",
+      "image": {
+        "path": "assets/npcs/7236.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10198_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7236/insurgente",
+        "sharedSpriteFromNpc": 7236
+      }
     },
     "ein_fild04 284/332": {
       "name": "Lukie",
@@ -19032,7 +19060,14 @@
     "lhz_in01 136/260": {
       "name": "Munkenro (sede)",
       "id": 3591,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/3591"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3591",
+      "image": {
+        "path": "assets/npcs/5987.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-967_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5987/camareiro",
+        "sharedSpriteFromNpc": 5987
+      }
     },
     "moc_fild20 349/179": {
       "name": "Guarda da Fenda",
@@ -19042,7 +19077,14 @@
     "moc_fild22b 230/197": {
       "name": "Munkenro (Ruptura)",
       "id": 4495,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/4495"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4495",
+      "image": {
+        "path": "assets/npcs/5987.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-967_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5987/camareiro",
+        "sharedSpriteFromNpc": 5987
+      }
     },
     "payon 173/77": {
       "id": 5647,

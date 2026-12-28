@@ -1,0 +1,124 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.2",
+  "pending": [
+    {
+      "id": 5648,
+      "name": "Moça Assustada",
+      "coord": "payon 217/94",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5648/moca-assustada",
+      "status": "sprite_identificado_sem_doador_local",
+      "spriteId": 77
+    },
+    {
+      "id": 5649,
+      "name": "Vovozinha",
+      "coord": "payon 237/64",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5649/vovozinha",
+      "status": "sprite_identificado_sem_doador_local",
+      "spriteId": 863
+    },
+    {
+      "id": 5650,
+      "name": "Vovozinho",
+      "coord": "payon 239/64",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5650/vovozinho",
+      "status": "sprite_identificado_sem_doador_local",
+      "spriteId": 866
+    },
+    {
+      "id": 6238,
+      "name": "Paulinho",
+      "coord": "prt_fild05 353/221",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/6238/paulinho",
+      "status": "sem_png_local"
+    },
+    {
+      "id": 6239,
+      "name": "Aninha",
+      "coord": "prt_fild05 351/220",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/6239/aninha",
+      "status": "sem_png_local"
+    },
+    {
+      "id": 5431,
+      "name": "Guarda",
+      "coord": "pay_arche 41/133",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5431/guarda",
+      "status": "sprite_identificado_sem_doador_local",
+      "spriteId": 708,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5584/guarda"
+    },
+    {
+      "id": 3018,
+      "name": "Instrutora Pontis",
+      "coord": "izlude 132/207",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/3018/instrutora-pontis",
+      "status": "sprite_identificado_sem_doador_local",
+      "spriteId": 745
+    },
+    {
+      "id": 2973,
+      "name": "Biólogo",
+      "coord": "izlu2dun 105/68",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/2973",
+      "status": "mapa_confirma_id_coordenada_ficha_individual_indisponivel",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/izlu2dun/ilha-byalan"
+    },
+    {
+      "id": 2974,
+      "name": "Ambulante",
+      "coord": "izlu2dun 108/68",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/2974",
+      "status": "mapa_confirma_id_coordenada_ficha_individual_indisponivel",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/izlu2dun/ilha-byalan"
+    },
+    {
+      "id": 5646,
+      "name": "Pesquisador",
+      "coord": "payon 198/111",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5646",
+      "status": "sprite_identificado_sem_doador_local",
+      "spriteId": 754
+    },
+    {
+      "id": 1978,
+      "name": "Estudante de Magia",
+      "coord": "geffen 126/113",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1978",
+      "status": "sprite_identificado_sem_doador_local",
+      "spriteId": 755
+    },
+    {
+      "id": 1080,
+      "name": "Soldado",
+      "coord": "comodo 326/215",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1080",
+      "status": "sem_png_local"
+    },
+    {
+      "id": 1081,
+      "name": "Soldado",
+      "coord": "comodo 170/347",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1081",
+      "status": "sem_png_local"
+    },
+    {
+      "id": 929,
+      "name": "Explorador",
+      "coord": "cmd_fild01 40/320",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/929",
+      "status": "sem_png_local"
+    }
+  ],
+  "regionalLabelsWithoutId": [
+    "Comodo",
+    "Alberta",
+    "Hugel",
+    "Prontera",
+    "Izlude",
+    "Morroc",
+    "Payon"
+  ],
+  "regionalSource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+}

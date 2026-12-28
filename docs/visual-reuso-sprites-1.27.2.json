@@ -1,0 +1,78 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.2",
+  "aliases": [
+    {
+      "id": 726,
+      "donor": 746,
+      "map": "ba_lib",
+      "x": 157,
+      "y": 19,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/746/adoren",
+      "name": "Bibliotecária Beta",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/726/bibliotecaria-beta",
+      "path": "assets/npcs/746.png",
+      "sha256": "5d0a09290a67260742c55f72af5cc27c461c4f77345b5953e9d2c66c98ec116c"
+    },
+    {
+      "id": 815,
+      "donor": 746,
+      "map": "ba_pw02",
+      "x": 42,
+      "y": 267,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/746/adoren",
+      "name": "Rensiz",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/815/rensiz",
+      "path": "assets/npcs/746.png",
+      "sha256": "5d0a09290a67260742c55f72af5cc27c461c4f77345b5953e9d2c66c98ec116c"
+    },
+    {
+      "id": 1535,
+      "donor": 7236,
+      "map": "ein_fild04",
+      "x": 275,
+      "y": 342,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7236/insurgente",
+      "name": "Comandante da Tropa",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1535",
+      "path": "assets/npcs/7236.png",
+      "sha256": "ee4589246b87ec937fb58e688da0eaaa49d40d1b429245627842df90e0f4225c"
+    },
+    {
+      "id": 3591,
+      "donor": 5987,
+      "map": "lhz_in01",
+      "x": 136,
+      "y": 260,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5987/camareiro",
+      "name": "Munkenro (sede)",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/3591",
+      "path": "assets/npcs/5987.png",
+      "sha256": "87d8ee698a8dafe6afc21ee0c1bebbe0fd167161f77fb746623901b0320e0bb9"
+    },
+    {
+      "id": 4495,
+      "donor": 5987,
+      "map": "moc_fild22b",
+      "x": 230,
+      "y": 197,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5987/camareiro",
+      "name": "Munkenro (Ruptura)",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/4495",
+      "path": "assets/npcs/5987.png",
+      "sha256": "87d8ee698a8dafe6afc21ee0c1bebbe0fd167161f77fb746623901b0320e0bb9"
+    },
+    {
+      "id": 6103,
+      "donor": 5987,
+      "map": "prt_cas_q",
+      "x": 26,
+      "y": 30,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5987/camareiro",
+      "name": "Camareiro Belle",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/6103/camareiro",
+      "path": "assets/npcs/5987.png",
+      "sha256": "87d8ee698a8dafe6afc21ee0c1bebbe0fd167161f77fb746623901b0320e0bb9"
+    }
+  ]
+}

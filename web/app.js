@@ -178,7 +178,20 @@ function revealBoardContents(id){
   // Use window scroll explicitly rather than WebView-dependent scrollIntoView alignment.
   const r=header.getBoundingClientRect(), bar=$('.topbar')?.getBoundingClientRect();
   const inset=Math.max(8,(bar?.bottom??64)+8);
-  window.scrollTo(0,Math.max(0,window.scrollY+r.top-inset));
+  const top=Math.max(0,window.scrollY+r.top-inset);
+  // A board portrait and its navigation row can make the expanded header
+  // taller on short screens. Reveal at least the whole first mission when
+  // there is room, without scrolling past it or removing its board image.
+  const first=header.parentElement?.querySelector('.quest-toggle')?.getBoundingClientRect();
+  const nav=$('.bottom-nav')?.getBoundingClientRect();
+  const visibleBottom=nav&&nav.height>0?Math.min(window.innerHeight,nav.top):window.innerHeight;
+  let target=top;
+  if(first&&Number.isFinite(visibleBottom)&&first.height<=visibleBottom-inset-4){
+    const needed=window.scrollY+first.bottom-visibleBottom+4;
+    const max=window.scrollY+first.top-inset;
+    target=Math.max(top,Math.min(needed,max));
+  }
+  window.scrollTo(0,Math.max(0,target));
 }
 function setDisclosureLimit(key,value){const n=Number(value), max=key==='boardLimit'?boards.length-1:20;if(!Number.isInteger(n)||n<0||n>max)return;getPrefs()[key]=n;trimOpen(key==='boardLimit'?openBoards:openMissions,n);if(key==='missionLimit')trimOpen(openSteps,n);persist();render();}
 const missionBoards=boards.filter(b=>b!=='Todas');
