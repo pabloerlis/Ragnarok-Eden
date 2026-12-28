@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "server": "LATAM / Nidhogg",
-  "updated": "2026-12-27",
+  "updated": "2026-12-28",
   "episodes": [
     {
       "id": "17-1",
@@ -4273,6 +4273,2727 @@
         {
           "name": "Prisão de Prontera — NPCs e monstros",
           "url": "https://ragnaplace.com/pt/ro/latam/map/prt_prison"
+        }
+      ]
+    },
+    {
+      "id": "16-2",
+      "title": "16.2 · Terra Gloria",
+      "minLevel": 100,
+      "equipmentLevel": 125,
+      "requirement": "Nível 100 e Banquete Real (16.1) concluído. Comece com Nihil no seu aposento real.",
+      "campaignNote": "Campanha da Clana Nemieri, Base Militar e Werner. A conclusão libera Ilusión (17.1, nível 110). Separe as instâncias da história das repetíveis; preserve a Estrela da Bênção.",
+      "equipmentNote": "Ilustres requerem nível 125; troque Brasões de Honra no Ilustre Mascate. Marcas de Honra são outra moeda.",
+      "sideNote": "As diárias reiniciam às 4h segundo as fontes LATAM. Gêmeos e Festa das Idosas requerem desbloqueios próprios. Alguns pontos são locais de interação ou aproximação, não IDs de NPC. Confirme no jogo os pontos divergentes.",
+      "completeNote": "Terra Gloria marcado como concluído. Volte a Nihil no palácio e siga Ilusión no nível 110. As atividades da Clana e Base Militar podem ser repetidas.",
+      "equipmentRequirement": "Terra Gloria concluído e Brasões de Honra; nível de uso dos Ilustres 125.",
+      "equipmentLabel": "Equipamentos Ilustres",
+      "main": [
+        {
+          "id": "investigacao",
+          "title": "Investigação em Lighthalzen",
+          "summary": "Início após o Banquete Real.",
+          "steps": [
+            {
+              "id": "nihil",
+              "title": "Nihil e Spica",
+              "text": "Em seu aposento real, fale com Nihil, escute Spica e volte a conversar com Nihil.",
+              "navi": [
+                "prt_cas_q 21/39"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Nihil M. Heine",
+                  "id": 6145,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6145"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Spica Nerius"
+                }
+              ]
+            },
+            {
+              "id": "crux",
+              "title": "Aeroporto de Lighthalzen",
+              "text": "Procure Crux no aeroporto.",
+              "navi": [
+                "lhz_airport 189/39"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Crux"
+                }
+              ]
+            },
+            {
+              "id": "bairro",
+              "title": "Bairro pobre",
+              "text": "Passe pelo ponto de diálogo e solicite acesso ao bairro ao guarda. O passe de Três Amigos permite entrada; se não o possuir, tente novamente até o guarda liberar.",
+              "navi": [
+                "lighthalzen 184/292",
+                "lighthalzen 266/200"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Guarda"
+                }
+              ]
+            },
+            {
+              "id": "bruno",
+              "title": "Bruno",
+              "text": "Localize Bruno no bairro pobre e relate o ocorrido a Nihil no seu aposento.",
+              "navi": [
+                "lighthalzen 309/263",
+                "prt_cas_q 21/39"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Bruno"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Nihil M. Heine",
+                  "id": 6145,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6145"
+                }
+              ]
+            },
+            {
+              "id": "juno",
+              "title": "Crux em Juno",
+              "text": "No aeroporto, deixe Crux encaminhar você a Lighthalzen.",
+              "navi": [
+                "y_airport 168/41"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Crux"
+                }
+              ]
+            },
+            {
+              "id": "hotel",
+              "title": "Philophontess",
+              "text": "Vá ao hotel de Lighthalzen e ouça seu relato.",
+              "navi": [
+                "lhz_in02 239/148"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Philophontess"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "clana",
+          "title": "Descobrir Clana Nemieri",
+          "summary": "Acompanhe a Rebelião até o esconderijo.",
+          "steps": [
+            {
+              "id": "pessoa",
+              "title": "Pessoa Incomum",
+              "text": "Em Einbroch, fale com a pessoa indicada.",
+              "navi": [
+                "einbroch 239/269"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Pessoa Incomum"
+                }
+              ]
+            },
+            {
+              "id": "buraco",
+              "title": "Pequeno Buraco",
+              "text": "Encontre Nalandro e use a passagem.",
+              "navi": [
+                "einbroch 267/266"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Nalandro"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Pequeno Buraco"
+                }
+              ]
+            },
+            {
+              "id": "einbech",
+              "title": "Acompanhar Nalandro",
+              "text": "Siga os pontos indicados no próprio jogo em Einbech; ajude a pessoa desacordada a chegar ao esconderijo.",
+              "navi": [
+                "einbech 215/83"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Nalandro"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Pessoa desacordada"
+                }
+              ]
+            },
+            {
+              "id": "nalandro",
+              "title": "Entrada da Clana",
+              "text": "Converse com Nalandro, percorra o corredor e continue o diálogo até receber os pedidos dos membros.",
+              "navi": [
+                "rebel_in 21/45"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Nalandro (Clana Nemieri)"
+                }
+              ]
+            }
+          ],
+          "unlock": "Clana Nemieri"
+        },
+        {
+          "id": "rebeliao",
+          "title": "Reunir os insurgentes",
+          "summary": "Obtenha o apoio dos membros da Rebelião.",
+          "steps": [
+            {
+              "id": "elena",
+              "title": "Elena Bolkova",
+              "text": "Aceite o desafio. Entre pela sala de chat; derrote Elena em até 2 minutos. No caso de Arcebispos e evoluções, siga a condição especial do diálogo. Sorita Doritas permite sair da arena.",
+              "navi": [
+                "rebel_in 70/78"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Elena Bolkova",
+                  "id": 7011,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7011"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Elena Bolkova",
+                  "id": 3630,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3630"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Sorita Doritas"
+                },
+                {
+                  "kind": "item",
+                  "name": "Brasão de Honra",
+                  "id": 25155,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+                }
+              ]
+            },
+            {
+              "id": "rupert",
+              "title": "Rupert",
+              "text": "Fale com o Líder dos Insurgentes.",
+              "navi": [
+                "rebel_in 122/71"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Rupert, Líder dos Insurgentes"
+                }
+              ]
+            },
+            {
+              "id": "dien",
+              "title": "Veteranas",
+              "text": "Ao se aproximar da sala de guardas, aguarde a cena e fale com Dien até mencionar Est.",
+              "navi": [
+                "rebel_in 123/41"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Dien"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Guarda Larcis"
+                }
+              ]
+            },
+            {
+              "id": "est",
+              "title": "Comandante Est",
+              "text": "Procure a comandante no quarto das veteranas; obtenha a concordância e retorne a Rupert.",
+              "navi": [
+                "rebel_in 210/89",
+                "rebel_in 122/71"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Est Loveloy"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Rupert, Líder dos Insurgentes"
+                }
+              ]
+            },
+            {
+              "id": "larcis",
+              "title": "Conversa dos líderes",
+              "text": "Fale com Larcis e Rupert; quando Dien aparecer, converse e aguarde a cena de confronto.",
+              "navi": [
+                "rebel_in 122/71"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Guarda Larcis"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Rupert, Líder dos Insurgentes"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Dien"
+                }
+              ]
+            },
+            {
+              "id": "relatar",
+              "title": "Relatar a Nalandro",
+              "text": "Finalize os diálogos da Rebelião. Esta entrega abre atividades da Clana e as missões complementares.",
+              "navi": [
+                "rebel_in 21/45"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Nalandro (Clana Nemieri)"
+                },
+                {
+                  "kind": "item",
+                  "name": "Brasão de Honra",
+                  "id": 25155,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+                }
+              ]
+            }
+          ],
+          "rewards": "30 Brasões de Honra somando as entregas da fase",
+          "unlock": "Missões de Clana Nemieri, Gêmeos Levedev e Proibição dos Teleportes"
+        },
+        {
+          "id": "base-historia",
+          "title": "Invadir a Base Militar",
+          "summary": "Instância da campanha; não confundir com a repetível.",
+          "steps": [
+            {
+              "id": "combatente",
+              "title": "Combatente",
+              "text": "Fale com o Combatente na Clana.",
+              "navi": [
+                "rebel_in 65/46"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Combatente"
+                }
+              ]
+            },
+            {
+              "id": "nihil",
+              "title": "Hotel em Einbroch",
+              "text": "Converse com Nihil. A posição do guia atual é 269/285; a wiki antiga indica 274/243. Confira o NPC no hotel.",
+              "navi": [
+                "ein_in01 269/285"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Nihil (hotel de Einbroch)"
+                }
+              ]
+            },
+            {
+              "id": "reservar",
+              "title": "Reservar a instância",
+              "text": "Crie um grupo, reserve com Julian e use o Comandante da Tropa para entrar.",
+              "navi": [
+                "ein_fild04 281/337",
+                "ein_fild04 275/342"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Julian",
+                  "id": 1534,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1534"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Comandante da Tropa",
+                  "id": 1535,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1535"
+                }
+              ]
+            },
+            {
+              "id": "primeira-luta",
+              "title": "Limpar o caminho",
+              "text": "Dentro da Base, siga Julian e elimine os Caça-Coração necessários. Evite os robôs que reduzem HP.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Julian",
+                  "id": 1534,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1534"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Caça-Coração",
+                  "id": 3627,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Robôs atiradores"
+                }
+              ]
+            },
+            {
+              "id": "polvora",
+              "title": "Primeira pilha de pólvora",
+              "text": "Fale com Julian sobre limpar a área. Volte à pilha, recolha as Pólvoras Velhas que caírem, elimine os inimigos adicionais e entregue a Julian.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Pilha de Pólvora"
+                },
+                {
+                  "kind": "item",
+                  "name": "Pólvora Velha",
+                  "id": 25154,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25154"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Caça-Coração",
+                  "id": 3627,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Julian",
+                  "id": 1534,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1534"
+                }
+              ]
+            },
+            {
+              "id": "botao",
+              "title": "Objeto Suspeito",
+              "text": "Depois da abertura, acione o botão e derrote os 15 Caça-Coração da etapa; às vezes aparece um gigante.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Objeto Suspeito"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Caça-Coração",
+                  "id": 3627,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Caça-Coração Gigante",
+                  "id": 3626,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3626"
+                }
+              ]
+            },
+            {
+              "id": "segunda-pilha",
+              "title": "Segunda pilha",
+              "text": "Siga Julian; quando pedir pólvora novamente, retorne à pilha nas proximidades da segunda barreira, recolha e entregue.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Julian",
+                  "id": 1534,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1534"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Pilha de Pólvora"
+                },
+                {
+                  "kind": "item",
+                  "name": "Pólvora Velha",
+                  "id": 25154,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25154"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Caça-Coração",
+                  "id": 3627,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+                }
+              ]
+            },
+            {
+              "id": "malicia",
+              "title": "Malícia",
+              "text": "Avance ao chefe. Se não conseguir derrotá-la na história, aguarde a intervenção de Julian. A repetível posterior tem regras próprias.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Malícia",
+                  "id": 3628,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3628"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Julian",
+                  "id": 1534,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1534"
+                },
+                {
+                  "kind": "item",
+                  "name": "Brasão de Honra",
+                  "id": 25155,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+                }
+              ]
+            }
+          ],
+          "rewards": "10 Brasões de Honra",
+          "unlock": "Base Militar repetível após o reinício seguinte"
+        },
+        {
+          "id": "werner-historia",
+          "title": "Laboratório Clandestino",
+          "summary": "A investigação de Werner é solo e não exige luta nesta etapa.",
+          "steps": [
+            {
+              "id": "lukie",
+              "title": "Lukie na Base Militar",
+              "text": "Use Lukie nas redondezas de Einbroch para entrar; fale com ele novamente dentro da Base.",
+              "navi": [
+                "ein_fild04 284/332",
+                "que_swat 150/58"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Lukie",
+                  "id": 1533,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1533"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Lukie (Base Militar)",
+                  "id": 6726,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6726"
+                }
+              ]
+            },
+            {
+              "id": "laboratorio",
+              "title": "Entrada do laboratório",
+              "text": "Vá ao fundo do Laboratório Clandestino. Crie um grupo para reservar; entre sozinho pelo portal do círculo.",
+              "navi": [
+                "slabw01 236/91"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Lukie (Laboratório Clandestino)",
+                  "id": 7208,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7208"
+                }
+              ]
+            },
+            {
+              "id": "eisen",
+              "title": "Eisen Werner",
+              "text": "Acompanhe os diálogos de Werner conforme ele aparece e siga até os dispositivos.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Eisen Werner"
+                }
+              ]
+            },
+            {
+              "id": "aparatos",
+              "title": "Aparatos de Segurança",
+              "text": "Ative os dois dispositivos de cada passagem. Azul: Aurora, Sonho, Eternidade, Pureza. Vermelho: Contradição, Brilho, Alegria, Solidão, Rosa, Mar, Crepúsculo, Retorno. A primeira opção é vermelha e a segunda azul. Se errar, reinicie os dois.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Aparato de Segurança"
+                }
+              ]
+            },
+            {
+              "id": "estrela",
+              "title": "Salão central",
+              "text": "Converse com Werner. Guarde a Estrela da Bênção no inventário, porque a história exige o item; receba também a Pochete de Couro. Não venda a estrela.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Eisen Werner"
+                },
+                {
+                  "kind": "item",
+                  "name": "Estrela da Bênção",
+                  "id": 25179,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25179"
+                },
+                {
+                  "kind": "item",
+                  "name": "Pochete de Couro",
+                  "id": 23087,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/23087"
+                }
+              ]
+            }
+          ],
+          "rewards": "Estrela da Bênção e Pochete de Couro",
+          "unlock": "Laboratório Werner repetível (chefes opcionais após a história)"
+        },
+        {
+          "id": "relatorio",
+          "title": "Relatório e conclusão",
+          "summary": "Liberar o caminho para Ilusión.",
+          "steps": [
+            {
+              "id": "nihil",
+              "title": "Volte a Nihil",
+              "text": "Com a Estrela da Bênção, retorne ao hotel de Einbroch.",
+              "navi": [
+                "ein_in01 269/285"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Nihil (hotel de Einbroch)"
+                },
+                {
+                  "kind": "item",
+                  "name": "Estrela da Bênção",
+                  "id": 25179,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25179"
+                }
+              ]
+            },
+            {
+              "id": "skia",
+              "title": "Skia Nerius",
+              "text": "No seu quarto real, converse com Skia.",
+              "navi": [
+                "prt_cas_q 18/37"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Skia Nerius"
+                },
+                {
+                  "kind": "item",
+                  "name": "Marca de Honra",
+                  "id": 6919,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+                }
+              ]
+            },
+            {
+              "id": "phil",
+              "title": "Philopontess",
+              "text": "Entre novamente na Base Militar e entregue o relatório a Philopontess.",
+              "navi": [
+                "ein_fild04 284/332",
+                "que_swat 145/57"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Lukie",
+                  "id": 1533,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1533"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Philopontess (Base Militar)",
+                  "id": 6728,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6728"
+                },
+                {
+                  "kind": "item",
+                  "name": "Brasão de Honra",
+                  "id": 25155,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+                }
+              ]
+            },
+            {
+              "id": "palacio",
+              "title": "Confirmar a conclusão",
+              "text": "Retorne a Nihil no palácio, conforme o guia atual; confirme que Ilusión foi liberado. O episódio 17.1 requer nível 110.",
+              "navi": [
+                "prt_cas_q 21/39"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Nihil M. Heine",
+                  "id": 6145,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6145"
+                }
+              ]
+            }
+          ],
+          "rewards": "10 Brasões de Honra e 10 Marcas de Honra",
+          "unlock": "17.1 Ilusión (nível 110) e diárias na Base Militar"
+        }
+      ],
+      "side": [
+        {
+          "id": "gemeos",
+          "title": "Gêmeos Levedev",
+          "summary": "Abra o pedido diário aleatório de Jana.",
+          "steps": [
+            {
+              "id": "elena",
+              "title": "Aceitar a ajuda",
+              "text": "Converse com Elena e aceite a missão dos gêmeos.",
+              "navi": [
+                "rebel_in 70/78"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Elena Bolkova",
+                  "id": 7011,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7011"
+                }
+              ]
+            },
+            {
+              "id": "jana",
+              "title": "Jana e Elena",
+              "text": "Fale com Jana e reporte as primeiras informações a Elena.",
+              "navi": [
+                "rebel_in 109/54",
+                "rebel_in 70/78"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Jana Levedev",
+                  "id": 7015,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7015"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Elena Bolkova",
+                  "id": 7011,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7011"
+                }
+              ]
+            },
+            {
+              "id": "familia",
+              "title": "Milo e Mason",
+              "text": "Entreviste Milo e Mason. Retorne a Jana, pergunte diretamente e conte a Elena sobre os irmãos.",
+              "navi": [
+                "rebel_in 108/27",
+                "rebel_in 19/48",
+                "rebel_in 109/54",
+                "rebel_in 70/78"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Milo River"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Mason Bender"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Jana Levedev",
+                  "id": 7015,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7015"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Elena Bolkova",
+                  "id": 7011,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7011"
+                }
+              ]
+            },
+            {
+              "id": "bolacha",
+              "title": "Bolacha Caseira",
+              "text": "Peça uma bolacha a Ericsson e ofereça-a a Jana.",
+              "navi": [
+                "rebel_in 91/67",
+                "rebel_in 109/54"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Ericsson Adler"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Jana Levedev",
+                  "id": 7015,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7015"
+                },
+                {
+                  "kind": "item",
+                  "name": "Bolacha Caseira"
+                }
+              ]
+            },
+            {
+              "id": "concluir",
+              "title": "Reunir os gêmeos",
+              "text": "Alterne Elena e Jana até poder informar que trouxe os gêmeos.",
+              "navi": [
+                "rebel_in 70/78",
+                "rebel_in 109/54",
+                "rebel_in 70/78"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Elena Bolkova",
+                  "id": 7011,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7011"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Jana Levedev",
+                  "id": 7015,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7015"
+                },
+                {
+                  "kind": "item",
+                  "name": "Brasão de Honra",
+                  "id": 25155,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+                }
+              ]
+            }
+          ],
+          "rewards": "10 Brasões de Honra; 200 mil EXP base/classe",
+          "unlock": "Diária aleatória dos Gêmeos"
+        },
+        {
+          "id": "teleportes",
+          "title": "Proibição dos Teleportes",
+          "summary": "Separe 1 Fragmento Estelar, 4 Corações Flamejantes, 4 Gelos Místicos, 3 Ventos Brutos e 4 Naturezas Grandiosas.",
+          "steps": [
+            {
+              "id": "arinoa",
+              "title": "Arinoa e Arivero",
+              "text": "Converse com Arinoa na Clana; aguarde até depois das 4h para continuar.",
+              "navi": [
+                "rebel_in"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Arinoa Yurhik"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Arivero Yuhrik"
+                }
+              ]
+            },
+            {
+              "id": "ventania",
+              "title": "Ventania e A Tocha Apagada",
+              "text": "Fale com Arivero através de Arinoa, escolha as opções e encontre-o em Einbech com 1 Coração Flamejante e 3 Gelos Místicos.",
+              "navi": [
+                "einbech 211/212"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Arivero Yuhrik"
+                },
+                {
+                  "kind": "item",
+                  "name": "Coração Flamejante",
+                  "id": 994,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/994"
+                },
+                {
+                  "kind": "item",
+                  "name": "Gelo Místico",
+                  "id": 995,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/995"
+                }
+              ]
+            },
+            {
+              "id": "vento",
+              "title": "Vento Bruto",
+              "text": "Retorne a Arinoa e selecione Vento Bruto. Encontre Arivero em Lighthalzen com 1 Gelo Místico e 3 Ventos Brutos.",
+              "navi": [
+                "rebel_in",
+                "lighthalzen 134/233"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Arinoa Yurhik"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Arivero Yuhrik"
+                },
+                {
+                  "kind": "item",
+                  "name": "Gelo Místico",
+                  "id": 995,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/995"
+                },
+                {
+                  "kind": "item",
+                  "name": "Vento Bruto",
+                  "id": 996,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/996"
+                }
+              ]
+            },
+            {
+              "id": "fragmento",
+              "title": "Fragmento Estelar",
+              "text": "Na Clana, peça explicações e entregue 1 Fragmento Estelar a Arivero.",
+              "navi": [
+                "rebel_in"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Arinoa Yurhik"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Arivero Yuhrik"
+                },
+                {
+                  "kind": "item",
+                  "name": "Fragmento Estelar",
+                  "id": 1000,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/1000"
+                }
+              ]
+            },
+            {
+              "id": "juno",
+              "title": "Juno",
+              "text": "Encontre Arivero e entregue 3 Naturezas Grandiosas.",
+              "navi": [
+                "yuno 206/224"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Arivero Yuhrik"
+                },
+                {
+                  "kind": "item",
+                  "name": "Natureza Grandiosa",
+                  "id": 997,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/997"
+                }
+              ]
+            },
+            {
+              "id": "einbroch",
+              "title": "Einbroch",
+              "text": "Leve 1 Natureza Grandiosa e 3 Corações Flamejantes ao último encontro.",
+              "navi": [
+                "einbroch 262/42"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Arivero Yuhrik"
+                },
+                {
+                  "kind": "item",
+                  "name": "Natureza Grandiosa",
+                  "id": 997,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/997"
+                },
+                {
+                  "kind": "item",
+                  "name": "Coração Flamejante",
+                  "id": 994,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/994"
+                }
+              ]
+            },
+            {
+              "id": "final",
+              "title": "Encerrar com Rupert",
+              "text": "Volte a Arinoa e depois a Rupert.",
+              "navi": [
+                "rebel_in",
+                "rebel_in 122/71"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Arinoa Yurhik"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Rupert, Líder dos Insurgentes"
+                },
+                {
+                  "kind": "item",
+                  "name": "Brasão de Honra",
+                  "id": 25155,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+                }
+              ]
+            }
+          ],
+          "rewards": "10 Brasões de Honra; 1 milhão EXP base e 4 milhões EXP classe"
+        },
+        {
+          "id": "memorias",
+          "title": "Últimas Memórias",
+          "summary": "Abra a Pochete de Couro recebida de Werner para obter as seis lembranças.",
+          "steps": [
+            {
+              "id": "pochete",
+              "title": "Abrir a Pochete",
+              "text": "Confira os seis itens de lembrança no inventário.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Pochete de Couro",
+                  "id": 23087,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/23087"
+                }
+              ]
+            },
+            {
+              "id": "windsor",
+              "title": "Cavaleiro Windsor",
+              "text": "Entregue as alianças e o colar em dois diálogos.",
+              "navi": [
+                "prt_in 177/26"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Cavaleiro Windsor"
+                },
+                {
+                  "kind": "item",
+                  "name": "Antigas Alianças",
+                  "id": 25180,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25180"
+                },
+                {
+                  "kind": "item",
+                  "name": "Colar com Medalhão",
+                  "id": 25185,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25185"
+                }
+              ]
+            },
+            {
+              "id": "magaleta",
+              "title": "Irmã Magaleta",
+              "text": "Entregue o Rosário de Madeira.",
+              "navi": [
+                "prt_monk 93/254"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Irmã Magaleta"
+                },
+                {
+                  "kind": "item",
+                  "name": "Rosário de Madeira",
+                  "id": 25181,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25181"
+                }
+              ]
+            },
+            {
+              "id": "sherine",
+              "title": "Caçadora Sherine",
+              "text": "Entregue os Materiais de Costura.",
+              "navi": [
+                "payon_in03 194/39"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Caçadora Sherine"
+                },
+                {
+                  "kind": "item",
+                  "name": "Materiais de Costura",
+                  "id": 25184,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25184"
+                }
+              ]
+            },
+            {
+              "id": "guile",
+              "title": "Marovitz Guile",
+              "text": "Entregue a Adaga de Assassino.",
+              "navi": [
+                "que_job01 89/91"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Marovitz Guile"
+                },
+                {
+                  "kind": "item",
+                  "name": "Adaga de Assassino",
+                  "id": 25182,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25182"
+                }
+              ]
+            },
+            {
+              "id": "ferreiro",
+              "title": "Ferreiro de Juno",
+              "text": "Entregue o Dedal de Arco.",
+              "navi": [
+                "yuno_in01 163/31"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Ferreiro"
+                },
+                {
+                  "kind": "item",
+                  "name": "Dedal de Arco",
+                  "id": 25183,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25183"
+                }
+              ]
+            }
+          ],
+          "rewards": "100 mil EXP base e classe por lembrança (600 mil no total)"
+        },
+        {
+          "id": "veteranas",
+          "title": "Desbloquear Festa das Idosas",
+          "summary": "Ative os pedidos antes de reservar a Base Militar repetível.",
+          "steps": [
+            {
+              "id": "dien",
+              "title": "Sala das veteranas",
+              "text": "Aproxime-se da porta, ouça a conversa e fale com Dien.",
+              "navi": [
+                "rebel_in 123/41"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Dien"
+                }
+              ]
+            },
+            {
+              "id": "larcis",
+              "title": "Guarda Larcis",
+              "text": "Converse com o guarda para poder aceitar os três pedidos.",
+              "navi": [
+                "rebel_in 121/43"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Guarda Larcis"
+                }
+              ]
+            }
+          ],
+          "unlock": "Diárias de Dien, Ridsh e Cotnes"
+        }
+      ],
+      "daily": [
+        {
+          "id": "armeira",
+          "title": "Armeira da Rebelião",
+          "npc": "Rachel Smith",
+          "requirement": "Terra Gloria concluído; reinício às 4h",
+          "text": "Primeira vez: leve o revólver ao ferreiro e volte à Rachel. Entregue somente um dos pedidos aleatórios: 5 Ferros, 2 Oridecons ou 2 Eluniums. Da segunda vez, basta o material.",
+          "reward": "10 Brasões na primeira conclusão; depois 3 + 200 mil EXP base/classe",
+          "navi": [
+            "rebel_in 90/51",
+            "ein_in01 38/21"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Rachel Smith"
+            },
+            {
+              "kind": "npc",
+              "name": "Ferreiro Jack"
+            },
+            {
+              "kind": "item",
+              "name": "Revólver de Rachel"
+            },
+            {
+              "kind": "item",
+              "name": "Ferro",
+              "id": 998,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/998"
+            },
+            {
+              "kind": "item",
+              "name": "Oridecon",
+              "id": 984,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/984"
+            },
+            {
+              "kind": "item",
+              "name": "Elunium",
+              "id": 985,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/985"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            }
+          ]
+        },
+        {
+          "id": "panfletagem",
+          "title": "Dia de Panfletagem",
+          "npc": "Mason Bender",
+          "requirement": "Terra Gloria concluído; reinício às 4h",
+          "text": "Distribua os 3 panfletos aos moradores nos pontos indicados e retorne.",
+          "reward": "10 Brasões na primeira conclusão; depois 3 + 100 mil EXP base/classe",
+          "navi": [
+            "rebel_in 19/48",
+            "einbech 170/143",
+            "einbech 71/168",
+            "einbech 79/100"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Mason Bender"
+            },
+            {
+              "kind": "npc",
+              "name": "Idosa Sonolenta"
+            },
+            {
+              "kind": "npc",
+              "name": "Homem Cansado"
+            },
+            {
+              "kind": "npc",
+              "name": "Idoso Cansado"
+            },
+            {
+              "kind": "item",
+              "name": "Panfleto de Loja"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            }
+          ]
+        },
+        {
+          "id": "carinho",
+          "title": "Gesto de Carinho",
+          "npc": "Ericsson Adler",
+          "requirement": "Terra Gloria concluído; reinício às 4h",
+          "text": "Leve 3 Pedaços de Papel à florista. Deposite o buquê na Grande Árvore e volte a Ericsson.",
+          "reward": "10 Brasões na primeira conclusão; depois 3 + 200 mil EXP base/classe",
+          "navi": [
+            "rebel_in 91/67",
+            "einbroch 168/160",
+            "einbroch 163/152"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Ericsson Adler"
+            },
+            {
+              "kind": "npc",
+              "name": "Menina Florista"
+            },
+            {
+              "kind": "npc",
+              "name": "Grande Árvore"
+            },
+            {
+              "kind": "item",
+              "name": "Pedaço de Papel",
+              "id": 7111,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/7111"
+            },
+            {
+              "kind": "item",
+              "name": "Buquê"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            }
+          ]
+        },
+        {
+          "id": "lukie",
+          "title": "Pedidos de Lukie",
+          "npc": "Lukie na Clana",
+          "requirement": "Terra Gloria concluído; reinício às 4h",
+          "text": "Uma opção aleatória: Denny — 10 Fornalhas Velhas, 5 Aços e 15 Placas de Ferro Usado; Cyan — 10 Fornalhas Velhas, 10 Madeiras Queimadas e 3 Carvões; Magenta — 5 Obsidianas, 5 Minerais, 10 Fragmentos de Cristal e 10 Fragmentos de Cristal Negro. Confira a opção recebida.",
+          "reward": "3 Brasões + 200 mil EXP base/classe",
+          "navi": [
+            "rebel_in 88/61"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Lukie (Clana Nemieri)",
+              "id": 7054,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7054"
+            },
+            {
+              "kind": "npc",
+              "name": "Denny"
+            },
+            {
+              "kind": "npc",
+              "name": "Cyan"
+            },
+            {
+              "kind": "npc",
+              "name": "Magenta"
+            },
+            {
+              "kind": "mob",
+              "name": "Fornalha Velha",
+              "id": 1617,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/1617"
+            },
+            {
+              "kind": "mob",
+              "name": "Obsidiana"
+            },
+            {
+              "kind": "mob",
+              "name": "Mineral"
+            },
+            {
+              "kind": "item",
+              "name": "Aço",
+              "id": 999,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/999"
+            },
+            {
+              "kind": "item",
+              "name": "Placa de Ferro Usada",
+              "id": 7319,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/7319"
+            },
+            {
+              "kind": "item",
+              "name": "Madeira Queimada",
+              "id": 7068,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/7068"
+            },
+            {
+              "kind": "item",
+              "name": "Carvão",
+              "id": 1003,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1003"
+            },
+            {
+              "kind": "item",
+              "name": "Fragmento de Cristal",
+              "id": 7321,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/7321"
+            },
+            {
+              "kind": "item",
+              "name": "Fragmento de Cristal Negro",
+              "id": 7315,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/7315"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            }
+          ]
+        },
+        {
+          "id": "lanche",
+          "title": "Lanche dos Veteranos",
+          "npc": "Milo River",
+          "requirement": "Terra Gloria concluído; reinício às 4h",
+          "text": "Entregue um dos pratos: Chá de Ervas com Uvas, Chá Vermelho de Outono, Chá de Ervas e Mel, Mousse de Chocolate ou Salada de Frutas. É independente da Gata Perdida.",
+          "reward": "3 Brasões + 100 mil EXP base/classe",
+          "navi": [
+            "rebel_in 108/27"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Milo River"
+            },
+            {
+              "kind": "item",
+              "name": "Chá de Ervas com Uvas",
+              "id": 12046,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/12046"
+            },
+            {
+              "kind": "item",
+              "name": "Chá Vermelho de Outono",
+              "id": 12047,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/12047"
+            },
+            {
+              "kind": "item",
+              "name": "Chá de Ervas e Mel",
+              "id": 12048,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/12048"
+            },
+            {
+              "kind": "item",
+              "name": "Mousse de Chocolate",
+              "id": 12062,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/12062"
+            },
+            {
+              "kind": "item",
+              "name": "Salada de Frutas",
+              "id": 12063,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/12063"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            }
+          ]
+        },
+        {
+          "id": "gata",
+          "title": "Gata Perdida",
+          "npc": "Milo River",
+          "requirement": "Terra Gloria concluído; reinício às 4h",
+          "text": "Receba a anchova; interaja com os bancos nos quatro pontos de Einbech até localizar Charity. Volte a Milo.",
+          "reward": "10 Brasões na primeira conclusão; depois 3 + 100 mil EXP base/classe",
+          "navi": [
+            "rebel_in 108/27",
+            "einbech 257/100",
+            "einbech 34/209",
+            "einbech 144/98",
+            "einbech 244/129"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Milo River"
+            },
+            {
+              "kind": "npc",
+              "name": "Charity"
+            },
+            {
+              "kind": "npc",
+              "name": "Banco Vazio"
+            },
+            {
+              "kind": "item",
+              "name": "Anchova Crocante"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            }
+          ]
+        },
+        {
+          "id": "armas",
+          "title": "Recuperando Armas",
+          "npc": "Chefe",
+          "requirement": "Terra Gloria concluído; reinício às 4h",
+          "text": "Interaja com as pilhas de areia em Ein_fild09. Recolha 3 Restos de Arma Quebrada e derrote 5 Rancores de Arma invocados. Volte à Chefe.",
+          "reward": "3 Brasões + 200 mil EXP base/classe",
+          "navi": [
+            "rebel_in 108/36",
+            "ein_fild09 135/305",
+            "ein_fild09 255/282",
+            "ein_fild09 335/239",
+            "ein_fild09 332/216",
+            "ein_fild09 256/320",
+            "ein_fild09 127/276",
+            "ein_fild09 164/290",
+            "ein_fild09 103/352",
+            "ein_fild09 70/175",
+            "ein_fild09 71/106"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Chefe"
+            },
+            {
+              "kind": "npc",
+              "name": "Pilha de areia"
+            },
+            {
+              "kind": "item",
+              "name": "Resto de Arma Quebrada"
+            },
+            {
+              "kind": "mob",
+              "name": "Rancor de Arma"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            }
+          ]
+        },
+        {
+          "id": "elena",
+          "title": "Desafio de Elena",
+          "npc": "Elena Bolkova",
+          "requirement": "Terra Gloria concluído; reinício às 4h",
+          "text": "Aceite e vença Elena em até 2 minutos, depois retorne à NPC. Arcebispos e evoluções têm versão de HP reduzido.",
+          "reward": "3 Brasões + 200 mil EXP base/classe",
+          "navi": [
+            "rebel_in 70/78"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Elena Bolkova",
+              "id": 7011,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7011"
+            },
+            {
+              "kind": "mob",
+              "name": "Elena Bolkova",
+              "id": 3630,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3630"
+            },
+            {
+              "kind": "npc",
+              "name": "Sorita Doritas"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            }
+          ]
+        },
+        {
+          "id": "gemeos",
+          "title": "Gêmeos: pedido aleatório",
+          "npc": "Jana Levedev",
+          "requirement": "Gêmeos Levedev concluído; uma opção aleatória, reinício às 4h",
+          "text": "Apenas um pedido por ciclo: Culinária — leve bolachas a Milo, Elena, Ericsson, Rachel e Mason; Livro — anote o título e retire com a bibliotecária; Mineradores — 30 Mineiros e 1 Mistura de Pólvora; Ar Poluído — 20 Nuvens Venenosas, 20 Nuvens Tóxicas e 1 Pó Explosivo. Entregue a Jana. Os possíveis títulos são Enjoado de Tanto Girar, Rebelião, a história da liberdade e Horizonte de Nifflheim.",
+          "reward": "3 Brasões + 200 mil EXP base/classe",
+          "navi": [
+            "rebel_in 109/54",
+            "rebel_in 108/27",
+            "rebel_in 70/78",
+            "rebel_in 91/67",
+            "rebel_in 90/51",
+            "rebel_in 19/48",
+            "prt_in 165/89"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Jana Levedev",
+              "id": 7015,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7015"
+            },
+            {
+              "kind": "npc",
+              "name": "Milo River"
+            },
+            {
+              "kind": "npc",
+              "name": "Elena Bolkova",
+              "id": 7011,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7011"
+            },
+            {
+              "kind": "npc",
+              "name": "Ericsson Adler"
+            },
+            {
+              "kind": "npc",
+              "name": "Rachel Smith"
+            },
+            {
+              "kind": "npc",
+              "name": "Mason Bender"
+            },
+            {
+              "kind": "npc",
+              "name": "Bibliotecária"
+            },
+            {
+              "kind": "item",
+              "name": "Bolacha Caseira"
+            },
+            {
+              "kind": "item",
+              "name": "Livro Alugado"
+            },
+            {
+              "kind": "mob",
+              "name": "Mineiros",
+              "id": 1616,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/1616"
+            },
+            {
+              "kind": "item",
+              "name": "Mistura de Pólvora",
+              "id": 6244,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/6244"
+            },
+            {
+              "kind": "mob",
+              "name": "Nuvem Venenosa",
+              "id": 1621,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/1621"
+            },
+            {
+              "kind": "mob",
+              "name": "Nuvem Tóxica",
+              "id": 1620,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/1620"
+            },
+            {
+              "kind": "item",
+              "name": "Pó Explosivo",
+              "id": 6213,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/6213"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            }
+          ]
+        },
+        {
+          "id": "base",
+          "title": "Base Militar (repetível)",
+          "npc": "Julian",
+          "requirement": "Terra Gloria; grupo 1+; 1h; reinício às 4h",
+          "text": "Reserve em grupo de 1 ou mais (1 hora). Derrote 20 Caça-Coração, depois 25; gigantes não contam. Pegue pólvora e acione SWT_8309, atravesse o labirinto de robôs eliminando inimigos e entre no portal. Fale com Julian e derrote Malícia. Aceite antes as diárias da Festa.",
+          "reward": "Recompensa das missões aceitas; loot do chefe",
+          "navi": [
+            "ein_fild04 281/337",
+            "ein_fild04 275/342"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Julian",
+              "id": 1534,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/1534"
+            },
+            {
+              "kind": "npc",
+              "name": "Comandante da Tropa",
+              "id": 1535,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/1535"
+            },
+            {
+              "kind": "mob",
+              "name": "Caça-Coração",
+              "id": 3627,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+            },
+            {
+              "kind": "mob",
+              "name": "Caça-Coração Gigante",
+              "id": 3626,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3626"
+            },
+            {
+              "kind": "item",
+              "name": "Pólvora Velha",
+              "id": 25154,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25154"
+            },
+            {
+              "kind": "npc",
+              "name": "Pilha de Pólvora"
+            },
+            {
+              "kind": "npc",
+              "name": "SWT_8309"
+            },
+            {
+              "kind": "npc",
+              "name": "Robô atirador"
+            },
+            {
+              "kind": "mob",
+              "name": "Malícia",
+              "id": 3628,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3628"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            }
+          ]
+        },
+        {
+          "id": "cha-dien",
+          "title": "Festa: Chá de Dien",
+          "npc": "Dien",
+          "requirement": "Desbloqueio Festa das Idosas; reinício às 4h",
+          "text": "Com a missão ativa, derrote Malícia na Base Militar repetível e obtenha o Chá Sofisticado. Não é drop comum.",
+          "reward": "3 Brasões + 150 mil EXP base/classe",
+          "navi": [
+            "rebel_in 123/41",
+            "ein_fild04 281/337"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Dien"
+            },
+            {
+              "kind": "mob",
+              "name": "Malícia",
+              "id": 3628,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3628"
+            },
+            {
+              "kind": "item",
+              "name": "Chá Sofisticado"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            }
+          ]
+        },
+        {
+          "id": "carta-ridsh",
+          "title": "Festa: Carta de Ridsh",
+          "npc": "Veteranas",
+          "requirement": "Desbloqueio Festa das Idosas; reinício às 4h",
+          "text": "Com a missão ativa, derrote Caça-Coração Gigante até obter 1 Carta Antiga.",
+          "reward": "3 Brasões + 150 mil EXP base/classe",
+          "navi": [
+            "rebel_in 123/41",
+            "ein_fild04 281/337"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Ridsh"
+            },
+            {
+              "kind": "mob",
+              "name": "Caça-Coração Gigante",
+              "id": 3626,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3626"
+            },
+            {
+              "kind": "item",
+              "name": "Carta Antiga"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            }
+          ]
+        },
+        {
+          "id": "aneis-cotnes",
+          "title": "Festa: Anéis de Cotnes",
+          "npc": "Veteranas",
+          "requirement": "Desbloqueio Festa das Idosas; reinício às 4h",
+          "text": "Derrote 5 Caça-Coração na Base Militar repetível e recolha Anéis Brilhantes com a missão ativa.",
+          "reward": "3 Brasões + 150 mil EXP base/classe",
+          "navi": [
+            "rebel_in 123/41",
+            "ein_fild04 281/337"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Cotnes"
+            },
+            {
+              "kind": "mob",
+              "name": "Caça-Coração",
+              "id": 3627,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+            },
+            {
+              "kind": "item",
+              "name": "Anéis Brilhantes"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            }
+          ]
+        },
+        {
+          "id": "werner",
+          "title": "Laboratório Werner (repetível)",
+          "npc": "Lukie na Base Militar",
+          "requirement": "Terra Gloria; missão de Lukie ativa, grupo 1+; 1h; reinício às 4h",
+          "text": "Aceite pelo menos uma missão de Lukie. Reserve no Laboratório Clandestino, derrote Caça-Corações e use os pares de códigos da campanha. No salão, escolha História para Y.S.F.01 ou Batalha para Fofinho. Derrote o chefe escolhido e saia ao sul; reporte a Lukie.",
+          "reward": "Loot do chefe escolhido; entregue a diária correspondente",
+          "navi": [
+            "ein_fild04 284/332",
+            "que_swat 150/58",
+            "slabw01 236/91"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Lukie",
+              "id": 1533,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/1533"
+            },
+            {
+              "kind": "npc",
+              "name": "Lukie (Base Militar)",
+              "id": 6726,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6726"
+            },
+            {
+              "kind": "mob",
+              "name": "Caça-Coração",
+              "id": 3627,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+            },
+            {
+              "kind": "npc",
+              "name": "Aparato de Segurança"
+            },
+            {
+              "kind": "mob",
+              "name": "Y.S.F.01",
+              "id": 3826,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3826"
+            },
+            {
+              "kind": "mob",
+              "name": "Fofinho",
+              "id": 3621,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3621"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            },
+            {
+              "kind": "npc",
+              "name": "Lukie (Laboratório Clandestino)",
+              "id": 7208,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7208"
+            }
+          ]
+        },
+        {
+          "id": "fofinho",
+          "title": "Eliminar Fofinho",
+          "npc": "Lukie",
+          "requirement": "Terra Gloria concluído; reinício às 4h",
+          "text": "Mate 1 Fofinho no modo Batalha do Laboratório Werner; entregue a Lukie.",
+          "reward": "3 Brasões + 150 mil EXP base/classe",
+          "navi": [
+            "que_swat 150/58"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Lukie (Base Militar)",
+              "id": 6726,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6726"
+            },
+            {
+              "kind": "mob",
+              "name": "Fofinho",
+              "id": 3621,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3621"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            }
+          ]
+        },
+        {
+          "id": "ysf",
+          "title": "Eliminar Y.S.F.01",
+          "npc": "Lukie",
+          "requirement": "Terra Gloria concluído; reinício às 4h",
+          "text": "Mate 1 Y.S.F.01 no modo História do Laboratório Werner repetível; entregue a Lukie.",
+          "reward": "3 Brasões + 150 mil EXP base/classe",
+          "navi": [
+            "que_swat 150/58"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Lukie (Base Militar)",
+              "id": 6726,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6726"
+            },
+            {
+              "kind": "mob",
+              "name": "Y.S.F.01",
+              "id": 3826,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3826"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            }
+          ]
+        },
+        {
+          "id": "pesquisadores",
+          "title": "Pesquisadores Escondidos",
+          "npc": "Philopontess",
+          "requirement": "Terra Gloria concluído; reinício às 4h",
+          "text": "Encontre 3 pesquisadores nos pontos de esconderijo do Laboratório Werner (armários, vãos, mesa, tubo, estante ou lixeira).",
+          "reward": "3 Brasões + 150 mil EXP base/classe",
+          "navi": [
+            "que_swat 145/57",
+            "slabw01 235/137",
+            "slabw01 254/131",
+            "slabw01 247/111",
+            "slabw01 255/63",
+            "slabw01 179/58",
+            "slabw01 143/100",
+            "slabw01 247/34",
+            "slabw01 231/125"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Philopontess (Base Militar)",
+              "id": 6728,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6728"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            },
+            {
+              "kind": "npc",
+              "name": "Armário Suspeito",
+              "id": 7212,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7212"
+            },
+            {
+              "kind": "npc",
+              "name": "Armário Suspeito",
+              "id": 7214,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7214"
+            },
+            {
+              "kind": "npc",
+              "name": "Vão Suspeito",
+              "id": 7216,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7216"
+            },
+            {
+              "kind": "npc",
+              "name": "Vão Suspeito",
+              "id": 7218,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7218"
+            },
+            {
+              "kind": "npc",
+              "name": "Mesa Suspeita",
+              "id": 7220,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7220"
+            },
+            {
+              "kind": "npc",
+              "name": "Tubo Suspeito",
+              "id": 7223,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7223"
+            },
+            {
+              "kind": "npc",
+              "name": "Estante Suspeita",
+              "id": 7224,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7224"
+            },
+            {
+              "kind": "npc",
+              "name": "Lixeira Suspeita",
+              "id": 7226,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7226"
+            },
+            {
+              "kind": "npc",
+              "name": "Pesquisador Escondido",
+              "id": 7213,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7213"
+            },
+            {
+              "kind": "npc",
+              "name": "Pesquisador Escondido",
+              "id": 7215,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7215"
+            },
+            {
+              "kind": "npc",
+              "name": "Pesquisador Escondido",
+              "id": 7217,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7217"
+            },
+            {
+              "kind": "npc",
+              "name": "Pesquisador Escondido",
+              "id": 7219,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7219"
+            },
+            {
+              "kind": "npc",
+              "name": "Pesquisador Escondido",
+              "id": 7221,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7221"
+            },
+            {
+              "kind": "npc",
+              "name": "Pesquisador Escondido",
+              "id": 7225,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7225"
+            },
+            {
+              "kind": "npc",
+              "name": "Pesquisador Escondido",
+              "id": 7227,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7227"
+            },
+            {
+              "kind": "npc",
+              "name": "Experimento Suspeito",
+              "id": 7222,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7222"
+            }
+          ]
+        },
+        {
+          "id": "quimeras",
+          "title": "Pesquisa de Quimeras",
+          "npc": "Yuslan",
+          "requirement": "Terra Gloria concluído; reinício às 4h",
+          "text": "Derrote 10 Quimeras Humanas e 10 Quimeras Disformes no mapa do Laboratório Werner e retorne a Yuslan.",
+          "reward": "3 Brasões + 150 mil EXP base/classe",
+          "navi": [
+            "que_swat 161/53",
+            "slabw01"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Yuslan",
+              "id": 6731,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6731"
+            },
+            {
+              "kind": "mob",
+              "name": "Quimera Humana",
+              "id": 3631,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3631"
+            },
+            {
+              "kind": "mob",
+              "name": "Quimera Disforme",
+              "id": 3632,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/3632"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            }
+          ]
+        }
+      ],
+      "equipment": [
+        {
+          "id": "ilustres",
+          "title": "Equipamentos Ilustres",
+          "cost": "10 Brasões de Honra por peça",
+          "text": "Conclua Terra Gloria e procure o Mascate. Para usar o conjunto, nível 125. Escolha as peças físicas ou mágicas de acordo com a habilidade principal.",
+          "navi": [
+            "rebel_in 99/51"
+          ],
+          "items": [
+            "Armadura específica da classe",
+            "Capa, bota e anel: versões física ou mágica",
+            "40 Brasões para quatro peças (uma armadura, uma capa, uma bota e um anel)"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Ilustre Mascate",
+              "id": 7007,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7007"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Capa Física",
+              "id": 480016,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/480016"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Capa Mágica",
+              "id": 480017,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/480017"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Bota Física",
+              "id": 470018,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/470018"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Bota Mágica",
+              "id": 470019,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/470019"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Anel Físico",
+              "id": 490017,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/490017"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Anel Mágico",
+              "id": 490018,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/490018"
+            }
+          ],
+          "minLevel": 125
+        },
+        {
+          "id": "armaduras",
+          "title": "Armaduras Ilustres por classe",
+          "cost": "10 Brasões de Honra por armadura",
+          "text": "Escolha entre as variantes oferecidas para sua classe; confira o bônus da habilidade na ficha de cada peça.",
+          "navi": [
+            "rebel_in 99/51"
+          ],
+          "items": [
+            "Cavaleiro Rúnico: Ilustre Traje Draconiano / Ilustre Traje Flamejante",
+            "Guardião Real: Ilustre Traje Perfurante / Ilustre Traje Exorcista",
+            "Arcano: Ilustre Traje Escarlate / Ilustre Traje Gélido",
+            "Feiticeiro: Ilustre Traje Psíquico / Ilustre Traje Diamante",
+            "Sentinela: Ilustre Traje Preciso / Ilustre Traje Certeiro",
+            "Trovador/Musa: Ilustre Traje Temporal / Ilustre Traje Musical",
+            "Mecânico: Ilustre Traje Furacão / Ilustre Traje Mecânico",
+            "Bioquímico: Ilustre Traje Prótons / Ilustre Traje Tornado",
+            "Sicário: Ilustre Traje Loki / Ilustre Traje Crítico",
+            "Renegado: Ilustre Traje Fatal / Ilustre Traje Meteórico",
+            "Arcebispo: Ilustre Traje Adoramus / Ilustre Traje Lumen",
+            "Shura: Ilustre Traje Corporal / Ilustre Traje Lutador",
+            "Mestre Estelar: Ilustre Traje Solar / Ilustre Traje Lunar",
+            "Ceifador de Almas: Ilustre Traje Eswhoo / Ilustre Traje Sombrio",
+            "Kagerou/Oboro: Ilustre Traje Ninpou / Ilustre Traje Togatana",
+            "Insurgente: Ilustre Traje Expurgante / Ilustre Traje Labareda",
+            "Superaprendiz: Ilustre Traje Físico / Ilustre Traje Mágico",
+            "Invocador: Ilustre Traje Animal / Ilustre Traje Florestal"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Ilustre Mascate",
+              "id": 7007,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7007"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Draconiano",
+              "id": 450052,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450052"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Flamejante",
+              "id": 450053,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450053"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Perfurante",
+              "id": 450054,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450054"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Exorcista",
+              "id": 450055,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450055"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Escarlate",
+              "id": 450076,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450076"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Gélido",
+              "id": 450077,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450077"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Psíquico",
+              "id": 450078,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450078"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Diamante",
+              "id": 450079,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450079"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Preciso",
+              "id": 450056,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450056"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Certeiro",
+              "id": 450057,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450057"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Temporal",
+              "id": 450058,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450058"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Musical",
+              "id": 450059,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450059"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Furacão",
+              "id": 450064,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450064"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Mecânico",
+              "id": 450065,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450065"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Prótons",
+              "id": 450066,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450066"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Tornado",
+              "id": 450067,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450067"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Loki",
+              "id": 450068,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450068"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Crítico",
+              "id": 450069,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450069"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Fatal",
+              "id": 450070,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450070"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Meteórico",
+              "id": 450071,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450071"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Adoramus",
+              "id": 450060,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450060"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Lumen",
+              "id": 450061,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450061"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Corporal",
+              "id": 450062,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450062"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Lutador",
+              "id": 450063,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450063"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Solar",
+              "id": 450080,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450080"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Lunar",
+              "id": 450081,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450081"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Eswhoo",
+              "id": 450084,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450084"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Sombrio",
+              "id": 450085,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450085"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Ninpou",
+              "id": 450082,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450082"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Togatana",
+              "id": 450083,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450083"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Expurgante",
+              "id": 450074,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450074"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Labareda",
+              "id": 450075,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450075"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Físico",
+              "id": 450123,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450123"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Mágico",
+              "id": 450124,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450124"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Animal",
+              "id": 450072,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450072"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Traje Florestal",
+              "id": 450073,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/450073"
+            }
+          ],
+          "minLevel": 125
+        },
+        {
+          "id": "refino",
+          "title": "Refino e bônus Ilustres",
+          "cost": "Preço dos consumíveis: confira no Mascate",
+          "text": "O ticket específico eleva a peça Ilustre a +9. As licenças (armadura) e recibos (capa) aplicam bônus aleatórios conforme o tipo. Não confundir com os Nobres nem com os Gráceis.",
+          "navi": [
+            "rebel_in 99/51"
+          ],
+          "items": [
+            "Ticket Ilustre de Refino",
+            "Ilustre Licença Física ou Mágica",
+            "Ilustre Recibo Físico / Mágico"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Ilustre Mascate",
+              "id": 7007,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7007"
+            },
+            {
+              "kind": "item",
+              "name": "Ticket Ilustre de Refino",
+              "id": 100129,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/100129"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Licença (ver ficha)",
+              "id": 100135,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/100135"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Recibo Físico",
+              "id": 100131,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/100131"
+            },
+            {
+              "kind": "item",
+              "name": "Ilustre Recibo Mágico",
+              "id": 100132,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/100132"
+            }
+          ],
+          "minLevel": 125
+        },
+        {
+          "id": "strasse",
+          "title": "Trocas de Strasse",
+          "cost": "700 a 1.750 Brasões de Honra",
+          "text": "Alternativas de equipamentos e visual; confirme nível e tipo do item antes da compra.",
+          "navi": [
+            "rebel_in 74/67"
+          ],
+          "items": [
+            "Anel Mercenário A — 700",
+            "Anel Mercenário B — 700",
+            "Vestimenta Consulente — 700",
+            "Vestimenta Atraente — 700",
+            "Chapéu da República — 1.750",
+            "[Visual] Vestígios de Combate — 1.050"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Strasse"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            },
+            {
+              "kind": "item",
+              "name": "Anel Mercenário A",
+              "id": 28425,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/28425"
+            },
+            {
+              "kind": "item",
+              "name": "Anel Mercenário B",
+              "id": 28426,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/28426"
+            },
+            {
+              "kind": "item",
+              "name": "Vestimenta Consulente",
+              "id": 15164,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/15164"
+            },
+            {
+              "kind": "item",
+              "name": "Vestimenta Atraente",
+              "id": 15163,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/15163"
+            },
+            {
+              "kind": "item",
+              "name": "Chapéu da República",
+              "id": 19115,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/19115"
+            },
+            {
+              "kind": "item",
+              "name": "Vestígios de Combate",
+              "id": 20456,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/20456"
+            }
+          ]
+        },
+        {
+          "id": "encantos",
+          "title": "Encantamentos de Hogar",
+          "cost": "5 Brasões por encanto de anel; 20 por encanto de vestimenta",
+          "text": "Até dois encantamentos por peça. Anéis: atributos +1 a +5. Vestimentas: runas de Lábia, Visão, Magia, Acaso, Poder ou Saúde, nível 1 a 3. O reset de anel custa 10 Brasões e tem risco de perder o item (20%); vestimenta exige dois encantos e reset de 10 sem falha segundo o guia.",
+          "navi": [
+            "rebel_in 90/40"
+          ],
+          "items": [
+            "Anéis Mercenário A/B",
+            "Vestimentas Consulente/Atraente"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Hogar"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            },
+            {
+              "kind": "item",
+              "name": "Anel Mercenário A",
+              "id": 28425,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/28425"
+            },
+            {
+              "kind": "item",
+              "name": "Anel Mercenário B",
+              "id": 28426,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/28426"
+            },
+            {
+              "kind": "item",
+              "name": "Vestimenta Consulente",
+              "id": 15164,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/15164"
+            },
+            {
+              "kind": "item",
+              "name": "Vestimenta Atraente",
+              "id": 15163,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/15163"
+            }
+          ]
+        },
+        {
+          "id": "farm",
+          "title": "Planejar o farm de Brasões",
+          "cost": "40 Brasões para o conjunto de quatro peças",
+          "text": "A campanha documenta 50 Brasões, além de 10 Marcas de Honra. Complete a história antes de gastar. Priorize as diárias fora das instâncias quando estiver solo e aceite os pedidos das veteranas antes da Base Militar.",
+          "navi": [
+            "rebel_in 99/51",
+            "rebel_in 21/45"
+          ],
+          "items": [
+            "Campanha → Brasões de Honra",
+            "Diárias da Clana → 3 por conclusão regular",
+            "Gêmeos e veteranas → abrir pedidos próprios",
+            "Laboratório Werner → escolher o chefe da diária"
+          ],
+          "visuals": [
+            {
+              "kind": "npc",
+              "name": "Ilustre Mascate",
+              "id": 7007,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7007"
+            },
+            {
+              "kind": "item",
+              "name": "Brasão de Honra",
+              "id": 25155,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+            },
+            {
+              "kind": "item",
+              "name": "Marca de Honra",
+              "id": 6919,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+            }
+          ]
+        }
+      ],
+      "sources": [
+        {
+          "name": "Nota oficial LATAM — Terra Gloria",
+          "url": "https://ro.gnjoyamericas.com/pt/news/update/7"
+        },
+        {
+          "name": "Terra Gloria — bROWiki LATAM",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Terra_Gloria"
+        },
+        {
+          "name": "RagnaPlace — guia Terra Gloria",
+          "url": "https://ragnaplace.com/pt/guides/terra-gloria-historia-completa-missoes-diarias-e-o-que-comprar-com-os-brasoes-c8f7553d"
+        },
+        {
+          "name": "Clana Nemieri — bROWiki LATAM",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Clana_Nemieri"
+        },
+        {
+          "name": "Gêmeos Levedev",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/G%C3%AAmeos_Levedev"
+        },
+        {
+          "name": "Proibição dos Teleportes",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Proibi%C3%A7%C3%A3o_dos_Teleportes"
+        },
+        {
+          "name": "Últimas Memórias",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/%C3%9Altimas_Mem%C3%B3rias"
+        },
+        {
+          "name": "Base Militar",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Base_Militar"
+        },
+        {
+          "name": "Laboratório Werner",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Laborat%C3%B3rio_Werner"
+        },
+        {
+          "name": "Equipamentos de Honra — LATAM",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Equipamentos_de_Honra"
+        },
+        {
+          "name": "Mapa Base Militar",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/que_swat"
+        },
+        {
+          "name": "Mapa arredores de Einbroch",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/ein_fild04"
+        },
+        {
+          "name": "Mapa Laboratório Clandestino",
+          "url": "https://ragnaplace.com/pt/ro/latam/map/slabw01"
+        },
+        {
+          "name": "Ficha do Ticket Ilustre e Mascate",
+          "url": "https://ragnaplace.com/pt/ro/latam/item/100129/ilustre-ticket-de-refino"
+        },
+        {
+          "name": "Ficha de Jana Levedev (mesmo sprite e posições)",
+          "url": "https://ragnaplace.com/en/ro/latam/npc/6216"
         }
       ]
     }

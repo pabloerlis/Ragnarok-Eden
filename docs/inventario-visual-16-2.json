@@ -1,0 +1,2107 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.23.0",
+  "episode": "16-2",
+  "baseline": "inventario-visual-lote-02.json",
+  "note": "Inventário parcial de entidades estruturadas no 16.2. Lote 01 existente não implica instalação no dispositivo. Não contém gráficos; referências não são miniaturas. Pontos de navegação são identificados no catálogo web.",
+  "counts": {
+    "ficha-sem-imagem": 120,
+    "identidade-pendente": 67,
+    "lote-01-existente": 2,
+    "imagem-web-existente": 3
+  },
+  "entities": [
+    {
+      "kind": "item",
+      "name": "Fragmento Estelar",
+      "id": 1000,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1000",
+      "contexts": [
+        "teleportes/fragmento"
+      ],
+      "key": "item:1000",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ticket Ilustre de Refino",
+      "id": 100129,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/100129",
+      "contexts": [
+        "equipment/refino"
+      ],
+      "key": "item:100129",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Recibo Físico",
+      "id": 100131,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/100131",
+      "contexts": [
+        "equipment/refino"
+      ],
+      "key": "item:100131",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Recibo Mágico",
+      "id": 100132,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/100132",
+      "contexts": [
+        "equipment/refino"
+      ],
+      "key": "item:100132",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Licença (ver ficha)",
+      "id": 100135,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/100135",
+      "contexts": [
+        "equipment/refino"
+      ],
+      "key": "item:100135",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Carvão",
+      "id": 1003,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1003",
+      "contexts": [
+        "daily/lukie"
+      ],
+      "key": "item:1003",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Chá de Ervas com Uvas",
+      "id": 12046,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/12046",
+      "contexts": [
+        "daily/lanche"
+      ],
+      "key": "item:12046",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Chá Vermelho de Outono",
+      "id": 12047,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/12047",
+      "contexts": [
+        "daily/lanche"
+      ],
+      "key": "item:12047",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Chá de Ervas e Mel",
+      "id": 12048,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/12048",
+      "contexts": [
+        "daily/lanche"
+      ],
+      "key": "item:12048",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Mousse de Chocolate",
+      "id": 12062,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/12062",
+      "contexts": [
+        "daily/lanche"
+      ],
+      "key": "item:12062",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Salada de Frutas",
+      "id": 12063,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/12063",
+      "contexts": [
+        "daily/lanche"
+      ],
+      "key": "item:12063",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Vestimenta Atraente",
+      "id": 15163,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/15163",
+      "contexts": [
+        "equipment/strasse",
+        "equipment/encantos"
+      ],
+      "key": "item:15163",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Vestimenta Consulente",
+      "id": 15164,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/15164",
+      "contexts": [
+        "equipment/strasse",
+        "equipment/encantos"
+      ],
+      "key": "item:15164",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Chapéu da República",
+      "id": 19115,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/19115",
+      "contexts": [
+        "equipment/strasse"
+      ],
+      "key": "item:19115",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Vestígios de Combate",
+      "id": 20456,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/20456",
+      "contexts": [
+        "equipment/strasse"
+      ],
+      "key": "item:20456",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Pochete de Couro",
+      "id": 23087,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/23087",
+      "contexts": [
+        "werner-historia/estrela",
+        "memorias/pochete"
+      ],
+      "key": "item:23087",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Pólvora Velha",
+      "id": 25154,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25154",
+      "contexts": [
+        "base-historia/polvora",
+        "base-historia/segunda-pilha",
+        "daily/base"
+      ],
+      "key": "item:25154",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Brasão de Honra",
+      "id": 25155,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25155",
+      "contexts": [
+        "rebeliao/elena",
+        "rebeliao/relatar",
+        "base-historia/malicia",
+        "relatorio/phil",
+        "gemeos/concluir",
+        "teleportes/final",
+        "daily/armeira",
+        "daily/panfletagem",
+        "daily/carinho",
+        "daily/lukie",
+        "daily/lanche",
+        "daily/gata",
+        "daily/armas",
+        "daily/elena",
+        "daily/gemeos",
+        "daily/base",
+        "daily/cha-dien",
+        "daily/carta-ridsh",
+        "daily/aneis-cotnes",
+        "daily/werner",
+        "daily/fofinho",
+        "daily/ysf",
+        "daily/pesquisadores",
+        "daily/quimeras",
+        "equipment/ilustres",
+        "equipment/strasse",
+        "equipment/encantos",
+        "equipment/farm"
+      ],
+      "key": "item:25155",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Estrela da Bênção",
+      "id": 25179,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25179",
+      "contexts": [
+        "werner-historia/estrela",
+        "relatorio/nihil"
+      ],
+      "key": "item:25179",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Antigas Alianças",
+      "id": 25180,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25180",
+      "contexts": [
+        "memorias/windsor"
+      ],
+      "key": "item:25180",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Rosário de Madeira",
+      "id": 25181,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25181",
+      "contexts": [
+        "memorias/magaleta"
+      ],
+      "key": "item:25181",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Adaga de Assassino",
+      "id": 25182,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25182",
+      "contexts": [
+        "memorias/guile"
+      ],
+      "key": "item:25182",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Dedal de Arco",
+      "id": 25183,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25183",
+      "contexts": [
+        "memorias/ferreiro"
+      ],
+      "key": "item:25183",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Materiais de Costura",
+      "id": 25184,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25184",
+      "contexts": [
+        "memorias/sherine"
+      ],
+      "key": "item:25184",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Colar com Medalhão",
+      "id": 25185,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25185",
+      "contexts": [
+        "memorias/windsor"
+      ],
+      "key": "item:25185",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Anel Mercenário A",
+      "id": 28425,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/28425",
+      "contexts": [
+        "equipment/strasse",
+        "equipment/encantos"
+      ],
+      "key": "item:28425",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Anel Mercenário B",
+      "id": 28426,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/28426",
+      "contexts": [
+        "equipment/strasse",
+        "equipment/encantos"
+      ],
+      "key": "item:28426",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Draconiano",
+      "id": 450052,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450052",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450052",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Flamejante",
+      "id": 450053,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450053",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450053",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Perfurante",
+      "id": 450054,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450054",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450054",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Exorcista",
+      "id": 450055,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450055",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450055",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Preciso",
+      "id": 450056,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450056",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450056",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Certeiro",
+      "id": 450057,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450057",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450057",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Temporal",
+      "id": 450058,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450058",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450058",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Musical",
+      "id": 450059,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450059",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450059",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Adoramus",
+      "id": 450060,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450060",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450060",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Lumen",
+      "id": 450061,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450061",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450061",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Corporal",
+      "id": 450062,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450062",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450062",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Lutador",
+      "id": 450063,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450063",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450063",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Furacão",
+      "id": 450064,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450064",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450064",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Mecânico",
+      "id": 450065,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450065",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450065",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Prótons",
+      "id": 450066,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450066",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450066",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Tornado",
+      "id": 450067,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450067",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450067",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Loki",
+      "id": 450068,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450068",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450068",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Crítico",
+      "id": 450069,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450069",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450069",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Fatal",
+      "id": 450070,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450070",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450070",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Meteórico",
+      "id": 450071,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450071",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450071",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Animal",
+      "id": 450072,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450072",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450072",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Florestal",
+      "id": 450073,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450073",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450073",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Expurgante",
+      "id": 450074,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450074",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450074",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Labareda",
+      "id": 450075,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450075",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450075",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Escarlate",
+      "id": 450076,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450076",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450076",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Gélido",
+      "id": 450077,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450077",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450077",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Psíquico",
+      "id": 450078,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450078",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450078",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Diamante",
+      "id": 450079,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450079",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450079",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Solar",
+      "id": 450080,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450080",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450080",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Lunar",
+      "id": 450081,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450081",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450081",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Ninpou",
+      "id": 450082,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450082",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450082",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Togatana",
+      "id": 450083,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450083",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450083",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Eswhoo",
+      "id": 450084,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450084",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450084",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Sombrio",
+      "id": 450085,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450085",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450085",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Físico",
+      "id": 450123,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450123",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450123",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Traje Mágico",
+      "id": 450124,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/450124",
+      "contexts": [
+        "equipment/armaduras"
+      ],
+      "key": "item:450124",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Bota Física",
+      "id": 470018,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/470018",
+      "contexts": [
+        "equipment/ilustres"
+      ],
+      "key": "item:470018",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Bota Mágica",
+      "id": 470019,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/470019",
+      "contexts": [
+        "equipment/ilustres"
+      ],
+      "key": "item:470019",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Capa Física",
+      "id": 480016,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/480016",
+      "contexts": [
+        "equipment/ilustres"
+      ],
+      "key": "item:480016",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Capa Mágica",
+      "id": 480017,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/480017",
+      "contexts": [
+        "equipment/ilustres"
+      ],
+      "key": "item:480017",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Anel Físico",
+      "id": 490017,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/490017",
+      "contexts": [
+        "equipment/ilustres"
+      ],
+      "key": "item:490017",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ilustre Anel Mágico",
+      "id": 490018,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/490018",
+      "contexts": [
+        "equipment/ilustres"
+      ],
+      "key": "item:490018",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Pó Explosivo",
+      "id": 6213,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/6213",
+      "contexts": [
+        "daily/gemeos"
+      ],
+      "key": "item:6213",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Mistura de Pólvora",
+      "id": 6244,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/6244",
+      "contexts": [
+        "daily/gemeos"
+      ],
+      "key": "item:6244",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Marca de Honra",
+      "id": 6919,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/6919",
+      "contexts": [
+        "relatorio/skia",
+        "equipment/farm"
+      ],
+      "key": "item:6919",
+      "status": "lote-01-existente"
+    },
+    {
+      "kind": "item",
+      "name": "Madeira Queimada",
+      "id": 7068,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/7068",
+      "contexts": [
+        "daily/lukie"
+      ],
+      "key": "item:7068",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Pedaço de Papel",
+      "id": 7111,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/7111",
+      "contexts": [
+        "daily/carinho"
+      ],
+      "key": "item:7111",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Fragmento de Cristal Negro",
+      "id": 7315,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/7315",
+      "contexts": [
+        "daily/lukie"
+      ],
+      "key": "item:7315",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Placa de Ferro Usada",
+      "id": 7319,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/7319",
+      "contexts": [
+        "daily/lukie"
+      ],
+      "key": "item:7319",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Fragmento de Cristal",
+      "id": 7321,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/7321",
+      "contexts": [
+        "daily/lukie"
+      ],
+      "key": "item:7321",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Oridecon",
+      "id": 984,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/984",
+      "contexts": [
+        "daily/armeira"
+      ],
+      "key": "item:984",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Elunium",
+      "id": 985,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/985",
+      "contexts": [
+        "daily/armeira"
+      ],
+      "key": "item:985",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Coração Flamejante",
+      "id": 994,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/994",
+      "contexts": [
+        "teleportes/ventania",
+        "teleportes/einbroch"
+      ],
+      "key": "item:994",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Gelo Místico",
+      "id": 995,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/995",
+      "contexts": [
+        "teleportes/ventania",
+        "teleportes/vento"
+      ],
+      "key": "item:995",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Vento Bruto",
+      "id": 996,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/996",
+      "contexts": [
+        "teleportes/vento"
+      ],
+      "key": "item:996",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Natureza Grandiosa",
+      "id": 997,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/997",
+      "contexts": [
+        "teleportes/juno",
+        "teleportes/einbroch"
+      ],
+      "key": "item:997",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Ferro",
+      "id": 998,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/998",
+      "contexts": [
+        "daily/armeira"
+      ],
+      "key": "item:998",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Aço",
+      "id": 999,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/999",
+      "contexts": [
+        "daily/lukie"
+      ],
+      "key": "item:999",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "item",
+      "name": "Anchova Crocante",
+      "contexts": [
+        "daily/gata"
+      ],
+      "key": "item:Anchova Crocante",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "item",
+      "name": "Anéis Brilhantes",
+      "contexts": [
+        "daily/aneis-cotnes"
+      ],
+      "key": "item:Anéis Brilhantes",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "item",
+      "name": "Bolacha Caseira",
+      "contexts": [
+        "gemeos/bolacha",
+        "daily/gemeos"
+      ],
+      "key": "item:Bolacha Caseira",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "item",
+      "name": "Buquê",
+      "contexts": [
+        "daily/carinho"
+      ],
+      "key": "item:Buquê",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "item",
+      "name": "Carta Antiga",
+      "contexts": [
+        "daily/carta-ridsh"
+      ],
+      "key": "item:Carta Antiga",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "item",
+      "name": "Chá Sofisticado",
+      "contexts": [
+        "daily/cha-dien"
+      ],
+      "key": "item:Chá Sofisticado",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "item",
+      "name": "Livro Alugado",
+      "contexts": [
+        "daily/gemeos"
+      ],
+      "key": "item:Livro Alugado",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "item",
+      "name": "Panfleto de Loja",
+      "contexts": [
+        "daily/panfletagem"
+      ],
+      "key": "item:Panfleto de Loja",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "item",
+      "name": "Resto de Arma Quebrada",
+      "contexts": [
+        "daily/armas"
+      ],
+      "key": "item:Resto de Arma Quebrada",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "item",
+      "name": "Revólver de Rachel",
+      "contexts": [
+        "daily/armeira"
+      ],
+      "key": "item:Revólver de Rachel",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "mob",
+      "name": "Mineiros",
+      "id": 1616,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1616",
+      "contexts": [
+        "daily/gemeos"
+      ],
+      "key": "mob:1616",
+      "status": "imagem-web-existente"
+    },
+    {
+      "kind": "mob",
+      "name": "Fornalha Velha",
+      "id": 1617,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1617",
+      "contexts": [
+        "daily/lukie"
+      ],
+      "key": "mob:1617",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "mob",
+      "name": "Nuvem Tóxica",
+      "id": 1620,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1620",
+      "contexts": [
+        "daily/gemeos"
+      ],
+      "key": "mob:1620",
+      "status": "imagem-web-existente"
+    },
+    {
+      "kind": "mob",
+      "name": "Nuvem Venenosa",
+      "id": 1621,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/1621",
+      "contexts": [
+        "daily/gemeos"
+      ],
+      "key": "mob:1621",
+      "status": "imagem-web-existente"
+    },
+    {
+      "kind": "mob",
+      "name": "Fofinho",
+      "id": 3621,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/3621",
+      "contexts": [
+        "daily/werner",
+        "daily/fofinho"
+      ],
+      "key": "mob:3621",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "mob",
+      "name": "Caça-Coração Gigante",
+      "id": 3626,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/3626",
+      "contexts": [
+        "base-historia/botao",
+        "daily/base",
+        "daily/carta-ridsh"
+      ],
+      "key": "mob:3626",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "mob",
+      "name": "Caça-Coração",
+      "id": 3627,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/3627",
+      "contexts": [
+        "base-historia/primeira-luta",
+        "base-historia/polvora",
+        "base-historia/botao",
+        "base-historia/segunda-pilha",
+        "daily/base",
+        "daily/aneis-cotnes",
+        "daily/werner"
+      ],
+      "key": "mob:3627",
+      "status": "lote-01-existente"
+    },
+    {
+      "kind": "mob",
+      "name": "Malícia",
+      "id": 3628,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/3628",
+      "contexts": [
+        "base-historia/malicia",
+        "daily/base",
+        "daily/cha-dien"
+      ],
+      "key": "mob:3628",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "mob",
+      "name": "Elena Bolkova",
+      "id": 3630,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/3630",
+      "contexts": [
+        "rebeliao/elena",
+        "daily/elena"
+      ],
+      "key": "mob:3630",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "mob",
+      "name": "Quimera Humana",
+      "id": 3631,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/3631",
+      "contexts": [
+        "daily/quimeras"
+      ],
+      "key": "mob:3631",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "mob",
+      "name": "Quimera Disforme",
+      "id": 3632,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/3632",
+      "contexts": [
+        "daily/quimeras"
+      ],
+      "key": "mob:3632",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "mob",
+      "name": "Y.S.F.01",
+      "id": 3826,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/3826",
+      "contexts": [
+        "daily/werner",
+        "daily/ysf"
+      ],
+      "key": "mob:3826",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "mob",
+      "name": "Mineral",
+      "contexts": [
+        "daily/lukie"
+      ],
+      "key": "mob:Mineral",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "mob",
+      "name": "Obsidiana",
+      "contexts": [
+        "daily/lukie"
+      ],
+      "key": "mob:Obsidiana",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "mob",
+      "name": "Rancor de Arma",
+      "contexts": [
+        "daily/armas"
+      ],
+      "key": "mob:Rancor de Arma",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Lukie",
+      "id": 1533,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1533",
+      "contexts": [
+        "werner-historia/lukie",
+        "relatorio/phil",
+        "daily/werner"
+      ],
+      "key": "npc:1533",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Julian",
+      "id": 1534,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1534",
+      "contexts": [
+        "base-historia/reservar",
+        "base-historia/primeira-luta",
+        "base-historia/polvora",
+        "base-historia/segunda-pilha",
+        "base-historia/malicia",
+        "daily/base"
+      ],
+      "key": "npc:1534",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Comandante da Tropa",
+      "id": 1535,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1535",
+      "contexts": [
+        "base-historia/reservar",
+        "daily/base"
+      ],
+      "key": "npc:1535",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Nihil M. Heine",
+      "id": 6145,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6145",
+      "contexts": [
+        "investigacao/nihil",
+        "investigacao/bruno",
+        "relatorio/palacio"
+      ],
+      "key": "npc:6145",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Lukie (Base Militar)",
+      "id": 6726,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6726",
+      "contexts": [
+        "werner-historia/lukie",
+        "daily/werner",
+        "daily/fofinho",
+        "daily/ysf"
+      ],
+      "key": "npc:6726",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Philopontess (Base Militar)",
+      "id": 6728,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6728",
+      "contexts": [
+        "relatorio/phil",
+        "daily/pesquisadores"
+      ],
+      "key": "npc:6728",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Yuslan",
+      "id": 6731,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6731",
+      "contexts": [
+        "daily/quimeras"
+      ],
+      "key": "npc:6731",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Ilustre Mascate",
+      "id": 7007,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7007",
+      "contexts": [
+        "equipment/ilustres",
+        "equipment/armaduras",
+        "equipment/refino",
+        "equipment/farm"
+      ],
+      "key": "npc:7007",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Elena Bolkova",
+      "id": 7011,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7011",
+      "contexts": [
+        "rebeliao/elena",
+        "gemeos/elena",
+        "gemeos/jana",
+        "gemeos/familia",
+        "gemeos/concluir",
+        "daily/elena",
+        "daily/gemeos"
+      ],
+      "key": "npc:7011",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Jana Levedev",
+      "id": 7015,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7015",
+      "contexts": [
+        "gemeos/jana",
+        "gemeos/familia",
+        "gemeos/bolacha",
+        "gemeos/concluir",
+        "daily/gemeos"
+      ],
+      "key": "npc:7015",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Lukie (Clana Nemieri)",
+      "id": 7054,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7054",
+      "contexts": [
+        "daily/lukie"
+      ],
+      "key": "npc:7054",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Lukie (Laboratório Clandestino)",
+      "id": 7208,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7208",
+      "contexts": [
+        "werner-historia/laboratorio",
+        "daily/werner"
+      ],
+      "key": "npc:7208",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Armário Suspeito",
+      "id": 7212,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7212",
+      "contexts": [
+        "daily/pesquisadores"
+      ],
+      "key": "npc:7212",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Pesquisador Escondido",
+      "id": 7213,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7213",
+      "contexts": [
+        "daily/pesquisadores"
+      ],
+      "key": "npc:7213",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Armário Suspeito",
+      "id": 7214,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7214",
+      "contexts": [
+        "daily/pesquisadores"
+      ],
+      "key": "npc:7214",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Pesquisador Escondido",
+      "id": 7215,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7215",
+      "contexts": [
+        "daily/pesquisadores"
+      ],
+      "key": "npc:7215",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Vão Suspeito",
+      "id": 7216,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7216",
+      "contexts": [
+        "daily/pesquisadores"
+      ],
+      "key": "npc:7216",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Pesquisador Escondido",
+      "id": 7217,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7217",
+      "contexts": [
+        "daily/pesquisadores"
+      ],
+      "key": "npc:7217",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Vão Suspeito",
+      "id": 7218,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7218",
+      "contexts": [
+        "daily/pesquisadores"
+      ],
+      "key": "npc:7218",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Pesquisador Escondido",
+      "id": 7219,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7219",
+      "contexts": [
+        "daily/pesquisadores"
+      ],
+      "key": "npc:7219",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Mesa Suspeita",
+      "id": 7220,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7220",
+      "contexts": [
+        "daily/pesquisadores"
+      ],
+      "key": "npc:7220",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Pesquisador Escondido",
+      "id": 7221,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7221",
+      "contexts": [
+        "daily/pesquisadores"
+      ],
+      "key": "npc:7221",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Experimento Suspeito",
+      "id": 7222,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7222",
+      "contexts": [
+        "daily/pesquisadores"
+      ],
+      "key": "npc:7222",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Tubo Suspeito",
+      "id": 7223,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7223",
+      "contexts": [
+        "daily/pesquisadores"
+      ],
+      "key": "npc:7223",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Estante Suspeita",
+      "id": 7224,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7224",
+      "contexts": [
+        "daily/pesquisadores"
+      ],
+      "key": "npc:7224",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Pesquisador Escondido",
+      "id": 7225,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7225",
+      "contexts": [
+        "daily/pesquisadores"
+      ],
+      "key": "npc:7225",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Lixeira Suspeita",
+      "id": 7226,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7226",
+      "contexts": [
+        "daily/pesquisadores"
+      ],
+      "key": "npc:7226",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Pesquisador Escondido",
+      "id": 7227,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7227",
+      "contexts": [
+        "daily/pesquisadores"
+      ],
+      "key": "npc:7227",
+      "status": "ficha-sem-imagem"
+    },
+    {
+      "kind": "npc",
+      "name": "Aparato de Segurança",
+      "contexts": [
+        "werner-historia/aparatos",
+        "daily/werner"
+      ],
+      "key": "npc:Aparato de Segurança",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Arinoa Yurhik",
+      "contexts": [
+        "teleportes/arinoa",
+        "teleportes/vento",
+        "teleportes/fragmento",
+        "teleportes/final"
+      ],
+      "key": "npc:Arinoa Yurhik",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Arivero Yuhrik",
+      "contexts": [
+        "teleportes/arinoa",
+        "teleportes/ventania",
+        "teleportes/vento",
+        "teleportes/fragmento",
+        "teleportes/juno",
+        "teleportes/einbroch"
+      ],
+      "key": "npc:Arivero Yuhrik",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Banco Vazio",
+      "contexts": [
+        "daily/gata"
+      ],
+      "key": "npc:Banco Vazio",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Bibliotecária",
+      "contexts": [
+        "daily/gemeos"
+      ],
+      "key": "npc:Bibliotecária",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Bruno",
+      "contexts": [
+        "investigacao/bruno"
+      ],
+      "key": "npc:Bruno",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Cavaleiro Windsor",
+      "contexts": [
+        "memorias/windsor"
+      ],
+      "key": "npc:Cavaleiro Windsor",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Caçadora Sherine",
+      "contexts": [
+        "memorias/sherine"
+      ],
+      "key": "npc:Caçadora Sherine",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Charity",
+      "contexts": [
+        "daily/gata"
+      ],
+      "key": "npc:Charity",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Chefe",
+      "contexts": [
+        "daily/armas"
+      ],
+      "key": "npc:Chefe",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Combatente",
+      "contexts": [
+        "base-historia/combatente"
+      ],
+      "key": "npc:Combatente",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Cotnes",
+      "contexts": [
+        "daily/aneis-cotnes"
+      ],
+      "key": "npc:Cotnes",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Crux",
+      "contexts": [
+        "investigacao/crux",
+        "investigacao/juno"
+      ],
+      "key": "npc:Crux",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Cyan",
+      "contexts": [
+        "daily/lukie"
+      ],
+      "key": "npc:Cyan",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Denny",
+      "contexts": [
+        "daily/lukie"
+      ],
+      "key": "npc:Denny",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Dien",
+      "contexts": [
+        "rebeliao/dien",
+        "rebeliao/larcis",
+        "veteranas/dien",
+        "daily/cha-dien"
+      ],
+      "key": "npc:Dien",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Eisen Werner",
+      "contexts": [
+        "werner-historia/eisen",
+        "werner-historia/estrela"
+      ],
+      "key": "npc:Eisen Werner",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Ericsson Adler",
+      "contexts": [
+        "gemeos/bolacha",
+        "daily/carinho",
+        "daily/gemeos"
+      ],
+      "key": "npc:Ericsson Adler",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Est Loveloy",
+      "contexts": [
+        "rebeliao/est"
+      ],
+      "key": "npc:Est Loveloy",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Ferreiro",
+      "contexts": [
+        "memorias/ferreiro"
+      ],
+      "key": "npc:Ferreiro",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Ferreiro Jack",
+      "contexts": [
+        "daily/armeira"
+      ],
+      "key": "npc:Ferreiro Jack",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Grande Árvore",
+      "contexts": [
+        "daily/carinho"
+      ],
+      "key": "npc:Grande Árvore",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Guarda",
+      "contexts": [
+        "investigacao/bairro"
+      ],
+      "key": "npc:Guarda",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Guarda Larcis",
+      "contexts": [
+        "rebeliao/dien",
+        "rebeliao/larcis",
+        "veteranas/larcis"
+      ],
+      "key": "npc:Guarda Larcis",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Hogar",
+      "contexts": [
+        "equipment/encantos"
+      ],
+      "key": "npc:Hogar",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Homem Cansado",
+      "contexts": [
+        "daily/panfletagem"
+      ],
+      "key": "npc:Homem Cansado",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Idosa Sonolenta",
+      "contexts": [
+        "daily/panfletagem"
+      ],
+      "key": "npc:Idosa Sonolenta",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Idoso Cansado",
+      "contexts": [
+        "daily/panfletagem"
+      ],
+      "key": "npc:Idoso Cansado",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Irmã Magaleta",
+      "contexts": [
+        "memorias/magaleta"
+      ],
+      "key": "npc:Irmã Magaleta",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Magenta",
+      "contexts": [
+        "daily/lukie"
+      ],
+      "key": "npc:Magenta",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Marovitz Guile",
+      "contexts": [
+        "memorias/guile"
+      ],
+      "key": "npc:Marovitz Guile",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Mason Bender",
+      "contexts": [
+        "gemeos/familia",
+        "daily/panfletagem",
+        "daily/gemeos"
+      ],
+      "key": "npc:Mason Bender",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Menina Florista",
+      "contexts": [
+        "daily/carinho"
+      ],
+      "key": "npc:Menina Florista",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Milo River",
+      "contexts": [
+        "gemeos/familia",
+        "daily/lanche",
+        "daily/gata",
+        "daily/gemeos"
+      ],
+      "key": "npc:Milo River",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Nalandro",
+      "contexts": [
+        "clana/buraco",
+        "clana/einbech"
+      ],
+      "key": "npc:Nalandro",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Nalandro (Clana Nemieri)",
+      "contexts": [
+        "clana/nalandro",
+        "rebeliao/relatar"
+      ],
+      "key": "npc:Nalandro (Clana Nemieri)",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Nihil (hotel de Einbroch)",
+      "contexts": [
+        "base-historia/nihil",
+        "relatorio/nihil"
+      ],
+      "key": "npc:Nihil (hotel de Einbroch)",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Objeto Suspeito",
+      "contexts": [
+        "base-historia/botao"
+      ],
+      "key": "npc:Objeto Suspeito",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Pequeno Buraco",
+      "contexts": [
+        "clana/buraco"
+      ],
+      "key": "npc:Pequeno Buraco",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Pessoa Incomum",
+      "contexts": [
+        "clana/pessoa"
+      ],
+      "key": "npc:Pessoa Incomum",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Pessoa desacordada",
+      "contexts": [
+        "clana/einbech"
+      ],
+      "key": "npc:Pessoa desacordada",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Philophontess",
+      "contexts": [
+        "investigacao/hotel"
+      ],
+      "key": "npc:Philophontess",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Pilha de Pólvora",
+      "contexts": [
+        "base-historia/polvora",
+        "base-historia/segunda-pilha",
+        "daily/base"
+      ],
+      "key": "npc:Pilha de Pólvora",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Pilha de areia",
+      "contexts": [
+        "daily/armas"
+      ],
+      "key": "npc:Pilha de areia",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Rachel Smith",
+      "contexts": [
+        "daily/armeira",
+        "daily/gemeos"
+      ],
+      "key": "npc:Rachel Smith",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Ridsh",
+      "contexts": [
+        "daily/carta-ridsh"
+      ],
+      "key": "npc:Ridsh",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Robô atirador",
+      "contexts": [
+        "daily/base"
+      ],
+      "key": "npc:Robô atirador",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Robôs atiradores",
+      "contexts": [
+        "base-historia/primeira-luta"
+      ],
+      "key": "npc:Robôs atiradores",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Rupert, Líder dos Insurgentes",
+      "contexts": [
+        "rebeliao/rupert",
+        "rebeliao/est",
+        "rebeliao/larcis",
+        "teleportes/final"
+      ],
+      "key": "npc:Rupert, Líder dos Insurgentes",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "SWT_8309",
+      "contexts": [
+        "daily/base"
+      ],
+      "key": "npc:SWT_8309",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Skia Nerius",
+      "contexts": [
+        "relatorio/skia"
+      ],
+      "key": "npc:Skia Nerius",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Sorita Doritas",
+      "contexts": [
+        "rebeliao/elena",
+        "daily/elena"
+      ],
+      "key": "npc:Sorita Doritas",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Spica Nerius",
+      "contexts": [
+        "investigacao/nihil"
+      ],
+      "key": "npc:Spica Nerius",
+      "status": "identidade-pendente"
+    },
+    {
+      "kind": "npc",
+      "name": "Strasse",
+      "contexts": [
+        "equipment/strasse"
+      ],
+      "key": "npc:Strasse",
+      "status": "identidade-pendente"
+    }
+  ]
+}

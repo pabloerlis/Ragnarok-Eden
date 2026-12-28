@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.22.1",
+  "version": "1.23.0",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-28",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -18196,6 +18196,101 @@
       "id": 6019,
       "name": "Lidion Gaebolg",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/6019/lidion-gaebolg"
+    },
+    "rebel_in 70/78": {
+      "name": "Elena Bolkova",
+      "id": 7011,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7011/elena-bolkova"
+    },
+    "ein_fild04 281/337": {
+      "name": "Julian",
+      "id": 1534,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1534/julian"
+    },
+    "ein_fild04 275/342": {
+      "name": "Comandante da Tropa",
+      "id": 1535,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1535"
+    },
+    "ein_fild04 284/332": {
+      "name": "Lukie",
+      "id": 1533,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1533/lukie"
+    },
+    "que_swat 150/58": {
+      "name": "Lukie",
+      "id": 6726,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6726/lukie"
+    },
+    "que_swat 145/57": {
+      "name": "Philopontess",
+      "id": 6728,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6728/philopontess"
+    },
+    "que_swat 161/53": {
+      "name": "Yuslan",
+      "id": 6731,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6731/yuslan"
+    },
+    "rebel_in 88/61": {
+      "name": "Lukie",
+      "id": 7054,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7054/lukie"
+    },
+    "rebel_in 99/51": {
+      "name": "Ilustre Mascate",
+      "id": 7007,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7007"
+    },
+    "rebel_in 109/54": {
+      "name": "Jana Levedev",
+      "id": 7015,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7015"
+    },
+    "slabw01 236/91": {
+      "name": "Lukie",
+      "id": 7208,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7208"
+    },
+    "slabw01 235/137": {
+      "name": "Armário Suspeito",
+      "id": 7212,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7212"
+    },
+    "slabw01 254/131": {
+      "name": "Armário Suspeito",
+      "id": 7214,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7214"
+    },
+    "slabw01 247/111": {
+      "name": "Vão Suspeito",
+      "id": 7216,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7216"
+    },
+    "slabw01 255/63": {
+      "name": "Vão Suspeito",
+      "id": 7218,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7218"
+    },
+    "slabw01 179/58": {
+      "name": "Mesa Suspeita",
+      "id": 7220,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7220"
+    },
+    "slabw01 143/100": {
+      "name": "Tubo Suspeito",
+      "id": 7223,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7223"
+    },
+    "slabw01 247/34": {
+      "name": "Estante Suspeita",
+      "id": 7224,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7224"
+    },
+    "slabw01 231/125": {
+      "name": "Lixeira Suspeita",
+      "id": 7226,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7226"
     }
   },
   "boardReferences": {

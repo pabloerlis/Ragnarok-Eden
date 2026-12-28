@@ -187,6 +187,7 @@ A instrução acima é uma ponte adicional para chats que não estejam automatic
 
 
 ### Importação de imagens privadas (1.22.0 / 1.22.1)
+- A sincronização Git do conteúdo publicado é independente do importador: o proprietário toca apenas em **Atualizar**; nenhuma importação manual é exigida. O importador e o assistente são opcionais para arquivos locais extras.
 - O importador em `web/private-visuals.js` aceita `{"schema":1,"images":[{"key":"npc:4541","name":"…","source":"https://ragnaplace.com/pt/ro/latam/npc/4541","imageSource":"https://render.ragnaplace.com/…","mime":"image/png","data":"BASE64"}]}`. As chaves começam por npc, mob ou item e seguem ID LATAM numérico; placas também são NPC. Valida origem por ID, assinatura raster e decodificação/dimensões. O formato não contém HTML/SVG executável.
 - Importação transacional, cumulativa por chave, com progresso separado. IndexedDB `eden.visuals.v1` nunca integra manifesto web ou backup do personagem. Nenhuma consulta remota automática. Limpar apenas imagens por comando explícito. Manter cópia JSON privada dos lotes. No APK sem seletor, use os botões de copiar os lotes do assistente HTML (cada texto abaixo de 250 mil caracteres).
 - Após a atualização, testar importação em navegador e telefone quando possível. Uma imagem só conta como disponível no dispositivo depois de importada; medir cobertura por alvos/IDs reais e distinguir os PNGs históricos.
