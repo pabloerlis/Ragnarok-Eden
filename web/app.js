@@ -431,8 +431,14 @@ function relatedHuntPanel(q,hunts){
   }).join('')+'<p class="muted">Confirme cada contador no jogo; compartilhar o mapa não garante que todos os abates contem para ambas.</p></div></details>';
 }
 function monsterThumbnail(o) {
-  const itemImages={'Perna de Gafanhoto':'assets/items/940.png','Coração de Sereia':'assets/items/950.png','Pata Pegajosa':'assets/items/918.png','Tentáculo':'assets/items/962.png','Tronco Estéril':'assets/items/1068.png'};
-  if(o.action!=='caçar'&&Object.prototype.hasOwnProperty.call(itemImages,o.target))return '<img class="monster-thumbnail" src="'+esc(visualAssetSrc(itemImages[o.target]))+'" alt="" width="56" height="56" loading="lazy" decoding="async">';
+  if(o.action!=='caçar'){
+    const refs=db?.itemReferences;
+    const ref=refs&&Object.prototype.hasOwnProperty.call(refs,o.target)?refs[o.target]:null;
+    if(!ref||!Number.isInteger(ref.id)||ref.id<1)return '';
+    const img=ref.image;
+    if(img?.path==='assets/items/'+ref.id+'.png')return '<img class="monster-thumbnail" src="'+esc(visualAssetSrc(img.path))+'" alt="" width="56" height="56" loading="lazy" decoding="async">';
+    return privateVisualThumbnail('item',ref.id,o.target);
+  }
   if(o.action!=='caçar'||o.anyMonster)return '';
   const refs=db?.monsterReferences;const ref=refs&&Object.prototype.hasOwnProperty.call(refs,o.target)?refs[o.target]:null;
   const imported=ref?privateVisualThumbnail('mob',ref.id,o.target):'';

@@ -76,10 +76,42 @@ def inventory(repo):
     items = {}
     for quest in catalog["quests"]:
         for objective in quest["objectives"]:
-            if objective["action"] != "caçar":
+            if objective["action"] != "caçar" and objective["target"] not in catalog.get("itemReferences",{}):
                 items.setdefault(objective["target"], []).append({"quest":quest["id"],"action":objective["action"]})
     plan["unresolvedQuestItems"] = [{"name":name,"kind":"item","contexts":contexts} for name,contexts in sorted(items.items())]
     plan["coverage"]["unresolvedQuestItemNames"] = len(items)
+    # A mission-oriented report includes map codes and missing NPC identities,
+    # even when they are absent from the exact numeric-ID registry.
+    from collections import defaultdict
+    boards=defaultdict(list)
+    covered_keys={r["key"] for r in plan["identified"] if r["historicalLocal"] or r["coveredByPack"]}
+    for quest in catalog["quests"]:
+        entities=[]
+        def record(kind,name,key,local=False):
+            row={"kind":kind,"name":name,"key":key,"status":"image" if local or key in covered_keys else "pending" if key else "identity"}
+            if row not in entities: entities.append(row)
+        board=quest["board"]
+        ref=catalog["boardReferences"].get(board)
+        if ref: record("board",ref["name"],f"npc:{ref['id']}",bool(ref.get("image")))
+        for field,name_field in (("npcCoord","npc"),("deliveryCoord","deliveryNpc")):
+            coord=quest.get(field)
+            if coord:
+                coord=re.sub(r"^(\S+) (\d+) (\d+)$",r"\1 \2/\3",coord)
+                ref=catalog["npcReferences"].get(coord)
+                record("npc",ref["name"] if ref else quest.get(name_field) or coord,f"npc:{ref['id']}" if ref else None,bool(ref and ref.get("image")))
+            elif field=="npcCoord" and quest.get("npc"):
+                record("npc",quest["npc"],None)
+        for obj in quest["objectives"]:
+            name=obj["target"]
+            kind="mob" if obj["action"]=="caçar" else "item"
+            if kind=="mob" and (obj.get("anyMonster") or name=="Monstros do mapa"): continue
+            refs=catalog["monsterReferences"] if kind=="mob" else catalog.get("itemReferences",{})
+            ref=refs.get(name,{})
+            record(kind,name,f"{kind}:{ref['id']}" if ref else None,name in sprites if kind=="mob" else bool(ref.get("image")))
+        for code in quest["maps"]:
+            record("map",code,"map:"+code,(web/"assets/maps"/(code+".webp")).is_file())
+        boards[board].append({"id":quest["id"],"name":quest["name"],"entities":entities})
+    plan["missionsByBoard"]=dict(boards)
     return plan, public
 
 
@@ -300,6 +332,7 @@ def main():
     sub = p.add_subparsers(dest="command", required=True)
     plan = sub.add_parser("plan", help="Inventário deduplicado, sem imagens ou chamadas de rede")
     plan.add_argument("--out", type=Path, default=Path(".visual-cache/queue.json"))
+    plan.add_argument("--board", help="Resumo e fila por placa (ex.: 40–69)")
     plan.add_argument("--next", type=int, default=0, help="Imprimir somente os próximos N registros")
     buildp = sub.add_parser("build", help="Baixar/verificar somente as fontes aprovadas, preparar pacote")
     buildp.add_argument("--registry", type=Path, default=Path("docs/visual-sources.json"))
@@ -318,7 +351,19 @@ def main():
             p.error("--next deve estar entre 0 e 100")
         c=report["coverage"]
         print(f'Imagens históricas: {c["historicalNamedMonsters"]}; bundle público: {c["publicBundle"]}; Git por ID: {c["gitIndexed"]}; IDs pendentes: {c["missingUnique"]}; ocorrências sem ID em episódios: {c["unresolved"]}; itens Éden sem ID: {c["unresolvedQuestItemNames"]}; envelope: {c["encryptedEnvelope"]}.')
-        for r in report["pending"][:args.next]:
+        pending=report["pending"]
+        if args.board:
+            missions=report["missionsByBoard"].get(args.board)
+            if missions is None: p.error("Placa não encontrada")
+            from collections import Counter
+            unique={(e["kind"],e["key"] or e["name"]):e for m in missions for e in m["entities"]}
+            print(f"{args.board}: {len(missions)} missões")
+            keys={e["key"] for e in unique.values() if e["status"]=="pending"}
+            for kind in sorted({k[0] for k in unique}):
+                counts=Counter(e["status"] for e in unique.values() if e["kind"]==kind)
+                print(f"{kind}: {counts['image']}/{sum(counts.values())} com imagem; {counts['pending']} pendentes; {counts['identity']} sem ID")
+            pending=[r for r in pending if r["key"] in keys]
+        for r in pending[:args.next]:
             print(f"{r['key']}\t{r['name']}\t{r['sources'][0] if r['sources'] else ''}")
         return
     # Keep input/output/cache out of the published web tree.

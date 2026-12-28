@@ -14,8 +14,18 @@ python3 scripts/visual-pipeline.py plan --next 15
 
 A saída é curta. O inventário completo fica em `.visual-cache/queue.json`
 (ignorado pelo Git): IDs e nomes deduplicados, fichas, locais de uso, lacunas
-de identidade, cobertura real e 43 nomes de itens dos objetivos do Éden ainda
-sem correspondência por ID. Os 159 PNGs históricos não são baixados novamente.
+de identidade e cobertura real. Desde 1.26.8, os 43 itens dos objetivos têm ID;
+a fila não contabiliza PNGs locais já existentes como pendentes.
+Para avançar placa por placa: 
+
+```bash
+python3 scripts/visual-pipeline.py plan --board "40–69" --next 30
+```
+
+A seção `missionsByBoard` no JSON contém os contextos de cada missão,
+inclusive mapas sem arquivo e NPCs regionais sem identificação. O resumo
+distingue imagens, IDs sem raster e entidades sem ID. Mapas ausentes são
+registrados no inventário, não tratados como PNGs numéricos do pipeline.
 Não confundir a fila por ID com a contagem de monstros por nome; elas se cruzam.
 
 ### Entrada revisada
