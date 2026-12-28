@@ -1,12 +1,47 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.26.6",
+  "catalogVersion": "1.26.7",
   "files": [
     {
       "path": "app.js",
       "size": 151638,
       "sha256": "43a9104185a215330a3aee1efe1dd77cd7b788ee0abb1b17882fdfaa275fbf53"
+    },
+    {
+      "path": "assets/boards/4507.png",
+      "size": 3052,
+      "sha256": "928271920562ef8952bc15b11d38d0b7d95d4a1e9fad967cce6ff8cbc1ec882e"
+    },
+    {
+      "path": "assets/boards/4541.png",
+      "size": 3052,
+      "sha256": "928271920562ef8952bc15b11d38d0b7d95d4a1e9fad967cce6ff8cbc1ec882e"
+    },
+    {
+      "path": "assets/boards/4543.png",
+      "size": 3052,
+      "sha256": "928271920562ef8952bc15b11d38d0b7d95d4a1e9fad967cce6ff8cbc1ec882e"
+    },
+    {
+      "path": "assets/boards/4545.png",
+      "size": 3052,
+      "sha256": "928271920562ef8952bc15b11d38d0b7d95d4a1e9fad967cce6ff8cbc1ec882e"
+    },
+    {
+      "path": "assets/boards/4547.png",
+      "size": 3052,
+      "sha256": "928271920562ef8952bc15b11d38d0b7d95d4a1e9fad967cce6ff8cbc1ec882e"
+    },
+    {
+      "path": "assets/boards/4549.png",
+      "size": 3052,
+      "sha256": "928271920562ef8952bc15b11d38d0b7d95d4a1e9fad967cce6ff8cbc1ec882e"
+    },
+    {
+      "path": "assets/boards/4551.png",
+      "size": 3052,
+      "sha256": "928271920562ef8952bc15b11d38d0b7d95d4a1e9fad967cce6ff8cbc1ec882e"
     },
     {
       "path": "assets/items/1068.png",
@@ -899,6 +934,31 @@
       "sha256": "a630306ad180fb5f93677a3b8d4a2b1adfcd7c3aa96fa2fb9fdb675c2aecf062"
     },
     {
+      "path": "assets/npcs/4412.png",
+      "size": 5065,
+      "sha256": "438b2134874b6f9ada4618692cf54f1b44607bd73e5e47a329f8b3bab4e893b6"
+    },
+    {
+      "path": "assets/npcs/4413.png",
+      "size": 5843,
+      "sha256": "a59f11b5698cea01746502819f01304ce1790cdf87b1419861586a200bbe5597"
+    },
+    {
+      "path": "assets/npcs/4507.png",
+      "size": 3052,
+      "sha256": "928271920562ef8952bc15b11d38d0b7d95d4a1e9fad967cce6ff8cbc1ec882e"
+    },
+    {
+      "path": "assets/npcs/4508.png",
+      "size": 6865,
+      "sha256": "8cf350cf90484dcc3aa5dd80aa13dcd352845fec4c53147509a6de9986cd9d8f"
+    },
+    {
+      "path": "assets/npcs/4559.png",
+      "size": 7222,
+      "sha256": "80ed1897366e10552aeb16ebc59446d1e11add49490132bb814d919372672c95"
+    },
+    {
       "path": "booster-engine.js",
       "size": 6704,
       "sha256": "f0e479d2f42bf52cf7b20c6b5cdcf2d64bf615255c2ef6653b6081f7ea1b0938"
@@ -930,8 +990,8 @@
     },
     {
       "path": "git-visuals.js",
-      "size": 3495,
-      "sha256": "6bd7e8713bb70cec6a9452d69e6556757e555fab30daae91c63ec6b32b93fed8"
+      "size": 3688,
+      "sha256": "506215de62b664210a0d2a5f24d4adefe11efe33267928f302d59aa22e5c715c"
     },
     {
       "path": "git-visuals.json",
@@ -955,8 +1015,8 @@
     },
     {
       "path": "quests.json",
-      "size": 564963,
-      "sha256": "0619c480b202a4cdd7159aa6d21c27f629355ee4fdb8222b35504098da4cd907"
+      "size": 570391,
+      "sha256": "1268a1c984f268ce8c3691804e005e196cbaae92598008b3e5c515bcbfd2a263"
     },
     {
       "path": "route-engine.js",
