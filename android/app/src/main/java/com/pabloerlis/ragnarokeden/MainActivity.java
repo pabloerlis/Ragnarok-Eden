@@ -1,6 +1,7 @@
 package com.pabloerlis.ragnarokeden;
 
 import android.app.Activity;
+import android.app.AlertDialog;
 import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Context;
@@ -41,9 +42,14 @@ public class MainActivity extends Activity {
     private volatile String installedHash="";
     private volatile String latestProgress="null";
     private File store;
+    private VisualKeyVault visualVault;
+    private static final int CREATE_VISUAL_KEY=301, IMPORT_VISUAL_KEY=302;
+    private static final String VISUAL_ENVELOPE="visual-encrypted.json";
+    private final AtomicBoolean keyBusy=new AtomicBoolean(false);
 
     @Override public void onCreate(Bundle saved) {
         super.onCreate(saved);
+        visualVault=new VisualKeyVault(this);
         prefs=getSharedPreferences("eden_lab", MODE_PRIVATE);
         store=new File(getFilesDir(),"web_versions"); store.mkdirs();
         String dir=prefs.getString("active","");
@@ -113,7 +119,107 @@ public class MainActivity extends Activity {
             }
         }
         @JavascriptInterface public String getSyncProgress(){return latestProgress;}
+        @JavascriptInterface public boolean hasVisualKey(){return visualVault.exists();}
+        @JavascriptInterface public void createVisualKey(){runOnUiThread(()->pickVisualKey(true));}
+        @JavascriptInterface public void importVisualKey(){runOnUiThread(()->pickVisualKey(false));}
+        @JavascriptInterface public void copyVisualPublicKey(){runOnUiThread(MainActivity.this::copyPublicVisualKey);}
+        @JavascriptInterface public void removeVisualKey(){runOnUiThread(MainActivity.this::confirmRemoveVisualKey);}
+        @JavascriptInterface public String decryptVisualBundle(){return MainActivity.this.decryptVisualEnvelope();}
+
         @JavascriptInterface public void copy(String text){if(text==null||text.length()>250000)return;runOnUiThread(()->{ClipboardManager cm=(ClipboardManager)getSystemService(Context.CLIPBOARD_SERVICE);cm.setPrimaryClip(ClipData.newPlainText("Ragnarok Eden",text));});}
+    }
+    private void pickVisualKey(boolean create){
+        if(!keyBusy.compareAndSet(false,true))return;
+        Runnable launch=()->{
+            try {
+                Intent i=new Intent(create?Intent.ACTION_CREATE_DOCUMENT:Intent.ACTION_OPEN_DOCUMENT);
+                i.addCategory(Intent.CATEGORY_OPENABLE);
+                i.setType(create?"text/plain":"*/*");
+                if(create)i.putExtra(Intent.EXTRA_TITLE,"Ragnarok-Eden-Chave-Privada.txt");
+                startActivityForResult(i,create?CREATE_VISUAL_KEY:IMPORT_VISUAL_KEY);
+            }catch(Exception e){keyBusy.set(false);visualKeyResult("Não foi possível abrir o seletor de arquivos.");}
+        };
+        if(visualVault.exists()){
+            new AlertDialog.Builder(this).setTitle("Substituir a chave privada?")
+                .setMessage("Mantenha a chave antiga guardada: pacotes cifrados para ela não serão abertos pela nova chave.")
+                .setNegativeButton("Cancelar",(d,w)->keyBusy.set(false))
+                .setPositiveButton("Continuar",(d,w)->launch.run())
+                .setOnCancelListener(d->keyBusy.set(false)).show();
+        }else launch.run();
+    }
+    @Override protected void onActivityResult(int request,int result,Intent data){
+        super.onActivityResult(request,result,data);
+        if(request!=CREATE_VISUAL_KEY&&request!=IMPORT_VISUAL_KEY)return;
+        if(result!=RESULT_OK||data==null||data.getData()==null){keyBusy.set(false);return;}
+        Uri uri=data.getData();
+        executor.execute(()->{
+            String message;
+            try{
+                java.security.PrivateKey key;
+                if(request==CREATE_VISUAL_KEY){
+                    key=VisualCrypto.generate().getPrivate();
+                    byte[] pem=VisualKeyVault.privatePem(key);
+                    try(OutputStream out=getContentResolver().openOutputStream(uri,"wt")){
+                        if(out==null)throw new IOException("Destino indisponível.");
+                        out.write(pem);out.flush();
+                    }finally{Arrays.fill(pem,(byte)0);}
+                }else{
+                    try(InputStream in=getContentResolver().openInputStream(uri)){
+                        if(in==null)throw new IOException("Arquivo indisponível.");
+                        byte[] pem=readLimited(in,12000);
+                        try{key=VisualKeyVault.parsePem(pem);}finally{Arrays.fill(pem,(byte)0);}
+                    }
+                }
+                visualVault.save(key);
+                message=request==CREATE_VISUAL_KEY?"Chave privada criada e protegida. Guarde o TXT em local seguro.":"Chave privada importada.";
+            }catch(Exception e){message="Não foi possível instalar a chave. Use TXT RSA-3072 (PKCS#8). A chave anterior foi preservada quando possível.";}
+            finally{keyBusy.set(false);}
+            visualKeyResult(message);
+        });
+    }
+    private void copyPublicVisualKey(){
+        executor.execute(()->{
+            try{
+                java.security.PrivateKey key=visualVault.read();
+                if(key==null){visualKeyResult("Instale uma chave privada primeiro.");return;}
+                String publicPem=VisualKeyVault.publicPem(key);
+                runOnUiThread(()->{
+                    ClipboardManager cm=(ClipboardManager)getSystemService(Context.CLIPBOARD_SERVICE);
+                    cm.setPrimaryClip(ClipData.newPlainText("Ragnarok Eden · chave PÚBLICA",publicPem));
+                    visualKeyResult("Chave pública copiada. Somente ela pode ser compartilhada.");
+                });
+            }catch(Exception e){visualKeyResult("Chave indisponível.");}
+        });
+    }
+    private void confirmRemoveVisualKey(){
+        if(!keyBusy.compareAndSet(false,true))return;
+        new AlertDialog.Builder(this).setTitle("Remover chave deste aparelho?")
+            .setMessage("As imagens criptografadas ficarão bloqueadas até importar novamente o TXT. O progresso não será alterado.")
+            .setNegativeButton("Cancelar",(d,w)->keyBusy.set(false))
+            .setOnCancelListener(d->keyBusy.set(false))
+            .setPositiveButton("Remover",(d,w)->executor.execute(()->{
+                try{visualVault.clear();visualKeyResult("Chave removida do aparelho.");}
+                catch(Exception e){visualKeyResult("Não foi possível remover a chave.");}
+                finally{keyBusy.set(false);}
+            })).show();
+    }
+    private void visualKeyResult(String message){
+        runOnUiThread(()->{if(webAvailable())web.evaluateJavascript("window.edenVisualKeyChanged && window.edenVisualKeyChanged("+JSONObject.quote(message)+")",null);});
+    }
+    private String decryptVisualEnvelope(){
+        try{
+            File current=activeDir;
+            InputStream opened=current==null?getAssets().open(VISUAL_ENVELOPE):new FileInputStream(new File(current,VISUAL_ENVELOPE));
+            JSONObject envelope=new JSONObject(new String(readLimited(opened,FILE_LIMIT),StandardCharsets.UTF_8));
+            if(envelope.getInt("schema")!=1||!VisualCrypto.ALGORITHM.equals(envelope.getString("algorithm")))throw new IOException("Envelope inválido.");
+            if(envelope.optBoolean("empty",false))return "{\"status\":\"empty\"}";
+            java.security.PrivateKey key=visualVault.read();
+            if(key==null)return "{\"status\":\"locked\"}";
+            byte[] plaintext=VisualCrypto.decrypt(key,VisualKeyVault.dec(envelope.getString("wrappedKey")),
+                VisualKeyVault.dec(envelope.getString("nonce")),VisualKeyVault.dec(envelope.getString("ciphertext")));
+            try{return new JSONObject().put("status","ready").put("text",new String(plaintext,StandardCharsets.UTF_8)).toString();}
+            finally{Arrays.fill(plaintext,(byte)0);}
+        }catch(Exception e){return "{\"status\":\"error\"}";}
     }
     private boolean webAvailable(){return web!=null&&!isFinishing()&&!isDestroyed();}
     private void info(String msg){runOnUiThread(()->{if(webAvailable())web.evaluateJavascript("window.edenSyncResult && window.edenSyncResult("+JSONObject.quote(msg)+")",null);});}
@@ -133,7 +239,7 @@ public class MainActivity extends Activity {
             if(hash.equals(installedHash)){terminal="current";message="Você já está na versão mais recente.";return;}
             progress("manifest",0,0,0,0,"","");
             JSONObject m=new JSONObject(new String(manifest,StandardCharsets.UTF_8));
-            if(m.getInt("schema")!=1 || m.optInt("minShell",1)>2)throw new IOException("A versão requer um novo aplicativo-base.");
+            if(m.getInt("schema")!=1 || m.optInt("minShell",1)>3)throw new IOException("A versão requer um novo aplicativo-base.");
             JSONArray files=m.getJSONArray("files");numberOfFiles=files.length();if(numberOfFiles>300)throw new IOException("Manifesto excede o limite.");
             Set<String> paths=new HashSet<>();
             // Validate every entry before using its size as the progress denominator.

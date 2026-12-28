@@ -195,6 +195,23 @@ for rec in bundle["images"]:
                  "image/webp" if payload[:4]==b"RIFF" and payload[8:12]==b"WEBP" else "")
     require(kind_mime and rec.get("mime")==kind_mime, "Formato de imagem incorporada não corresponde")
 print(f"Pacote visual incorporado adicional: {len(bundle_keys)} IDs.")
+# A ciphertext envelope is not evidence of visual coverage: only the owner
+# can inspect its contents. Enforce the wire format and file-size limit.
+encrypted_file = root / "visual-encrypted.json"
+encrypted = read_json(encrypted_file)
+require(encrypted_file.stat().st_size <= 8_000_000 and encrypted.get("schema") == 1
+        and encrypted.get("algorithm") == "RSA-OAEP-256+A256GCM", "Envelope visual inválido")
+if encrypted.get("empty") is True:
+    require(set(encrypted) == {"schema", "algorithm", "empty"}, "Envelope vazio inválido")
+else:
+    require(set(encrypted) == {"schema", "algorithm", "wrappedKey", "nonce", "ciphertext"}, "Campos do envelope inválidos")
+    try:
+        wrapped, nonce, ciphertext = (base64.b64decode(encrypted[k], validate=True) for k in ("wrappedKey", "nonce", "ciphertext"))
+    except (ValueError, TypeError, binascii.Error):
+        raise ValueError("Base64 do envelope inválido")
+    require(len(wrapped) == 384 and len(nonce) == 12 and 16 <= len(ciphertext) <= 5_900_016,
+            "Comprimentos do envelope inválidos")
+
 # Report local coverage separately from reference-only coverage.
 npc_local = sum("image" in ref or f"npc:{ref['id']}" in bundle_keys for ref in npc_refs.values())
 board_local = sum("image" in ref or f"npc:{ref['id']}" in bundle_keys for ref in board_refs.values())

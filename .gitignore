@@ -5,3 +5,7 @@ local.properties
 *.jks
 *.keystore
 node_modules/
+*Chave-Privada*.txt
+*chave-privada*.txt
+*.pem
+*.key

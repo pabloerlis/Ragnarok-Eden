@@ -4,7 +4,8 @@
 (function(root){
   const MAX_IMAGE=350000,MAX_PACK=16000000,MAX_TOTAL=24000000,MAX_ENTRIES=1800;
   const KEY=/^(npc|mob|item):([1-9]\d{0,8})$/;
-  const cache=new Map(),bundled=new Map();
+  const cache=new Map(),bundled=new Map(),encrypted=new Map();
+  let encryptedStatus="unsupported",encryptedProblem="",encryptedGeneration=0;
   let bundleProblem='';
   let dbPromise=null,loadPromise=null,ready=false,problem='',busy=false;
   const fail=message=>{throw Error(message);};
@@ -80,6 +81,26 @@
       for(const row of rows)bundled.set(row.key,row);
     }catch(e){bundleProblem=e.message;}
   }
+  // The private RSA key stays in the native vault. Only authenticated
+  // plaintext for this local envelope enters the display cache (never IndexedDB).
+  async function reloadEncrypted(){
+    const generation=++encryptedGeneration,host=root.EdenHost;
+    encrypted.clear();encryptedProblem='';
+    if(typeof host?.decryptVisualBundle!=='function'){encryptedStatus='unsupported';return stats();}
+    try{
+      const result=JSON.parse(host.decryptVisualBundle());
+      if(!['empty','locked','ready','error'].includes(result?.status))fail('Resposta do pacote criptografado inválida.');
+      encryptedStatus=result.status;
+      if(result.status==='error')fail('Não foi possível abrir o pacote criptografado. Verifique a chave.');
+      if(result.status==='ready'){
+        // Publication permission remains mandatory for encrypted bundles.
+        const rows=parseBundle(result.text);
+        for(let i=0;i<rows.length;i+=12)await Promise.all(rows.slice(i,i+12).map(inspectImage));
+        if(generation===encryptedGeneration)for(const row of rows)encrypted.set(row.key,row);
+      }
+    }catch(e){if(generation===encryptedGeneration){encrypted.clear();encryptedStatus='error';encryptedProblem=e.message;}}
+    return stats();
+  }
   function openStore(){
     if(!dbPromise)dbPromise=new Promise((resolve,reject)=>{
       if(!root.indexedDB){reject(Error('Armazenamento de imagens indisponível.'));return;}
@@ -93,12 +114,12 @@
   function readAll(db){return new Promise((resolve,reject)=>{const tx=db.transaction('images','readonly'),req=tx.objectStore('images').getAll();req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(Error('Falha ao carregar imagens privadas.'));tx.onabort=()=>reject(Error('Falha ao carregar imagens privadas.'));});}
   function load(){
     if(!loadPromise)loadPromise=(async()=>{
-    const bundleTask=loadBundle();
+    const bundleTask=loadBundle(),encryptedTask=reloadEncrypted();
     try{
       const rows=await readAll(await openStore());
       for(const r of rows){try{const v=validateRecord(r);cache.set(v.key,v);}catch{/* Ignore legacy corrupt records rather than display them. */}}
       ready=true;problem='';
-    }catch(e){problem=e.message;ready=true;}await bundleTask;return stats();})();
+    }catch(e){problem=e.message;ready=true;}await Promise.all([bundleTask,encryptedTask]);return stats();})();
     return loadPromise;
   }
   function inspectImage(row){return new Promise((resolve,reject)=>{
@@ -169,9 +190,9 @@
     busy=true;try{await load();if(problem)fail(problem);await write(await openStore(),[],true);cache.clear();}finally{busy=false;}
   }
   function get(kind,id){
-    const row=cache.get(kind+':'+id)||bundled.get(kind+':'+id);
+    const row=cache.get(kind+':'+id)||encrypted.get(kind+':'+id)||bundled.get(kind+':'+id);
     return row?'data:'+row.mime+';base64,'+row.data:'';
   }
-  function stats(){const counts={npc:0,mob:0,item:0};let local=0;for(const [k,row] of cache){counts[k.split(':')[0]]++;if(row.provenance?.type==='local')local++;}const all=new Set([...cache.keys(),...bundled.keys()]),availableCounts={npc:0,mob:0,item:0};for(const key of all)availableCounts[key.split(':')[0]]++;return {ready,problem,bundleProblem,total:cache.size,bundled:bundled.size,available:all.size,availableCounts,counts,local};}
-  root.EdenVisuals=Object.freeze({load,importPack,clear,get,stats,parse,parseBundle,validateRecord,sourceMatches,imageSourceValid,readLocalFile,references});
+  function stats(){const counts={npc:0,mob:0,item:0};let local=0;for(const [k,row] of cache){counts[k.split(':')[0]]++;if(row.provenance?.type==='local')local++;}const all=new Set([...cache.keys(),...bundled.keys(),...encrypted.keys()]),availableCounts={npc:0,mob:0,item:0};for(const key of all)availableCounts[key.split(':')[0]]++;return {ready,problem,bundleProblem,encryptedStatus,encryptedProblem,encrypted:encrypted.size,total:cache.size,bundled:bundled.size,available:all.size,availableCounts,counts,local};}
+  root.EdenVisuals=Object.freeze({load,reloadEncrypted,importPack,clear,get,stats,parse,parseBundle,validateRecord,sourceMatches,imageSourceValid,readLocalFile,references});
 })(typeof window!=='undefined'?window:globalThis);

@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.25.0",
+  "catalogVersion": "1.26.0",
   "files": [
     {
       "path": "app.js",
-      "size": 145329,
-      "sha256": "e49f4ed2e2f1d9efde19d8061a00204c997c783040779bbbbafd8019e9a6a80e"
+      "size": 147138,
+      "sha256": "2ffd9b9a80e351e0390bbbc2e8fd2b86315f54c6cea81b155842b55179b36e50"
     },
     {
       "path": "assets/mobs/abrigo.png",
@@ -845,13 +845,13 @@
     },
     {
       "path": "private-visuals.js",
-      "size": 12084,
-      "sha256": "178e823d92497316d4625f5cf36547697ec5c6928caab2be1adbf2e420cae7fc"
+      "size": 13602,
+      "sha256": "084e1f34c445d00f5ea760d49e06e499be4f0f395c9cb7c9c53d606bef85ef3e"
     },
     {
       "path": "quests.json",
       "size": 564963,
-      "sha256": "fc3d86a532c4ca3b931f19fbe405c41cff0dfbdf36e4606fddef00a05d83abc5"
+      "sha256": "ab4a4c148e60ed188db4ed693743d3f866daf72db655e0ece9e2fe2c8cb9d338"
     },
     {
       "path": "route-engine.js",
@@ -867,6 +867,11 @@
       "path": "visual-bundle.json",
       "size": 25,
       "sha256": "6fb57f2405e16b0949bab5a8c93d8586fce5490bc7764526ab22e8a1c6cd02f4"
+    },
+    {
+      "path": "visual-encrypted.json",
+      "size": 61,
+      "sha256": "9dddb2fa670ff3de3a05fd1f2c9d0a52772c891a89c14fdb39cf677e6750e15e"
     }
   ]
 }

@@ -34,11 +34,19 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Preparar teste de criptografia
+        run: python3 -m pip install 'cryptography>=45,<51'
       - name: Validar manifesto e catálogo
         run: |
           python3 scripts/validate.py
           python3 scripts/test-package.py
           node scripts/test-web.js
+          node scripts/test-visual-encrypted.js
+          python3 scripts/test-visual-crypto.py
           node scripts/test-mission-flow.js
           node scripts/test-route-engine.js
           node scripts/test-filter-engine.js

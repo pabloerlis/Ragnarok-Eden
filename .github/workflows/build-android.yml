@@ -8,6 +8,13 @@ on:
       - 'android/**'
       - '.github/workflows/build-android.yml'
 
+  pull_request:
+    branches: [main]
+    paths:
+      - 'android/**'
+      - 'web/**'
+      - '.github/workflows/build-android.yml'
+
 permissions:
   contents: write
 
@@ -37,17 +44,18 @@ jobs:
       - name: Compilar
         run: gradle -p android --no-daemon assembleDebug
       - name: Preparar instalador
-        run: cp android/app/build/outputs/apk/debug/app-debug.apk Ragnarok-Eden-Lab.apk
+        run: cp android/app/build/outputs/apk/debug/app-debug.apk Ragnarok-Eden-Lab-3.0.0.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: Ragnarok-Eden-Lab
-          path: Ragnarok-Eden-Lab.apk
-      - name: Publicar instalador inicial
+          name: Ragnarok-Eden-Lab-3.0.0
+          path: Ragnarok-Eden-Lab-3.0.0.apk
+      - name: Publicar instalador-base 3
+        if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          if gh release view v1.0.0-lab >/dev/null 2>&1; then
+          if gh release view v3.0.0-lab >/dev/null 2>&1; then
             echo "Versão-base já publicada. O APK instalado atualiza conteúdo pelo GitHub."
           else
-            gh release create v1.0.0-lab Ragnarok-Eden-Lab.apk --target "${GITHUB_SHA}" --title "Ragnarok Eden Lab 1.0.0" --notes "Instalador-base WebView. As próximas versões da interface e catálogo são baixadas pelo botão Atualizar."
+            gh release create v3.0.0-lab Ragnarok-Eden-Lab-3.0.0.apk --target "${GITHUB_SHA}" --title "Ragnarok Eden Lab 3.0.0" --notes "Instalador-base WebView com chave visual TXT local. Atualizações futuras do conteúdo continuam pelo botão Atualizar. Exporte o backup antes de trocar de APK; a assinatura pode ser diferente."
           fi
