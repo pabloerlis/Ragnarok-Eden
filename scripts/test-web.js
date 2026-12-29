@@ -105,6 +105,11 @@ setImmediate(()=>{
   const hugelHtml=run("card(db.quests.find(q=>q.id==='40-69-40-catador-de-ostras'),true)");
   assert.match(hugelHtml,/Pescador Raimundo/);
   assert.match(hugelHtml,/\/navi hugel 100\/149/);
+  const spiritHtml=run("card(db.quests.find(q=>q.id==='40-69-50-oferenda-aos-espiritos'),true)");
+  assert.match(spiritHtml,/Pontos de interação · Espírito Maligno \(16\)/);
+  for(const coord of ['38/129','248/232'])assert.ok(spiritHtml.includes('/navi pay_dun03 '+coord),coord);
+  const orcHtml=run("card(db.quests.find(q=>q.id==='40-69-40-orcs-infernais'),true)");
+  assert.match(orcHtml,/Quadro de Caça/);
   assert.match(run("npcReferenceLink('ba_in01 87/383')"),/data:image\/png;base64,iVBORw0KGgoAAAAA/);
   // Each verified alias must render an existing packed PNG, not an external link.
   vm.runInContext(fs.readFileSync('web/packed-visuals-000.js','utf8'),context);
@@ -113,7 +118,11 @@ setImmediate(()=>{
     for(const row of aliasReceipt.aliases){
       context.aliasCoord=row.map+' '+row.x+'/'+row.y;
       const html=run('npcReferenceLink(aliasCoord)');
-      assert.match(html,/<img[^>]+src="data:image\/png;base64,/);
+      if(fs.existsSync('web/'+row.path)){
+        assert.ok(html.includes('src="'+row.path+'"'),row.path);
+      }else{
+        assert.match(html,/<img[^>]+src="data:image\/png;base64,/);
+      }
       assert.doesNotMatch(html,/href=/);
     }
   }
@@ -202,7 +211,7 @@ setImmediate(()=>{
   vm.runInContext(fs.readFileSync('web/monster-sprites.js','utf8'),context);
   run("window.EdenVisuals={get:()=>'',stats:()=>({total:0,bundled:0,availableCounts:{item:0}})}");
   const coverage=run("visualSettings()");
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>105/218','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/195'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>106/249','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/195'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===25074?'git-visuals/item-25074.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>6\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");

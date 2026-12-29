@@ -205,6 +205,9 @@ for quest in quests:
     if "regionalNpcCoords" in quest:
         coords=quest["regionalNpcCoords"]
         require(quest["kind"]=="plate" and isinstance(coords,list) and coords and all(exact_coord(c) and c in npc_refs for c in coords) and len(set(coords))==len(coords) and nonempty(quest.get("regionalNote")), f"NPC regional inválido: {quest['id']}")
+    if "regionalTargetCoords" in quest:
+        targets=quest["regionalTargetCoords"]
+        require(quest["kind"]=="plate" and isinstance(targets,list) and targets and all(exact_coord(c) and c in npc_refs and c.split()[0] in quest["maps"] for c in targets) and len(set(targets))==len(targets) and not set(targets)&set(quest.get("regionalNpcCoords",[])),f"Alvos regionais inválidos: {quest['id']}")
     if "regionalObjects" in quest:
         objects=quest["regionalObjects"]
         require(quest["kind"]=="plate" and bool(quest.get("regionalNpcCoords")) and isinstance(objects,list) and objects and all(isinstance(o,dict) and nonempty(o.get("name")) and nonempty(o.get("note")) and ("coord" not in o or exact_coord(o["coord"])) for o in objects),f"Objeto regional inválido: {quest['id']}")

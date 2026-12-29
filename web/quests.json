@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.7",
+  "version": "1.27.8",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-29",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -1249,7 +1249,23 @@
     "regionalAlbertaShip": "https://ragnaplace.com/pt/ro/latam/map/treasure01/navio-fantasma-1",
     "regionalAlbertaIsland": "https://ragnaplace.com/pt/ro/latam/map/alb2trea/ilha-de-alberta",
     "regionalHugelStory": "https://ragnaplace.com/en/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Hugel",
-    "regionalHugelMap": "https://ragnaplace.com/pt/ro/latam/map/hugel/hugel"
+    "regionalHugelMap": "https://ragnaplace.com/pt/ro/latam/map/hugel/hugel",
+    "regionalPronteraStory": "https://ragnaplace.com/en/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Prontera",
+    "regionalPronteraBoard": "https://ragnaplace.com/pt/ro/latam/npc/5866/quadro-de-caca",
+    "regionalPronteraClerk": "https://ragnaplace.com/pt/ro/latam/npc/5867/escriva-da-cavalaria",
+    "regionalPronteraOrcs": "https://ragnaplace.com/pt/ro/latam/map/gef_fild10/arredores-de-geffen-10",
+    "regionalPronteraGoblins": "https://ragnaplace.com/pt/ro/latam/map/gef_fild11/arredores-de-geffen-11",
+    "regionalPronteraCave": "https://ragnaplace.com/pt/ro/latam/map/orcsdun01/caverna-dos-orcs-1",
+    "regionalMorrocStory": "https://ragnaplace.com/fr/wiki/browiki/Miss%C3%A3o_Regional_de_Morroc",
+    "regionalMorrocProfessor": "https://ragnaplace.com/pt/ro/latam/npc/5138/velho-professor",
+    "regionalMorrocDesert": "https://ragnaplace.com/pt/ro/latam/map/moc_fild17",
+    "regionalMorrocRuins": "https://ragnaplace.com/pt/ro/latam/map/moc_ruins",
+    "regionalMorrocPyramid": "https://ragnaplace.com/pt/ro/latam/map/moc_pryd01/piramide-1",
+    "regionalPayonStory": "https://ragnaplace.com/en/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Payon",
+    "regionalPayonTown": "https://ragnaplace.com/pt/ro/latam/map/payon/payon",
+    "regionalPayonCave0": "https://ragnaplace.com/pt/ro/latam/map/pay_dun00",
+    "regionalPayonCave2": "https://ragnaplace.com/pt/ro/latam/map/pay_dun02",
+    "regionalPayonSpirits": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3"
   },
   "quests": [
     {
@@ -2230,7 +2246,13 @@
       "sources": [
         "eden",
         "earlyMap_orcsdun01",
-        "earlyRoute"
+        "earlyRoute",
+        "regionalPronteraStory",
+        "regionalPronteraBoard",
+        "regionalPronteraClerk",
+        "regionalPronteraOrcs",
+        "regionalPronteraGoblins",
+        "regionalPronteraCave"
       ],
       "maps": [
         "orcsdun01"
@@ -2239,7 +2261,15 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNote": "NPCs da Cavalaria na história regional, que libera as diárias próprias de Orcs e Goblins. As missões desta lista também estão nas placas do Éden.",
+      "regionalNpcCoords": [
+        "prontera 59/339",
+        "prontera 62/339",
+        "gef_fild10 78/340",
+        "gef_fild10 215/194",
+        "orcsdun01 161/135"
+      ]
     },
     {
       "board": "40–69",
@@ -2265,7 +2295,13 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "earlyMap_orcsdun02"
+        "earlyMap_orcsdun02",
+        "regionalPronteraStory",
+        "regionalPronteraBoard",
+        "regionalPronteraClerk",
+        "regionalPronteraOrcs",
+        "regionalPronteraGoblins",
+        "regionalPronteraCave"
       ],
       "maps": [
         "orcsdun02"
@@ -2274,7 +2310,15 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNote": "NPCs da Cavalaria na história regional, que libera as diárias próprias de Orcs e Goblins. As missões desta lista também estão nas placas do Éden.",
+      "regionalNpcCoords": [
+        "prontera 59/339",
+        "prontera 62/339",
+        "gef_fild10 78/340",
+        "gef_fild10 215/194",
+        "orcsdun01 161/135"
+      ]
     },
     {
       "board": "40–69",
@@ -2318,7 +2362,13 @@
         "eden",
         "earlyMap_gef_fild10",
         "earlyRoute",
-        "earlyQuest_40_69_40_familia_orc"
+        "earlyQuest_40_69_40_familia_orc",
+        "regionalPronteraStory",
+        "regionalPronteraBoard",
+        "regionalPronteraClerk",
+        "regionalPronteraOrcs",
+        "regionalPronteraGoblins",
+        "regionalPronteraCave"
       ],
       "maps": [
         "gef_fild10"
@@ -2327,7 +2377,15 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNote": "NPCs da Cavalaria na história regional, que libera as diárias próprias de Orcs e Goblins. As missões desta lista também estão nas placas do Éden.",
+      "regionalNpcCoords": [
+        "prontera 59/339",
+        "prontera 62/339",
+        "gef_fild10 78/340",
+        "gef_fild10 215/194",
+        "orcsdun01 161/135"
+      ]
     },
     {
       "board": "40–69",
@@ -2368,7 +2426,13 @@
       "sources": [
         "eden",
         "earlyMap_gef_fild11",
-        "earlyRoute"
+        "earlyRoute",
+        "regionalPronteraStory",
+        "regionalPronteraBoard",
+        "regionalPronteraClerk",
+        "regionalPronteraOrcs",
+        "regionalPronteraGoblins",
+        "regionalPronteraCave"
       ],
       "maps": [
         "gef_fild11"
@@ -2389,6 +2453,13 @@
           "count": 10,
           "target": "Goblin Mangual"
         }
+      ],
+      "regionalNote": "NPCs da Cavalaria na história regional, que libera as diárias próprias de Orcs e Goblins. As missões desta lista também estão nas placas do Éden.",
+      "regionalNpcCoords": [
+        "prontera 59/339",
+        "prontera 62/339",
+        "gef_fild11 128/351",
+        "gef_fild11 177/227"
       ]
     },
     {
@@ -2430,7 +2501,13 @@
       "sources": [
         "eden",
         "earlyMap_gef_fild11",
-        "earlyRoute"
+        "earlyRoute",
+        "regionalPronteraStory",
+        "regionalPronteraBoard",
+        "regionalPronteraClerk",
+        "regionalPronteraOrcs",
+        "regionalPronteraGoblins",
+        "regionalPronteraCave"
       ],
       "maps": [
         "gef_fild11"
@@ -2451,6 +2528,13 @@
           "count": 10,
           "target": "Goblin Martelo"
         }
+      ],
+      "regionalNote": "NPCs da Cavalaria na história regional, que libera as diárias próprias de Orcs e Goblins. As missões desta lista também estão nas placas do Éden.",
+      "regionalNpcCoords": [
+        "prontera 59/339",
+        "prontera 62/339",
+        "gef_fild11 128/351",
+        "gef_fild11 177/227"
       ]
     },
     {
@@ -2489,7 +2573,13 @@
       "sources": [
         "eden",
         "earlyMap_prt_fild11",
-        "earlyRoute"
+        "earlyRoute",
+        "regionalPronteraStory",
+        "regionalPronteraBoard",
+        "regionalPronteraClerk",
+        "regionalPronteraOrcs",
+        "regionalPronteraGoblins",
+        "regionalPronteraCave"
       ],
       "maps": [
         "prt_fild11"
@@ -2510,6 +2600,13 @@
           "count": 10,
           "target": "Goblin Maça"
         }
+      ],
+      "regionalNote": "NPCs da Cavalaria na história regional, que libera as diárias próprias de Orcs e Goblins. As missões desta lista também estão nas placas do Éden.",
+      "regionalNpcCoords": [
+        "prontera 59/339",
+        "prontera 62/339",
+        "gef_fild11 128/351",
+        "gef_fild11 177/227"
       ]
     },
     {
@@ -2874,7 +2971,12 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "earlyMap_moc_pryd02"
+        "earlyMap_moc_pryd02",
+        "regionalMorrocStory",
+        "regionalMorrocProfessor",
+        "regionalMorrocDesert",
+        "regionalMorrocRuins",
+        "regionalMorrocPyramid"
       ],
       "maps": [
         "moc_pryd02"
@@ -2883,7 +2985,15 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNote": "NPCs da história de pesquisa de Morroc, que libera as diárias. A história e as missões da placa têm objetivos e níveis próprios.",
+      "regionalNpcCoords": [
+        "morocc 151/86",
+        "moc_fild17 358/277",
+        "moc_ruins 104/122",
+        "moc_ruins 101/124",
+        "moc_pryd01 20/192"
+      ]
     },
     {
       "board": "40–69",
@@ -2918,7 +3028,12 @@
       "sources": [
         "eden",
         "earlyMap_moc_pryd03",
-        "earlyMap_in_sphinx4"
+        "earlyMap_in_sphinx4",
+        "regionalMorrocStory",
+        "regionalMorrocProfessor",
+        "regionalMorrocDesert",
+        "regionalMorrocRuins",
+        "regionalMorrocPyramid"
       ],
       "maps": [
         "moc_pryd03",
@@ -2928,7 +3043,15 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNote": "NPCs da história de pesquisa de Morroc, que libera as diárias. A história e as missões da placa têm objetivos e níveis próprios.",
+      "regionalNpcCoords": [
+        "morocc 151/86",
+        "moc_fild17 358/277",
+        "moc_ruins 104/122",
+        "moc_ruins 101/124",
+        "moc_pryd01 20/192"
+      ]
     },
     {
       "board": "40–69",
@@ -2957,7 +3080,12 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "earlyMap_moc_pryd04"
+        "earlyMap_moc_pryd04",
+        "regionalMorrocStory",
+        "regionalMorrocProfessor",
+        "regionalMorrocDesert",
+        "regionalMorrocRuins",
+        "regionalMorrocPyramid"
       ],
       "maps": [
         "moc_pryd04"
@@ -2973,6 +3101,14 @@
           "count": 20,
           "target": "Ísis"
         }
+      ],
+      "regionalNote": "NPCs da história de pesquisa de Morroc, que libera as diárias. A história e as missões da placa têm objetivos e níveis próprios.",
+      "regionalNpcCoords": [
+        "morocc 151/86",
+        "moc_fild17 358/277",
+        "moc_ruins 104/122",
+        "moc_ruins 101/124",
+        "moc_pryd01 20/192"
       ]
     },
     {
@@ -3007,7 +3143,12 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "earlyMap_in_sphinx2"
+        "earlyMap_in_sphinx2",
+        "regionalMorrocStory",
+        "regionalMorrocProfessor",
+        "regionalMorrocDesert",
+        "regionalMorrocRuins",
+        "regionalMorrocPyramid"
       ],
       "maps": [
         "in_sphinx2"
@@ -3016,7 +3157,15 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNote": "NPCs da história de pesquisa de Morroc, que libera as diárias. A história e as missões da placa têm objetivos e níveis próprios.",
+      "regionalNpcCoords": [
+        "morocc 151/86",
+        "moc_fild17 358/277",
+        "moc_ruins 104/122",
+        "moc_ruins 101/124",
+        "moc_pryd01 20/192"
+      ]
     },
     {
       "board": "40–69",
@@ -3058,7 +3207,12 @@
         "eden",
         "earlyMap_in_sphinx3",
         "earlyMap_in_sphinx5",
-        "official"
+        "official",
+        "regionalMorrocStory",
+        "regionalMorrocProfessor",
+        "regionalMorrocDesert",
+        "regionalMorrocRuins",
+        "regionalMorrocPyramid"
       ],
       "maps": [
         "in_sphinx3",
@@ -3069,7 +3223,15 @@
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais. Caçar Marduk em in_sphinx3; Pasana em in_sphinx5. O Antigo Papiro é creditado no inventário ao derrotar Marduk, segundo o guia do Éden."
       },
-      "guideNote": "Caçar Marduk em in_sphinx3; Pasana em in_sphinx5. O Antigo Papiro é creditado no inventário ao derrotar Marduk, segundo o guia do Éden."
+      "guideNote": "Caçar Marduk em in_sphinx3; Pasana em in_sphinx5. O Antigo Papiro é creditado no inventário ao derrotar Marduk, segundo o guia do Éden.",
+      "regionalNote": "NPCs da história de pesquisa de Morroc, que libera as diárias. A história e as missões da placa têm objetivos e níveis próprios.",
+      "regionalNpcCoords": [
+        "morocc 151/86",
+        "moc_fild17 358/277",
+        "moc_ruins 104/122",
+        "moc_ruins 101/124",
+        "moc_pryd01 20/192"
+      ]
     },
     {
       "board": "40–69",
@@ -3100,7 +3262,12 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "earlyMap_moc_fild16"
+        "earlyMap_moc_fild16",
+        "regionalMorrocStory",
+        "regionalMorrocProfessor",
+        "regionalMorrocDesert",
+        "regionalMorrocRuins",
+        "regionalMorrocPyramid"
       ],
       "maps": [
         "moc_fild16"
@@ -3109,7 +3276,15 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNote": "NPCs da história de pesquisa de Morroc, que libera as diárias. A história e as missões da placa têm objetivos e níveis próprios.",
+      "regionalNpcCoords": [
+        "morocc 151/86",
+        "moc_fild17 358/277",
+        "moc_ruins 104/122",
+        "moc_ruins 101/124",
+        "moc_pryd01 20/192"
+      ]
     },
     {
       "board": "40–69",
@@ -3150,7 +3325,12 @@
       "sources": [
         "eden",
         "earlyMap_pay_dun02",
-        "earlyQuest_40_69_50_ritual_de_exorcismo"
+        "earlyQuest_40_69_50_ritual_de_exorcismo",
+        "regionalPayonStory",
+        "regionalPayonTown",
+        "regionalPayonCave0",
+        "regionalPayonCave2",
+        "regionalPayonSpirits"
       ],
       "maps": [
         "pay_dun02"
@@ -3160,7 +3340,20 @@
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais. O Amuleto da missão é creditado ao derrotar Munak ou Bongun, segundo o guia do Éden."
       },
-      "guideNote": "O Amuleto da missão é creditado ao derrotar Munak ou Bongun, segundo o guia do Éden."
+      "guideNote": "O Amuleto da missão é creditado ao derrotar Munak ou Bongun, segundo o guia do Éden.",
+      "regionalNote": "A história de Payon começa com o Aldeão e Leno; o Guarda libera suas diárias e o Monge libera as diárias de nível 50.",
+      "regionalObjects": [
+        {
+          "name": "Poço",
+          "note": "Objeto da história inicial de Payon; posição e ID ainda não confirmados."
+        }
+      ],
+      "regionalNpcCoords": [
+        "payon 192/109",
+        "pay_arche 41/133",
+        "pay_dun00 155/174",
+        "pay_dun02 134/123"
+      ]
     },
     {
       "board": "40–69",
@@ -3172,7 +3365,7 @@
           "action": "usar",
           "count": 10,
           "target": "Licor de Lotus",
-          "note": "Ponto exato de uso a confirmar no diário da missão."
+          "note": "Use o Licor de Lotus interagindo com os Espíritos Malignos no Vilarejo Abandonado."
         }
       ],
       "xpBase": 9600,
@@ -3184,17 +3377,53 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "earlyMap_pay_dun02"
+        "earlyMap_pay_dun03",
+        "regionalPayonStory",
+        "regionalPayonTown",
+        "regionalPayonCave0",
+        "regionalPayonCave2",
+        "regionalPayonSpirits"
       ],
       "maps": [
-        "pay_dun02"
+        "pay_dun03"
       ],
-      "mapEvidence": "suggested",
+      "mapEvidence": "source",
       "access": {
         "type": "normal",
-        "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais. Use Licor de Lotus conforme instruções da missão; ponto exato ainda não confirmado."
+        "note": "Nenhuma quest de acesso indicada na tabela; confirme requisitos locais. Interaja com os Espíritos Malignos em pay_dun03 com Licor de Lotus no inventário."
       },
-      "guideNote": "Use Licor de Lotus conforme instruções da missão; ponto exato ainda não confirmado."
+      "guideNote": "Os Espíritos Malignos reaparecem cerca de 30 segundos depois. Consulte os pontos de interação registrados.",
+      "regionalNote": "A história de Payon começa com o Aldeão e Leno; o Guarda libera suas diárias e o Monge libera as diárias de nível 50.",
+      "regionalObjects": [
+        {
+          "name": "Poço",
+          "note": "Objeto da história inicial de Payon; posição e ID ainda não confirmados."
+        }
+      ],
+      "regionalTargetCoords": [
+        "pay_dun03 38/129",
+        "pay_dun03 43/79",
+        "pay_dun03 52/132",
+        "pay_dun03 55/106",
+        "pay_dun03 63/126",
+        "pay_dun03 68/42",
+        "pay_dun03 70/82",
+        "pay_dun03 84/63",
+        "pay_dun03 84/82",
+        "pay_dun03 93/66",
+        "pay_dun03 113/85",
+        "pay_dun03 117/50",
+        "pay_dun03 164/120",
+        "pay_dun03 210/133",
+        "pay_dun03 211/84",
+        "pay_dun03 248/232"
+      ],
+      "regionalNpcCoords": [
+        "payon 192/109",
+        "pay_arche 41/133",
+        "pay_dun00 155/174",
+        "pay_dun02 134/123"
+      ]
     },
     {
       "board": "40–69",
@@ -16113,7 +16342,23 @@
     "regionalAlbertaShip": "Mapa/NPCs regional de Alberta · LATAM",
     "regionalAlbertaIsland": "Mapa/NPCs regional de Alberta · LATAM",
     "regionalHugelStory": "História regional de Hugel · LATAM",
-    "regionalHugelMap": "Mapa/NPCs regional de Hugel · LATAM"
+    "regionalHugelMap": "Mapa/NPCs regional de Hugel · LATAM",
+    "regionalPronteraStory": "História regional · LATAM",
+    "regionalPronteraBoard": "Identidade e localização · LATAM",
+    "regionalPronteraClerk": "Identidade e localização · LATAM",
+    "regionalPronteraOrcs": "Identidade e localização · LATAM",
+    "regionalPronteraGoblins": "Identidade e localização · LATAM",
+    "regionalPronteraCave": "Identidade e localização · LATAM",
+    "regionalMorrocStory": "História regional · LATAM",
+    "regionalMorrocProfessor": "Identidade e localização · LATAM",
+    "regionalMorrocDesert": "Identidade e localização · LATAM",
+    "regionalMorrocRuins": "Identidade e localização · LATAM",
+    "regionalMorrocPyramid": "Identidade e localização · LATAM",
+    "regionalPayonStory": "História regional · LATAM",
+    "regionalPayonTown": "Identidade e localização · LATAM",
+    "regionalPayonCave0": "Identidade e localização · LATAM",
+    "regionalPayonCave2": "Identidade e localização · LATAM",
+    "regionalPayonSpirits": "Identidade e localização · LATAM"
   },
   "mapMonsters": {
     "ecl_fild01": [
@@ -19448,6 +19693,168 @@
       "id": 2575,
       "name": "Pescador Raimundo",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/2575/pescador-raimundo"
+    },
+    "prontera 59/339": {
+      "id": 5866,
+      "name": "Quadro de Caça",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5866/quadro-de-caca",
+      "image": {
+        "path": "assets/npcs/4507.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-857_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4507/missoes-especiais",
+        "sharedSpriteFromNpc": 4507
+      }
+    },
+    "prontera 62/339": {
+      "id": 5867,
+      "name": "Escrivã da Cavalaria",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5867/escriva-da-cavalaria"
+    },
+    "gef_fild10 78/340": {
+      "id": 1881,
+      "name": "Líder da Tropa",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1881/lider-da-tropa"
+    },
+    "gef_fild10 215/194": {
+      "id": 1882,
+      "name": "Integrante da Tropa",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1882/integrante-da-tropa"
+    },
+    "orcsdun01 161/135": {
+      "id": 5332,
+      "name": "Integrante da Tropa",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5332/integrante-da-tropa"
+    },
+    "gef_fild11 128/351": {
+      "id": 1884,
+      "name": "Vice-Líder da Tropa",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1884/vice-lider-da-tropa"
+    },
+    "gef_fild11 177/227": {
+      "id": 1885,
+      "name": "Integrante da Tropa",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1885/integrante-da-tropa"
+    },
+    "morocc 151/86": {
+      "id": 5138,
+      "name": "Velho Professor",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5138/velho-professor"
+    },
+    "moc_fild17 358/277": {
+      "id": 4477,
+      "name": "Jovem Andarilho",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4477/jovem-andarilho"
+    },
+    "moc_ruins 104/122": {
+      "id": 4803,
+      "name": "Velho Professor",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4803/velho-professor"
+    },
+    "moc_ruins 101/124": {
+      "id": 4805,
+      "name": "Membro Ernesto",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4805/membro-ernesto"
+    },
+    "moc_pryd01 20/192": {
+      "id": 4733,
+      "name": "Líder Maximus",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4733/lider-maximus"
+    },
+    "payon 192/109": {
+      "id": 5643,
+      "name": "Aldeão",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5643/aldeao"
+    },
+    "pay_dun00 155/174": {
+      "id": 5458,
+      "name": "Leno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5458/leno"
+    },
+    "pay_dun02 134/123": {
+      "id": 5472,
+      "name": "Monge Andarilho",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5472/monge-andarilho"
+    },
+    "pay_dun03 38/129": {
+      "id": 5484,
+      "name": "Espírito Maligno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5484/espirito-maligno"
+    },
+    "pay_dun03 43/79": {
+      "id": 5486,
+      "name": "Espírito Maligno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5486/espirito-maligno"
+    },
+    "pay_dun03 52/132": {
+      "id": 5483,
+      "name": "Espírito Maligno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5483/espirito-maligno"
+    },
+    "pay_dun03 55/106": {
+      "id": 5485,
+      "name": "Espírito Maligno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5485/espirito-maligno"
+    },
+    "pay_dun03 63/126": {
+      "id": 5482,
+      "name": "Espírito Maligno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5482/espirito-maligno"
+    },
+    "pay_dun03 68/42": {
+      "id": 5491,
+      "name": "Espírito Maligno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5491/espirito-maligno"
+    },
+    "pay_dun03 70/82": {
+      "id": 5487,
+      "name": "Espírito Maligno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5487/espirito-maligno"
+    },
+    "pay_dun03 84/63": {
+      "id": 5489,
+      "name": "Espírito Maligno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5489/espirito-maligno"
+    },
+    "pay_dun03 84/82": {
+      "id": 5488,
+      "name": "Espírito Maligno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5488/espirito-maligno"
+    },
+    "pay_dun03 93/66": {
+      "id": 5490,
+      "name": "Espírito Maligno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5490/espirito-maligno"
+    },
+    "pay_dun03 113/85": {
+      "id": 5492,
+      "name": "Espírito Maligno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5492/espirito-maligno"
+    },
+    "pay_dun03 117/50": {
+      "id": 5493,
+      "name": "Espírito Maligno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5493/espirito-maligno"
+    },
+    "pay_dun03 164/120": {
+      "id": 5480,
+      "name": "Espírito Maligno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5480/espirito-maligno"
+    },
+    "pay_dun03 210/133": {
+      "id": 5478,
+      "name": "Espírito Maligno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5478/espirito-maligno"
+    },
+    "pay_dun03 211/84": {
+      "id": 5479,
+      "name": "Espírito Maligno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5479/espirito-maligno"
+    },
+    "pay_dun03 248/232": {
+      "id": 5481,
+      "name": "Espírito Maligno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5481/espirito-maligno"
     }
   },
   "boardReferences": {

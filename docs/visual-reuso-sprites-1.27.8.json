@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.8",
+  "aliases": [
+    {
+      "id": 5866,
+      "donor": 4507,
+      "map": "prontera",
+      "x": 59,
+      "y": 339,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/4507/missoes-especiais",
+      "spriteId": 857,
+      "spritePage": "https://ragnaplace.com/pt/ro/sprite/857/jt4board3",
+      "name": "Quadro de Caça",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5866/quadro-de-caca",
+      "path": "assets/npcs/4507.png",
+      "sha256": "928271920562ef8952bc15b11d38d0b7d95d4a1e9fad967cce6ff8cbc1ec882e"
+    }
+  ]
+}

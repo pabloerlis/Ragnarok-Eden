@@ -44,6 +44,20 @@ for mission in plan["missionsByBoard"]["40–69"]:
     if mission["id"] in {"40-69-40-guerra-na-praia","40-69-40-catador-de-ostras"}:
         assert {e["key"] for e in mission["entities"] if e["kind"]=="npc"}=={"npc:2575"}
 
+for mission in plan["missionsByBoard"]["40–69"]:
+    if mission["id"]=="40-69-40-orcs-infernais":
+        assert {e["key"] for e in mission["entities"] if e["kind"]=="npc"}=={"npc:5866","npc:5867","npc:1881","npc:1882","npc:5332"}
+        assert any(e["key"]=="npc:5866" and e["status"]=="image" for e in mission["entities"])
+    if mission["id"]=="40-69-40-goblins-ferozes":
+        assert {e["key"] for e in mission["entities"] if e["kind"]=="npc"}=={"npc:5866","npc:5867","npc:1884","npc:1885"}
+    if mission["id"]=="40-69-40-a-caixa-da-mumia":
+        assert {e["key"] for e in mission["entities"] if e["kind"]=="npc"}=={"npc:5138","npc:4477","npc:4803","npc:4805","npc:4733"}
+    if mission["id"]=="40-69-50-oferenda-aos-espiritos":
+        npcs={e["key"] for e in mission["entities"] if e["kind"]=="npc" and e["key"]}
+        assert npcs=={"npc:5643","npc:5431","npc:5458","npc:5472"}|{f"npc:{i}" for i in range(5478,5494)}
+        assert any(e["key"]=="map:pay_dun03" for e in mission["entities"])
+        assert not any(e["key"]=="map:pay_dun02" for e in mission["entities"])
+
 if len(plan["pending"]) < 2:
     raise AssertionError("Need two pending entities for offline fixture.")
 target = plan["pending"][0]
