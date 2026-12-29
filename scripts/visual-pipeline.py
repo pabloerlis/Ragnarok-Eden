@@ -104,6 +104,15 @@ def inventory(repo):
                 record("npc",ref["name"] if ref else quest.get(name_field) or coord,f"npc:{ref['id']}" if ref else None,bool(ref and ref.get("image")))
             elif field=="npcCoord" and quest.get("npc") and not quest.get("regionalNpcCoords"):
                 record("npc",quest["npc"],None)
+        access=quest.get("access",{})
+        if access.get("type") in ("npc","quest") and access.get("navi"):
+            coord=re.sub(r"^(\S+) (\d+) (\d+)$",r"\1 \2/\3",access["navi"])
+            ref=catalog["npcReferences"].get(coord)
+            if ref:
+                record("npc",ref["name"],f"npc:{ref['id']}",bool(ref.get("image")))
+            else:
+                # An access coordinate could be a portal, not necessarily an NPC.
+                record("access",coord,None)
         for coord in quest.get("regionalNpcCoords",[])+quest.get("regionalTargetCoords",[]):
             ref=catalog["npcReferences"][coord]
             record("npc",ref["name"],f"npc:{ref['id']}",bool(ref.get("image")))

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.9",
+  "version": "1.27.10",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-29",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -18013,6 +18013,48 @@
     "note": "Correspondências por nome/alias explícito no mapa da missão, sem inferir a propriedade pelo nome. Maldito e Morto-vivo correspondem à mesma propriedade. Portais dirigidos com código de mapa explícito no diretório LATAM da RagnaPlace; cobertura parcial, sem garantia de acesso, tempo de caminhada ou conexão em tempo real."
   },
   "npcReferences": {
+    "alberta_in 23/104": {
+      "id": 152,
+      "name": "Vovô Tartaruga",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/152",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/alberta_in/interior-de-alberta"
+    },
+    "ayothaya 83/132": {
+      "id": 561,
+      "name": "Dusit",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/561",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ayothaya/ayothaya"
+    },
+    "alberta 245/82": {
+      "id": 113,
+      "name": "Marinheiro",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/113",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/113/marinheiro"
+    },
+    "moscovia 171/71": {
+      "id": 5199,
+      "name": "Berbayeff",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5199",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/moscovia/moscovia"
+    },
+    "alberta 245/40": {
+      "id": 111,
+      "name": "Kunyang",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/111",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/111/kunyang"
+    },
+    "amatsu 164/174": {
+      "id": 462,
+      "name": "Soldado do Portão",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/462",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/amatsu/amatsu"
+    },
+    "alberta 245/62": {
+      "id": 110,
+      "name": "Barqueiro de Kunlun",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/110",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/110/barqueiro-de-kunlun"
+    },
     "moc_para01 16/33": {
       "id": 4507,
       "name": "Missões Especiais",

@@ -50,7 +50,7 @@ def render(repo):
         "",
         "## Cobertura por placa/grupo",
         "",
-        "Cada célula corresponde a imagens disponíveis / entidades distintas no grupo. NPCs incluem rótulos regionais sem ID; um mesmo sprite pode atender mais de um ponto. Links, fixtures e imagens privadas não verificadas não contam. Estes números não comprovam download no Android.",
+        "Cada célula corresponde a imagens disponíveis / entidades distintas no grupo. NPCs incluem rótulos regionais sem ID e os pontos de acesso com identidade cadastrada; um mesmo sprite pode atender mais de um ponto. Sem ID inclui também pontos de acesso ainda não identificados, que podem ser portais. Links, fixtures e imagens privadas não verificadas não contam. Estes números não comprovam download no Android.",
         "",
         "| Grupo | Missões | " + " | ".join(LABELS) + " | Sem ID |",
         "|---|---:|" + "---:|" * (len(KINDS) + 1),

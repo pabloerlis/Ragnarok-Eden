@@ -58,6 +58,14 @@ for mission in plan["missionsByBoard"]["40–69"]:
         assert any(e["key"]=="map:pay_dun03" for e in mission["entities"])
         assert not any(e["key"]=="map:pay_dun02" for e in mission["entities"])
 
+# Access references now enter each mission's visual queue by exact coordinate.
+advanced=next(q for q in plan["missionsByBoard"]["130+"] if q["name"]=="Sauna Meditatio")
+assert any(e["key"]=="npc:672" and e["status"]=="image" for e in advanced["entities"])
+early=next(q for q in plan["missionsByBoard"]["70–99"] if q["name"]=="Arauto do Templo")
+assert any(e["key"]=="npc:561" and e["status"]=="pending" for e in early["entities"])
+unconfirmed=next(q for q in plan["missionsByBoard"]["130+"] if q["name"]=="Cidade de Verus")
+assert any(e["kind"]=="access" and e["key"] is None for e in unconfirmed["entities"])
+
 if len(plan["pending"]) < 2:
     raise AssertionError("Need two pending entities for offline fixture.")
 target = plan["pending"][0]

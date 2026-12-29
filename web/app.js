@@ -419,6 +419,13 @@ function npcReferenceLink(coord) {
   const thumbnail=link?referenceThumbnail(ref,'npcs'):'';
   return link?'<span class="monster-reference npc-reference'+(thumbnail?' has-thumbnail':'')+'">'+thumbnail+'<span>'+(thumbnail?'<strong>'+esc(ref.name)+'</strong>':window.EdenGitVisuals?.supported()?'<strong>'+esc(ref.name)+'</strong> · Imagem ainda não cadastrada':'Imagem não instalada · Ver referência online: '+link)+'</span></span>':'';
 }
+// Access coordinates can also denote a portal or generic point. Only render an
+// NPC when the exact coordinate is already registered, never by title similarity.
+function accessReference(a){
+  if(!a?.navi)return '';
+  const portrait=['npc','quest'].includes(a.type)?npcReferenceLink(a.navi):'';
+  return '<div class="access-point">'+(portrait?portrait:'')+'<div class="map-line">'+mapButton(a.navi)+'</div></div>';
+}
 function boardReferenceLink(board) {
   const refs=db?.boardReferences;
   const ref=refs&&Object.prototype.hasOwnProperty.call(refs,board)?refs[board]:null;
@@ -552,7 +559,7 @@ function card(q,forceOpen=false,rewardKind='base') {
     '<dl class="rewards"><div><dt>XP base</dt><dd>'+number(q.xpBase)+'</dd></div><div><dt>XP classe</dt><dd>'+number(q.xpJob)+'</dd></div>'+(q.coins?'<div class="coin"><dt>Moedas do Éden</dt><dd>'+number(q.coins)+'</dd></div>':'')+'</dl>'+
     '<div class="actions"><button class="'+(s==='delivered'||(s==='available'&&locked)?'secondary':'primary')+'" data-action="advance" data-id="'+id+'">'+act+'</button><button class="secondary favorite-button" data-action="favorite" data-id="'+id+'" aria-pressed="'+Boolean(favorite(q))+'">'+(favorite(q)?'★ Favorita':'☆ Favoritar')+'</button><button class="secondary" data-action="detail" data-id="'+id+'" aria-expanded="'+expanded+'" aria-controls="details-'+id+'">'+(expanded?'Fechar detalhes':'Detalhes')+'</button></div>'+
     '<div class="details" id="details-'+id+'" '+(expanded?'':'hidden')+'><strong>Acesso</strong><p>'+esc(access.note||'Requisito não documentado. Confirme no jogo.')+'</p>'+
-    (access.navi?'<div class="map-line">'+mapButton(access.navi)+'</div>':'')+
+    accessReference(access)+
     (q.npc?'<strong>Solicitante / modo história</strong><p>'+esc(q.npc)+'</p>':'')+
     (q.npcCoord?'<div class="map-line">'+mapButton(q.npcCoord)+'</div>'+npcReferenceLink(q.npcCoord):'')+
     (q.npc==='Monstrólogo'&&q.npcCoord==='moc_para01 16 33'?'<p class="monster-reference">O quadro de Missões Especiais fica em 16/33; o Monstrólogo aparece em 18/35 na base LATAM.</p><div class="map-line">'+mapButton('moc_para01 18/35')+'</div>'+npcReferenceLink('moc_para01 18/35'):'')+
@@ -1017,7 +1024,7 @@ function accessEntries(){
 function accessResults(){
   const entries=accessEntries();
   return '<p class="access-count" role="status">'+entries.length+' '+(entries.length===1?'acesso encontrado':'acessos encontrados')+'</p>'+
-    (entries.length?'<div class="access-list">'+entries.map(([key,a])=>'<details name="access-sections" class="access-card disclosure-section" data-access-key="'+esc(key)+'" '+(accessOpen===key?'open':'')+'><summary><span>'+esc(a.title||'Requisito registrado')+'</span><small>'+esc(accessLabels[a.type])+'</small></summary><div class="access-content"><p>'+esc(a.note)+'</p>'+(a.navi?'<div class="map-line">'+mapButton(a.navi)+'</div>':'')+'<small>'+missionCount(a.qs.length)+' relacionadas</small><div class="map-line">'+[...new Set(a.qs.flatMap(q=>q.maps))].map(mapButton).join('')+'</div></div></details>').join('')+'</div>':'<div class="empty"><h3>Nenhum acesso encontrado</h3><p>Tente o nome do mapa, missão ou monstro.</p><button class="secondary" data-action="clear-access-search">Limpar busca</button></div>');
+    (entries.length?'<div class="access-list">'+entries.map(([key,a])=>'<details name="access-sections" class="access-card disclosure-section" data-access-key="'+esc(key)+'" '+(accessOpen===key?'open':'')+'><summary><span>'+esc(a.title||'Requisito registrado')+'</span><small>'+esc(accessLabels[a.type])+'</small></summary><div class="access-content"><p>'+esc(a.note)+'</p>'+accessReference(a)+'<small>'+missionCount(a.qs.length)+' relacionadas</small><div class="map-line">'+[...new Set(a.qs.flatMap(q=>q.maps))].map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)).join('')+'</div></div></details>').join('')+'</div>':'<div class="empty"><h3>Nenhum acesso encontrado</h3><p>Tente o nome do mapa, missão ou monstro.</p><button class="secondary" data-action="clear-access-search">Limpar busca</button></div>');
 }
 function accessPage(){
   const unknown=db.quests.filter(q=>q.access.type==='unknown'||q.access.type==='normal').length;

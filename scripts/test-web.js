@@ -129,6 +129,26 @@ setImmediate(()=>{
   run("var aliasImg=db.npcReferences['einbech 217/82'].image;var evidence=aliasImg.spriteEvidence;aliasImg.spriteEvidence='https://example.com/'");
   assert.doesNotMatch(run("npcReferenceLink('einbech 217/82')"),/<img/);
   run("aliasImg.spriteEvidence=evidence");
+  // Existing access portraits must be displayed in mission details and Accesses.
+  for(const a of [
+    {type:'quest',navi:'ba_in01 384/38',name:'Esfriga'},
+    {type:'quest',navi:'sp_cor 255/285',name:'Lukie'},
+    {type:'quest',navi:'prt_cas_q 26/30',name:'Camareiro Belle'},
+    {type:'quest',navi:'ba_in01 26/266',name:'Autômata Elly'},
+    {type:'quest',navi:'ba_2whs01 150/51',name:'Sibila'}
+  ]){
+    context.accessFixture=a;
+    const html=run('accessReference(accessFixture)');
+    assert.match(html,/<img[^>]+class="monster-thumbnail reference-thumbnail"/);
+    assert.ok(html.includes('alt="'+a.name+'"'),a.name);
+    assert.equal((html.match(/data-action="copy"/g)||[]).length,1);
+  }
+  assert.match(run("card(db.quests.find(q=>q.name==='Sauna Meditatio'),true)"),/<div class="access-point">.*alt="Esfriga"/);
+  assert.match(run("accessResults()"),/<div class="access-point">.*alt="Lukie"/);
+  assert.doesNotMatch(run("accessReference({type:'normal',navi:'sp_cor 255/285'})"),/<img/);
+  assert.doesNotMatch(run("accessReference({type:'quest',navi:'moc_para01 133/170'})"),/<img/);
+  assert.match(run("accessReference({type:'quest',navi:'ayothaya 83 132'})"),/Dusit/);
+  assert.doesNotMatch(run("accessReference({type:'quest',navi:'ayothaya 83 132'})"),/<img/);
   run("delete window.EdenPackedVisuals");
 
   assert.equal(Object.keys(data.itemReferences).length,43);
@@ -211,7 +231,7 @@ setImmediate(()=>{
   vm.runInContext(fs.readFileSync('web/monster-sprites.js','utf8'),context);
   run("window.EdenVisuals={get:()=>'',stats:()=>({total:0,bundled:0,availableCounts:{item:0}})}");
   const coverage=run("visualSettings()");
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>106/249','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/195'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>106/256','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/195'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===25074?'git-visuals/item-25074.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>6\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");

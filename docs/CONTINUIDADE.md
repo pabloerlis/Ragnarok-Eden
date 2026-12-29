@@ -168,6 +168,8 @@ Acrescente uma entrada a cada sessão significativa, inclusive se abortada. Regi
 
 - **29/12/2026 — finalidade do projeto:** proprietário esclareceu uso exclusivamente próprio, sem comercialização nem compartilhamento gratuito. Declaração registrada em `AGENTS.md` para evitar que novos chats solicitem a mesma explicação. Repositório permanece público nesta data; nenhuma alteração de visibilidade ou versão web feita.
 
+- **29/12/2026 — 1.27.10:** corrigida omissão de miniaturas na tela Acessos e na seção Acesso dos detalhes das missões. Cinco retratos reais já existentes (Esfriga, Lukie, Camareiro Belle, Autômata Elly e Sibila) passam a aparecer em 11 missões da placa 130+ e nos respectivos acessos; miniaturas de mapas existentes também aparecem na lista de acessos. Sete NPCs de transporte/desbloqueio da placa 70–99 incorporados ao catálogo com ID e fonte previamente conferidos. Inventário por placa passa a considerar o NPC de acesso cadastrado e indica pontos não identificados sem inferir NPC. 274 rasters preservados; 106/256 pontos cadastrados com imagem (denominador aumentou em 7); 641 IDs pendentes. Manifesto regenerado, validador, status, pacote, testes Python e JS unitários aprovados; interop Java e teste Chromium local não executados por ausência de binário, regressão offline dos cinco retratos incluída no CI. Nenhuma imagem nova copiada; o ganho é de exibição das imagens reais existentes.
+
 ## Próximo passo
 
 Execute [RETOMADA.md](RETOMADA.md), seção **Próxima ação**, usando os números atualizados de [STATUS_VISUAL.md](STATUS_VISUAL.md). Não execute etapas históricas superadas.

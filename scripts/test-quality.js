@@ -847,6 +847,25 @@ async function testLiveRouteSearch(browser){
     console.log('OK: busca por caracteres, monstro, missão e mapa, nomes sem acento, estados, guia/expedição, cópia filtrada e progresso preservado.');
   }finally{await ctx.close();}
 }
+async function testAccessVisuals(browser) {
+  const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
+  try {
+    await clickView(page,'access');
+    for(const [title,npc] of [['Mistério na Sauna','Esfriga'],['Legado do Sábio','Lukie'],['Ritual de Coroação','Camareiro Belle'],['Caminho da Oração','Autômata Elly'],['Segredo no Armazém','Sibila']]){
+      await page.locator('#access-search').fill(title);
+      const entry=page.locator('.access-card').filter({has:page.locator('.access-point img[alt="'+npc+'"]')}).first();
+      await entry.locator('summary').tap();
+      const img=entry.locator('.access-point img[alt="'+npc+'"]');
+      await img.scrollIntoViewIfNeeded();
+      await page.waitForFunction(n=>[...document.querySelectorAll('.access-point img')].some(i=>i.alt===n&&i.complete&&i.naturalWidth>0),npc);
+      assert.ok(await img.isVisible(),npc);
+      assert.equal(await entry.locator('.access-point [data-action="copy"]').count(),1);
+      await noOverflow(page,'access portrait '+npc);
+    }
+    assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
+    console.log('OK: cinco retratos de acesso existentes carregados offline em mobile.');
+  }finally{await ctx.close();}
+}
 async function testApplicationKey(browser) {
   const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
   try {
@@ -887,6 +906,8 @@ async function testApplicationKey(browser) {
   fs.mkdirSync(out,{recursive:true});
   const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader']});
   try {
+    if(process.env.QUALITY_ACCESS_ONLY){await testAccessVisuals(browser);return;}
+    await testAccessVisuals(browser);
     if(process.env.QUALITY_RELATED_ONLY){await testMapSynergy(browser);await testComplementaryHunts(browser);return;}
     await testMapSynergy(browser);
     await testApplicationKey(browser);
