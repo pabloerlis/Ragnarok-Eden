@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.13",
+  "aliases": [
+    {
+      "id": 3680,
+      "donor": 5987,
+      "map": "lhz_in01",
+      "x": 80,
+      "y": 210,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5987/camareiro",
+      "name": "Secretário",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/3680/secretario",
+      "path": "assets/npcs/5987.png",
+      "sha256": "87d8ee698a8dafe6afc21ee0c1bebbe0fd167161f77fb746623901b0320e0bb9"
+    },
+    {
+      "id": 6067,
+      "donor": 5987,
+      "map": "prt_cas",
+      "x": 140,
+      "y": 344,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5987/camareiro",
+      "name": "Camareiro Belle",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/6067/camareiro-belle",
+      "path": "assets/npcs/5987.png",
+      "sha256": "87d8ee698a8dafe6afc21ee0c1bebbe0fd167161f77fb746623901b0320e0bb9"
+    }
+  ]
+}

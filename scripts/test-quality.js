@@ -645,7 +645,7 @@ async function testAccessSearch(browser) {
     await page.locator('#access-search').fill('prt_prison');
     const matches=page.locator('.access-card');
     assert.ok(await matches.count()>0&&await matches.count()<initial);
-    await matches.first().locator('summary').tap();
+    await matches.first().locator(':scope > summary').tap();
     assert.ok(await matches.first().locator('[data-action="copy"][data-value="/navi prt_prison"]').count());
     await page.locator('#access-search').fill('no-map-test-nonexistent');
     assert.ok(await page.getByRole('heading',{name:'Nenhum acesso encontrado'}).isVisible());
@@ -875,6 +875,19 @@ async function testAccessVisuals(browser) {
         await noOverflow(page,'access warehouse keys');
       }
     }
+    await page.locator('#access-search').fill('Consultar a Rekenber');
+    const prerequisite=page.locator('.access-card').filter({has:page.locator('.access-point > .npc-reference img[alt="Lukie"]')}).first();
+    await prerequisite.locator(':scope > summary').tap();
+    await prerequisite.locator('.access-prerequisites > summary').tap();
+    const illusion=prerequisite.locator('.access-prerequisite').filter({hasText:'17.1 · Ilusión'});
+    await illusion.locator(':scope > summary').tap();
+    const rekenber=illusion.locator(':scope > .map-section').filter({hasText:'Crise na Rekenber'});
+    await rekenber.locator(':scope > summary').tap();
+    const secretary=rekenber.locator('img[alt="Secretário"]');
+    await secretary.scrollIntoViewIfNeeded();
+    await secretary.evaluate(i=>i.decode());
+    assert.ok(await secretary.isVisible() && await secretary.evaluate(i=>i.naturalWidth>0));
+    await noOverflow(page,'access prerequisite campaign');
     await page.locator('#access-search').fill('Gusli');
     const whale=page.locator('.access-card').filter({hasText:'Encontrando a Ilha-Baleia'});
     await whale.locator(':scope > summary').tap();

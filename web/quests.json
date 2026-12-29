@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.12",
+  "version": "1.27.13",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-29",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -6930,7 +6930,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo",
         "note": "A rota tradicional libera Ash Vacuum: Agente Pata de Gato no Éden, nível 80+, 50.000 zenys iniciais. Alternativa: Outra Dimensão. Pode haver transportes/eventos que dispensem etapas; confirme no servidor.",
-        "navi": "moc_para01 44 19"
+        "navi": "moc_para01 44 19",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "clientQuestId": 21715,
       "objectiveEvidence": "client"
@@ -6974,7 +6978,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo",
         "note": "A rota tradicional libera Ash Vacuum: Agente Pata de Gato no Éden, nível 80+, 50.000 zenys iniciais. Alternativa: Outra Dimensão. Pode haver transportes/eventos que dispensem etapas; confirme no servidor.",
-        "navi": "moc_para01 44 19"
+        "navi": "moc_para01 44 19",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "clientQuestId": 21718,
       "objectiveEvidence": "client"
@@ -7017,7 +7025,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo",
         "note": "A rota tradicional libera Ash Vacuum: Agente Pata de Gato no Éden, nível 80+, 50.000 zenys iniciais. Alternativa: Outra Dimensão. Pode haver transportes/eventos que dispensem etapas; confirme no servidor.",
-        "navi": "moc_para01 44 19"
+        "navi": "moc_para01 44 19",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "note": "A caçada exige 1 Leão de Vinhas, MVP. Presença no mapa confirmada; pode estar em recarga.",
       "clientQuestId": 21721,
@@ -7060,7 +7072,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo",
         "note": "A rota tradicional libera Ash Vacuum: Agente Pata de Gato no Éden, nível 80+, 50.000 zenys iniciais. Alternativa: Outra Dimensão. Pode haver transportes/eventos que dispensem etapas; confirme no servidor.",
-        "navi": "moc_para01 44 19"
+        "navi": "moc_para01 44 19",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "clientQuestId": 21724,
       "objectiveEvidence": "client"
@@ -7102,7 +7118,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo",
         "note": "A rota tradicional libera Ash Vacuum: Agente Pata de Gato no Éden, nível 80+, 50.000 zenys iniciais. Alternativa: Outra Dimensão. Pode haver transportes/eventos que dispensem etapas; confirme no servidor.",
-        "navi": "moc_para01 44 19"
+        "navi": "moc_para01 44 19",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "clientQuestId": 21727,
       "objectiveEvidence": "client"
@@ -7144,7 +7164,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo",
         "note": "A rota tradicional libera Ash Vacuum: Agente Pata de Gato no Éden, nível 80+, 50.000 zenys iniciais. Alternativa: Outra Dimensão. Pode haver transportes/eventos que dispensem etapas; confirme no servidor.",
-        "navi": "moc_para01 44 19"
+        "navi": "moc_para01 44 19",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "clientQuestId": 21730,
       "objectiveEvidence": "client"
@@ -7186,7 +7210,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo",
         "note": "A rota tradicional libera Ash Vacuum: Agente Pata de Gato no Éden, nível 80+, 50.000 zenys iniciais. Alternativa: Outra Dimensão. Pode haver transportes/eventos que dispensem etapas; confirme no servidor.",
-        "navi": "moc_para01 44 19"
+        "navi": "moc_para01 44 19",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "clientQuestId": 21733,
       "objectiveEvidence": "client"
@@ -7231,7 +7259,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo",
         "note": "A rota tradicional libera Ash Vacuum: Agente Pata de Gato no Éden, nível 80+, 50.000 zenys iniciais. Alternativa: Outra Dimensão. Pode haver transportes/eventos que dispensem etapas; confirme no servidor.",
-        "navi": "moc_para01 44 19"
+        "navi": "moc_para01 44 19",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "clientQuestId": 21736,
       "objectiveEvidence": "client",
@@ -7278,7 +7310,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo",
         "note": "A rota tradicional libera Ash Vacuum: Agente Pata de Gato no Éden, nível 80+, 50.000 zenys iniciais. Alternativa: Outra Dimensão. Pode haver transportes/eventos que dispensem etapas; confirme no servidor.",
-        "navi": "moc_para01 44 19"
+        "navi": "moc_para01 44 19",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "note": "Chifre Místico é obtido de Cornus.",
       "clientQuestId": 21739,
@@ -8699,7 +8735,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo / El Dicastes",
         "note": "Libere Ash Vacuum com o Agente Pata de Gato (nível 80+, 50.000 zenys). Para El Dicastes, a rota tradicional é Visita do Manuk. Confirme requisitos da passagem para o Monte Kamidal; Manuka pode ser usado como alternativa onde indicado.",
-        "navi": "moc_para01 44 19"
+        "navi": "moc_para01 44 19",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "clientQuestId": 21742,
       "note": "O cliente PT-LATAM (21742) pede 20 Centopeias, divergindo das 30 da tabela comunitária.",
@@ -8751,7 +8791,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo / El Dicastes",
         "note": "Libere Ash Vacuum com o Agente Pata de Gato (nível 80+, 50.000 zenys). Para El Dicastes, a rota tradicional é Visita do Manuk. Confirme requisitos da passagem para o Monte Kamidal; Manuka pode ser usado como alternativa onde indicado.",
-        "navi": "moc_para01 44 19"
+        "navi": "moc_para01 44 19",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "clientQuestId": 21745,
       "note": "O cliente PT-LATAM (21745) pede 20 Tatachos, divergindo dos 30 da tabela comunitária.",
@@ -8802,7 +8846,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo / El Dicastes",
         "note": "Libere Ash Vacuum com o Agente Pata de Gato (nível 80+, 50.000 zenys). Para El Dicastes, a rota tradicional é Visita do Manuk. Confirme requisitos da passagem para o Monte Kamidal; Manuka pode ser usado como alternativa onde indicado.",
-        "navi": "moc_para01 44 19"
+        "navi": "moc_para01 44 19",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "clientQuestId": 21748,
       "objectiveEvidence": "client"
@@ -8846,7 +8894,11 @@
         "type": "quest",
         "title": "Visita do Manuk",
         "note": "Rota de acesso ao Túnel Kamidal por Visita do Manuk, conforme wiki LATAM. É necessário Anel do Rei Sábio equipado para iniciar a missão. Para a caverna mais profunda existe também a Ordem Secreta de Doha; confirme bloqueios atuais.",
-        "navi": "mid_camp 222 246"
+        "navi": "mid_camp 222 246",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "clientQuestId": 21749,
       "objectiveEvidence": "client"
@@ -8890,7 +8942,11 @@
         "type": "quest",
         "title": "Visita do Manuk",
         "note": "Rota de acesso ao Túnel Kamidal por Visita do Manuk, conforme wiki LATAM. É necessário Anel do Rei Sábio equipado para iniciar a missão. Para a caverna mais profunda existe também a Ordem Secreta de Doha; confirme bloqueios atuais.",
-        "navi": "mid_camp 222 246"
+        "navi": "mid_camp 222 246",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "clientQuestId": 21754,
       "objectiveEvidence": "client"
@@ -8934,7 +8990,11 @@
         "type": "quest",
         "title": "A Ordem Secreta de Doha",
         "note": "Rota tradicional após Visita do Manuk e com Anel do Rei Sábio equipado. Leve 6 Certificados do Explorador. O guia LATAM indica acesso ao Hall Scaraba por esta missão.",
-        "navi": "mid_campin 168 170"
+        "navi": "mid_campin 168 170",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "clientQuestId": 21757,
       "objectiveEvidence": "client"
@@ -8978,7 +9038,11 @@
         "type": "quest",
         "title": "A Ordem Secreta de Doha",
         "note": "Rota tradicional após Visita do Manuk e com Anel do Rei Sábio equipado. Leve 6 Certificados do Explorador. O guia LATAM indica acesso ao Hall Scaraba por esta missão.",
-        "navi": "mid_campin 168 170"
+        "navi": "mid_campin 168 170",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "clientQuestId": 21760,
       "objectiveEvidence": "client"
@@ -9030,7 +9094,11 @@
         "type": "quest",
         "title": "Viagem Dimensional",
         "note": "Rota tradicional de acesso ao Círculo de Fogo: Para o Novo Mundo ou Outra Dimensão; iniciar Viagem Dimensional com a Pilha de Trapos (nível 140, 1 Ração para Monstros). A entrada é pelo Monte de Areia em dali02 88 62. Confirme se o LATAM oferece atalho que dispense etapas.",
-        "navi": "morocc 137 238"
+        "navi": "morocc 137 238",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "clientQuestId": 21763,
       "objectiveEvidence": "client"
@@ -9085,7 +9153,11 @@
         "type": "quest",
         "title": "Viagem Dimensional",
         "note": "Rota tradicional de acesso ao Círculo de Fogo: Para o Novo Mundo ou Outra Dimensão; iniciar Viagem Dimensional com a Pilha de Trapos (nível 140, 1 Ração para Monstros). A entrada é pelo Monte de Areia em dali02 88 62. Confirme se o LATAM oferece atalho que dispense etapas.",
-        "navi": "morocc 137 238"
+        "navi": "morocc 137 238",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "note": "A tabela comunitária grafava Areonoso de Fogo; o nome no banco de cliente LATAM é Arenoso de Fogo.",
       "clientQuestId": 21766,
@@ -10166,7 +10238,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo",
         "note": "A rota tradicional libera Ash Vacuum: Agente Pata de Gato no Éden, nível 80+, 50.000 zenys iniciais. Alternativa: Outra Dimensão. Pode haver transportes/eventos que dispensem etapas; confirme no servidor.",
-        "navi": "moc_para01 44 19"
+        "navi": "moc_para01 44 19",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "note": "Sul de Bifröst possui Plagiador e Pequeno Fatum no mesmo mapa; é possível combinar as duas missões.",
       "clientQuestId": 21769,
@@ -10211,7 +10287,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo",
         "note": "A rota tradicional libera Ash Vacuum: Agente Pata de Gato no Éden, nível 80+, 50.000 zenys iniciais. Alternativa: Outra Dimensão. Pode haver transportes/eventos que dispensem etapas; confirme no servidor.",
-        "navi": "moc_para01 44 19"
+        "navi": "moc_para01 44 19",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "note": "Sul de Bifröst possui Plagiador e Pequeno Fatum no mesmo mapa; é possível combinar as duas missões.",
       "clientQuestId": 21772,
@@ -10335,7 +10415,14 @@
               "ba_bath 286/298"
             ]
           }
-        ]
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao"
       }
     },
     {
@@ -10416,7 +10503,14 @@
               "ba_lib 157/19"
             ]
           }
-        ]
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao"
       }
     },
     {
@@ -10492,7 +10586,14 @@
               "ba_maison 74/150"
             ]
           }
-        ]
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao"
       }
     },
     {
@@ -10568,7 +10669,14 @@
               "ba_maison 74/150"
             ]
           }
-        ]
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao"
       }
     },
     {
@@ -10718,7 +10826,13 @@
         "type": "quest",
         "title": "Patrulha Prisional",
         "navi": "prt_pri00 51/117",
-        "note": "Pré-requisito Banquete Real. No nível 140+, converse com Ellond Lawrence na carceragem para liberar a prisão; prossiga na Patrulha Prisional conforme o guia."
+        "note": "Pré-requisito Banquete Real. No nível 140+, converse com Ellond Lawrence na carceragem para liberar a prisão; prossiga na Patrulha Prisional conforme o guia.",
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-1-prisao"
+        ],
+        "alternativeRoute": "outra-dimensao"
       }
     },
     {
@@ -10753,7 +10867,13 @@
         "type": "quest",
         "title": "Ritual de Coroação",
         "navi": "prt_cas_q 26/30",
-        "note": "Após Banquete Real, fale com Camareiro Belle no seu aposento, siga ao Memorial e conclua o Salão de Ymir. Depois fale com Nillem para liberar Prontera Destruída."
+        "note": "Após Banquete Real, fale com Camareiro Belle no seu aposento, siga ao Memorial e conclua o Salão de Ymir. Depois fale com Nillem para liberar Prontera Destruída.",
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-1-ritual"
+        ],
+        "alternativeRoute": "outra-dimensao"
       }
     },
     {
@@ -11033,7 +11153,14 @@
               "ba_maison 74/150"
             ]
           }
-        ]
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao"
       }
     },
     {
@@ -11255,7 +11382,13 @@
             "url": "https://ragnaplace.com/pt/ro/latam/mob/20365",
             "role": "Investigação de Rudus"
           }
-        ]
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2"
+        ],
+        "alternativeRoute": "outra-dimensao"
       }
     },
     {
@@ -11419,7 +11552,14 @@
               "ba_maison 74/150"
             ]
           }
-        ]
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao"
       }
     },
     {
@@ -11455,7 +11595,15 @@
         "type": "quest",
         "title": "Caminho da Oração",
         "navi": "ba_in01 26/266",
-        "note": "Episódio 18, nível 170+: conclua Legado do Sábio e avance a história de Rachel com Elly pela Assembleia da Floresta do Lobo Cinzento. Confira a etapa que abre o mapa."
+        "note": "Episódio 18, nível 170+: conclua Legado do Sábio e avance a história de Rachel com Elly pela Assembleia da Floresta do Lobo Cinzento. Confira a etapa que abre o mapa.",
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1",
+          "17-2"
+        ],
+        "alternativeRoute": "outra-dimensao"
       }
     },
     {
@@ -11587,7 +11735,13 @@
             "url": "https://ragnaplace.com/pt/ro/latam/mob/20365",
             "role": "Investigação de Rudus"
           }
-        ]
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2"
+        ],
+        "alternativeRoute": "outra-dimensao"
       }
     },
     {
@@ -11693,7 +11847,15 @@
               "ba_2whs01 277/290"
             ]
           }
-        ]
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1",
+          "17-2"
+        ],
+        "alternativeRoute": "outra-dimensao"
       }
     },
     {
@@ -11765,7 +11927,15 @@
         "type": "quest",
         "title": "Caminho da Oração",
         "navi": "ba_in01 26/266",
-        "note": "Episódio 18, nível 170+: conclua Legado do Sábio e avance a história de Rachel com Elly pela Assembleia da Floresta do Lobo Cinzento. Confira a etapa que abre o mapa."
+        "note": "Episódio 18, nível 170+: conclua Legado do Sábio e avance a história de Rachel com Elly pela Assembleia da Floresta do Lobo Cinzento. Confira a etapa que abre o mapa.",
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1",
+          "17-2"
+        ],
+        "alternativeRoute": "outra-dimensao"
       }
     },
     {
@@ -11801,7 +11971,15 @@
         "type": "quest",
         "title": "Caminho da Oração",
         "navi": "ba_in01 26/266",
-        "note": "Episódio 18, nível 170+: conclua Legado do Sábio e avance a história de Rachel com Elly pela Assembleia da Floresta do Lobo Cinzento. Confira a etapa que abre o mapa."
+        "note": "Episódio 18, nível 170+: conclua Legado do Sábio e avance a história de Rachel com Elly pela Assembleia da Floresta do Lobo Cinzento. Confira a etapa que abre o mapa.",
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1",
+          "17-2"
+        ],
+        "alternativeRoute": "outra-dimensao"
       }
     },
     {
@@ -11982,7 +12160,14 @@
               "ba_maison 74/150"
             ]
           }
-        ]
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao"
       }
     },
     {
@@ -15119,7 +15304,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo · Ash Vacuum",
         "navi": "moc_para01 44 19",
-        "note": "A rota comunitária de acesso a Ash Vacuum apresenta o Agente da Pata de Gato no Éden (nível 80, 50.000 zeny na primeira vez). Pode haver outra rota pelo episódio; confirme o acesso ao campo e portais da região."
+        "note": "A rota comunitária de acesso a Ash Vacuum apresenta o Agente da Pata de Gato no Éden (nível 80, 50.000 zeny na primeira vez). Pode haver outra rota pelo episódio; confirme o acesso ao campo e portais da região.",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "sources": [
         "eden",
@@ -15158,7 +15347,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo · Ash Vacuum",
         "navi": "moc_para01 44 19",
-        "note": "A rota comunitária de acesso a Ash Vacuum apresenta o Agente da Pata de Gato no Éden (nível 80, 50.000 zeny na primeira vez). Pode haver outra rota pelo episódio; confirme o acesso ao campo e portais da região."
+        "note": "A rota comunitária de acesso a Ash Vacuum apresenta o Agente da Pata de Gato no Éden (nível 80, 50.000 zeny na primeira vez). Pode haver outra rota pelo episódio; confirme o acesso ao campo e portais da região.",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "sources": [
         "eden",
@@ -15197,7 +15390,11 @@
         "type": "quest",
         "title": "Visita do Manuk · região de El Dicastes",
         "navi": "mid_camp 222 246",
-        "note": "A wiki LATAM indica Visita do Manuk como liberação de El Dicastes; confirme se a sua progressão já permite chegar aos campos externos por outro caminho."
+        "note": "A wiki LATAM indica Visita do Manuk como liberação de El Dicastes; confirme se a sua progressão já permite chegar aos campos externos por outro caminho.",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "sources": [
         "eden",
@@ -15236,7 +15433,11 @@
         "type": "quest",
         "title": "Visita do Manuk · região de El Dicastes",
         "navi": "mid_camp 222 246",
-        "note": "A wiki LATAM indica Visita do Manuk como liberação de El Dicastes; confirme se a sua progressão já permite chegar aos campos externos por outro caminho."
+        "note": "A wiki LATAM indica Visita do Manuk como liberação de El Dicastes; confirme se a sua progressão já permite chegar aos campos externos por outro caminho.",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "sources": [
         "eden",
@@ -15275,7 +15476,11 @@
         "type": "quest",
         "title": "A Ordem Secreta de Doha",
         "navi": "mid_campin 168 170",
-        "note": "O guia LATAM indica Ordem Secreta de Doha, nível 70, para acesso à Caverna Scaraba. A cadeia tradicional envolve o Anel do Rei Sábio."
+        "note": "O guia LATAM indica Ordem Secreta de Doha, nível 70, para acesso à Caverna Scaraba. A cadeia tradicional envolve o Anel do Rei Sábio.",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "sources": [
         "eden",
@@ -15314,7 +15519,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo · Ash Vacuum",
         "navi": "moc_para01 44 19",
-        "note": "A rota comunitária de acesso a Ash Vacuum apresenta o Agente da Pata de Gato no Éden (nível 80, 50.000 zeny na primeira vez). Pode haver outra rota pelo episódio; confirme o acesso ao campo e portais da região."
+        "note": "A rota comunitária de acesso a Ash Vacuum apresenta o Agente da Pata de Gato no Éden (nível 80, 50.000 zeny na primeira vez). Pode haver outra rota pelo episódio; confirme o acesso ao campo e portais da região.",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "sources": [
         "eden",
@@ -15353,7 +15562,11 @@
         "type": "quest",
         "title": "Para o Novo Mundo · Ash Vacuum",
         "navi": "moc_para01 44 19",
-        "note": "A rota comunitária de acesso a Ash Vacuum apresenta o Agente da Pata de Gato no Éden (nível 80, 50.000 zeny na primeira vez). Pode haver outra rota pelo episódio; confirme o acesso ao campo e portais da região."
+        "note": "A rota comunitária de acesso a Ash Vacuum apresenta o Agente da Pata de Gato no Éden (nível 80, 50.000 zeny na primeira vez). Pode haver outra rota pelo episódio; confirme o acesso ao campo e portais da região.",
+        "routeIds": [
+          "novo-mundo"
+        ],
+        "alternativeRoute": "outra-dimensao"
       },
       "sources": [
         "eden",
@@ -21476,6 +21689,30 @@
       "name": "Czar Alexei III",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/5242/czar-alexei-iii",
       "identitySource": "https://ragnaplace.com/pt/ro/latam/map/mosk_in"
+    },
+    "lhz_in01 80/210": {
+      "name": "Secretário",
+      "id": 3680,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3680/secretario",
+      "image": {
+        "path": "assets/npcs/5987.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-967_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5987/camareiro",
+        "sharedSpriteFromNpc": 5987
+      }
+    },
+    "prt_cas 140/344": {
+      "name": "Camareiro Belle",
+      "id": 6067,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6067/camareiro-belle",
+      "image": {
+        "path": "assets/npcs/5987.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-967_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5987/camareiro",
+        "sharedSpriteFromNpc": 5987
+      }
     }
   },
   "boardReferences": {
@@ -22086,6 +22323,2646 @@
       "source": "https://latamro.com/item/1068/",
       "monsters": [
         "Salgueiro"
+      ]
+    }
+  },
+  "accessRoutes": {
+    "17-1": {
+      "title": "17.1 · Ilusión",
+      "requirement": "Terra Gloria (16.2) concluído ou Passe do Episódio 16 utilizado. Com o passe, comece em Einbech.",
+      "phases": [
+        {
+          "id": "intro",
+          "title": "Ilusión — iniciar",
+          "summary": "Chegue ao Miado de Bala e abra o acesso a Rudus.",
+          "steps": [
+            {
+              "id": "nihil",
+              "title": "Convocação no Palácio",
+              "text": "No quarto real, procure Nihil. Se usou o Passe do Episódio 16, marque esta etapa como dispensada. Se Nihil não aparecer, confira o final de Terra Gloria.",
+              "navi": [
+                "prt_cas_q 21/39"
+              ]
+            },
+            {
+              "id": "einbech",
+              "title": "Encontrar a Rebelião",
+              "text": "Aproxime-se do acesso à Clana Nemieri; o membro da Rebelião aparece ao chegar.",
+              "navi": [
+                "einbech 219/80"
+              ]
+            },
+            {
+              "id": "tess",
+              "title": "Tess no Miado de Bala",
+              "text": "Em Einbroch, entre na taverna Miado de Bala e converse com Philophontess (Tess).",
+              "navi": [
+                "pub_cat 93/105"
+              ]
+            },
+            {
+              "id": "rudus",
+              "title": "Abrir Rudus",
+              "text": "Procure o guarda rebelde no campo de Einbroch e peça acesso a Rudus.",
+              "navi": [
+                "ein_fild05 156/288"
+              ]
+            }
+          ],
+          "unlock": "Rudus e diária de Morning"
+        },
+        {
+          "id": "investigar",
+          "title": "Investigando Rudus",
+          "summary": "Investigue a área, faça a caçada e reporte à Rebelião.",
+          "steps": [
+            {
+              "id": "elena",
+              "title": "Elena Bolkova",
+              "text": "Fale com Elena dentro de Rudus.",
+              "navi": [
+                "sp_rudus 184/360"
+              ]
+            },
+            {
+              "id": "lukie",
+              "title": "Lukie",
+              "text": "Receba a investigação do muro.",
+              "navi": [
+                "sp_rudus 193/284"
+              ]
+            },
+            {
+              "id": "pontos",
+              "title": "Inspecionar três pontos",
+              "text": "Interaja com os dois membros da Rebelião e o buraco no muro.",
+              "navi": [
+                "sp_rudus 304/266",
+                "sp_rudus 121/286",
+                "sp_rudus 27/300"
+              ]
+            },
+            {
+              "id": "dolor",
+              "title": "Caçar 10 Dolor",
+              "text": "Faça a contagem da missão em Rudus.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Dolor",
+                  "id": 20361,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20361"
+                }
+              ]
+            },
+            {
+              "id": "venenum",
+              "title": "Caçar 10 Venenum",
+              "text": "Faça a contagem da missão em Rudus.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Venenum",
+                  "id": 20363,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20363"
+                }
+              ]
+            },
+            {
+              "id": "caput",
+              "title": "Caçar 10 Caput",
+              "text": "Faça a contagem da missão em Rudus.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Caput",
+                  "id": 20365,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20365"
+                }
+              ]
+            },
+            {
+              "id": "reportar",
+              "title": "Reportar a investigação",
+              "text": "Retorne a Lukie e depois a Elena. Confirme a entrega e a recompensa.",
+              "navi": [
+                "sp_rudus 193/284",
+                "sp_rudus 184/360"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Núcleo COR",
+                  "id": 25723,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25723"
+                }
+              ]
+            },
+            {
+              "id": "sala",
+              "title": "Sala secreta",
+              "text": "Retorne ao Miado de Bala: Tess, Aposentado (entrada secreta), Tess e Cavalheiro, nessa ordem.",
+              "navi": [
+                "pub_cat 93/105"
+              ]
+            }
+          ],
+          "unlock": "Passagem no muro de Rudus e acesso à Invasão na Regenschirm",
+          "rewards": "15 Núcleos COR"
+        },
+        {
+          "id": "regenschirm",
+          "title": "Invasão na Regenschirm",
+          "summary": "Instância de história em Lighthalzen (não repetível após finalizar).",
+          "steps": [
+            {
+              "id": "oscar",
+              "title": "Entrada da instância",
+              "text": "Em Lighthalzen, fale com o Guarda da República e depois Oscar; gere a instância.",
+              "navi": [
+                "lighthalzen 56/270",
+                "lighthalzen 55/278"
+              ]
+            },
+            {
+              "id": "refens",
+              "title": "Libertar cientistas",
+              "text": "Dentro da instância, fale com Oscar/Ace, derrote os Traidores, acione o controle da lanchonete, elimine os Gases Letais e converse com os três cientistas. Visite também o quarto restante.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Caça-Coração (Traidor)",
+                  "id": 3627,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Gás Venenoso (Gás Letal)",
+                  "id": 20352,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20352"
+                }
+              ]
+            },
+            {
+              "id": "painel",
+              "title": "Liberar o painel",
+              "text": "Siga até Est no norte e use o código 0315 no Painel de Controle.",
+              "navi": []
+            },
+            {
+              "id": "docs",
+              "title": "Documentos Dispersos",
+              "text": "Volte ao último quarto, fale com Ace e examine os documentos atrás dela. Dirija-se ao auditório.",
+              "navi": []
+            },
+            {
+              "id": "botoes",
+              "title": "Auditório e controladores",
+              "text": "Fale com os NPCs no auditório e entre com Ace. Aproxime-se da cobaia. Nos quatro controladores use, em sequência: azul, vermelho, branco, amarelo.",
+              "navi": []
+            },
+            {
+              "id": "chefe",
+              "title": "Derrotar a Cobaia Detida",
+              "text": "Finalize o combate e fale com Ace no centro do auditório para retornar a Einbroch.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Vítima (Cobaia Detida)",
+                  "id": 20353,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20353"
+                }
+              ]
+            },
+            {
+              "id": "tess2",
+              "title": "Reportar a Tess",
+              "text": "Fale novamente com Tess no Miado de Bala até encerrar a missão.",
+              "navi": [
+                "pub_cat 93/105"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Chip Misterioso",
+                  "id": 25669,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25669"
+                }
+              ]
+            }
+          ],
+          "rewards": "25 Chips Misteriosos"
+        },
+        {
+          "id": "rekenber",
+          "title": "Crise na Rekenber",
+          "summary": "Investigue Patrick Kaufman e a corporação.",
+          "steps": [
+            {
+              "id": "nalandro",
+              "title": "Nalandro no Miado de Bala",
+              "text": "Continue os diálogos indicados na sala, passando por Wilde.",
+              "navi": [
+                "pub_cat 106/69"
+              ]
+            },
+            {
+              "id": "aeroporto",
+              "title": "Aeroporto de Einbroch",
+              "text": "Encontre Nalandro antes de seguir para Lighthalzen.",
+              "navi": [
+                "einbroch 42/208"
+              ]
+            },
+            {
+              "id": "favela",
+              "title": "Investigar a favela",
+              "text": "Fale com Nalandro na entrada e novamente dentro da favela.",
+              "navi": [
+                "lighthalzen 259/215"
+              ]
+            },
+            {
+              "id": "sede",
+              "title": "Sede da Rekenber",
+              "text": "Encontre Nalandro na entrada, entre, fale com a funcionária e suba para o funcionário.",
+              "navi": [
+                "lighthalzen 108/163",
+                "lhz_in01 163/258"
+              ]
+            },
+            {
+              "id": "laboratorio",
+              "title": "Regenschirm",
+              "text": "Visite o laboratório anexo e procure o Cientista e Sammy.",
+              "navi": [
+                "lighthalzen 53/277",
+                "rgsr_in 158/83",
+                "rgsr_in 18/49"
+              ]
+            },
+            {
+              "id": "arquivo",
+              "title": "Consultar a Rekenber",
+              "text": "Retorne para o Secretário e depois o funcionário na sala de arquivo.",
+              "navi": [
+                "lhz_in01 80/210",
+                "lhz_in01 33/263"
+              ]
+            },
+            {
+              "id": "kaya",
+              "title": "Kaya Toss",
+              "text": "Encontre Kaya nos arredores de Einbroch.",
+              "navi": [
+                "ein_fild01 95/146"
+              ]
+            }
+          ],
+          "rewards": "20 Núcleos COR"
+        },
+        {
+          "id": "os",
+          "title": "Como nos velhos tempos / OS Restrito",
+          "summary": "Faça a instância OS e abra o caminho para COR.",
+          "steps": [
+            {
+              "id": "tess3",
+              "title": "Nova missão de Tess",
+              "text": "Retorne ao Miado de Bala.",
+              "navi": [
+                "pub_cat 93/105"
+              ]
+            },
+            {
+              "id": "rebeldes",
+              "title": "Investigar o campo",
+              "text": "Encontre o rebelde e visite os três pontos indicados. Volte ao NPC para gerar a instância.",
+              "navi": [
+                "ein_fild03 278/269",
+                "ein_fild03 347/219",
+                "ein_fild03 268/207",
+                "ein_fild03 218/266"
+              ]
+            },
+            {
+              "id": "maquina",
+              "title": "OS Restrito — início",
+              "text": "Converse com Ridsh, derrote os dois monstros e destrua a máquina suspeita atrás dos NPCs.",
+              "navi": []
+            },
+            {
+              "id": "fios",
+              "title": "Abrir a passagem",
+              "text": "Siga os trilhos e interaja com os três fios grossos ao redor do portão. Retorne pelos trilhos ao portal norte.",
+              "navi": []
+            },
+            {
+              "id": "dien",
+              "title": "Concluir a instância",
+              "text": "Encontre Ridsh próximo de Dien, fale com Est e prossiga pelos trilhos até Dien no final, derrotando os monstros que surgirem.",
+              "navi": []
+            },
+            {
+              "id": "envelope",
+              "title": "Envelope de Dien",
+              "text": "Saia, retorne à Clana Nemieri, converse com a rebelde e examine a Caixa Decorada no quarto das Veteranas. Pegue o envelope.",
+              "navi": [
+                "einbech 219/80",
+                "rebel_in 68/41"
+              ]
+            },
+            {
+              "id": "cor",
+              "title": "Entregar o envelope",
+              "text": "Entregue a Dien no Distrito OS para ser levado ao Distrito COR. Converse com Est; a Ocupação OS é opcional para a rota de equipamento.",
+              "navi": [
+                "sp_os 252/358"
+              ]
+            }
+          ],
+          "unlock": "Distrito OS, Distrito COR e Ocupação OS",
+          "rewards": "25 Chips Misteriosos"
+        },
+        {
+          "id": "elyumina",
+          "title": "Capturando Elyumina / Memorial COR",
+          "summary": "Última fase obrigatória para obter os equipamentos.",
+          "steps": [
+            {
+              "id": "trabalhadores",
+              "title": "Rebelde e trabalhadores",
+              "text": "Inicie os diálogos na entrada de COR. Após a aparição de Elyumina, siga para Tess e Ace.",
+              "navi": [
+                "sp_cor 168/81",
+                "sp_cor 122/140",
+                "sp_cor 135/147"
+              ]
+            },
+            {
+              "id": "elena2",
+              "title": "Preparar Memorial COR",
+              "text": "Fale com o Insurgente para chamar Elena e depois com ela no ponto de entrada. Gere a versão de história, solo.",
+              "navi": [
+                "sp_cor 108/130",
+                "sp_cor 180/169"
+              ]
+            },
+            {
+              "id": "caixas",
+              "title": "Memorial COR — quatro pontos",
+              "text": "Fale com Elena dentro da instância, vá aos marcadores do minimapa, acione as caixas, derrote os inimigos invocados e fale com os insurgentes. Biobaterias e Venenos Químicos não são alvos obrigatórios.",
+              "navi": []
+            },
+            {
+              "id": "ela17t",
+              "title": "Memorial COR — EL-A17T",
+              "text": "Vá ao centro após o aviso, fale com Elena e entre pela abertura. Derrote EL-A17T e use o diálogo de saída.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "EL-A17T",
+                  "id": 20340,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20340"
+                }
+              ]
+            },
+            {
+              "id": "entrega",
+              "title": "Receber recompensa",
+              "text": "Fale com Elena do lado de fora da instância.",
+              "navi": [
+                "sp_cor 180/169"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Núcleo COR",
+                  "id": 25723,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25723"
+                },
+                {
+                  "kind": "item",
+                  "name": "Arma Danificada",
+                  "id": 25668,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25668"
+                }
+              ]
+            },
+            {
+              "id": "gonie",
+              "title": "Investigar o desfecho",
+              "text": "Procure Gonie e converse com Lukie quando aparecer.",
+              "navi": [
+                "sp_cor 137/210"
+              ]
+            },
+            {
+              "id": "final",
+              "title": "Finalizar com Lukie",
+              "text": "Encontre Lukie ao norte de COR. Só marque quando a conversa final estiver concluída e a troca de equipamentos estiver disponível.",
+              "navi": [
+                "sp_cor 255/284"
+              ]
+            }
+          ],
+          "unlock": "Equipamentos Ilusión, Armas OS e Memorial COR repetível",
+          "rewards": "5 Núcleos COR + 1 Arma Danificada"
+        }
+      ]
+    },
+    "17-2": {
+      "title": "17.2 · Legado do Sábio",
+      "requirement": "Nível base 130 e campanha 17.1 (Ilusión) concluída. Prepare 1 Folha de Yggdrasil, 10 Espadas Chanfradas e 10 Líquidos Fluorescentes antes de partir.",
+      "phases": [
+        {
+          "id": "preparacao",
+          "title": "Preparar a entrada",
+          "summary": "Do Distrito COR à Mansão de Varmunt.",
+          "steps": [
+            {
+              "id": "itens",
+              "title": "Separar materiais",
+              "text": "Tenha 1 Folha de Yggdrasil, 10 Espadas Chanfradas e 10 Líquidos Fluorescentes no inventário.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Folha de Yggdrasil",
+                  "id": 610,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/610"
+                },
+                {
+                  "kind": "item",
+                  "name": "Espada Chanfrada",
+                  "id": 7110,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/7110"
+                },
+                {
+                  "kind": "item",
+                  "name": "Líquido Fluorescente",
+                  "id": 7326,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/7326"
+                }
+              ]
+            },
+            {
+              "id": "lukie",
+              "title": "Lukie no Distrito COR",
+              "text": "Converse até abrir o caminho pelo esgoto.",
+              "navi": [
+                "sp_cor 255/285"
+              ]
+            },
+            {
+              "id": "esgoto",
+              "title": "Resgatar no esgoto",
+              "text": "Ache o ponto de diálogo perto de Du Lian e entregue a Folha de Yggdrasil. A posição de aproximação do roteiro é 93/92; o NPC consta em 93/93.",
+              "navi": [
+                "ba_pw02 93/93"
+              ]
+            },
+            {
+              "id": "usina",
+              "title": "Passagem pela Usina Mágica",
+              "text": "Aproxime-se do grupo na usina para iniciar a conversa. Siga o diálogo de Alp para ser transportado; o NPC pode mudar de posição conforme a história.",
+              "navi": [
+                "ba_pw01 14/115"
+              ]
+            },
+            {
+              "id": "larcis",
+              "title": "Chegar à Mansão",
+              "text": "Converse com Larcis e use a saída às suas costas para o jardim.",
+              "navi": [
+                "ba_in01 20/319"
+              ]
+            },
+            {
+              "id": "tamarin",
+              "title": "Encontrar Tamarin",
+              "text": "Procure o grupo na entrada do jardim e converse com Tamarin.",
+              "navi": [
+                "ba_maison 70/145"
+              ]
+            },
+            {
+              "id": "alpha",
+              "title": "Registrar-se como convidado",
+              "text": "Conclua o registro com a Gerente Alpha. O acesso aos mapas da mansão e às quests complementares começa nesta etapa.",
+              "navi": [
+                "ba_maison 74/150"
+              ]
+            }
+          ],
+          "unlock": "Jardim, Usina Mágica, Estação de Esgoto e atividades de Varmunt."
+        },
+        {
+          "id": "transmissores",
+          "title": "Os transmissores",
+          "summary": "Ajudar as autômatas e desbloquear a primeira diária.",
+          "steps": [
+            {
+              "id": "pedido",
+              "title": "Aceitar a investigação",
+              "text": "Volte à Gerente Alpha e siga a conversa até receber a tarefa dos transmissores.",
+              "navi": [
+                "ba_maison 74/150"
+              ]
+            },
+            {
+              "id": "mazang",
+              "title": "Mazang",
+              "text": "Receba a solicitação de um Comunicador de Autômato.",
+              "navi": [
+                "ba_maison 146/109"
+              ]
+            },
+            {
+              "id": "comunicador",
+              "title": "Coletar 1 Comunicador",
+              "text": "Mate Betas Quebradas no jardim até que a missão registre o Comunicador de Autômato no inventário. Não confunda com o material de 10 unidades da diária.",
+              "navi": [
+                "ba_maison"
+              ],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Beta Quebrada",
+                  "id": 20630,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20630"
+                },
+                {
+                  "kind": "item",
+                  "name": "Comunicador de Autômato",
+                  "id": 1000232,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/1000232"
+                }
+              ]
+            },
+            {
+              "id": "retorno-mazang",
+              "title": "Entregar a Mazang",
+              "text": "Retorne após obter o comunicador.",
+              "navi": [
+                "ba_maison 146/109"
+              ]
+            },
+            {
+              "id": "transmissor",
+              "title": "Verificar o Transmissor",
+              "text": "Converse no ponto registrado da base LATAM.",
+              "navi": [
+                "ba_maison 334/143"
+              ]
+            },
+            {
+              "id": "gaduri",
+              "title": "Falar com Gaduri",
+              "text": "Complete a verificação com Gaduri.",
+              "navi": [
+                "ba_maison 245/206"
+              ]
+            },
+            {
+              "id": "relatorio",
+              "title": "Relatar a Alpha",
+              "text": "Finalize a investigação com a Gerente Alpha.",
+              "navi": [
+                "ba_maison 74/150"
+              ]
+            }
+          ],
+          "unlock": "Transmissor sem Sinal"
+        },
+        {
+          "id": "depoimentos",
+          "title": "Casa de Chá e depoimentos",
+          "summary": "Investigue a história da Rebelião e retorne ao grupo.",
+          "steps": [
+            {
+              "id": "casa",
+              "title": "Entrar na Casa de Chá",
+              "text": "Acesse a casa de chá pelo jardim; fale com Philopontess e Dien no interior.",
+              "navi": [
+                "ba_maison 102/65",
+                "ba_in01 206/106",
+                "ba_in01 203/103"
+              ]
+            },
+            {
+              "id": "yunas",
+              "title": "Depoimento: Yunas",
+              "text": "Pergunte sobre o Sr. H.",
+              "navi": [
+                "ba_maison 189/56"
+              ]
+            },
+            {
+              "id": "skippy",
+              "title": "Depoimento: Skippy",
+              "text": "Converse e registre as informações.",
+              "navi": [
+                "ba_maison 318/169"
+              ]
+            },
+            {
+              "id": "voavoa",
+              "title": "Depoimento: VoaVoa",
+              "text": "Explore as três alternativas de diálogo.",
+              "navi": [
+                "ba_maison 232/310"
+              ]
+            },
+            {
+              "id": "adoren",
+              "title": "Depoimento: Adoren",
+              "text": "Converse com Adoren.",
+              "navi": [
+                "ba_maison 249/161"
+              ]
+            },
+            {
+              "id": "robo",
+              "title": "Depoimento: Robô de Limpeza",
+              "text": "Converse com o robô no canto do jardim.",
+              "navi": [
+                "ba_maison 357/291"
+              ]
+            },
+            {
+              "id": "lukie",
+              "title": "Reunir as provas",
+              "text": "Volte à Casa de Chá. Na conversa com Lukie, indique a Rebelião e apresente os indícios da ligação com a corporação; continue pelos diálogos sinalizados.",
+              "navi": [
+                "ba_in01 202/108"
+              ]
+            },
+            {
+              "id": "kaya",
+              "title": "Kaya Toss e veteranas",
+              "text": "Encontre Kaya no jardim e siga os diálogos do grupo recém-chegado.",
+              "navi": [
+                "ba_maison 103/92"
+              ]
+            },
+            {
+              "id": "tatio",
+              "title": "Retornar à Casa de Chá",
+              "text": "Converse com Tatio e escolha a saída quando o diálogo terminar.",
+              "navi": [
+                "ba_in01 205/109"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "nucleos",
+          "title": "Recuperar as autômatas",
+          "summary": "Cinco núcleos e materiais para o radar.",
+          "steps": [
+            {
+              "id": "lukie",
+              "title": "Receber a missão de recuperação",
+              "text": "Encontre Lukie do lado de fora.",
+              "navi": [
+                "ba_maison 116/67"
+              ]
+            },
+            {
+              "id": "nucleos",
+              "title": "Obter 5 Núcleos de Autômata Quebrada",
+              "text": "Interaja com as autômatas quebradas sinalizadas no jardim; pare quando tiver 5. Os pontos são de referência da busca, não dez objetivos cumulativos.",
+              "navi": [
+                "ba_maison 150/47",
+                "ba_maison 221/193",
+                "ba_maison 208/87",
+                "ba_maison 314/146",
+                "ba_maison 207/276",
+                "ba_maison 70/256",
+                "ba_maison 64/187",
+                "ba_maison 275/313",
+                "ba_maison 338/267",
+                "ba_maison 131/197"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Núcleo de Autômata Quebrada",
+                  "id": 1000226,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/1000226"
+                }
+              ]
+            },
+            {
+              "id": "elena",
+              "title": "Entregar os 5 núcleos",
+              "text": "Fale com Elena Bolkova.",
+              "navi": [
+                "ba_maison 303/141"
+              ]
+            },
+            {
+              "id": "dormitorio",
+              "title": "Chegar ao dormitório",
+              "text": "Peça acesso ao rebelde próximo da entrada marcada e procure Elena dentro do prédio.",
+              "navi": [
+                "ba_maison 101/321",
+                "ba_in01 20/145"
+              ]
+            },
+            {
+              "id": "materiais",
+              "title": "Fabricar o radar",
+              "text": "Entregue 10 Espadas Chanfradas e 10 Líquidos Fluorescentes para Elyumina. Confirme que recebeu o Radar da Elyumina.",
+              "navi": [
+                "ba_in01 15/147"
+              ]
+            },
+            {
+              "id": "est",
+              "title": "Preparar a missão de Est",
+              "text": "Converse com Est e reserve a instância de história. Se jogar em grupo, os participantes precisam estar no mesmo ponto da missão.",
+              "navi": [
+                "ba_in01 51/157"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "jardim-anoitecer",
+          "title": "Instância: Jardim ao Anoitecer",
+          "summary": "Operação de história; não confundir com o duelo diário.",
+          "steps": [
+            {
+              "id": "entrada",
+              "title": "Iniciar com Est",
+              "text": "Dentro da instância, converse com Est e siga o caminho indicado.",
+              "navi": []
+            },
+            {
+              "id": "invasores",
+              "title": "Enfrentar os invasores",
+              "text": "Avance após combater os monstros que surgirem no primeiro trecho.",
+              "navi": []
+            },
+            {
+              "id": "radar",
+              "title": "Ativar o radar",
+              "text": "Fale novamente com Est e use a indicação de navegação da missão.",
+              "navi": []
+            },
+            {
+              "id": "amendoa",
+              "title": "Acompanhar Amêndoa",
+              "text": "Siga a autômata, interagindo quando ela parar, e avance pelos combates e conversas.",
+              "navi": []
+            },
+            {
+              "id": "ponte",
+              "title": "Buscar o grupo",
+              "text": "Reencontre Est, atravesse até o Rebelde indicado e siga ao mini aeroporto.",
+              "navi": []
+            },
+            {
+              "id": "sweety",
+              "title": "Vencer Sweety",
+              "text": "Elimine a Sweety da campanha. Se houver grupo, mantenha os participantes no alcance do combate para que registrem a conclusão.",
+              "navi": []
+            },
+            {
+              "id": "sair",
+              "title": "Finalizar a instância",
+              "text": "Converse com Est e deixe a instância pelo portal de saída.",
+              "navi": []
+            }
+          ]
+        },
+        {
+          "id": "desfecho",
+          "title": "Desfecho e acesso ao duelo",
+          "summary": "Encerrar 17.2 e habilitar o Duelo com Sweety.",
+          "steps": [
+            {
+              "id": "est",
+              "title": "Relatar no dormitório",
+              "text": "Regresse ao dormitório e conclua a conversa com Est.",
+              "navi": [
+                "ba_maison 101/321"
+              ]
+            },
+            {
+              "id": "elly",
+              "title": "Encontrar Elly",
+              "text": "Vá ao mini aeroporto, entre e fale com Elly.",
+              "navi": [
+                "ba_maison 33/222",
+                "ba_in01 26/266"
+              ]
+            },
+            {
+              "id": "amendoa",
+              "title": "Liberar o duelo",
+              "text": "Converse com Beta Amêndoa sobre Sweety e depois com Sweety.",
+              "navi": [
+                "ba_in01 28/255",
+                "ba_in01 32/250"
+              ]
+            },
+            {
+              "id": "crux",
+              "title": "Convocação de Crux",
+              "text": "Saia a pé para encontrar Crux junto de Philopontess. Caso adie a viagem, o contato fica no dormitório.",
+              "navi": [
+                "ba_maison 38/219",
+                "ba_in01 48/146"
+              ]
+            },
+            {
+              "id": "palacio",
+              "title": "Cena no Palácio de Prontera",
+              "text": "Aceite viajar com Crux e acompanhe a cena. Nihil é uma conversa opcional; procure o Camareiro Belle para sair.",
+              "navi": [
+                "prt_cas 320/267",
+                "prt_cas 140/344"
+              ]
+            }
+          ],
+          "unlock": "Duelo com Sweety; ponte para o Episódio 18."
+        }
+      ]
+    },
+    "16-1": {
+      "title": "16.1 · Banquete Real",
+      "requirement": "Nível 100 e ter visitado o Novo Mundo. Comece pelo Andarilho Real em Prontera.",
+      "phases": [
+        {
+          "id": "convite",
+          "title": "O convite real",
+          "summary": "Visite o Novo Mundo antes de iniciar; receba seu aposento.",
+          "steps": [
+            {
+              "id": "novo-mundo",
+              "title": "Pré-requisito: Novo Mundo",
+              "text": "Se já visitou o Novo Mundo, pode marcar este passo. Caso contrário, complete o acesso ao Acampamento da Expedição antes de voltar a Prontera. No seletor Episódio ou acesso, escolha Novo Mundo · acesso rápido (nível 80) ou Outra Dimensão (nível 70). Basta uma das rotas.",
+              "navi": []
+            },
+            {
+              "id": "andarilho",
+              "title": "Andarilho Real",
+              "text": "Converse até receber o convite do banquete; aceite o transporte para o palácio se preferir.",
+              "navi": [
+                "prontera 121/72"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Convite pro Banquete",
+                  "id": 6933,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6933"
+                }
+              ]
+            },
+            {
+              "id": "camareiro",
+              "title": "Entrar no palácio",
+              "text": "Encontre o Camareiro e siga a orientação de Belle para os aposentos.",
+              "navi": [
+                "prt_cas 217/150"
+              ]
+            },
+            {
+              "id": "belle",
+              "title": "Camareiro Belle",
+              "text": "Entre no seu quarto e converse com Belle para iniciar a apresentação às sete famílias.",
+              "navi": [
+                "prt_cas_q 26/30"
+              ]
+            }
+          ],
+          "unlock": "Aposentos reais e missões das famílias"
+        },
+        {
+          "id": "familias",
+          "title": "Visitar as sete famílias",
+          "summary": "Faça as apresentações; as tarefas extras são opcionais para a campanha.",
+          "steps": [
+            {
+              "id": "heine",
+              "title": "Heine",
+              "text": "Entre nos aposentos, aproxime-se e aguarde a cena. Fale com Kronecker G. Heine.",
+              "navi": [
+                "prt_cas_q 19/85"
+              ]
+            },
+            {
+              "id": "nerius",
+              "title": "Nerius",
+              "text": "Assista à cena no corredor e procure Spica Nerius nos aposentos.",
+              "navi": [
+                "prt_cas_q 142/38",
+                "prt_cas_q 20/139"
+              ]
+            },
+            {
+              "id": "walther",
+              "title": "Walther",
+              "text": "Converse com Ian Walther e Isenhonor Walther no quarto da família.",
+              "navi": [
+                "prt_cas_q 20/184",
+                "prt_cas_q 14/184"
+              ]
+            },
+            {
+              "id": "wigner",
+              "title": "Wigner",
+              "text": "Atravesse o corredor indicado e entre no quarto dos Wigner. Converse com Levuiere e Jurgen.",
+              "navi": [
+                "prt_cas_q 135/119",
+                "prt_cas_q 82/21",
+                "prt_cas_q 80/23"
+              ]
+            },
+            {
+              "id": "richard",
+              "title": "Richard",
+              "text": "Fale com o Mordomo e depois com Po Richard. A tarefa Os Richard é opcional.",
+              "navi": [
+                "prt_cas_q 80/80",
+                "prt_cas_q 93/74"
+              ]
+            },
+            {
+              "id": "gaebolg",
+              "title": "Gaebolg",
+              "text": "Após a abordagem dos guardas, fale com a Rainha Catherine D. Gaebolg e pergunte sobre a família.",
+              "navi": [
+                "prt_cas_q 93/129"
+              ]
+            },
+            {
+              "id": "lugenburg",
+              "title": "Lugenburg",
+              "text": "Converse com Maximilian e Wolf.",
+              "navi": [
+                "prt_cas_q 90/186",
+                "prt_cas_q 96/186"
+              ]
+            },
+            {
+              "id": "retorno",
+              "title": "Voltar para Belle",
+              "text": "Confirme a apresentação a todas as famílias e receba a recompensa.",
+              "navi": [
+                "prt_cas_q 26/30"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Marca de Honra",
+                  "id": 6919,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+                }
+              ]
+            }
+          ],
+          "rewards": "10 Marcas de Honra"
+        },
+        {
+          "id": "banquete",
+          "title": "O banquete e o incidente",
+          "summary": "Investigue o que aconteceu no salão.",
+          "steps": [
+            {
+              "id": "salao",
+              "title": "Ouvir a conversa suspeita",
+              "text": "Passe diante do quarto de Nihil no corredor; aguarde a cena.",
+              "navi": [
+                "prt_cas 174/163"
+              ]
+            },
+            {
+              "id": "spica",
+              "title": "Spica Nerius",
+              "text": "Converse com Spica no salão do banquete.",
+              "navi": [
+                "prt_cas 106/240"
+              ]
+            },
+            {
+              "id": "nihil",
+              "title": "Conversar com Nihil",
+              "text": "Aproxime-se do quarto de Nihil; ouça a nova conversa antes de entrar.",
+              "navi": [
+                "prt_cas 27/38"
+              ]
+            },
+            {
+              "id": "belle",
+              "title": "Retornar a Belle",
+              "text": "Fale com Belle; aguarde Mago Nillem e aceite ser transportado ao Memorial Real.",
+              "navi": [
+                "prt_cas_q 26/30",
+                "prt_cas_q 28/28"
+              ]
+            }
+          ]
+        },
+        {
+          "id": "ymir-historia",
+          "title": "Ataque ao Salão de Ymir",
+          "summary": "Instância de história; não confundir com a diária Salão de Ymir.",
+          "steps": [
+            {
+              "id": "reservar",
+              "title": "Gerar a instância",
+              "text": "No Memorial das Famílias Reais, crie um grupo, fale com Mago Nillem e entre pelo teleportador.",
+              "navi": []
+            },
+            {
+              "id": "skia",
+              "title": "Skia e Poe Richard",
+              "text": "Converse com Skia e siga para Poe Richard.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Skia Nerius"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Po Richard"
+                }
+              ]
+            },
+            {
+              "id": "invasores",
+              "title": "Eliminar os invasores",
+              "text": "Aguarde o diálogo terminar e elimine os Intrusos (denominados Invasores no guia).",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Intruso",
+                  "id": 3454,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3454"
+                }
+              ]
+            },
+            {
+              "id": "kronecker",
+              "title": "Sair da instância",
+              "text": "Fale com Kronecker e retorne pela entrada.",
+              "navi": []
+            }
+          ]
+        },
+        {
+          "id": "investigacao",
+          "title": "A investigação e a biblioteca",
+          "summary": "Descubra o que ocorreu e libere a continuação.",
+          "steps": [
+            {
+              "id": "memorial",
+              "title": "Ian e Nillem",
+              "text": "Converse com Ian Walther e Mago Nillem no Memorial Real.",
+              "navi": []
+            },
+            {
+              "id": "lindt",
+              "title": "Bibliotecário Lindt",
+              "text": "Fale com Lindt e depois novamente com Nillem.",
+              "navi": [
+                "prt_lib 76/80"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Bibliotecário Lindt",
+                  "id": 6401,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6401"
+                }
+              ]
+            },
+            {
+              "id": "cavaleiro",
+              "title": "Cavaleiro Real",
+              "text": "Procure o Cavaleiro Real na biblioteca.",
+              "navi": [
+                "prt_lib 57/61"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Cavaleiro Real"
+                }
+              ]
+            },
+            {
+              "id": "terketh",
+              "title": "Terketh na prisão",
+              "text": "Fale com Observador Terketh para sair da Carceragem.",
+              "navi": [
+                "prt_pri00 58/128"
+              ]
+            },
+            {
+              "id": "belle",
+              "title": "Relatar a Belle",
+              "text": "De volta ao aposento pessoal, diga a Belle que visitará os Nerius.",
+              "navi": [
+                "prt_cas_q 26/30"
+              ]
+            },
+            {
+              "id": "spica",
+              "title": "Spica Nerius",
+              "text": "Converse com Spica no quarto dos Nerius.",
+              "navi": [
+                "prt_cas_q 18/135"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Spica Nerius",
+                  "id": 6117,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6117/spica-nerius"
+                }
+              ]
+            },
+            {
+              "id": "kronecker",
+              "title": "Entrega final",
+              "text": "Volte para Kronecker e conclua os diálogos. Verifique no jogo o desbloqueio de Terra Gloria e do Ritual de Coroação.",
+              "navi": [
+                "prt_cas_q 19/85"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Marca de Honra",
+                  "id": 6919,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+                }
+              ]
+            }
+          ],
+          "rewards": "20 Marcas de Honra",
+          "unlock": "16.2 Terra Gloria, Ritual de Coroação e atividades relacionadas"
+        }
+      ]
+    },
+    "16-1-ritual": {
+      "title": "Ritual de Coroação",
+      "requirement": "Banquete Real concluído.",
+      "phases": [
+        {
+          "id": "ritual",
+          "title": "Ritual de Coroação",
+          "summary": "A missão abre a Prontera destruída e a instância repetível do Salão de Ymir.",
+          "steps": [
+            {
+              "id": "belle",
+              "title": "Chamar Mago Nillem",
+              "text": "Volte a Belle, peça a presença de Nillem e fale com ele no Memorial Real.",
+              "navi": [
+                "prt_cas_q 26/30"
+              ]
+            },
+            {
+              "id": "maquina",
+              "title": "Máquina do Tempo",
+              "text": "Use a máquina temporal e converse com Nillem no passado para reservar a instância.",
+              "navi": []
+            },
+            {
+              "id": "fenrir",
+              "title": "Entrar na distorção",
+              "text": "Entre na instância solo e fale com Fenrir e Iris.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Fenrir"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Iris"
+                }
+              ]
+            },
+            {
+              "id": "mortos",
+              "title": "Primeira batalha",
+              "text": "Derrote Arqueiro Imortal, Esqueleto Imortal e Soldado Imortal conforme surgirem; volte a falar com Iris.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Arqueiro Imortal",
+                  "id": 3445,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3445"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Esqueleto Imortal",
+                  "id": 3446,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3446"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Soldado Imortal",
+                  "id": 3447,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3447"
+                }
+              ]
+            },
+            {
+              "id": "amd",
+              "title": "Amdarais Imortal",
+              "text": "Derrote Amdarais Imortal e converse com Iris.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Amdarais Imortal",
+                  "id": 3448,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3448"
+                }
+              ]
+            },
+            {
+              "id": "bijou",
+              "title": "Bijou",
+              "text": "Enfrente Bijou; após a primeira luta, acompanhe a cena com Sarah e derrote a nova forma. Aproxime-se dos aliados quando a mecânica da luta indicar.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Bijou",
+                  "id": 3450,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3450"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Sarah Irine"
+                }
+              ]
+            },
+            {
+              "id": "iris",
+              "title": "Concluir a instância",
+              "text": "Fale com Iris e Nillem após a vitória.",
+              "navi": []
+            },
+            {
+              "id": "destruida",
+              "title": "Liberar Prontera destruída",
+              "text": "Visite a Prontera destruída pela passagem da biblioteca do passado; confira o acesso ao Sussurro Sombrio.",
+              "navi": [
+                "prt_lib_q 9/28"
+              ]
+            },
+            {
+              "id": "presente",
+              "title": "Voltar ao presente",
+              "text": "Peça o retorno a Nillem, reporte a ele no Memorial Real e depois a Kronecker.",
+              "navi": [
+                "prt_cas_q 19/85"
+              ],
+              "visuals": [
+                {
+                  "kind": "item",
+                  "name": "Marca de Honra",
+                  "id": 6919,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+                }
+              ]
+            },
+            {
+              "id": "friedrich",
+              "title": "Friedrich S. Heine",
+              "text": "Converse com Nillem e depois com Friedrich para liberar a versão repetível do Salão de Ymir.",
+              "navi": [
+                "prt_cas_q 21/83"
+              ]
+            },
+            {
+              "id": "spica",
+              "title": "Spica Nerius",
+              "text": "Finalize a conversa no aposento dos Nerius.",
+              "navi": [
+                "prt_cas_q 18/135"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Spica Nerius",
+                  "id": 6117,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6117/spica-nerius"
+                }
+              ]
+            }
+          ],
+          "rewards": "30 Marcas de Honra",
+          "unlock": "Prontera destruída, Salão de Ymir e acesso a atividades do passado"
+        }
+      ]
+    },
+    "16-1-prisao": {
+      "title": "Patrulha Prisional",
+      "requirement": "Banquete Real concluído.",
+      "phases": [
+        {
+          "id": "prisao",
+          "title": "Patrulha Prisional",
+          "summary": "Visite os setores da prisão; desbloqueia tarefas de prisioneiros.",
+          "steps": [
+            {
+              "id": "ellond",
+              "title": "Guarda Ellond",
+              "text": "Aceite a patrulha na entrada da prisão.",
+              "navi": [
+                "prt_pri00 51/117"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Ellond Lawrence",
+                  "id": 6469,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6469/ellond-lawrence"
+                }
+              ]
+            },
+            {
+              "id": "ab",
+              "title": "Setores A e B",
+              "text": "Converse com os prisioneiros nos pontos listados.",
+              "navi": [
+                "prt_prison 243/259",
+                "prt_prison 268/188"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Prisioneiro 243AD265",
+                  "id": 6477,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6477/prisioneiro-243ad265"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Prisioneiro 267BD184",
+                  "id": 6483,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6483/prisioneiro-267bd184"
+                }
+              ]
+            },
+            {
+              "id": "cd",
+              "title": "Setores C e D",
+              "text": "Continue a ronda.",
+              "navi": [
+                "prt_prison 260/153",
+                "prt_prison 236/16"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Prisioneiro 265CM154",
+                  "id": 6484,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6484/prisioneiro-265cm154"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Prisioneiro 243DV17",
+                  "id": 6515,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6515/prisioneiro-243dv17"
+                }
+              ]
+            },
+            {
+              "id": "ef",
+              "title": "Setores E e F",
+              "text": "Continue a ronda.",
+              "navi": [
+                "prt_prison 101/71",
+                "prt_prison 111/187"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Prisioneiro 95EB72",
+                  "id": 6516,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6516/prisioneiro-95eb72"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Prisioneiro 117FM188",
+                  "id": 6517,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6517/prisioneiro-117fm188"
+                }
+              ]
+            },
+            {
+              "id": "gh",
+              "title": "Setores G e H",
+              "text": "Visite os últimos dois pontos da lista.",
+              "navi": [
+                "prt_prison 98/215",
+                "prt_prison 54/118"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Prisioneiro 103GD214",
+                  "id": 6518,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6518/prisioneiro-103gd214"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Prisioneiro 55HK115",
+                  "id": 6519,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6519/prisioneiro-55hk115"
+                }
+              ]
+            },
+            {
+              "id": "entrega",
+              "title": "Voltar a Ellond",
+              "text": "Reporte a patrulha e confirme as tarefas liberadas.",
+              "navi": [
+                "prt_pri00 51/117"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Ellond Lawrence",
+                  "id": 6469,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6469/ellond-lawrence"
+                }
+              ]
+            }
+          ],
+          "rewards": "2 Marcas de Honra",
+          "unlock": "Diárias da prisão",
+          "minLevel": 140
+        }
+      ]
+    },
+    "16-2": {
+      "title": "16.2 · Terra Gloria",
+      "requirement": "Nível 100 e Banquete Real (16.1) concluído. Comece com Nihil no seu aposento real.",
+      "phases": [
+        {
+          "id": "investigacao",
+          "title": "Investigação em Lighthalzen",
+          "summary": "Início após o Banquete Real.",
+          "steps": [
+            {
+              "id": "nihil",
+              "title": "Nihil e Spica",
+              "text": "Em seu aposento real, fale com Nihil, escute Spica e volte a conversar com Nihil.",
+              "navi": [
+                "prt_cas_q 21/39"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Nihil M. Heine",
+                  "id": 6145,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6145"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Spica Nerius"
+                }
+              ]
+            },
+            {
+              "id": "crux",
+              "title": "Aeroporto de Lighthalzen",
+              "text": "Procure Crux no aeroporto.",
+              "navi": [
+                "lhz_airport 189/39"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Crux"
+                }
+              ]
+            },
+            {
+              "id": "bairro",
+              "title": "Bairro pobre",
+              "text": "Passe pelo ponto de diálogo e solicite acesso ao bairro ao guarda. O passe de Três Amigos permite entrada; se não o possuir, tente novamente até o guarda liberar.",
+              "navi": [
+                "lighthalzen 184/292",
+                "lighthalzen 266/200"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Guarda"
+                }
+              ]
+            },
+            {
+              "id": "bruno",
+              "title": "Bruno",
+              "text": "Localize Bruno no bairro pobre e relate o ocorrido a Nihil no seu aposento.",
+              "navi": [
+                "lighthalzen 309/263",
+                "prt_cas_q 21/39"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Bruno"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Nihil M. Heine",
+                  "id": 6145,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6145"
+                }
+              ]
+            },
+            {
+              "id": "juno",
+              "title": "Crux em Juno",
+              "text": "No aeroporto, deixe Crux encaminhar você a Lighthalzen.",
+              "navi": [
+                "y_airport 168/41"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Crux"
+                }
+              ]
+            },
+            {
+              "id": "hotel",
+              "title": "Philophontess",
+              "text": "Vá ao hotel de Lighthalzen e ouça seu relato.",
+              "navi": [
+                "lhz_in02 239/148"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Philophontess"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "clana",
+          "title": "Descobrir Clana Nemieri",
+          "summary": "Acompanhe a Rebelião até o esconderijo.",
+          "steps": [
+            {
+              "id": "pessoa",
+              "title": "Pessoa Incomum",
+              "text": "Em Einbroch, fale com a pessoa indicada.",
+              "navi": [
+                "einbroch 239/269"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Pessoa Incomum",
+                  "id": 1732,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1732"
+                }
+              ]
+            },
+            {
+              "id": "buraco",
+              "title": "Pequeno Buraco",
+              "text": "Encontre Nalandro e use a passagem.",
+              "navi": [
+                "einbroch 270/268",
+                "einbroch 267/266"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Nalandro (Einbroch)",
+                  "id": 1734,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1734"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Pequeno Buraco"
+                }
+              ]
+            },
+            {
+              "id": "einbech",
+              "title": "Acompanhar Nalandro",
+              "text": "Siga Nalandro nos três pontos na ordem indicada e ajude a pessoa desacordada a entrar no esconderijo. 215/83 é o ponto da entrada.",
+              "navi": [
+                "einbech 46/208",
+                "einbech 76/131",
+                "einbech 217/82",
+                "einbech 215/83"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Nalandro (Einbech 1)",
+                  "id": 1666,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1666"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Nalandro (Einbech 2)",
+                  "id": 1667,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1667"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Nalandro (Einbech 3)",
+                  "id": 1670,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1670"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Pessoa desacordada"
+                }
+              ]
+            },
+            {
+              "id": "nalandro",
+              "title": "Entrada da Clana",
+              "text": "Converse com Nalandro, percorra o corredor e continue o diálogo até receber os pedidos dos membros.",
+              "navi": [
+                "rebel_in 21/45"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Nalandro (Clana Nemieri)",
+                  "id": 7043,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7043"
+                }
+              ]
+            }
+          ],
+          "unlock": "Clana Nemieri"
+        },
+        {
+          "id": "rebeliao",
+          "title": "Reunir os insurgentes",
+          "summary": "Obtenha o apoio dos membros da Rebelião.",
+          "steps": [
+            {
+              "id": "elena",
+              "title": "Elena Bolkova",
+              "text": "Aceite o desafio. Entre pela sala de chat; derrote Elena em até 2 minutos. No caso de Arcebispos e evoluções, siga a condição especial do diálogo. Sorita Doritas permite sair da arena.",
+              "navi": [
+                "rebel_in 70/78"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Elena Bolkova",
+                  "id": 7011,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7011"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Elena Bolkova",
+                  "id": 3630,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3630"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Sorita Doritas",
+                  "id": 7013,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7013"
+                },
+                {
+                  "kind": "item",
+                  "name": "Brasão de Honra",
+                  "id": 25155,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+                }
+              ]
+            },
+            {
+              "id": "rupert",
+              "title": "Rupert",
+              "text": "Fale com o Líder dos Insurgentes.",
+              "navi": [
+                "rebel_in 122/71"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Rupert, Líder dos Insurgentes",
+                  "id": 7025,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7025"
+                }
+              ]
+            },
+            {
+              "id": "dien",
+              "title": "Veteranas",
+              "text": "Ao se aproximar da sala de guardas, aguarde a cena e fale com Dien até mencionar Est.",
+              "navi": [
+                "rebel_in 123/41",
+                "rebel_in 121/43",
+                "rebel_in 164/88"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Dien (veteranas)",
+                  "id": 7027,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7027"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Guarda Larcis (entrada)",
+                  "id": 7031,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7031"
+                }
+              ]
+            },
+            {
+              "id": "est",
+              "title": "Comandante Est",
+              "text": "Procure a comandante no quarto das veteranas; obtenha a concordância e retorne a Rupert.",
+              "navi": [
+                "rebel_in 210/89",
+                "rebel_in 122/71"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Est Loveloy",
+                  "id": 7026,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7026"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Rupert, Líder dos Insurgentes",
+                  "id": 7025,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7025"
+                }
+              ]
+            },
+            {
+              "id": "larcis",
+              "title": "Conversa dos líderes",
+              "text": "Fale com Larcis e Rupert; quando Dien aparecer, converse e aguarde a cena de confronto.",
+              "navi": [
+                "rebel_in 122/71",
+                "rebel_in 119/68",
+                "rebel_in 121/69"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Guarda Larcis (líderes)",
+                  "id": 7034,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7034"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Rupert, Líder dos Insurgentes",
+                  "id": 7025,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7025"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Dien (líderes)",
+                  "id": 7028,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7028"
+                }
+              ]
+            },
+            {
+              "id": "relatar",
+              "title": "Relatar a Nalandro",
+              "text": "Finalize os diálogos da Rebelião. Esta entrega abre atividades da Clana e as missões complementares.",
+              "navi": [
+                "rebel_in 21/45"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Nalandro (Clana Nemieri)",
+                  "id": 7043,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7043"
+                },
+                {
+                  "kind": "item",
+                  "name": "Brasão de Honra",
+                  "id": 25155,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+                }
+              ]
+            }
+          ],
+          "rewards": "30 Brasões de Honra somando as entregas da fase",
+          "unlock": "Missões de Clana Nemieri, Gêmeos Levedev e Proibição dos Teleportes"
+        },
+        {
+          "id": "base-historia",
+          "title": "Invadir a Base Militar",
+          "summary": "Instância da campanha; não confundir com a repetível.",
+          "steps": [
+            {
+              "id": "combatente",
+              "title": "Combatente",
+              "text": "Fale com o Combatente na Clana.",
+              "navi": [
+                "rebel_in 65/46"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Combatente",
+                  "id": 7075,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7075"
+                }
+              ]
+            },
+            {
+              "id": "nihil",
+              "title": "Hotel em Einbroch",
+              "text": "Converse com Nihil no hotel de Einbroch. A ficha LATAM atual confirma 269/285.",
+              "navi": [
+                "ein_in01 269/285"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Nihil (hotel de Einbroch)",
+                  "id": 1613,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1613"
+                }
+              ]
+            },
+            {
+              "id": "reservar",
+              "title": "Reservar a instância",
+              "text": "Crie um grupo, reserve com Julian e use o Comandante da Tropa para entrar.",
+              "navi": [
+                "ein_fild04 281/337",
+                "ein_fild04 275/342"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Julian",
+                  "id": 1534,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1534"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Comandante da Tropa",
+                  "id": 1535,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1535"
+                }
+              ]
+            },
+            {
+              "id": "primeira-luta",
+              "title": "Limpar o caminho",
+              "text": "Dentro da Base, siga Julian e elimine os Caça-Coração necessários. Evite os robôs que reduzem HP.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Julian",
+                  "id": 1534,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1534"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Caça-Coração",
+                  "id": 3627,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Robôs atiradores"
+                }
+              ]
+            },
+            {
+              "id": "polvora",
+              "title": "Primeira pilha de pólvora",
+              "text": "Fale com Julian sobre limpar a área. Volte à pilha, recolha as Pólvoras Velhas que caírem, elimine os inimigos adicionais e entregue a Julian.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Pilha de Pólvora"
+                },
+                {
+                  "kind": "item",
+                  "name": "Pólvora Velha",
+                  "id": 25154,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25154"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Caça-Coração",
+                  "id": 3627,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Julian",
+                  "id": 1534,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1534"
+                }
+              ]
+            },
+            {
+              "id": "botao",
+              "title": "Objeto Suspeito",
+              "text": "Depois da abertura, acione o botão e derrote os 15 Caça-Coração da etapa; às vezes aparece um gigante.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Objeto Suspeito"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Caça-Coração",
+                  "id": 3627,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Caça-Coração Gigante",
+                  "id": 3626,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3626"
+                }
+              ]
+            },
+            {
+              "id": "segunda-pilha",
+              "title": "Segunda pilha",
+              "text": "Siga Julian; quando pedir pólvora novamente, retorne à pilha nas proximidades da segunda barreira, recolha e entregue.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Julian",
+                  "id": 1534,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1534"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Pilha de Pólvora"
+                },
+                {
+                  "kind": "item",
+                  "name": "Pólvora Velha",
+                  "id": 25154,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25154"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Caça-Coração",
+                  "id": 3627,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+                }
+              ]
+            },
+            {
+              "id": "malicia",
+              "title": "Malícia",
+              "text": "Avance ao chefe. Se não conseguir derrotá-la na história, aguarde a intervenção de Julian. A repetível posterior tem regras próprias.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "mob",
+                  "name": "Malícia",
+                  "id": 3628,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3628"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Julian",
+                  "id": 1534,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1534"
+                },
+                {
+                  "kind": "item",
+                  "name": "Brasão de Honra",
+                  "id": 25155,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+                }
+              ]
+            }
+          ],
+          "rewards": "10 Brasões de Honra",
+          "unlock": "Base Militar repetível após o reinício seguinte"
+        },
+        {
+          "id": "werner-historia",
+          "title": "Laboratório Clandestino",
+          "summary": "A investigação de Werner é solo e não exige luta nesta etapa.",
+          "steps": [
+            {
+              "id": "lukie",
+              "title": "Lukie na Base Militar",
+              "text": "Use Lukie nas redondezas de Einbroch para entrar; fale com ele novamente dentro da Base.",
+              "navi": [
+                "ein_fild04 284/332",
+                "que_swat 150/58"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Lukie",
+                  "id": 1533,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1533"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Lukie (Base Militar)",
+                  "id": 6726,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6726"
+                }
+              ]
+            },
+            {
+              "id": "laboratorio",
+              "title": "Entrada do laboratório",
+              "text": "Vá ao fundo do Laboratório Clandestino. Crie um grupo para reservar; entre sozinho pelo portal do círculo.",
+              "navi": [
+                "slabw01 236/91"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Lukie (Laboratório Clandestino)",
+                  "id": 7208,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7208"
+                }
+              ]
+            },
+            {
+              "id": "eisen",
+              "title": "Eisen Werner",
+              "text": "Acompanhe os diálogos de Werner conforme ele aparece e siga até os dispositivos.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Eisen Werner"
+                }
+              ]
+            },
+            {
+              "id": "aparatos",
+              "title": "Aparatos de Segurança",
+              "text": "Ative os dois dispositivos de cada passagem. Azul: Aurora, Sonho, Eternidade, Pureza. Vermelho: Contradição, Brilho, Alegria, Solidão, Rosa, Mar, Crepúsculo, Retorno. A primeira opção é vermelha e a segunda azul. Se errar, reinicie os dois.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Aparato de Segurança"
+                }
+              ]
+            },
+            {
+              "id": "estrela",
+              "title": "Salão central",
+              "text": "Converse com Werner. Guarde a Estrela da Bênção no inventário, porque a história exige o item; receba também a Pochete de Couro. Não venda a estrela.",
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Eisen Werner"
+                },
+                {
+                  "kind": "item",
+                  "name": "Estrela da Bênção",
+                  "id": 25179,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25179"
+                },
+                {
+                  "kind": "item",
+                  "name": "Pochete de Couro",
+                  "id": 23087,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/23087"
+                }
+              ]
+            }
+          ],
+          "rewards": "Estrela da Bênção e Pochete de Couro",
+          "unlock": "Laboratório Werner repetível (chefes opcionais após a história)"
+        },
+        {
+          "id": "relatorio",
+          "title": "Relatório e conclusão",
+          "summary": "Liberar o caminho para Ilusión.",
+          "steps": [
+            {
+              "id": "nihil",
+              "title": "Volte a Nihil",
+              "text": "Com a Estrela da Bênção, retorne ao hotel de Einbroch.",
+              "navi": [
+                "ein_in01 269/285"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Nihil (hotel de Einbroch)",
+                  "id": 1613,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1613"
+                },
+                {
+                  "kind": "item",
+                  "name": "Estrela da Bênção",
+                  "id": 25179,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25179"
+                }
+              ]
+            },
+            {
+              "id": "skia",
+              "title": "Skia Nerius",
+              "text": "No seu quarto real, converse com Skia.",
+              "navi": [
+                "prt_cas_q 18/37"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Skia Nerius",
+                  "id": 6147,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6147"
+                },
+                {
+                  "kind": "item",
+                  "name": "Marca de Honra",
+                  "id": 6919,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+                }
+              ]
+            },
+            {
+              "id": "phil",
+              "title": "Philopontess",
+              "text": "Entre novamente na Base Militar e entregue o relatório a Philopontess.",
+              "navi": [
+                "ein_fild04 284/332",
+                "que_swat 145/57"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Lukie",
+                  "id": 1533,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1533"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Philopontess (Base Militar)",
+                  "id": 6728,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6728"
+                },
+                {
+                  "kind": "item",
+                  "name": "Brasão de Honra",
+                  "id": 25155,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+                }
+              ]
+            },
+            {
+              "id": "palacio",
+              "title": "Confirmar a conclusão",
+              "text": "Retorne a Nihil no palácio, conforme o guia atual; confirme que Ilusión foi liberado. O episódio 17.1 requer nível 110.",
+              "navi": [
+                "prt_cas_q 21/39"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Nihil M. Heine",
+                  "id": 6145,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6145"
+                }
+              ]
+            }
+          ],
+          "rewards": "10 Brasões de Honra e 10 Marcas de Honra",
+          "unlock": "17.1 Ilusión (nível 110) e diárias na Base Militar"
+        }
+      ]
+    },
+    "novo-mundo": {
+      "title": "Novo Mundo · acesso rápido",
+      "requirement": "Nível 80 e 50.000 zenys (pagamento único). Você não precisa concluir Outra Dimensão se já liberou o acesso por esta rota.",
+      "phases": [
+        {
+          "id": "acesso",
+          "title": "Travessia para o Novo Mundo",
+          "summary": "Grupo Éden → Ruptura Dimensional → Acampamento da Expedição.",
+          "steps": [
+            {
+              "id": "agente",
+              "title": "Agente Pata de Gato",
+              "text": "No Grupo Éden, pergunte por que ele não vai e ofereça ajuda aos comerciantes. Digite a resposta solicitada e pague 50.000 zenys uma única vez.",
+              "navi": [
+                "moc_para01 44/19"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Agente Pata de Gato",
+                  "id": 4501,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/4501"
+                }
+              ]
+            },
+            {
+              "id": "gato",
+              "title": "Gato na Ruptura Dimensional",
+              "text": "Fale com o Gato e aceite atravessar.",
+              "navi": [
+                "moc_fild20 368/197"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Gato",
+                  "id": 4484,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/4484"
+                }
+              ]
+            },
+            {
+              "id": "tat",
+              "title": "Agente Tat",
+              "text": "Fale com Tat e escolha ir para outro mundo.",
+              "navi": [
+                "moc_fild22b 182/179"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Agente Tat"
+                }
+              ]
+            },
+            {
+              "id": "acampamento",
+              "title": "Confirmar chegada",
+              "text": "Chegue ao Acampamento da Expedição (mid_camp). Após desbloquear, o agente do Éden permite o retorno direto sem nova taxa.",
+              "navi": [
+                "mid_camp"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Agente Pata de Gato",
+                  "id": 4501,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/4501"
+                }
+              ]
+            }
+          ],
+          "unlock": "Novo Mundo; requisito de visita do Banquete Real no nível 100."
+        }
+      ]
+    },
+    "outra-dimensao": {
+      "title": "Outra Dimensão · acesso clássico",
+      "requirement": "Nível 70; 300 Jellopys, 1 Esmeralda e 1 Rubi. Alternativa ao acesso rápido de nível 80.",
+      "phases": [
+        {
+          "id": "recrutamento",
+          "title": "Recrutamento",
+          "summary": "Separe os materiais antes de sair.",
+          "steps": [
+            {
+              "id": "recrutador",
+              "title": "Recrutador em Prontera",
+              "text": "Fale com o Recrutador no castelo.",
+              "navi": [
+                "prt_cas 207/166"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Recrutador"
+                }
+              ]
+            },
+            {
+              "id": "aldebaran",
+              "title": "Membro em Aldebaran",
+              "text": "Entregue 300 Jellopys.",
+              "navi": [
+                "aldebaran 127/138"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Membro de Promoções (Aldebaran)"
+                },
+                {
+                  "kind": "item",
+                  "name": "Jellopy",
+                  "id": 909,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/909"
+                }
+              ]
+            },
+            {
+              "id": "geffen",
+              "title": "Membro em Geffen",
+              "text": "Entregue uma Esmeralda e um Rubi. Se necessário, procure um vendedor de joias antes.",
+              "navi": [
+                "geffen 90/67",
+                "moc_ruins 110/105",
+                "lhz_in02 105/21"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Membro de Promoções (Geffen)"
+                },
+                {
+                  "kind": "item",
+                  "name": "Esmeralda",
+                  "id": 721,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/721"
+                },
+                {
+                  "kind": "item",
+                  "name": "Rubi",
+                  "id": 723,
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/723"
+                }
+              ]
+            },
+            {
+              "id": "izlude",
+              "title": "Membro em Izlude",
+              "text": "Fale com o membro de promoções. Use a posição LATAM, que difere de guias antigos.",
+              "navi": [
+                "izlude 98/136"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Membro de Promoções (Izlude)"
+                }
+              ]
+            },
+            {
+              "id": "retorno",
+              "title": "Voltar ao Recrutador",
+              "text": "Retorne ao castelo de Prontera.",
+              "navi": [
+                "prt_cas 207/166"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Recrutador"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "alianca",
+          "title": "Aliança",
+          "summary": "Reúna as autorizações das três nações.",
+          "steps": [
+            {
+              "id": "guarda",
+              "title": "Guarda em Lighthalzen",
+              "text": "Entre na sede e fale com os guardas.",
+              "navi": [
+                "lhz_in01 124/234"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Guarda da sede"
+                }
+              ]
+            },
+            {
+              "id": "sikaiz",
+              "title": "Sikaiz",
+              "text": "Fale com Sikaiz, escute e aceite colaborar para a Aliança.",
+              "navi": [
+                "lhz_in01 132/259"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Sikaiz",
+                  "id": 3592,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3592"
+                }
+              ]
+            },
+            {
+              "id": "prontera",
+              "title": "Coordenador de Prontera",
+              "text": "Fale com o coordenador no castelo.",
+              "navi": [
+                "prt_cas 19/98"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Coordenador (Prontera)"
+                }
+              ]
+            },
+            {
+              "id": "retorno-prt",
+              "title": "Relatar a Sikaiz",
+              "text": "Volte à sede.",
+              "navi": [
+                "lhz_in01 132/259"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Sikaiz",
+                  "id": 3592,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3592"
+                }
+              ]
+            },
+            {
+              "id": "rachel",
+              "title": "Coordenador em Rachel",
+              "text": "Fale com o coordenador no templo.",
+              "navi": [
+                "ra_temple 119/113"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Coordenador (Rachel)",
+                  "id": 6830,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6830"
+                }
+              ]
+            },
+            {
+              "id": "nome",
+              "title": "Confirmar seu nome",
+              "text": "Volte a Sikaiz e informe exatamente o nome do personagem quando solicitado.",
+              "navi": [
+                "lhz_in01 132/259"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Sikaiz",
+                  "id": 3592,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3592"
+                }
+              ]
+            },
+            {
+              "id": "oficiais",
+              "title": "Oficiais da sede",
+              "text": "Fale com os oficiais.",
+              "navi": [
+                "lhz_in01 32/22"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Oficiais"
+                }
+              ]
+            },
+            {
+              "id": "munkenro",
+              "title": "Encontrar Munkenro",
+              "text": "Tente passar pela porta dos guardas; siga o corredor e encontre Munkenro.",
+              "navi": [
+                "lhz_in01 124/234",
+                "lhz_in01 148/259",
+                "lhz_in01 136/260"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Munkenro (sede)",
+                  "id": 3591,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3591"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "travessia",
+          "title": "Prova e travessia",
+          "summary": "Siga o contador da missão dentro do jogo.",
+          "steps": [
+            {
+              "id": "portao",
+              "title": "Entrar na Ruptura",
+              "text": "Fale com o guarda da sede para ser teleportado à Ruptura.",
+              "navi": [
+                "lhz_in01 130/231"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Guarda de transporte"
+                }
+              ]
+            },
+            {
+              "id": "fenda",
+              "title": "Guarda da Fenda",
+              "text": "Fale com o guarda para atravessar.",
+              "navi": [
+                "moc_fild20 349/179"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Guarda da Fenda",
+                  "id": 4482,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/4482"
+                }
+              ]
+            },
+            {
+              "id": "prova",
+              "title": "Munkenro — prova de caça",
+              "text": "Aceite a prova de 15 minutos. O guia LATAM menciona 30–50 soldados no roteiro e 50 no resumo; siga a meta no contador do jogo. Se já houver uma prova ativa, espere a próxima.",
+              "navi": [
+                "moc_fild22b 230/197"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Munkenro (Ruptura)",
+                  "id": 4495,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/4495"
+                },
+                {
+                  "kind": "mob",
+                  "name": "Soldado (prova)"
+                }
+              ]
+            },
+            {
+              "id": "relatorio",
+              "title": "Relatar a Munkenro",
+              "text": "Depois de cumprir o contador, retorne a Munkenro.",
+              "navi": [
+                "moc_fild22b 230/197"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Munkenro (Ruptura)",
+                  "id": 4495,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/4495"
+                }
+              ]
+            },
+            {
+              "id": "acampamento",
+              "title": "Confirmar chegada",
+              "text": "Confirme que chegou ao Acampamento da Expedição.",
+              "navi": [
+                "mid_camp"
+              ]
+            }
+          ],
+          "rewards": "Referência comunitária: 132.000 EXP base e 42.000 classe.",
+          "unlock": "Novo Mundo."
+        }
       ]
     }
   }

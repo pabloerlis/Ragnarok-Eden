@@ -436,13 +436,49 @@ function accessVisuals(a){
     return '<span class="episode-visual">'+img+'<span>'+esc(name)+'<small>'+esc(v.role)+(!img?' · Imagem pendente':'')+'</small></span></span>';
   }).join('')+'</div>':'';
 }
+// Shared campaign snapshots are generated from episodes.json. Keep every phase
+// collapsed, and clearly separate the alternative route from mandatory history.
+function accessRoutes(a){
+  return [...(a?.routeIds||[]),...(a?.alternativeRoute?[a.alternativeRoute]:[])].map(id=>db?.accessRoutes?.[id]).filter(Boolean);
+}
+function accessRouteSteps(a){
+  return accessRoutes(a).flatMap(r=>r.phases.flatMap(p=>p.steps));
+}
+function accessRouteImage(v){
+  if(!v.id)return '';
+  const imported=privateVisualThumbnail(v.kind,v.id,v.name);
+  if(imported)return imported;
+  if(v.image&&v.image.path==='assets/episode-visuals/'+v.kind+'-'+v.id+'.png')
+    return '<img class="monster-thumbnail" src="'+esc(visualAssetSrc(v.image.path))+'" alt="'+esc(v.name)+'" width="56" height="56" loading="lazy" decoding="async">';
+  if(v.kind==='npc'){
+    const ref=Object.values(db.npcReferences||{}).find(r=>r.id===v.id&&r.image);
+    return ref?referenceThumbnail(ref,'npcs'):'';
+  }
+  return accessVisualImage(v);
+}
+function accessRouteVisuals(step){
+  const pointIds=new Set(step.navi.map(c=>db.npcReferences?.[c]?.id).filter(Boolean));
+  const entities=(step.visuals||[]).filter(v=>!(v.kind==='npc'&&pointIds.has(v.id)));
+  return entities.length?'<div class="episode-visuals" aria-label="Entidades da etapa">'+entities.map(v=>{
+    const img=accessRouteImage(v);
+    return '<span class="episode-visual">'+img+'<span>'+esc(v.name)+(!img?'<small>Imagem pendente</small>':'')+'</span></span>';
+  }).join('')+'</div>':'';
+}
+function accessRoutePanels(a){
+  const routes=accessRoutes(a);
+  if(!routes.length)return '';
+  const renderRoute=(r,optional)=>'<details class="map-section access-prerequisite"><summary>'+esc((optional?'Alternativa ao acesso rápido · ':'')+r.title)+'</summary><p>'+esc(r.requirement)+'</p>'+r.phases.map(p=>'<details class="map-section"><summary>'+esc(p.title)+' · '+p.steps.length+'</summary>'+p.steps.map(step=>'<div class="map-section"><strong>'+esc(step.title)+'</strong><p>'+esc(step.text)+'</p>'+step.navi.map(coord=>{
+    const code=coord.split(' ')[0];return '<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(coord)+'</div>'+npcReferenceLink(coord);
+  }).join('')+accessRouteVisuals(step)+'</div>').join('')+'</details>').join('')+'</details>';
+  return '<details class="map-section access-prerequisites"><summary>Roteiros de acesso e pré-requisitos</summary><p>Se já concluiu uma etapa, não precisa repeti-la. Para o Novo Mundo, escolha apenas uma das duas rotas. Verifique atalhos ou passes aplicáveis no servidor.</p>'+routes.map((r,i)=>renderRoute(r,Boolean(a.alternativeRoute&&i===routes.length-1))).join('')+'</details>';
+}
 function accessReference(a){
-  if(!a?.navi)return a?accessVisuals(a):'';
+  if(!a?.navi)return a?accessVisuals(a)+accessRoutePanels(a):'';
   const portrait=['npc','quest'].includes(a.type)?npcReferenceLink(a.navi):'';
   const steps=Array.isArray(a.steps)?a.steps:[];
   const code=a.navi.split(' ')[0];
   const chain=steps.length?'<details class="map-section access-chain"><summary>Etapas de acesso · '+steps.length+'</summary>'+steps.map(step=>'<div class="map-section"><strong>'+esc(step.label)+'</strong>'+step.navi.map(coord=>{const code=coord.split(' ')[0];return '<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(coord)+'</div>'+npcReferenceLink(coord)}).join('')+'</div>').join('')+accessVisuals(a)+'</details>':'';
-  return '<div class="access-point">'+(portrait?portrait:'')+'<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(a.navi)+'</div>'+chain+(!steps.length?accessVisuals(a):'')+'</div>';
+  return '<div class="access-point">'+(portrait?portrait:'')+'<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(a.navi)+'</div>'+chain+(!steps.length?accessVisuals(a):'')+accessRoutePanels(a)+'</div>';
 }
 function boardReferenceLink(board) {
   const refs=db?.boardReferences;
@@ -1035,7 +1071,7 @@ function accessEntries(){
   }
   const terms=norm(accessQuery).trim().split(/\s+/).filter(Boolean);
   return [...d.entries()].filter(([key,a])=>{
-    const hay=norm([a.title,a.type,accessLabels[a.type],a.note,a.navi,...(a.steps||[]).flatMap(s=>[s.label,...s.navi]),...(a.visuals||[]).map(v=>v.name),...a.qs.flatMap(q=>[q.name,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),...q.objectives.map(o=>o.target)])].join(' '));
+    const hay=norm([a.title,a.type,accessLabels[a.type],a.note,a.navi,...(a.steps||[]).flatMap(s=>[s.label,...s.navi]),...(a.visuals||[]).map(v=>v.name),...accessRoutes(a).map(r=>r.title),...accessRouteSteps(a).flatMap(s=>[s.title,...s.navi,...(s.visuals||[]).map(v=>v.name)]),...a.qs.flatMap(q=>[q.name,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),...q.objectives.map(o=>o.target)])].join(' '));
     return terms.every(t=>hay.includes(t));
   });
 }
@@ -1116,8 +1152,10 @@ function visualSettings(){
   const items=Object.keys(db.itemReferences||{}),itemCount=items.filter(target=>Boolean(monsterThumbnail({action:'coletar',target}))).length;
   const accessEntities=new Map(db.quests.flatMap(q=>(q.access?.visuals||[]).map(v=>[v.kind+':'+v.id,v])));
   const accessCount=[...accessEntities.values()].filter(v=>Boolean(accessVisualImage(v))).length;
-  const maps=new Set(db.quests.flatMap(q=>[...(q.maps||[]),...(q.access?.navi?[q.access.navi.split(' ')[0]]:[]),...(q.access?.steps||[]).flatMap(s=>s.navi.map(n=>n.split(' ')[0]))])),mapCount=[...maps].filter(code=>Boolean(gitVisualThumbnail('map',code,code))).length;
-  return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+boards.length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+npcs.length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+targets.size+'</b></span><span>Itens do Éden <b>'+itemCount+'/'+items.length+'</b></span><span>Mapas de missões <b>'+mapCount+'/'+maps.size+'</b></span><span>Itens/monstros de acesso <b>'+accessCount+'/'+accessEntities.size+'</b></span><span>Itens adicionais <b>'+stats.availableCounts.item+'</b></span></div>'+
+  const prerequisites=new Map(db.quests.flatMap(q=>accessRouteSteps(q.access).flatMap(s=>(s.visuals||[]).map(v=>[v.kind+':'+(v.id??v.name),v]))));
+  const prerequisiteCount=[...prerequisites.values()].filter(v=>Boolean(accessRouteImage(v))).length;
+  const maps=new Set(db.quests.flatMap(q=>[...(q.maps||[]),...(q.access?.navi?[q.access.navi.split(' ')[0]]:[]),...[...(q.access?.steps||[]),...accessRouteSteps(q.access)].flatMap(s=>s.navi.map(n=>n.split(' ')[0]))])),mapCount=[...maps].filter(code=>Boolean(gitVisualThumbnail('map',code,code))).length;
+  return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+boards.length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+npcs.length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+targets.size+'</b></span><span>Itens do Éden <b>'+itemCount+'/'+items.length+'</b></span><span>Mapas de missões <b>'+mapCount+'/'+maps.size+'</b></span><span>Itens/monstros de acesso <b>'+accessCount+'/'+accessEntities.size+'</b></span><span>Entidades dos pré-requisitos <b>'+prerequisiteCount+'/'+prerequisites.size+'</b></span><span>Itens adicionais <b>'+stats.availableCounts.item+'</b></span></div>'+
     (stats.problem?'<p class="error-text">'+esc(stats.problem)+'</p>':'')+(stats.bundleProblem?'<p class="error-text">'+esc(stats.bundleProblem)+'</p>':'')+
     (stats.local?'<small>'+stats.local+' imagem(ns) com procedência de arquivo local.</small>':'')+
     '<button data-action="visual-import" class="primary" '+(!stats.ready||stats.problem?'disabled':'')+'>Importar pacote de imagens</button><button data-action="visual-clear" class="secondary danger" '+(!stats.total?'disabled':'')+'>Remover imagens importadas</button><small>As imagens importadas ficam separadas do backup dos personagens. Mantenha uma cópia dos pacotes.</small>';

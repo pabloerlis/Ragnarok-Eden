@@ -1517,3 +1517,9 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 
 .related-preview{display:block;color:var(--muted);font-size:.75rem;font-weight:400;line-height:1.4;margin-top:4px;overflow-wrap:anywhere}
 .related-reason{color:var(--green);margin-top:4px}
+
+/* Nested campaign routes stay compact until opened. */
+.access-prerequisites,.access-prerequisite{min-width:0;overflow-wrap:anywhere}
+.access-prerequisite{padding-inline-start:8px}
+.access-prerequisites p{margin:4px 0 8px;font-size:13px;line-height:1.45}
+.access-prerequisites summary{cursor:pointer;padding-block:6px;font-weight:600}

@@ -55,6 +55,8 @@ for code, label in data.get("mapLabels",{}).items():
     require(map_code(code) and nonempty(label), f"Rótulo de mapa inválido: {code}")
 for key, label in data.get("sourceLabels",{}).items():
     require(key in sources and nonempty(label), f"Rótulo de fonte inválido: {key}")
+access_routes=runpy.run_path(str(root.parent/"scripts/access-routes.py"))["routes"](read_json(root/"episodes.json"))
+require(data.get("accessRoutes")==access_routes, "Roteiros de acesso desatualizados")
 quests = data["quests"]
 require(isinstance(quests,list) and quests, "Catálogo vazio")
 seen = set()
@@ -105,6 +107,12 @@ for q in quests:
     require(access.get("type") in {"normal","quest","npc","item","unknown"} and nonempty(access.get("note")), f"Acesso inválido: {qid}")
     if access.get("navi"):
         require(coordinate(access["navi"]), f"Coordenada de acesso inválida: {qid}")
+    if "routeIds" in access:
+        ids=access["routeIds"]
+        require(access["type"]=="quest" and isinstance(ids,list) and bool(ids) and len(set(ids))==len(ids) and all(x in access_routes and x!="outra-dimensao" for x in ids),f"Roteiros de acesso inválidos: {qid}")
+        require(access.get("alternativeRoute")=="outra-dimensao" and ids[0]=="novo-mundo",f"Alternativa de acesso inválida: {qid}")
+    else:
+        require("alternativeRoute" not in access,f"Alternativa sem roteiro: {qid}")
     if "steps" in access:
         steps=access["steps"]
         require(access["type"]=="quest" and isinstance(steps,list) and bool(steps) and all(isinstance(step,dict) and nonempty(step.get("label")) and isinstance(step.get("navi"),list) and all(coordinate(x) for x in step["navi"]) for step in steps),f"Etapas de acesso inválidas: {qid}")

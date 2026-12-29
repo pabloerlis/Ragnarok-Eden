@@ -120,7 +120,16 @@ def inventory(repo):
             ref=catalog.get("itemReferences",{}).get(v["name"],{})
             local=(v["kind"]=="mob" and v["name"] in sprites) or (v["kind"]=="item" and ref.get("id")==v["id"] and bool(ref.get("image")))
             record(v["kind"],v["name"],f"{v['kind']}:{v['id']}",local)
-        for step in access.get("steps",[]):
+        route_ids=access.get("routeIds",[])+([access["alternativeRoute"]] if access.get("alternativeRoute") else [])
+        shared_steps=[step for rid in route_ids for phase in catalog["accessRoutes"][rid]["phases"] for step in phase["steps"]]
+        for step in shared_steps:
+            for v in step.get("visuals",[]):
+                ident=v.get("id")
+                item=catalog.get("itemReferences",{}).get(v["name"],{})
+                npc=next((r for r in catalog["npcReferences"].values() if r["id"]==ident and r.get("image")),None) if v["kind"]=="npc" and ident else None
+                local=bool(v.get("image") or npc or (ident and v["kind"]=="mob" and v["name"] in sprites) or (ident and v["kind"]=="item" and item.get("id")==ident and item.get("image")))
+                record(v["kind"],v["name"],f"{v['kind']}:{ident}" if ident else None,local)
+        for step in access.get("steps",[])+shared_steps:
             for coord in step["navi"]:
                 ref=catalog["npcReferences"].get(coord)
                 code=coord.split()[0]

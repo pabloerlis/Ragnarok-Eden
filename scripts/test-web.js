@@ -178,6 +178,19 @@ setImmediate(()=>{
   const rudus=run("accessReference(db.quests.find(q=>q.name==='Depósito Rudus I').access)");
   for(const name of ['Tess (Philopontess)','Elena Bolkova','Lukie','Membro da Rebelião'])assert.ok(rudus.includes('alt="'+name+'"'),name);
   assert.match(rudus,/Caçar 10 Dolor/);
+  // Shared prerequisites must remain scoped to the dependent Eden missions.
+  for(const title of ['Banquete Real','Terra Gloria','Novo Mundo · acesso rápido','Alternativa ao acesso rápido · Outra Dimensão']) assert.ok(rudus.includes(title),title);
+  assert.doesNotMatch(rudus,/17.1 · Ilusión<\/summary>/);
+  assert.ok(rudus.includes('alt="Pessoa Incomum"'));
+  assert.match(initial,/17.1 · Ilusión/);
+  assert.match(initial,/alt="Secretário"/);
+  assert.doesNotMatch(whale,/Roteiros de acesso e pré-requisitos/);
+  const early=run("accessReference(db.quests.find(q=>q.access.title==='Para o Novo Mundo').access)");
+  assert.match(early,/Agente Pata de Gato/);
+  assert.match(early,/Outra Dimensão/);
+  assert.doesNotMatch(early,/Terra Gloria/);
+  run("accessQuery='Consultar a Rekenber'");assert.ok(run("accessEntries().length")>0);run("accessQuery=''");
+
   run("delete window.EdenPackedVisuals;delete window.EdenMobSprites");
 
   assert.equal(Object.keys(data.itemReferences).length,43);
@@ -260,7 +273,7 @@ setImmediate(()=>{
   vm.runInContext(fs.readFileSync('web/monster-sprites.js','utf8'),context);
   run("window.EdenVisuals={get:()=>'',stats:()=>({total:0,bundled:0,availableCounts:{item:0}})}");
   const coverage=run("visualSettings()");
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>107/293','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/226'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>109/295','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/245'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===25074?'git-visuals/item-25074.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>6\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");

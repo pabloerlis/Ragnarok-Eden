@@ -53,6 +53,17 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
             ref=q.get("itemReferences",{}).get(v["name"],{})
             local=(v["kind"]=="mob" and v["name"] in sprite_names) or (v["kind"]=="item" and ref.get("id")==v["id"] and bool(ref.get("image")))
             add(v["kind"],v["id"],v["name"],v["url"],{"type":"eden-access","board":quest["board"],"quest":quest["id"]},local)
+        access=quest.get("access",{})
+        route_ids=access.get("routeIds",[])+([access["alternativeRoute"]] if access.get("alternativeRoute") else [])
+        for rid in route_ids:
+            for phase in q["accessRoutes"][rid]["phases"]:
+                for step in phase["steps"]:
+                    for v in step.get("visuals",[]):
+                        # IDs already validated by the episode guide; no inference.
+                        ref=q.get("itemReferences",{}).get(v["name"],{})
+                        ident=v.get("id")
+                        local=bool(v.get("image") or (ident and v["kind"]=="mob" and v["name"] in sprite_names) or (ident and v["kind"]=="item" and ref.get("id")==ident and ref.get("image")))
+                        add(v["kind"],ident,v["name"],v.get("url"),{"type":"eden-access","board":quest["board"],"quest":quest["id"],"route":rid,"step":step["id"]},local)
         for obj in quest["objectives"]:
             if obj["action"] == "caçar": continue
             ref=q.get("itemReferences",{}).get(obj["target"],{})
