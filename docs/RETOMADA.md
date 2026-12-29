@@ -12,6 +12,10 @@
 
 ## 2. Próxima ação — executar
 
+**Auditoria complementar de 29/12/2026 (sem versão web nova):** o guia Booster RG não estava abrangido pela fila numérica de `visual-pipeline.py`. O [inventário complementar](inventario-visual-booster.json) lista 23 mapas com código (um raster existente), um rótulo sem código, 22 IDs de itens/cartas fora do inventário anterior (zero arquivos encontrados) e 28 rótulos sem ID na própria entrada, alguns genéricos ou repetidos. Ainda não cobre texto livre, NPCs, monstros, encantos e consumíveis. A imagem correspondente no dispositivo não foi confirmada. Integrar esse escopo ao inventário e ao renderizador quando houver lote de fontes verificadas.
+
+**Bloqueio da integração integral:** `docs/visual-sources.json`, `web/git-visuals.json` e o bundle público estão vazios; o envelope privado está vazio, e o acervo anterior só é conhecido como candidato. A Biblioteca contém o lote pessoal histórico, sem registro de autorização de distribuição; não publicar esses bytes novamente nem fabricar equivalências. Para usar novas imagens, é necessário o acervo com direitos de uso documentados; para lote privado, também a chave pública RSA do app. O checkout local falhou por certificado de conexão; inspeção de metadados via conector GitHub realizada, sem executar suíte local; nenhuma mudança no web, no APK ou nos PNGs. Não confundir inventário complementar com progresso de instalação.
+
 APK-base 5 e ZIP opcional publicados e confirmados. Não exigir novo APK nas próximas versões de conteúdo. Retomar a fila abaixo; quando houver teste no Android real, conferir duração, contagem de reaproveitamento e atualização da versão anterior sem perda de dados.
 
 1. Obtenha a main atual e leia AGENTS.md, este arquivo e STATUS_VISUAL.md.

@@ -1,0 +1,635 @@
+{
+  "catalogVersion": "1.27.9",
+  "guideId": "imperial-guard-magic",
+  "maps": [
+    {
+      "code": "prt_fild08",
+      "label": "Arredores de Prontera (8)",
+      "contexts": [
+        "apprentice"
+      ],
+      "raster": null
+    },
+    {
+      "code": "pay_fild08",
+      "label": "Floresta de Payon (8)",
+      "contexts": [
+        "spores"
+      ],
+      "raster": "web/assets/maps/pay_fild08.webp"
+    },
+    {
+      "code": "pay_fild07",
+      "label": "Floresta de Payon (7)",
+      "contexts": [
+        "bigfoot"
+      ],
+      "raster": null
+    },
+    {
+      "code": "pay_fild09",
+      "label": "Floresta de Payon (9)",
+      "contexts": [
+        "horn"
+      ],
+      "raster": null
+    },
+    {
+      "code": "treasure01",
+      "label": "Navio Fantasma (1)",
+      "contexts": [
+        "ghost-ship"
+      ],
+      "raster": null
+    },
+    {
+      "code": "gef_fild06",
+      "label": "Petite Verde",
+      "contexts": [
+        "petites"
+      ],
+      "raster": null
+    },
+    {
+      "code": "gef_fild08",
+      "label": "Petite Voador",
+      "contexts": [
+        "petites"
+      ],
+      "raster": null
+    },
+    {
+      "code": "ma_dun01",
+      "label": "Hospital Abandonado de Porto Malaya (1)",
+      "contexts": [
+        "malaya-low",
+        "magma-malaya"
+      ],
+      "raster": null
+    },
+    {
+      "code": "ra_fild12",
+      "label": "Planície de Ida",
+      "contexts": [
+        "malaya-low"
+      ],
+      "raster": null
+    },
+    {
+      "code": "mag_dun02",
+      "label": "Caverna de Magma (2)",
+      "contexts": [
+        "magma-malaya"
+      ],
+      "raster": null
+    },
+    {
+      "code": "juperos_01",
+      "label": "Ruínas de Juperos (1)",
+      "contexts": [
+        "juperos"
+      ],
+      "raster": null
+    },
+    {
+      "code": null,
+      "label": "Glastheim",
+      "contexts": [
+        "juperos"
+      ],
+      "raster": null
+    },
+    {
+      "code": "man_fild03",
+      "label": "Arredores de Manuka (3)",
+      "contexts": [
+        "tatacho"
+      ],
+      "raster": null
+    },
+    {
+      "code": "iz_d04_i",
+      "label": "Ilusão do Mar — Túnel Abismal",
+      "contexts": [
+        "sea"
+      ],
+      "raster": null
+    },
+    {
+      "code": "tur_d03_i",
+      "label": "Ilusão da Tartaruga (1)",
+      "contexts": [
+        "turtle-bear"
+      ],
+      "raster": null
+    },
+    {
+      "code": "ein_d02_i",
+      "label": "Ilusão do Ursinho",
+      "contexts": [
+        "turtle-bear"
+      ],
+      "raster": null
+    },
+    {
+      "code": "ant_d02_i",
+      "label": "Ilusão das Gêmeas",
+      "contexts": [
+        "twins",
+        "labyrinth"
+      ],
+      "raster": null
+    },
+    {
+      "code": "prt_mz03_i",
+      "label": "Ilusão do Labirinto",
+      "contexts": [
+        "labyrinth"
+      ],
+      "raster": null
+    },
+    {
+      "code": "ein_dun03",
+      "label": "Calabouço da Mina (3)",
+      "contexts": [
+        "mine"
+      ],
+      "raster": null
+    },
+    {
+      "code": "odin_past",
+      "label": "Antigo Templo de Odin",
+      "contexts": [
+        "odin"
+      ],
+      "raster": null
+    },
+    {
+      "code": "abyss_04",
+      "label": "Caverna Subterrânea do Lago do Abismo (4)",
+      "contexts": [
+        "abyss"
+      ],
+      "raster": null
+    },
+    {
+      "code": "nif_dun01",
+      "label": "Calabouço de Niflheim — Salão dos Mortos",
+      "contexts": [
+        "niflheim"
+      ],
+      "raster": null
+    },
+    {
+      "code": "amicitia1",
+      "label": "Laboratório Abandonado de Amicitia (1)",
+      "contexts": [
+        "amicitia-1"
+      ],
+      "raster": null
+    },
+    {
+      "code": "amicitia2",
+      "label": "Laboratório Abandonado de Amicitia (2)",
+      "contexts": [
+        "amicitia-2"
+      ],
+      "raster": null
+    }
+  ],
+  "items": [
+    {
+      "id": 500015,
+      "names": [
+        "Espada de Apoio Divino"
+      ],
+      "contexts": [
+        "Nível 100: base de Apoio"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 450148,
+      "names": [
+        "(Apoio) Colete Ilusión B"
+      ],
+      "contexts": [
+        "Nível 130: Ilusión B"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 480063,
+      "names": [
+        "(Apoio) Motor Ilusión B"
+      ],
+      "contexts": [
+        "Nível 130: Ilusión B"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 470055,
+      "names": [
+        "(Apoio) Perna Ilusión B"
+      ],
+      "contexts": [
+        "Nível 130: Ilusión B"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 490074,
+      "names": [
+        "(Apoio) Soquete Ilusión A"
+      ],
+      "contexts": [
+        "Nível 130: Ilusión B"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 490075,
+      "names": [
+        "(Apoio) Soquete Ilusión B"
+      ],
+      "contexts": [
+        "Nível 130: Ilusión B"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 450219,
+      "names": [
+        "(Apoio) Colete Automatron B"
+      ],
+      "contexts": [
+        "Níveis 160–170: Automatron"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 480186,
+      "names": [
+        "(Apoio) Motor Automatron B"
+      ],
+      "contexts": [
+        "Níveis 160–170: Automatron"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 470126,
+      "names": [
+        "(Apoio) Perna Automatron B"
+      ],
+      "contexts": [
+        "Níveis 160–170: Automatron"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 490216,
+      "names": [
+        "(Apoio) Soquete Automatron A"
+      ],
+      "contexts": [
+        "Níveis 160–170: Automatron"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 490217,
+      "names": [
+        "(Apoio) Soquete Automatron B"
+      ],
+      "contexts": [
+        "Níveis 160–170: Automatron"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 500027,
+      "names": [
+        "Espada Vivatus Fides"
+      ],
+      "contexts": [
+        "Nível 240: referência do autor"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 400200,
+      "names": [
+        "Elmo da Fé Guardiã"
+      ],
+      "contexts": [
+        "Nível 240: referência do autor"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 491111,
+      "names": [
+        "Colar Consagrado: Coragem"
+      ],
+      "contexts": [
+        "Nível 240: referência do autor"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 300733,
+      "names": [
+        "Carta Galactor"
+      ],
+      "contexts": [
+        "Carta: Capa"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 300835,
+      "names": [
+        "Carta Família Tubarão"
+      ],
+      "contexts": [
+        "Carta: Capa"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 27253,
+      "names": [
+        "Carta Gatuna de Geffen"
+      ],
+      "contexts": [
+        "Carta: Calçado"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 27309,
+      "names": [
+        "Carta Sanare Mutante"
+      ],
+      "contexts": [
+        "Carta: Topo"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 300359,
+      "names": [
+        "Carta Escaragélido"
+      ],
+      "contexts": [
+        "Carta: Topo"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 300361,
+      "names": [
+        "Carta Minhogelix"
+      ],
+      "contexts": [
+        "Carta: Armadura"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 27384,
+      "names": [
+        "Carta Cavaleiro Mutante"
+      ],
+      "contexts": [
+        "Carta: Arma + escudo"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    },
+    {
+      "id": 27385,
+      "names": [
+        "Carta Khalitzburg Mutante"
+      ],
+      "contexts": [
+        "Carta: Arma + escudo"
+      ],
+      "inPreviousInventory": false,
+      "raster": null
+    }
+  ],
+  "unresolved": [
+    {
+      "name": "Arma metálica / equipamento Éden",
+      "contexts": [
+        "Antes do 100: equipamento inicial"
+      ]
+    },
+    {
+      "name": "Equipamentos do Éden",
+      "contexts": [
+        "Antes do 100: equipamento inicial"
+      ]
+    },
+    {
+      "name": "Sombrios transcendentais",
+      "contexts": [
+        "Antes do 100: equipamento inicial"
+      ]
+    },
+    {
+      "name": "Conjunto Booster Elemental",
+      "contexts": [
+        "Nível 100: base de Apoio"
+      ]
+    },
+    {
+      "name": "Boina Mágica do Éden II",
+      "contexts": [
+        "Nível 100: base de Apoio"
+      ]
+    },
+    {
+      "name": "Sancti Ilusional",
+      "contexts": [
+        "Nível 100: base de Apoio"
+      ]
+    },
+    {
+      "name": "6 peças de Apoio",
+      "contexts": [
+        "Nível 100: base de Apoio",
+        "Níveis 160–170: Automatron"
+      ]
+    },
+    {
+      "name": "Mochila + Capuz",
+      "contexts": [
+        "Nível 100: base de Apoio"
+      ]
+    },
+    {
+      "name": "Faixa de Morfeu Ilusional",
+      "contexts": [
+        "Nível 130: Ilusión B",
+        "Níveis 160–170: Automatron",
+        "Nível 210: Invernais"
+      ]
+    },
+    {
+      "name": "Escudo Automatron",
+      "contexts": [
+        "Níveis 160–170: Automatron",
+        "Nível 200: decisão Free/Premium",
+        "Nível 210: Invernais",
+        "Nível 240: referência do autor"
+      ]
+    },
+    {
+      "name": "Espada de Apoio Divino",
+      "contexts": [
+        "Níveis 160–170: Automatron"
+      ]
+    },
+    {
+      "name": "Máscara Dínamo",
+      "contexts": [
+        "Níveis 160–170: Automatron"
+      ]
+    },
+    {
+      "name": "Cachecol Dínamo",
+      "contexts": [
+        "Níveis 160–170: Automatron",
+        "Nível 240: referência do autor"
+      ]
+    },
+    {
+      "name": "Excalibur Ilusional + Sancti Ilusional",
+      "contexts": [
+        "Nível 200: decisão Free/Premium"
+      ]
+    },
+    {
+      "name": "Marionete de Thanatos / Tiara Carnavalesca",
+      "contexts": [
+        "Nível 200: decisão Free/Premium"
+      ]
+    },
+    {
+      "name": "Flamberge Invernal",
+      "contexts": [
+        "Nível 210: Invernais"
+      ]
+    },
+    {
+      "name": "Veste Invernal",
+      "contexts": [
+        "Nível 210: Invernais"
+      ]
+    },
+    {
+      "name": "Sobrepeliz Invernal",
+      "contexts": [
+        "Nível 210: Invernais"
+      ]
+    },
+    {
+      "name": "Sapato Invernal",
+      "contexts": [
+        "Nível 210: Invernais"
+      ]
+    },
+    {
+      "name": "Colar Invernal",
+      "contexts": [
+        "Nível 210: Invernais",
+        "Nível 210: Invernais"
+      ]
+    },
+    {
+      "name": "Orelhas Abissais",
+      "contexts": [
+        "Nível 240: referência do autor"
+      ]
+    },
+    {
+      "name": "Colete Automatron B",
+      "contexts": [
+        "Nível 240: referência do autor"
+      ]
+    },
+    {
+      "name": "Motor Automatron B",
+      "contexts": [
+        "Nível 240: referência do autor"
+      ]
+    },
+    {
+      "name": "Perna Automatron B",
+      "contexts": [
+        "Nível 240: referência do autor"
+      ]
+    },
+    {
+      "name": "Soquetes Automatron A/B",
+      "contexts": [
+        "Nível 240: referência do autor"
+      ]
+    },
+    {
+      "name": "Magistrais do Guardião",
+      "contexts": [
+        "Nível 240: referência do autor"
+      ]
+    },
+    {
+      "name": "2× Mula sem Cabeça",
+      "contexts": [
+        "Carta: Acessórios"
+      ]
+    },
+    {
+      "name": "Carta Doce Pesadelo",
+      "contexts": [
+        "Carta: Armadura"
+      ]
+    }
+  ],
+  "schema": 1,
+  "baseCommit": "dd88c0856447d19559994adf7bde195c7768cc4a",
+  "scope": "Inventário complementar: mapas, equipamentos e cartas estruturados em booster-guides.json. Não inclui texto livre, NPCs, monstros, encantos ou consumíveis não estruturados. Raster significa caminho existente no Git, não exibição confirmada.",
+  "validation": "Comparado com quests.json, episodes.json e árvore Git da main. Índices e bundles novos vazios; sem leitura dos rasters nem teste de interface.",
+  "summary": {
+    "mapEntries": 24,
+    "mapCodes": 23,
+    "mapFiles": 1,
+    "itemIds": 22,
+    "itemIdsOutsidePreviousInventory": 22,
+    "itemFiles": 0,
+    "labelsWithoutInlineId": 28
+  }
+}
