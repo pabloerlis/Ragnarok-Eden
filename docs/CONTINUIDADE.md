@@ -293,3 +293,8 @@ Execute [RETOMADA.md](RETOMADA.md), seção **Próxima ação**, usando os núme
 - Publicação 8b2150a876e0e87392f541ae57fa758c2f57dbbd confirmada. CI: pacote compacto e regressão desktop/mobile offline aprovados.
 - [Fila de aquisição das 24 pendências diretas](pendencias-visuais-placas-1.27.25.json) inclui 21 IDs de NPC e suas classes de sprite verificadas, além de três objetos com chave local. Auditoria adicional dos checkouts anteriores, histórico Git e biblioteca não revelou novos arquivos correspondentes.
 - Nenhuma imagem nova; cobertura direta 86/110. Não avançar campanhas de acesso nem declarar conclusão. Próxima ação: cruzar novo acervo com a fila, priorizando Seravi (#52).
+
+### 1.27.25 — pesquisa em fonte alternativa
+
+- ROLA Tools confirma as capturas rotuladas das Caixas Antigas e do Objeto Suspeito (passos 5 e 8 da Missão Regional de Alberta); URLs de evidência na fila de aquisição. A cadeia do Poço foi corroborada pelo guia de Payon e pela ficha kRO 47165 do Divine Pride, mas o raster da classe #844 não é um poço reconhecível. Não o usar como substituto.
+- RateMyRagnarok oferece um segundo índice de classes, incluindo #52 (1_m_hof) de Seravi. Nenhuma captura ou sprite novo incorporado; cobertura 86/110. A fila distingue evidência visual online de imagem instalada.

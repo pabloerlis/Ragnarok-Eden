@@ -25,7 +25,11 @@
       "npcId": 1078,
       "spriteClass": 52,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-1078.png"
+      "expectedFile": "npc-1078.png",
+      "additionalIdentityEvidence": [
+        "https://ragnaplace.com/en/ro/latam/npc/1078/cerabi",
+        "https://ratemyragnarok.com/npcs/"
+      ]
     },
     {
       "key": "npc:2973",
@@ -87,7 +91,13 @@
       "status": "missing-image",
       "npcId": null,
       "spriteClass": null,
-      "expectedFile": "object-alberta-caixas-antigas.png"
+      "expectedFile": "object-alberta-caixas-antigas.png",
+      "visualEvidence": {
+        "status": "exact-screenshot-reference",
+        "page": "https://wiki.rolatools.com/en/wiki/regional-mission-of-alberta",
+        "image": "https://wiki.rolatools.com/api/wiki-media/faf203efd6abf15f5b57ada2443d2ffc2e0224a151141b6be4362e55dbe66f61",
+        "note": "Passo 5: captura mostra rótulo Caixa Antiga, marcadores no minimapa. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:190",
@@ -170,7 +180,13 @@
       "status": "missing-image",
       "npcId": null,
       "spriteClass": null,
-      "expectedFile": "object-alberta-objeto-suspeito.png"
+      "expectedFile": "object-alberta-objeto-suspeito.png",
+      "visualEvidence": {
+        "status": "exact-screenshot-reference",
+        "page": "https://wiki.rolatools.com/en/wiki/regional-mission-of-alberta",
+        "image": "https://wiki.rolatools.com/api/wiki-media/6c5f2ee794030bf83bab9c3b2aff5bac0183266b82c25318a3d57c53ad763638",
+        "note": "Passo 8: captura mostra rótulo Objeto Suspeito, treasure01 60/156. Não é imagem instalada."
+      }
     },
     {
       "key": "object:payon-poco",
@@ -196,7 +212,13 @@
       "status": "missing-image",
       "npcId": null,
       "spriteClass": null,
-      "expectedFile": "object-payon-poco.png"
+      "expectedFile": "object-payon-poco.png",
+      "visualEvidence": {
+        "status": "reference-only-unconfirmed-raster",
+        "page": "https://wiki.rolatools.com/en/wiki/regional-mission-of-payon",
+        "npcKroCandidate": "https://www.divine-pride.net/database/npc/47165/well",
+        "note": "Cadeia de 21011 e 21012 corresponde à etapa do poço perto do Aldeão. A classe kRO #844 não apresenta um poço reconhecível; não usar como imagem nem afirmar ID LATAM."
+      }
     },
     {
       "key": "npc:7921",
@@ -555,5 +577,9 @@
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
       "expectedFile": "npc-3895.png"
     }
-  ]
+  ],
+  "additionalSpriteIndex": {
+    "url": "https://ratemyragnarok.com/npcs/",
+    "note": "Índice de classes kRO; a classe #52 (1_m_hof) está disponível na listagem. Não usar classes como IDs de NPC LATAM. Não é pacote incorporado."
+  }
 }
