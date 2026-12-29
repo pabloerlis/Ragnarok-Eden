@@ -53,6 +53,8 @@ jobs:
           python3 scripts/visual-status.py --check
           python3 scripts/test-package.py
           node scripts/test-web.js
+          node scripts/test-sync-progress.js
+          python3 scripts/test-incremental-update.py
           node scripts/test-visual-encrypted.js
           node scripts/test-application-key.js
           node scripts/test-git-visuals.js
