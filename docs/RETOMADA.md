@@ -4,23 +4,29 @@
 
 ## 1. Onde paramos
 
-- Repositório: [pabloerlis/Ragnarok-Eden](https://github.com/pabloerlis/Ragnarok-Eden), branch `main`. Catálogo **1.27.4**; o [CI da versão anterior 1.27.3](https://github.com/pabloerlis/Ragnarok-Eden/actions/runs/52410383206) passou. Android físico ainda não verificado.
+- Repositório: [pabloerlis/Ragnarok-Eden](https://github.com/pabloerlis/Ragnarok-Eden), branch `main`. Catálogo **1.27.5**; verifique o CI da main. Testes unitários e validação local passaram; Chromium local sem executável funcional, Android físico ainda não verificado.
 - Meta vigente: cada missão, de cada placa e episódio, exibe as imagens dos NPCs, monstros, objetos, itens e mapas diretamente no app. Git é a origem central; atualização pelo botão **Atualizar**, sem novo APK. Link não conta como imagem.
-- Etapa atual: **aproveitamento de mapa e missões relacionadas**, solicitado em 28/12; em paralelo a cobertura visual das placas 1–39 e 40–69 permanece na fila; as demais placas e episódios continuam na fila. Consulte o status gerado para números, não copie totais antigos do histórico.
+- Etapa atual: **retomar cobertura visual das placas 1–39 e 40–69**. Aproveitamento de mapa foi implementado na 1.27.5; a base de drops é parcial (32/43 itens, 87 associações), ampliar quando novas fontes forem verificadas. Consulte o status gerado para números, não copie totais antigos do histórico.
 - A primeira placa já tem todos os monstros, itens e mapas de caça; restam 10 NPCs individuais, incluindo Churrasqueiro, Seravi e Bunny (Comodo). A referência regional sem identidade foi resolvida. A segunda tem 15 monstros, 13 itens, 29 mapas, 8 NPCs com ID e 6 referências regionais sem ID pendentes. Alguns IDs ocorrem em ambas: [fila de 17 IDs distintos](pendencias-npc-placas-1-2.json). As classes de sprite já pesquisadas não têm doador no Git: não repita a mesma pesquisa sem nova evidência.
 - 60 IDs (36 itens, 24 monstros) do inventário pessoal coincidem com pendências atuais. São apenas candidatos. O envelope está vazio. Para preparar lote protegido compatível, falta a chave **pública** RSA do app: Ajustes → Chave de criptografia → Gerenciar chave → Copiar chave pública. Não solicite chave privada e não reutilize o TXT simétrico legado. Se ainda faltar a chave, avance nas outras tarefas; não pare para pedir a mesma informação a cada chat.
 
 ## 2. Próxima ação — executar
 
 1. Obtenha a main atual e leia AGENTS.md, este arquivo e STATUS_VISUAL.md.
-2. **Prioridade nova: aproveitamento de mapa.** Ao expandir uma missão, sugerir outras missões relacionadas em todos os grupos/placas (não somente caçadas extras). Exemplo solicitado: Yeti + Coração Glacial + Titã de Gelo. Conferir nomes, objetivos e códigos reais em quests.json antes de implementar; não associar mapas apenas pelo nome. Reutilizar o motor de filtros/rotas e a interface de caçadas relacionadas já existente. Ranqueie por coincidência de objetivo (abate/coleta associada a drop confirmado), depois por mapa exato compartilhado; informe o motivo de cada relação. Não inventar relação de drop, não contar objetivos genéricos como abate específico. Mostrar elegibilidade, estado atual e ação opcional para adicionar à rota, sem seleção automática. Preservar filtros, progresso e fluxo de atualização web. Testar exemplo do gelo, missões em placas diferentes, casos de mapa semelhante mas código distinto, nível e missão já entregue.
-3. Depois, retomar cobertura visual da placa 1–39 e 40–69 com os comandos:
+2. Retomar cobertura visual da placa 1–39 e 40–69 com os comandos:
    ```bash
    python3 scripts/visual-pipeline.py plan --board '1–39' --next 30
    python3 scripts/visual-pipeline.py plan --board '40–69' --next 30
    ```
    A fila JSON em `.visual-cache/queue.json` contém todas as missões. A resolução de Comodo introduziu `regionalNpcCoords` e `regionalNote` nas missões: use essas propriedades para os demais grupos regionais, confirmando história e NPCs por duas fontes (wiki LATAM + mapa LATAM); não inventar solicitante da diária. Prossiga pelos NPCs faltantes e por itens/mapas (incluindo mapas das histórias regionais). Não repita a mesma busca de sprite sem novo acervo.
-4. Quando receber a chave pública compatível, verificar o lote pessoal existente, cruzar os 60 IDs com a fila atual e preparar somente o envelope protegido pelo pipeline. Não publicar conteúdo pessoal em claro. Não declare cobertura do envelope sem confirmação da chave e instalação.
+3. Quando receber a chave pública compatível, verificar o lote pessoal existente, cruzar os 60 IDs com a fila atual e preparar somente o envelope protegido pelo pipeline. Não publicar conteúdo pessoal em claro. Não declare cobertura do envelope sem confirmação da chave e instalação.
+
+## Aproveitamento de mapa (implementado)
+
+- `web/filter-engine.js`: `relationIndex(db)` e `relatedMissions(q,index,maps)` usam índices por mapa, alvo e item, sem comparar todos os cartões repetidamente. O filtro antigo de caçadas extras continua independente.
+- `web/quests.json`: `dropRelations` associa o nome exato do item/ID a nomes exatos de alvos e URL LATAM. Só cadastrar associação confirmada; nomes duplicados em resultados exigem evidência de ficha individual (`extraEvidence`). Não inferir por alias, quantidade de abates ou variantes. Não precisa incluir chance de drop. Mapas de entrega não são mapas de caça.
+- 1.27.5: 255/343 missões têm alguma sugestão; 221 por mapa, 91 com drop confirmado (categorias sobrepostas). Caverna de Gelo (2) adicionada como alternativa à missão Cristais são Duros? com presença de Gazeti e Titã comprovada pela base LATAM; conferir contador no jogo. O painel exibe prévia de dois alvos e expande o restante; botão só inclui missão nova elegível, sem marcar objetivos.
+- Testes: `node scripts/test-filter-engine.js`, `node scripts/test-web.js`, `QUALITY_RELATED_ONLY=1 node scripts/test-quality.js` (Chromium instalado) e CI completo. Para expandir a base, consultar páginas `https://latamro.com/item/ID/`, guardar somente nomes exatos presentes no catálogo que não sejam ambíguos; confirmar duplicados na ficha do monstro. Regenerar manifesto e status.
 
 ## 3. Procedimento repetível por lote
 
@@ -45,7 +51,8 @@
 
 ## 4. Ordem das próximas etapas
 
-- [ ] Implementar sugestões de missões relacionadas por objetivos e mapa, aproveitando o deslocamento.
+- [x] Implementar sugestões de missões relacionadas por objetivos e mapa, aproveitando o deslocamento (1.27.5).
+- [ ] Ampliar gradualmente as relações de drop dos 11 itens ainda sem relação confirmada e revisar associações ambíguas; não inventar variantes nem porcentagens.
 - [ ] Completar placa 1–39 (10 NPCs com ID, incluindo Comodo).
 - [ ] Completar placa 40–69.
 - [ ] Completar 70–99, 100–110, 120–140, 130+, Entrega e Especiais, uma de cada vez.

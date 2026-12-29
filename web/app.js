@@ -446,13 +446,17 @@ function repeatInfo(q){
   if(!r)return '';
   return '<div class="repeat-info"><strong>Caçada repetível · diária'+(q.boss?' · MVP':'')+'</strong><p>'+(r.resetHour!=null?'Reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (horário do servidor). ':'')+(r.resetItem?'Reinício antecipado com '+r.resetCount+' Águas Minerais no agente.':'Confira a liberação de um novo ciclo no jogo.')+'</p><small>Solicitante: '+esc(q.npc)+'</small><div class="map-line">'+mapButton(q.npcCoord)+'</div>'+(q.deliveryCoord?'<small>Entrega:</small><div class="map-line">'+mapButton(q.deliveryCoord)+'</div>':'')+'</div>';
 }
-function relatedHuntPanel(q,hunts){
-  if(!hunts.length)return '';
-  return '<details class="related-hunts" data-hunt-panel="'+esc(q.id)+'" '+(openHuntPanels.has(q.id)?'open':'')+'><summary>Caçadas extras no mesmo mapa <small>'+hunts.length+'</small></summary><div class="related-hunt-body">'+hunts.map(h=>{
-    const locked=h.level>profile().level, st=status(h);
-    const map=h.maps.find(m=>q.maps.includes(m));
-    return '<div class="related-hunt"><div><strong>'+esc(h.name)+'</strong><small>Nv. '+h.level+' · '+number(h.xpBase)+' XP base · '+esc(map)+'</small>'+compactObjectiveSummary(h.objectives)+(h.kind==='sjm'?'<small>Diária · reinício com 3 Águas Minerais</small>':'<small>Diária</small>')+'</div><div class="map-line">'+(map?gitVisualThumbnail('map',map,db.mapLabels?.[map]||map):'')+mapButton(h.npcCoord)+'</div>'+npcReferenceLink(h.npcCoord)+(locked?'<div class="level-warning"><strong>Indisponível para seu nível</strong><small>Requer nível '+h.level+'</small></div>':'')+'<button class="secondary" data-action="related-accept" data-id="'+esc(h.id)+'" '+(locked||st!=='available'?'disabled':'')+'>'+(st==='available'?'Adicionar caçada à rota':esc(statusLabels[st]))+'</button></div>';
-  }).join('')+'<p class="muted">Confirme cada contador no jogo; compartilhar o mapa não garante que todos os abates contem para ambas.</p></div></details>';
+function relatedHuntPanel(q,relations){
+  if(!relations.length)return '';
+  const level=profile().level;
+  const rows=relations.slice().sort((a,b)=>(status(a.quest)==='delivered')-(status(b.quest)==='delivered')|| (a.quest.level>level)-(b.quest.level>level)||b.score-a.score);
+  const preview=rows.slice(0,2).map(r=>r.quest.objectives.map(o=>o.target).slice(0,2).join(' + ')).join(' · ');
+  return '<details class="related-hunts" data-hunt-panel="'+esc(q.id)+'" '+(openHuntPanels.has(q.id)?'open':'')+'><summary>Missões relacionadas <small>'+rows.length+'</small><span class="related-preview">'+esc(preview)+'</span></summary><div class="related-hunt-body">'+rows.map(r=>{
+    const h=r.quest,locked=h.level>level,st=status(h);
+    const reasons=[...r.drops.map(d=>'Drop confirmado: '+d.mob+' → '+d.item),...r.mobs.map(m=>'Mesmo alvo: '+m),...r.items.map(i=>'Mesmo item: '+i),...r.maps.map(m=>'Mesmo mapa: '+(db.mapLabels?.[m]||m)+' ('+m+')')];
+    const separate=!r.maps.length?(h.kind==='delivery'?' · Entrega separada no Éden':' · Confira local e contador da missão'):'';
+    return '<div class="related-hunt" data-related-quest="'+esc(h.id)+'"><div><strong>'+esc(h.name)+'</strong><small>'+esc(h.board)+' · Nv. '+h.level+' · '+number(h.xpBase)+' XP base</small><small class="related-reason">'+esc(reasons.join(' · ')+separate)+'</small>'+compactObjectiveSummary(h.objectives)+(h.kind==='sjm'?'<small>Diária · reinício com 3 Águas Minerais</small>':h.repeat?'<small>Diária</small>':'')+'</div><div class="map-line">'+r.maps.map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)).join('')+(h.npcCoord?mapButton(h.npcCoord):'')+'</div>'+npcReferenceLink(h.npcCoord)+(locked?'<div class="level-warning"><strong>Indisponível para seu nível</strong><small>Requer nível '+h.level+'</small></div>':'')+'<button class="secondary" data-action="related-accept" data-id="'+esc(h.id)+'" '+(locked||st!=='available'?'disabled':'')+'>'+(st==='available'?'Adicionar à rota':esc(statusLabels[st]))+'</button></div>';
+  }).join('')+'<p class="muted">Confira os contadores no jogo. Itens de entrega exigem quantidades próprias; não conte o mesmo item duas vezes.</p></div></details>';
 }
 function monsterThumbnail(o) {
   if(o.action!=='caçar'){
@@ -509,6 +513,7 @@ function card(q,forceOpen=false,rewardKind='base') {
   const matchingHuntMaps=compatibleMaps.filter(m=>!activeContext?.f.nearMap||activeContext.distances.has(m));
   const relatedHunts=F.relatedHunts(q,activeContext?.hunts||F.huntIndex(db),matchingHuntMaps);
   const eligibleHunts=relatedHunts.filter(h=>h.level<=profile().level).length;
+  const relations=F.relatedMissions(q,F.relationIndex(db),matchingHuntMaps);
   const mapPreview=chosenMap?(db.mapLabels?.[chosenMap]||chosenMap)+(q.maps.length>1?' +'+(q.maps.length-1):''):'Mapa a confirmar';
   const nearDistance=activeContext?.f.nearMap?F.distance(q,activeContext):null;
   const targetPreview=q.objectives.slice(0,2).map(o=>(o.count!=null?number(o.count)+' × ':'')+o.target).join(' · ')+(q.objectives.length>2?' · +'+(q.objectives.length-2):'');
@@ -516,7 +521,7 @@ function card(q,forceOpen=false,rewardKind='base') {
   const start='<article class="quest compact-quest '+(s==='delivered'?'done ':'')+(expandedRow?'expanded':'')+'" data-quest="'+id+'" aria-labelledby="title-'+id+'">'+selection+
     '<button type="button" class="quest-toggle" id="quest-toggle-'+id+'" data-action="mission-toggle" data-id="'+id+'" aria-expanded="'+expandedRow+'" aria-controls="quest-body-'+id+'">'+
       '<span class="mini-plaque mission-plaque"><small>NV.</small><strong>'+q.level+'</strong></span>'+
-      '<span class="quest-preview"><strong id="title-'+id+'">'+(favorite(q)?'<span class="favorite-mark" aria-label="Favorita">★ </span>':'')+esc(q.name)+'</strong><span class="quest-preview-target">'+esc(targetPreview)+'</span><span class="quest-preview-map">'+esc(mapPreview)+(Number.isFinite(nearDistance)?' · '+(nearDistance===0?'Mesmo mapa':nearDistance+' conexão(ões)'):'')+'</span>'+(relatedHunts.length?'<span class="hunt-indicator">＋ '+relatedHunts.length+' '+(relatedHunts.length===1?'caçada extra':'caçadas extras')+(eligibleHunts<relatedHunts.length?' · '+eligibleHunts+' no nível':'')+'</span>':q.repeat?'<span class="hunt-indicator">Diária'+(q.kind==='sjm'?' · Água Mineral':'')+'</span>':'')+'</span>'+
+      '<span class="quest-preview"><strong id="title-'+id+'">'+(favorite(q)?'<span class="favorite-mark" aria-label="Favorita">★ </span>':'')+esc(q.name)+'</strong><span class="quest-preview-target">'+esc(targetPreview)+'</span><span class="quest-preview-map">'+esc(mapPreview)+(Number.isFinite(nearDistance)?' · '+(nearDistance===0?'Mesmo mapa':nearDistance+' conexão(ões)'):'')+'</span>'+(relatedHunts.length?'<span class="hunt-indicator">＋ '+relatedHunts.length+' '+(relatedHunts.length===1?'caçada extra':'caçadas extras')+(eligibleHunts<relatedHunts.length?' · '+eligibleHunts+' no nível':'')+'</span>':relations.length?'<span class="hunt-indicator">＋ '+relations.length+' miss'+(relations.length===1?'ão relacionada':'ões relacionadas')+'</span>':q.repeat?'<span class="hunt-indicator">Diária'+(q.kind==='sjm'?' · Água Mineral':'')+'</span>':'')+'</span>'+
       '<span class="quest-preview-meta">'+statusChip(q,s)+'<span class="quest-preview-xp">'+(rewardKind==='job'?number(q.xpJob)+' XP classe':number(q.xpBase)+' XP base')+'</span>'+(e.selected?'<span class="quest-preview-progress">'+(e.delivered?'Entregue':complete+'/'+q.objectives.length+' objetivos')+'</span><span class="quest-mini-progress" aria-hidden="true"><i style="width:'+(100*(e.delivered?1:complete/Math.max(1,q.objectives.length)))+'%"></i></span>':'')+'</span>'+
       '<span class="disclosure-chevron" aria-hidden="true"></span>'+
       (locked?'<span class="level-warning"><strong>Indisponível para seu nível</strong><small>Seu nível: '+profile().level+' · Requer nível '+q.level+'</small></span>':'')+'</button>';
@@ -540,7 +545,7 @@ function card(q,forceOpen=false,rewardKind='base') {
     '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+nums+imageCredit+monsterReferenceLinks(q)+'</div>'+
     '<div class="map-section"><div class="map-section-heading"><span>'+(q.kind==='delivery'?'Local da entrega':'Mapa'+(q.maps.length>1?'s':''))+'</span><span class="evidence '+(mapSourced?'sourced':'suggested')+'">'+esc(mapBadge)+'</span></div><div class="map-line">'+(q.maps.length?q.maps.map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)).join(''):'<span class="muted">Mapa a confirmar</span>')+'</div></div>'+
     (q.regionalNpcCoords?.length?'<div class="map-section"><div class="map-section-heading"><span>NPCs da história regional</span></div><p class="muted">'+esc(q.regionalNote||'')+'</p>'+q.regionalNpcCoords.map(coord=>'<div class="map-line">'+mapButton(coord.replace('/',' '))+'</div>'+npcReferenceLink(coord)).join('')+'</div>':'')+
-    repeatInfo(q)+relatedHuntPanel(q,relatedHunts)+
+    repeatInfo(q)+relatedHuntPanel(q,relations)+
     '<div class="access-row"><span class="access-tag '+esc(access.type)+'">'+(access.type==='quest'?'⚿':access.type==='npc'?'⌖':access.type==='item'?'◈':'?')+' '+esc(accessible)+(access.title?' · '+esc(access.title):'')+'</span></div>'+
     (review?'<p class="review-note">'+esc(review)+'</p>':'')+
     '<dl class="rewards"><div><dt>XP base</dt><dd>'+number(q.xpBase)+'</dd></div><div><dt>XP classe</dt><dd>'+number(q.xpJob)+'</dd></div>'+(q.coins?'<div class="coin"><dt>Moedas do Éden</dt><dd>'+number(q.coins)+'</dd></div>':'')+'</dl>'+
@@ -1423,7 +1428,7 @@ document.addEventListener('click',ev=>{
     case 'guide-next':case 'guide-prev':moveGuide(a==='guide-next'?1:-1);break;
     case 'guide-ready':routeMode='checklist';planFilter='ready';render();break;
     case 'guide-finish-group':finishGuideGroup(Number(b.dataset.index));break;
-    case 'related-accept':if(q?.repeat&&q.level<=profile().level&&status(q)==='available')advance(q);break;
+    case 'related-accept':if(q&&q.level<=profile().level&&status(q)==='available')advance(q);break;
     case 'optimizer-add':if(q&&status(q)==='available')advance(q);break;
     case 'access-toggle':toggleMap(b.dataset.value);break;
     case 'show-more':visibleLimit+=48;renderResults(false);break;

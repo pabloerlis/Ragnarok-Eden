@@ -157,6 +157,15 @@ for name,ref in item_refs.items():
         check_png(asset_file(img["path"]))
         item_paths.add(img["path"])
 require(item_paths==asset_paths("items"), "PNG de item sem registro")
+drop_relations=data.get("dropRelations",{})
+require(isinstance(drop_relations,dict),"Relações de drop inválidas")
+for name,row in drop_relations.items():
+    require(isinstance(row,dict) and name in item_refs and row.get("itemId")==item_refs[name]["id"],f"Item de drop sem ID válido: {name}")
+    require(row.get("source")==f"https://latamro.com/item/{row['itemId']}/",f"Fonte de drop inválida: {name}")
+    targets=row.get("monsters")
+    require(isinstance(targets,list) and targets and all(isinstance(t,str) and t in named_targets for t in targets) and len(set(targets))==len(targets),f"Alvos de drop inválidos: {name}")
+    evidence=row.get("extraEvidence",{})
+    require(isinstance(evidence,dict) and all(t in targets and isinstance(u,str) and re.fullmatch(r"https://latamro\.com/monstro/[1-9]\d*/",u) for t,u in evidence.items()),f"Evidência extra inválida: {name}")
 print(f"Itens do Éden: {len(item_refs)} identificados, {len(item_paths)} PNGs locais.")
 registered_reference_images = set()
 

@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.27.4** · **343** missões.
+- Catálogo: **1.27.5** · **343** missões.
 - Placas: **7/7**; pontos NPC/objeto cadastrados: **105/209**.
 - Monstros nomeados em missões: **178/345**; itens: **5/43**; mapas: **11/195**.
 - Arquivos raster locais/agrupados: **274**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **225/300** arquivos · **3,444,291** bytes / 32 MiB.
+- Manifesto: **225/300** arquivos · **3,455,590** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Cobertura por placa/grupo

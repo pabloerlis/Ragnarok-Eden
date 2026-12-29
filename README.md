@@ -94,6 +94,10 @@ O script `scripts/build-personal-offline.py` oferece uma cópia HTML **privada e
 
 Selecione várias opções em cada categoria (OU) e combine categorias diferentes (E). Ao combinar monstro e elemento, ambos devem pertencer ao mesmo objetivo. Proximidade usa apenas conexões dirigidas cadastradas (0 = mesmo mapa); não estima distância física. Filtros ativos aparecem como chips removíveis e a aceitação filtrada inclui todos os resultados elegíveis, mesmo os não expandidos.
 
+## Aproveitamento de mapa (v1.27.5)
+
+Ao abrir uma missão, **Missões relacionadas** sugere objetivos de outras placas e caçadas no mesmo mapa exato, abates compartilhados e itens relacionados por drop confirmado. Os dois primeiros alvos aparecem na prévia; expanda para ver os motivos, nível, mapa e adicionar individualmente à rota. Entregas de itens permanecem separadas da caça e não consomem o mesmo item duas vezes. A base de drops é parcial e verificável em `quests.json/dropRelations`; confirme os contadores no jogo. O filtro de caçadas extras anterior permanece disponível.
+
 ## Caçadas complementares (v1.8.0)
 - 22 caçadas da Sociedade de Monstros (80 monstros elegíveis por mapa, reinício diário ou por 3 Águas Minerais).
 - 17 caçadas diárias documentadas nas Ilusões do Ursinho, Mar, Gêmeas, Luanda e Labirinto.
