@@ -273,3 +273,10 @@ Execute [RETOMADA.md](RETOMADA.md), seção **Próxima ação**, usando os núme
 - Lartal (morocc 228/104), Caçador Harim (6746, ra_fild08 274/352), Jardineira Minne (7922, veins 183/91) e Vigia de Veins (7923, veins 157/29) identificados; os três últimos ainda sem imagem. Amigo do Mago agora ID 2714, ice_dun01 149/168.
 - Direto: 85/110 NPC/objetos; 311/311 monstros, 43/43 itens, 181/181 mapas, 7/7 placas. Geral 244/315 NPC/objetos cadastrados. Mantida atualização por Git, sem alteração do APK.
 - Android físico a cargo do proprietário. Testes automatizados e manifesto permanecem parte da entrega.
+
+## 29/12/2026 — 1.27.24, Teodoro e conclusão das identidades nomeadas das placas
+
+- Miniatura de Teodoro 3891 usa o PNG de Sikaiz 3592 já empacotado (mesmo sprite #868 e coordenadas na ficha LATAM). Recibo: [visual-reuso-sprites-1.27.24.json](visual-reuso-sprites-1.27.24.json).
+- Leno 3894, Caetano 7921, Lulu 4898 e Nahadan 2577 identificados por nome/código e coordenada. Vestígios 3895 substitui o ID antigo 3894. Biólogo 2973 e Fantasma do Drake 190 tiveram identidade reconfirmada. Nahadan aparece nas três missões Lago do Abismo, não no lugar do Pescador Raimundo.
+- Direto 86/110 NPC/objeto (21 IDs pendentes, 3 objetos sem ID), 311/311 monstros, 43/43 itens, 181/181 mapas, 7/7 placas. Geral 245/320 NPC/objeto. 1128 rasters, nenhum raster novo.
+- Sem APK novo. Android físico a cargo do proprietário. Próximo passo: 21 imagens diretas sem arquivo correspondente e três objetos dinâmicos; não avançar para acessos antes de esgotar as pendências diretas.

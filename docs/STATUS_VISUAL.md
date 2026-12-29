@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.27.23** · **343** missões.
-- Placas: **7/7**; pontos NPC/objeto cadastrados: **244/315**.
+- Catálogo: **1.27.24** · **343** missões.
+- Placas: **7/7**; pontos NPC/objeto cadastrados: **245/320**.
 - Monstros nomeados em missões e acessos: **364/365**; itens: **77/77**; mapas: **245/245**.
 - Arquivos raster locais/agrupados: **1128**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **9,595,222** bytes / 32 MiB.
+- Manifesto: **256/300** arquivos · **9,597,189** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -17,9 +17,9 @@ Entidades diretas das missões, sem pré-requisitos de mapa: placas, NPCs/objeto
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 1–39 | 12 | 1/1 | 10/11 | 14/14 | 3/3 | 11/11 | 0 |
 | 40–69 | 34 | 1/1 | 46/52 | 53/53 | 15/15 | 30/30 | 3 |
-| 70–99 | 47 | 1/1 | 19/24 | 62/62 | 2/2 | 41/41 | 3 |
+| 70–99 | 47 | 1/1 | 20/24 | 62/62 | 2/2 | 41/41 | 0 |
 | 100–110 | 40 | 1/1 | 5/14 | 42/42 | 7/7 | 24/24 | 0 |
-| 120–140 | 44 | 1/1 | 6/10 | 53/53 | — | 25/25 | 2 |
+| 120–140 | 44 | 1/1 | 6/10 | 53/53 | — | 25/25 | 0 |
 | 130+ | 33 | 1/1 | — | 14/14 | — | 35/35 | 0 |
 | Entrega | 20 | — | 1/1 | — | 20/20 | 1/1 | 0 |
 | Especiais | 74 | 1/1 | 1/1 | 74/74 | — | 72/72 | 0 |
@@ -32,9 +32,9 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 1–39 | 12 | 1/1 | 10/11 | 14/14 | 3/3 | 11/11 | 0 |
 | 40–69 | 34 | 1/1 | 46/53 | 53/53 | 15/15 | 31/31 | 3 |
-| 70–99 | 47 | 1/1 | 21/47 | 67/67 | 20/20 | 54/54 | 13 |
+| 70–99 | 47 | 1/1 | 22/47 | 67/67 | 20/20 | 54/54 | 10 |
 | 100–110 | 40 | 1/1 | 12/30 | 42/43 | 10/10 | 37/37 | 24 |
-| 120–140 | 44 | 1/1 | 13/26 | 53/54 | 3/3 | 44/44 | 34 |
+| 120–140 | 44 | 1/1 | 13/26 | 53/54 | 3/3 | 44/44 | 32 |
 | 130+ | 33 | 1/1 | 110/149 | 31/32 | 17/17 | 78/78 | 113 |
 | Entrega | 20 | — | 1/1 | — | 20/20 | 1/1 | 0 |
 | Especiais | 74 | 1/1 | 8/18 | 74/75 | 3/3 | 89/89 | 31 |
@@ -43,7 +43,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 
 ## Fila de IDs estruturados
 
-- **86** IDs distintos sem imagem: NPC/objeto: 86, Monstros: 0, Itens: 0.
+- **90** IDs distintos sem imagem: NPC/objeto: 90, Monstros: 0, Itens: 0.
 - **0** mapas diretos sem imagem (códigos exatos); aparecem em mapPending e no recorte directPending. Referências sem ID estão na tabela por grupo.
 - Itens Éden sem identidade: 0; ocorrências sem identidade nos episódios: 772.
 

@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.24",
+  "aliases": [
+    {
+      "id": 3891,
+      "donor": 3592,
+      "map": "lighthalzen",
+      "x": 200,
+      "y": 314,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/3592",
+      "verifiedAt": "https://ragnaplace.com/en/ro/latam/npc/3891/theodore",
+      "verifiedSpriteId": 868,
+      "verification": "Mesmo sprite LATAM: Theodore (Teodoro) 3891 lhzdq09 em lighthalzen 200/314 e Sikaiz 3592 em lhz_in01 132/259; classe JT_4_M_LGTGUARD #868 confirmada na ficha bRO 2364.",
+      "name": "Teodoro",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/3891/teodoro",
+      "path": "assets/npcs/3592.png",
+      "sha256": "dde105e4954404a6f367879a2c9b81087fc676eeef629bf1b6e9fb32da13bba1"
+    }
+  ]
+}

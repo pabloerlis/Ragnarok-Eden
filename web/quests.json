@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.23",
+  "version": "1.27.24",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -8552,15 +8552,16 @@
       "xpBase": 500000,
       "xpJob": 500000,
       "coins": 2,
-      "npc": "Missão Regional de Hugel",
-      "npcCoord": null,
+      "npc": "Nahadan",
+      "npcCoord": "hugel 69 121",
       "id": "120-140-120-dragoes-do-lago",
       "kind": "plate",
       "sources": [
         "eden",
         "mid_map_abyss_01",
         "mid_abyss_access",
-        "mid_quest_21642"
+        "mid_quest_21642",
+        "regionalHugelStory"
       ],
       "maps": [
         "abyss_01"
@@ -8602,8 +8603,8 @@
       "xpBase": 500000,
       "xpJob": 500000,
       "coins": 2,
-      "npc": "Missão Regional de Hugel",
-      "npcCoord": null,
+      "npc": "Nahadan",
+      "npcCoord": "hugel 69 121",
       "id": "120-140-120-dragoes-do-subsolo",
       "kind": "plate",
       "sources": [
@@ -8611,7 +8612,8 @@
         "mid_map_abyss_03",
         "mid_map_abyss_02",
         "mid_abyss_access",
-        "mid_quest_21645"
+        "mid_quest_21645",
+        "regionalHugelStory"
       ],
       "maps": [
         "abyss_03",
@@ -8645,15 +8647,16 @@
       "xpBase": 500000,
       "xpJob": 500000,
       "coins": 1,
-      "npc": "Missão Regional de Hugel",
-      "npcCoord": null,
+      "npc": "Nahadan",
+      "npcCoord": "hugel 69 121",
       "id": "120-140-120-dragao-do-tesouro",
       "kind": "plate",
       "sources": [
         "eden",
         "mid_map_abyss_03",
         "mid_abyss_access",
-        "mid_quest_21648"
+        "mid_quest_21648",
+        "regionalHugelStory"
       ],
       "maps": [
         "abyss_03"
@@ -21704,7 +21707,8 @@
     "izlu2dun 105/68": {
       "id": 2973,
       "name": "Biólogo",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/2973"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2973",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5666/cara-bem-vestido"
     },
     "izlu2dun 108/68": {
       "id": 2974,
@@ -21869,7 +21873,8 @@
     "alberta_in 70/185": {
       "id": 190,
       "name": "Fantasma do Drake",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/190/fantasma-do-drake"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/190/fantasma-do-drake",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/190/drakes-ghost"
     },
     "hugel 100/149": {
       "id": 2575,
@@ -22703,10 +22708,10 @@
       "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6904/novica-thelma"
     },
     "lighthalzen 328/202": {
-      "id": 3894,
+      "id": 3895,
       "name": "Vestígios",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/3894/vestigios",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/3894/vestigios"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3895/vestigios",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/3895/traces-of-a-bonfire"
     },
     "geffen 129/46": {
       "id": 1980,
@@ -22749,6 +22754,43 @@
       "name": "Vigia de Veins",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/7923/vigia-de-veins",
       "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7570/yis"
+    },
+    "lighthalzen 200/314": {
+      "id": 3891,
+      "name": "Teodoro",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3891/teodoro",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/3891/theodore",
+      "image": {
+        "path": "assets/npcs/3592.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-868_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/3592",
+        "sharedSpriteFromNpc": 3592
+      }
+    },
+    "lighthalzen 208/314": {
+      "id": 3894,
+      "name": "Leno",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3894/leno",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/3894/leno"
+    },
+    "veins 182/130": {
+      "id": 7921,
+      "name": "Caetano",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7921/caetano",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/7921/craven"
+    },
+    "mora 101/53": {
+      "id": 4898,
+      "name": "Lulu",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4898/lulu",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/4898/lulu"
+    },
+    "hugel 69/121": {
+      "id": 2577,
+      "name": "Nahadan",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2577/nahadan",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/2577/nahadan"
     }
   },
   "boardReferences": {
