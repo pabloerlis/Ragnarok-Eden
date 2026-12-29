@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "catalogVersion": "1.27.4",
+  "catalogVersion": "1.27.6",
   "pending": [
     {
       "id": 5648,
@@ -143,13 +143,39 @@
       "source": "https://ragnaplace.com/pt/ro/latam/npc/1079/bunny",
       "identitySource": "https://ragnaplace.com/pt/ro/latam/map/comodo/comodo",
       "status": "historia_regional_confirmada_sem_png_local"
+    },
+    {
+      "id": 2956,
+      "name": "Membro Ernesto",
+      "coord": "iz_dun01 121/158",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/2956/membro-ernesto",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/2956/membro-ernesto",
+      "status": "historia_regional_confirmada_sprite_sem_doador_local",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2956/membro-ernesto"
+    },
+    {
+      "id": 2960,
+      "name": "Líder Maximus",
+      "coord": "iz_dun02 229/231",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/2960/lider-maximus",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/iz_dun02/tunel-submarino-2",
+      "status": "historia_regional_confirmada_sprite_sem_doador_local",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2960/lider-maximus"
+    },
+    {
+      "id": 2958,
+      "name": "Membro Kysekili",
+      "coord": "iz_dun02 228/229",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/2958/membro-kysekili",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/iz_dun02/tunel-submarino-2",
+      "status": "historia_regional_confirmada_sprite_sem_doador_local",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2958/membro-kysekili"
     }
   ],
   "regionalLabelsWithoutId": [
     "Alberta",
     "Hugel",
     "Prontera",
-    "Izlude",
     "Morroc",
     "Payon"
   ],

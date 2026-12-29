@@ -30,6 +30,11 @@ for mission in plan["missionsByBoard"]["1–39"]:
         npcs={e["key"] for e in mission["entities"] if e["kind"]=="npc"}
         assert npcs=={"npc:1077","npc:1078","npc:1079"}, mission["id"]
 
+for mission in plan["missionsByBoard"]["40–69"]:
+    if mission["id"] in {"40-69-50-cuidando-do-grupo","40-69-50-ingredientes-culinarios","40-69-50-sereia-encantadora","40-69-50-deus-dos-oceanos"}:
+        npcs={e["key"] for e in mission["entities"] if e["kind"]=="npc"}
+        assert npcs=={"npc:2956","npc:2960","npc:2958"}, mission["id"]
+
 if len(plan["pending"]) < 2:
     raise AssertionError("Need two pending entities for offline fixture.")
 target = plan["pending"][0]

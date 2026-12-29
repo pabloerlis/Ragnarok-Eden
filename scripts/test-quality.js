@@ -239,6 +239,7 @@ async function testFutureSearch(browser) {
       assert.ok(await target.locator('.level-warning').isVisible());
       assert.equal(await page.locator('[data-action="accept-board-filtered"]').isDisabled(),true);
       await target.locator('.quest-toggle').tap();
+      assert.equal(await target.locator('[data-action="copy"][data-value="/navi ve_fild03"]').count(),1);
       assert.ok(await target.locator('[data-action="copy"][data-value="/navi ve_fild03"]').isVisible());
       assert.match(await target.locator('.obj-list').textContent(),/30 × Magmaring/);
       assert.equal(await target.locator('[data-action="advance"]').textContent(),'Planejar para depois');
