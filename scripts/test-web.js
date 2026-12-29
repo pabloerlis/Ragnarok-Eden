@@ -195,7 +195,7 @@ setImmediate(()=>{
   vm.runInContext(fs.readFileSync('web/monster-sprites.js','utf8'),context);
   run("window.EdenVisuals={get:()=>'',stats:()=>({total:0,bundled:0,availableCounts:{item:0}})}");
   const coverage=run("visualSettings()");
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>105/209','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/195'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>105/212','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/195'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===25074?'git-visuals/item-25074.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>6\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");

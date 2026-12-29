@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "version": "1.27.5",
+  "version": "1.27.6",
   "server": "LATAM / Nidhogg",
-  "updated": "2026-12-28",
+  "updated": "2026-12-29",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
   "monsterReferences": {
     "Megalodon": {
@@ -1239,7 +1239,10 @@
     "dailyMaze": "https://ro.gnjoyamericas.com/pt/news/notice/228",
     "regionalComodoStory": "https://ragnaplace.com/pt/wiki/browiki/Miss%C3%A3o%20Regional%20de%20Comodo",
     "regionalComodoMap": "https://ragnaplace.com/pt/ro/latam/map/comodo/comodo",
-    "iceSpawns2": "https://latamro.com/mapa/ice_dun02/"
+    "iceSpawns2": "https://latamro.com/mapa/ice_dun02/",
+    "regionalIzludeStory": "https://ragnaplace.com/pt/wiki/browiki/Miss%C3%A3o_Regional_de_Izlude",
+    "regionalIzludeMap1": "https://ragnaplace.com/pt/ro/latam/npc/2956/membro-ernesto",
+    "regionalIzludeMap2": "https://ragnaplace.com/pt/ro/latam/map/iz_dun02/tunel-submarino-2"
   },
   "quests": [
     {
@@ -2533,7 +2536,10 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "earlyMap_iz_dun03"
+        "earlyMap_iz_dun03",
+        "regionalIzludeStory",
+        "regionalIzludeMap1",
+        "regionalIzludeMap2"
       ],
       "maps": [
         "iz_dun03"
@@ -2542,7 +2548,13 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "iz_dun01 121/158",
+        "iz_dun02 229/231",
+        "iz_dun02 228/229"
+      ],
+      "regionalNote": "NPCs da história regional de Izlude. Maximus libera as diárias, que também estão nas placas do Éden; Kysekili e Ernesto participam da história."
     },
     {
       "board": "40–69",
@@ -2573,7 +2585,10 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "earlyMap_iz_dun02"
+        "earlyMap_iz_dun02",
+        "regionalIzludeStory",
+        "regionalIzludeMap1",
+        "regionalIzludeMap2"
       ],
       "maps": [
         "iz_dun02"
@@ -2582,7 +2597,13 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "iz_dun01 121/158",
+        "iz_dun02 229/231",
+        "iz_dun02 228/229"
+      ],
+      "regionalNote": "NPCs da história regional de Izlude. Maximus libera as diárias, que também estão nas placas do Éden; Kysekili e Ernesto participam da história."
     },
     {
       "board": "40–69",
@@ -2613,7 +2634,10 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "earlyMap_iz_dun02"
+        "earlyMap_iz_dun02",
+        "regionalIzludeStory",
+        "regionalIzludeMap1",
+        "regionalIzludeMap2"
       ],
       "maps": [
         "iz_dun02"
@@ -2622,7 +2646,13 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "iz_dun01 121/158",
+        "iz_dun02 229/231",
+        "iz_dun02 228/229"
+      ],
+      "regionalNote": "NPCs da história regional de Izlude. Maximus libera as diárias, que também estão nas placas do Éden; Kysekili e Ernesto participam da história."
     },
     {
       "board": "40–69",
@@ -2656,7 +2686,10 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "earlyMap_iz_dun04"
+        "earlyMap_iz_dun04",
+        "regionalIzludeStory",
+        "regionalIzludeMap1",
+        "regionalIzludeMap2"
       ],
       "maps": [
         "iz_dun04"
@@ -2665,7 +2698,13 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "iz_dun01 121/158",
+        "iz_dun02 229/231",
+        "iz_dun02 228/229"
+      ],
+      "regionalNote": "NPCs da história regional de Izlude. Maximus libera as diárias, que também estão nas placas do Éden; Kysekili e Ernesto participam da história."
     },
     {
       "board": "40–69",
@@ -15925,7 +15964,10 @@
     "dailyMaze": "LATAM · Ilusão do Labirinto",
     "regionalComodoStory": "História regional de Comodo · LATAM",
     "regionalComodoMap": "NPCs de Comodo · LATAM",
-    "iceSpawns2": "Caverna de Gelo (2) · população LATAM"
+    "iceSpawns2": "Caverna de Gelo (2) · população LATAM",
+    "regionalIzludeStory": "História regional de Izlude · LATAM",
+    "regionalIzludeMap1": "Membro Ernesto · LATAM",
+    "regionalIzludeMap2": "NPCs do Túnel Submarino · LATAM"
   },
   "mapMonsters": {
     "ecl_fild01": [
@@ -19215,6 +19257,21 @@
       "id": 1079,
       "name": "Bunny",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/1079/bunny"
+    },
+    "iz_dun01 121/158": {
+      "id": 2956,
+      "name": "Membro Ernesto",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2956/membro-ernesto"
+    },
+    "iz_dun02 229/231": {
+      "id": 2960,
+      "name": "Líder Maximus",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2960/lider-maximus"
+    },
+    "iz_dun02 228/229": {
+      "id": 2958,
+      "name": "Membro Kysekili",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2958/membro-kysekili"
     }
   },
   "boardReferences": {
