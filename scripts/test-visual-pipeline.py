@@ -35,6 +35,15 @@ for mission in plan["missionsByBoard"]["40–69"]:
         npcs={e["key"] for e in mission["entities"] if e["kind"]=="npc"}
         assert npcs=={"npc:2956","npc:2960","npc:2958"}, mission["id"]
 
+for mission in plan["missionsByBoard"]["40–69"]:
+    if mission["id"] in {"40-69-40-resgatar-amigos","40-69-40-barata-do-mar","40-69-40-tesouro-do-mar","40-69-40-limpando-o-navio","40-69-40-navio-assombrado"}:
+        npcs={e["key"] for e in mission["entities"] if e["kind"]=="npc" and e["key"]}
+        unresolved={e["name"] for e in mission["entities"] if e["kind"]=="npc" and e["status"]=="identity"}
+        assert npcs=={"npc:125","npc:7568","npc:191","npc:66","npc:190"}, mission["id"]
+        assert unresolved=={"Caixas Antigas","Objeto Suspeito"}
+    if mission["id"] in {"40-69-40-guerra-na-praia","40-69-40-catador-de-ostras"}:
+        assert {e["key"] for e in mission["entities"] if e["kind"]=="npc"}=={"npc:2575"}
+
 if len(plan["pending"]) < 2:
     raise AssertionError("Need two pending entities for offline fixture.")
 target = plan["pending"][0]

@@ -107,6 +107,8 @@ def inventory(repo):
         for coord in quest.get("regionalNpcCoords",[]):
             ref=catalog["npcReferences"][coord]
             record("npc",ref["name"],f"npc:{ref['id']}",bool(ref.get("image")))
+        for obj in quest.get("regionalObjects",[]):
+            record("npc",obj["name"],None)
         for obj in quest["objectives"]:
             name=obj["target"]
             kind="mob" if obj["action"]=="caçar" else "item"
