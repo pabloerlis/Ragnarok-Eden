@@ -32,6 +32,7 @@ import java.util.concurrent.atomic.AtomicBoolean;
 public class MainActivity extends Activity {
     private static final String ORIGIN="https://eden.local/";
     private static final String REMOTE="https://raw.githubusercontent.com/pabloerlis/Ragnarok-Eden/main/web/";
+    private static final String UPDATE_ZIP="https://github.com/pabloerlis/Ragnarok-Eden/releases/download/web-update/web-package.zip";
     private static final int FILE_LIMIT=8*1024*1024, TOTAL_LIMIT=32*1024*1024;
     private static final Set<String> REQUIRED=new HashSet<>(Arrays.asList("index.html","app.js","styles.css","quests.json"));
     private final ExecutorService executor=Executors.newSingleThreadExecutor();
@@ -131,7 +132,7 @@ public class MainActivity extends Activity {
     private void loadHome(){web.loadUrl(ORIGIN+"index.html?v="+installedHash);}
     private static boolean local(Uri u){return "https".equals(u.getScheme())&&"eden.local".equals(u.getHost())&&(u.getPort()==-1||u.getPort()==443);}
     private static boolean validPath(String p) {
-        if(p.length()<1||p.length()>180||p.contains("..")||p.startsWith("/")||p.contains("\\")||!p.matches("[A-Za-z0-9_./-]+"))return false;
+        if(p.length()<1||p.length()>180||p.contains("..")||p.startsWith("/")||p.contains("//")||p.contains("/./")||p.startsWith("./")||p.contains("\\")||!p.matches("[A-Za-z0-9_./-]+"))return false;
         return p.matches(".*\\.(html|js|css|json|png|webp|jpg|jpeg|gif|svg|ico|woff|woff2|txt)$");
     }
     private static boolean textFile(String p){return p.matches(".*\\.(html|js|css|json|svg|txt)$");}
@@ -268,10 +269,11 @@ public class MainActivity extends Activity {
             if(hash.equals(installedHash)){terminal="current";message="Você já está na versão mais recente.";return;}
             progress("manifest",0,0,0,0,"","");
             JSONObject m=new JSONObject(new String(manifest,StandardCharsets.UTF_8));
-            if(m.getInt("schema")!=1 || m.optInt("minShell",1)>4)throw new IOException("A versão requer um novo aplicativo-base.");
+            if(m.getInt("schema")!=1 || m.optInt("minShell",1)>5)throw new IOException("A versão requer um novo aplicativo-base.");
             JSONArray files=m.getJSONArray("files");numberOfFiles=files.length();if(numberOfFiles>300)throw new IOException("Manifesto excede o limite.");
             Set<String> paths=new HashSet<>();
             int fullTotal=0, eagerFiles=0;
+            List<IncrementalUpdate.Entry> entries=new ArrayList<>();
             // Validate every entry before using its size as the progress denominator.
             for(int i=0;i<numberOfFiles;i++){
                 JSONObject f=files.getJSONObject(i);String path=f.getString("path"),expected=f.getString("sha256");
@@ -280,30 +282,60 @@ public class MainActivity extends Activity {
                 boolean deferred=f.optBoolean("deferred",false);
                 if(deferred){
                     if(!GitVisualCache.deferredPath(path)||size<45||size>GitVisualCache.MAX_FILE)throw new IOException("Imagem sob demanda inválida.");
-                }else{total+=size;eagerFiles++;}
+                }else{total+=size;eagerFiles++;entries.add(new IncrementalUpdate.Entry(path,size,expected));}
             }
             if(!paths.containsAll(REQUIRED))throw new IOException("O pacote não contém os arquivos essenciais.");
-            final int totalBytes=total,totalFiles=eagerFiles;
-            numberOfFiles=eagerFiles;
+            final int fullBytes=total;
             tmp=new File(store,"staging-"+UUID.randomUUID());if(!tmp.mkdirs())throw new IOException("Armazenamento indisponível.");
-            for(int i=0;i<files.length();i++){
-                JSONObject f=files.getJSONObject(i);final String path=f.getString("path");String expected=f.getString("sha256");
-                if(f.optBoolean("deferred",false))continue;
-                final int size=f.getInt("size"),base=completedBytes,done=completedFiles;
-                progress("downloading",base,totalBytes,done,totalFiles,path,"");
-                final long[] last={android.os.SystemClock.elapsedRealtime()};
-                byte[] bytes=download(path,Math.max(1,size),received->{
-                    long now=android.os.SystemClock.elapsedRealtime();
-                    if(now-last[0]>=100||received==size){
-                        last[0]=now;
-                        progress("downloading",base+Math.min(received,size),totalBytes,done,totalFiles,path,"");
+            final File stage=tmp, prior=activeDir;
+            progress("reusing",0,0,0,0,"Conferindo arquivos já instalados","");
+            List<IncrementalUpdate.Entry> missing=IncrementalUpdate.reuse(stage,entries,
+                path->prior==null?getAssets().open(path):new FileInputStream(new File(prior,path)),
+                prior==null?null:(path,out)->{
+                    try{android.system.Os.link(new File(prior,path).getAbsolutePath(),out.getAbsolutePath());return true;}
+                    catch(android.system.ErrnoException|SecurityException ignored){return false;}
+                },prior==null?null:path->getAssets().open(path));
+            int reused=eagerFiles-missing.size(),reusedBytes=fullBytes;
+            total=0;numberOfFiles=missing.size();
+            for(IncrementalUpdate.Entry e:missing)total+=e.size;
+            reusedBytes-=total;
+            final int totalBytes=total,totalFiles=numberOfFiles;
+            final int[] verified={0,0};
+            final Map<String,Integer> received=new HashMap<>();
+            final long[] last={0};
+            boolean packed=false;
+            if(IncrementalUpdate.preferArchive(missing,fullBytes)){
+                try{
+                    progress("archive",0,0,0,0,"Baixando pacote compactado","");
+                    byte[] archive=downloadArchive();
+                    IncrementalUpdate.archive(stage,archive,manifest,entries,missing);
+                    completedBytes=total;completedFiles=numberOfFiles;packed=true;
+                }catch(Exception ignored){
+                    // Release may lag behind main or be unavailable; discard any
+                    // partially staged missing entries and use verified raw files.
+                    for(IncrementalUpdate.Entry e:missing){File f=new File(stage,e.path);if(f.exists()&&!f.delete())throw new IOException("Falha ao limpar pacote ZIP.");}
+                }
+            }
+            if(!packed){
+                progress("downloading",0,totalBytes,0,totalFiles,reused+" arquivos reaproveitados","");
+                IncrementalUpdate.parallel(stage,missing,e->download(e.path,Math.max(1,e.size),n->{
+                    synchronized(verified){
+                        received.put(e.path,Math.min(n,e.size));
+                        long now=android.os.SystemClock.elapsedRealtime();
+                        if(now-last[0]>=100){
+                            last[0]=now;
+                            int bytes=verified[0];for(int value:received.values())bytes+=value;
+                            progress("downloading",bytes,totalBytes,verified[1],totalFiles,e.path,"");
+                        }
+                    }
+                }),e->{
+                    synchronized(verified){
+                        received.remove(e.path);verified[0]+=e.size;verified[1]++;
+                        int bytes=verified[0];for(int value:received.values())bytes+=value;
+                        progress("downloading",bytes,totalBytes,verified[1],totalFiles,e.path,"");
                     }
                 });
-                progress("verifying",base+Math.min(bytes.length,size),totalBytes,done,totalFiles,path,"");
-                if(bytes.length!=size||!sha(bytes).equals(expected))throw new IOException("A verificação de "+path+" falhou. Tente de novo.");
-                File out=new File(tmp,path);File parent=out.getParentFile();if(parent!=null&&!parent.exists()&&!parent.mkdirs())throw new IOException("Não foi possível criar pasta.");
-                try(FileOutputStream s=new FileOutputStream(out)){s.write(bytes);s.getFD().sync();}
-                completedBytes+=size;completedFiles++;
+                completedBytes=verified[0];completedFiles=verified[1];
             }
             progress("validating",completedBytes,total,completedFiles,numberOfFiles,"","");
             JSONObject catalog=new JSONObject(new String(readLimited(new FileInputStream(new File(tmp,"quests.json")),FILE_LIMIT),StandardCharsets.UTF_8));
@@ -313,7 +345,7 @@ public class MainActivity extends Activity {
             Map<String,GitVisualCache.Entry> next=GitVisualCache.parse(m,nextIndex);
             // If a previous version had its PNG installed, keep matching bytes offline.
             for(GitVisualCache.Entry e:next.values())if(GitVisualCache.deferredPath(e.path)){
-                try{File prior=activeDir;gitVisualCache.preserve(e,prior==null?getAssets().open(e.path):new FileInputStream(new File(prior,e.path)));}catch(Exception ignored){}
+                try{gitVisualCache.preserve(e,prior==null?getAssets().open(e.path):new FileInputStream(new File(prior,e.path)));}catch(Exception ignored){}
             }
             try(FileOutputStream s=new FileOutputStream(new File(tmp,"manifest.json"))){s.write(manifest);s.getFD().sync();}
             progress("installing",completedBytes,total,completedFiles,numberOfFiles,"","");
@@ -323,7 +355,7 @@ public class MainActivity extends Activity {
             tmp=null;
             if(!prefs.edit().putString("active",hash).commit())throw new IOException("Não foi possível salvar a versão.");
             activeDir=finalDir;installedHash=hash;gitVisualCache.install(next);
-            terminal="installed";message="Atualização instalada com sucesso.";
+            terminal="installed";message="Atualização instalada. "+reused+" arquivos reaproveitados ("+formatSize(reusedBytes)+"); "+numberOfFiles+" arquivos novos/alterados ("+formatSize(total)+")"+(packed?" via ZIP.":".");
             try{cleanup(hash);}catch(Exception ignored){/* Already activated; cleanup is best effort. */}
         }catch(Exception e){String msg=e.getMessage();message="Atualização não aplicada. A versão local foi preservada. "+(msg==null?"Verifique a conexão.":msg);}
         finally{
@@ -340,10 +372,27 @@ public class MainActivity extends Activity {
             });
         }
     }
+    private static String formatSize(int bytes){return bytes>=1048576?String.format(new Locale("pt","BR"),"%.2f MiB",bytes/1048576.0):String.format(new Locale("pt","BR"),"%.1f KiB",bytes/1024.0);}
+    private static byte[] downloadArchive()throws Exception{
+        URL url=new URL(UPDATE_ZIP);
+        for(int i=0;i<5;i++){
+            String host=url.getHost();
+            if(!"https".equals(url.getProtocol())||!(host.equals("github.com")||host.equals("release-assets.githubusercontent.com")||host.equals("objects.githubusercontent.com"))||url.getUserInfo()!=null||(url.getPort()!=-1&&url.getPort()!=443))throw new IOException("Origem ZIP inválida.");
+            HttpURLConnection c=(HttpURLConnection)url.openConnection();
+            c.setConnectTimeout(8000);c.setReadTimeout(15000);c.setInstanceFollowRedirects(false);c.setUseCaches(false);
+            try{
+                int code=c.getResponseCode();
+                if(code==200)return readLimited(c.getInputStream(),TOTAL_LIMIT+1024*1024);
+                if(code<300||code>=400||c.getHeaderField("Location")==null)throw new IOException("ZIP indisponível.");
+                url=new URL(url,c.getHeaderField("Location"));
+            }finally{c.disconnect();}
+        }
+        throw new IOException("Redirecionamento ZIP excedido.");
+    }
     private interface DownloadProgress{void bytes(int received);}
     private static byte[] download(String path,int limit,DownloadProgress listener)throws Exception{
         HttpURLConnection c=(HttpURLConnection)new URL(REMOTE+path).openConnection();
-        c.setConnectTimeout(12000);c.setReadTimeout(18000);c.setInstanceFollowRedirects(false);c.setUseCaches(false);c.setRequestProperty("Cache-Control","no-cache");c.setRequestProperty("User-Agent","RagnarokEdenLab/2");
+        c.setConnectTimeout(12000);c.setReadTimeout(18000);c.setInstanceFollowRedirects(false);c.setUseCaches(false);c.setRequestProperty("Cache-Control","no-cache");c.setRequestProperty("User-Agent","RagnarokEdenLab/5");
         try{if(c.getResponseCode()!=200)throw new IOException("GitHub HTTP "+c.getResponseCode());try(InputStream in=c.getInputStream()){return readLimited(in,limit,listener);}}finally{c.disconnect();}
     }
     private static byte[] readLimited(InputStream source,int limit)throws IOException{return readLimited(source,limit,null);}

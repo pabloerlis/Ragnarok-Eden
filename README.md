@@ -180,6 +180,13 @@ As notas publicadas não enumeram todas as missões e contagens da interface do 
 ### Planejador de expedição (v1.3)
 O app registra a aceitação **localmente**, sem automatizar comandos no jogo. O roteiro considera exclusivamente as missões em andamento, agrupadas por mapa(s) ou elementos conhecidos; as prontas permanecem no checklist de entrega. Não confunda agrupamento por região ou códigos de mapa com distância física. Conexões documentadas representam saltos conhecidos, não tempos de viagem ou uma rota ótima garantida. Mapas múltiplos exigem confirmação no jogo. Preferências elementais não excluem missões; propriedades não documentadas ficam sinalizadas.
 
+### APK-base 5 — atualização incremental (1.27.9)
+
+- A cada toque em **Atualizar**, compara os hashes SHA-256 reais dos arquivos locais ao novo manifesto. Reaproveita arquivos íntegros do pacote instalado ou do APK; na mesma partição, usa hard links para evitar cópia/gravação desnecessária. Arquivos ausentes, alterados ou corrompidos são baixados, até oito em paralelo.
+- Quando faltam pelo menos 24 arquivos e metade do tamanho integral, tenta primeiro o ZIP comprimido publicado automaticamente no release `web-update`. Confere o manifesto incorporado e todos os hashes; se o ZIP estiver atrasado, indisponível ou inválido, usa arquivos individuais. O pacote é opcional e pode ser reconstruído com `python3 scripts/build-update-zip.py /tmp/web-package.zip`.
+- O progresso mostra reaproveitamento, download e validação; a mensagem final informa quantidade e tamanho lógico dos arquivos reaproveitados e novos/alterados (não confundir com tráfego comprimido do ZIP). Versão em uso, rota, personagens, chave e cache de imagens ficam separados da preparação. Não há novo APK para alterações de conteúdo após migrar para o base 5.
+- APK: [release 5.0.0](https://github.com/pabloerlis/Ragnarok-Eden/releases/tag/v5.0.0-lab). Exporte o backup e conserve o TXT privado fora do app antes da migração. Builds debug podem ter assinatura diferente; não desinstale sem preservar dados. O APK-base 4 continua aceitando o conteúdo, porém com o sincronizador antigo.
+
 ### Limites do atualizador Android
 
 O atualizador verifica integridade (SHA-256), limites, protocolo HTTPS e arquivos obrigatórios antes de ativar uma versão. Isso não é uma assinatura criptográfica independente da conta GitHub; a confiança permanece na origem do repositório. A validação de regressões antes de publicar é indispensável, pois o shell atual não faz rollback automático após a ativação de um pacote cuja lógica web apresente erros. Melhorias da camada nativa exigem um novo APK. O manifesto mantém o esquema 1 e minShell 1; o APK-base 2 acrescenta eventos de progresso sem mudar os formatos de catálogo ou backup.

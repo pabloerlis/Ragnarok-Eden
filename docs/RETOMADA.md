@@ -4,13 +4,15 @@
 
 ## 1. Onde paramos
 
-- Repositório: [pabloerlis/Ragnarok-Eden](https://github.com/pabloerlis/Ragnarok-Eden), branch `main`. Catálogo **1.27.8**; verifique o CI da main. CI 1.27.7 aprovado; Android físico ainda não verificado.
+- Repositório: [pabloerlis/Ragnarok-Eden](https://github.com/pabloerlis/Ragnarok-Eden), branch `main`. Catálogo **1.27.9**; APK-base 5 com atualização incremental. CI 1.27.8 aprovado; confira os workflows web, Android e ZIP da main. Android físico ainda não verificado.
 - Meta vigente: cada missão, de cada placa e episódio, exibe as imagens dos NPCs, monstros, objetos, itens e mapas diretamente no app. Git é a origem central; atualização pelo botão **Atualizar**, sem novo APK. Link não conta como imagem.
 - Etapa atual: **retomar cobertura visual das placas 1–39 e 40–69**. Aproveitamento de mapa foi implementado na 1.27.5; a base de drops é parcial (32/43 itens, 87 associações), ampliar quando novas fontes forem verificadas. Consulte o status gerado para números, não copie totais antigos do histórico.
 - A primeira placa já tem todos os monstros, itens e mapas de caça; restam 10 NPCs individuais, incluindo Churrasqueiro, Seravi e Bunny (Comodo). A referência regional sem identidade foi resolvida. A segunda tem 15 monstros, 13 itens, 29 mapas, 48 NPCs/objetos com ID e 3 objetos sem ID pendentes (Quadro de Caça já com imagem). Alguns IDs ocorrem em ambas: [fila de 56 IDs distintos](pendencias-npc-placas-1-2.json). As classes de sprite já pesquisadas não têm doador no Git: não repita a mesma pesquisa sem nova evidência.
 - 60 IDs (36 itens, 24 monstros) do inventário pessoal coincidem com pendências atuais. São apenas candidatos. O envelope está vazio. Para preparar lote protegido compatível, falta a chave **pública** RSA do app: Ajustes → Chave de criptografia → Gerenciar chave → Copiar chave pública. Não solicite chave privada e não reutilize o TXT simétrico legado. Se ainda faltar a chave, avance nas outras tarefas; não pare para pedir a mesma informação a cada chat.
 
 ## 2. Próxima ação — executar
+
+Antes de voltar à cobertura visual, conferir a compilação/geração do release APK-base 5 e a publicação do ZIP opcional. Caso falhem, corrigir e validar. Não exigir novo APK nas próximas versões de conteúdo. Depois retomar exatamente a fila abaixo.
 
 1. Obtenha a main atual e leia AGENTS.md, este arquivo e STATUS_VISUAL.md.
 2. Retomar cobertura visual da placa 1–39 e 40–69 com os comandos:

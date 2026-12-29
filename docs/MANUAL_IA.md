@@ -250,3 +250,7 @@ A cópia pessoal HTML é gerada com `python scripts/build-personal-offline.py --
 - Antes de distribuir o APK-base 3, verificar CI, assinatura do APK anterior,
   testes físicos de geração/importação, decifração offline, chave errada,
   reinício e remoção. O backup do progresso não contém chave nem imagens.
+
+## Atualizador incremental (APK-base 5)
+
+Protocolo web permanece esquema 1 / minShell 1. `IncrementalUpdate.java` valida bytes locais, reaproveita por hard link ou cópia, procura fallback nos assets, baixa apenas faltantes com até oito workers e valida ZIP opcional por manifesto e SHA-256. A ativação continua por diretório staging e preferência ativa; arquivos anteriores não são modificados. O ZIP é gerado automaticamente em `.github/workflows/web-update-zip.yml` após push web na main, sem commitar uma segunda cópia binária. Imagens Git sob demanda continuam independentes. Nunca editar o manifesto manualmente; execute `scripts/manifest.py`. Para alterações do atualizador, execute `python3 scripts/test-incremental-update.py`, `node scripts/test-sync-progress.js` e acompanhe o workflow Android. Não simule resultado de teste físico. O release-base 5 é único; futuras alterações web não recompilam APK. A quantidade final é tamanho lógico, não bytes de tráfego da rede. Se Git tornar-se privado, reavaliar transporte autenticado: este fluxo usa origem pública atual.

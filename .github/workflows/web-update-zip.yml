@@ -1,0 +1,39 @@
+name: Pacote compacto de atualização
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - 'scripts/build-update-zip.py'
+      - '.github/workflows/web-update-zip.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: web-update-zip
+  cancel-in-progress: true
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validar e comprimir pacote
+        run: |
+          python3 scripts/test-package.py
+          python3 scripts/build-update-zip.py web-package.zip
+      - name: Publicar ZIP opcional para o APK-base 5
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(gh api repos/${GITHUB_REPOSITORY}/git/ref/heads/main --jq '.object.sha')" != "$GITHUB_SHA" ]; then
+            echo "Main avançou; ignorando este pacote."
+            exit 0
+          fi
+          if ! gh release view web-update >/dev/null 2>&1; then
+            gh release create web-update --target "$GITHUB_SHA" --title "Pacote web de atualização" --notes "ZIP opcional para o APK-base 5; o manifesto em main decide a versão. O aplicativo valida SHA-256 de cada arquivo e recorre ao download individual se o pacote não corresponder." --prerelease
+          fi
+          gh release upload web-update web-package.zip --clobber

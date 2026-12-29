@@ -15,6 +15,8 @@ assert.equal(el('#sync-progress').hidden,true);
 run('sync()');assert.equal(calls,1);assert.equal(el('#sync').disabled,true);assert.equal(el('#sync-stage').textContent,'Verificando atualização');assert.equal(el('#sync-progress-bar').value,undefined);
 run('sync()');assert.equal(calls,1);
 notify({phase:'manifest'});assert.equal(el('#sync-progress-bar').value,undefined);
+notify({phase:'reusing',file:'Conferindo arquivos já instalados'});assert.equal(el('#sync-stage').textContent,'Reaproveitando arquivos locais');assert.match(el('#sync-detail').textContent,/Conferindo/);
+notify({phase:'archive'});assert.equal(el('#sync-stage').textContent,'Baixando pacote compactado');assert.equal(el('#sync-progress-bar').value,undefined);
 notify({phase:'downloading',bytes:25,totalBytes:100,files:3,totalFiles:10,file:'assets/file.png'});assert.equal(el('#sync-progress-bar').value,25);assert.equal(el('#sync-percent').textContent,'25% dos dados');assert.match(el('#sync-detail').textContent,/3 de 10 arquivos verificados.*assets\/file.png/);
 notify({phase:'verifying',bytes:29,totalBytes:100,files:3,totalFiles:10});assert.equal(el('#sync-stage').textContent,'Verificando arquivo');assert.equal(el('#sync-progress-bar').value,29);
 notify({phase:'validating',bytes:100,totalBytes:100,files:10,totalFiles:10});assert.equal(el('#sync').disabled,true);assert.equal(el('#sync-stage').textContent,'Validando pacote');

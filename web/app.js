@@ -1238,6 +1238,7 @@ function switchView(v) {
 // Bridge v2 reports actual transferred bytes; v1 only reports the final result.
 const syncLabels={
   checking:'Verificando atualização', manifest:'Validando manifesto',
+  reusing:'Reaproveitando arquivos locais', archive:'Baixando pacote compactado',
   downloading:'Baixando arquivos', verifying:'Verificando arquivo',
   validating:'Validando pacote', installing:'Instalando atualização',
   installed:'Atualização instalada', current:'Você já está atualizado',
