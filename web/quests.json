@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.3",
+  "version": "1.27.4",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-28",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -1236,7 +1236,9 @@
     "dailySeaWiki": "https://browiki.org/wiki/Ilus%C3%A3o_do_Mar",
     "dailyTwinWiki": "https://browiki.org/wiki/Ilus%C3%A3o_das_G%C3%AAmeas",
     "dailyLuanda": "https://ro.gnjoyamericas.com/pt/news/notice/188",
-    "dailyMaze": "https://ro.gnjoyamericas.com/pt/news/notice/228"
+    "dailyMaze": "https://ro.gnjoyamericas.com/pt/news/notice/228",
+    "regionalComodoStory": "https://ragnaplace.com/pt/wiki/browiki/Miss%C3%A3o%20Regional%20de%20Comodo",
+    "regionalComodoMap": "https://ragnaplace.com/pt/ro/latam/map/comodo/comodo"
   },
   "quests": [
     {
@@ -1621,7 +1623,9 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "earlyMap_beach_dun3"
+        "earlyMap_beach_dun3",
+        "regionalComodoStory",
+        "regionalComodoMap"
       ],
       "maps": [
         "beach_dun3"
@@ -1630,7 +1634,13 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "comodo 206/304",
+        "comodo 166/137",
+        "comodo 249/300"
+      ],
+      "regionalNote": "NPCs da história regional que libera as diárias. As missões desta lista também estão nas placas do Éden."
     },
     {
       "board": "1–39",
@@ -1662,7 +1672,9 @@
       "sources": [
         "eden",
         "earlyMap_beach_dun3",
-        "earlyMap_iz_dun01"
+        "earlyMap_iz_dun01",
+        "regionalComodoStory",
+        "regionalComodoMap"
       ],
       "maps": [
         "beach_dun3",
@@ -1672,7 +1684,13 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "comodo 206/304",
+        "comodo 166/137",
+        "comodo 249/300"
+      ],
+      "regionalNote": "NPCs da história regional que libera as diárias. As missões desta lista também estão nas placas do Éden."
     },
     {
       "board": "1–39",
@@ -1698,7 +1716,9 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "earlyMap_beach_dun3"
+        "earlyMap_beach_dun3",
+        "regionalComodoStory",
+        "regionalComodoMap"
       ],
       "maps": [
         "beach_dun3"
@@ -1707,7 +1727,13 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "comodo 206/304",
+        "comodo 166/137",
+        "comodo 249/300"
+      ],
+      "regionalNote": "NPCs da história regional que libera as diárias. As missões desta lista também estão nas placas do Éden."
     },
     {
       "board": "40–69",
@@ -15892,7 +15918,9 @@
     "dailySeaWiki": "bROWiki · Ilusão do Mar",
     "dailyTwinWiki": "bROWiki · Ilusão das Gêmeas",
     "dailyLuanda": "LATAM · Ilusão de Luanda",
-    "dailyMaze": "LATAM · Ilusão do Labirinto"
+    "dailyMaze": "LATAM · Ilusão do Labirinto",
+    "regionalComodoStory": "História regional de Comodo · LATAM",
+    "regionalComodoMap": "NPCs de Comodo · LATAM"
   },
   "mapMonsters": {
     "ecl_fild01": [
@@ -19167,6 +19195,21 @@
       "id": 929,
       "name": "Explorador",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/929"
+    },
+    "comodo 206/304": {
+      "id": 1077,
+      "name": "Churrasqueiro",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1077/churrasqueiro"
+    },
+    "comodo 166/137": {
+      "id": 1078,
+      "name": "Seravi",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1078/seravi"
+    },
+    "comodo 249/300": {
+      "id": 1079,
+      "name": "Bunny",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1079/bunny"
     }
   },
   "boardReferences": {

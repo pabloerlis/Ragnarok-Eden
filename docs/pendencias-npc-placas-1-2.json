@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "catalogVersion": "1.27.2",
+  "catalogVersion": "1.27.4",
   "pending": [
     {
       "id": 5648,
@@ -31,14 +31,18 @@
       "name": "Paulinho",
       "coord": "prt_fild05 353/221",
       "source": "https://ragnaplace.com/pt/ro/latam/npc/6238/paulinho",
-      "status": "sem_png_local"
+      "status": "sprite_identificado_sem_doador_local",
+      "spriteId": 745,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/3018/novo-aventureiro"
     },
     {
       "id": 6239,
       "name": "Aninha",
       "coord": "prt_fild05 351/220",
       "source": "https://ragnaplace.com/pt/ro/latam/npc/6239/aninha",
-      "status": "sem_png_local"
+      "status": "sprite_identificado_sem_doador_local",
+      "spriteId": 703,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1525/las"
     },
     {
       "id": 5431,
@@ -69,8 +73,8 @@
       "id": 2974,
       "name": "Ambulante",
       "coord": "izlu2dun 108/68",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/2974",
-      "status": "mapa_confirma_id_coordenada_ficha_individual_indisponivel",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/2974/ambulante",
+      "status": "ficha_individual_confirmada_sem_doador_local",
       "identitySource": "https://ragnaplace.com/pt/ro/latam/map/izlu2dun/ilha-byalan"
     },
     {
@@ -94,25 +98,54 @@
       "name": "Soldado",
       "coord": "comodo 326/215",
       "source": "https://ragnaplace.com/pt/ro/latam/npc/1080",
-      "status": "sem_png_local"
+      "status": "sprite_identificado_sem_doador_local",
+      "spriteId": 707,
+      "spriteEvidence": "https://ragnaplace.com/en/ro/latam/npc/1081/vigilante"
     },
     {
       "id": 1081,
       "name": "Soldado",
       "coord": "comodo 170/347",
       "source": "https://ragnaplace.com/pt/ro/latam/npc/1081",
-      "status": "sem_png_local"
+      "status": "sprite_identificado_sem_doador_local",
+      "spriteId": 707,
+      "spriteEvidence": "https://ragnaplace.com/en/ro/latam/npc/1081/vigilante"
     },
     {
       "id": 929,
       "name": "Explorador",
       "coord": "cmd_fild01 40/320",
       "source": "https://ragnaplace.com/pt/ro/latam/npc/929",
-      "status": "sem_png_local"
+      "status": "sprite_identificado_sem_doador_local",
+      "spriteId": 742,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1785/bruxa"
+    },
+    {
+      "id": 1077,
+      "name": "Churrasqueiro",
+      "coord": "comodo 206/304",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1077/churrasqueiro",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/comodo/comodo",
+      "status": "historia_regional_confirmada_sem_png_local"
+    },
+    {
+      "id": 1078,
+      "name": "Seravi",
+      "coord": "comodo 166/137",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1078/seravi",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/comodo/comodo",
+      "status": "historia_regional_confirmada_sem_png_local"
+    },
+    {
+      "id": 1079,
+      "name": "Bunny",
+      "coord": "comodo 249/300",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1079/bunny",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/comodo/comodo",
+      "status": "historia_regional_confirmada_sem_png_local"
     }
   ],
   "regionalLabelsWithoutId": [
-    "Comodo",
     "Alberta",
     "Hugel",
     "Prontera",
