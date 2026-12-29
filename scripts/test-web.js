@@ -8,6 +8,13 @@ const visuals=visualSandbox.window.EdenVisuals;
 const visualRow={key:'mob:1310',name:'Fixture',source:'https://ragnaplace.com/pt/ro/latam/mob/1310',imageSource:'https://render.ragnaplace.com/test-fixture.png',mime:'image/png',data:fs.readFileSync('web/assets/mobs/majoruros.png').toString('base64')};
 const visualPack=(images)=>JSON.stringify({schema:1,images});
 assert.equal(visuals.parse(visualPack([visualRow]))[0].key,'mob:1310');
+const mapRow={...visualRow,key:'map:iz_dun02',name:'Mapa de teste',source:'https://latamro.com/mapa/iz_dun02/'};
+assert.equal(visuals.parse(visualPack([mapRow]))[0].key,'map:iz_dun02');
+assert.equal(visuals.parseBundle(visualPack([{...mapRow,permission:'Original synthetic test fixture'}]))[0].key,'map:iz_dun02');
+assert.throws(()=>visuals.parse(visualPack([{...mapRow,source:'https://latamro.com/mapa/pay_dun00/'}])),/corresponde/);
+assert.throws(()=>visuals.parse(visualPack([{...mapRow,key:'map:../iz_dun02'}])),/Identificação/);
+assert.throws(()=>visuals.parse(visualPack([{...mapRow,source:'https://latamro.com.evil.example/mapa/iz_dun02/'}])),/corresponde/);
+
 assert.equal(visuals.parseBundle(visualPack([])).length,0);
 assert.throws(()=>visuals.parseBundle(visualPack([visualRow])),/autorização/);
 assert.equal(visuals.parseBundle(visualPack([{...visualRow,permission:'Imagem sintética de teste'}]))[0].key,'mob:1310');
@@ -44,6 +51,7 @@ assert.throws(()=>visuals.parse(visualPack([{...latamRow,imageSource:'https://la
 const episodeData=JSON.parse(fs.readFileSync('web/episodes.json','utf8'));
 const knownRefs=visuals.references(data,episodeData),knownKeys=new Set(knownRefs.map(r=>r.key));
 assert.equal(knownRefs.length,knownKeys.size);
+for(const q of data.quests)for(const m of q.maps)assert.ok(knownKeys.has("map:"+m),m);
 for(const [name,r] of Object.entries(data.monsterReferences))assert.ok(knownKeys.has('mob:'+r.id),name);
 for(const r of Object.values(data.itemReferences))assert.ok(knownKeys.has('item:'+r.id));
 for(const k of ['npc:5243','item:2707','item:7160','item:7027','mob:1406'])assert.ok(knownKeys.has(k),k);
@@ -283,6 +291,11 @@ setImmediate(()=>{
   vm.runInContext(fs.readFileSync('web/monster-sprites.js','utf8'),context);
   run("window.EdenVisuals={get:()=>'',stats:()=>({total:0,bundled:0,availableCounts:{item:0}})}");
   const coverage=run("visualSettings()");
+  run("window.EdenVisuals.get=(kind,id)=>kind==='map'&&id==='iz_dun02'?'data:image/png;base64,AAAA':''");
+  assert.match(run("gitVisualThumbnail('map','iz_dun02','Navio')"),/private-visual[^>]+data:image\/png;base64,AAAA/);
+  assert.match(run("visualSettings()"),/Mapas de missões <b>12\/245/);
+  run("window.EdenVisuals.get=()=>''");
+
   for(const value of ['Placas <b>7/7','NPCs cadastrados <b>109/311','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/245'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===25074?'git-visuals/item-25074.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>6\/43/);

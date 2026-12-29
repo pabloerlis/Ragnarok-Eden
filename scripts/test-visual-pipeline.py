@@ -19,6 +19,10 @@ assert len({r["key"] for r in plan["pending"]}) == len(plan["pending"])
 assert all(not r["historicalLocal"] for r in plan["pending"])
 assert len(plan["identified"]) == plan["coverage"]["unique"]
 assert plan["coverage"]["unresolvedQuestItemNames"]==0
+assert any(r["key"]=="map:iz_dun02" for r in plan["mapPending"])
+assert m["source_matches"]("map:iz_dun02","https://latamro.com/mapa/iz_dun02/")
+assert not m["source_matches"]("map:iz_dun02","https://latamro.com/mapa/pay_dun00/")
+
 assert len(plan["missionsByBoard"]["40–69"])==34
 direct,_=m["inventory"](root,include_access=False)
 first=[e for q in direct["missionsByBoard"]["1–39"] for e in q["entities"]]
@@ -91,6 +95,15 @@ target = plan["pending"][0]
 img = io.BytesIO()
 Image.new("RGBA",(8,8),(12,34,56,255)).save(img,format="PNG")
 raw = img.getvalue()
+# Exact map code uses the same validated, encrypted-capable raster format.
+with tempfile.TemporaryDirectory() as temp:
+    root_temp=Path(temp)
+    map_target=next(r for r in plan["mapPending"] if r["key"]=="map:iz_dun02")
+    local_map=root_temp/"map.png";local_map.write_bytes(raw)
+    entry_map={"key":map_target["key"],"file":"map.png","sha256":m["digest"](raw),"approved":True,"permission":"Original synthetic fixture","rightsHolder":"Test fixture","evidence":"https://example.org/test"}
+    packed,_=m["build"]({"schema":1,"images":[entry_map]},plan,{"schema":1,"images":[]},root_temp/"cache",root_temp)
+    assert packed["images"][0]["key"]=="map:iz_dun02" and packed["images"][0]["source"]==map_target["sources"][0]
+
 entry = {"key":target["key"],"url":"https://example.org/fixture.png","sha256":m["digest"](raw),
          "approved":True,"permission":"Original test fixture for this regression only",
          "rightsHolder":"Test fixture","evidence":"https://example.org/fixture-license"}

@@ -245,18 +245,19 @@ bundle = read_json(bundle_file)
 require(bundle.get("schema") == 1 and isinstance(bundle.get("images"), list)
         and bundle_file.stat().st_size <= 8_000_000 and len(bundle["images"]) <= 1800, "Pacote visual incorporado inválido")
 bundle_keys = set()
+source_matches=runpy.run_path(str(root.parent/"scripts/visual-pipeline.py"))["source_matches"]
 for rec in bundle["images"]:
     key = rec.get("key") if isinstance(rec, dict) else None
-    require(isinstance(key, str) and bool(re.fullmatch(r"(npc|mob|item):[1-9]\d{0,8}", key))
+    require(isinstance(key, str) and bool(re.fullmatch(r"(?:(?:npc|mob|item):[1-9]\d{0,8}|map:[a-z0-9_]{1,40})", key))
             and key not in bundle_keys, "Identidade visual incorporada inválida/duplicada")
     bundle_keys.add(key)
     kind, ident = key.split(":")
     require(nonempty(rec.get("name")) and nonempty(rec.get("permission")) and len(rec["permission"]) <= 500,
             "Imagem incorporada sem nome ou autorização")
     src = rec.get("source")
-    pattern = rf"https://ragnaplace\.com/(?:pt|en|es|de|zh-s|zh-t|ja)/ro/latam/{kind}/{ident}(?:/[a-z0-9-]+)?/?"
-    require(isinstance(src,str) and (bool(re.fullmatch(pattern,src)) or
-            (kind=="mob" and src in (f"https://latamro.com/monstro/{ident}",f"https://latamro.com/monstro/{ident}/"))), "Ficha visual não corresponde ao ID")
+    require(source_matches(key,src), "Ficha visual não corresponde ao ID")
+    if kind=="map":
+        require(ident in {m for q in data["quests"] for m in q["maps"]},"Mapa incorporado sem código no catálogo")
     require(isinstance(rec.get("data"),str) and 20<=len(rec["data"])<=350000, "Imagem incorporada acima do limite")
     try:
         payload = base64.b64decode(rec["data"], validate=True)

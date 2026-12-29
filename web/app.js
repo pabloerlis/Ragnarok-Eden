@@ -391,6 +391,12 @@ function privateVisualThumbnail(kind,id,name){
   return gitVisualThumbnail(kind,id,name);
 }
 function gitVisualThumbnail(kind,id,name){
+  // Private map references use the exact map code, not a numeric monster ID.
+  if(kind==='map'&&typeof id==='string'&&/^[a-z0-9_]{1,40}$/.test(id)){
+    const uri=window.EdenVisuals?.get('map',id);
+    if(uri)return '<img class="monster-thumbnail private-visual" src="'+esc(uri)+'" alt="'+esc(name||id)+'" width="56" height="56" loading="lazy" decoding="async">';
+  }
+
   const maps=window.EdenMapSprites||{};
   const local=kind==='map'&&Object.prototype.hasOwnProperty.call(maps,id)&&maps[id]==='assets/maps/'+id+'.webp';
   const path=local?maps[id]:window.EdenGitVisuals?.get(kind,id);
@@ -1179,7 +1185,7 @@ function visualSettings(){
   const prerequisites=new Map(db.quests.flatMap(q=>accessRouteSteps(q.access).flatMap(s=>(s.visuals||[]).map(v=>[v.kind+':'+(v.id??v.name),v]))));
   const prerequisiteCount=[...prerequisites.values()].filter(v=>Boolean(accessRouteImage(v))).length;
   const maps=new Set(db.quests.flatMap(q=>[...(q.maps||[]),...(q.access?.navi?[q.access.navi.split(' ')[0]]:[]),...[...(q.access?.steps||[]),...accessRouteSteps(q.access)].flatMap(s=>s.navi.map(n=>n.split(' ')[0]))])),mapCount=[...maps].filter(code=>Boolean(gitVisualThumbnail('map',code,code))).length;
-  return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+boards.length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+npcs.length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+targets.size+'</b></span><span>Itens do Éden <b>'+itemCount+'/'+items.length+'</b></span><span>Mapas de missões <b>'+mapCount+'/'+maps.size+'</b></span><span>Itens/monstros de acesso <b>'+accessCount+'/'+accessEntities.size+'</b></span><span>Entidades dos pré-requisitos <b>'+prerequisiteCount+'/'+prerequisites.size+'</b></span><span>Itens adicionais <b>'+stats.availableCounts.item+'</b></span></div>'+
+  return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+boards.length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+npcs.length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+targets.size+'</b></span><span>Itens do Éden <b>'+itemCount+'/'+items.length+'</b></span><span>Mapas de missões <b>'+mapCount+'/'+maps.size+'</b></span><span>Itens/monstros de acesso <b>'+accessCount+'/'+accessEntities.size+'</b></span><span>Entidades dos pré-requisitos <b>'+prerequisiteCount+'/'+prerequisites.size+'</b></span><span>Itens adicionais <b>'+stats.availableCounts.item+'</b></span><span>Mapas adicionais <b>'+(stats.availableCounts.map||0)+'</b></span></div>'+
     (stats.problem?'<p class="error-text">'+esc(stats.problem)+'</p>':'')+(stats.bundleProblem?'<p class="error-text">'+esc(stats.bundleProblem)+'</p>':'')+
     (stats.local?'<small>'+stats.local+' imagem(ns) com procedência de arquivo local.</small>':'')+
     '<button data-action="visual-import" class="primary" '+(!stats.ready||stats.problem?'disabled':'')+'>Importar pacote de imagens</button><button data-action="visual-clear" class="secondary danger" '+(!stats.total?'disabled':'')+'>Remover imagens importadas</button><small>As imagens importadas ficam separadas do backup dos personagens. Mantenha uma cópia dos pacotes.</small>';

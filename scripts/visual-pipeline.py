@@ -24,7 +24,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MAX_IMAGE = 262_500
 MAX_BUNDLE = 8_000_000
 MAX_ENCRYPTED_PLAIN = 5_900_000
-KEY = re.compile(r"(npc|mob|item):[1-9][0-9]{0,8}")
+KEY = re.compile(r"(?:(?:npc|mob|item):[1-9][0-9]{0,8}|map:[a-z0-9_]{1,40})")
 SHA = re.compile(r"[0-9a-f]{64}")
 MIME = {"PNG": "image/png", "JPEG": "image/jpeg", "GIF": "image/gif", "WEBP": "image/webp"}
 
@@ -42,7 +42,10 @@ def digest(raw):
 
 
 def source_matches(key, url):
+    if not isinstance(key,str) or not KEY.fullmatch(key) or not isinstance(url,str):return False
     kind, ident = key.split(":")
+    if kind=="map":
+        return bool(re.fullmatch(rf"https://ragnaplace\.com/(?:(?:pt|en|es|de|zh-s|zh-t|ja)/ro/latam|pt/laro-pt)/map/{ident}(?:/[a-z0-9-]+)?/?",url)) or url in (f"https://latamro.com/mapa/{ident}",f"https://latamro.com/mapa/{ident}/")
     return isinstance(url, str) and bool(re.fullmatch(
         rf"https://ragnaplace\.com/(?:pt|en|es|de|zh-s|zh-t|ja)/ro/latam/{kind}/{ident}(?:/[a-z0-9-]+)?/?", url
     ) or (kind == "mob" and url in (f"https://latamro.com/monstro/{ident}", f"https://latamro.com/monstro/{ident}/")))
@@ -65,9 +68,9 @@ def inventory(repo, include_access=True):
             key=row["key"].replace("-",":",1)
             file=repo/"visuals"/(row["key"]+".png")
             if file.is_file() and digest(file.read_bytes())==row["sha256"]:
-                if KEY.fullmatch(key): git_keys.add(key)
-                elif re.fullmatch(r"map:[a-z0-9_]{1,40}",key): git_map_keys.add(key)
-    plan = audit["inventory"](catalog, episodes, known_public|git_keys, [], "local-checkout", sprites, include_rows=True)
+                if re.fullmatch(r"map:[a-z0-9_]{1,40}",key): git_map_keys.add(key)
+                elif KEY.fullmatch(key): git_keys.add(key)
+    plan = audit["inventory"](catalog, episodes, {k for k in known_public if not k.startswith("map:")}|git_keys, [], "local-checkout", sprites, include_rows=True)
     plan["coverage"]["historicalNamedMonsters"] = len(sprites)
     plan["coverage"]["publicBundle"] = len(known_public)
     plan["coverage"]["gitIndexed"] = len(git_keys | git_map_keys)
@@ -83,11 +86,27 @@ def inventory(repo, include_access=True):
                 items.setdefault(objective["target"], []).append({"quest":quest["id"],"action":objective["action"]})
     plan["unresolvedQuestItems"] = [{"name":name,"kind":"item","contexts":contexts} for name,contexts in sorted(items.items())]
     plan["coverage"]["unresolvedQuestItemNames"] = len(items)
+    # Exact map codes in the mission catalogue are also valid private/bundled
+    # targets. Keep them separate from the historic numeric-ID inventory.
+    map_targets={}
+    for quest in catalog["quests"]:
+        for code in quest["maps"]:
+            key="map:"+code
+            if not KEY.fullmatch(key):continue
+            if key not in map_targets:
+                source=catalog.get("mapLinks",{}).get(code)
+                if not source_matches(key,source):source=f"https://latamro.com/mapa/{code}/"
+                local=any((base/(code+".webp")).is_file() for base in (web/"assets/maps",repo/"visuals/packed/assets/maps"))
+                map_targets[key]={"key":key,"kind":"map","name":catalog.get("mapLabels",{}).get(code,code),"sources":[source],"historicalLocal":local,"coveredByPack":key in known_public|git_map_keys,"contexts":[]}
+            map_targets[key]["contexts"].append({"type":"eden-map","board":quest["board"],"quest":quest["id"]})
+    plan["mapTargets"]=[map_targets[key] for key in sorted(map_targets)]
+    plan["mapPending"]=[r for r in plan["mapTargets"] if not (r["historicalLocal"] or r["coveredByPack"])]
+
     # A mission-oriented report includes map codes and missing NPC identities,
     # even when they are absent from the exact numeric-ID registry.
     from collections import defaultdict
     boards=defaultdict(list)
-    covered_keys={r["key"] for r in plan["identified"] if r["historicalLocal"] or r["coveredByPack"]}
+    covered_keys={r["key"] for r in plan["identified"]+plan["mapTargets"] if r["historicalLocal"] or r["coveredByPack"]}
     for quest in catalog["quests"]:
         entities=[]
         def record(kind,name,key,local=False):
@@ -282,7 +301,7 @@ def acquire(entry, cache, registry_dir, fetcher=fetch_url):
 
 
 def build(registry, plan, baseline, cache, registry_dir, fetcher=fetch_url):
-    targets = {r["key"]: r for r in plan["identified"]}
+    targets = {r["key"]: r for r in plan["identified"]+plan.get("mapTargets",[])}
     rows = list(baseline["images"])
     seen = {r["key"] for r in rows}
     entries = validate_registry(registry, targets, {r["key"]:r for r in rows})
@@ -393,14 +412,14 @@ def main():
         if args.direct:
             eligible=[m for b,ms in report["missionsByBoard"].items() if b not in ("SJM","Diárias") and (not args.board or b==args.board) for m in ms]
             keys={e["key"] for m in eligible for e in m["entities"] if e["status"]=="pending"}
-            report["directPending"]=[r for r in report["pending"] if r["key"] in keys]
+            report["directPending"]=[r for r in report["pending"]+report["mapPending"] if r["key"] in keys]
             report["directScope"]=args.board or "Placas do Éden"
         args.out.write_bytes(wire(report))
         if not 0 <= args.next <= 100:
             p.error("--next deve estar entre 0 e 100")
         c=report["coverage"]
         print(f'Imagens históricas: {c["historicalNamedMonsters"]}; bundle público: {c["publicBundle"]}; Git por ID: {c["gitIndexed"]}; IDs pendentes: {c["missingUnique"]}; ocorrências sem ID em episódios: {c["unresolved"]}; itens Éden sem ID: {c["unresolvedQuestItemNames"]}; envelope: {c["encryptedEnvelope"]}.')
-        pending=report["pending"]
+        pending=report["pending"]+(report["mapPending"] if args.direct else [])
         if args.board or args.direct:
             missions=report["missionsByBoard"].get(args.board) if args.board else [m for board,ms in report["missionsByBoard"].items() if board not in ("SJM","Diárias") for m in ms]
             if missions is None: p.error("Placa não encontrada")

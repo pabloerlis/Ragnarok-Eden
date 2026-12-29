@@ -138,3 +138,8 @@ ou imagens privadas; não constitui prova de autorização para nova arte.
 ## Reuso comprovado de sprites de NPC (1.27.1)
 
 Quando a ficha LATAM do NPC doador listar o outro ID em **Mesmo sprite**, confira também mapa e coordenadas exatas do catálogo. Não inferir por nome ou aparência. Se o PNG doador já estiver publicado, registrar um alias de caminho, sem baixar nem duplicar o raster. O script `scripts/reuse-npc-sprites.py INPUT.json --version X.Y.Z --receipt docs/RECIBO.json` aceita uma lista de registros `id, donor, map, x, y, evidence`, sendo evidence a URL da ficha LATAM do doador. Valida identidades locais, metadados e arquivo; a verificação da evidência externa continua necessária. Recibo guarda SHA-256 de cada referência. Depois rode manifesto, validador e testes estáticos/JS. O renderizador só aceita aliases com doador direto, caminho, origem e evidência correspondentes. O PNG permanece disponível como arquivo individual no Git pelo caminho do doador. Não contabilizar aliases como rasters novos.
+
+
+### Mapas no pacote privado (1.27.15)
+
+O formato schema 1 também aceita `map:<código>` (por exemplo, `map:iz_dun02`), com ficha LATAM que corresponda ao mesmo código. Os mapas privados e os do envelope cifrado são exibidos no catálogo e na rota pelo mesmo mecanismo, sem novo APK. O registro de sources e o build aceitam os códigos diretos da missão em `mapTargets`. Use `plan --direct --board '40–69'` para a fila da placa incluindo mapas em `directPending`. Um registro de ficha ou um teste sintético não constitui imagem instalada.

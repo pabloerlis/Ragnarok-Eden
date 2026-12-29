@@ -195,3 +195,11 @@ Execute [RETOMADA.md](RETOMADA.md), seção **Próxima ação**, usando os núme
 - 16 pontos de NPC/objeto das placas 100–110 e 120–140 cadastrados por ID, nome e coordenada verificados em fichas/mapas LATAM, sem retratos novos. A busca por uma correspondência exata no acervo histórico desses pontos ainda não revelou novos doadores confirmados.
 - 1–39: 14/14 monstros, 3/3 itens, 11/11 mapas de caça/entrega, 1/11 NPCs/objetos. 40–69: 38/53 monstros, 2/15 itens, 1/30 mapas, 1/52 NPCs/objetos. Cobertura direta das demais placas detalhada no relatório; nenhuma delas declarada completa por links.
 - CI 1.27.13 aprovada nas duas rotinas; pacote e testes de web/pipeline 1.27.14 validados localmente. Próxima ação no RETOMADA.md: lacunas diretas 1–39 e 40–69, sem continuar acessos.
+
+
+## 29/12/2026 — 1.27.15: mapas privados e conferência do acervo
+
+- A prioridade continua sendo as imagens diretas das placas. Acesso foi deixado intacto.
+- O acervo pessoal histórico 01 foi efetivamente lido fora do Git: SHA-256 720517a7e8b9ec0aed7cdca2e5830473808722e91244124afed50e19a33ac84c, 155 IDs, zero correspondências às pendências diretas de todas as placas. Os 60 candidatos anteriores não são solução para as lacunas diretas. Nenhum arquivo privado incluído no repositório.
+- Corrigida a limitação do importador privado e envelope para códigos `map:<código>`, validados por ficha exata e assinatura raster. O seletor local oferece os mapas das missões; miniatura e cobertura reconhecem os mapas instalados. O pipeline inclui `mapTargets` e `mapPending`, com inclusão de mapas em `directPending`. Não requer APK novo.
+- CI 1.27.14 aprovada. Testes locais com raster sintético (mapa iz_dun02) validam o registro, o pipeline, o render e a leitura do cache cifrado; não são imagens de jogo instaladas. Cobertura real mantém 274 rasters históricos e as mesmas frações diretas. Próxima ação: novo acervo efetivo para preencher 1–39 / 40–69; não repetir a comparação do lote 01 sem mudança de insumo.

@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.27.14** · **343** missões.
+- Catálogo: **1.27.15** · **343** missões.
 - Placas: **7/7**; pontos NPC/objeto cadastrados: **109/311**.
 - Monstros nomeados em missões e acessos: **178/365**; itens: **5/77**; mapas: **11/245**.
 - Arquivos raster locais/agrupados: **274**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **225/300** arquivos · **3,638,334** bytes / 32 MiB.
+- Manifesto: **225/300** arquivos · **3,639,631** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -44,7 +44,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 ## Fila de IDs estruturados
 
 - **710** IDs distintos sem imagem: NPC/objeto: 218, Monstros: 233, Itens: 259.
-- Mapas e referências sem ID estão na tabela por grupo, não no total de IDs numéricos.
+- **184** mapas diretos sem imagem (códigos exatos); aparecem em mapPending e no recorte directPending. Referências sem ID estão na tabela por grupo.
 - Itens Éden sem identidade: 0; ocorrências sem identidade nos episódios: 772.
 
 ## Episódios e acessos

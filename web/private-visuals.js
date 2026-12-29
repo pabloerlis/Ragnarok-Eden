@@ -3,7 +3,7 @@
 // character backup never touch this store. No remote images or scripts execute.
 (function(root){
   const MAX_IMAGE=350000,MAX_PACK=16000000,MAX_TOTAL=24000000,MAX_ENTRIES=1800;
-  const KEY=/^(npc|mob|item):([1-9]\d{0,8})$/;
+  const KEY=/^(?:(?:npc|mob|item):[1-9]\d{0,8}|map:[a-z0-9_]{1,40})$/;
   const cache=new Map(),bundled=new Map(),encrypted=new Map();
   let encryptedStatus="unsupported",encryptedProblem="",encryptedGeneration=0;
   let bundleProblem='';
@@ -14,6 +14,10 @@
   function sourceMatches(key,source){
     if(typeof key!=='string'||!KEY.test(key)||typeof source!=='string'||source.length>1024||/\s/.test(source))return false;
     const [kind,id]=key.split(':');
+    if(kind==='map'){
+      const ragnaMap=new RegExp('^https://ragnaplace\\.com/(?:(?:pt|en|es|de|zh-s|zh-t|ja)/ro/latam|pt/laro-pt)/map/'+id+'(?:/[a-z0-9-]+)?/?$');
+      return ragnaMap.test(source)||source==='https://latamro.com/mapa/'+id||source==='https://latamro.com/mapa/'+id+'/';
+    }
     const ragna=new RegExp('^https://ragnaplace\\.com/(?:pt|en|es|de|zh-s|zh-t|ja)/ro/latam/'+kind+'/'+id+'(?:/[a-z0-9-]+)?/?$');
     return ragna.test(source)||(kind==='mob'&&(source==='https://latamro.com/monstro/'+id+'/'||source==='https://latamro.com/monstro/'+id));
   }
@@ -160,6 +164,14 @@
     for(const r of Object.values(catalog?.boardReferences||{}))add('npc',r.id,r.name,r.url);
     for(const [name,r] of Object.entries(catalog?.monsterReferences||{}))add('mob',r.id,name,r.url);
     for(const [name,r] of Object.entries(catalog?.itemReferences||{}))add('item',r.id,name,r.url);
+    // Map codes are exact identifiers too. Preserve the catalogue's existing
+    // source when compatible, otherwise use a canonical database reference.
+    const mapCodes=new Set((catalog?.quests||[]).flatMap(q=>q.maps||[]));
+    for(const code of mapCodes){
+      if(!/^([a-z0-9_]{1,40})$/.test(code))continue;
+      const key='map:'+code,source=catalog?.mapLinks?.[code];
+      add('map',code,catalog?.mapLabels?.[code]||code,sourceMatches(key,source)?source:'https://latamro.com/mapa/'+code+'/');
+    }
     for(const q of catalog?.quests||[])for(const r of q.access?.visuals||[])add(r.kind,r.id,r.name,r.url);
     for(const e of episodes?.episodes||[]){
       const entries=[...(e.main||[]).flatMap(p=>p.steps||[]),...(e.side||[]).flatMap(p=>p.steps||[]),...(e.daily||[]),...(e.equipment||[])];
@@ -195,6 +207,6 @@
     const row=cache.get(kind+':'+id)||encrypted.get(kind+':'+id)||bundled.get(kind+':'+id);
     return row?'data:'+row.mime+';base64,'+row.data:'';
   }
-  function stats(){const counts={npc:0,mob:0,item:0};let local=0;for(const [k,row] of cache){counts[k.split(':')[0]]++;if(row.provenance?.type==='local')local++;}const all=new Set([...cache.keys(),...bundled.keys(),...encrypted.keys()]),availableCounts={npc:0,mob:0,item:0};for(const key of all)availableCounts[key.split(':')[0]]++;return {ready,problem,bundleProblem,encryptedStatus,encryptedProblem,encrypted:encrypted.size,total:cache.size,bundled:bundled.size,available:all.size,availableCounts,counts,local};}
+  function stats(){const counts={npc:0,mob:0,item:0,map:0};let local=0;for(const [k,row] of cache){counts[k.split(':')[0]]++;if(row.provenance?.type==='local')local++;}const all=new Set([...cache.keys(),...bundled.keys(),...encrypted.keys()]),availableCounts={npc:0,mob:0,item:0,map:0};for(const key of all)availableCounts[key.split(':')[0]]++;return {ready,problem,bundleProblem,encryptedStatus,encryptedProblem,encrypted:encrypted.size,total:cache.size,bundled:bundled.size,available:all.size,availableCounts,counts,local};}
   root.EdenVisuals=Object.freeze({load,reloadEncrypted,importPack,clear,get,stats,parse,parseBundle,validateRecord,sourceMatches,imageSourceValid,readLocalFile,references});
 })(typeof window!=='undefined'?window:globalThis);

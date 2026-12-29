@@ -74,7 +74,7 @@ def render(repo):
         "", "## Fila de IDs estruturados", "",
         f"- **{len(plan['pending'])}** IDs distintos sem imagem: " +
         ", ".join(f"{name}: {pending.get(kind, 0)}" for kind, name in zip(KINDS[1:4], LABELS[1:4])) + ".",
-        "- Mapas e referências sem ID estão na tabela por grupo, não no total de IDs numéricos.",
+        f"- **{len(plan['mapPending'])}** mapas diretos sem imagem (códigos exatos); aparecem em mapPending e no recorte directPending. Referências sem ID estão na tabela por grupo.",
         f"- Itens Éden sem identidade: {c['unresolvedQuestItemNames']}; ocorrências sem identidade nos episódios: {c['unresolved']}.",
         "", "## Episódios e acessos", "", "| Episódio | IDs com imagem / identificados | Ocorrências sem ID |",
         "|---|---:|---:|",
