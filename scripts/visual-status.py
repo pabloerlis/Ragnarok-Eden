@@ -35,6 +35,8 @@ def render(repo):
         return f"{counter['image']}/{sum(counter.values())}" if counter else "—"
     missions = [mission for board in plan["missionsByBoard"].values() for mission in board]
     all_rows = entities(missions, by_name=True)
+    direct,_ = runpy.run_path(str(repo/"scripts/visual-pipeline.py"))["inventory"](repo,include_access=False)
+
     pending = Counter(row["kind"] for row in plan["pending"])
     lines = [
         "# Status visual — gerado automaticamente",
@@ -48,13 +50,21 @@ def render(repo):
         f"- Manifesto: **{len(m['files'])}/300** arquivos · **{sum(row['size'] for row in m['files']):,}** bytes / 32 MiB.",
         f"- Envelope: **{c['encryptedEnvelope']}**. Conteúdo privado sem chave não é contabilizado.",
         "",
-        "## Cobertura por placa/grupo",
+        "## Prioridade: somente entidades diretas das placas",
         "",
-        "Cada célula corresponde a imagens disponíveis / entidades distintas no grupo. NPCs incluem rótulos regionais sem ID e os pontos de acesso com identidade cadastrada; monstros, itens e mapas incluem as cadeias de acesso estruturadas; um mesmo sprite pode atender mais de um ponto. Sem ID inclui também pontos de acesso ainda não identificados, que podem ser portais. Links, fixtures e imagens privadas não verificadas não contam. Estes números não comprovam download no Android.",
+        "Entidades diretas das missões, sem pré-requisitos de mapa: placas, NPCs/objetos, alvos, itens e mapas de caça/entrega. Imagens disponíveis / total distinto; fontes de drop e exemplos de mapa são referências complementares.",
         "",
         "| Grupo | Missões | " + " | ".join(LABELS) + " | Sem ID |",
         "|---|---:|" + "---:|" * (len(KINDS) + 1),
     ]
+    for board,batch in direct["missionsByBoard"].items():
+        if board in ("SJM","Diárias"):continue
+        rows=entities(batch)
+        cells=[cell(counts(rows,kind)) for kind in KINDS]
+        lines.append("| "+" | ".join([board,str(len(batch)),*cells,str(sum(e["status"]=="identity" for e in rows))])+" |")
+    lines.extend(["","## Cobertura geral (inclui acessos, etapa posterior)","",
+                  "Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complementares; pontos sem ID podem ser portais. Links e imagens privadas não verificadas não contam.","",
+                  "| Grupo | Missões | "+" | ".join(LABELS)+" | Sem ID |","|---|---:|"+"---:|"*(len(KINDS)+1)])
     for board, batch in plan["missionsByBoard"].items():
         rows = entities(batch)
         cells = [cell(counts(rows, kind)) for kind in KINDS]
@@ -80,7 +90,7 @@ def render(repo):
                       ", ".join(f"{k}: {v}" for k, v in sorted(candidates.items())) +
                       ". Candidatos, não imagens instaladas. Nenhum dado privado é incluído neste relatório."])
     lines.extend(["", "## Fila detalhada", "",
-                  "Regere localmente com `python3 scripts/visual-pipeline.py plan --board '1–39' --next 30` (substitua a placa). O JSON `.visual-cache/queue.json` contém `missionsByBoard`, `pending` e `unresolved`. Não é necessário reconstruir a lista pelo chat.", ""])
+                  "Regere localmente com `python3 scripts/visual-pipeline.py plan --direct --board '1–39' --next 30` (substitua a placa). O JSON `.visual-cache/queue.json` contém `missionsByBoard`, `pending` e `unresolved`. Não é necessário reconstruir a lista pelo chat.", ""])
     return "\n".join(lines)
 
 

@@ -186,3 +186,12 @@ Execute [RETOMADA.md](RETOMADA.md), seção **Próxima ação**, usando os núme
 - Fila e relatório incluem entidades estruturadas e mapas de etapas. Ainda há lacunas em todos os grupos exceto as 7 placas; falta detalhar Anel do Rei Sábio/Manuk/El Dicastes/Doha e confirmar os pontos pendentes das cadeias anteriores. O acervo disponível permanece em 274 rasters, 109/295 pontos NPC/objeto cadastrados, 178/365 monstros, 5/77 itens, 11/245 mapas.
 - Versão anterior 1.27.12 aprovada nas duas CI. Validação local da nova versão, testes unitários de acesso e pipeline, regressão browser adicionada ao CI. Android físico ainda não verificado. Não recompilar APK.
 - Próxima ação: [RETOMADA.md](RETOMADA.md).
+
+
+## 29/12/2026 — 1.27.14: as placas passam à frente dos acessos
+
+- Solicitação explícita: terminar imagens diretas das placas, deixando quests de acesso por último. AGENTS.md e RETOMADA.md atualizados; `plan --direct --board PLACA --next 30` separa a fila da placa do acesso. STATUS_VISUAL inclui tabela direta antes da cobertura geral.
+- Nas missões diretas, os retratos existentes dos solicitantes passaram para a ficha principal; fontes de drop verificadas (35 nomes distintos com sprites existentes em fichas de 34 missões de coleta/entrega) e exemplos de monstros nos mapas (15 nomes distintos com sprites existentes em 10 missões) são exibidos em menus recolhíveis. Os que não têm imagem mostram a lacuna; não contam como objetivos novos. Nenhum raster novo.
+- 16 pontos de NPC/objeto das placas 100–110 e 120–140 cadastrados por ID, nome e coordenada verificados em fichas/mapas LATAM, sem retratos novos. A busca por uma correspondência exata no acervo histórico desses pontos ainda não revelou novos doadores confirmados.
+- 1–39: 14/14 monstros, 3/3 itens, 11/11 mapas de caça/entrega, 1/11 NPCs/objetos. 40–69: 38/53 monstros, 2/15 itens, 1/30 mapas, 1/52 NPCs/objetos. Cobertura direta das demais placas detalhada no relatório; nenhuma delas declarada completa por links.
+- CI 1.27.13 aprovada nas duas rotinas; pacote e testes de web/pipeline 1.27.14 validados localmente. Próxima ação no RETOMADA.md: lacunas diretas 1–39 e 40–69, sem continuar acessos.

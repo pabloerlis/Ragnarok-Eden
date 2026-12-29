@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.13",
+  "version": "1.27.14",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-29",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -21713,6 +21713,102 @@
         "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5987/camareiro",
         "sharedSpriteFromNpc": 5987
       }
+    },
+    "yuno_fild03 40/150": {
+      "id": 8617,
+      "name": "Diligente do Museu",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/8617/diligente-do-museu",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild03"
+    },
+    "glast_01 213/294": {
+      "id": 2117,
+      "name": "Padre Lúcifer",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2117/padre-lucifer",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/glast_01"
+    },
+    "glast_01 67/193": {
+      "id": 2118,
+      "name": "Thiago",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2118/thiago",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/glast_01"
+    },
+    "rachel 91/134": {
+      "id": 6903,
+      "name": "Barista",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6903/barista",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/rachel"
+    },
+    "yuno_fild07 232/176": {
+      "id": 8632,
+      "name": "Membro Ernesto",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/8632/membro-ernesto",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild07"
+    },
+    "yuno_fild07 228/172": {
+      "id": 8634,
+      "name": "Líder Maximus",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/8634/lider-maximus",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild07"
+    },
+    "hugel 198/105": {
+      "id": 2579,
+      "name": "Morband",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2579/morband",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/hugel"
+    },
+    "nameless_n 243/237": {
+      "id": 5260,
+      "name": "Rotert",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5260/rotert",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/nameless_n"
+    },
+    "rachel 247/120": {
+      "id": 6902,
+      "name": "Fazendeiro Cheda",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6902/fazendeiro-cheda",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6902/fazendeiro-cheda"
+    },
+    "ra_fild01 225/325": {
+      "id": 6739,
+      "name": "Caçador Sarim",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6739/cacador-sarim",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6996/vendedor-de-reliquias-sagradas"
+    },
+    "ice_dun01 149/168": {
+      "id": 2713,
+      "name": "Amigo do Mago",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2713/amigo-do-mago",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5822/catalogador-magico"
+    },
+    "tha_t01 160/84": {
+      "id": 7517,
+      "name": "Felícia",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7517/felicia",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/tha_t01/torre-de-thanatos-1"
+    },
+    "tha_t01 162/84": {
+      "id": 7518,
+      "name": "Talita",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7518/talita",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/tha_t01/torre-de-thanatos-1"
+    },
+    "rachel 161/243": {
+      "id": 6904,
+      "name": "Noviça Thelma",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6904/novica-thelma",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6904/novica-thelma"
+    },
+    "lighthalzen 328/202": {
+      "id": 3894,
+      "name": "Vestígios",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3894/vestigios",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/3894/vestigios"
+    },
+    "geffen 129/46": {
+      "id": 1980,
+      "name": "Mingmin",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1980/mingmin",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/1980/mingmin"
     }
   },
   "boardReferences": {

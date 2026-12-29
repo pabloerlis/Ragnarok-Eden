@@ -48,7 +48,7 @@ def source_matches(key, url):
     ) or (kind == "mob" and url in (f"https://latamro.com/monstro/{ident}", f"https://latamro.com/monstro/{ident}/")))
 
 
-def inventory(repo):
+def inventory(repo, include_access=True):
     web = repo / "web"
     catalog, episodes = read(web / "quests.json"), read(web / "episodes.json")
     sprite_text = (web / "monster-sprites.js").read_text()
@@ -100,11 +100,12 @@ def inventory(repo):
             coord=quest.get(field)
             if coord:
                 coord=re.sub(r"^(\S+) (\d+) (\d+)$",r"\1 \2/\3",coord)
+                if quest.get("npc")=="Monstrólogo" and coord=="moc_para01 16/33":coord="moc_para01 18/35"
                 ref=catalog["npcReferences"].get(coord)
                 record("npc",ref["name"] if ref else quest.get(name_field) or coord,f"npc:{ref['id']}" if ref else None,bool(ref and ref.get("image")))
             elif field=="npcCoord" and quest.get("npc") and not quest.get("regionalNpcCoords"):
                 record("npc",quest["npc"],None)
-        access=quest.get("access",{})
+        access=quest.get("access",{}) if include_access else {}
         if access.get("type") in ("npc","quest") and access.get("navi"):
             coord=re.sub(r"^(\S+) (\d+) (\d+)$",r"\1 \2/\3",access["navi"])
             ref=catalog["npcReferences"].get(coord)
@@ -375,6 +376,7 @@ def main():
     plan = sub.add_parser("plan", help="Inventário deduplicado, sem imagens ou chamadas de rede")
     plan.add_argument("--out", type=Path, default=Path(".visual-cache/queue.json"))
     plan.add_argument("--board", help="Resumo e fila por placa (ex.: 40–69)")
+    plan.add_argument("--direct", action="store_true", help="Somente entidades diretas das missões, sem cadeias de acesso")
     plan.add_argument("--next", type=int, default=0, help="Imprimir somente os próximos N registros")
     buildp = sub.add_parser("build", help="Baixar/verificar somente as fontes aprovadas, preparar pacote")
     buildp.add_argument("--registry", type=Path, default=Path("docs/visual-sources.json"))
@@ -385,21 +387,26 @@ def main():
     buildp.add_argument("--version", help="Nova versão do catálogo, obrigatória com --apply")
     args = p.parse_args()
     repo = args.repo.resolve()
-    report, baseline = inventory(repo)
+    report, baseline = inventory(repo, include_access=not (args.command=="plan" and args.direct))
     if args.command == "plan":
         args.out.parent.mkdir(parents=True, exist_ok=True)
+        if args.direct:
+            eligible=[m for b,ms in report["missionsByBoard"].items() if b not in ("SJM","Diárias") and (not args.board or b==args.board) for m in ms]
+            keys={e["key"] for m in eligible for e in m["entities"] if e["status"]=="pending"}
+            report["directPending"]=[r for r in report["pending"] if r["key"] in keys]
+            report["directScope"]=args.board or "Placas do Éden"
         args.out.write_bytes(wire(report))
         if not 0 <= args.next <= 100:
             p.error("--next deve estar entre 0 e 100")
         c=report["coverage"]
         print(f'Imagens históricas: {c["historicalNamedMonsters"]}; bundle público: {c["publicBundle"]}; Git por ID: {c["gitIndexed"]}; IDs pendentes: {c["missingUnique"]}; ocorrências sem ID em episódios: {c["unresolved"]}; itens Éden sem ID: {c["unresolvedQuestItemNames"]}; envelope: {c["encryptedEnvelope"]}.')
         pending=report["pending"]
-        if args.board:
-            missions=report["missionsByBoard"].get(args.board)
+        if args.board or args.direct:
+            missions=report["missionsByBoard"].get(args.board) if args.board else [m for board,ms in report["missionsByBoard"].items() if board not in ("SJM","Diárias") for m in ms]
             if missions is None: p.error("Placa não encontrada")
             from collections import Counter
             unique={(e["kind"],e["key"] or e["name"]):e for m in missions for e in m["entities"]}
-            print(f"{args.board}: {len(missions)} missões")
+            print(f"{args.board or 'Placas do Éden'}: {len(missions)} missões")
             keys={e["key"] for e in unique.values() if e["status"]=="pending"}
             for kind in sorted({k[0] for k in unique}):
                 counts=Counter(e["status"] for e in unique.values() if e["kind"]==kind)

@@ -178,6 +178,16 @@ setImmediate(()=>{
   const rudus=run("accessReference(db.quests.find(q=>q.name==='Depósito Rudus I').access)");
   for(const name of ['Tess (Philopontess)','Elena Bolkova','Lukie','Membro da Rebelião'])assert.ok(rudus.includes('alt="'+name+'"'),name);
   assert.match(rudus,/Caçar 10 Dolor/);
+  // Direct plates: portraits are not hidden inside the access details, and
+  // map examples and verified item drops reuse exact, existing monster PNGs.
+  const drop=run("boardDropVisuals(db.quests.find(q=>q.objectives.some(o=>o.target==='Coração de Sereia')))");
+  assert.match(drop,/Monstros que fornecem os itens/);
+  assert.match(drop,/assets\/mobs\/obeaune.png/);
+  assert.match(run("boardMapMonsterVisuals(db.quests.find(q=>q.maps.includes('verus01')))"),/Monstros registrados nos mapas/);
+  assert.match(run("boardNpcVisuals(db.quests.find(q=>q.npc==='Zeca'))"),/alt="Zeca"/);
+  assert.match(run("boardNpcVisuals(db.quests.find(q=>q.npc==='Padre Lúcifer'))"),/Padre Lúcifer/);
+  assert.doesNotMatch(run("boardNpcVisuals(db.quests.find(q=>q.npc==='Padre Lúcifer'))"),/<img[^>]+alt="Padre Lúcifer"/);
+
   // Shared prerequisites must remain scoped to the dependent Eden missions.
   for(const title of ['Banquete Real','Terra Gloria','Novo Mundo · acesso rápido','Alternativa ao acesso rápido · Outra Dimensão']) assert.ok(rudus.includes(title),title);
   assert.doesNotMatch(rudus,/17.1 · Ilusión<\/summary>/);
@@ -273,7 +283,7 @@ setImmediate(()=>{
   vm.runInContext(fs.readFileSync('web/monster-sprites.js','utf8'),context);
   run("window.EdenVisuals={get:()=>'',stats:()=>({total:0,bundled:0,availableCounts:{item:0}})}");
   const coverage=run("visualSettings()");
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>109/295','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/245'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>109/311','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/245'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===25074?'git-visuals/item-25074.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>6\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");

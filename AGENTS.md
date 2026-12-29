@@ -21,6 +21,10 @@ O proprietário esclareceu que Ragnarok Eden é uma ferramenta de consulta exclu
 
 Leve essa finalidade em conta sem solicitar que o proprietário a explique novamente. Priorize execução efetiva: não repita discussões genéricas sobre a finalidade pessoal, nem apresente inventários como imagens integradas. Quando um insumo técnico ou recurso não estiver disponível, indique concretamente o que falta e prossiga com o trabalho possível. Preserve a privacidade do acervo pessoal; o fato de o projeto estar atualmente em um Git público não muda a finalidade declarada nem torna pública uma biblioteca privada.
 
+## Prioridade vigente — placas primeiro (29/12/2026)
+
+Completar primeiro as imagens diretas de todas as placas do Éden, incluindo Entrega e Especiais: monstros, mapas de caça e entrega, itens, NPCs/objetos e placas. **Deixar quests de acesso e suas imagens para depois de concluir as placas.** Não retomar campanhas de acesso enquanto houver trabalho direto das placas. Use `python3 scripts/visual-pipeline.py plan --direct --board '40–69' --next 30` (substitua a placa) e a primeira tabela de STATUS_VISUAL.md. O campo `directPending` contém os IDs pendentes do recorte; `missionsByBoard` contém também mapas e rótulos sem identidade. Não declarar uma imagem preenchida apenas por ter ficha ou imagem de uma variante parecida.
+
 ## Contexto do produto
 
 - Guia independente, não comercial e de uso pessoal do proprietário, de missões do Grupo do Éden para Ragnarok Online **LATAM / Nidhogg**, em português (Brasil). Não é um cliente do jogo e não interage automaticamente com o servidor.

@@ -417,7 +417,7 @@ function npcReferenceLink(coord) {
   const ref=refs&&Object.prototype.hasOwnProperty.call(refs,key)?refs[key]:null;
   const link=verifiedNpcLink(ref);
   const thumbnail=link?referenceThumbnail(ref,'npcs'):'';
-  return link?'<span class="monster-reference npc-reference'+(thumbnail?' has-thumbnail':'')+'">'+thumbnail+'<span>'+(thumbnail?'<strong>'+esc(ref.name)+'</strong>':window.EdenGitVisuals?.supported()?'<strong>'+esc(ref.name)+'</strong> · Imagem ainda não cadastrada':'Imagem não instalada · Ver referência online: '+link)+'</span></span>':'';
+  return link?'<span class="monster-reference npc-reference'+(thumbnail?' has-thumbnail':'')+'">'+thumbnail+'<span>'+(thumbnail?'<strong>'+esc(ref.name)+'</strong>':window.EdenGitVisuals?.supported()?'<strong>'+esc(ref.name)+'</strong> · Imagem ainda não cadastrada':'<strong>'+esc(ref.name)+'</strong> · Imagem não instalada · '+link)+'</span></span>':'';
 }
 // Access coordinates can also denote a portal or generic point. Only render an
 // NPC when the exact coordinate is already registered, never by title similarity.
@@ -539,6 +539,32 @@ function monsterThumbnail(o) {
 }
 // The same verified objective images are also used in compact related-hunt
 // and Booster rows. Keep text even when the individual image is missing.
+// Direct board references, independent of the access campaign.
+function boardSupportMonsters(names){
+  return '<div class="compact-objectives">'+[...new Set(names)].map(name=>{
+    const img=monsterThumbnail({action:'caçar',target:name});
+    return '<span class="compact-objective">'+img+'<span>'+esc(name)+(!img?' <small class="muted">· imagem pendente</small>':'')+'</span></span>';
+  }).join('')+'</div>';
+}
+function boardDropVisuals(q){
+  const rows=q.objectives.filter(o=>o.action!=='caçar'&&db.dropRelations?.[o.target]?.monsters?.length);
+  if(!rows.length)return '';
+  return '<details class="map-section board-drop-visuals"><summary>Monstros que fornecem os itens</summary>'+rows.map(o=>{
+    const rel=db.dropRelations[o.target];
+    return '<div class="map-section"><strong>'+esc(o.target)+'</strong>'+boardSupportMonsters(rel.monsters)+externalLink(rel.source,'Fonte do drop')+'</div>';
+  }).join('')+'</details>';
+}
+function boardMapMonsterVisuals(q){
+  const maps=q.maps.filter(m=>Array.isArray(db.mapMonsters?.[m])&&db.mapMonsters[m].length);
+  return maps.length?'<details class="map-section board-map-monsters"><summary>Monstros registrados nos mapas</summary>'+maps.map(m=>'<div class="map-section"><strong>'+esc(db.mapLabels?.[m]||m)+'</strong>'+boardSupportMonsters(db.mapMonsters[m])+'</div>').join('')+'</details>':'';
+}
+function boardNpcVisuals(q){
+  if(!q.npcCoord||['daily','sjm'].includes(q.kind))return '';
+  const special=q.npc==='Monstrólogo'&&q.npcCoord==='moc_para01 16 33';
+  const coord=special?'moc_para01 18/35':q.npcCoord;
+  if((q.regionalNpcCoords||[]).includes(coord.replace(/^(\S+) (\d+) (\d+)$/,'$1 $2/$3')))return '';
+  return '<div class="map-section board-npc-visuals"><div class="map-section-heading"><span>Solicitante / modo história</span></div><div class="map-line">'+gitVisualThumbnail('map',coord.split(' ')[0],coord.split(' ')[0])+mapButton(coord)+'</div>'+(npcReferenceLink(coord)||'<span>'+esc(q.npc||coord)+' · Imagem pendente</span>')+(special?'<small>Quadro das Missões Especiais em 16/33; Monstrólogo em 18/35.</small>':'')+'</div>';
+}
 function compactObjectiveSummary(objectives){
   return '<div class="compact-objectives">'+(objectives||[]).map(o=>'<span class="compact-objective">'+monsterThumbnail(o)+'<span>'+esc((o.count!=null?number(o.count)+' × ':'')+o.target)+'</span></span>').join('')+'</div>';
 }
@@ -600,28 +626,26 @@ function card(q,forceOpen=false,rewardKind='base') {
   const aliases=q.objectives.flatMap(o=>Array.isArray(o.aliases)&&o.aliases.length?[o.target+': '+o.aliases.join(', ')]:[]);
   const links=q.maps.map(m=>externalLink(db.mapLinks?.[m],db.mapLabels?.[m]||m)).filter(Boolean);
   const elementSources=[...new Set(q.objectives.map(o=>o.elementSource).filter(Boolean))].map(v=>externalLink(db.sources[v]||v,'Fonte do elemento')).filter(Boolean);
-  const monsters=q.maps.filter(m=>Array.isArray(db.mapMonsters?.[m])&&db.mapMonsters[m].length).map(m=>'<p><strong>'+esc(db.mapLabels?.[m]||m)+'</strong> · '+esc(db.mapMonsters[m].join(', '))+'</p>').join('');
+
   return start+'<div class="quest-body" id="quest-body-'+id+'">'+
     '<div class="quest-context"><span>'+esc(title)+'</span></div>'+
     '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+nums+imageCredit+monsterReferenceLinks(q)+'</div>'+
     '<div class="map-section"><div class="map-section-heading"><span>'+(q.kind==='delivery'?'Local da entrega':'Mapa'+(q.maps.length>1?'s':''))+'</span><span class="evidence '+(mapSourced?'sourced':'suggested')+'">'+esc(mapBadge)+'</span></div><div class="map-line">'+(q.maps.length?q.maps.map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)).join(''):'<span class="muted">Mapa a confirmar</span>')+'</div></div>'+
     (q.regionalNpcCoords?.length?'<div class="map-section"><div class="map-section-heading"><span>NPCs da história regional</span></div><p class="muted">'+esc(q.regionalNote||'')+'</p>'+q.regionalNpcCoords.map(coord=>'<div class="map-line">'+mapButton(coord.replace('/',' '))+'</div>'+npcReferenceLink(coord)).join('')+(q.regionalObjects||[]).map(o=>'<div class="map-line"><strong>'+esc(o.name)+'</strong>'+(o.coord?mapButton(o.coord.replace('/',' ')):'')+'</div><p class="muted">'+esc(o.note)+' · Imagem pendente</p>').join('')+'</div>':'')+
     (q.regionalTargetCoords?.length?'<details class="map-section"><summary>Pontos de interação · '+esc(db.npcReferences?.[q.regionalTargetCoords[0]]?.name||'Alvos regionais')+' ('+q.regionalTargetCoords.length+')</summary>'+q.regionalTargetCoords.map(coord=>'<div class="map-line">'+mapButton(coord.replace('/',' '))+'</div>'+npcReferenceLink(coord)).join('')+'</details>':'')+
-    repeatInfo(q)+relatedHuntPanel(q,relations)+
+    boardNpcVisuals(q)+boardDropVisuals(q)+boardMapMonsterVisuals(q)+repeatInfo(q)+relatedHuntPanel(q,relations)+
     '<div class="access-row"><span class="access-tag '+esc(access.type)+'">'+(access.type==='quest'?'⚿':access.type==='npc'?'⌖':access.type==='item'?'◈':'?')+' '+esc(accessible)+(access.title?' · '+esc(access.title):'')+'</span></div>'+
     (review?'<p class="review-note">'+esc(review)+'</p>':'')+
     '<dl class="rewards"><div><dt>XP base</dt><dd>'+number(q.xpBase)+'</dd></div><div><dt>XP classe</dt><dd>'+number(q.xpJob)+'</dd></div>'+(q.coins?'<div class="coin"><dt>Moedas do Éden</dt><dd>'+number(q.coins)+'</dd></div>':'')+'</dl>'+
     '<div class="actions"><button class="'+(s==='delivered'||(s==='available'&&locked)?'secondary':'primary')+'" data-action="advance" data-id="'+id+'">'+act+'</button><button class="secondary favorite-button" data-action="favorite" data-id="'+id+'" aria-pressed="'+Boolean(favorite(q))+'">'+(favorite(q)?'★ Favorita':'☆ Favoritar')+'</button><button class="secondary" data-action="detail" data-id="'+id+'" aria-expanded="'+expanded+'" aria-controls="details-'+id+'">'+(expanded?'Fechar detalhes':'Detalhes')+'</button></div>'+
     '<div class="details" id="details-'+id+'" '+(expanded?'':'hidden')+'><strong>Acesso</strong><p>'+esc(access.note||'Requisito não documentado. Confirme no jogo.')+'</p>'+
     accessReference(access)+
-    (q.npc?'<strong>Solicitante / modo história</strong><p>'+esc(q.npc)+'</p>':'')+
-    (q.npcCoord?'<div class="map-line">'+mapButton(q.npcCoord)+'</div>'+npcReferenceLink(q.npcCoord):'')+
-    (q.npc==='Monstrólogo'&&q.npcCoord==='moc_para01 16 33'?'<p class="monster-reference">O quadro de Missões Especiais fica em 16/33; o Monstrólogo aparece em 18/35 na base LATAM.</p><div class="map-line">'+mapButton('moc_para01 18/35')+'</div>'+npcReferenceLink('moc_para01 18/35'):'')+
+    (q.npc&&!q.npcCoord?'<strong>Solicitante / modo história</strong><p>'+esc(q.npc)+'</p>':'')+
     '<strong>Confiabilidade do mapa</strong><p>'+(!q.maps.length?'O catálogo não registrou um mapa válido para esta missão. Confira fontes e a placa no jogo.':mapSourced?'Mapa registrado em fonte consultada. A citação não confirma, por si só, todos os objetivos ou regras de acesso do Nidhogg.':'Mapa sugerido por associação de monstros ou área. Verifique a presença dos objetivos no LATAM.')+'</p>'+
     (links.length?'<strong>Referências de mapa</strong><div class="source-list">'+links.join(' · ')+'</div>':'')+
     (q.objectiveEvidence?'<strong>Confiabilidade dos objetivos</strong><p>'+esc(q.objectiveEvidence==='client'?'Descrição do cliente PT-LATAM encontrada. Confira nomes, quantidades e eventuais divergências com o contador da missão.':'Objetivos de referência comunitária; confirme na placa.')+'</p>':'')+
     (elementSources.length?'<strong>Propriedades dos alvos</strong><p>Elementos consultados em base de dados LATAM.</p><div class="source-list">'+elementSources.join(' · ')+'</div>':'')+
-    (monsters?'<strong>Exemplos de monstros nos mapas (não são objetivos adicionais)</strong>'+monsters:'')+
+
     (aliases.length?'<strong>Outros nomes dos alvos</strong><p>'+esc(aliases.join(' · '))+'</p>':'')+
     '<strong>Fontes da ficha</strong><div class="source-list">'+(sourceLinks(q)||'<span class="muted">Sem referência específica.</span>')+'</div>'+
     (e.selected?'<button class="secondary danger mini-btn" data-action="remove" data-id="'+id+'">Remover da rota e zerar progresso</button>':'')+'</div></div></article>';

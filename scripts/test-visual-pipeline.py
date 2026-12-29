@@ -20,6 +20,13 @@ assert all(not r["historicalLocal"] for r in plan["pending"])
 assert len(plan["identified"]) == plan["coverage"]["unique"]
 assert plan["coverage"]["unresolvedQuestItemNames"]==0
 assert len(plan["missionsByBoard"]["40–69"])==34
+direct,_=m["inventory"](root,include_access=False)
+first=[e for q in direct["missionsByBoard"]["1–39"] for e in q["entities"]]
+assert {e["key"] for e in first if e["kind"]=="npc" and e["status"]=="pending"}
+assert all(e["status"]=="image" for e in first if e["kind"] in ("board","mob","map","item"))
+assert not any(e["kind"]=="access" for qs in direct["missionsByBoard"].values() for q in qs for e in q["entities"])
+assert any(e["key"]=="npc:2117" and e["status"]=="pending" for q in direct["missionsByBoard"]["100–110"] for e in q["entities"])
+
 entities=[e for q in plan["missionsByBoard"]["40–69"] for e in q["entities"]]
 assert any(e["key"]=="item:25074" and e["status"]=="pending" for e in entities)
 assert any(e["key"]=="item:950" and e["status"]=="image" for e in entities)
