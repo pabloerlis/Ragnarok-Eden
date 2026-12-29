@@ -4,22 +4,22 @@
 
 ## 1. Onde paramos
 
-- Repositório: [pabloerlis/Ragnarok-Eden](https://github.com/pabloerlis/Ragnarok-Eden), branch `main`. Catálogo **1.27.3**; o [CI dessa versão](https://github.com/pabloerlis/Ragnarok-Eden/actions/runs/52410383206) passou. Android físico ainda não verificado.
+- Repositório: [pabloerlis/Ragnarok-Eden](https://github.com/pabloerlis/Ragnarok-Eden), branch `main`. Catálogo **1.27.4**; o [CI da versão anterior 1.27.3](https://github.com/pabloerlis/Ragnarok-Eden/actions/runs/52410383206) passou. Android físico ainda não verificado.
 - Meta vigente: cada missão, de cada placa e episódio, exibe as imagens dos NPCs, monstros, objetos, itens e mapas diretamente no app. Git é a origem central; atualização pelo botão **Atualizar**, sem novo APK. Link não conta como imagem.
-- Etapa atual: **cobertura visual das placas 1–39 e 40–69**; as demais placas e episódios continuam na fila. Consulte o status gerado para números, não copie totais antigos do histórico.
-- A primeira placa já tem todos os monstros, itens e mapas; restam 7 NPCs individuais e a referência regional de Comodo. A segunda tem 15 monstros, 13 itens, 29 mapas, 8 NPCs com ID e 6 referências regionais sem ID pendentes. Alguns IDs ocorrem em ambas: [fila de 14 IDs distintos](pendencias-npc-placas-1-2.json). Sete classes de sprite já pesquisadas não têm doador no Git: não repita a mesma pesquisa sem nova evidência.
+- Etapa atual: **aproveitamento de mapa e missões relacionadas**, solicitado em 28/12; em paralelo a cobertura visual das placas 1–39 e 40–69 permanece na fila; as demais placas e episódios continuam na fila. Consulte o status gerado para números, não copie totais antigos do histórico.
+- A primeira placa já tem todos os monstros, itens e mapas de caça; restam 10 NPCs individuais, incluindo Churrasqueiro, Seravi e Bunny (Comodo). A referência regional sem identidade foi resolvida. A segunda tem 15 monstros, 13 itens, 29 mapas, 8 NPCs com ID e 6 referências regionais sem ID pendentes. Alguns IDs ocorrem em ambas: [fila de 17 IDs distintos](pendencias-npc-placas-1-2.json). As classes de sprite já pesquisadas não têm doador no Git: não repita a mesma pesquisa sem nova evidência.
 - 60 IDs (36 itens, 24 monstros) do inventário pessoal coincidem com pendências atuais. São apenas candidatos. O envelope está vazio. Para preparar lote protegido compatível, falta a chave **pública** RSA do app: Ajustes → Chave de criptografia → Gerenciar chave → Copiar chave pública. Não solicite chave privada e não reutilize o TXT simétrico legado. Se ainda faltar a chave, avance nas outras tarefas; não pare para pedir a mesma informação a cada chat.
 
 ## 2. Próxima ação — executar
 
-1. Obtenha a main atual, leia [AGENTS.md](../AGENTS.md), este arquivo e o status. Se houver conflito com o histórico, prevalecem código e main atuais.
-2. Gere a fila sem rede:
+1. Obtenha a main atual e leia AGENTS.md, este arquivo e STATUS_VISUAL.md.
+2. **Prioridade nova: aproveitamento de mapa.** Ao expandir uma missão, sugerir outras missões relacionadas em todos os grupos/placas (não somente caçadas extras). Exemplo solicitado: Yeti + Coração Glacial + Titã de Gelo. Conferir nomes, objetivos e códigos reais em quests.json antes de implementar; não associar mapas apenas pelo nome. Reutilizar o motor de filtros/rotas e a interface de caçadas relacionadas já existente. Ranqueie por coincidência de objetivo (abate/coleta associada a drop confirmado), depois por mapa exato compartilhado; informe o motivo de cada relação. Não inventar relação de drop, não contar objetivos genéricos como abate específico. Mostrar elegibilidade, estado atual e ação opcional para adicionar à rota, sem seleção automática. Preservar filtros, progresso e fluxo de atualização web. Testar exemplo do gelo, missões em placas diferentes, casos de mapa semelhante mas código distinto, nível e missão já entregue.
+3. Depois, retomar cobertura visual da placa 1–39 e 40–69 com os comandos:
    ```bash
    python3 scripts/visual-pipeline.py plan --board '1–39' --next 30
    python3 scripts/visual-pipeline.py plan --board '40–69' --next 30
    ```
-   O JSON `.visual-cache/queue.json` tem todas as missões em `missionsByBoard`, cada entidade com `kind/name/key/status`, IDs em `pending` e identidades ainda desconhecidas em `unresolved`. Use essa fila para lotes, não reescreva listas de memória. Priorize NPCs das placas iniciais e lacunas reais de itens e mapas. Confirme rótulos sem ID ou mantenha-os marcados.
-3. Se houver acervo novo, localize correspondências por ID/grupo de sprite LATAM e registre fonte, crédito e SHA-256. Reaproveite arquivos do Git por correspondência comprovada. Para novos rasters válidos use o procedimento abaixo. Se não houver acervo, registre o bloqueio de cada ID e prossiga à próxima lacuna verificável, incluindo reuso exato nos episódios.
+   A fila JSON em `.visual-cache/queue.json` contém todas as missões. A resolução de Comodo introduziu `regionalNpcCoords` e `regionalNote` nas missões: use essas propriedades para os demais grupos regionais, confirmando história e NPCs por duas fontes (wiki LATAM + mapa LATAM); não inventar solicitante da diária. Prossiga pelos NPCs faltantes e por itens/mapas (incluindo mapas das histórias regionais). Não repita a mesma busca de sprite sem novo acervo.
 4. Quando receber a chave pública compatível, verificar o lote pessoal existente, cruzar os 60 IDs com a fila atual e preparar somente o envelope protegido pelo pipeline. Não publicar conteúdo pessoal em claro. Não declare cobertura do envelope sem confirmação da chave e instalação.
 
 ## 3. Procedimento repetível por lote
@@ -45,7 +45,8 @@
 
 ## 4. Ordem das próximas etapas
 
-- [ ] Completar placa 1–39 (NPCs e Comodo).
+- [ ] Implementar sugestões de missões relacionadas por objetivos e mapa, aproveitando o deslocamento.
+- [ ] Completar placa 1–39 (10 NPCs com ID, incluindo Comodo).
 - [ ] Completar placa 40–69.
 - [ ] Completar 70–99, 100–110, 120–140, 130+, Entrega e Especiais, uma de cada vez.
 - [ ] Completar SJM e Diárias/caçadas complementares.

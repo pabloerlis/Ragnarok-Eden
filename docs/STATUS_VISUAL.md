@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.27.3** · **343** missões.
-- Placas: **7/7**; pontos NPC/objeto cadastrados: **105/206**.
+- Catálogo: **1.27.4** · **343** missões.
+- Placas: **7/7**; pontos NPC/objeto cadastrados: **105/209**.
 - Monstros nomeados em missões: **178/345**; itens: **5/43**; mapas: **11/195**.
 - Arquivos raster locais/agrupados: **274**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **225/300** arquivos · **3,442,288** bytes / 32 MiB.
+- Manifesto: **225/300** arquivos · **3,444,291** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Cobertura por placa/grupo
@@ -15,7 +15,7 @@ Cada célula corresponde a imagens disponíveis / entidades distintas no grupo. 
 
 | Grupo | Missões | Placas | NPC/objeto | Monstros | Itens | Mapas | Sem ID |
 |---|---:|---:|---:|---:|---:|---:|---:|
-| 1–39 | 12 | 1/1 | 1/9 | 14/14 | 3/3 | 11/11 | 1 |
+| 1–39 | 12 | 1/1 | 1/11 | 14/14 | 3/3 | 11/11 | 0 |
 | 40–69 | 34 | 1/1 | 0/14 | 38/53 | 2/15 | 1/30 | 6 |
 | 70–99 | 47 | 1/1 | 0/19 | 45/62 | 0/2 | 0/41 | 18 |
 | 100–110 | 40 | 1/1 | 1/14 | 26/42 | 0/7 | 0/24 | 13 |
@@ -28,7 +28,7 @@ Cada célula corresponde a imagens disponíveis / entidades distintas no grupo. 
 
 ## Fila de IDs estruturados
 
-- **592** IDs distintos sem imagem: NPC/objeto: 117, Monstros: 232, Itens: 243.
+- **595** IDs distintos sem imagem: NPC/objeto: 120, Monstros: 232, Itens: 243.
 - Mapas e referências sem ID estão na tabela por grupo, não no total de IDs numéricos.
 - Itens Éden sem identidade: 0; ocorrências sem identidade nos episódios: 67.
 

@@ -148,6 +148,9 @@ Acrescente uma entrada a cada sessão significativa, inclusive se abortada. Regi
 
 - **28/12/2026 — continuidade automatizada (catálogo permanece 1.27.3):** confirmado [CI da 1.27.3](https://github.com/pabloerlis/Ragnarok-Eden/actions/runs/52410383206), bem-sucedido. Criados RETOMADA.md (única próxima ação, procedimentos e checklist), STATUS_VISUAL.md (gerado diretamente do catálogo/manifesto/arquivos), script visual-status.py e checagem no CI. Corrigida a contagem de mapas PNG indexados no Git no inventário, que não eram considerados no planejamento. Sem novos arquivos visuais ou alterações no web/APK; 592 IDs pendentes, mais as lacunas de mapas e identidade. Android físico ainda não validado.
 
+
+- **28/12/2026 — 1.27.4:** identificada a história regional de Comodo anteriormente representada por um rótulo sem ID. Churrasqueiro (1077, comodo 206/304), Seravi (1078, 166/137) e Bunny (1079, 249/300) confirmados pela wiki regional LATAM e pelo mapa LATAM; as três missões da placa 1–39 passam a mostrar os NPCs da história e suas coordenadas separadamente da retirada das diárias no Éden. `regionalNpcCoords` é validado e entra no inventário, eliminando a referência sem ID da placa. O inventário passa de 206 para 209 pontos NPC e de 592 para 595 IDs faltantes; nenhuma nova imagem foi publicada, e a cobertura continua 105 NPCs, 178 monstros, 5 itens e 11 mapas de missão. Reconfirmados os grupos de sprite de Paulinho, Aninha, Soldados e Explorador sem doadores locais; ficha Ambulante confirmada. A fila específica foi atualizada. Nova prioridade solicitada: aproveitar mapa e objetivos compartilhados (Yeti, Coração Glacial, Titã de Gelo), sugerindo missões relacionadas de todas as placas, sem aceitar automaticamente. Ver RETOMADA.md.
+
 ## Próximo passo
 
 Execute [RETOMADA.md](RETOMADA.md), seção **Próxima ação**, usando os números atualizados de [STATUS_VISUAL.md](STATUS_VISUAL.md). Não execute etapas históricas superadas.

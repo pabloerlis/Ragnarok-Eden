@@ -102,8 +102,11 @@ def inventory(repo):
                 coord=re.sub(r"^(\S+) (\d+) (\d+)$",r"\1 \2/\3",coord)
                 ref=catalog["npcReferences"].get(coord)
                 record("npc",ref["name"] if ref else quest.get(name_field) or coord,f"npc:{ref['id']}" if ref else None,bool(ref and ref.get("image")))
-            elif field=="npcCoord" and quest.get("npc"):
+            elif field=="npcCoord" and quest.get("npc") and not quest.get("regionalNpcCoords"):
                 record("npc",quest["npc"],None)
+        for coord in quest.get("regionalNpcCoords",[]):
+            ref=catalog["npcReferences"][coord]
+            record("npc",ref["name"],f"npc:{ref['id']}",bool(ref.get("image")))
         for obj in quest["objectives"]:
             name=obj["target"]
             kind="mob" if obj["action"]=="caçar" else "item"

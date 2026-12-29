@@ -25,6 +25,11 @@ assert any(e["key"]=="item:25074" and e["status"]=="pending" for e in entities)
 assert any(e["key"]=="item:950" and e["status"]=="image" for e in entities)
 assert any(e["kind"]=="npc" and e["key"]=="npc:1081" for e in entities)
 
+for mission in plan["missionsByBoard"]["1–39"]:
+    if mission["id"] in {"1-39-30-churrasco-ruim","1-39-30-tratamento-de-pele","1-39-30-tempero-korasera"}:
+        npcs={e["key"] for e in mission["entities"] if e["kind"]=="npc"}
+        assert npcs=={"npc:1077","npc:1078","npc:1079"}, mission["id"]
+
 if len(plan["pending"]) < 2:
     raise AssertionError("Need two pending entities for offline fixture.")
 target = plan["pending"][0]
