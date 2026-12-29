@@ -59,15 +59,18 @@ def inventory(repo):
     public = read(web / "visual-bundle.json")
     known_public = {r["key"] for r in public["images"]}
     git_keys=set()
+    git_map_keys=set()
     if (web/"git-visuals.json").is_file():
         for row in read(web/"git-visuals.json")["images"]:
             key=row["key"].replace("-",":",1)
             file=repo/"visuals"/(row["key"]+".png")
-            if KEY.fullmatch(key) and file.is_file() and digest(file.read_bytes())==row["sha256"]:git_keys.add(key)
+            if file.is_file() and digest(file.read_bytes())==row["sha256"]:
+                if KEY.fullmatch(key): git_keys.add(key)
+                elif re.fullmatch(r"map:[a-z0-9_]{1,40}",key): git_map_keys.add(key)
     plan = audit["inventory"](catalog, episodes, known_public|git_keys, [], "local-checkout", sprites, include_rows=True)
     plan["coverage"]["historicalNamedMonsters"] = len(sprites)
     plan["coverage"]["publicBundle"] = len(known_public)
-    plan["coverage"]["gitIndexed"] = len(git_keys)
+    plan["coverage"]["gitIndexed"] = len(git_keys | git_map_keys)
     plan["coverage"]["namedHuntTargets"] = len(set(sprites) | set(catalog["monsterReferences"]))
     plan["coverage"]["encryptedEnvelope"] = "empty" if read(web / "visual-encrypted.json").get("empty") is True else "unknown-without-key"
     # The current Eden catalog only models monster/NPC image IDs. Do not lose
@@ -88,7 +91,7 @@ def inventory(repo):
     for quest in catalog["quests"]:
         entities=[]
         def record(kind,name,key,local=False):
-            row={"kind":kind,"name":name,"key":key,"status":"image" if local or key in covered_keys else "pending" if key else "identity"}
+            row={"kind":kind,"name":name,"key":key,"status":"image" if local or key in covered_keys or key in git_map_keys else "pending" if key else "identity"}
             if row not in entities: entities.append(row)
         board=quest["board"]
         ref=catalog["boardReferences"].get(board)

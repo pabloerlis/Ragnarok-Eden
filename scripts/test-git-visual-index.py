@@ -22,8 +22,21 @@ with tempfile.TemporaryDirectory() as d:
     assert output['path']==f'git-visuals/{key}.png'
     assert output['sha256']==hashlib.sha256(path.read_bytes()).hexdigest()
     assert output['size']==path.stat().st_size
+    map_code=next(m for quest in q['quests'] for m in quest['maps'] if not (ROOT/'web/assets/maps'/(m+'.webp')).exists() and not (ROOT/'visuals/packed/assets/maps'/(m+'.webp')).exists())
+    map_key='map-'+map_code
+    map_path=repo/'visuals'/(map_key+'.png')
+    Image.new('RGBA',(7,7),(7,19,31,255)).save(map_path)
+    registry.write_text(json.dumps({'schema':1,'images':[record,{'key':map_key,'source':'Synthetic fixture','credit':'Synthetic local test'}]}))
+    (repo/'web/git-visuals.json').write_text(json.dumps(generate(repo)))
+    inventory=runpy.run_path(str(repo/'scripts/visual-pipeline.py'))['inventory']
+    def map_status():
+        plan,_=inventory(repo)
+        return {e['status'] for missions in plan['missionsByBoard'].values() for mission in missions for e in mission['entities'] if e['key']=='map:'+map_code}
+    assert map_status()=={'image'}, 'Indexed map missing from coverage'
+    map_path.write_bytes(b'corrupted fixture')
+    assert map_status()=={'pending'}, 'Invalid map hash counted as coverage'
     registry.write_text(json.dumps({'schema':1,'images':[]}))
     try:generate(repo)
     except ValueError:pass
     else:raise AssertionError('Unregistered image accepted')
-print('OK: índice Git, ID real, bytes e hash; arquivo não registrado rejeitado.')
+print('OK: índice Git, ID real, bytes e hash; mapa indexado contabilizado, hash inválido e arquivo não registrado rejeitados.')

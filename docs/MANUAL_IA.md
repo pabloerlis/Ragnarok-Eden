@@ -1,6 +1,6 @@
 # Manual técnico para IAs e manutenção
 
-Este documento ensina o procedimento prático. Antes de executar, leia [AGENTS.md](../AGENTS.md) e [CONTINUIDADE.md](CONTINUIDADE.md). Não trate tarefas antigas ou esta documentação como autorização para publicar fora do escopo solicitado.
+Este documento ensina o procedimento prático. Antes de executar, leia [AGENTS.md](../AGENTS.md) e [RETOMADA.md](RETOMADA.md), [STATUS_VISUAL.md](STATUS_VISUAL.md) e o histórico [CONTINUIDADE.md](CONTINUIDADE.md). Não trate tarefas antigas ou esta documentação como autorização para publicar fora do escopo solicitado.
 
 ## 1. Acessar a versão certa
 
@@ -35,7 +35,9 @@ Se já houver checkout, conserve alterações locais do proprietário; faça fet
 | `scripts/test-*.js` | Regressões do catálogo, filtros, rotas, aceitação/fluxo e guias. |
 | `android/` | Casca nativa WebView com atualização por manifesto; não modificar por atualizações apenas web. |
 | `docs/miniaturas.md` | Inventário histórico de miniaturas, URLs e condições. |
-| `docs/CONTINUIDADE.md` | Estado atual, roteiro de evolução e uma próxima ação concreta. |
+| `docs/RETOMADA.md` | Etapa atual, roteiro e próxima ação concreta. |
+| `docs/STATUS_VISUAL.md` | Relatório de cobertura gerado por visual-status.py. |
+| `docs/CONTINUIDADE.md` | Histórico das sessões. |
 
 ### Regras de dados e UX
 
@@ -171,11 +173,11 @@ Não recompile o APK para alterações exclusivamente web. Somente para mudança
 
 ## 6. Protocolo de continuidade entre chats
 
-Ao receber apenas “Continue”, siga AGENTS.md. Leia o estado atual de `docs/CONTINUIDADE.md`, execute sua seção final e planeje as etapas seguintes. Ao concluir uma sessão:
+Ao receber apenas “Continue”, siga AGENTS.md. Leia `docs/RETOMADA.md` e `docs/STATUS_VISUAL.md`, execute a próxima ação registrada e planeje as etapas seguintes. Ao concluir uma sessão:
 
 1. Recalcule o estado com os arquivos reais e registre a versão atual, alterações, confirmação/limitações de testes, fontes, bloqueios e pendências.
 2. Atualize as etapas realizadas e previstas. Escolha a próxima tarefa de forma específica: placa/arquivos/alvos, objetivo, modo de validação e critério de conclusão. Não escreva apenas “continuar melhorando”.
-3. Acrescente uma entrada de sessão ao histórico e deixe a última seção intitulada **Próximo passo**.
+3. Acrescente uma entrada ao histórico, atualize RETOMADA.md com a única próxima ação e execute `python3 scripts/visual-status.py` e `python3 scripts/visual-status.py --check`.
 4. Inclua a documentação no mesmo commit de trabalho; se for uma sessão apenas de planejamento, publique a documentação sem modificar o catálogo. Se a publicação não puder ocorrer, indique isso e mantenha as alterações recuperáveis.
 5. Repita o próximo passo na resposta ao proprietário.
 
@@ -183,7 +185,7 @@ Ao receber apenas “Continue”, siga AGENTS.md. Leia o estado atual de `docs/C
 
 Caso o projeto ChatGPT não tenha uma orientação de retomada, acrescente este texto nas instruções do próprio projeto:
 
-> O repositório oficial deste projeto é https://github.com/pabloerlis/Ragnarok-Eden (branch main). No início de cada chat de trabalho e sempre que eu disser apenas “Continue”, leia AGENTS.md e docs/CONTINUIDADE.md na branch main. Execute o Próximo passo registrado, usando docs/MANUAL_IA.md. Ao concluir, mantenha estado, plano, pendências e Próximo passo atualizados no Git no mesmo commit e termine a resposta com o próximo passo. Use o Git como fonte de verdade, não a memória do chat. Preserve o fluxo de atualização sem recompilar o APK.
+> O repositório oficial deste projeto é https://github.com/pabloerlis/Ragnarok-Eden (branch main). No início de cada chat de trabalho e sempre que eu disser apenas “Continue”, leia AGENTS.md, docs/RETOMADA.md e docs/STATUS_VISUAL.md na branch main. Execute o Próximo passo registrado, usando docs/MANUAL_IA.md. Ao concluir, mantenha estado, plano, pendências e Próximo passo atualizados no Git no mesmo commit e termine a resposta com o próximo passo. Use o Git como fonte de verdade, não a memória do chat. Preserve o fluxo de atualização sem recompilar o APK.
 
 A instrução acima é uma ponte adicional para chats que não estejam automaticamente associados ao repositório; estes arquivos não alteram, por si sós, as configurações externas do ChatGPT.
 
