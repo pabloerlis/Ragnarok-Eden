@@ -421,12 +421,28 @@ function npcReferenceLink(coord) {
 }
 // Access coordinates can also denote a portal or generic point. Only render an
 // NPC when the exact coordinate is already registered, never by title similarity.
+function accessVisualImage(v){
+  if(!v||!Number.isInteger(v.id)||v.id<1||!['mob','item'].includes(v.kind))return '';
+  const direct=privateVisualThumbnail(v.kind,v.id,v.name);
+  if(direct)return direct;
+  if(v.kind==='mob')return monsterThumbnail({action:'caçar',target:v.name});
+  const ref=db?.itemReferences?.[v.name];
+  return ref?.id===v.id?monsterThumbnail({action:'coletar',target:v.name}):'';
+}
+function accessVisuals(a){
+  const list=a.visuals||[];
+  return list.length?'<div class="access-entities episode-visuals" aria-label="Itens e monstros do acesso">'+list.map(v=>{
+    const img=accessVisualImage(v),name=(v.count?number(v.count)+' × ':'')+v.name;
+    return '<span class="episode-visual">'+img+'<span>'+esc(name)+'<small>'+esc(v.role)+(!img?' · Imagem pendente':'')+'</small></span></span>';
+  }).join('')+'</div>':'';
+}
 function accessReference(a){
-  if(!a?.navi)return '';
+  if(!a?.navi)return a?accessVisuals(a):'';
   const portrait=['npc','quest'].includes(a.type)?npcReferenceLink(a.navi):'';
   const steps=Array.isArray(a.steps)?a.steps:[];
-  const chain=steps.length?'<details class="map-section access-chain"><summary>Etapas de acesso · '+steps.length+'</summary>'+steps.map(step=>'<div class="map-section"><strong>'+esc(step.label)+'</strong>'+step.navi.map(coord=>{const code=coord.split(' ')[0];return '<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(coord)+'</div>'+npcReferenceLink(coord)}).join('')+'</div>').join('')+'</details>':'';
-  return '<div class="access-point">'+(portrait?portrait:'')+'<div class="map-line">'+mapButton(a.navi)+'</div>'+chain+'</div>';
+  const code=a.navi.split(' ')[0];
+  const chain=steps.length?'<details class="map-section access-chain"><summary>Etapas de acesso · '+steps.length+'</summary>'+steps.map(step=>'<div class="map-section"><strong>'+esc(step.label)+'</strong>'+step.navi.map(coord=>{const code=coord.split(' ')[0];return '<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(coord)+'</div>'+npcReferenceLink(coord)}).join('')+'</div>').join('')+accessVisuals(a)+'</details>':'';
+  return '<div class="access-point">'+(portrait?portrait:'')+'<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(a.navi)+'</div>'+chain+(!steps.length?accessVisuals(a):'')+'</div>';
 }
 function boardReferenceLink(board) {
   const refs=db?.boardReferences;
@@ -1019,7 +1035,7 @@ function accessEntries(){
   }
   const terms=norm(accessQuery).trim().split(/\s+/).filter(Boolean);
   return [...d.entries()].filter(([key,a])=>{
-    const hay=norm([a.title,a.type,accessLabels[a.type],a.note,a.navi,...a.qs.flatMap(q=>[q.name,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),...q.objectives.map(o=>o.target)])].join(' '));
+    const hay=norm([a.title,a.type,accessLabels[a.type],a.note,a.navi,...(a.steps||[]).flatMap(s=>[s.label,...s.navi]),...(a.visuals||[]).map(v=>v.name),...a.qs.flatMap(q=>[q.name,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),...q.objectives.map(o=>o.target)])].join(' '));
     return terms.every(t=>hay.includes(t));
   });
 }
@@ -1098,8 +1114,10 @@ function visualSettings(){
   const targets=new Set([...Object.keys(window.EdenMobSprites||{}),...Object.keys(db.monsterReferences||{})]);
   const totalMonsters=[...targets].filter(target=>Boolean(monsterThumbnail({action:'caçar',target}))).length;
   const items=Object.keys(db.itemReferences||{}),itemCount=items.filter(target=>Boolean(monsterThumbnail({action:'coletar',target}))).length;
-  const maps=new Set(db.quests.flatMap(q=>[...(q.maps||[]),...(q.access?.steps||[]).flatMap(s=>s.navi.map(n=>n.split(' ')[0]))])),mapCount=[...maps].filter(code=>Boolean(gitVisualThumbnail('map',code,code))).length;
-  return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+boards.length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+npcs.length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+targets.size+'</b></span><span>Itens do Éden <b>'+itemCount+'/'+items.length+'</b></span><span>Mapas de missões <b>'+mapCount+'/'+maps.size+'</b></span><span>Itens adicionais <b>'+stats.availableCounts.item+'</b></span></div>'+
+  const accessEntities=new Map(db.quests.flatMap(q=>(q.access?.visuals||[]).map(v=>[v.kind+':'+v.id,v])));
+  const accessCount=[...accessEntities.values()].filter(v=>Boolean(accessVisualImage(v))).length;
+  const maps=new Set(db.quests.flatMap(q=>[...(q.maps||[]),...(q.access?.navi?[q.access.navi.split(' ')[0]]:[]),...(q.access?.steps||[]).flatMap(s=>s.navi.map(n=>n.split(' ')[0]))])),mapCount=[...maps].filter(code=>Boolean(gitVisualThumbnail('map',code,code))).length;
+  return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+boards.length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+npcs.length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+targets.size+'</b></span><span>Itens do Éden <b>'+itemCount+'/'+items.length+'</b></span><span>Mapas de missões <b>'+mapCount+'/'+maps.size+'</b></span><span>Itens/monstros de acesso <b>'+accessCount+'/'+accessEntities.size+'</b></span><span>Itens adicionais <b>'+stats.availableCounts.item+'</b></span></div>'+
     (stats.problem?'<p class="error-text">'+esc(stats.problem)+'</p>':'')+(stats.bundleProblem?'<p class="error-text">'+esc(stats.bundleProblem)+'</p>':'')+
     (stats.local?'<small>'+stats.local+' imagem(ns) com procedência de arquivo local.</small>':'')+
     '<button data-action="visual-import" class="primary" '+(!stats.ready||stats.problem?'disabled':'')+'>Importar pacote de imagens</button><button data-action="visual-clear" class="secondary danger" '+(!stats.total?'disabled':'')+'>Remover imagens importadas</button><small>As imagens importadas ficam separadas do backup dos personagens. Mantenha uma cópia dos pacotes.</small>';

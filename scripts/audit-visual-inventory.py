@@ -49,6 +49,10 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
     for name,v in q["monsterReferences"].items():
         add("mob",v["id"],name,v["url"],{"type":"eden-monster","name":name},name in sprite_names)
     for quest in q["quests"]:
+        for v in quest.get("access",{}).get("visuals",[]):
+            ref=q.get("itemReferences",{}).get(v["name"],{})
+            local=(v["kind"]=="mob" and v["name"] in sprite_names) or (v["kind"]=="item" and ref.get("id")==v["id"] and bool(ref.get("image")))
+            add(v["kind"],v["id"],v["name"],v["url"],{"type":"eden-access","board":quest["board"],"quest":quest["id"]},local)
         for obj in quest["objectives"]:
             if obj["action"] == "caçar": continue
             ref=q.get("itemReferences",{}).get(obj["target"],{})
@@ -71,7 +75,7 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
         if any(x["type"]=="npc-point" for x in c): return PRIORITIES[0]
         if any(x.get("episode")=="17-1" for x in c): return PRIORITIES[1]
         if any(x.get("episode")=="17-2" for x in c): return PRIORITIES[2]
-        if any(x["type"] in ("eden-monster","eden-item") for x in c): return PRIORITIES[3]
+        if any(x["type"] in ("eden-monster","eden-item","eden-access") for x in c): return PRIORITIES[3]
         if any(x.get("episode")=="16-1" for x in c): return PRIORITIES[4]
         return PRIORITIES[5]
     rows=list(all_rows.values())

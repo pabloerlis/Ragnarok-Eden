@@ -107,7 +107,13 @@ for q in quests:
         require(coordinate(access["navi"]), f"Coordenada de acesso inválida: {qid}")
     if "steps" in access:
         steps=access["steps"]
-        require(access["type"]=="quest" and isinstance(steps,list) and bool(steps) and all(isinstance(step,dict) and nonempty(step.get("label")) and isinstance(step.get("navi"),list) and bool(step["navi"]) and all(coordinate(x) for x in step["navi"]) for step in steps),f"Etapas de acesso inválidas: {qid}")
+        require(access["type"]=="quest" and isinstance(steps,list) and bool(steps) and all(isinstance(step,dict) and nonempty(step.get("label")) and isinstance(step.get("navi"),list) and all(coordinate(x) for x in step["navi"]) for step in steps),f"Etapas de acesso inválidas: {qid}")
+    if "visuals" in access:
+        visuals=access["visuals"]
+        require(isinstance(visuals,list) and all(isinstance(v,dict) and v.get("kind") in ("mob","item") and integer(v.get("id"),1) and nonempty(v.get("name")) and nonempty(v.get("role")) and v.get("url")==f"https://ragnaplace.com/pt/ro/latam/{v['kind']}/{v['id']}" and ("count" not in v or integer(v["count"],1)) for v in visuals),f"Entidades de acesso inválidas: {qid}")
+        require(len({(v["kind"],v["id"]) for v in visuals})==len(visuals),f"Entidades de acesso duplicadas: {qid}")
+    if "stepsSource" in access:
+        require(isinstance(access["stepsSource"],str) and urlparse(access["stepsSource"]).scheme=="https" and urlparse(access["stepsSource"]).hostname in {"ragnaplace.com","ro.gnjoyamericas.com"},f"Fonte de etapas inválida: {qid}")
     if q.get("npcCoord"):
         require(coordinate(q["npcCoord"]), f"Coordenada NPC inválida: {qid}")
     refs = q.get("sources")

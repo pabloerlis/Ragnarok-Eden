@@ -160,6 +160,7 @@
     for(const r of Object.values(catalog?.boardReferences||{}))add('npc',r.id,r.name,r.url);
     for(const [name,r] of Object.entries(catalog?.monsterReferences||{}))add('mob',r.id,name,r.url);
     for(const [name,r] of Object.entries(catalog?.itemReferences||{}))add('item',r.id,name,r.url);
+    for(const q of catalog?.quests||[])for(const r of q.access?.visuals||[])add(r.kind,r.id,r.name,r.url);
     for(const e of episodes?.episodes||[]){
       const entries=[...(e.main||[]).flatMap(p=>p.steps||[]),...(e.side||[]).flatMap(p=>p.steps||[]),...(e.daily||[]),...(e.equipment||[])];
       for(const entry of entries)for(const r of entry.visuals||[])add(r.kind,r.id,r.name,r.url);

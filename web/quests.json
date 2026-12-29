@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.11",
+  "version": "1.27.12",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-29",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -1803,7 +1803,8 @@
       "access": {
         "type": "npc",
         "title": "Navio Fantasma via Alberta",
-        "note": "Viaje para a ilha do Navio Fantasma pelo porto de Alberta; não foi confirmada exigência de quest para a missão por placa."
+        "note": "Fale com Paul no porto de Alberta para viajar à Ilha de Alberta e entrar no Navio Fantasma. Confirme o preço ou a alternativa de transporte no servidor.",
+        "navi": "alberta 195/151"
       },
       "regionalNpcCoords": [
         "alberta 154/224",
@@ -1866,7 +1867,8 @@
       "access": {
         "type": "npc",
         "title": "Navio Fantasma via Alberta",
-        "note": "Viaje para a ilha do Navio Fantasma pelo porto de Alberta; não foi confirmada exigência de quest para a missão por placa."
+        "note": "Fale com Paul no porto de Alberta para viajar à Ilha de Alberta e entrar no Navio Fantasma. Confirme o preço ou a alternativa de transporte no servidor.",
+        "navi": "alberta 195/151"
       },
       "regionalNpcCoords": [
         "alberta 154/224",
@@ -1930,7 +1932,8 @@
       "access": {
         "type": "npc",
         "title": "Navio Fantasma via Alberta",
-        "note": "Viaje para a ilha do Navio Fantasma pelo porto de Alberta; não foi confirmada exigência de quest para a missão por placa. Esconda os dobrões fornecidos nas Caixas Antigas do Navio Fantasma; elas reaparecem cerca de 30 segundos depois de usadas. O mapa exato de cada caixa não foi confirmado."
+        "note": "Fale com Paul no porto de Alberta para viajar à Ilha de Alberta e entrar no Navio Fantasma. Confirme o preço ou a alternativa de transporte no servidor.",
+        "navi": "alberta 195/151"
       },
       "guideNote": "Esconda os dobrões fornecidos nas Caixas Antigas do Navio Fantasma; elas reaparecem cerca de 30 segundos depois de usadas. O mapa exato de cada caixa não foi confirmado.",
       "regionalNpcCoords": [
@@ -2009,7 +2012,8 @@
       "access": {
         "type": "npc",
         "title": "Navio Fantasma via Alberta",
-        "note": "Viaje para a ilha do Navio Fantasma pelo porto de Alberta; não foi confirmada exigência de quest para a missão por placa."
+        "note": "Fale com Paul no porto de Alberta para viajar à Ilha de Alberta e entrar no Navio Fantasma. Confirme o preço ou a alternativa de transporte no servidor.",
+        "navi": "alberta 195/151"
       },
       "regionalNpcCoords": [
         "alberta 154/224",
@@ -2080,7 +2084,8 @@
       "access": {
         "type": "npc",
         "title": "Navio Fantasma via Alberta",
-        "note": "Viaje para a ilha do Navio Fantasma pelo porto de Alberta; não foi confirmada exigência de quest para a missão por placa."
+        "note": "Fale com Paul no porto de Alberta para viajar à Ilha de Alberta e entrar no Navio Fantasma. Confirme o preço ou a alternativa de transporte no servidor.",
+        "navi": "alberta 195/151"
       },
       "regionalNpcCoords": [
         "alberta 154/224",
@@ -3984,7 +3989,17 @@
       "access": {
         "type": "item",
         "title": "Chave para o Subterrâneo",
-        "note": "Leve a Chave para o Subterrâneo para entrar no piso das Bathory. A wiki do Éden registra também a entrega de chaves pelas missões da Torre do Relógio."
+        "note": "Leve a Chave para o Subterrâneo para entrar no piso das Bathory. A wiki do Éden registra também a entrega de chaves pelas missões da Torre do Relógio.",
+        "visuals": [
+          {
+            "kind": "item",
+            "id": 7027,
+            "name": "Chave para o Subterrâneo",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7027",
+            "role": "Levar para entrada",
+            "count": 1
+          }
+        ]
       }
     },
     {
@@ -4786,8 +4801,41 @@
       "access": {
         "type": "quest",
         "title": "Segredo das Chaves / acesso à ilha",
-        "note": "A rota convencional começa no Vovô Tartaruga (alberta_in 23 104); após os diálogos de acesso, o barqueiro em Alberta oferece a travessia por 10.000 zenys. Confirme a liberação simplificada disponível no servidor.",
-        "navi": "alberta_in 23 104"
+        "note": "Rota convencional: o acesso à ilha é liberado pela travessia. Coordenadas atuais do Pesquisador, Diário e Barqueiro conferidas no LATAM; as chaves da história após a chegada são opcionais para as caçadas.",
+        "navi": "alberta_in 23 104",
+        "steps": [
+          {
+            "label": "Vovô Tartaruga: pergunte sobre a ilha e o caminho",
+            "navi": [
+              "alberta_in 23/104"
+            ]
+          },
+          {
+            "label": "Leia a Carta",
+            "navi": [
+              "alberta_in 18/102"
+            ]
+          },
+          {
+            "label": "Pergunte ao Pesquisador",
+            "navi": [
+              "alberta 245/91"
+            ]
+          },
+          {
+            "label": "Leia o Diário de Bordo",
+            "navi": [
+              "alberta 245/117"
+            ]
+          },
+          {
+            "label": "Embarque com o Barqueiro (10.000 zeny)",
+            "navi": [
+              "alberta 247/119"
+            ]
+          }
+        ],
+        "stepsSource": "https://ragnaplace.com/en/wiki/browiki/Segredo_das_Chaves"
       }
     },
     {
@@ -4854,8 +4902,41 @@
       "access": {
         "type": "quest",
         "title": "Segredo das Chaves / acesso à ilha",
-        "note": "A rota convencional começa no Vovô Tartaruga (alberta_in 23 104); após os diálogos de acesso, o barqueiro em Alberta oferece a travessia por 10.000 zenys. Confirme a liberação simplificada disponível no servidor.",
-        "navi": "alberta_in 23 104"
+        "note": "Rota convencional: o acesso à ilha é liberado pela travessia. Coordenadas atuais do Pesquisador, Diário e Barqueiro conferidas no LATAM; as chaves da história após a chegada são opcionais para as caçadas.",
+        "navi": "alberta_in 23 104",
+        "steps": [
+          {
+            "label": "Vovô Tartaruga: pergunte sobre a ilha e o caminho",
+            "navi": [
+              "alberta_in 23/104"
+            ]
+          },
+          {
+            "label": "Leia a Carta",
+            "navi": [
+              "alberta_in 18/102"
+            ]
+          },
+          {
+            "label": "Pergunte ao Pesquisador",
+            "navi": [
+              "alberta 245/91"
+            ]
+          },
+          {
+            "label": "Leia o Diário de Bordo",
+            "navi": [
+              "alberta 245/117"
+            ]
+          },
+          {
+            "label": "Embarque com o Barqueiro (10.000 zeny)",
+            "navi": [
+              "alberta 247/119"
+            ]
+          }
+        ],
+        "stepsSource": "https://ragnaplace.com/en/wiki/browiki/Segredo_das_Chaves"
       }
     },
     {
@@ -4894,8 +4975,41 @@
       "access": {
         "type": "quest",
         "title": "Segredo das Chaves / acesso à ilha",
-        "note": "A rota convencional começa no Vovô Tartaruga (alberta_in 23 104); após os diálogos de acesso, o barqueiro em Alberta oferece a travessia por 10.000 zenys. Confirme a liberação simplificada disponível no servidor.",
-        "navi": "alberta_in 23 104"
+        "note": "Rota convencional: o acesso à ilha é liberado pela travessia. Coordenadas atuais do Pesquisador, Diário e Barqueiro conferidas no LATAM; as chaves da história após a chegada são opcionais para as caçadas.",
+        "navi": "alberta_in 23 104",
+        "steps": [
+          {
+            "label": "Vovô Tartaruga: pergunte sobre a ilha e o caminho",
+            "navi": [
+              "alberta_in 23/104"
+            ]
+          },
+          {
+            "label": "Leia a Carta",
+            "navi": [
+              "alberta_in 18/102"
+            ]
+          },
+          {
+            "label": "Pergunte ao Pesquisador",
+            "navi": [
+              "alberta 245/91"
+            ]
+          },
+          {
+            "label": "Leia o Diário de Bordo",
+            "navi": [
+              "alberta 245/117"
+            ]
+          },
+          {
+            "label": "Embarque com o Barqueiro (10.000 zeny)",
+            "navi": [
+              "alberta 247/119"
+            ]
+          }
+        ],
+        "stepsSource": "https://ragnaplace.com/en/wiki/browiki/Segredo_das_Chaves"
       }
     },
     {
@@ -4937,7 +5051,116 @@
         "type": "quest",
         "title": "Tigre Sa-mhing",
         "note": "Guia comunitário: viagem por Alberta, depois quest de Ayothaya para receber Linha Sagrada e Linha Abençoada. Para acessar o segundo piso (Tamruan), obtenha a Linha Abençoada. Inicie com Dusit.",
-        "navi": "ayothaya 83 132"
+        "navi": "ayothaya 83 132",
+        "steps": [
+          {
+            "label": "Ouça Dusit",
+            "navi": [
+              "ayothaya 83/132"
+            ]
+          },
+          {
+            "label": "Entregue os materiais à Xamã e obtenha a Linha Sagrada",
+            "navi": [
+              "ayo_in01 181/193"
+            ]
+          },
+          {
+            "label": "Mostre a linha a Puraim",
+            "navi": [
+              "ayo_fild01 129/197"
+            ]
+          },
+          {
+            "label": "Entrada do santuário",
+            "navi": [
+              "ayo_fild02 282/150"
+            ]
+          },
+          {
+            "label": "Leia os seis pontos da parede na ordem",
+            "navi": [
+              "ayo_dun01 198/164",
+              "ayo_dun01 87/16",
+              "ayo_dun01 268/214",
+              "ayo_dun01 147/274",
+              "ayo_dun01 99/118",
+              "ayo_dun01 16/188"
+            ]
+          },
+          {
+            "label": "Retorne à Xamã com os materiais restantes para a Linha Abençoada. Aik permite retornar.",
+            "navi": [
+              "ayo_fild02 25/154",
+              "ayo_in01 181/193"
+            ]
+          },
+          {
+            "label": "Abra a porta para o segundo andar",
+            "navi": [
+              "ayo_dun01 26/273"
+            ]
+          }
+        ],
+        "stepsSource": "https://ragnaplace.com/tr/ro/wiki/browiki/Tigre_Sa-mhing",
+        "visuals": [
+          {
+            "kind": "item",
+            "id": 7190,
+            "name": "Casco de Inseto",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7190",
+            "role": "Material",
+            "count": 1
+          },
+          {
+            "kind": "item",
+            "id": 523,
+            "name": "Água Benta",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/523",
+            "role": "Material",
+            "count": 3
+          },
+          {
+            "kind": "item",
+            "id": 1059,
+            "name": "Tecido",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/1059",
+            "role": "Material",
+            "count": 3
+          },
+          {
+            "kind": "item",
+            "id": 1022,
+            "name": "Nove Caudas",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/1022",
+            "role": "Material",
+            "count": 3
+          },
+          {
+            "kind": "item",
+            "id": 610,
+            "name": "Folha de Yggdrasil",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/610",
+            "role": "Material",
+            "count": 1
+          },
+          {
+            "kind": "item",
+            "id": 7285,
+            "name": "Linha Sagrada",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7285",
+            "role": "Receber",
+            "count": 1
+          },
+          {
+            "kind": "item",
+            "id": 7287,
+            "name": "Linha Abençoada",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7287",
+            "role": "Receber para segundo andar",
+            "count": 1
+          }
+        ]
       },
       "legacyObjectives": [
         {
@@ -5063,7 +5286,189 @@
         "type": "quest",
         "title": "Encontrando a Ilha-Baleia",
         "note": "A wiki comunitária aponta esta missão como liberação da Floresta Encantada de Moscóvia. Vá de barco desde Alberta; confira se há teleporte alternativo no servidor.",
-        "navi": "moscovia 171 71"
+        "navi": "moscovia 171 71",
+        "steps": [
+          {
+            "label": "Ouça Berbayeff",
+            "navi": [
+              "moscovia 171/71"
+            ]
+          },
+          {
+            "label": "Peça o barco a Ibanoff e entregue os materiais solicitados",
+            "navi": [
+              "moscovia 135/49"
+            ]
+          },
+          {
+            "label": "No barco, siga as direções dadas por Ibanoff; após o combate, cheque o convés",
+            "navi": []
+          },
+          {
+            "label": "Converse com o Senhor Estranho",
+            "navi": [
+              "mosk_fild01 86/104"
+            ]
+          },
+          {
+            "label": "Volte ao Ibanoff",
+            "navi": [
+              "moscovia 135/49"
+            ]
+          },
+          {
+            "label": "Fale com o Primeiro Ministro Dimitri",
+            "navi": [
+              "mosk_in 127/89"
+            ]
+          },
+          {
+            "label": "Relate ao Czar Alexei III",
+            "navi": [
+              "mosk_in 131/92"
+            ]
+          },
+          {
+            "label": "Peça nova travessia e repita a navegação",
+            "navi": [
+              "moscovia 135/49"
+            ]
+          },
+          {
+            "label": "Entregue o restante dos materiais ao Senhor Estranho e aprenda a tocar Gusli",
+            "navi": [
+              "mosk_fild01 86/104"
+            ]
+          },
+          {
+            "label": "Apresente-se ao Czar com o Gusli equipado",
+            "navi": [
+              "mosk_in 131/92"
+            ]
+          },
+          {
+            "label": "Para acessar a Ilha-Baleia equipe o Gusli e aproxime-se de Ibanoff",
+            "navi": [
+              "moscovia 135/49"
+            ]
+          },
+          {
+            "label": "Para ir aos arredores, fale com o Senhor Estranho",
+            "navi": [
+              "mosk_fild01 86/104"
+            ]
+          }
+        ],
+        "stepsSource": "https://ragnaplace.com/pt/ro/wiki/browiki/Encontrando_a_Ilha-Baleia",
+        "visuals": [
+          {
+            "kind": "item",
+            "id": 7312,
+            "name": "Jubileu",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7312",
+            "role": "Material",
+            "count": 10
+          },
+          {
+            "kind": "item",
+            "id": 7317,
+            "name": "Parafuso Enferrujado",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7317",
+            "role": "Material",
+            "count": 10
+          },
+          {
+            "kind": "item",
+            "id": 7167,
+            "name": "Misterioso Metal em Pano",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7167",
+            "role": "Material",
+            "count": 10
+          },
+          {
+            "kind": "item",
+            "id": 7325,
+            "name": "Tubo Flexível",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7325",
+            "role": "Material",
+            "count": 5
+          },
+          {
+            "kind": "item",
+            "id": 7201,
+            "name": "Tora",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7201",
+            "role": "Material",
+            "count": 30
+          },
+          {
+            "kind": "item",
+            "id": 7197,
+            "name": "Palha",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7197",
+            "role": "Material",
+            "count": 20
+          },
+          {
+            "kind": "item",
+            "id": 7106,
+            "name": "Chifre de Bode",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7106",
+            "role": "Material",
+            "count": 20
+          },
+          {
+            "kind": "item",
+            "id": 7065,
+            "name": "Pele de Lontra",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7065",
+            "role": "Material",
+            "count": 10
+          },
+          {
+            "kind": "item",
+            "id": 2707,
+            "name": "Gusli",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/2707",
+            "role": "Receber e equipar",
+            "count": 1
+          },
+          {
+            "kind": "mob",
+            "id": 1068,
+            "name": "Hidra",
+            "url": "https://ragnaplace.com/pt/ro/latam/mob/1068",
+            "role": "Combate no barco (conforme nível)"
+          },
+          {
+            "kind": "mob",
+            "id": 1264,
+            "name": "Tritão",
+            "url": "https://ragnaplace.com/pt/ro/latam/mob/1264",
+            "role": "Combate no barco (conforme nível)"
+          },
+          {
+            "kind": "mob",
+            "id": 1406,
+            "name": "Kapha",
+            "url": "https://ragnaplace.com/pt/ro/latam/mob/1406",
+            "role": "Combate no barco (conforme nível)"
+          },
+          {
+            "kind": "mob",
+            "id": 1069,
+            "name": "Peixe-Espada",
+            "url": "https://ragnaplace.com/pt/ro/latam/mob/1069",
+            "role": "Combate no barco (conforme nível)"
+          },
+          {
+            "kind": "mob",
+            "id": 1044,
+            "name": "Obeaune",
+            "url": "https://ragnaplace.com/pt/ro/latam/mob/1044",
+            "role": "Combate no barco (conforme nível)"
+          }
+        ]
       }
     },
     {
@@ -5103,7 +5508,189 @@
         "type": "quest",
         "title": "Encontrando a Ilha-Baleia",
         "note": "A wiki comunitária aponta esta missão como liberação da Floresta Encantada de Moscóvia. Vá de barco desde Alberta; confira se há teleporte alternativo no servidor.",
-        "navi": "moscovia 171 71"
+        "navi": "moscovia 171 71",
+        "steps": [
+          {
+            "label": "Ouça Berbayeff",
+            "navi": [
+              "moscovia 171/71"
+            ]
+          },
+          {
+            "label": "Peça o barco a Ibanoff e entregue os materiais solicitados",
+            "navi": [
+              "moscovia 135/49"
+            ]
+          },
+          {
+            "label": "No barco, siga as direções dadas por Ibanoff; após o combate, cheque o convés",
+            "navi": []
+          },
+          {
+            "label": "Converse com o Senhor Estranho",
+            "navi": [
+              "mosk_fild01 86/104"
+            ]
+          },
+          {
+            "label": "Volte ao Ibanoff",
+            "navi": [
+              "moscovia 135/49"
+            ]
+          },
+          {
+            "label": "Fale com o Primeiro Ministro Dimitri",
+            "navi": [
+              "mosk_in 127/89"
+            ]
+          },
+          {
+            "label": "Relate ao Czar Alexei III",
+            "navi": [
+              "mosk_in 131/92"
+            ]
+          },
+          {
+            "label": "Peça nova travessia e repita a navegação",
+            "navi": [
+              "moscovia 135/49"
+            ]
+          },
+          {
+            "label": "Entregue o restante dos materiais ao Senhor Estranho e aprenda a tocar Gusli",
+            "navi": [
+              "mosk_fild01 86/104"
+            ]
+          },
+          {
+            "label": "Apresente-se ao Czar com o Gusli equipado",
+            "navi": [
+              "mosk_in 131/92"
+            ]
+          },
+          {
+            "label": "Para acessar a Ilha-Baleia equipe o Gusli e aproxime-se de Ibanoff",
+            "navi": [
+              "moscovia 135/49"
+            ]
+          },
+          {
+            "label": "Para ir aos arredores, fale com o Senhor Estranho",
+            "navi": [
+              "mosk_fild01 86/104"
+            ]
+          }
+        ],
+        "stepsSource": "https://ragnaplace.com/pt/ro/wiki/browiki/Encontrando_a_Ilha-Baleia",
+        "visuals": [
+          {
+            "kind": "item",
+            "id": 7312,
+            "name": "Jubileu",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7312",
+            "role": "Material",
+            "count": 10
+          },
+          {
+            "kind": "item",
+            "id": 7317,
+            "name": "Parafuso Enferrujado",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7317",
+            "role": "Material",
+            "count": 10
+          },
+          {
+            "kind": "item",
+            "id": 7167,
+            "name": "Misterioso Metal em Pano",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7167",
+            "role": "Material",
+            "count": 10
+          },
+          {
+            "kind": "item",
+            "id": 7325,
+            "name": "Tubo Flexível",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7325",
+            "role": "Material",
+            "count": 5
+          },
+          {
+            "kind": "item",
+            "id": 7201,
+            "name": "Tora",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7201",
+            "role": "Material",
+            "count": 30
+          },
+          {
+            "kind": "item",
+            "id": 7197,
+            "name": "Palha",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7197",
+            "role": "Material",
+            "count": 20
+          },
+          {
+            "kind": "item",
+            "id": 7106,
+            "name": "Chifre de Bode",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7106",
+            "role": "Material",
+            "count": 20
+          },
+          {
+            "kind": "item",
+            "id": 7065,
+            "name": "Pele de Lontra",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7065",
+            "role": "Material",
+            "count": 10
+          },
+          {
+            "kind": "item",
+            "id": 2707,
+            "name": "Gusli",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/2707",
+            "role": "Receber e equipar",
+            "count": 1
+          },
+          {
+            "kind": "mob",
+            "id": 1068,
+            "name": "Hidra",
+            "url": "https://ragnaplace.com/pt/ro/latam/mob/1068",
+            "role": "Combate no barco (conforme nível)"
+          },
+          {
+            "kind": "mob",
+            "id": 1264,
+            "name": "Tritão",
+            "url": "https://ragnaplace.com/pt/ro/latam/mob/1264",
+            "role": "Combate no barco (conforme nível)"
+          },
+          {
+            "kind": "mob",
+            "id": 1406,
+            "name": "Kapha",
+            "url": "https://ragnaplace.com/pt/ro/latam/mob/1406",
+            "role": "Combate no barco (conforme nível)"
+          },
+          {
+            "kind": "mob",
+            "id": 1069,
+            "name": "Peixe-Espada",
+            "url": "https://ragnaplace.com/pt/ro/latam/mob/1069",
+            "role": "Combate no barco (conforme nível)"
+          },
+          {
+            "kind": "mob",
+            "id": 1044,
+            "name": "Obeaune",
+            "url": "https://ragnaplace.com/pt/ro/latam/mob/1044",
+            "role": "Combate no barco (conforme nível)"
+          }
+        ]
       }
     },
     {
@@ -5237,7 +5824,75 @@
         "type": "quest",
         "title": "Canção da Raposa",
         "note": "Viaje desde Alberta e complete a Canção da Raposa para liberar o Labirinto de Tatames de Amatsu; siga para o segundo piso se necessário. A rota por quest é documentada pela wiki LATAM.",
-        "navi": "amatsu 164 174"
+        "navi": "amatsu 164 174",
+        "steps": [
+          {
+            "label": "Converse com os dois guardas",
+            "navi": [
+              "amatsu 164/174",
+              "amatsu 171/174"
+            ]
+          },
+          {
+            "label": "Fale com a Vovó",
+            "navi": [
+              "ama_in01 22/111"
+            ]
+          },
+          {
+            "label": "Pergunte ao Lorde do Palácio",
+            "navi": [
+              "ama_in02 200/176"
+            ]
+          },
+          {
+            "label": "Converse com Kouji",
+            "navi": [
+              "amatsu 189/166"
+            ]
+          },
+          {
+            "label": "Fale com a Máscara de Kitsune",
+            "navi": [
+              "ama_in01 180/173"
+            ]
+          },
+          {
+            "label": "Aproxime-se da Vovó e expulse a raposa; repita se falhar",
+            "navi": [
+              "ama_in01 22/111"
+            ]
+          },
+          {
+            "label": "Receba o Passe Imperial",
+            "navi": [
+              "ama_in02 200/176"
+            ]
+          },
+          {
+            "label": "Mostre o passe ao Soldado",
+            "navi": [
+              "ama_in02 115/177"
+            ]
+          },
+          {
+            "label": "Entrada do segundo piso se necessário",
+            "navi": [
+              "ama_dun01 235/144"
+            ]
+          }
+        ],
+        "stepsSource": "https://ragnaplace.com/pt/ro/wiki/browiki/Can%C3%A7%C3%A3o_da_Raposa",
+        "visuals": [
+          {
+            "kind": "item",
+            "id": 7160,
+            "name": "Passe Imperial",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7160",
+            "role": "Receber e manter no inventário",
+            "count": 1
+          }
+        ]
       },
       "legacyObjectives": [
         {
@@ -5283,7 +5938,75 @@
         "type": "quest",
         "title": "Canção da Raposa",
         "note": "Viaje desde Alberta e complete a Canção da Raposa para liberar o Labirinto de Tatames de Amatsu; siga para o segundo piso se necessário. A rota por quest é documentada pela wiki LATAM.",
-        "navi": "amatsu 164 174"
+        "navi": "amatsu 164 174",
+        "steps": [
+          {
+            "label": "Converse com os dois guardas",
+            "navi": [
+              "amatsu 164/174",
+              "amatsu 171/174"
+            ]
+          },
+          {
+            "label": "Fale com a Vovó",
+            "navi": [
+              "ama_in01 22/111"
+            ]
+          },
+          {
+            "label": "Pergunte ao Lorde do Palácio",
+            "navi": [
+              "ama_in02 200/176"
+            ]
+          },
+          {
+            "label": "Converse com Kouji",
+            "navi": [
+              "amatsu 189/166"
+            ]
+          },
+          {
+            "label": "Fale com a Máscara de Kitsune",
+            "navi": [
+              "ama_in01 180/173"
+            ]
+          },
+          {
+            "label": "Aproxime-se da Vovó e expulse a raposa; repita se falhar",
+            "navi": [
+              "ama_in01 22/111"
+            ]
+          },
+          {
+            "label": "Receba o Passe Imperial",
+            "navi": [
+              "ama_in02 200/176"
+            ]
+          },
+          {
+            "label": "Mostre o passe ao Soldado",
+            "navi": [
+              "ama_in02 115/177"
+            ]
+          },
+          {
+            "label": "Entrada do segundo piso se necessário",
+            "navi": [
+              "ama_dun01 235/144"
+            ]
+          }
+        ],
+        "stepsSource": "https://ragnaplace.com/pt/ro/wiki/browiki/Can%C3%A7%C3%A3o_da_Raposa",
+        "visuals": [
+          {
+            "kind": "item",
+            "id": 7160,
+            "name": "Passe Imperial",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7160",
+            "role": "Receber e manter no inventário",
+            "count": 1
+          }
+        ]
       }
     },
     {
@@ -5322,7 +6045,75 @@
         "type": "quest",
         "title": "Canção da Raposa",
         "note": "Viaje desde Alberta e complete a Canção da Raposa para liberar o Labirinto de Tatames de Amatsu; siga para o segundo piso se necessário. A rota por quest é documentada pela wiki LATAM.",
-        "navi": "amatsu 164 174"
+        "navi": "amatsu 164 174",
+        "steps": [
+          {
+            "label": "Converse com os dois guardas",
+            "navi": [
+              "amatsu 164/174",
+              "amatsu 171/174"
+            ]
+          },
+          {
+            "label": "Fale com a Vovó",
+            "navi": [
+              "ama_in01 22/111"
+            ]
+          },
+          {
+            "label": "Pergunte ao Lorde do Palácio",
+            "navi": [
+              "ama_in02 200/176"
+            ]
+          },
+          {
+            "label": "Converse com Kouji",
+            "navi": [
+              "amatsu 189/166"
+            ]
+          },
+          {
+            "label": "Fale com a Máscara de Kitsune",
+            "navi": [
+              "ama_in01 180/173"
+            ]
+          },
+          {
+            "label": "Aproxime-se da Vovó e expulse a raposa; repita se falhar",
+            "navi": [
+              "ama_in01 22/111"
+            ]
+          },
+          {
+            "label": "Receba o Passe Imperial",
+            "navi": [
+              "ama_in02 200/176"
+            ]
+          },
+          {
+            "label": "Mostre o passe ao Soldado",
+            "navi": [
+              "ama_in02 115/177"
+            ]
+          },
+          {
+            "label": "Entrada do segundo piso se necessário",
+            "navi": [
+              "ama_dun01 235/144"
+            ]
+          }
+        ],
+        "stepsSource": "https://ragnaplace.com/pt/ro/wiki/browiki/Can%C3%A7%C3%A3o_da_Raposa",
+        "visuals": [
+          {
+            "kind": "item",
+            "id": 7160,
+            "name": "Passe Imperial",
+            "url": "https://ragnaplace.com/pt/ro/latam/item/7160",
+            "role": "Receber e manter no inventário",
+            "count": 1
+          }
+        ]
       }
     },
     {
@@ -10369,7 +11160,102 @@
         "type": "quest",
         "title": "Ilusión",
         "navi": "prt_cas_q 21/39",
-        "note": "Conclua Terra Gloria (16.2); inicie Ilusión com Nihil. Para Rudus, fale com o Guarda da Rebelião em ein_fild05 156/288 e avance a investigação; a abertura dos andares profundos depende da progressão."
+        "note": "Conclua Terra Gloria (16.2); inicie Ilusión com Nihil. Para Rudus, fale com o Guarda da Rebelião em ein_fild05 156/288 e avance a investigação; a abertura dos andares profundos depende da progressão.",
+        "steps": [
+          {
+            "label": "Convocação no Palácio",
+            "navi": [
+              "prt_cas_q 21/39"
+            ]
+          },
+          {
+            "label": "Encontrar a Rebelião",
+            "navi": [
+              "einbech 219/80"
+            ]
+          },
+          {
+            "label": "Tess no Miado de Bala",
+            "navi": [
+              "pub_cat 93/105"
+            ]
+          },
+          {
+            "label": "Abrir Rudus",
+            "navi": [
+              "ein_fild05 156/288"
+            ]
+          },
+          {
+            "label": "Elena Bolkova",
+            "navi": [
+              "sp_rudus 184/360"
+            ]
+          },
+          {
+            "label": "Lukie",
+            "navi": [
+              "sp_rudus 193/284"
+            ]
+          },
+          {
+            "label": "Inspecionar três pontos",
+            "navi": [
+              "sp_rudus 304/266",
+              "sp_rudus 121/286",
+              "sp_rudus 27/300"
+            ]
+          },
+          {
+            "label": "Caçar 10 Dolor",
+            "navi": []
+          },
+          {
+            "label": "Caçar 10 Venenum",
+            "navi": []
+          },
+          {
+            "label": "Caçar 10 Caput",
+            "navi": []
+          },
+          {
+            "label": "Reportar a investigação",
+            "navi": [
+              "sp_rudus 193/284",
+              "sp_rudus 184/360"
+            ]
+          },
+          {
+            "label": "Sala secreta",
+            "navi": [
+              "pub_cat 93/105"
+            ]
+          }
+        ],
+        "stepsSource": "https://ro.gnjoyamericas.com/pt/news/notice/242",
+        "visuals": [
+          {
+            "kind": "mob",
+            "name": "Dolor",
+            "id": 20361,
+            "url": "https://ragnaplace.com/pt/ro/latam/mob/20361",
+            "role": "Investigação de Rudus"
+          },
+          {
+            "kind": "mob",
+            "name": "Venenum",
+            "id": 20363,
+            "url": "https://ragnaplace.com/pt/ro/latam/mob/20363",
+            "role": "Investigação de Rudus"
+          },
+          {
+            "kind": "mob",
+            "name": "Caput",
+            "id": 20365,
+            "url": "https://ragnaplace.com/pt/ro/latam/mob/20365",
+            "role": "Investigação de Rudus"
+          }
+        ]
       }
     },
     {
@@ -10606,7 +11492,102 @@
         "type": "quest",
         "title": "Ilusión",
         "navi": "prt_cas_q 21/39",
-        "note": "Conclua Terra Gloria (16.2); inicie Ilusión com Nihil. Para Rudus, fale com o Guarda da Rebelião em ein_fild05 156/288 e avance a investigação; a abertura dos andares profundos depende da progressão."
+        "note": "Conclua Terra Gloria (16.2); inicie Ilusión com Nihil. Para Rudus, fale com o Guarda da Rebelião em ein_fild05 156/288 e avance a investigação; a abertura dos andares profundos depende da progressão.",
+        "steps": [
+          {
+            "label": "Convocação no Palácio",
+            "navi": [
+              "prt_cas_q 21/39"
+            ]
+          },
+          {
+            "label": "Encontrar a Rebelião",
+            "navi": [
+              "einbech 219/80"
+            ]
+          },
+          {
+            "label": "Tess no Miado de Bala",
+            "navi": [
+              "pub_cat 93/105"
+            ]
+          },
+          {
+            "label": "Abrir Rudus",
+            "navi": [
+              "ein_fild05 156/288"
+            ]
+          },
+          {
+            "label": "Elena Bolkova",
+            "navi": [
+              "sp_rudus 184/360"
+            ]
+          },
+          {
+            "label": "Lukie",
+            "navi": [
+              "sp_rudus 193/284"
+            ]
+          },
+          {
+            "label": "Inspecionar três pontos",
+            "navi": [
+              "sp_rudus 304/266",
+              "sp_rudus 121/286",
+              "sp_rudus 27/300"
+            ]
+          },
+          {
+            "label": "Caçar 10 Dolor",
+            "navi": []
+          },
+          {
+            "label": "Caçar 10 Venenum",
+            "navi": []
+          },
+          {
+            "label": "Caçar 10 Caput",
+            "navi": []
+          },
+          {
+            "label": "Reportar a investigação",
+            "navi": [
+              "sp_rudus 193/284",
+              "sp_rudus 184/360"
+            ]
+          },
+          {
+            "label": "Sala secreta",
+            "navi": [
+              "pub_cat 93/105"
+            ]
+          }
+        ],
+        "stepsSource": "https://ro.gnjoyamericas.com/pt/news/notice/242",
+        "visuals": [
+          {
+            "kind": "mob",
+            "name": "Dolor",
+            "id": 20361,
+            "url": "https://ragnaplace.com/pt/ro/latam/mob/20361",
+            "role": "Investigação de Rudus"
+          },
+          {
+            "kind": "mob",
+            "name": "Venenum",
+            "id": 20363,
+            "url": "https://ragnaplace.com/pt/ro/latam/mob/20363",
+            "role": "Investigação de Rudus"
+          },
+          {
+            "kind": "mob",
+            "name": "Caput",
+            "id": 20365,
+            "url": "https://ragnaplace.com/pt/ro/latam/mob/20365",
+            "role": "Investigação de Rudus"
+          }
+        ]
       }
     },
     {
@@ -20386,6 +21367,115 @@
       "name": "Fred Schumacher",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/1537/fred-schumacher",
       "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ein_fild06"
+    },
+    "alberta 195/151": {
+      "id": 79,
+      "name": "Paul",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/79/paul",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/alberta"
+    },
+    "alberta 245/91": {
+      "id": 84,
+      "name": "Pesquisador",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/84/pesquisador",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/alberta"
+    },
+    "alberta 245/117": {
+      "id": 85,
+      "name": "Diário de Bordo",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/85/diario-de-bordo",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/alberta"
+    },
+    "alberta 247/119": {
+      "id": 83,
+      "name": "Barqueiro",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/83/barqueiro",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/alberta"
+    },
+    "amatsu 171/174": {
+      "id": 463,
+      "name": "Soldado do Portão",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/463/soldado-do-portao",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/amatsu"
+    },
+    "ama_in01 22/111": {
+      "id": 428,
+      "name": "Vovó",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/428/vovo",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ama_in01"
+    },
+    "ama_in02 200/176": {
+      "id": 454,
+      "name": "Lorde do Palácio",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/454/lorde-do-palacio",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ama_in02"
+    },
+    "amatsu 189/166": {
+      "id": 464,
+      "name": "Kouji",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/464/kouji",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/amatsu"
+    },
+    "ama_in01 180/173": {
+      "id": 430,
+      "name": "Máscara de Kitsune",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/430/mascara-de-kitsune",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ama_in01"
+    },
+    "ama_in02 115/177": {
+      "id": 452,
+      "name": "Soldado",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/452/soldado",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ama_in02"
+    },
+    "ayo_in01 181/193": {
+      "id": 540,
+      "name": "Xamã",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/540/xama",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ayo_in01"
+    },
+    "ayo_fild01 129/197": {
+      "id": 538,
+      "name": "Puraim",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/538/puraim",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ayo_fild01"
+    },
+    "ayo_fild02 25/154": {
+      "id": 539,
+      "name": "Aik",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/539/aik",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ayo_fild02"
+    },
+    "moscovia 135/49": {
+      "id": 5200,
+      "name": "Sr. Ibanoff",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5200/sr-ibanoff",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/moscovia"
+    },
+    "mosk_fild01 86/104": {
+      "id": 5230,
+      "name": "Senhor Estranho",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5230/senhor-estranho",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/mosk_fild01"
+    },
+    "mosk_in 127/89": {
+      "id": 5243,
+      "name": "Primeiro Ministro Dimitri",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5243/primeiro-ministro-dimitri",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/mosk_in",
+      "image": {
+        "path": "assets/npcs/5987.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-967_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5987/camareiro",
+        "sharedSpriteFromNpc": 5987
+      }
+    },
+    "mosk_in 131/92": {
+      "id": 5242,
+      "name": "Czar Alexei III",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5242/czar-alexei-iii",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/mosk_in"
     }
   },
   "boardReferences": {

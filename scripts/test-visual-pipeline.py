@@ -39,7 +39,7 @@ for mission in plan["missionsByBoard"]["40–69"]:
     if mission["id"] in {"40-69-40-resgatar-amigos","40-69-40-barata-do-mar","40-69-40-tesouro-do-mar","40-69-40-limpando-o-navio","40-69-40-navio-assombrado"}:
         npcs={e["key"] for e in mission["entities"] if e["kind"]=="npc" and e["key"]}
         unresolved={e["name"] for e in mission["entities"] if e["kind"]=="npc" and e["status"]=="identity"}
-        assert npcs=={"npc:125","npc:7568","npc:191","npc:66","npc:190"}, mission["id"]
+        assert npcs=={"npc:125","npc:7568","npc:191","npc:66","npc:190","npc:79"}, mission["id"]
         assert unresolved=={"Caixas Antigas","Objeto Suspeito"}
     if mission["id"] in {"40-69-40-guerra-na-praia","40-69-40-catador-de-ostras"}:
         assert {e["key"] for e in mission["entities"] if e["kind"]=="npc"}=={"npc:2575"}
@@ -68,6 +68,11 @@ assert any(e["key"]=="map:ba_2whs01" for e in warehouse["entities"])
 border=next(q for q in plan["missionsByBoard"]["70–99"] if q["name"]=="Itens Valiosos")
 assert {"npc:333","npc:8364","npc:8365","npc:8366","npc:8653","npc:8654"} <= {e["key"] for e in border["entities"] if e["status"]=="pending"}
 
+whale=next(q for q in plan["missionsByBoard"]["70–99"] if q["name"]=="Pesadelo Soviético")
+assert {"npc:5243","mob:1068","mob:1264","mob:1069","mob:1044"} <= {e["key"] for e in whale["entities"] if e["status"]=="image"}
+assert {"item:2707","item:7201","mob:1406"} <= {e["key"] for e in whale["entities"] if e["status"]=="pending"}
+assert any(e["key"]=="map:mosk_in" for e in whale["entities"])
+assert {"item:2707","item:7201","mob:1406"} <= {e["key"] for e in plan["pending"]}
 early=next(q for q in plan["missionsByBoard"]["70–99"] if q["name"]=="Arauto do Templo")
 assert any(e["key"]=="npc:561" and e["status"]=="pending" for e in early["entities"])
 unconfirmed=next(q for q in plan["missionsByBoard"]["130+"] if q["name"]=="Cidade de Verus")

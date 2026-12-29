@@ -875,8 +875,23 @@ async function testAccessVisuals(browser) {
         await noOverflow(page,'access warehouse keys');
       }
     }
+    await page.locator('#access-search').fill('Gusli');
+    const whale=page.locator('.access-card').filter({hasText:'Encontrando a Ilha-Baleia'});
+    await whale.locator(':scope > summary').tap();
+    await whale.locator('.access-chain > summary').tap();
+    const minister=whale.locator('img[alt="Primeiro Ministro Dimitri"]');
+    await minister.scrollIntoViewIfNeeded();
+    assert.ok(await minister.isVisible());
+    await minister.evaluate(i=>i.decode());
+    assert.ok(await minister.evaluate(i=>i.naturalWidth>0));
+    const mobs=whale.locator('.access-entities img');
+    assert.equal(await mobs.count(),4);
+    for(const mob of await mobs.all()){
+      await mob.scrollIntoViewIfNeeded();await mob.evaluate(i=>i.decode());assert.ok(await mob.evaluate(i=>i.naturalWidth>0));
+    }
+    await noOverflow(page,'access whale visuals');
     assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
-    console.log('OK: cinco retratos de acesso existentes carregados offline em mobile.');
+    console.log('OK: retratos e monstros de acesso carregados offline em mobile.');
   }finally{await ctx.close();}
 }
 async function testApplicationKey(browser) {

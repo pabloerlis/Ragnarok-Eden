@@ -1,0 +1,18 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.12",
+  "aliases": [
+    {
+      "id": 5243,
+      "donor": 5987,
+      "map": "mosk_in",
+      "x": 127,
+      "y": 89,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5987/camareiro",
+      "name": "Primeiro Ministro Dimitri",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5243/primeiro-ministro-dimitri",
+      "path": "assets/npcs/5987.png",
+      "sha256": "87d8ee698a8dafe6afc21ee0c1bebbe0fd167161f77fb746623901b0320e0bb9"
+    }
+  ]
+}

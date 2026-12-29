@@ -46,6 +46,7 @@ const knownRefs=visuals.references(data,episodeData),knownKeys=new Set(knownRefs
 assert.equal(knownRefs.length,knownKeys.size);
 for(const [name,r] of Object.entries(data.monsterReferences))assert.ok(knownKeys.has('mob:'+r.id),name);
 for(const r of Object.values(data.itemReferences))assert.ok(knownKeys.has('item:'+r.id));
+for(const k of ['npc:5243','item:2707','item:7160','item:7027','mob:1406'])assert.ok(knownKeys.has(k),k);
 assert.ok(knownKeys.has('npc:4541'));assert.ok(knownKeys.has('item:6919'));
 const audit=JSON.parse(fs.readFileSync('docs/inventario-visual-lote-02.json','utf8'));
 assert.equal(audit.pending.length,339);
@@ -161,7 +162,23 @@ setImmediate(()=>{
   assert.doesNotMatch(run("accessReference({type:'quest',navi:'moc_para01 133/170'})"),/<img/);
   assert.match(run("accessReference({type:'quest',navi:'ayothaya 83 132'})"),/Dusit/);
   assert.doesNotMatch(run("accessReference({type:'quest',navi:'ayothaya 83 132'})"),/<img/);
-  run("delete window.EdenPackedVisuals");
+  vm.runInContext(fs.readFileSync('web/monster-sprites.js','utf8'),context);
+  const whale=run("accessReference(db.quests.find(q=>q.name==='Pesadelo Soviético').access)");
+  assert.match(whale,/alt="Primeiro Ministro Dimitri"/);
+  for(const name of ['hidra','tritao','peixe-espada','obeaune'])assert.ok(whale.includes('assets/mobs/'+name+'.png'),name);
+  assert.match(whale,/30 × Tora/);
+  assert.match(whale,/1 × Gusli/);
+  run("accessQuery='Gusli'");assert.equal(run("accessEntries().length"),1);run("accessQuery=''");
+  const turtle=run("accessReference(db.quests.find(q=>q.name==='Passeio pela Ilha').access)");
+  for(const name of ['Vovô Tartaruga','Diário de Bordo','Barqueiro'])assert.ok(turtle.includes(name),name);
+  assert.match(run("accessReference(db.quests.find(q=>q.name==='Bonecas Delicadas').access)"),/1 × Passe Imperial/);
+  assert.match(run("accessReference(db.quests.find(q=>q.name==='Arauto do Templo').access)"),/3 × Água Benta/);
+  assert.match(run("accessReference(db.quests.find(q=>q.name==='Risadas no Subsolo').access)"),/1 × Chave para o Subterrâneo/);
+  assert.match(run("accessReference(db.quests.find(q=>q.name==='Resgatar Amigos').access)"),/Paul/);
+  const rudus=run("accessReference(db.quests.find(q=>q.name==='Depósito Rudus I').access)");
+  for(const name of ['Tess (Philopontess)','Elena Bolkova','Lukie','Membro da Rebelião'])assert.ok(rudus.includes('alt="'+name+'"'),name);
+  assert.match(rudus,/Caçar 10 Dolor/);
+  run("delete window.EdenPackedVisuals;delete window.EdenMobSprites");
 
   assert.equal(Object.keys(data.itemReferences).length,43);
   assert.match(run("compactObjectiveSummary([{action:'coletar',target:'Coração de Sereia',count:2},{action:'coletar',target:'Dobrão',count:1}])"),/assets\/items\/950.png.*2 × Coração de Sereia.*1 × Dobrão/);
@@ -243,7 +260,7 @@ setImmediate(()=>{
   vm.runInContext(fs.readFileSync('web/monster-sprites.js','utf8'),context);
   run("window.EdenVisuals={get:()=>'',stats:()=>({total:0,bundled:0,availableCounts:{item:0}})}");
   const coverage=run("visualSettings()");
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>106/276','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/198'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>107/293','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/226'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===25074?'git-visuals/item-25074.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>6\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");
