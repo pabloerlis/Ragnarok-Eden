@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.27.19",
+  "catalogVersion": "1.27.20",
   "files": [
     {
       "path": "app.js",
@@ -1220,8 +1220,8 @@
     },
     {
       "path": "index.html",
-      "size": 9617,
-      "sha256": "dc290155a695995f5fedca7f378ee82de9141b9488f3d689a1caab5c0613ea32"
+      "size": 9671,
+      "sha256": "dd71750aa45a171b7aa6635dc1da88a61e613cc503441dd6ef70e01988e36da2"
     },
     {
       "path": "map-sprites.js",
@@ -1245,8 +1245,13 @@
     },
     {
       "path": "packed-visuals-002.js",
-      "size": 1960013,
-      "sha256": "b61b488f149881cec1a0ff12be4e755aec45ad5e63a80159da6cfbb6ef50386b"
+      "size": 1994045,
+      "sha256": "7096ec7baa1ca8fb6ae1edc8687eda054a13ed5a4b581694037bf0da7c5a4dc7"
+    },
+    {
+      "path": "packed-visuals-003.js",
+      "size": 171425,
+      "sha256": "16bdfc53a81aaad4459840d7b67a8446e3bd1f340683942b027475bbd64f2ce0"
     },
     {
       "path": "private-visuals.js",
@@ -1255,8 +1260,8 @@
     },
     {
       "path": "quests.json",
-      "size": 872615,
-      "sha256": "04b1e037e6a8c84b9d62633809c70d7501bcd6ea12f98445b14b682ae6c70d92"
+      "size": 901700,
+      "sha256": "921de6bef1e7f0017c464f59d3654411f673c22df9f794fae7a9aca154ddff6f"
     },
     {
       "path": "route-engine.js",

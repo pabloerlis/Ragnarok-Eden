@@ -1,0 +1,691 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.20",
+  "method": "Identidade obtida de trechos das fichas LATAM do RagnaPlace indexados pelo Google (busca site:ragnaplace.com por nome + id + Sprites). Dois tipos: direto (a ficha do próprio NPC expõe a linha Sprites) e alias-donor (a ficha de outro NPC lista este id na seção Mesmo sprite). Sprites renderizados pelo gateway de render do RagnaPlace; constantes conferidas no ai4rei NPC list.",
+  "pending": [
+    {
+      "id": 728,
+      "name": "Mark",
+      "coords": [
+        "ba_lib 84/85"
+      ],
+      "spriteId": 616,
+      "spriteName": "JT_4_M_BLUEMAN",
+      "ai4reiCheck": "constante JT_4_M_BLUEMAN confere com o sprite 616 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/54262 (NPC kRO \"Marc\" na mesma coordenada exata ba_lib 84/85 do catalogo; sprite 616; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 729,
+      "name": "Maggi",
+      "coords": [
+        "ba_lib 112/266"
+      ],
+      "spriteId": 612,
+      "spriteName": "JT_4_F_PINKWOMAN",
+      "ai4reiCheck": "constante JT_4_F_PINKWOMAN confere com o sprite 612 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/54260 (NPC kRO \"Maggie\" na mesma coordenada exata ba_lib 112/266 do catalogo; sprite 612; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 730,
+      "name": "Alp",
+      "coords": [
+        "ba_lib 293/234"
+      ],
+      "spriteId": 615,
+      "spriteName": "JT_4_M_BLACKMAN",
+      "ai4reiCheck": "constante JT_4_M_BLACKMAN confere com o sprite 615 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/54258 (NPC kRO \"Alf\" na mesma coordenada exata ba_lib 293/234 do catalogo; sprite 615; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 733,
+      "name": "Oliver",
+      "coords": [
+        "ba_lib 199/233"
+      ],
+      "spriteId": 626,
+      "spriteName": "JT_4_M_OLIVER",
+      "ai4reiCheck": "constante JT_4_M_OLIVER confere com o sprite 626 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/54259 (NPC kRO \"Oliver\" na mesma coordenada exata ba_lib 199/233 do catalogo; sprite 626; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 780,
+      "name": "Transmissor",
+      "coords": [
+        "ba_maison 334/143"
+      ],
+      "spriteId": 888,
+      "spriteName": "JT_2_POSTBOX",
+      "ai4reiCheck": "constante JT_2_POSTBOX confere com o sprite 888 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/54715 (NPC kRO \"Repeater\" na mesma coordenada exata ba_maison 334/143 do catalogo; sprite 888; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 821,
+      "name": "Du Lian",
+      "coords": [
+        "ba_pw02 93/93"
+      ],
+      "spriteId": 628,
+      "spriteName": "JT_4_M_REDMAN",
+      "ai4reiCheck": "constante JT_4_M_REDMAN confere com o sprite 628 no ai4rei NPC list",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/821/du-lian (trecho indexado: Du Lian. Ver sprite. Estação de Esgoto. Sprites: JT_4_M_REDMAN #628)",
+      "evidenceType": "ficha-latam-direta"
+    },
+    {
+      "id": 1077,
+      "name": "Churrasqueiro",
+      "coords": [
+        "comodo 206/304"
+      ],
+      "spriteId": 46,
+      "spriteName": "JT_1_ETC_01",
+      "ai4reiCheck": "constante JT_1_ETC_01 confere com o sprite 46 no ai4rei NPC list",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1077/churrasqueiro (trecho indexado: Sprites: JT_1_ETC_01 #46)",
+      "evidenceType": "ficha-latam-direta"
+    },
+    {
+      "id": 1534,
+      "name": "Julian",
+      "coords": [
+        "ein_fild04 281/337"
+      ],
+      "spriteId": 10197,
+      "spriteName": "JT_4_M_REBELLION2",
+      "ai4reiCheck": "constante JT_4_M_REBELLION2 confere com o sprite 10197 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/43978 (NPC kRO \"Julian\" na mesma coordenada exata ein_fild04 281/337 do catalogo; sprite 10197; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 1613,
+      "name": "Nihil",
+      "coords": [
+        "ein_in01 269/285"
+      ],
+      "spriteId": 10114,
+      "spriteName": "JT_4_EP16_NIHIL",
+      "ai4reiCheck": "constante JT_4_EP16_NIHIL confere com o sprite 10114 no ai4rei NPC list",
+      "evidence": "https://ragnaplace.com/es/ro/latam/npc/6145/nihil-m-heine lista Nihil1613 / ep162_02 em Mismo sprite (JT_4_EP16_NIHIL #10114); ficha 5998 (Nihil Inconsciente) tambem lista Nihil1613; coords ein_in01 269/285 coincidem com o catalogo",
+      "evidenceType": "ficha-latam-doador-mesmo-sprite"
+    },
+    {
+      "id": 1729,
+      "name": "Menina Florista",
+      "coords": [
+        "einbroch 167/160"
+      ],
+      "spriteId": 62,
+      "spriteName": "JT_1_M_SIZ",
+      "ai4reiCheck": "constante JT_1_M_SIZ confere com o sprite 62 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/59114 (NPC kRO \"Flower Girl\" na mesma coordenada exata einbroch 167/160 do catalogo; sprite 62; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 1731,
+      "name": "Grande Árvore",
+      "coords": [
+        "einbroch 162/153"
+      ],
+      "spriteId": 858,
+      "spriteName": "JT_4_BULLETIN_BOARD2",
+      "ai4reiCheck": "constante JT_4_BULLETIN_BOARD2 confere com o sprite 858 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/58087 (NPC kRO \"Huge Tree\" na mesma coordenada exata einbroch 162/153 do catalogo; sprite 858; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 1980,
+      "name": "Mingmin",
+      "coords": [
+        "geffen 129/46"
+      ],
+      "spriteId": 643,
+      "spriteName": "JT_4_F_GENETIC",
+      "ai4reiCheck": "constante JT_4_F_GENETIC confere com o sprite 643 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/48673 (NPC kRO \"Alchemist Mingmin\" na mesma coordenada exata geffen 129/46 do catalogo; sprite 643; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 2579,
+      "name": "Morband",
+      "coords": [
+        "hugel 198/105"
+      ],
+      "spriteId": 456,
+      "spriteName": "JT_4_M_DSTMAN",
+      "ai4reiCheck": "constante JT_4_M_DSTMAN confere com o sprite 456 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/60863 (NPC kRO \"Morvand\" na mesma coordenada exata hugel 198/105 do catalogo; sprite 456; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 2974,
+      "name": "Ambulante",
+      "coords": [
+        "izlu2dun 108/68"
+      ],
+      "spriteId": 496,
+      "spriteName": "JT_4_M_MERCAT2",
+      "ai4reiCheck": "constante JT_4_M_MERCAT2 confere com o sprite 496 no ai4rei NPC list",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/3472/alfaiate (ficha do Alfaiate 3472, Sprites: JT_4_M_MERCAT2 #496, lista Ambulante2974 / izdq06 no mesmo sprite); /navi izlu2dun 108/68 na pagina do mapa confere o ponto",
+      "evidenceType": "ficha-latam-doador-mesmo-sprite"
+    },
+    {
+      "id": 3592,
+      "name": "Sikaiz",
+      "coords": [
+        "lhz_in01 132/259"
+      ],
+      "spriteId": 868,
+      "spriteName": "JT_4_M_LGTGUARD",
+      "ai4reiCheck": "constante JT_4_M_LGTGUARD confere com o sprite 868 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/35559 (NPC kRO \"Sikaiz\" na mesma coordenada exata lhz_in01 132/259 do catalogo; sprite 868; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 4482,
+      "name": "Guarda da Fenda",
+      "coords": [
+        "moc_fild20 349/179"
+      ],
+      "spriteId": 707,
+      "spriteName": "JT_4_M_MOC_SOLDIER",
+      "ai4reiCheck": "constante JT_4_M_MOC_SOLDIER confere com o sprite 707 no ai4rei NPC list",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/4752/guarda-da-fenda lista 4482 em mesmo sprite; trecho: Sprites: JT_4_M_MOC_SOLDIER #707 ... Guarda da Fenda4482",
+      "evidenceType": "ficha-latam-doador-mesmo-sprite"
+    },
+    {
+      "id": 4484,
+      "name": "Gato",
+      "coords": [
+        "moc_fild20 368/197"
+      ],
+      "spriteId": 876,
+      "spriteName": "JT_4_CAT",
+      "ai4reiCheck": "constante JT_4_CAT confere com o sprite 876 no ai4rei NPC list",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/4484/gato (trecho indexado: Sprites: JT_4_CAT #876)",
+      "evidenceType": "ficha-latam-direta"
+    },
+    {
+      "id": 4501,
+      "name": "Agente Pata de Gato",
+      "coords": [
+        "moc_para01 44/19"
+      ],
+      "spriteId": 496,
+      "spriteName": "JT_4_M_MERCAT2",
+      "ai4reiCheck": "constante JT_4_M_MERCAT2 confere com o sprite 496 no ai4rei NPC list",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1116/mercador (ficha do Comerciante 1116, Sprites: JT_4_M_MERCAT2 #496, lista Agente Pata de Gato4501 no mesmo sprite); ficha 4640 do proprio agente tambem = #496",
+      "evidenceType": "ficha-latam-doador-mesmo-sprite"
+    },
+    {
+      "id": 5260,
+      "name": "Rotert",
+      "coords": [
+        "nameless_n 243/237"
+      ],
+      "spriteId": 630,
+      "spriteName": "JT_4_M_ROTERT",
+      "ai4reiCheck": "constante JT_4_M_ROTERT confere com o sprite 630 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/58163 (NPC kRO \"Rotert\" na mesma coordenada exata nameless_n 243/237 do catalogo; sprite 630; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 5991,
+      "name": "Spica Nerius",
+      "coords": [
+        "prt_cas 106/240"
+      ],
+      "spriteId": 10115,
+      "spriteName": "JT_4_EP16_SPICA",
+      "ai4reiCheck": "constante JT_4_EP16_SPICA confere com o sprite 10115 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/54861 (NPC kRO \"Spica Nerius\" na mesma coordenada exata prt_cas 106/240 do catalogo; sprite 10115; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6018,
+      "name": "Scarlet Jaha",
+      "coords": [
+        "prt_cas 73/244"
+      ],
+      "spriteId": 71,
+      "spriteName": "JT_1_F_LIBRARYGIRL",
+      "ai4reiCheck": "constante JT_1_F_LIBRARYGIRL confere com o sprite 71 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/54881 (NPC kRO \"Scarlet Jaha\" na mesma coordenada exata prt_cas 73/244 do catalogo; sprite 71; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6019,
+      "name": "Lidion Gaebolg",
+      "coords": [
+        "prt_cas 82/240"
+      ],
+      "spriteId": 923,
+      "spriteName": "JT_4_M_DOCTOR",
+      "ai4reiCheck": "constante JT_4_M_DOCTOR confere com o sprite 923 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/54863 (NPC kRO \"Lidion Geoborg\" na mesma coordenada exata prt_cas 82/240 do catalogo; sprite 923; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6020,
+      "name": "Chef Real",
+      "coords": [
+        "prt_cas 213/177"
+      ],
+      "spriteId": 46,
+      "spriteName": "JT_1_ETC_01",
+      "ai4reiCheck": "constante JT_1_ETC_01 confere com o sprite 46 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/50154 (NPC kRO \"Royal Chef\" na mesma coordenada exata prt_cas 213/177 do catalogo; sprite 46; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6021,
+      "name": "Chef Mestra",
+      "coords": [
+        "prt_cas 309/200"
+      ],
+      "spriteId": 10122,
+      "spriteName": "JT_4_EP16_COOK",
+      "ai4reiCheck": "constante JT_4_EP16_COOK confere com o sprite 10122 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/57576 (NPC kRO \"Royal Head Chef\" na mesma coordenada exata prt_cas 309/200 do catalogo; sprite 10122; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6028,
+      "name": "Mestre dos Molhos",
+      "coords": [
+        "prt_cas 319/211"
+      ],
+      "spriteId": 749,
+      "spriteName": "JT_4_M_ALCHE_B",
+      "ai4reiCheck": "constante JT_4_M_ALCHE_B confere com o sprite 749 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/57583 (NPC kRO \"Royal Sauce Master\" na mesma coordenada exata prt_cas 319/211 do catalogo; sprite 749; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6033,
+      "name": "Lavador de Louças",
+      "coords": [
+        "prt_cas 302/205"
+      ],
+      "spriteId": 883,
+      "spriteName": "JT_4_M_ALCHE_D",
+      "ai4reiCheck": "constante JT_4_M_ALCHE_D confere com o sprite 883 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/57608 (NPC kRO \"Dishwasher\" na mesma coordenada exata prt_cas 302/205 do catalogo; sprite 883; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6034,
+      "name": "Grifo Grelhado",
+      "coords": [
+        "prt_cas 358/124"
+      ],
+      "spriteId": 10131,
+      "spriteName": "JT_4_EP16_FOOD",
+      "ai4reiCheck": "constante JT_4_EP16_FOOD confere com o sprite 10131 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/48350 (NPC kRO \"Grilled Griffon\" na mesma coordenada exata prt_cas 358/124 do catalogo; sprite 10131; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6035,
+      "name": "Tamarin",
+      "coords": [
+        "prt_cas 361/142"
+      ],
+      "spriteId": 10124,
+      "spriteName": "JT_4_EP16_TAMARIN",
+      "ai4reiCheck": "constante JT_4_EP16_TAMARIN confere com o sprite 10124 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/48349 (NPC kRO \"Tamarin\" na mesma coordenada exata prt_cas 361/142 do catalogo; sprite 10124; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6036,
+      "name": "Du Lian",
+      "coords": [
+        "prt_cas 111/235"
+      ],
+      "spriteId": 628,
+      "spriteName": "JT_4_M_REDMAN",
+      "ai4reiCheck": "constante JT_4_M_REDMAN confere com o sprite 628 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/54893 (NPC kRO \"Dyu Rianne\" na mesma coordenada exata prt_cas 111/235 do catalogo; sprite 628; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6037,
+      "name": "Maggi Steen",
+      "coords": [
+        "prt_cas 111/234"
+      ],
+      "spriteId": 612,
+      "spriteName": "JT_4_F_PINKWOMAN",
+      "ai4reiCheck": "constante JT_4_F_PINKWOMAN confere com o sprite 612 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/54894 (NPC kRO \"Magi Steen\" na mesma coordenada exata prt_cas 111/234 do catalogo; sprite 612; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6038,
+      "name": "Mark Esha",
+      "coords": [
+        "prt_cas 82/268"
+      ],
+      "spriteId": 10123,
+      "spriteName": "JT_4_EP16_MARK",
+      "ai4reiCheck": "constante JT_4_EP16_MARK confere com o sprite 10123 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/54883 (NPC kRO \"Mark Ishar\" na mesma coordenada exata prt_cas 82/268 do catalogo; sprite 10123; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6039,
+      "name": "Alice",
+      "coords": [
+        "prt_cas 83/270"
+      ],
+      "spriteId": 641,
+      "spriteName": "JT_4_F_ACOLYTE",
+      "ai4reiCheck": "constante JT_4_F_ACOLYTE confere com o sprite 641 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/54884 (NPC kRO \"Alice Ishar\" na mesma coordenada exata prt_cas 83/270 do catalogo; sprite 641; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6093,
+      "name": "Maximilian Lugenburg",
+      "coords": [
+        "prt_cas_q 90/186"
+      ],
+      "spriteId": 10133,
+      "spriteName": "JT_4_EP16_MAX",
+      "ai4reiCheck": "constante JT_4_EP16_MAX confere com o sprite 10133 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/47875 (NPC kRO \"Maximilian Roegenburg\" na mesma coordenada exata prt_cas_q 90/186 do catalogo; sprite 10133; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6096,
+      "name": "Wolf Lugenburg",
+      "coords": [
+        "prt_cas_q 96/186"
+      ],
+      "spriteId": 10128,
+      "spriteName": "JT_4_EP16_WOLF",
+      "ai4reiCheck": "constante JT_4_EP16_WOLF confere com o sprite 10128 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/47880 (NPC kRO \"Wolf Roegenburg\" na mesma coordenada exata prt_cas_q 96/186 do catalogo; sprite 10128; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6107,
+      "name": "Kronecker G. Heine",
+      "coords": [
+        "prt_cas_q 19/85"
+      ],
+      "spriteId": 10119,
+      "spriteName": "JT_4_EP16_GRANZ",
+      "ai4reiCheck": "constante JT_4_EP16_GRANZ confere com o sprite 10119 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/57485 (NPC kRO \"Kronecker G. Heine\" na mesma coordenada exata prt_cas_q 19/85 do catalogo; sprite 10119; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6114,
+      "name": "Spica Nerius",
+      "coords": [
+        "prt_cas_q 20/139"
+      ],
+      "spriteId": 10115,
+      "spriteName": "JT_4_EP16_SPICA",
+      "ai4reiCheck": "constante JT_4_EP16_SPICA confere com o sprite 10115 no ai4rei NPC list",
+      "evidence": "https://ragnaplace.com/en/ro/latam/npc/6114/spica-nerius (trecho indexado: Sprites: JT_4_EP16_SPICA; numero confirmado no ai4rei 10115)",
+      "evidenceType": "ficha-latam-direta"
+    },
+    {
+      "id": 6117,
+      "name": "Spica Nerius",
+      "coords": [
+        "prt_cas_q 18/136"
+      ],
+      "spriteId": 10115,
+      "spriteName": "JT_4_EP16_SPICA",
+      "ai4reiCheck": "constante JT_4_EP16_SPICA confere com o sprite 10115 no ai4rei NPC list",
+      "evidence": "https://ragnaplace.com/tl/ro/latam/npc/6114/spica-nerius lista Spica Nerius6117 / ep16_room02 no mesmo sprite (JT_4_EP16_SPICA #10115, ai4rei)",
+      "evidenceType": "ficha-latam-doador-mesmo-sprite"
+    },
+    {
+      "id": 6119,
+      "name": "Ian Walther",
+      "coords": [
+        "prt_cas_q 20/184"
+      ],
+      "spriteId": 55,
+      "spriteName": "JT_1_M_JOBTESTER",
+      "ai4reiCheck": "constante JT_1_M_JOBTESTER confere com o sprite 55 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/57558 (NPC kRO \"Ian Walther\" na mesma coordenada exata prt_cas_q 20/184 do catalogo; sprite 55; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6121,
+      "name": "Isenhonor Walther",
+      "coords": [
+        "prt_cas_q 14/184"
+      ],
+      "spriteId": 983,
+      "spriteName": "JT_4_M_1STPRIN1",
+      "ai4reiCheck": "constante JT_4_M_1STPRIN1 confere com o sprite 983 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/57561 (NPC kRO \"Isenhonor Walther\" na mesma coordenada exata prt_cas_q 14/184 do catalogo; sprite 983; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6122,
+      "name": "Levuiere Wigner",
+      "coords": [
+        "prt_cas_q 82/21"
+      ],
+      "spriteId": 10132,
+      "spriteName": "JT_4_EP16_LOUVIERE",
+      "ai4reiCheck": "constante JT_4_EP16_LOUVIERE confere com o sprite 10132 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/57528 (NPC kRO \"Levuiere Wigner\" na mesma coordenada exata prt_cas_q 82/21 do catalogo; sprite 10132; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6125,
+      "name": "Jurgen Wigner",
+      "coords": [
+        "prt_cas_q 95/9"
+      ],
+      "spriteId": 989,
+      "spriteName": "JT_4_M_4THPRIN1",
+      "ai4reiCheck": "constante JT_4_M_4THPRIN1 confere com o sprite 989 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/57534 (NPC kRO \"Jurgen Wigner\" na mesma coordenada exata prt_cas_q 95/9 do catalogo; sprite 989; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6127,
+      "name": "Isaac Wigner",
+      "coords": [
+        "prt_cas_q 94/7"
+      ],
+      "spriteId": 10126,
+      "spriteName": "JT_4_EP16_ISAAC",
+      "ai4reiCheck": "constante JT_4_EP16_ISAAC confere com o sprite 10126 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/57532 (NPC kRO \"Isaac Wigner\" na mesma coordenada exata prt_cas_q 94/7 do catalogo; sprite 10126; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6142,
+      "name": "Rainha",
+      "coords": [
+        "prt_cas_q 93/129"
+      ],
+      "spriteId": 10121,
+      "spriteName": "JT_4_EP16_EGEO",
+      "ai4reiCheck": "constante JT_4_EP16_EGEO confere com o sprite 10121 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/57603 (NPC kRO \"Queen\" na mesma coordenada exata prt_cas_q 93/129 do catalogo; sprite 10121; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6144,
+      "name": "Guarda Jared",
+      "coords": [
+        "prt_cas_q 85/127"
+      ],
+      "spriteId": 65,
+      "spriteName": "JT_1_M_YOUNGKNIGHT",
+      "ai4reiCheck": "constante JT_1_M_YOUNGKNIGHT confere com o sprite 65 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/57602 (NPC kRO \"Bodyguard\" na mesma coordenada exata prt_cas_q 85/127 do catalogo; sprite 65; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6145,
+      "name": "Nihil M. Heine",
+      "coords": [
+        "prt_cas_q 21/39"
+      ],
+      "spriteId": 10114,
+      "spriteName": "JT_4_EP16_NIHIL",
+      "ai4reiCheck": "constante JT_4_EP16_NIHIL confere com o sprite 10114 no ai4rei NPC list",
+      "evidence": "https://ragnaplace.com/es/ro/latam/npc/6145/nihil-m-heine (trecho indexado: Sprites: JT_4_EP16_NIHIL #10114)",
+      "evidenceType": "ficha-latam-direta"
+    },
+    {
+      "id": 6401,
+      "name": "Bibliotecário Lindt",
+      "coords": [
+        "prt_lib 76/80"
+      ],
+      "spriteId": 47,
+      "spriteName": "JT_1_M_01",
+      "ai4reiCheck": "constante JT_1_M_01 confere com o sprite 47 no ai4rei NPC list",
+      "evidence": "https://ragnaplace.com/pt/ro/kr/npc/4816 (ficha kRO do mesmo personagem: Lindt na coordenada exata prt_lib 76,80 — 왕가의 기억; Sprites: JT_1_M_01 #47); ficha LATAM 6401 referenciada como mesmo NPC em outros servidores",
+      "evidenceType": "ficha-kro-mesma-coordenada"
+    },
+    {
+      "id": 6470,
+      "name": "Observador Terketh",
+      "coords": [
+        "prt_pri00 58/128"
+      ],
+      "spriteId": 732,
+      "spriteName": "JT_4_M_JOB_HUNTER",
+      "ai4reiCheck": "constante JT_4_M_JOB_HUNTER confere com o sprite 732 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/46345 (NPC kRO \"Overwatcher Terketh\" na mesma coordenada exata prt_pri00 58/128 do catalogo; sprite 732; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 6830,
+      "name": "Coordenador da Aliança",
+      "coords": [
+        "ra_temple 119/113"
+      ],
+      "spriteId": 935,
+      "spriteName": "JT_4_M_TRAINEE",
+      "ai4reiCheck": "constante JT_4_M_TRAINEE confere com o sprite 935 no ai4rei NPC list",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6842/sacerdote-nervoso lista Coordenador da Aliança6830 no mesmo sprite (Sprites: JT_4_M_TRAINEE #935)",
+      "evidenceType": "ficha-latam-doador-mesmo-sprite"
+    },
+    {
+      "id": 7015,
+      "name": "Jana Levedev",
+      "coords": [
+        "rebel_in 109/54"
+      ],
+      "spriteId": 10193,
+      "spriteName": "JT_4_F_ANYA",
+      "ai4reiCheck": "constante JT_4_F_ANYA confere com o sprite 10193 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/50202 (NPC kRO \"Jana Levedeva\" na mesma coordenada exata rebel_in 109/54 do catalogo; sprite 10193; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 7017,
+      "name": "Ericsson Adler",
+      "coords": [
+        "rebel_in 91/67"
+      ],
+      "spriteId": 571,
+      "spriteName": "JT_4_MAL_CAPTAIN",
+      "ai4reiCheck": "constante JT_4_MAL_CAPTAIN confere com o sprite 571 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/45648 (NPC kRO \"Ericsson Adler\" na mesma coordenada exata rebel_in 91/67 do catalogo; sprite 571; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 7022,
+      "name": "Rachel Smith",
+      "coords": [
+        "rebel_in 90/51"
+      ],
+      "spriteId": 10199,
+      "spriteName": "JT_4_F_GUNSLINGER2",
+      "ai4reiCheck": "constante JT_4_F_GUNSLINGER2 confere com o sprite 10199 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/45634 (NPC kRO \"Rachel Smith\" na mesma coordenada exata rebel_in 90/51 do catalogo; sprite 10199; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 7025,
+      "name": "Rupert, Líder dos Insurgentes",
+      "coords": [
+        "rebel_in 122/71"
+      ],
+      "spriteId": 10187,
+      "spriteName": "JT_4_M_RUPERT",
+      "ai4reiCheck": "constante JT_4_M_RUPERT confere com o sprite 10187 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/50206 (NPC kRO \"Rebellion leader\" na mesma coordenada exata rebel_in 122/71 do catalogo; sprite 10187; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 7061,
+      "name": "Chefe",
+      "coords": [
+        "rebel_in 108/36"
+      ],
+      "spriteId": 893,
+      "spriteName": "JT_4_F_HUWOMAN",
+      "ai4reiCheck": "constante JT_4_F_HUWOMAN confere com o sprite 893 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/50196 (NPC kRO \"Master\" na mesma coordenada exata rebel_in 108/36 do catalogo; sprite 893; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 7075,
+      "name": "Combatente",
+      "coords": [
+        "rebel_in 65/46"
+      ],
+      "spriteId": 10195,
+      "spriteName": "JT_4_M_GUNSLINGER2",
+      "ai4reiCheck": "constante JT_4_M_GUNSLINGER2 confere com o sprite 10195 no ai4rei NPC list",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7283/tommy (Sprites: JT_4_M_GUNSLINGER2 #10195) lista Combatente7075 / ep162_extra01 no mesmo sprite (Mesmo sprite 22)",
+      "evidenceType": "ficha-latam-doador-mesmo-sprite"
+    },
+    {
+      "id": 7356,
+      "name": "Pessoa Abandonada",
+      "coords": [
+        "sp_rudus 15/280"
+      ],
+      "spriteId": 980,
+      "spriteName": "JT_4_F_MUT1",
+      "ai4reiCheck": "constante JT_4_F_MUT1 confere com o sprite 980 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/53957 (NPC kRO \"Abandoned Person\" na mesma coordenada exata sp_rudus 15/280 do catalogo; sprite 980; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 8368,
+      "name": "Helmut Lugenburg",
+      "coords": [
+        "yuno_fild01 242/175"
+      ],
+      "spriteId": 10127,
+      "spriteName": "JT_4_EP16_HELMUT",
+      "ai4reiCheck": "constante JT_4_EP16_HELMUT confere com o sprite 10127 no ai4rei NPC list",
+      "evidence": "https://www.divine-pride.net/database/npc/57595 (NPC kRO \"Helmut Roegenburg\" na mesma coordenada exata yuno_fild01 242/175 do catalogo; sprite 10127; paridade LATAM<->kRO 39/40 nos pontos registrados; constante JT no ai4rei)",
+      "evidenceType": "divine-pride-coordenada-exata"
+    },
+    {
+      "id": 8654,
+      "name": "Ambulante",
+      "coords": [
+        "yuno_fild08 172/198"
+      ],
+      "spriteId": 495,
+      "spriteName": "JT_4_M_MERCAT1",
+      "ai4reiCheck": "constante JT_4_M_MERCAT1 confere com o sprite 495 no ai4rei NPC list",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5677/mercador-doram (Sprites: JT_4_M_MERCAT1 #495) lista Ambulante8654 / aldedq06 no mesmo sprite (Mesmo sprite 50)",
+      "evidenceType": "ficha-latam-doador-mesmo-sprite"
+    }
+  ]
+}
