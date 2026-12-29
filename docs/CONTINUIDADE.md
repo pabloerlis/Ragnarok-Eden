@@ -287,3 +287,9 @@ Execute [RETOMADA.md](RETOMADA.md), seção **Próxima ação**, usando os núme
 - Importador local, pacote web, lista de referências, fila/validador e renderização agora aceitam essas três chaves, rejeitam chaves/fontes desconhecidas e exibem pendência enquanto não há arquivo. O teste sintético fica apenas na suíte e não é contabilizado.
 - Confirmada Noviça Thelma 6904 (#916) na ficha LATAM; não há PNG desse sprite no acervo disponível. Cobertura direta inalterada 86/110; 24 lacunas reais. Nenhum raster novo nesta versão.
 - Sem mudança nativa no Android; catálogo 1.27.25.
+
+### 1.27.25 — consolidação de aquisição (documentação)
+
+- Publicação 8b2150a876e0e87392f541ae57fa758c2f57dbbd confirmada. CI: pacote compacto e regressão desktop/mobile offline aprovados.
+- [Fila de aquisição das 24 pendências diretas](pendencias-visuais-placas-1.27.25.json) inclui 21 IDs de NPC e suas classes de sprite verificadas, além de três objetos com chave local. Auditoria adicional dos checkouts anteriores, histórico Git e biblioteca não revelou novos arquivos correspondentes.
+- Nenhuma imagem nova; cobertura direta 86/110. Não avançar campanhas de acesso nem declarar conclusão. Próxima ação: cruzar novo acervo com a fila, priorizando Seravi (#52).

@@ -1,0 +1,559 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.25",
+  "scope": "Placas do Éden, Entrega e Especiais; somente entidades diretas",
+  "note": "Lista de aquisição, não de imagens instaladas. Classe de sprite é metadado de identidade, não substitui a verificação do arquivo e origem. expectedFile é convenção para arquivo de entrada. Objetos sem ID numérico têm chave própria.",
+  "coveredNpcAndObjects": 86,
+  "totalNpcAndObjects": 110,
+  "entries": [
+    {
+      "key": "npc:1078",
+      "name": "Seravi",
+      "boards": [
+        "1–39"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/1078/seravi"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "comodo 166/137"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 1078,
+      "spriteClass": 52,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-1078.png"
+    },
+    {
+      "key": "npc:2973",
+      "name": "Biólogo",
+      "boards": [
+        "40–69"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/2973"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "izlu2dun 105/68"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 2973,
+      "spriteClass": 798,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-2973.png"
+    },
+    {
+      "key": "object:alberta-caixas-antigas",
+      "name": "Caixas Antigas",
+      "boards": [
+        "40–69"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta"
+      ],
+      "contexts": [
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-resgatar-amigos"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-barata-do-mar"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-tesouro-do-mar"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-limpando-o-navio"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-navio-assombrado"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": null,
+      "spriteClass": null,
+      "expectedFile": "object-alberta-caixas-antigas.png"
+    },
+    {
+      "key": "npc:190",
+      "name": "Fantasma do Drake",
+      "boards": [
+        "40–69"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/190/fantasma-do-drake"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "alberta_in 70/185"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 190,
+      "spriteClass": 969,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-190.png"
+    },
+    {
+      "key": "npc:2958",
+      "name": "Membro Kysekili",
+      "boards": [
+        "40–69"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/2958/membro-kysekili"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "iz_dun02 228/229"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 2958,
+      "spriteClass": 582,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-2958.png"
+    },
+    {
+      "key": "object:alberta-objeto-suspeito",
+      "name": "Objeto Suspeito",
+      "boards": [
+        "40–69"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta"
+      ],
+      "contexts": [
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-resgatar-amigos"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-barata-do-mar"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-tesouro-do-mar"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-limpando-o-navio"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-navio-assombrado"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": null,
+      "spriteClass": null,
+      "expectedFile": "object-alberta-objeto-suspeito.png"
+    },
+    {
+      "key": "object:payon-poco",
+      "name": "Poço",
+      "boards": [
+        "40–69"
+      ],
+      "sources": [
+        "https://ragnaplace.com/en/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Payon"
+      ],
+      "contexts": [
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-50-ritual-de-exorcismo"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-50-oferenda-aos-espiritos"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": null,
+      "spriteClass": null,
+      "expectedFile": "object-payon-poco.png"
+    },
+    {
+      "key": "npc:7921",
+      "name": "Caetano",
+      "boards": [
+        "70–99"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/7921/caetano"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "veins 182/130"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 7921,
+      "spriteClass": 574,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-7921.png"
+    },
+    {
+      "key": "npc:8364",
+      "name": "Guarda da Fronteira",
+      "boards": [
+        "70–99"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/8364/guarda-da-fronteira"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "yuno_fild01 196/154"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 8364,
+      "spriteClass": 105,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-8364.png"
+    },
+    {
+      "key": "npc:3894",
+      "name": "Leno",
+      "boards": [
+        "70–99"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/3894/leno"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "lighthalzen 208/314"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 3894,
+      "spriteClass": 875,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-3894.png"
+    },
+    {
+      "key": "npc:333",
+      "name": "Senhora de Idade",
+      "boards": [
+        "70–99"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/333/senhora-de-idade"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "aldebaran 114/180"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 333,
+      "spriteClass": 74,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-333.png"
+    },
+    {
+      "key": "npc:2714",
+      "name": "Amigo do Mago",
+      "boards": [
+        "100–110"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/2714/amigo-do-mago"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "ice_dun01 149/168"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 2714,
+      "spriteClass": 704,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-2714.png"
+    },
+    {
+      "key": "npc:6746",
+      "name": "Caçador Harim",
+      "boards": [
+        "100–110"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/6746/cacador-harim"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "ra_fild08 274/352"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 6746,
+      "spriteClass": 928,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-6746.png"
+    },
+    {
+      "key": "npc:6739",
+      "name": "Caçador Sarim",
+      "boards": [
+        "100–110"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/6739/cacador-sarim"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "ra_fild01 225/325"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 6739,
+      "spriteClass": 943,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-6739.png"
+    },
+    {
+      "key": "npc:8617",
+      "name": "Diligente do Museu",
+      "boards": [
+        "100–110"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/8617/diligente-do-museu"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "yuno_fild03 40/150"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 8617,
+      "spriteClass": 632,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-8617.png"
+    },
+    {
+      "key": "npc:6902",
+      "name": "Fazendeiro Cheda",
+      "boards": [
+        "100–110"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/6902/fazendeiro-cheda"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "rachel 247/120"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 6902,
+      "spriteClass": 929,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-6902.png"
+    },
+    {
+      "key": "npc:7517",
+      "name": "Felícia",
+      "boards": [
+        "100–110"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/7517/felicia"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "tha_t01 160/84"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 7517,
+      "spriteClass": 10166,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-7517.png"
+    },
+    {
+      "key": "npc:7922",
+      "name": "Jardineira Minne",
+      "boards": [
+        "100–110"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/7922/jardineira-minne"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "veins 183/91"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 7922,
+      "spriteClass": 914,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-7922.png"
+    },
+    {
+      "key": "npc:2117",
+      "name": "Padre Lúcifer",
+      "boards": [
+        "100–110"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/2117/padre-lucifer"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "glast_01 213/294"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 2117,
+      "spriteClass": 60,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-2117.png"
+    },
+    {
+      "key": "npc:7923",
+      "name": "Vigia de Veins",
+      "boards": [
+        "100–110"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/7923/vigia-de-veins"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "veins 157/29"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 7923,
+      "spriteClass": 939,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-7923.png"
+    },
+    {
+      "key": "npc:4898",
+      "name": "Lulu",
+      "boards": [
+        "120–140"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/4898/lulu"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "mora 101/53"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 4898,
+      "spriteClass": 518,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-4898.png"
+    },
+    {
+      "key": "npc:2577",
+      "name": "Nahadan",
+      "boards": [
+        "120–140"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/2577/nahadan"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "hugel 69/121"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 2577,
+      "spriteClass": 746,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-2577.png"
+    },
+    {
+      "key": "npc:6904",
+      "name": "Noviça Thelma",
+      "boards": [
+        "120–140"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/6904/novica-thelma"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "rachel 161/243"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 6904,
+      "spriteClass": 916,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-6904.png"
+    },
+    {
+      "key": "npc:3895",
+      "name": "Vestígios",
+      "boards": [
+        "120–140"
+      ],
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/3895/vestigios"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "lighthalzen 328/202"
+        }
+      ],
+      "status": "missing-image",
+      "npcId": 3895,
+      "spriteClass": 649,
+      "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
+      "expectedFile": "npc-3895.png"
+    }
+  ]
+}
