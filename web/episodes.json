@@ -4153,7 +4153,12 @@
                   "kind": "npc",
                   "name": "Prisioneiro 117FM188",
                   "id": 6517,
-                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6517/prisioneiro-117fm188"
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6517/prisioneiro-117fm188",
+                  "image": {
+                    "path": "assets/episode-visuals/npc-6517.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-10136_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por identidade de NPC kRO no Divine Pride (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -4548,7 +4553,12 @@
               "kind": "npc",
               "name": "Prisioneiro 117FM188",
               "id": 6517,
-              "url": "https://ragnaplace.com/pt/ro/latam/npc/6517/prisioneiro-117fm188"
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6517/prisioneiro-117fm188",
+              "image": {
+                "path": "assets/episode-visuals/npc-6517.png",
+                "source": "https://render.ragnaplace.com/c/gateway-laro_job-10136_action-0_enableShadow-false.png",
+                "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por identidade de NPC kRO no Divine Pride (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             },
             {
               "kind": "mob",

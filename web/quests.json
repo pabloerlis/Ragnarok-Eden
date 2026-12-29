@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.20",
+  "version": "1.27.21",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -20872,12 +20872,22 @@
     "prt_pri00 57/119": {
       "name": "Pé Grande",
       "id": 6471,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/6471/pe-grande"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6471/pe-grande",
+      "image": {
+        "path": "assets/npcs/6471.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-54_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "prt_pri00 51/116": {
       "name": "Ellond Lawrence",
       "id": 6469,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/6469/ellond-lawrence"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6469/ellond-lawrence",
+      "image": {
+        "path": "assets/npcs/6469.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-751_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "prt_cas 165/260": {
       "name": "Nobre Mascate",
@@ -21247,7 +21257,12 @@
     "rebel_in 108/27": {
       "name": "Milo River",
       "id": 7021,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7021"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7021",
+      "image": {
+        "path": "assets/npcs/7021.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10195_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "rebel_in 19/48": {
       "name": "Mason Bender",
@@ -21371,7 +21386,12 @@
     "prt_cas_q 18/37": {
       "name": "Skia Nerius",
       "id": 6147,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/6147"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6147",
+      "image": {
+        "path": "assets/npcs/6147.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10116_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "einbroch 270/268": {
       "name": "Nalandro (Einbroch)",
@@ -21779,17 +21799,32 @@
     "alberta 154/224": {
       "id": 125,
       "name": "Timothy",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/125/timothy"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/125/timothy",
+      "image": {
+        "path": "assets/npcs/125.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-50_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "treasure01 162/143": {
       "id": 7568,
       "name": "Kayle",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7568/kayle"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7568/kayle",
+      "image": {
+        "path": "assets/npcs/7568.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-86_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "alberta_in 71/182": {
       "id": 191,
       "name": "Auxiliar da Zonda (Amora)",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/191/auxiliar-da-zonda"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/191/auxiliar-da-zonda",
+      "image": {
+        "path": "assets/npcs/191.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-803_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "alb2trea 94/77": {
       "id": 66,
@@ -22154,79 +22189,144 @@
       "id": 8655,
       "name": "Guarda da Academia",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/8655/guarda-da-academia",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild08"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild08",
+      "image": {
+        "path": "assets/npcs/8655.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-852_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "aldebaran 143/132": {
       "id": 334,
       "name": "Zelador do Relógio",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/334/zelador-do-relogio",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/aldebaran"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/aldebaran",
+      "image": {
+        "path": "assets/npcs/334.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-712_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "glast_01 205/131": {
       "id": 2114,
       "name": "Cláudio",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/2114/claudio",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/glast_01"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/glast_01",
+      "image": {
+        "path": "assets/npcs/2114.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-690_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "glast_01 206/291": {
       "id": 2115,
       "name": "Arcebispo Cansado",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/2115/arcebispo-cansado",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/glast_01"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/glast_01",
+      "image": {
+        "path": "assets/npcs/2115.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-630_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "glast_01 204/291": {
       "id": 2116,
       "name": "Feiticeiro Abatido",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/2116/feiticeiro-abatido",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/glast_01"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/glast_01",
+      "image": {
+        "path": "assets/npcs/2116.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-679_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "geffen 40/113": {
       "id": 1979,
       "name": "Petito",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/1979/petito",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/geffen"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/geffen",
+      "image": {
+        "path": "assets/npcs/1979.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-706_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "gef_tower 48/140": {
       "id": 1922,
       "name": "Homem Cansado",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/1922/homem-cansado",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_tower"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_tower",
+      "image": {
+        "path": "assets/npcs/1922.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-881_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "alberta 210/120": {
       "id": 127,
       "name": "Soldado Tibalto",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/127/soldado-tibalto",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/alberta"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/alberta",
+      "image": {
+        "path": "assets/npcs/127.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-752_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "tur_dun03 105/76": {
       "id": 7604,
       "name": "Capitão Expedito",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/7604/capitao-expedito",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/tur_dun03"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/tur_dun03",
+      "image": {
+        "path": "assets/npcs/7604.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-110_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "yuno_fild01 193/158": {
       "id": 8365,
       "name": "Capitão César",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/8365/capitao-cesar",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01",
+      "image": {
+        "path": "assets/npcs/8365.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-983_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "hugel 91/142": {
       "id": 2576,
       "name": "Ferreiro Hudson",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/2576/ferreiro-hudson",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/hugel"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/hugel",
+      "image": {
+        "path": "assets/npcs/2576.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10004_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "ra_fild12 296/200": {
       "id": 6755,
       "name": "Guarda Aeroportuário",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/6755/guarda-aeroportuario",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ra_fild12"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ra_fild12",
+      "image": {
+        "path": "assets/npcs/6755.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-413_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "rachel 192/138": {
       "id": 6901,
       "name": "Leonardo",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/6901/leonardo",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/rachel"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/rachel",
+      "image": {
+        "path": "assets/npcs/6901.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-878_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "aldebaran 114/180": {
       "id": 333,
@@ -22244,13 +22344,23 @@
       "id": 8366,
       "name": "Aluna da Academia",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/8366/aluna-da-academia",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01",
+      "image": {
+        "path": "assets/npcs/8366.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-906_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "yuno_fild08 179/200": {
       "id": 8653,
       "name": "Aluna da Academia",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/8653/aluna-da-academia",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild08"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild08",
+      "image": {
+        "path": "assets/npcs/8653.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-906_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "yuno_fild08 172/198": {
       "id": 8654,
@@ -22267,13 +22377,23 @@
       "id": 8656,
       "name": "Enrico Schumacher",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/8656/enrico-schumacher",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild08"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild08",
+      "image": {
+        "path": "assets/npcs/8656.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-904_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "ein_fild06 163/173": {
       "id": 1537,
       "name": "Fred Schumacher",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/1537/fred-schumacher",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ein_fild06"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ein_fild06",
+      "image": {
+        "path": "assets/npcs/1537.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-851_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "alberta 195/151": {
       "id": 79,
@@ -22351,7 +22471,12 @@
       "id": 539,
       "name": "Aik",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/539/aik",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ayo_fild02"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ayo_fild02",
+      "image": {
+        "path": "assets/npcs/539.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-843_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "moscovia 135/49": {
       "id": 5200,
@@ -22430,7 +22555,12 @@
       "id": 6903,
       "name": "Barista",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/6903/barista",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/rachel"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/rachel",
+      "image": {
+        "path": "assets/npcs/6903.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-940_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "yuno_fild07 232/176": {
       "id": 8632,
@@ -24895,7 +25025,12 @@
                   "kind": "npc",
                   "name": "Prisioneiro 117FM188",
                   "id": 6517,
-                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6517/prisioneiro-117fm188"
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6517/prisioneiro-117fm188",
+                  "image": {
+                    "path": "assets/episode-visuals/npc-6517.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-10136_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por identidade de NPC kRO no Divine Pride (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },

@@ -32,7 +32,7 @@ assert not any(e["kind"]=="access" for qs in direct["missionsByBoard"].values() 
 assert any(e["key"]=="npc:2117" and e["status"]=="pending" for q in direct["missionsByBoard"]["100–110"] for e in q["entities"])
 
 entities=[e for q in plan["missionsByBoard"]["40–69"] for e in q["entities"]]
-assert any(e["key"]=="npc:125" and e["status"]=="pending" for e in entities)
+assert any(e["key"]=="npc:125" and e["status"]=="image" for e in entities)
 assert any(e["key"]=="item:25074" and e["status"]=="image" for e in entities)
 assert any(e["key"]=="npc:5478" and e["status"]=="image" for e in entities)
 assert any(e["key"]=="item:950" and e["status"]=="image" for e in entities)
@@ -79,7 +79,8 @@ warehouse=next(q for q in plan["missionsByBoard"]["130+"] if q["name"]=="Armazé
 assert {"npc:573","npc:575","npc:576","npc:577","npc:578"} <= {e["key"] for e in warehouse["entities"] if e["status"]=="image"}
 assert any(e["key"]=="map:ba_2whs01" for e in warehouse["entities"])
 border=next(q for q in plan["missionsByBoard"]["70–99"] if q["name"]=="Itens Valiosos")
-assert {"npc:333","npc:8364","npc:8365","npc:8366","npc:8653"} <= {e["key"] for e in border["entities"] if e["status"]=="pending"}
+assert {"npc:333","npc:8364"} <= {e["key"] for e in border["entities"] if e["status"]=="pending"}
+assert all(any(e["key"]==k and e["status"]=="image" for e in border["entities"]) for k in ("npc:8365","npc:8366","npc:8653"))
 assert any(e["key"]=="npc:8654" for e in border["entities"] if e["status"]=="image")
 
 whale=next(q for q in plan["missionsByBoard"]["70–99"] if q["name"]=="Pesadelo Soviético")
