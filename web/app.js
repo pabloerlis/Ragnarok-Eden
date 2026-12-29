@@ -423,7 +423,7 @@ function npcReferenceLink(coord) {
   const ref=refs&&Object.prototype.hasOwnProperty.call(refs,key)?refs[key]:null;
   const link=verifiedNpcLink(ref);
   const thumbnail=link?referenceThumbnail(ref,'npcs'):'';
-  return link?'<span class="monster-reference npc-reference'+(thumbnail?' has-thumbnail':'')+'">'+thumbnail+'<span>'+(thumbnail?'<strong>'+esc(ref.name)+'</strong>':window.EdenGitVisuals?.supported()?'<strong>'+esc(ref.name)+'</strong> · Imagem ainda não cadastrada':'<strong>'+esc(ref.name)+'</strong> · Imagem não instalada · '+link)+'</span></span>':'';
+  return link?'<span class="monster-reference npc-reference'+(thumbnail?' has-thumbnail':'')+'">'+thumbnail+'<span>'+(thumbnail?'<strong>'+esc(ref.name)+'</strong>':'<strong>'+esc(ref.name)+'</strong> · Imagem pendente · '+externalLink(ref.url,'Ver ficha online'))+'</span></span>':'';
 }
 // Access coordinates can also denote a portal or generic point. Only render an
 // NPC when the exact coordinate is already registered, never by title similarity.
@@ -491,7 +491,7 @@ function boardReferenceLink(board) {
   const ref=refs&&Object.prototype.hasOwnProperty.call(refs,board)?refs[board]:null;
   const link=verifiedNpcLink(ref,'Ver placa online');
   const thumbnail=link?referenceThumbnail(ref,'boards'):'';
-  return link?'<div class="board-reference map-line">'+thumbnail+(thumbnail?'<span>'+esc(ref.name)+'</span>':window.EdenGitVisuals?.supported()?'<span>'+esc(ref.name)+' · Imagem ainda não cadastrada</span>':'<span>Imagem não instalada · '+link+'</span>')+mapButton(ref.coord)+'</div>':'';
+  return link?'<div class="board-reference map-line">'+thumbnail+(thumbnail?'<span>'+esc(ref.name)+'</span>':'<span>'+esc(ref.name)+' · Imagem pendente · '+link+'</span>')+mapButton(ref.coord)+'</div>':'';
 }
 function sourceLabel(id) {
   if (db.sourceLabels?.[id]) return db.sourceLabels[id];
@@ -586,14 +586,34 @@ function monsterReferenceLinks(q) {
   const refs=db.monsterReferences;
   if(!refs)return '';
   const targets=[...new Set(q.objectives.filter(o=>o.action==='caçar'&&!o.anyMonster&&o.target!=='Monstros do mapa'&&!monsterThumbnail(o)).map(o=>o.target))];
-  if(window.EdenGitVisuals?.supported())return targets.length?'<p class="monster-reference">Imagem ainda não cadastrada: '+targets.map(esc).join(' · ')+'</p>':'';
   const links=targets.map(target=>{
     const ref=Object.prototype.hasOwnProperty.call(refs,target)?refs[target]:null;
     if(!ref||!Number.isInteger(ref.id)||ref.id<=0||typeof ref.url!=='string')return '';
     const validURL=new RegExp('^https://(?:ragnaplace\\.com/(?:pt|en|es)/ro/latam/mob/'+ref.id+'(?:/[a-z0-9-]+)?/?|latamro\\.com/monstro/'+ref.id+'/?)$');
     return validURL.test(ref.url)?externalLink(ref.url,target):'';
   }).filter(Boolean);
-  return links.length?'<p class="monster-reference">Imagem não instalada · Ficha e imagem online: '+links.join(' · ')+'</p>':'';
+  return links.length?'<p class="monster-reference">Imagem pendente · Ficha e imagem online: '+links.join(' · ')+'</p>':'';
+}
+
+// Source-site consultation is intentional navigation, not a downloaded asset.
+// Existing local imagery takes priority; no unverified external image requests.
+function pendingItemLinks(q){
+  const refs=db?.itemReferences||{};
+  const targets=[...new Set(q.objectives.filter(o=>o.action!=='caçar'&&!monsterThumbnail(o)).map(o=>o.target))];
+  const links=targets.map(name=>{
+    const r=Object.prototype.hasOwnProperty.call(refs,name)?refs[name]:null;
+    if(!r||!Number.isInteger(r.id)||r.id<1||typeof r.url!=='string')return '';
+    const expected=new RegExp('^https://ragnaplace\\.com/(?:pt|en|es)/ro/latam/item/'+r.id+'(?:/[a-z0-9-]+)?/?$');
+    return expected.test(r.url)?externalLink(r.url,name):'';
+  }).filter(Boolean);
+  return links.length?'<p class="monster-reference">Itens com imagem pendente · Ficha online: '+links.join(' · ')+'</p>':'';
+}
+function pendingMapLink(code){
+  if(!/^[a-z0-9_]{1,40}$/.test(code)||gitVisualThumbnail('map',code,code))return '';
+  const url=db?.mapLinks?.[code];
+  if(typeof url!=='string')return '';
+  const expected=new RegExp('^https://(?:latamro\\.com/mapa/'+code+'/?|ragnaplace\\.com/(?:pt|en|es)/(?:ro/latam|laro-pt)/map/'+code+'(?:/[a-z0-9-]+)?/?)$');
+  return expected.test(url)?externalLink(url,'Ver mapa online'):'';
 }
 
 function card(q,forceOpen=false,rewardKind='base') {
@@ -635,8 +655,8 @@ function card(q,forceOpen=false,rewardKind='base') {
 
   return start+'<div class="quest-body" id="quest-body-'+id+'">'+
     '<div class="quest-context"><span>'+esc(title)+'</span></div>'+
-    '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+nums+imageCredit+monsterReferenceLinks(q)+'</div>'+
-    '<div class="map-section"><div class="map-section-heading"><span>'+(q.kind==='delivery'?'Local da entrega':'Mapa'+(q.maps.length>1?'s':''))+'</span><span class="evidence '+(mapSourced?'sourced':'suggested')+'">'+esc(mapBadge)+'</span></div><div class="map-line">'+(q.maps.length?q.maps.map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)).join(''):'<span class="muted">Mapa a confirmar</span>')+'</div></div>'+
+    '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+nums+imageCredit+monsterReferenceLinks(q)+pendingItemLinks(q)+'</div>'+
+    '<div class="map-section"><div class="map-section-heading"><span>'+(q.kind==='delivery'?'Local da entrega':'Mapa'+(q.maps.length>1?'s':''))+'</span><span class="evidence '+(mapSourced?'sourced':'suggested')+'">'+esc(mapBadge)+'</span></div><div class="map-line">'+(q.maps.length?q.maps.map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)+pendingMapLink(m)).join(''):'<span class="muted">Mapa a confirmar</span>')+'</div></div>'+
     (q.regionalNpcCoords?.length?'<div class="map-section"><div class="map-section-heading"><span>NPCs da história regional</span></div><p class="muted">'+esc(q.regionalNote||'')+'</p>'+q.regionalNpcCoords.map(coord=>'<div class="map-line">'+mapButton(coord.replace('/',' '))+'</div>'+npcReferenceLink(coord)).join('')+(q.regionalObjects||[]).map(o=>'<div class="map-line"><strong>'+esc(o.name)+'</strong>'+(o.coord?mapButton(o.coord.replace('/',' ')):'')+'</div><p class="muted">'+esc(o.note)+' · Imagem pendente</p>').join('')+'</div>':'')+
     (q.regionalTargetCoords?.length?'<details class="map-section"><summary>Pontos de interação · '+esc(db.npcReferences?.[q.regionalTargetCoords[0]]?.name||'Alvos regionais')+' ('+q.regionalTargetCoords.length+')</summary>'+q.regionalTargetCoords.map(coord=>'<div class="map-line">'+mapButton(coord.replace('/',' '))+'</div>'+npcReferenceLink(coord)).join('')+'</details>':'')+
     boardNpcVisuals(q)+boardDropVisuals(q)+boardMapMonsterVisuals(q)+repeatInfo(q)+relatedHuntPanel(q,relations)+

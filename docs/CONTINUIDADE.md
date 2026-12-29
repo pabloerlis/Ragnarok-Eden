@@ -203,3 +203,11 @@ Execute [RETOMADA.md](RETOMADA.md), seção **Próxima ação**, usando os núme
 - O acervo pessoal histórico 01 foi efetivamente lido fora do Git: SHA-256 720517a7e8b9ec0aed7cdca2e5830473808722e91244124afed50e19a33ac84c, 155 IDs, zero correspondências às pendências diretas de todas as placas. Os 60 candidatos anteriores não são solução para as lacunas diretas. Nenhum arquivo privado incluído no repositório.
 - Corrigida a limitação do importador privado e envelope para códigos `map:<código>`, validados por ficha exata e assinatura raster. O seletor local oferece os mapas das missões; miniatura e cobertura reconhecem os mapas instalados. O pipeline inclui `mapTargets` e `mapPending`, com inclusão de mapas em `directPending`. Não requer APK novo.
 - CI 1.27.14 aprovada. Testes locais com raster sintético (mapa iz_dun02) validam o registro, o pipeline, o render e a leitura do cache cifrado; não são imagens de jogo instaladas. Cobertura real mantém 274 rasters históricos e as mesmas frações diretas. Próxima ação: novo acervo efetivo para preencher 1–39 / 40–69; não repetir a comparação do lote 01 sem mudança de insumo.
+
+
+## 29/12/2026 — 1.27.16, pesquisa de fontes na internet
+
+- Pesquisados os catálogos oficiais de fan kits coreano e japonês; nenhuma correspondência de arquivo raster exato das placas foi confirmada. As fichas LATAM de Arenoso e Marinheiro Ágil foram revalidadas.
+- Consulta online explícita para imagens pendentes no aplicativo: monstros, NPCs e placas não perdem mais o link no shell Android; itens e mapas também têm link após expandir a missão. Imagens existentes prevalecem; a fonte é aberta por interação do usuário, não carregada como imagem incorporada.
+- Zero novas imagens, cobertura inalterada; manter prioridade da placa 1–39 e depois 40–69. Nenhum APK novo.
+- Testes locais: teste web com caminhos nativos, IDs exatos, mapa inválido e imagens existentes; regeneração do manifesto, validação de catálogo, pacote, pipeline visual e status.

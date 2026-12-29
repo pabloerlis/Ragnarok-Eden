@@ -286,6 +286,15 @@ setImmediate(()=>{
   assert.doesNotMatch(run("monsterReferenceLinks({objectives:[{action:'caçar',target:'Megalodon'}]})"),/href=/);
   assert.match(run("npcReferenceLink('moc_para01 29/35')"),/<img[^>]+src="git-visuals\/npc-4559.png"/);
   assert.doesNotMatch(run("npcReferenceLink('moc_para01 29/35')"),/href=/);
+  // Even in the native shell, uninstalled reference images retain an explicit source.
+  run("window.EdenGitVisuals.get=()=>''");
+  assert.match(run("monsterReferenceLinks({objectives:[{action:'caçar',target:'Megalodon'}]})"),/href="https:\/\/ragnaplace\.com\/pt\/ro\/latam\/mob\/1064"/);
+  assert.match(run("npcReferenceLink('payon 217/94')"),/Ver ficha online/);
+  assert.match(run("pendingItemLinks({objectives:[{action:'coletar',target:'Amuleto'}]})"),/href="https:\/\/ragnaplace\.com\/pt\/ro\/latam\/item\/609"/);
+  assert.equal(run("pendingItemLinks({objectives:[{action:'coletar',target:'Perna de Gafanhoto'}]})"),'');
+  assert.match(run("pendingMapLink('moro_vol')"),/href="https:\/\/latamro\.com\/mapa\/moro_vol\/"/);
+  assert.equal(run("pendingMapLink('pay_fild03')"),'');
+  assert.equal(run("pendingMapLink('../moro_vol')"),'');
   assert.match(run("gitVisualSettings()"),/Baixar todas as imagens do Git/);
   run("delete window.EdenGitVisuals");
   vm.runInContext(fs.readFileSync('web/monster-sprites.js','utf8'),context);
