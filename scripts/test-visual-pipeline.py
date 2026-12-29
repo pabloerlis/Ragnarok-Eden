@@ -19,7 +19,7 @@ assert len({r["key"] for r in plan["pending"]}) == len(plan["pending"])
 assert all(not r["historicalLocal"] for r in plan["pending"])
 assert len(plan["identified"]) == plan["coverage"]["unique"]
 assert plan["coverage"]["unresolvedQuestItemNames"]==0
-assert any(r["key"]=="map:iz_dun02" for r in plan["mapPending"])
+assert not any(r["key"]=="map:iz_dun02" for r in plan["mapPending"]), "mapa iz_dun02 já tem imagem local"
 assert m["source_matches"]("map:iz_dun02","https://latamro.com/mapa/iz_dun02/")
 assert not m["source_matches"]("map:iz_dun02","https://latamro.com/mapa/pay_dun00/")
 
@@ -100,7 +100,8 @@ raw = img.getvalue()
 # Exact map code uses the same validated, encrypted-capable raster format.
 with tempfile.TemporaryDirectory() as temp:
     root_temp=Path(temp)
-    map_target=next(r for r in plan["mapPending"] if r["key"]=="map:iz_dun02")
+    map_target={"key":"map:iz_dun02","name":"Navio Fantasma","sources":["https://latamro.com/mapa/iz_dun02/"],"historicalLocal":False}
+    plan["mapTargets"]=[t for t in plan["mapTargets"] if t["key"]!="map:iz_dun02"]+[map_target]
     local_map=root_temp/"map.png";local_map.write_bytes(raw)
     entry_map={"key":map_target["key"],"file":"map.png","sha256":m["digest"](raw),"approved":True,"permission":"Original synthetic fixture","rightsHolder":"Test fixture","evidence":"https://example.org/test"}
     packed,_=m["build"]({"schema":1,"images":[entry_map]},plan,{"schema":1,"images":[]},root_temp/"cache",root_temp)

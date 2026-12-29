@@ -121,7 +121,7 @@ setImmediate(()=>{
   assert.match(orcHtml,/Quadro de Caça/);
   assert.match(run("npcReferenceLink('ba_in01 87/383')"),/data:image\/png;base64,iVBORw0KGgoAAAAA/);
   // Each verified alias must render an existing packed PNG, not an external link.
-  vm.runInContext(fs.readFileSync('web/packed-visuals-000.js','utf8'),context);
+  for(const shard of fs.readdirSync('web').filter(x=>/^packed-visuals-\d+\.js$/.test(x)).sort()){vm.runInContext(fs.readFileSync('web/'+shard,'utf8'),context);}
   for(const file of fs.readdirSync('docs').filter(x=>/^visual-reuso-sprites-.*\.json$/.test(x))){
     const aliasReceipt=JSON.parse(fs.readFileSync('docs/'+file,'utf8'));
     for(const row of aliasReceipt.aliases){
@@ -166,10 +166,10 @@ setImmediate(()=>{
   const einbroch=run("card(db.quests.find(q=>q.name==='Patrulhamento'),true)");
   for(const name of ['Enrico Schumacher','Fred Schumacher'])assert.ok(einbroch.includes(name),name);
 
-  assert.doesNotMatch(run("accessReference({type:'normal',navi:'sp_cor 255/285'})"),/<img/);
-  assert.doesNotMatch(run("accessReference({type:'quest',navi:'moc_para01 133/170'})"),/<img/);
+  assert.doesNotMatch(run("accessReference({type:'normal',navi:'sp_cor 255/285'})"),/reference-thumbnail/);
+  assert.doesNotMatch(run("accessReference({type:'quest',navi:'moc_para01 133/170'})"),/reference-thumbnail/);
   assert.match(run("accessReference({type:'quest',navi:'ayothaya 83 132'})"),/Dusit/);
-  assert.doesNotMatch(run("accessReference({type:'quest',navi:'ayothaya 83 132'})"),/<img/);
+  assert.doesNotMatch(run("accessReference({type:'quest',navi:'ayothaya 83 132'})"),/reference-thumbnail/);
   vm.runInContext(fs.readFileSync('web/monster-sprites.js','utf8'),context);
   const whale=run("accessReference(db.quests.find(q=>q.name==='Pesadelo Soviético').access)");
   assert.match(whale,/alt="Primeiro Ministro Dimitri"/);
@@ -214,9 +214,11 @@ setImmediate(()=>{
   assert.equal(Object.keys(data.itemReferences).length,43);
   assert.match(run("compactObjectiveSummary([{action:'coletar',target:'Coração de Sereia',count:2},{action:'coletar',target:'Dobrão',count:1}])"),/assets\/items\/950.png.*2 × Coração de Sereia.*1 × Dobrão/);
   assert.match(run("monsterThumbnail({action:'coletar',target:'Coração de Sereia'})"),/assets\/items\/950.png/);
+  run("var savedItemImg=db.itemReferences['Areia Molhada'].image;delete db.itemReferences['Areia Molhada'].image");
   assert.equal(run("monsterThumbnail({action:'coletar',target:'Areia Molhada'})"),'');
   run("window.EdenGitVisuals={get:(kind,id)=>kind==='item'&&id===7124?'fixture.png':''}");
   assert.match(run("monsterThumbnail({action:'esconder',target:'Areia Molhada'})"),/fixture\.png/);
+  run("db.itemReferences['Areia Molhada'].image=savedItemImg");
   assert.equal(run("monsterThumbnail({action:'coletar',target:'Dobrão falso'})"),'');
   run("delete window.EdenGitVisuals");
 
@@ -290,9 +292,13 @@ setImmediate(()=>{
   run("window.EdenGitVisuals.get=()=>''");
   assert.match(run("monsterReferenceLinks({objectives:[{action:'caçar',target:'Megalodon'}]})"),/href="https:\/\/ragnaplace\.com\/pt\/ro\/latam\/mob\/1064"/);
   assert.match(run("npcReferenceLink('prt_fild05 353/221')"),/Ver ficha online/);
+  run("delete db.itemReferences['Areia Molhada'].image");
   assert.match(run("pendingItemLinks({objectives:[{action:'coletar',target:'Areia Molhada'}]})"),/href="https:\/\/ragnaplace\.com\/pt\/ro\/latam\/item\/7124"/);
+  run("db.itemReferences['Areia Molhada'].image=savedItemImg");
   assert.equal(run("pendingItemLinks({objectives:[{action:'coletar',target:'Perna de Gafanhoto'}]})"),'');
+  run("var savedMapSprites=window.EdenMapSprites;var mapCopy=Object.assign(Object.create(null),window.EdenMapSprites);delete mapCopy['moro_vol'];window.EdenMapSprites=mapCopy;");
   assert.match(run("pendingMapLink('moro_vol')"),/href="https:\/\/latamro\.com\/mapa\/moro_vol\/"/);
+  run("window.EdenMapSprites=savedMapSprites");
   assert.equal(run("pendingMapLink('pay_fild03')"),'');
   assert.equal(run("pendingMapLink('../moro_vol')"),'');
   assert.match(run("gitVisualSettings()"),/Baixar todas as imagens do Git/);
@@ -302,12 +308,12 @@ setImmediate(()=>{
   const coverage=run("visualSettings()");
   run("window.EdenVisuals.get=(kind,id)=>kind==='map'&&id==='iz_dun02'?'data:image/png;base64,AAAA':''");
   assert.match(run("gitVisualThumbnail('map','iz_dun02','Navio')"),/private-visual[^>]+data:image\/png;base64,AAAA/);
-  assert.match(run("visualSettings()"),/Mapas de missões <b>12\/245/);
+  assert.match(run("visualSettings()"),/Mapas de missões <b>245\/245/);
   run("window.EdenVisuals.get=()=>''");
 
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>150/311','Monstros do Éden <b>193/345','Itens do Éden <b>18/43','Mapas de missões <b>11/245'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>150/311','Monstros do Éden <b>314/345','Itens do Éden <b>43/43','Mapas de missões <b>245/245'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
-  assert.match(run("visualSettings()"),/Itens do Éden <b>19\/43/);
+  assert.match(run("visualSettings()"),/Itens do Éden <b>43\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");
   // An exploratory text search includes above-level missions; bulk selection remains gated.
   run("profile().level=50; state.prefs.query='magmaring'");

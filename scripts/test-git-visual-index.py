@@ -22,7 +22,7 @@ with tempfile.TemporaryDirectory() as d:
     assert output['path']==f'git-visuals/{key}.png'
     assert output['sha256']==hashlib.sha256(path.read_bytes()).hexdigest()
     assert output['size']==path.stat().st_size
-    map_code=next(m for quest in q['quests'] for m in quest['maps'] if not (ROOT/'web/assets/maps'/(m+'.webp')).exists() and not (ROOT/'visuals/packed/assets/maps'/(m+'.webp')).exists())
+    map_code=next(m for quest in q['quests'] for m in quest['maps'] if not (ROOT/'web/assets/maps'/(m+'.webp')).exists())
     map_key='map-'+map_code
     map_path=repo/'visuals'/(map_key+'.png')
     Image.new('RGBA',(7,7),(7,19,31,255)).save(map_path)

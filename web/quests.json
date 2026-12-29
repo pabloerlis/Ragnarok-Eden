@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "version": "1.27.17",
+  "version": "1.27.18",
   "server": "LATAM / Nidhogg",
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
   "monsterReferences": {
     "Megalodon": {
@@ -22153,27 +22153,52 @@
     "Areia Molhada": {
       "id": 7124,
       "url": "https://ragnaplace.com/pt/ro/latam/item/7124",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/7124.png",
+        "source": "https://static.divine-pride.net/images/items/collection/7124.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 7124 (nome Sand Clump = Areia Molhada); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Areia Seca": {
       "id": 7264,
       "url": "https://ragnaplace.com/pt/ro/latam/item/7264",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/7264.png",
+        "source": "https://static.divine-pride.net/images/items/collection/7264.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 7264 (nome Dry Sand = Areia Seca); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Bico de Ave": {
       "id": 925,
       "url": "https://ragnaplace.com/pt/ro/latam/item/925",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/925.png",
+        "source": "https://static.divine-pride.net/images/items/collection/925.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 925 (nome Bill of Birds = Bico de Ave); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Cabelo Azul": {
       "id": 1034,
       "url": "https://ragnaplace.com/pt/ro/latam/item/1034",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/1034.png",
+        "source": "https://static.divine-pride.net/images/items/collection/1034.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 1034 (nome Blue Hair = Cabelo Azul); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Cabelos Morenos": {
       "id": 1020,
       "url": "https://ragnaplace.com/pt/ro/latam/item/1020",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/1020.png",
+        "source": "https://static.divine-pride.net/images/items/collection/1020.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 1020 (nome Black Hair = Cabelos Morenos); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Carne de Ostra": {
       "id": 966,
@@ -22188,32 +22213,62 @@
     "Casco de Caramujo": {
       "id": 946,
       "url": "https://ragnaplace.com/pt/ro/latam/item/946",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/946.png",
+        "source": "https://static.divine-pride.net/images/items/collection/946.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 946 (nome Snail&#x27;s Shell = Casco de Caramujo); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Casco de Tartaruga": {
       "id": 967,
       "url": "https://ragnaplace.com/pt/ro/latam/item/967",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/967.png",
+        "source": "https://static.divine-pride.net/images/items/collection/967.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 967 (nome Turtle Shell = Casco de Tartaruga); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Cauda de Yoyo": {
       "id": 942,
       "url": "https://ragnaplace.com/pt/ro/latam/item/942",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/942.png",
+        "source": "https://static.divine-pride.net/images/items/collection/942.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 942 (nome Yoyo Tail = Cauda de Yoyo); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Chifre Místico": {
       "id": 6023,
       "url": "https://ragnaplace.com/pt/ro/latam/item/6023",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/6023.png",
+        "source": "https://static.divine-pride.net/images/items/collection/6023.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 6023 (nome Mystic Horn = Chifre Místico); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Concha": {
       "id": 961,
       "url": "https://ragnaplace.com/pt/ro/latam/item/961",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/961.png",
+        "source": "https://static.divine-pride.net/images/items/collection/961.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 961 (nome Conch = Concha); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Coração Glacial": {
       "id": 7561,
       "url": "https://ragnaplace.com/pt/ro/latam/item/7561",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/7561.png",
+        "source": "https://static.divine-pride.net/images/items/collection/7561.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 7561 (nome Glacial Heart = Coração Glacial); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Coração de Sereia": {
       "id": 950,
@@ -22228,7 +22283,12 @@
     "Crina": {
       "id": 1028,
       "url": "https://ragnaplace.com/pt/ro/latam/item/1028",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/1028.png",
+        "source": "https://static.divine-pride.net/images/items/collection/1028.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 1028 (nome Mane = Crina); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Célula Única": {
       "id": 1052,
@@ -22263,17 +22323,32 @@
     "Farrapos": {
       "id": 7071,
       "url": "https://ragnaplace.com/pt/ro/latam/item/7071",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/7071.png",
+        "source": "https://static.divine-pride.net/images/items/collection/7071.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 7071 (nome Tattered Clothes = Farrapos); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Felpa": {
       "id": 914,
       "url": "https://ragnaplace.com/pt/ro/latam/item/914",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/914.png",
+        "source": "https://static.divine-pride.net/images/items/collection/914.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 914 (nome Fluff = Felpa); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Ferradura": {
       "id": 944,
       "url": "https://ragnaplace.com/pt/ro/latam/item/944",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/944.png",
+        "source": "https://static.divine-pride.net/images/items/collection/944.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 944 (nome Horseshoe = Ferradura); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Garra de Crustáceo": {
       "id": 960,
@@ -22288,7 +22363,12 @@
     "Lampião": {
       "id": 1041,
       "url": "https://ragnaplace.com/pt/ro/latam/item/1041",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/1041.png",
+        "source": "https://static.divine-pride.net/images/items/collection/1041.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 1041 (nome Lantern = Lampião); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Lenço de Menina": {
       "id": 25188,
@@ -22333,22 +22413,42 @@
     "Pata de Inseto": {
       "id": 1042,
       "url": "https://ragnaplace.com/pt/ro/latam/item/1042",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/1042.png",
+        "source": "https://static.divine-pride.net/images/items/collection/1042.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 1042 (nome Bug Leg = Pata de Inseto); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Pata de Urso": {
       "id": 948,
       "url": "https://ragnaplace.com/pt/ro/latam/item/948",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/948.png",
+        "source": "https://static.divine-pride.net/images/items/collection/948.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 948 (nome Bear&#x27;s Footskin = Pata de Urso); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Pedra Pome": {
       "id": 7096,
       "url": "https://ragnaplace.com/pt/ro/latam/item/7096",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/7096.png",
+        "source": "https://static.divine-pride.net/images/items/collection/7096.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 7096 (nome Lava = Pedra Pome); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Pele de Bode": {
       "id": 7107,
       "url": "https://ragnaplace.com/pt/ro/latam/item/7107",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/7107.png",
+        "source": "https://static.divine-pride.net/images/items/collection/7107.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 7107 (nome Antelope Skin = Pele de Bode); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Pele de Verme": {
       "id": 955,
@@ -22363,17 +22463,32 @@
     "Pena de Grand Peco": {
       "id": 7101,
       "url": "https://ragnaplace.com/pt/ro/latam/item/7101",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/7101.png",
+        "source": "https://static.divine-pride.net/images/items/collection/7101.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 7101 (nome PecoPeco Feather = Pena de Grand Peco); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Pequeno Chifre Maligno": {
       "id": 1038,
       "url": "https://ragnaplace.com/pt/ro/latam/item/1038",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/1038.png",
+        "source": "https://static.divine-pride.net/images/items/collection/1038.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 1038 (nome Little Evil Horn = Pequeno Chifre Maligno); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Pergaminho Antigo": {
       "id": 7099,
       "url": "https://ragnaplace.com/pt/ro/latam/item/7099",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/7099.png",
+        "source": "https://static.divine-pride.net/images/items/collection/7099.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 7099 (nome Worn = Pergaminho Antigo); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Perna de Gafanhoto": {
       "id": 940,
@@ -22388,12 +22503,22 @@
     "Página Sangrenta": {
       "id": 7449,
       "url": "https://ragnaplace.com/pt/ro/latam/item/7449",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/7449.png",
+        "source": "https://static.divine-pride.net/images/items/collection/7449.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 7449 (nome Bloody Page = Página Sangrenta); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Resina": {
       "id": 907,
       "url": "https://ragnaplace.com/pt/ro/latam/item/907",
-      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+      "image": {
+        "path": "assets/items/907.png",
+        "source": "https://static.divine-pride.net/images/items/collection/907.png",
+        "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 907 (nome Resin = Resina); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "Tentáculo": {
       "id": 962,
