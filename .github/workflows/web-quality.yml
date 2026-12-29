@@ -8,6 +8,8 @@ on:
       - 'web/**'
       - 'visuals/packed/**'
       - 'scripts/**'
+      - 'docs/STATUS_VISUAL.md'
+      - 'docs/inventario-visual-lote-02.json'
       - '.github/workflows/web-quality.yml'
   pull_request:
     branches: [main]
@@ -15,6 +17,8 @@ on:
       - 'web/**'
       - 'visuals/packed/**'
       - 'scripts/**'
+      - 'docs/STATUS_VISUAL.md'
+      - 'docs/inventario-visual-lote-02.json'
       - '.github/workflows/web-quality.yml'
 
 permissions:
@@ -46,6 +50,7 @@ jobs:
         run: |
           python3 scripts/test-static-visuals.py
           python3 scripts/validate.py
+          python3 scripts/visual-status.py --check
           python3 scripts/test-package.py
           node scripts/test-web.js
           node scripts/test-visual-encrypted.js

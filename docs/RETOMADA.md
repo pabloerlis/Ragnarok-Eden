@@ -1,0 +1,64 @@
+# Retomada operacional — Ragnarok Eden
+
+**Quando Pablo disser apenas “Continue”, execute este documento.** Não peça que repita requisitos nem recomece a pesquisa. Este é o único plano operacional vigente; [CONTINUIDADE.md](CONTINUIDADE.md) é o histórico, [STATUS_VISUAL.md](STATUS_VISUAL.md) é o inventário atual gerado automaticamente.
+
+## 1. Onde paramos
+
+- Repositório: [pabloerlis/Ragnarok-Eden](https://github.com/pabloerlis/Ragnarok-Eden), branch `main`. Catálogo **1.27.3**; o [CI dessa versão](https://github.com/pabloerlis/Ragnarok-Eden/actions/runs/52410383206) passou. Android físico ainda não verificado.
+- Meta vigente: cada missão, de cada placa e episódio, exibe as imagens dos NPCs, monstros, objetos, itens e mapas diretamente no app. Git é a origem central; atualização pelo botão **Atualizar**, sem novo APK. Link não conta como imagem.
+- Etapa atual: **cobertura visual das placas 1–39 e 40–69**; as demais placas e episódios continuam na fila. Consulte o status gerado para números, não copie totais antigos do histórico.
+- A primeira placa já tem todos os monstros, itens e mapas; restam 7 NPCs individuais e a referência regional de Comodo. A segunda tem 15 monstros, 13 itens, 29 mapas, 8 NPCs com ID e 6 referências regionais sem ID pendentes. Alguns IDs ocorrem em ambas: [fila de 14 IDs distintos](pendencias-npc-placas-1-2.json). Sete classes de sprite já pesquisadas não têm doador no Git: não repita a mesma pesquisa sem nova evidência.
+- 60 IDs (36 itens, 24 monstros) do inventário pessoal coincidem com pendências atuais. São apenas candidatos. O envelope está vazio. Para preparar lote protegido compatível, falta a chave **pública** RSA do app: Ajustes → Chave de criptografia → Gerenciar chave → Copiar chave pública. Não solicite chave privada e não reutilize o TXT simétrico legado. Se ainda faltar a chave, avance nas outras tarefas; não pare para pedir a mesma informação a cada chat.
+
+## 2. Próxima ação — executar
+
+1. Obtenha a main atual, leia [AGENTS.md](../AGENTS.md), este arquivo e o status. Se houver conflito com o histórico, prevalecem código e main atuais.
+2. Gere a fila sem rede:
+   ```bash
+   python3 scripts/visual-pipeline.py plan --board '1–39' --next 30
+   python3 scripts/visual-pipeline.py plan --board '40–69' --next 30
+   ```
+   O JSON `.visual-cache/queue.json` tem todas as missões em `missionsByBoard`, cada entidade com `kind/name/key/status`, IDs em `pending` e identidades ainda desconhecidas em `unresolved`. Use essa fila para lotes, não reescreva listas de memória. Priorize NPCs das placas iniciais e lacunas reais de itens e mapas. Confirme rótulos sem ID ou mantenha-os marcados.
+3. Se houver acervo novo, localize correspondências por ID/grupo de sprite LATAM e registre fonte, crédito e SHA-256. Reaproveite arquivos do Git por correspondência comprovada. Para novos rasters válidos use o procedimento abaixo. Se não houver acervo, registre o bloqueio de cada ID e prossiga à próxima lacuna verificável, incluindo reuso exato nos episódios.
+4. Quando receber a chave pública compatível, verificar o lote pessoal existente, cruzar os 60 IDs com a fila atual e preparar somente o envelope protegido pelo pipeline. Não publicar conteúdo pessoal em claro. Não declare cobertura do envelope sem confirmação da chave e instalação.
+
+## 3. Procedimento repetível por lote
+
+- Identidade: use `web/quests.json`, `web/episodes.json`, referências LATAM e a fila. Verifique a variante e as coordenadas quando aplicável. Pesquise a edição clássica, não Mobile. Registre identidade e fonte verificadas; nenhuma imagem genérica ou link como substituto.
+- Reuso de sprites: use `scripts/reuse-npc-sprites.py --help` e os recibos `docs/visual-reuso-sprites-*.json` como exemplo de formato; informe arquivo de entrada, nova versão e recibo. Não duplique bytes nem vincule sprites por semelhança.
+- Novo lote: siga [PIPELINE_VISUAL.md](PIPELINE_VISUAL.md). Cadastre uma vez em `docs/visual-sources.json` (ID, arquivo/URL direto, SHA-256, origem, créditos, condições de uso). `python3 scripts/visual-pipeline.py build` prepara o pacote e usa cache; consulte `--help` para opções de registro, saída, chave pública e aplicação.
+- Entrega: preserve os PNGs históricos do manifesto. Para novos arquivos locais, prefira agrupamento em `visuals/packed/assets/{npcs,mobs,items,boards,maps,episode-visuals}/` conforme formatos/índices existentes; mapas locais são WebP. Para fluxo Git por ID, consulte `scripts/prepare-git-visuals.py --help`. **Não reativar transporte diferido dos 159 PNGs históricos até comprovar download/cache real no Android**; houve falha anterior. Git continua a origem dos arquivos agrupados. Não ultrapasse 300 arquivos/32 MiB no manifesto; não recompilar APK sem necessidade.
+- Versão e validação (se alterar web):
+   ```bash
+   # incrementar version em web/quests.json antes de executar
+   python3 scripts/manifest.py
+   python3 scripts/validate.py
+   python3 scripts/test-package.py
+   python3 scripts/test-static-visuals.py
+   python3 scripts/test-visual-pipeline.py
+   python3 scripts/test-git-visual-index.py
+   python3 scripts/visual-status.py
+   python3 scripts/visual-status.py --check
+   ```
+   Execute também suítes JS unitárias e browser conforme [MANUAL_IA.md](MANUAL_IA.md) e workflow CI. Se faltar navegador ou aparelho, declare a limitação. Para documentação apenas, mantenha a versão web.
+- Publicar: mudanças e documentação no mesmo commit/PR. Conferir base, diff, hashes, CI e arquivos na main. Nunca sobrescrever progresso do usuário ou alterar IDs de missão. Não declare download no aparelho com base apenas em CI.
+
+## 4. Ordem das próximas etapas
+
+- [ ] Completar placa 1–39 (NPCs e Comodo).
+- [ ] Completar placa 40–69.
+- [ ] Completar 70–99, 100–110, 120–140, 130+, Entrega e Especiais, uma de cada vez.
+- [ ] Completar SJM e Diárias/caçadas complementares.
+- [ ] Completar episódios 16.1, 16.2, 17.1, 17.2 e acessos Novo Mundo/Outra Dimensão; auditar entidades em texto livre e guias de evolução/Booster. Os inventários atuais de episódios são parciais.
+- [ ] Verificar funcionamento com atualização, cache offline, download em lote, falhas de rede e chave global no Android real. Só então validar transporte Git sob demanda e considerar cobertura final.
+- [ ] Após cobertura visual, avançar acessos Biolaboratório 2/3/4 e Santuário de Rachel e demais lacunas históricas.
+
+Uma placa só está concluída quando toda missão tem cobertura real ou quando uma exceção explícita é registrada; a exceção não conta como imagem. Não fechar um item por causa de link, teste fictício ou pesquisa inconclusiva.
+
+## 5. Ao terminar cada sessão (obrigatório)
+
+1. Execute `python3 scripts/visual-status.py` e `--check`. O relatório é determinístico e o CI rejeita versão desatualizada.
+2. Atualize **este arquivo**: versão, fase efetiva, bloqueios, primeira tarefa específica e checklist. Remova etapas superadas da seção de próxima ação; não acumule instruções concorrentes.
+3. Acrescente uma entrada em [CONTINUIDADE.md](CONTINUIDADE.md) com data, mudanças, testes, arquivos/recibos e lacunas. Preserve o histórico; o próximo passo fica apontado para este documento.
+4. Publique tudo no Git no mesmo lote e confirme a main. Se não publicar, diga exatamente por quê.
+5. Responda ao proprietário de forma curta: o que mudou, cobertura factual, validação e **Próximo passo**. Não confundir melhoria de ferramentas/documentação com novos arquivos de imagem.

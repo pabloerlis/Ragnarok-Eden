@@ -5,7 +5,9 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 ## Retomada do projeto por IA
 
 - [AGENTS.md](AGENTS.md): instruções permanentes, incluindo o comando **Continue**.
-- [docs/CONTINUIDADE.md](docs/CONTINUIDADE.md): estado atual, registro das sessões, roteiro de etapas e próximo passo concreto.
+- [docs/RETOMADA.md](docs/RETOMADA.md): etapa atual, comandos e próximo passo (comece aqui ao receber “Continue”).
+- [docs/STATUS_VISUAL.md](docs/STATUS_VISUAL.md): cobertura por placa e pendências, gerada automaticamente.
+- [docs/CONTINUIDADE.md](docs/CONTINUIDADE.md): histórico das sessões.
 - [docs/MANUAL_IA.md](docs/MANUAL_IA.md): procedimentos para pesquisa de alvos, miniaturas, dados, testes, publicação e atualização sem recompilar o APK.
 
 A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidade no mesmo commit das mudanças. Se o proprietário disser apenas **Continue**, a próxima etapa registrada deve ser executada. Ao final de cada sessão, deixe o próximo passo explícito tanto no Git quanto na resposta.
