@@ -98,6 +98,13 @@ setImmediate(()=>{
   assert.match(regionalHtml,/NPCs da história regional/);
   for(const name of ['Churrasqueiro','Seravi','Bunny'])assert.ok(regionalHtml.includes(name),name);
   for(const coord of ['206/304','166/137','249/300'])assert.ok(regionalHtml.includes('/navi comodo '+coord),coord);
+  const albertaHtml=run("card(db.quests.find(q=>q.id==='40-69-40-tesouro-do-mar'),true)");
+  for(const name of ['Timothy','Kayle','Auxiliar da Zonda','Pesquisador de Naufrágios','Fantasma do Drake','Caixas Antigas','Objeto Suspeito'])assert.ok(albertaHtml.includes(name),name);
+  assert.match(albertaHtml,/\/navi treasure01 60\/156/);
+  assert.match(albertaHtml,/ID ainda não confirmado.*Imagem pendente/);
+  const hugelHtml=run("card(db.quests.find(q=>q.id==='40-69-40-catador-de-ostras'),true)");
+  assert.match(hugelHtml,/Pescador Raimundo/);
+  assert.match(hugelHtml,/\/navi hugel 100\/149/);
   assert.match(run("npcReferenceLink('ba_in01 87/383')"),/data:image\/png;base64,iVBORw0KGgoAAAAA/);
   // Each verified alias must render an existing packed PNG, not an external link.
   vm.runInContext(fs.readFileSync('web/packed-visuals-000.js','utf8'),context);
@@ -195,7 +202,7 @@ setImmediate(()=>{
   vm.runInContext(fs.readFileSync('web/monster-sprites.js','utf8'),context);
   run("window.EdenVisuals={get:()=>'',stats:()=>({total:0,bundled:0,availableCounts:{item:0}})}");
   const coverage=run("visualSettings()");
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>105/212','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/195'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>105/218','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/195'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===25074?'git-visuals/item-25074.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>6\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");

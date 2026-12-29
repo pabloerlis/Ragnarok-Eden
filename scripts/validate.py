@@ -205,6 +205,11 @@ for quest in quests:
     if "regionalNpcCoords" in quest:
         coords=quest["regionalNpcCoords"]
         require(quest["kind"]=="plate" and isinstance(coords,list) and coords and all(exact_coord(c) and c in npc_refs for c in coords) and len(set(coords))==len(coords) and nonempty(quest.get("regionalNote")), f"NPC regional inválido: {quest['id']}")
+    if "regionalObjects" in quest:
+        objects=quest["regionalObjects"]
+        require(quest["kind"]=="plate" and bool(quest.get("regionalNpcCoords")) and isinstance(objects,list) and objects and all(isinstance(o,dict) and nonempty(o.get("name")) and nonempty(o.get("note")) and ("coord" not in o or exact_coord(o["coord"])) for o in objects),f"Objeto regional inválido: {quest['id']}")
+        require(len({o["name"] for o in objects})==len(objects),f"Objetos regionais duplicados: {quest['id']}")
+
 board_refs = data.get("boardReferences", {})
 require(isinstance(board_refs, dict), "Referências de placa inválidas")
 require(set(board_refs) == {"1–39","40–69","70–99","100–110","120–140","130+","Especiais"}, "Placas sem referência")

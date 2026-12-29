@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.6",
+  "version": "1.27.7",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-29",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -1242,7 +1242,14 @@
     "iceSpawns2": "https://latamro.com/mapa/ice_dun02/",
     "regionalIzludeStory": "https://ragnaplace.com/pt/wiki/browiki/Miss%C3%A3o_Regional_de_Izlude",
     "regionalIzludeMap1": "https://ragnaplace.com/pt/ro/latam/npc/2956/membro-ernesto",
-    "regionalIzludeMap2": "https://ragnaplace.com/pt/ro/latam/map/iz_dun02/tunel-submarino-2"
+    "regionalIzludeMap2": "https://ragnaplace.com/pt/ro/latam/map/iz_dun02/tunel-submarino-2",
+    "regionalAlbertaStory": "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta",
+    "regionalAlbertaCity": "https://ragnaplace.com/pt/ro/latam/map/alberta",
+    "regionalAlbertaInterior": "https://ragnaplace.com/pt/ro/latam/map/alberta_in/interior-de-alberta",
+    "regionalAlbertaShip": "https://ragnaplace.com/pt/ro/latam/map/treasure01/navio-fantasma-1",
+    "regionalAlbertaIsland": "https://ragnaplace.com/pt/ro/latam/map/alb2trea/ilha-de-alberta",
+    "regionalHugelStory": "https://ragnaplace.com/en/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Hugel",
+    "regionalHugelMap": "https://ragnaplace.com/pt/ro/latam/map/hugel/hugel"
   },
   "quests": [
     {
@@ -1766,7 +1773,12 @@
         "earlyMap_treasure01",
         "earlyRoute",
         "earlyAlberta",
-        "official"
+        "official",
+        "regionalAlbertaStory",
+        "regionalAlbertaCity",
+        "regionalAlbertaInterior",
+        "regionalAlbertaShip",
+        "regionalAlbertaIsland"
       ],
       "maps": [
         "treasure01"
@@ -1776,7 +1788,26 @@
         "type": "npc",
         "title": "Navio Fantasma via Alberta",
         "note": "Viaje para a ilha do Navio Fantasma pelo porto de Alberta; não foi confirmada exigência de quest para a missão por placa."
-      }
+      },
+      "regionalNpcCoords": [
+        "alberta 154/224",
+        "treasure01 162/143",
+        "alberta_in 71/182",
+        "alb2trea 94/77",
+        "alberta_in 70/185"
+      ],
+      "regionalNote": "Estes NPCs integram a história de Drake, que libera as diárias. As missões desta lista também estão nas placas do Éden.",
+      "regionalObjects": [
+        {
+          "name": "Caixas Antigas",
+          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados."
+        },
+        {
+          "name": "Objeto Suspeito",
+          "coord": "treasure01 60/156",
+          "note": "Da história de Drake; ID ainda não confirmado."
+        }
+      ]
     },
     {
       "board": "40–69",
@@ -1805,7 +1836,12 @@
         "earlyMap_treasure01",
         "earlyRoute",
         "earlyAlberta",
-        "official"
+        "official",
+        "regionalAlbertaStory",
+        "regionalAlbertaCity",
+        "regionalAlbertaInterior",
+        "regionalAlbertaShip",
+        "regionalAlbertaIsland"
       ],
       "maps": [
         "treasure01"
@@ -1815,7 +1851,26 @@
         "type": "npc",
         "title": "Navio Fantasma via Alberta",
         "note": "Viaje para a ilha do Navio Fantasma pelo porto de Alberta; não foi confirmada exigência de quest para a missão por placa."
-      }
+      },
+      "regionalNpcCoords": [
+        "alberta 154/224",
+        "treasure01 162/143",
+        "alberta_in 71/182",
+        "alb2trea 94/77",
+        "alberta_in 70/185"
+      ],
+      "regionalNote": "Estes NPCs integram a história de Drake, que libera as diárias. As missões desta lista também estão nas placas do Éden.",
+      "regionalObjects": [
+        {
+          "name": "Caixas Antigas",
+          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados."
+        },
+        {
+          "name": "Objeto Suspeito",
+          "coord": "treasure01 60/156",
+          "note": "Da história de Drake; ID ainda não confirmado."
+        }
+      ]
     },
     {
       "board": "40–69",
@@ -1844,7 +1899,12 @@
         "earlyRoute",
         "earlyRegionalAlberta",
         "earlyAlberta",
-        "official"
+        "official",
+        "regionalAlbertaStory",
+        "regionalAlbertaCity",
+        "regionalAlbertaInterior",
+        "regionalAlbertaShip",
+        "regionalAlbertaIsland"
       ],
       "maps": [
         "treasure01",
@@ -1856,7 +1916,26 @@
         "title": "Navio Fantasma via Alberta",
         "note": "Viaje para a ilha do Navio Fantasma pelo porto de Alberta; não foi confirmada exigência de quest para a missão por placa. Esconda os dobrões fornecidos nas Caixas Antigas do Navio Fantasma; elas reaparecem cerca de 30 segundos depois de usadas. O mapa exato de cada caixa não foi confirmado."
       },
-      "guideNote": "Esconda os dobrões fornecidos nas Caixas Antigas do Navio Fantasma; elas reaparecem cerca de 30 segundos depois de usadas. O mapa exato de cada caixa não foi confirmado."
+      "guideNote": "Esconda os dobrões fornecidos nas Caixas Antigas do Navio Fantasma; elas reaparecem cerca de 30 segundos depois de usadas. O mapa exato de cada caixa não foi confirmado.",
+      "regionalNpcCoords": [
+        "alberta 154/224",
+        "treasure01 162/143",
+        "alberta_in 71/182",
+        "alb2trea 94/77",
+        "alberta_in 70/185"
+      ],
+      "regionalNote": "Estes NPCs integram a história de Drake, que libera as diárias. As missões desta lista também estão nas placas do Éden.",
+      "regionalObjects": [
+        {
+          "name": "Caixas Antigas",
+          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados."
+        },
+        {
+          "name": "Objeto Suspeito",
+          "coord": "treasure01 60/156",
+          "note": "Da história de Drake; ID ainda não confirmado."
+        }
+      ]
     },
     {
       "board": "40–69",
@@ -1900,7 +1979,12 @@
         "earlyMap_treasure01",
         "earlyRoute",
         "earlyAlberta",
-        "official"
+        "official",
+        "regionalAlbertaStory",
+        "regionalAlbertaCity",
+        "regionalAlbertaInterior",
+        "regionalAlbertaShip",
+        "regionalAlbertaIsland"
       ],
       "maps": [
         "treasure01"
@@ -1910,7 +1994,26 @@
         "type": "npc",
         "title": "Navio Fantasma via Alberta",
         "note": "Viaje para a ilha do Navio Fantasma pelo porto de Alberta; não foi confirmada exigência de quest para a missão por placa."
-      }
+      },
+      "regionalNpcCoords": [
+        "alberta 154/224",
+        "treasure01 162/143",
+        "alberta_in 71/182",
+        "alb2trea 94/77",
+        "alberta_in 70/185"
+      ],
+      "regionalNote": "Estes NPCs integram a história de Drake, que libera as diárias. As missões desta lista também estão nas placas do Éden.",
+      "regionalObjects": [
+        {
+          "name": "Caixas Antigas",
+          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados."
+        },
+        {
+          "name": "Objeto Suspeito",
+          "coord": "treasure01 60/156",
+          "note": "Da história de Drake; ID ainda não confirmado."
+        }
+      ]
     },
     {
       "board": "40–69",
@@ -1947,7 +2050,12 @@
         "earlyMap_treasure02",
         "earlyRoute",
         "earlyAlberta",
-        "official"
+        "official",
+        "regionalAlbertaStory",
+        "regionalAlbertaCity",
+        "regionalAlbertaInterior",
+        "regionalAlbertaShip",
+        "regionalAlbertaIsland"
       ],
       "maps": [
         "treasure02"
@@ -1957,7 +2065,26 @@
         "type": "npc",
         "title": "Navio Fantasma via Alberta",
         "note": "Viaje para a ilha do Navio Fantasma pelo porto de Alberta; não foi confirmada exigência de quest para a missão por placa."
-      }
+      },
+      "regionalNpcCoords": [
+        "alberta 154/224",
+        "treasure01 162/143",
+        "alberta_in 71/182",
+        "alb2trea 94/77",
+        "alberta_in 70/185"
+      ],
+      "regionalNote": "Estes NPCs integram a história de Drake, que libera as diárias. As missões desta lista também estão nas placas do Éden.",
+      "regionalObjects": [
+        {
+          "name": "Caixas Antigas",
+          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados."
+        },
+        {
+          "name": "Objeto Suspeito",
+          "coord": "treasure01 60/156",
+          "note": "Da história de Drake; ID ainda não confirmado."
+        }
+      ]
     },
     {
       "board": "40–69",
@@ -1994,7 +2121,9 @@
       "kind": "plate",
       "sources": [
         "eden",
-        "earlyMap_hu_fild06"
+        "earlyMap_hu_fild06",
+        "regionalHugelStory",
+        "regionalHugelMap"
       ],
       "maps": [
         "hu_fild06"
@@ -2015,7 +2144,11 @@
           "count": 10,
           "target": "Caranguejo"
         }
-      ]
+      ],
+      "regionalNpcCoords": [
+        "hugel 100/149"
+      ],
+      "regionalNote": "Pescador Raimundo participa da história regional que libera as diárias de nível 40. As missões também estão disponíveis nas placas do Éden."
     },
     {
       "board": "40–69",
@@ -2047,7 +2180,9 @@
       "sources": [
         "eden",
         "earlyMap_hu_fild06",
-        "earlyQuest_40_69_40_catador_de_ostras"
+        "earlyQuest_40_69_40_catador_de_ostras",
+        "regionalHugelStory",
+        "regionalHugelMap"
       ],
       "maps": [
         "hu_fild06"
@@ -2056,7 +2191,11 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "hugel 100/149"
+      ],
+      "regionalNote": "Pescador Raimundo participa da história regional que libera as diárias de nível 40. As missões também estão disponíveis nas placas do Éden."
     },
     {
       "board": "40–69",
@@ -15967,7 +16106,14 @@
     "iceSpawns2": "Caverna de Gelo (2) · população LATAM",
     "regionalIzludeStory": "História regional de Izlude · LATAM",
     "regionalIzludeMap1": "Membro Ernesto · LATAM",
-    "regionalIzludeMap2": "NPCs do Túnel Submarino · LATAM"
+    "regionalIzludeMap2": "NPCs do Túnel Submarino · LATAM",
+    "regionalAlbertaStory": "História regional de Alberta · LATAM",
+    "regionalAlbertaCity": "Mapa/NPCs regional de Alberta · LATAM",
+    "regionalAlbertaInterior": "Mapa/NPCs regional de Alberta · LATAM",
+    "regionalAlbertaShip": "Mapa/NPCs regional de Alberta · LATAM",
+    "regionalAlbertaIsland": "Mapa/NPCs regional de Alberta · LATAM",
+    "regionalHugelStory": "História regional de Hugel · LATAM",
+    "regionalHugelMap": "Mapa/NPCs regional de Hugel · LATAM"
   },
   "mapMonsters": {
     "ecl_fild01": [
@@ -19272,6 +19418,36 @@
       "id": 2958,
       "name": "Membro Kysekili",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/2958/membro-kysekili"
+    },
+    "alberta 154/224": {
+      "id": 125,
+      "name": "Timothy",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/125/timothy"
+    },
+    "treasure01 162/143": {
+      "id": 7568,
+      "name": "Kayle",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7568/kayle"
+    },
+    "alberta_in 71/182": {
+      "id": 191,
+      "name": "Auxiliar da Zonda (Amora)",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/191/auxiliar-da-zonda"
+    },
+    "alb2trea 94/77": {
+      "id": 66,
+      "name": "Pesquisador de Naufrágios",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/66/pesquisador-de-naufragios"
+    },
+    "alberta_in 70/185": {
+      "id": 190,
+      "name": "Fantasma do Drake",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/190/fantasma-do-drake"
+    },
+    "hugel 100/149": {
+      "id": 2575,
+      "name": "Pescador Raimundo",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2575/pescador-raimundo"
     }
   },
   "boardReferences": {

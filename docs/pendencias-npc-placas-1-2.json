@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "catalogVersion": "1.27.6",
+  "catalogVersion": "1.27.7",
   "pending": [
     {
       "id": 5648,
@@ -170,14 +170,81 @@
       "identitySource": "https://ragnaplace.com/pt/ro/latam/map/iz_dun02/tunel-submarino-2",
       "status": "historia_regional_confirmada_sprite_sem_doador_local",
       "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2958/membro-kysekili"
+    },
+    {
+      "id": 125,
+      "name": "Timothy",
+      "coord": "alberta 154/224",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/125/timothy",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/alberta",
+      "status": "historia_regional_confirmada_sprite_sem_doador_local",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/125/timothy"
+    },
+    {
+      "id": 7568,
+      "name": "Kayle",
+      "coord": "treasure01 162/143",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/7568/kayle",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/treasure01/navio-fantasma-1",
+      "status": "historia_regional_confirmada_sprite_sem_doador_local",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7568/kayle"
+    },
+    {
+      "id": 191,
+      "name": "Auxiliar da Zonda (Amora)",
+      "coord": "alberta_in 71/182",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/191/auxiliar-da-zonda",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/alberta_in/interior-de-alberta",
+      "status": "historia_regional_confirmada_sprite_sem_doador_local",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/191/auxiliar-da-zonda"
+    },
+    {
+      "id": 66,
+      "name": "Pesquisador de Naufrágios",
+      "coord": "alb2trea 94/77",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/66/pesquisador-de-naufragios",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/alb2trea/ilha-de-alberta",
+      "status": "historia_regional_confirmada_sprite_sem_doador_local",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/66/pesquisador-de-naufragios"
+    },
+    {
+      "id": 190,
+      "name": "Fantasma do Drake",
+      "coord": "alberta_in 70/185",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/190/fantasma-do-drake",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/alberta_in/interior-de-alberta",
+      "status": "historia_regional_confirmada_sprite_sem_doador_local",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/190/fantasma-do-drake"
+    },
+    {
+      "id": 2575,
+      "name": "Pescador Raimundo",
+      "coord": "hugel 100/149",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/2575/pescador-raimundo",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/hugel/hugel",
+      "status": "historia_regional_confirmada_sprite_sem_doador_local",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2575/pescador-raimundo"
     }
   ],
   "regionalLabelsWithoutId": [
-    "Alberta",
-    "Hugel",
     "Prontera",
     "Morroc",
     "Payon"
   ],
-  "regionalSource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den"
+  "regionalSource": "https://ragnaplace.com/pt/ro/wiki/browiki/Grupo_do_%C3%89den",
+  "regionalObjectsWithoutId": [
+    {
+      "name": "Caixas Antigas",
+      "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados.",
+      "region": "Alberta",
+      "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta"
+    },
+    {
+      "name": "Objeto Suspeito",
+      "coord": "treasure01 60/156",
+      "note": "Da história de Drake; ID ainda não confirmado.",
+      "region": "Alberta",
+      "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta"
+    }
+  ]
 }

@@ -156,6 +156,8 @@ Acrescente uma entrada a cada sessão significativa, inclusive se abortada. Regi
 
 - **29/12/2026 — 1.27.6:** corrigida duplicação do botão de navegação no painel de missões relacionadas (CI 1.27.5 passou a regressão de aproveitamento de mapa, mas falhou na busca futura porque encontrou três botões de mapa). Mantidos mapa compartilhado no motivo e miniatura, coordenadas individuais de NPC e ação de adicionar à rota. Novo teste exige um único botão do mapa principal. Identificados três NPCs da história regional de Izlude (Ernesto 2956, Maximus 2960, Kysekili 2958) para quatro missões da placa 40–69; IDs conferidos nas fichas LATAM atuais, que podem divergir de resultados indexados. Nenhum doador local confirmado nas listas de mesmo sprite; nenhum PNG novo contabilizado. Próxima região: Alberta, história de Drake.
 
+- **29/12/2026 — 1.27.7:** confirmado CI da 1.27.6 (run 52487923002, sucesso). Alberta: cinco NPCs da história de Drake identificados por wiki e mapa LATAM (Timothy 125, Kayle 7568, Auxiliar da Zonda/Amora 191, Pesquisador de Naufrágios 66, Fantasma do Drake 190), em cinco missões da placa 40–69. Hugel: Pescador Raimundo 2575 (100/149), em duas missões. Listas do mesmo sprite cruzadas com todos os PNGs de NPC existentes, sem doador confirmado. Acrescentado regionalObjects para não omitir Caixas Antigas e Objeto Suspeito (60/156), ainda sem ID; visíveis no app e contabilizados como pendências, não como imagens. Validadores e testes atualizados; 343 missões e 274 arquivos raster, nenhuma nova imagem. Próxima região: Prontera, Vila dos Orcs.
+
 ## Próximo passo
 
 Execute [RETOMADA.md](RETOMADA.md), seção **Próxima ação**, usando os números atualizados de [STATUS_VISUAL.md](STATUS_VISUAL.md). Não execute etapas históricas superadas.
