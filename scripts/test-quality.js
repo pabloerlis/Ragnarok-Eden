@@ -659,6 +659,35 @@ async function testAccessSearch(browser) {
     console.log('OK: busca de requisitos por mapa e acessos recolhíveis.');
   }finally{await ctx.close();}
 }
+async function testMapSynergy(browser){
+  const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
+  try{
+    await setMobileLevel(page,100);
+    await page.locator('#search').fill('Yeti');
+    const q=page.locator('[data-quest="100-110-100-monstro-das-neves"]');
+    await q.waitFor();
+    await q.locator('[data-action="mission-toggle"]').tap();
+    const panel=q.locator('.related-hunts');
+    assert.match(await panel.locator('summary').textContent(),/Coração Glacial.*Titã de Gelo/);
+    await panel.locator('summary').tap();
+    const heart=panel.locator('[data-related-quest="100-110-100-minhas-bebidas-geladas"]');
+    const titan=panel.locator('[data-related-quest="100-110-100-cristais-sao-duros"]');
+    assert.match(await heart.textContent(),/Drop confirmado: Yeti → Coração Glacial/);
+    assert.match(await titan.textContent(),/Mesmo mapa:.*ice_dun02/);
+    const delivery=panel.locator('[data-related-quest="entrega-coracao-glacial"]');
+    assert.match(await delivery.textContent(),/Entrega separada/);
+    const selected=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('eden.state.v1')).profiles.default.progress);
+    assert.ok(!(await selected())['100-110-100-minhas-bebidas-geladas']?.selected);
+    await heart.locator('[data-action="related-accept"]').tap();
+    assert.equal((await selected())['100-110-100-minhas-bebidas-geladas'].selected,true);
+    assert.equal(await heart.locator('[data-action="related-accept"]').isDisabled(),true);
+    assert.ok(!(await selected())['100-110-100-cristais-sao-duros']?.selected);
+    await noOverflow(page,'related missions mobile');
+    await screenshot(page,'mobile-aproveitamento-mapa');
+    assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
+    console.log('OK: aproveitamento do mapa, drop, Titã, entrega separada e inclusão voluntária no celular.');
+  }finally{await ctx.close();}
+}
 async function testComplementaryHunts(browser){
   const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
   try{
@@ -672,7 +701,7 @@ async function testComplementaryHunts(browser){
     await panel.locator('summary').tap();
     await panel.locator('[data-action="copy"][data-value="/navi ve_fild03 348/230"]').tap();
     assert.equal(await page.evaluate(()=>window.__qaCopied),'/navi ve_fild03 348/230');
-    await panel.locator('[data-action="related-accept"]').tap();
+    await panel.locator('[data-action="related-accept"][data-id="sjm-ve-fild03"]').tap();
     assert.equal(await page.evaluate(()=>JSON.parse(localStorage.getItem('eden.state.v1')).profiles.default.progress['sjm-ve-fild03'].selected),true);
     await q.locator('[data-action="advance"]').tap();
     await noOverflow(page,'related hunts mobile');
@@ -857,6 +886,8 @@ async function testApplicationKey(browser) {
   fs.mkdirSync(out,{recursive:true});
   const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader']});
   try {
+    if(process.env.QUALITY_RELATED_ONLY){await testMapSynergy(browser);await testComplementaryHunts(browser);return;}
+    await testMapSynergy(browser);
     await testApplicationKey(browser);
     await testLiveRouteSearch(browser);
     await testMultiBoardRoute(browser);

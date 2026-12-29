@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.4",
+  "version": "1.27.5",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-28",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -1238,7 +1238,8 @@
     "dailyLuanda": "https://ro.gnjoyamericas.com/pt/news/notice/188",
     "dailyMaze": "https://ro.gnjoyamericas.com/pt/news/notice/228",
     "regionalComodoStory": "https://ragnaplace.com/pt/wiki/browiki/Miss%C3%A3o%20Regional%20de%20Comodo",
-    "regionalComodoMap": "https://ragnaplace.com/pt/ro/latam/map/comodo/comodo"
+    "regionalComodoMap": "https://ragnaplace.com/pt/ro/latam/map/comodo/comodo",
+    "iceSpawns2": "https://latamro.com/mapa/ice_dun02/"
   },
   "quests": [
     {
@@ -6420,10 +6421,12 @@
       "sources": [
         "eden",
         "mid_map_ice_dun03",
-        "mid_quest_21391"
+        "mid_quest_21391",
+        "iceSpawns2"
       ],
       "maps": [
-        "ice_dun03"
+        "ice_dun03",
+        "ice_dun02"
       ],
       "mapEvidence": "source",
       "access": {
@@ -6431,7 +6434,8 @@
         "note": "Nenhuma quest de entrada específica foi encontrada nas referências consultadas. Confirme no jogo caso surja bloqueio."
       },
       "clientQuestId": 21391,
-      "objectiveEvidence": "client"
+      "objectiveEvidence": "client",
+      "reviewNote": "Gazeti e Titã de Gelo também aparecem em ice_dun02; a alternativa permite aproveitar a caça de Yeti. Confirme o contador no jogo."
     },
     {
       "board": "100–110",
@@ -15920,7 +15924,8 @@
     "dailyLuanda": "LATAM · Ilusão de Luanda",
     "dailyMaze": "LATAM · Ilusão do Labirinto",
     "regionalComodoStory": "História regional de Comodo · LATAM",
-    "regionalComodoMap": "NPCs de Comodo · LATAM"
+    "regionalComodoMap": "NPCs de Comodo · LATAM",
+    "iceSpawns2": "Caverna de Gelo (2) · população LATAM"
   },
   "mapMonsters": {
     "ecl_fild01": [
@@ -19531,6 +19536,296 @@
         "source": "https://latamro.com/img/colecao/1068.png",
         "provenance": "Arquivo histórico já publicado no catálogo 1.26.7."
       }
+    }
+  },
+  "dropRelations": {
+    "Amuleto": {
+      "itemId": 609,
+      "source": "https://latamro.com/item/609/",
+      "monsters": [
+        "Bongun",
+        "Munak",
+        "Necromante",
+        "Necromante Alfa",
+        "Yao Jun"
+      ]
+    },
+    "Areia Molhada": {
+      "itemId": 7124,
+      "source": "https://latamro.com/item/7124/",
+      "monsters": [
+        "Rochoso",
+        "Rochoso Ágil"
+      ]
+    },
+    "Bico de Ave": {
+      "itemId": 925,
+      "source": "https://latamro.com/item/925/",
+      "monsters": [
+        "PecoPeco"
+      ]
+    },
+    "Cabelo Azul": {
+      "itemId": 1034,
+      "source": "https://latamro.com/item/1034/",
+      "monsters": [
+        "Kobold Arqueiro Ágil",
+        "Kobold Brutal",
+        "Kobold de Machado",
+        "Kobold de Martelo",
+        "Kobold de Maça"
+      ]
+    },
+    "Cabelos Morenos": {
+      "itemId": 1020,
+      "source": "https://latamro.com/item/1020/",
+      "monsters": [
+        "Sohee"
+      ]
+    },
+    "Carne de Ostra": {
+      "itemId": 966,
+      "source": "https://latamro.com/item/966/",
+      "monsters": [
+        "Molusco",
+        "Molusco Ágil"
+      ]
+    },
+    "Casco de Caramujo": {
+      "itemId": 946,
+      "source": "https://latamro.com/item/946/",
+      "monsters": [
+        "Ambernite",
+        "Ambernite Fugaz"
+      ]
+    },
+    "Cauda de Yoyo": {
+      "itemId": 942,
+      "source": "https://latamro.com/item/942/",
+      "monsters": [
+        "Yoyo Ágil"
+      ]
+    },
+    "Chifre Místico": {
+      "itemId": 6023,
+      "source": "https://latamro.com/item/6023/",
+      "monsters": [
+        "Cornus"
+      ]
+    },
+    "Coração Glacial": {
+      "itemId": 7561,
+      "source": "https://latamro.com/item/7561/",
+      "monsters": [
+        "Gazeti",
+        "Siroma",
+        "Titã de Gelo",
+        "Titã de Gelo Ágil",
+        "Yeti",
+        "Yeti Brutal"
+      ]
+    },
+    "Coração de Sereia": {
+      "itemId": 950,
+      "source": "https://latamro.com/item/950/",
+      "monsters": [
+        "Obeaune"
+      ],
+      "extraEvidence": {
+        "Obeaune": "https://latamro.com/monstro/1044/"
+      }
+    },
+    "Célula Única": {
+      "itemId": 1052,
+      "source": "https://latamro.com/item/1052/",
+      "monsters": [
+        "Estrela do Mar",
+        "Plâncton"
+      ]
+    },
+    "Espólio": {
+      "itemId": 934,
+      "source": "https://latamro.com/item/934/",
+      "monsters": [
+        "Banshee",
+        "Banshee Ágil",
+        "Carniçal",
+        "Esqueleto Prisioneiro",
+        "Massacre",
+        "Massacre Ágil",
+        "Múmia",
+        "Réquiem"
+      ]
+    },
+    "Farrapos": {
+      "itemId": 7071,
+      "source": "https://latamro.com/item/7071/",
+      "monsters": [
+        "Barão Coruja"
+      ]
+    },
+    "Felpa": {
+      "itemId": 914,
+      "source": "https://latamro.com/item/914/",
+      "monsters": [
+        "Koko Brutal"
+      ]
+    },
+    "Ferradura": {
+      "itemId": 944,
+      "source": "https://latamro.com/item/944/",
+      "monsters": [
+        "Pesadelo"
+      ]
+    },
+    "Garra de Crustáceo": {
+      "itemId": 960,
+      "source": "https://latamro.com/item/960/",
+      "monsters": [
+        "Caranguejo",
+        "Dramoh Abismal",
+        "Vadon"
+      ],
+      "extraEvidence": {
+        "Vadon": "https://latamro.com/monstro/1066/"
+      }
+    },
+    "Lampião": {
+      "itemId": 1041,
+      "source": "https://latamro.com/item/1041/",
+      "monsters": [
+        "Mineiros"
+      ]
+    },
+    "Osso": {
+      "itemId": 932,
+      "source": "https://latamro.com/item/932/",
+      "monsters": [
+        "Esqueleto",
+        "Esqueleto Pirata",
+        "Khalitzburg",
+        "Marinheiro Ágil",
+        "Necromante",
+        "Necromante Alfa",
+        "Orc Esqueleto",
+        "Zumbi Dilacerado"
+      ]
+    },
+    "Pata Pegajosa": {
+      "itemId": 918,
+      "source": "https://latamro.com/item/918/",
+      "monsters": [
+        "Kikimora",
+        "Sapo de Thara"
+      ]
+    },
+    "Pata de Inseto": {
+      "itemId": 1042,
+      "source": "https://latamro.com/item/1042/",
+      "monsters": [
+        "Centopeia",
+        "Centopéia Ágil",
+        "Larva de Centopeia"
+      ]
+    },
+    "Pata de Urso": {
+      "itemId": 948,
+      "source": "https://latamro.com/item/948/",
+      "monsters": [
+        "Pé-Grande Alfa"
+      ]
+    },
+    "Pele de Verme": {
+      "itemId": 955,
+      "source": "https://latamro.com/item/955/",
+      "monsters": [
+        "Guerreiro Andre",
+        "Kukre",
+        "Larva de Centopeia",
+        "Piere Diligente",
+        "Vitata Diligente"
+      ]
+    },
+    "Pena de Grand Peco": {
+      "itemId": 7101,
+      "source": "https://latamro.com/item/7101/",
+      "monsters": [
+        "Grand Peco",
+        "Grand Peco Alfa"
+      ]
+    },
+    "Pergaminho Antigo": {
+      "itemId": 7099,
+      "source": "https://latamro.com/item/7099/",
+      "monsters": [
+        "Baba-Yaga"
+      ]
+    },
+    "Perna de Gafanhoto": {
+      "itemId": 940,
+      "source": "https://latamro.com/item/940/",
+      "monsters": [
+        "Metaller",
+        "Rocker",
+        "Rocker Fugaz"
+      ],
+      "extraEvidence": {
+        "Metaller": "https://latamro.com/monstro/1058/"
+      }
+    },
+    "Página Sangrenta": {
+      "itemId": 7449,
+      "source": "https://latamro.com/item/7449/",
+      "monsters": [
+        "Palavra Morta",
+        "Palavra Morta Brutal"
+      ]
+    },
+    "Resina": {
+      "itemId": 907,
+      "source": "https://latamro.com/item/907/",
+      "monsters": [
+        "Salgueiro",
+        "Salgueiro Ancião Ágil"
+      ]
+    },
+    "Tentáculo": {
+      "itemId": 962,
+      "source": "https://latamro.com/item/962/",
+      "monsters": [
+        "Hidra",
+        "Marse",
+        "Marse Abismal",
+        "Sedora Abismal"
+      ]
+    },
+    "Tinta de Polvo": {
+      "itemId": 1024,
+      "source": "https://latamro.com/item/1024/",
+      "monsters": [
+        "Marse",
+        "Marse Abismal",
+        "Sedora Abismal"
+      ]
+    },
+    "Torrão de Areia": {
+      "itemId": 1056,
+      "source": "https://latamro.com/item/1056/",
+      "monsters": [
+        "Arenoso",
+        "Arenoso Feroz",
+        "Molusco",
+        "Molusco Ágil",
+        "Rochoso",
+        "Rochoso Ágil"
+      ]
+    },
+    "Tronco Estéril": {
+      "itemId": 1068,
+      "source": "https://latamro.com/item/1068/",
+      "monsters": [
+        "Salgueiro"
+      ]
     }
   }
 }

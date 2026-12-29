@@ -1514,3 +1514,6 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 .booster-row>.git-visual{width:40px;height:40px;flex:0 0 40px}
 
 .booster-row:has(>.git-visual)>.booster-row-copy{flex:1 1 150px}
+
+.related-preview{display:block;color:var(--muted);font-size:.75rem;font-weight:400;line-height:1.4;margin-top:4px;overflow-wrap:anywhere}
+.related-reason{color:var(--green);margin-top:4px}

@@ -64,3 +64,27 @@ assert.equal(scoped.length,42);
 assert.ok(scoped.every(q=>['120–140','130+'].includes(q.board)));
 assert.ok(!F.matches(db.quests.find(q=>q.board==='100–110'),bScope));
 console.log('OK: seleção múltipla de placas com união e nível.');
+
+// Mission synergy across all boards; no city-only false positives.
+const get=id=>db.quests.find(q=>q.id===id), rel=F.relationIndex(db);
+const yeti=get('100-110-100-monstro-das-neves'), heart=get('100-110-100-minhas-bebidas-geladas'), titan=get('100-110-100-cristais-sao-duros');
+const ice=F.relatedMissions(yeti,rel);
+assert.equal(ice[0].quest.id,heart.id);
+assert.equal(ice[1].quest.id,titan.id);
+assert.deepEqual(ice[0].drops,[{mob:'Yeti',item:'Coração Glacial'}]);
+assert.deepEqual(ice[1].maps,['ice_dun02']);
+assert.ok(ice.some(r=>r.quest.id==='especial-yeti-brutal'));
+assert.ok(ice.some(r=>r.quest.id==='entrega-coracao-glacial'&&r.maps.length===0));
+assert.ok(F.relatedMissions(heart,rel).some(r=>r.quest.id===yeti.id&&r.drops.length));
+assert.ok(F.relatedMissions(heart,rel).some(r=>r.quest.id===titan.id&&r.drops.some(d=>d.mob==='Titã de Gelo')));
+assert.ok(!F.relatedMissions(get('entrega-coracao-glacial'),rel).some(r=>r.quest.kind==='delivery'&&r.quest.id!=='entrega-coracao-glacial'));
+assert.ok(!F.relatedMissions(yeti,rel,['ice_dun01']).some(r=>r.quest.id===titan.id),'map filter must not claim unrelated maps');
+const simple=(id,map,target,action='caçar',other={})=>({id,name:id,kind:'plate',maps:[map],mapEvidence:'source',objectives:[{action,target,...other}]});
+const x=simple('x','ice_dun02','Yeti'), y=simple('y','ice_dun02','Yeti'), z=simple('z','ice_dun03','Yeti Brutal'), generic=simple('g','ice_dun02','Monstros do mapa','caçar',{anyMonster:true});
+const synthetic={quests:[x,y,z,generic]};
+const sr=F.relatedMissions(x,F.relationIndex(synthetic));
+assert.equal(sr[0].quest.id,'y');assert.deepEqual(sr[0].mobs,['Yeti']);
+assert.equal(sr.find(r=>r.quest.id==='g').mobs.length,0);
+assert.ok(!sr.some(r=>r.quest.id==='z'));
+assert.ok(!sr.some(r=>r.quest.id==='x'));
+console.log('OK: Yeti, Coração Glacial, Titã, placas cruzadas, mapas exatos e entrega separada.');

@@ -95,6 +95,63 @@
     if(q.repeat||q.mapEvidence!=='source')return [];
     return [...new Map(maps.flatMap(m=>(index.get(m)||[]).map(h=>[h.id,h]))).values()];
   }
+  // The map of a delivery is its hand-in location, not a farming map.
+  // Exact target strings preserve variants; only explicit LATAM drop records
+  // connect a hunt to an item. No inference from labels or generic hunts.
+  const relationCache=new WeakMap();
+  const farmMaps=q=>q.kind!=='delivery'&&q.mapEvidence==='source'?(q.maps||[]):[];
+  function relationIndex(db){
+    if(relationCache.has(db))return relationCache.get(db);
+    const byMap=new Map(), byMob=new Map(), byItem=new Map(), targets=new Map();
+    const dropItems=new Map(), dropMobs=new Map();
+    const add=(map,key,val)=>{if(!map.has(key))map.set(key,[]);map.get(key).push(val);};
+    for(const [item,r] of Object.entries(db.dropRelations||{})){
+      if(!Array.isArray(r.monsters))continue;
+      dropMobs.set(item,r.monsters);
+      for(const mob of r.monsters)add(dropItems,mob,item);
+    }
+    for(const q of db.quests||[]){
+      const mobs=unique((q.objectives||[]).filter(o=>o.action==='caçar'&&!o.anyMonster&&o.target!=='Monstros do mapa').map(o=>o.target));
+      const items=unique((q.objectives||[]).filter(o=>['coletar','entregar'].includes(o.action)&&db.itemReferences?.[o.target]).map(o=>o.target));
+      targets.set(q.id,{mobs,items});
+      for(const m of farmMaps(q))add(byMap,m,q);
+      for(const m of mobs)add(byMob,m,q);
+      for(const i of items)add(byItem,i,q);
+    }
+    const index={byMap,byMob,byItem,targets,dropItems,dropMobs};
+    relationCache.set(db,index);return index;
+  }
+  function relatedMissions(q,index,maps=q.maps||[]){
+    const a=index.targets.get(q.id);
+    if(!a)return [];
+    const validMaps=farmMaps(q).filter(m=>maps.includes(m));
+    const candidates=new Map();
+    const include=rows=>{for(const h of rows||[])if(h.id!==q.id)candidates.set(h.id,h);};
+    for(const m of validMaps)include(index.byMap.get(m));
+    for(const m of a.mobs){
+      include(index.byMob.get(m));
+      for(const i of index.dropItems.get(m)||[])include(index.byItem.get(i));
+    }
+    for(const i of a.items){
+      include(index.byItem.get(i));
+      for(const m of index.dropMobs.get(i)||[])include(index.byMob.get(m));
+    }
+    const out=[];
+    for(const h of candidates.values()){
+      const b=index.targets.get(h.id), sharedMaps=validMaps.filter(m=>farmMaps(h).includes(m));
+      const sameMobs=a.mobs.filter(m=>b.mobs.includes(m));
+      const sameItems=a.items.filter(i=>b.items.includes(i));
+      const drops=[];
+      for(const [mobs,items] of [[a.mobs,b.items],[b.mobs,a.items]])for(const mob of mobs)for(const item of items)
+        if(index.dropItems.get(mob)?.includes(item)&&!drops.some(d=>d.mob===mob&&d.item===item))drops.push({mob,item});
+      // Same kill without a confirmed shared map is not promised as simultaneous.
+      // Collect/deliver may overlap as farming, but quantities are independent.
+      if(!sharedMaps.length&&!drops.length&&!sameItems.length)continue;
+      const score=(drops.length?400:0)+(sameMobs.length&&sharedMaps.length?250:0)+(sameItems.length?200:0)+(sharedMaps.length?500:0);
+      out.push({quest:h,maps:sharedMaps,mobs:sharedMaps.length?sameMobs:[],items:sameItems,drops,score});
+    }
+    return out.sort((a,b)=>b.score-a.score||b.maps.length-a.maps.length||collator.compare(a.quest.name,b.quest.name)||collator.compare(a.quest.id,b.quest.id));
+  }
   function prepare(f,db,level=Infinity){
     const sets=Object.fromEntries(keys.map(k=>[k,new Set(f[k]||[])]));
     const distances=f.nearMap?knownDistances(db.mapAdjacency,f.nearMap,f.hops):new Map();
@@ -138,6 +195,6 @@
     return true;
   }
   function count(f){return keys.reduce((n,k)=>n+(f[k]?.length?1:0),0)+Number(Boolean(f.nearMap))+Number(f.minBase!=='')+Number(f.minJob!=='');}
-  const api=Object.freeze({keys,labels,empty,sanitize,createIndex,validForIndex,knownDistances,huntIndex,relatedHunts,prepare,matches,distance,count,normalize});
+  const api=Object.freeze({keys,labels,empty,sanitize,createIndex,validForIndex,knownDistances,huntIndex,relatedHunts,relationIndex,relatedMissions,prepare,matches,distance,count,normalize});
   if(typeof module==='object'&&module.exports)module.exports=api;else global.EdenFilters=api;
 })(typeof globalThis==='object'?globalThis:this);

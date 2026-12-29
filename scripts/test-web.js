@@ -58,8 +58,9 @@ function element(k) {
   return elements.get(k);
 }
 const store = {};
+const handlers={};
 const context = vm.createContext({
-   document:{querySelector:element,querySelectorAll:()=>[],addEventListener(){}},
+   document:{querySelector:element,querySelectorAll:()=>[],addEventListener(name,fn){if(name==='click')handlers[name]=fn;}},
    localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},
    fetch:async()=>({ok:true,json:async()=>data}),
    window:{scrollTo(){},EdenFilters:require('../web/filter-engine.js')}, console, setTimeout:()=>0,clearTimeout:()=>{},confirm:()=>true
@@ -69,6 +70,29 @@ vm.runInContext(fs.readFileSync("web/app.js","utf8"),context);
 setImmediate(()=>{
   const run=code=>vm.runInContext(code,context);
   assert.equal(run("db.quests.length"),data.quests.length);
+  const qid='100-110-100-monstro-das-neves', heartId='100-110-100-minhas-bebidas-geladas', titanId='100-110-100-cristais-sao-duros';
+  const oldLevel=run('profile().level');
+  const relatedHtml=run("card(db.quests.find(q=>q.id==='"+qid+"'),true)");
+  assert.match(relatedHtml,/Coração Glacial.*Titã de Gelo/);
+  assert.match(relatedHtml,/Drop confirmado: Yeti → Coração Glacial/);
+  assert.match(relatedHtml,/Mesmo mapa: Caverna de Gelo \(2\) \(ice_dun02\)/);
+  assert.match(relatedHtml,/Entrega separada no Éden/);
+  const relatedClick=id=>handlers.click({target:{closest:()=>({dataset:{action:'related-accept',id}})}});
+  run('profile().level=50');
+  relatedClick(heartId);
+  assert.equal(run("status(db.quests.find(q=>q.id==='"+heartId+"'))"),'available');
+  run('profile().level=100');
+  assert.equal(run("status(db.quests.find(q=>q.id==='"+heartId+"'))"),'available');
+  relatedClick(heartId);
+  assert.equal(run("status(db.quests.find(q=>q.id==='"+heartId+"'))"),'working');
+  relatedClick(heartId);
+  assert.equal(run("status(db.quests.find(q=>q.id==='"+heartId+"'))"),'working','second tap must not complete objectives');
+  assert.equal(run("status(db.quests.find(q=>q.id==='"+titanId+"'))"),'available');
+  run("profile().progress['"+heartId+"'].delivered=true");
+  relatedClick(heartId);
+  assert.equal(run("status(db.quests.find(q=>q.id==='"+heartId+"'))"),'delivered');
+  run("delete profile().progress['"+heartId+"'];profile().level="+oldLevel+";persist()");
+
   run("window.EdenPackedVisuals={'assets/npcs/697.png':[12,'iVBORw0KGgoAAAAA']}");
   const regionalHtml=run("card(db.quests.find(q=>q.id==='1-39-30-churrasco-ruim'),true)");
   assert.match(regionalHtml,/NPCs da história regional/);
