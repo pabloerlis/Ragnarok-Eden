@@ -166,6 +166,8 @@ Acrescente uma entrada a cada sessão significativa, inclusive se abortada. Regi
 
 - **29/12/2026 — prioridade definida pelo proprietário:** concluir primeiro as placas do Éden e todas as imagens de suas quests de acesso, inclusive NPCs, objetos, itens, monstros e mapas das etapas necessárias. Registrado `docs/inventario-prioridade-eden-acessos.json` a partir de 304 missões; 127 têm acesso explícito (46 agrupamentos), 55 indeterminado. Confirmados sete pontos iniciais por dados LATAM (Vovô Tartaruga, Dusit, Marinheiro, Berbayeff, Kunyang, Soldado do Portão, Barqueiro de Kunlun) e inventariadas parcialmente quatro cadeias da placa 70–99. Não foram encontrados rasters dos sete identificados na árvore Git. Não alterados o catálogo, a versão, o manifesto nem o APK; sem instalação de imagem ou teste Android. O registro de fontes continua vazio. Prioridade passa a incluir as cadeias de acesso necessárias na própria placa, deixando Booster e demais etapas opcionais para depois.
 
+- **29/12/2026 — finalidade do projeto:** proprietário esclareceu uso exclusivamente próprio, sem comercialização nem compartilhamento gratuito. Declaração registrada em `AGENTS.md` para evitar que novos chats solicitem a mesma explicação. Repositório permanece público nesta data; nenhuma alteração de visibilidade ou versão web feita.
+
 ## Próximo passo
 
 Execute [RETOMADA.md](RETOMADA.md), seção **Próxima ação**, usando os números atualizados de [STATUS_VISUAL.md](STATUS_VISUAL.md). Não execute etapas históricas superadas.

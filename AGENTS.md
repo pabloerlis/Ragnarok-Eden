@@ -15,6 +15,12 @@ Quando a mensagem do proprietário for apenas **Continue**, **Continuar**, **Fa�
 
 Se houver uma tarefa explícita diferente, ela tem prioridade: realize-a e atualize a continuidade, preservando pendências anteriores que ainda sejam pertinentes. Não peça ao proprietário para reexplicar a tarefa que está registrada no Git. Peça esclarecimento apenas quando faltar informação essencial, acesso, autorização ou uma decisão material.
 
+## Uso estritamente pessoal — declaração do proprietário (29/12/2026)
+
+O proprietário esclareceu que Ragnarok Eden é uma ferramenta de consulta exclusiva para seu próprio uso, para facilitar a visualização de informações das bases de dados de Ragnarok Online (por exemplo, Divine Pride) e acompanhar suas próprias missões. Não é destinado à comercialização, distribuição gratuita, compartilhamento com terceiros, publicação como produto ou exploração comercial. A intenção é praticidade na consulta, não reproduzir o jogo em si.
+
+Leve essa finalidade em conta sem solicitar que o proprietário a explique novamente. Priorize execução efetiva: não repita discussões genéricas sobre a finalidade pessoal, nem apresente inventários como imagens integradas. Quando um insumo técnico ou recurso não estiver disponível, indique concretamente o que falta e prossiga com o trabalho possível. Preserve a privacidade do acervo pessoal; o fato de o projeto estar atualmente em um Git público não muda a finalidade declarada nem torna pública uma biblioteca privada.
+
 ## Contexto do produto
 
 - Guia independente, não comercial e de uso pessoal do proprietário, de missões do Grupo do Éden para Ragnarok Online **LATAM / Nidhogg**, em português (Brasil). Não é um cliente do jogo e não interage automaticamente com o servidor.
