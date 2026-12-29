@@ -1,0 +1,2235 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.9",
+  "baseCommit": "81dbf83796f82f1630ce7c8d03a838d3d36018fa",
+  "scope": "Placas regulares, Entrega e Especiais; SJM e Diárias avulsas ficam para depois, salvo pré-requisitos. Rotas são agrupadas por tipo, título e ponto inicial; títulos variantes podem descrever a mesma cadeia. Não afirmar que o ponto de navegação é sempre NPC. As cadeias ainda são parciais.",
+  "boardOrder": [
+    "1–39",
+    "40–69",
+    "70–99",
+    "100–110",
+    "120–140",
+    "130+",
+    "Entrega",
+    "Especiais"
+  ],
+  "summary": {
+    "missions": 304,
+    "explicitAccess": 127,
+    "unknownAccess": 55,
+    "explicitGroups": 46,
+    "additionalVerifiedEndpoints": 7,
+    "existingEndpointRasters": 5
+  },
+  "entries": [
+    {
+      "type": "npc",
+      "title": "Navio Fantasma via Alberta",
+      "navi": null,
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "40-69-40-resgatar-amigos",
+          "board": "40–69",
+          "name": "Resgatar Amigos",
+          "maps": [
+            "treasure01"
+          ]
+        },
+        {
+          "id": "40-69-40-barata-do-mar",
+          "board": "40–69",
+          "name": "Barata do Mar",
+          "maps": [
+            "treasure01"
+          ]
+        },
+        {
+          "id": "40-69-40-tesouro-do-mar",
+          "board": "40–69",
+          "name": "Tesouro do Mar",
+          "maps": [
+            "treasure01",
+            "treasure02"
+          ]
+        },
+        {
+          "id": "40-69-40-limpando-o-navio",
+          "board": "40–69",
+          "name": "Limpando o Navio",
+          "maps": [
+            "treasure01"
+          ]
+        },
+        {
+          "id": "40-69-40-navio-assombrado",
+          "board": "40–69",
+          "name": "Navio Assombrado",
+          "maps": [
+            "treasure02"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": "Chave para o Subterrâneo",
+      "navi": null,
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "70-99-80-risadas-no-subsolo",
+          "board": "70–99",
+          "name": "Risadas no Subsolo",
+          "maps": [
+            "alde_dun04"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Segredo das Chaves / acesso à ilha",
+      "navi": "alberta_in 23/104",
+      "endpoint": {
+        "id": 152,
+        "name": "Vovô Tartaruga",
+        "url": "https://ragnaplace.com/pt/ro/latam/map/alberta_in/interior-de-alberta",
+        "raster": null,
+        "source": "pesquisa-latam",
+        "evidence": "Segredo das Chaves; coordenada conferida no mapa LATAM"
+      },
+      "missions": [
+        {
+          "id": "70-99-90-passeio-pela-ilha",
+          "board": "70–99",
+          "name": "Passeio pela Ilha",
+          "maps": [
+            "tur_dun01"
+          ]
+        },
+        {
+          "id": "70-99-90-nativos-da-ilha",
+          "board": "70–99",
+          "name": "Nativos da Ilha",
+          "maps": [
+            "tur_dun02",
+            "tur_dun03"
+          ]
+        },
+        {
+          "id": "70-99-90-tartaruga-ninja",
+          "board": "70–99",
+          "name": "Tartaruga Ninja",
+          "maps": [
+            "tur_dun03"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Tigre Sa-mhing",
+      "navi": "ayothaya 83/132",
+      "endpoint": {
+        "id": 561,
+        "name": "Dusit",
+        "url": "https://ragnaplace.com/pt/ro/latam/map/ayothaya/ayothaya",
+        "raster": null,
+        "source": "pesquisa-latam",
+        "evidence": "Tigre Sa-mhing; coordenada conferida no mapa LATAM"
+      },
+      "missions": [
+        {
+          "id": "70-99-70-arauto-do-templo",
+          "board": "70–99",
+          "name": "Arauto do Templo",
+          "maps": [
+            "ayo_dun02"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Transporte para Brasilis",
+      "navi": "alberta 245/82",
+      "endpoint": {
+        "id": 113,
+        "name": "Marinheiro",
+        "url": "https://ragnaplace.com/pt/ro/latam/npc/113/marinheiro",
+        "raster": null,
+        "source": "pesquisa-latam",
+        "evidence": "Destino Brasilis e posição conferidos"
+      },
+      "missions": [
+        {
+          "id": "70-99-70-passaro-colorido",
+          "board": "70–99",
+          "name": "Pássaro Colorido",
+          "maps": [
+            "bra_fild01"
+          ]
+        },
+        {
+          "id": "70-99-80-lenda-do-folclore",
+          "board": "70–99",
+          "name": "Lenda do Folclore",
+          "maps": [
+            "bra_fild01"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Encontrando a Ilha-Baleia",
+      "navi": "moscovia 171/71",
+      "endpoint": {
+        "id": 5199,
+        "name": "Berbayeff",
+        "url": "https://ragnaplace.com/pt/ro/latam/map/moscovia/moscovia",
+        "raster": null,
+        "source": "pesquisa-latam",
+        "evidence": "Encontrando a Ilha-Baleia; coordenada conferida no mapa LATAM"
+      },
+      "missions": [
+        {
+          "id": "70-99-80-pesadelo-sovietico",
+          "board": "70–99",
+          "name": "Pesadelo Soviético",
+          "maps": [
+            "mosk_dun02"
+          ]
+        },
+        {
+          "id": "70-99-80-vovo-vidente",
+          "board": "70–99",
+          "name": "Vovó Vidente",
+          "maps": [
+            "mosk_dun02"
+          ]
+        },
+        {
+          "id": "especial-sorrateiro-brutal",
+          "board": "Especiais",
+          "name": "Sorrateiro Brutal",
+          "maps": [
+            "mosk_fild02"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Transporte para Louyang",
+      "navi": "alberta 245/40",
+      "endpoint": {
+        "id": 111,
+        "name": "Kunyang",
+        "url": "https://ragnaplace.com/pt/ro/latam/npc/111/kunyang",
+        "raster": null,
+        "source": "pesquisa-latam",
+        "evidence": "Destino Louyang e posição conferidos"
+      },
+      "missions": [
+        {
+          "id": "70-99-80-areias-atacam",
+          "board": "70–99",
+          "name": "Areias Atacam?",
+          "maps": [
+            "lou_fild01"
+          ]
+        },
+        {
+          "id": "70-99-80-tumba-de-segredos",
+          "board": "70–99",
+          "name": "Tumba de Segredos",
+          "maps": [
+            "lou_dun01",
+            "lou_dun02"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Canção da Raposa",
+      "navi": "amatsu 164/174",
+      "endpoint": {
+        "id": 462,
+        "name": "Soldado do Portão",
+        "url": "https://ragnaplace.com/pt/ro/latam/map/amatsu/amatsu",
+        "raster": null,
+        "source": "pesquisa-latam",
+        "evidence": "Canção da Raposa; coordenada conferida no mapa LATAM"
+      },
+      "missions": [
+        {
+          "id": "70-99-80-bonecas-delicadas",
+          "board": "70–99",
+          "name": "Bonecas Delicadas",
+          "maps": [
+            "ama_dun01"
+          ]
+        },
+        {
+          "id": "70-99-80-vigia-morto-vivo",
+          "board": "70–99",
+          "name": "Vigia Morto-Vivo",
+          "maps": [
+            "ama_dun01"
+          ]
+        },
+        {
+          "id": "70-99-90-alguem-a-espreita",
+          "board": "70–99",
+          "name": "Alguém à Espreita",
+          "maps": [
+            "ama_dun02"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Transporte para Kunlun",
+      "navi": "alberta 245/62",
+      "endpoint": {
+        "id": 110,
+        "name": "Barqueiro de Kunlun",
+        "url": "https://ragnaplace.com/pt/ro/latam/npc/110/barqueiro-de-kunlun",
+        "raster": null,
+        "source": "pesquisa-latam",
+        "evidence": "Destino Kunlun e posição conferidos"
+      },
+      "missions": [
+        {
+          "id": "70-99-90-donzela-celestial",
+          "board": "70–99",
+          "name": "Donzela Celestial",
+          "maps": [
+            "gon_dun03"
+          ]
+        },
+        {
+          "id": "70-99-90-arvore-que-anda",
+          "board": "70–99",
+          "name": "Árvore que anda",
+          "maps": [
+            "gon_dun01"
+          ]
+        },
+        {
+          "id": "70-99-90-homem-nas-nuvens",
+          "board": "70–99",
+          "name": "Homem nas Nuvens",
+          "maps": [
+            "gon_dun02"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Para o Novo Mundo",
+      "navi": "moc_para01 44/19",
+      "endpoint": {
+        "id": 4501,
+        "name": "Agente Pata de Gato",
+        "url": "https://ragnaplace.com/pt/ro/latam/npc/4501",
+        "raster": null,
+        "source": "catalogo"
+      },
+      "missions": [
+        {
+          "id": "100-110-100-menina-das-flores",
+          "board": "100–110",
+          "name": "Menina das Flores",
+          "maps": [
+            "spl_fild02"
+          ]
+        },
+        {
+          "id": "100-110-100-brilho-fatal",
+          "board": "100–110",
+          "name": "Brilho Fatal",
+          "maps": [
+            "spl_fild03",
+            "spl_fild02"
+          ]
+        },
+        {
+          "id": "100-110-100-rei-do-novo-mundo",
+          "board": "100–110",
+          "name": "Rei do Novo Mundo",
+          "maps": [
+            "spl_fild03"
+          ]
+        },
+        {
+          "id": "100-110-110-menina-veneno",
+          "board": "100–110",
+          "name": "Menina Veneno",
+          "maps": [
+            "spl_fild01"
+          ]
+        },
+        {
+          "id": "100-110-110-marcador-de-paginas",
+          "board": "100–110",
+          "name": "Marcador de Páginas",
+          "maps": [
+            "man_fild01"
+          ]
+        },
+        {
+          "id": "100-110-110-belos-musculos",
+          "board": "100–110",
+          "name": "Belos Músculos!",
+          "maps": [
+            "spl_fild03"
+          ]
+        },
+        {
+          "id": "100-110-110-conto-de-fadas",
+          "board": "100–110",
+          "name": "Conto de Fadas",
+          "maps": [
+            "spl_fild03"
+          ]
+        },
+        {
+          "id": "100-110-110-espinhos-perigosos",
+          "board": "100–110",
+          "name": "Espinhos Perigosos",
+          "maps": [
+            "man_fild01"
+          ]
+        },
+        {
+          "id": "100-110-110-poder-do-chifre",
+          "board": "100–110",
+          "name": "Poder do Chifre",
+          "maps": [
+            "spl_fild03"
+          ]
+        },
+        {
+          "id": "120-140-130-carinha-felpudo",
+          "board": "120–140",
+          "name": "Carinha Felpudo",
+          "maps": [
+            "bif_fild01",
+            "bif_fild02"
+          ]
+        },
+        {
+          "id": "120-140-130-fada-travessa",
+          "board": "120–140",
+          "name": "Fada Travessa",
+          "maps": [
+            "bif_fild01",
+            "bif_fild02"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Torre de Thanatos",
+      "navi": "tha_t01 149/78",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "100-110-110-uma-caixa-viva",
+          "board": "100–110",
+          "name": "Uma Caixa Viva",
+          "maps": [
+            "tha_t06",
+            "tha_t02"
+          ]
+        },
+        {
+          "id": "100-110-110-palavras-ao-vento",
+          "board": "100–110",
+          "name": "Palavras ao Vento",
+          "maps": [
+            "tha_t06",
+            "tha_t04"
+          ]
+        },
+        {
+          "id": "100-110-110-barao-do-reino",
+          "board": "100–110",
+          "name": "Barão do Reino",
+          "maps": [
+            "tha_t06"
+          ]
+        },
+        {
+          "id": "100-110-110-paginas-de-um-livro",
+          "board": "100–110",
+          "name": "Páginas de um Livro",
+          "maps": [
+            "tha_t06"
+          ]
+        },
+        {
+          "id": "100-110-110-manuscritos-magicos",
+          "board": "100–110",
+          "name": "Manuscritos Mágicos",
+          "maps": [
+            "tha_t06"
+          ]
+        },
+        {
+          "id": "100-110-110-aula-de-reciclagem",
+          "board": "100–110",
+          "name": "Aula de Reciclagem",
+          "maps": [
+            "tha_t06"
+          ]
+        },
+        {
+          "id": "120-140-120-punicao-angelical",
+          "board": "120–140",
+          "name": "Punição Angelical",
+          "maps": [
+            "tha_t07"
+          ]
+        },
+        {
+          "id": "120-140-120-som-angelical",
+          "board": "120–140",
+          "name": "Som Angelical",
+          "maps": [
+            "tha_t07"
+          ]
+        },
+        {
+          "id": "120-140-120-decanso-angelical",
+          "board": "120–140",
+          "name": "Decanso Angelical",
+          "maps": [
+            "tha_t07"
+          ]
+        },
+        {
+          "id": "120-140-120-vigia-angelical",
+          "board": "120–140",
+          "name": "Vigia Angelical",
+          "maps": [
+            "tha_t07"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Barco para Templo de Odin",
+      "navi": "hugel 209/109",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "120-140-120-menina-gotica",
+          "board": "120–140",
+          "name": "Menina Gótica",
+          "maps": [
+            "odin_tem02"
+          ]
+        },
+        {
+          "id": "120-140-120-purificar-o-mal",
+          "board": "120–140",
+          "name": "Purificar o Mal",
+          "maps": [
+            "odin_tem02"
+          ]
+        },
+        {
+          "id": "120-140-120-seres-gelatinosos",
+          "board": "120–140",
+          "name": "Seres Gelatinosos",
+          "maps": [
+            "odin_tem03"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": "Lago do Abismo",
+      "navi": "hu_fild05 168/302",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "120-140-120-dragoes-do-lago",
+          "board": "120–140",
+          "name": "Dragões do Lago",
+          "maps": [
+            "abyss_01"
+          ]
+        },
+        {
+          "id": "120-140-120-dragoes-do-subsolo",
+          "board": "120–140",
+          "name": "Dragões do Subsolo",
+          "maps": [
+            "abyss_03",
+            "abyss_02"
+          ]
+        },
+        {
+          "id": "120-140-120-dragao-do-tesouro",
+          "board": "120–140",
+          "name": "Dragão do Tesouro",
+          "maps": [
+            "abyss_03"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Para o Novo Mundo / El Dicastes",
+      "navi": "moc_para01 44/19",
+      "endpoint": {
+        "id": 4501,
+        "name": "Agente Pata de Gato",
+        "url": "https://ragnaplace.com/pt/ro/latam/npc/4501",
+        "raster": null,
+        "source": "catalogo"
+      },
+      "missions": [
+        {
+          "id": "120-140-120-alerta-venenoso",
+          "board": "120–140",
+          "name": "Alerta Venenoso",
+          "maps": [
+            "man_fild03",
+            "dic_fild01"
+          ]
+        },
+        {
+          "id": "120-140-120-animal-pateta",
+          "board": "120–140",
+          "name": "Animal Pateta",
+          "maps": [
+            "man_fild03"
+          ]
+        },
+        {
+          "id": "120-140-130-parece-uma-joia",
+          "board": "120–140",
+          "name": "Parece uma Joia",
+          "maps": [
+            "dic_fild02"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Visita do Manuk",
+      "navi": "mid_camp 222/246",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "120-140-130-um-unico-chifre",
+          "board": "120–140",
+          "name": "Um Único Chifre",
+          "maps": [
+            "dic_dun01"
+          ]
+        },
+        {
+          "id": "120-140-130-sao-dois-chifres",
+          "board": "120–140",
+          "name": "São Dois Chifres",
+          "maps": [
+            "dic_dun01"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "A Ordem Secreta de Doha",
+      "navi": "mid_campin 168/170",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "120-140-130-chifres-de-galho",
+          "board": "120–140",
+          "name": "Chifres de Galho",
+          "maps": [
+            "dic_dun02"
+          ]
+        },
+        {
+          "id": "120-140-130-chifres-de-pinca",
+          "board": "120–140",
+          "name": "Chifres de Pinça",
+          "maps": [
+            "dic_dun02"
+          ]
+        },
+        {
+          "id": "especial-scaraba-galhado-fugaz",
+          "board": "Especiais",
+          "name": "Scaraba Galhado Fugaz",
+          "maps": [
+            "dic_dun02"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Viagem Dimensional",
+      "navi": "morocc 137/238",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "120-140-140-animais-de-fogo",
+          "board": "120–140",
+          "name": "Animais de Fogo",
+          "maps": [
+            "moro_vol"
+          ]
+        },
+        {
+          "id": "120-140-140-criaturas-de-fogo",
+          "board": "120–140",
+          "name": "Criaturas de Fogo",
+          "maps": [
+            "moro_vol"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Taíssa",
+      "navi": "ve_fild07 109/145",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "120-140-120-irmaos-zumbis",
+          "board": "120–140",
+          "name": "Irmãos Zumbis",
+          "maps": [
+            "abbey02"
+          ]
+        },
+        {
+          "id": "120-140-120-gritos-e-mais-gritos",
+          "board": "120–140",
+          "name": "Gritos e mais Gritos",
+          "maps": [
+            "abbey01"
+          ]
+        },
+        {
+          "id": "120-140-120-controle-dos-mortos",
+          "board": "120–140",
+          "name": "Controle dos Mortos",
+          "maps": [
+            "abbey03",
+            "abbey02"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Eduardo",
+      "navi": "ra_temple 168/169",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "120-140-120-limpe-a-ala-oeste",
+          "board": "120–140",
+          "name": "Limpe a Ala Oeste",
+          "maps": [
+            "ra_san02"
+          ]
+        },
+        {
+          "id": "120-140-120-limpe-a-ala-leste",
+          "board": "120–140",
+          "name": "Limpe a Ala Leste",
+          "maps": [
+            "ra_san03"
+          ]
+        },
+        {
+          "id": "120-140-120-limpe-a-ala-sul",
+          "board": "120–140",
+          "name": "Limpe a Ala Sul",
+          "maps": [
+            "ra_san04"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Laura",
+      "navi": "lighthalzen 310/306",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "120-140-130-cobaia-espadachim",
+          "board": "120–140",
+          "name": "Egnigem Cenia — Cobaia Espadachim",
+          "maps": [
+            "lhz_dun02"
+          ]
+        },
+        {
+          "id": "120-140-130-cobaia-mercadora",
+          "board": "120–140",
+          "name": "Armeyer Dinze — Cobaia Mercadora",
+          "maps": [
+            "lhz_dun02"
+          ]
+        },
+        {
+          "id": "120-140-130-cobaia-gatuna",
+          "board": "120–140",
+          "name": "Wickebine Tres — Cobaia Gatuna",
+          "maps": [
+            "lhz_dun02"
+          ]
+        },
+        {
+          "id": "120-140-130-cobaia-arqueiro",
+          "board": "120–140",
+          "name": "Kavach Icarus — Cobaia Arqueiro",
+          "maps": [
+            "lhz_dun02"
+          ]
+        },
+        {
+          "id": "120-140-130-cobaia-novico",
+          "board": "120–140",
+          "name": "Errende Ebecee — Cobaia Noviço",
+          "maps": [
+            "lhz_dun02"
+          ]
+        },
+        {
+          "id": "120-140-130-cobaia-mago",
+          "board": "120–140",
+          "name": "Laurell Weinder — Cobaia Mago",
+          "maps": [
+            "lhz_dun02"
+          ]
+        },
+        {
+          "id": "120-140-140-cobaia-atiradora",
+          "board": "120–140",
+          "name": "Cecil Damon — Cobaia Atiradora",
+          "maps": [
+            "lhz_dun03"
+          ]
+        },
+        {
+          "id": "120-140-140-cobaia-arquimaga",
+          "board": "120–140",
+          "name": "Kathryne Keyron — Cobaia Arquimaga",
+          "maps": [
+            "lhz_dun03"
+          ]
+        },
+        {
+          "id": "120-140-140-cobaia-sacerdotisa",
+          "board": "120–140",
+          "name": "Margaretha Sorin — Cobaia Sacerdotisa",
+          "maps": [
+            "lhz_dun03"
+          ]
+        },
+        {
+          "id": "120-140-140-cobaia-lorde",
+          "board": "120–140",
+          "name": "Seyren Windsor — Cobaia Lorde",
+          "maps": [
+            "lhz_dun03"
+          ]
+        },
+        {
+          "id": "120-140-140-cobaia-algoz",
+          "board": "120–140",
+          "name": "Eremes Guile — Cobaia Algoz",
+          "maps": [
+            "lhz_dun03"
+          ]
+        },
+        {
+          "id": "120-140-140-cobaia-ferreiro",
+          "board": "120–140",
+          "name": "Harword Alteisen — Cobaia Ferreiro",
+          "maps": [
+            "lhz_dun03"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Guarda da Fenda",
+      "navi": "moc_fild20 209/332",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "120-140-130-forma-de-anjo",
+          "board": "120–140",
+          "name": "Forma de Anjo",
+          "maps": [
+            "moc_fild22"
+          ]
+        },
+        {
+          "id": "120-140-130-forma-de-lama",
+          "board": "120–140",
+          "name": "Forma de Lama",
+          "maps": [
+            "moc_fild22"
+          ]
+        },
+        {
+          "id": "120-140-130-forma-humana",
+          "board": "120–140",
+          "name": "Forma Humana",
+          "maps": [
+            "moc_fild22"
+          ]
+        },
+        {
+          "id": "120-140-130-forma-fantasma",
+          "board": "120–140",
+          "name": "Forma Fantasma",
+          "maps": [
+            "moc_fild22"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Mingmin",
+      "navi": "geffen 129/46",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "120-140-120-demonios-dos-sonhos",
+          "board": "120–140",
+          "name": "Demônios dos Sonhos",
+          "maps": [
+            "gefenia02",
+            "gefenia03"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Garoto Sonhador",
+      "navi": "ecl_fild01 100/323",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "130-130-campo-florescente",
+          "board": "130+",
+          "name": "Campo Florescente",
+          "maps": [
+            "ecl_fild01"
+          ]
+        },
+        {
+          "id": "130-140-torre-de-bifrost",
+          "board": "130+",
+          "name": "Torre de Bifrost",
+          "maps": [
+            "ecl_tdun02"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Legado do Sábio / Mistério na Sauna",
+      "navi": "ba_in01 384/38",
+      "endpoint": {
+        "id": 672,
+        "name": "Esfriga",
+        "url": "https://ragnaplace.com/pt/ro/latam/npc/672/esfriga",
+        "raster": "assets/npcs/672.png",
+        "source": "catalogo"
+      },
+      "missions": [
+        {
+          "id": "130-130-sauna-meditatio",
+          "board": "130+",
+          "name": "Sauna Meditatio",
+          "maps": [
+            "ba_bath"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Legado do Sábio / Silêncio na Biblioteca",
+      "navi": "ba_maison 71/145",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "130-130-corredor-das-memorias",
+          "board": "130+",
+          "name": "Corredor das Memórias",
+          "maps": [
+            "ba_lib"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Legado do Sábio",
+      "navi": "sp_cor 255/285",
+      "endpoint": {
+        "id": 7233,
+        "name": "Lukie",
+        "url": "https://ragnaplace.com/pt/ro/latam/npc/7233/lukie",
+        "raster": "assets/npcs/7233.png",
+        "source": "catalogo"
+      },
+      "missions": [
+        {
+          "id": "130-130-estacao-de-esgoto",
+          "board": "130+",
+          "name": "Estação de Esgoto",
+          "maps": [
+            "ba_pw02"
+          ]
+        },
+        {
+          "id": "130-130-usina-magica-i",
+          "board": "130+",
+          "name": "Usina Mágica I",
+          "maps": [
+            "ba_pw01"
+          ]
+        },
+        {
+          "id": "130-150-estufa-de-pitayas",
+          "board": "130+",
+          "name": "Estufa de Pitayas",
+          "maps": [
+            "ba_lost"
+          ]
+        },
+        {
+          "id": "130-170-armazem-tartaro-i",
+          "board": "130+",
+          "name": "Armazém Tártaro I",
+          "maps": [
+            "ba_2whs01"
+          ]
+        },
+        {
+          "id": "130-190-usina-magica-ii",
+          "board": "130+",
+          "name": "Usina Mágica II",
+          "maps": [
+            "ba_pw03"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Patrulha Prisional",
+      "navi": "prt_pri00 51/117",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "130-140-prisao-de-prontera",
+          "board": "130+",
+          "name": "Prisão de Prontera",
+          "maps": [
+            "prt_prison"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Ritual de Coroação",
+      "navi": "prt_cas_q 26/30",
+      "endpoint": {
+        "id": 6103,
+        "name": "Camareiro Belle",
+        "url": "https://ragnaplace.com/pt/ro/latam/npc/6103/camareiro",
+        "raster": "assets/npcs/5987.png",
+        "source": "catalogo"
+      },
+      "missions": [
+        {
+          "id": "130-140-prontera-destruida",
+          "board": "130+",
+          "name": "Prontera Destruída",
+          "maps": [
+            "prt_q"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Búfalos Bandidos",
+      "navi": "alberta 240/104",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "130-140-minas-de-rockridge",
+          "board": "130+",
+          "name": "Minas de Rockridge",
+          "maps": [
+            "rockmi1"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Seguidora de Hugin",
+      "navi": "glast_01 195/273",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "130-150-castelo-maldito",
+          "board": "130+",
+          "name": "Castelo Maldito",
+          "maps": [
+            "gl_cas02_"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Investigando o Passado",
+      "navi": "moc_para01 133/170",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "130-150-abrigo-subterraneo",
+          "board": "130+",
+          "name": "Abrigo Subterrâneo",
+          "maps": [
+            "un_bunker"
+          ]
+        },
+        {
+          "id": "130-150-laboratorio-optatio",
+          "board": "130+",
+          "name": "Laboratório OPTATIO",
+          "maps": [
+            "verus01"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Horácio Ponteiro",
+      "navi": "c_tower1 232/222",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "130-150-torre-distorcida-i",
+          "board": "130+",
+          "name": "Torre Distorcida I",
+          "maps": [
+            "c_tower2_"
+          ]
+        },
+        {
+          "id": "130-160-torre-distorcida-ii",
+          "board": "130+",
+          "name": "Torre Distorcida II",
+          "maps": [
+            "c_tower3_"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Ilusión",
+      "navi": "prt_cas_q 21/39",
+      "endpoint": {
+        "id": 6145,
+        "name": "Nihil M. Heine",
+        "url": "https://ragnaplace.com/pt/ro/latam/npc/6145/nihil-m-heine",
+        "raster": null,
+        "source": "catalogo"
+      },
+      "missions": [
+        {
+          "id": "130-160-deposito-rudus-i",
+          "board": "130+",
+          "name": "Depósito Rudus I",
+          "maps": [
+            "sp_rudus2"
+          ]
+        },
+        {
+          "id": "130-170-deposito-rudus-ii",
+          "board": "130+",
+          "name": "Depósito Rudus II",
+          "maps": [
+            "sp_rudus3"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "unknown",
+      "title": null,
+      "navi": null,
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "130-160-oeste-de-juperos",
+          "board": "130+",
+          "name": "Oeste de Juperos",
+          "maps": [
+            "ver_eju"
+          ]
+        },
+        {
+          "id": "130-170-noggroad",
+          "board": "130+",
+          "name": "Noggroad",
+          "maps": [
+            "mag_dun03"
+          ]
+        },
+        {
+          "id": "especial-zangao-fugaz",
+          "board": "Especiais",
+          "name": "Zangão Fugaz",
+          "maps": [
+            "prt_fild05"
+          ]
+        },
+        {
+          "id": "especial-rocker-fugaz",
+          "board": "Especiais",
+          "name": "Rocker Fugaz",
+          "maps": [
+            "prt_fild07"
+          ]
+        },
+        {
+          "id": "especial-ambernite-fugaz",
+          "board": "Especiais",
+          "name": "Ambernite Fugaz",
+          "maps": [
+            "prt_fild04"
+          ]
+        },
+        {
+          "id": "especial-muka-alfa",
+          "board": "Especiais",
+          "name": "Muka Alfa",
+          "maps": [
+            "moc_fild01"
+          ]
+        },
+        {
+          "id": "especial-pe-grande-alfa",
+          "board": "Especiais",
+          "name": "Pé-Grande Alfa",
+          "maps": [
+            "pay_fild07"
+          ]
+        },
+        {
+          "id": "especial-besouro-chifre-brutal",
+          "board": "Especiais",
+          "name": "Besouro-Chifre Brutal",
+          "maps": [
+            "pay_fild09"
+          ]
+        },
+        {
+          "id": "especial-salgueiro-anciao-agil",
+          "board": "Especiais",
+          "name": "Salgueiro Ancião Ágil",
+          "maps": [
+            "prt_fild10"
+          ]
+        },
+        {
+          "id": "especial-koko-brutal",
+          "board": "Especiais",
+          "name": "Koko Brutal",
+          "maps": [
+            "gef_fild02"
+          ]
+        },
+        {
+          "id": "especial-yoyo-agil",
+          "board": "Especiais",
+          "name": "Yoyo Ágil",
+          "maps": [
+            "prt_fild03"
+          ]
+        },
+        {
+          "id": "especial-magnolia-fugaz",
+          "board": "Especiais",
+          "name": "Magnólia Fugaz",
+          "maps": [
+            "prt_fild09"
+          ]
+        },
+        {
+          "id": "especial-guerreiro-orc-feroz",
+          "board": "Especiais",
+          "name": "Guerreiro Orc Feroz",
+          "maps": [
+            "gef_fild10"
+          ]
+        },
+        {
+          "id": "especial-goblin-agil",
+          "board": "Especiais",
+          "name": "Goblin Ágil",
+          "maps": [
+            "gef_fild11"
+          ]
+        },
+        {
+          "id": "especial-goblin-fugaz",
+          "board": "Especiais",
+          "name": "Goblin Fugaz",
+          "maps": [
+            "prt_fild11"
+          ]
+        },
+        {
+          "id": "especial-petite-agil",
+          "board": "Especiais",
+          "name": "Petite Ágil",
+          "maps": [
+            "gef_fild08"
+          ]
+        },
+        {
+          "id": "especial-petite-brutal",
+          "board": "Especiais",
+          "name": "Petite Brutal",
+          "maps": [
+            "gef_fild06"
+          ]
+        },
+        {
+          "id": "especial-carat-fugaz",
+          "board": "Especiais",
+          "name": "Carat Fugaz",
+          "maps": [
+            "gl_cas01"
+          ]
+        },
+        {
+          "id": "especial-majoruros-feroz",
+          "board": "Especiais",
+          "name": "Majoruros Feroz",
+          "maps": [
+            "gl_dun02"
+          ]
+        },
+        {
+          "id": "especial-raydric-brutal",
+          "board": "Especiais",
+          "name": "Raydric Brutal",
+          "maps": [
+            "gl_knt01"
+          ]
+        },
+        {
+          "id": "especial-raydric-agil",
+          "board": "Especiais",
+          "name": "Raydric Ágil",
+          "maps": [
+            "gl_knt02"
+          ]
+        },
+        {
+          "id": "especial-andarilho-feroz",
+          "board": "Especiais",
+          "name": "Andarilho Feroz",
+          "maps": [
+            "gl_cas02"
+          ]
+        },
+        {
+          "id": "especial-arenoso-feroz",
+          "board": "Especiais",
+          "name": "Arenoso Feroz",
+          "maps": [
+            "moc_fild16"
+          ]
+        },
+        {
+          "id": "especial-foca-agil",
+          "board": "Especiais",
+          "name": "Foca Ágil",
+          "maps": [
+            "cmd_fild02"
+          ]
+        },
+        {
+          "id": "especial-grove-fugaz",
+          "board": "Especiais",
+          "name": "Grove Fugaz",
+          "maps": [
+            "cmd_fild01"
+          ]
+        },
+        {
+          "id": "especial-crocodilo-brutal",
+          "board": "Especiais",
+          "name": "Crocodilo Brutal",
+          "maps": [
+            "cmd_fild03"
+          ]
+        },
+        {
+          "id": "especial-guerreiro-wootan-feroz",
+          "board": "Especiais",
+          "name": "Guerreiro Wootan Feroz",
+          "maps": [
+            "um_fild02"
+          ]
+        },
+        {
+          "id": "especial-driade-agil",
+          "board": "Especiais",
+          "name": "Dríade Ágil",
+          "maps": [
+            "um_fild01"
+          ]
+        },
+        {
+          "id": "especial-molusco-agil",
+          "board": "Especiais",
+          "name": "Molusco Ágil",
+          "maps": [
+            "hu_fild06"
+          ]
+        },
+        {
+          "id": "especial-planta-carnivora-brutal",
+          "board": "Especiais",
+          "name": "Planta Carnívora Brutal",
+          "maps": [
+            "yuno_fild01"
+          ]
+        },
+        {
+          "id": "especial-grand-peco-alfa",
+          "board": "Especiais",
+          "name": "Grand Peco Alfa",
+          "maps": [
+            "yuno_fild08"
+          ]
+        },
+        {
+          "id": "especial-bode-alfa",
+          "board": "Especiais",
+          "name": "Bode Alfa",
+          "maps": [
+            "yuno_fild07"
+          ]
+        },
+        {
+          "id": "especial-rochoso-agil",
+          "board": "Especiais",
+          "name": "Rochoso Ágil",
+          "maps": [
+            "yuno_fild02"
+          ]
+        },
+        {
+          "id": "especial-talo-de-verme-agil",
+          "board": "Especiais",
+          "name": "Talo de Verme Ágil",
+          "maps": [
+            "lhz_fild02"
+          ]
+        },
+        {
+          "id": "especial-holden-brutal",
+          "board": "Especiais",
+          "name": "Holden Brutal",
+          "maps": [
+            "ein_fild06"
+          ]
+        },
+        {
+          "id": "especial-rafflesia-agil",
+          "board": "Especiais",
+          "name": "Rafflesia Ágil",
+          "maps": [
+            "lhz_fild01"
+          ]
+        },
+        {
+          "id": "especial-nuvem-venenosa-alfa",
+          "board": "Especiais",
+          "name": "Nuvem Venenosa Alfa",
+          "maps": [
+            "ein_fild04"
+          ]
+        },
+        {
+          "id": "especial-nuvem-toxica-feroz",
+          "board": "Especiais",
+          "name": "Nuvem Tóxica Feroz",
+          "maps": [
+            "ein_fild05"
+          ]
+        },
+        {
+          "id": "especial-novus-fugaz",
+          "board": "Especiais",
+          "name": "Novus Fugaz",
+          "maps": [
+            "hu_fild05"
+          ]
+        },
+        {
+          "id": "especial-pesadelo-sombrio-feroz",
+          "board": "Especiais",
+          "name": "Pesadelo Sombrio Feroz",
+          "maps": [
+            "mag_dun02"
+          ]
+        },
+        {
+          "id": "especial-venatu-feroz",
+          "board": "Especiais",
+          "name": "Venatu Feroz",
+          "maps": [
+            "juperos_01"
+          ]
+        },
+        {
+          "id": "especial-conforto-fugaz",
+          "board": "Especiais",
+          "name": "Conforto Fugaz",
+          "maps": []
+        },
+        {
+          "id": "especial-observacao-alfa",
+          "board": "Especiais",
+          "name": "Observação Alfa",
+          "maps": []
+        },
+        {
+          "id": "especial-roween-brutal",
+          "board": "Especiais",
+          "name": "Roween Brutal",
+          "maps": [
+            "ra_fild12"
+          ]
+        },
+        {
+          "id": "especial-stapo-alfa",
+          "board": "Especiais",
+          "name": "Stapo Alfa",
+          "maps": [
+            "ve_fild07"
+          ]
+        },
+        {
+          "id": "especial-vento-da-colina-agil",
+          "board": "Especiais",
+          "name": "Vento da Colina Ágil",
+          "maps": [
+            "ra_fild03"
+          ]
+        },
+        {
+          "id": "especial-kobold-brutal",
+          "board": "Especiais",
+          "name": "Kobold Brutal",
+          "maps": [
+            "ra_fild05"
+          ]
+        },
+        {
+          "id": "especial-kobold-arqueiro-agil",
+          "board": "Especiais",
+          "name": "Kobold Arqueiro Ágil",
+          "maps": [
+            "ra_fild06"
+          ]
+        },
+        {
+          "id": "especial-yeti-brutal",
+          "board": "Especiais",
+          "name": "Yeti Brutal",
+          "maps": [
+            "ice_dun02"
+          ]
+        },
+        {
+          "id": "especial-tita-de-gelo-agil",
+          "board": "Especiais",
+          "name": "Titã de Gelo Ágil",
+          "maps": [
+            "ice_dun03"
+          ]
+        },
+        {
+          "id": "especial-fumacento-feroz",
+          "board": "Especiais",
+          "name": "Fumacento Feroz",
+          "maps": [
+            "ayo_fild01"
+          ]
+        },
+        {
+          "id": "especial-pirralho-alfa",
+          "board": "Especiais",
+          "name": "Pirralho Alfa",
+          "maps": [
+            "gon_fild01"
+          ]
+        },
+        {
+          "id": "especial-espirito-do-vento-feroz",
+          "board": "Especiais",
+          "name": "Espírito do Vento Feroz",
+          "maps": [
+            "bra_fild01"
+          ]
+        },
+        {
+          "id": "especial-karakasa-agil",
+          "board": "Especiais",
+          "name": "Karakasa Ágil",
+          "maps": [
+            "ama_fild01"
+          ]
+        },
+        {
+          "id": "especial-mi-gao-fugaz",
+          "board": "Especiais",
+          "name": "Mi Gao Fugaz",
+          "maps": [
+            "lou_fild01"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Fantasmagórica",
+      "navi": "moc_para01 133/170",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "130-160-cidade-de-verus",
+          "board": "130+",
+          "name": "Cidade de Verus",
+          "maps": [
+            "verus03",
+            "verus02"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Caminho da Oração",
+      "navi": "ba_in01 26/266",
+      "endpoint": {
+        "id": 693,
+        "name": "Autômata Elly",
+        "url": "https://ragnaplace.com/pt/ro/latam/npc/693/automata-elly",
+        "raster": "assets/npcs/693.png",
+        "source": "catalogo"
+      },
+      "missions": [
+        {
+          "id": "130-170-labirinto-de-oz",
+          "board": "130+",
+          "name": "Labirinto de Oz",
+          "maps": [
+            "oz_dun01"
+          ]
+        },
+        {
+          "id": "130-180-lobo-cinzento-i",
+          "board": "130+",
+          "name": "Lobo Cinzento I",
+          "maps": [
+            "gw_fild01"
+          ]
+        },
+        {
+          "id": "130-180-lobo-cinzento-ii",
+          "board": "130+",
+          "name": "Lobo Cinzento II",
+          "maps": [
+            "gw_fild02"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Segredo no Armazém",
+      "navi": "ba_2whs01 150/51",
+      "endpoint": {
+        "id": 573,
+        "name": "Sibila",
+        "url": "https://ragnaplace.com/pt/ro/latam/npc/573/sibila",
+        "raster": "assets/npcs/573.png",
+        "source": "catalogo"
+      },
+      "missions": [
+        {
+          "id": "130-180-armazem-tartaro-ii",
+          "board": "130+",
+          "name": "Armazém Tártaro II",
+          "maps": [
+            "ba_2whs02"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Nilem",
+      "navi": "glast_01 191/273",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "130-180-porao-de-glastheim",
+          "board": "130+",
+          "name": "Porão de Glastheim",
+          "maps": [
+            "gl_cas01_"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Taíssa · Ilha Esquecida",
+      "navi": "ve_fild07 109/145",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "especial-massacre-agil",
+          "board": "Especiais",
+          "name": "Massacre Ágil",
+          "maps": [
+            "abbey02"
+          ]
+        },
+        {
+          "id": "especial-banshee-agil",
+          "board": "Especiais",
+          "name": "Banshee Ágil",
+          "maps": [
+            "abbey01"
+          ]
+        },
+        {
+          "id": "especial-necromante-alfa",
+          "board": "Especiais",
+          "name": "Necromante Alfa",
+          "maps": [
+            "abbey03"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Guia da Torre de Thanatos Gatei",
+      "navi": "hu_fild01 140/163",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "especial-mimico-antigo-alfa",
+          "board": "Especiais",
+          "name": "Mímico Antigo Alfa",
+          "maps": [
+            "tha_t02"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Contrato da Torre de Thanatos",
+      "navi": "tha_t01 149/78",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "especial-palavra-morta-brutal",
+          "board": "Especiais",
+          "name": "Palavra Morta Brutal",
+          "maps": [
+            "tha_t04"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Centro de Juperos",
+      "navi": "juperos_01 100/91",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "especial-dimik-agil",
+          "board": "Especiais",
+          "name": "Dimik Ágil",
+          "maps": [
+            "jupe_core"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "item",
+      "title": "Entrada tradicional do Lago do Abismo",
+      "navi": "hu_fild05 168/302",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "especial-ferus-feroz",
+          "board": "Especiais",
+          "name": "Ferus Feroz",
+          "maps": [
+            "abyss_01"
+          ]
+        },
+        {
+          "id": "especial-acidus-brutal",
+          "board": "Especiais",
+          "name": "Acidus Brutal",
+          "maps": [
+            "abyss_03"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Laura · Biolaboratório",
+      "navi": "lighthalzen 310/306",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "especial-laurell-weinder-alfa",
+          "board": "Especiais",
+          "name": "Laurell Weinder Alfa — Cobaia Mago",
+          "maps": [
+            "lhz_dun02"
+          ]
+        },
+        {
+          "id": "especial-cecil-damon-brutal",
+          "board": "Especiais",
+          "name": "Cecil Damon Brutal",
+          "maps": [
+            "lhz_dun03"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "npc",
+      "title": "Eduardo · Santuário de Rachel",
+      "navi": "ra_temple 168/169",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "especial-isilla-alfa",
+          "board": "Especiais",
+          "name": "Isilla Alfa",
+          "maps": [
+            "ra_san02"
+          ]
+        },
+        {
+          "id": "especial-echio-alfa",
+          "board": "Especiais",
+          "name": "Echio Alfa",
+          "maps": [
+            "ra_san04"
+          ]
+        },
+        {
+          "id": "especial-agav-agil",
+          "board": "Especiais",
+          "name": "Agav Ágil",
+          "maps": [
+            "ra_san05"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Para o Novo Mundo · Ash Vacuum",
+      "navi": "moc_para01 44/19",
+      "endpoint": {
+        "id": 4501,
+        "name": "Agente Pata de Gato",
+        "url": "https://ragnaplace.com/pt/ro/latam/npc/4501",
+        "raster": null,
+        "source": "catalogo"
+      },
+      "missions": [
+        {
+          "id": "especial-vespa-vagalume-fugaz",
+          "board": "Especiais",
+          "name": "Vespa Vagalume Fugaz",
+          "maps": [
+            "spl_fild03"
+          ]
+        },
+        {
+          "id": "especial-pinguicula-brutal",
+          "board": "Especiais",
+          "name": "Pinguicula Brutal",
+          "maps": [
+            "spl_fild01"
+          ]
+        },
+        {
+          "id": "especial-plagiador-alfa",
+          "board": "Especiais",
+          "name": "Plagiador Alfa",
+          "maps": [
+            "bif_fild01"
+          ]
+        },
+        {
+          "id": "especial-pequeno-fatum-feroz",
+          "board": "Especiais",
+          "name": "Pequeno Fatum Feroz",
+          "maps": [
+            "bif_fild02"
+          ]
+        }
+      ]
+    },
+    {
+      "type": "quest",
+      "title": "Visita do Manuk · região de El Dicastes",
+      "navi": "mid_camp 222/246",
+      "endpoint": null,
+      "missions": [
+        {
+          "id": "especial-centopeia-agil",
+          "board": "Especiais",
+          "name": "Centopéia Ágil",
+          "maps": [
+            "dic_fild01"
+          ]
+        },
+        {
+          "id": "especial-dolomedes-alfa",
+          "board": "Especiais",
+          "name": "Dolomedes Alfa",
+          "maps": [
+            "dic_fild02"
+          ]
+        }
+      ]
+    }
+  ],
+  "earlyChains": [
+    {
+      "title": "Segredo das Chaves / acesso à ilha",
+      "source": "https://ragnaplace.com/en/wiki/browiki/Segredo_das_Chaves",
+      "confirmedStart": {
+        "id": 152,
+        "name": "Vovô Tartaruga",
+        "url": "https://ragnaplace.com/pt/ro/latam/map/alberta_in/interior-de-alberta",
+        "evidence": "Segredo das Chaves; coordenada conferida no mapa LATAM"
+      },
+      "additionalPoints": [
+        {
+          "name": "Carta",
+          "navi": "alberta_in 18/102",
+          "id": null
+        },
+        {
+          "name": "Pesquisador",
+          "navi": "alberta 246/114",
+          "id": null
+        },
+        {
+          "name": "Diário de Bordo",
+          "navi": "alberta 248/93",
+          "id": null
+        },
+        {
+          "name": "Barqueiro da Ilha das Tartarugas",
+          "id": null
+        }
+      ],
+      "note": "Inventário inicial; confirmar a identidade de cada objeto e o transporte."
+    },
+    {
+      "title": "Tigre Sa-mhing",
+      "source": "https://ragnaplace.com/tr/ro/wiki/browiki/Tigre_Sa-mhing",
+      "additionalPoints": [
+        {
+          "name": "Xamã",
+          "navi": "ayo_in01 181/193",
+          "id": null
+        },
+        {
+          "name": "Puraim",
+          "navi": "ayo_fild01 129/197",
+          "id": null
+        },
+        {
+          "name": "Aik",
+          "navi": "ayo_fild02 25/154",
+          "id": null
+        },
+        {
+          "name": "Inscrição na parede",
+          "navi": "ayo_dun01 198/164",
+          "id": null
+        },
+        {
+          "name": "Inscrição na parede",
+          "navi": "ayo_dun01 87/16",
+          "id": null
+        },
+        {
+          "name": "Inscrição na parede",
+          "navi": "ayo_dun01 268/214",
+          "id": null
+        },
+        {
+          "name": "Inscrição na parede",
+          "navi": "ayo_dun01 147/274",
+          "id": null
+        },
+        {
+          "name": "Inscrição na parede",
+          "navi": "ayo_dun01 99/118",
+          "id": null
+        },
+        {
+          "name": "Inscrição na parede",
+          "navi": "ayo_dun01 16/188",
+          "id": null
+        },
+        {
+          "name": "Porta",
+          "navi": "ayo_dun01 26/273",
+          "id": null
+        }
+      ],
+      "items": [
+        {
+          "id": 7190,
+          "name": "Casco de Inseto",
+          "raster": null
+        },
+        {
+          "id": 523,
+          "name": "Água Benta",
+          "raster": null
+        },
+        {
+          "id": 1059,
+          "name": "Tecido",
+          "raster": null
+        },
+        {
+          "id": 1022,
+          "name": "Nove Caudas",
+          "raster": null
+        },
+        {
+          "id": 610,
+          "name": "Folha de Yggdrasil",
+          "raster": null
+        },
+        {
+          "id": 7285,
+          "name": "Linha Sagrada",
+          "raster": null
+        },
+        {
+          "id": 7287,
+          "name": "Linha Abençoada",
+          "raster": null
+        }
+      ],
+      "note": "Rota tradicional conforme guia comunitário; confirmar IDs dos objetos e acesso no LATAM."
+    },
+    {
+      "title": "Encontrando a Ilha-Baleia",
+      "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Encontrando_a_Ilha-Baleia",
+      "additionalPoints": [
+        {
+          "name": "Sr. Ibanoff",
+          "navi": "moscovia 136/50",
+          "id": null
+        },
+        {
+          "name": "Leme",
+          "id": null
+        },
+        {
+          "name": "Senhor Estranho",
+          "id": null
+        }
+      ],
+      "items": [
+        {
+          "id": 7312,
+          "name": "Jubileu",
+          "raster": null
+        },
+        {
+          "id": 7317,
+          "name": "Parafuso Enferrujado",
+          "raster": null
+        },
+        {
+          "id": 7167,
+          "name": "Misterioso Metal em Pano",
+          "raster": null
+        },
+        {
+          "id": 7325,
+          "name": "Tubo Flexível",
+          "raster": null
+        },
+        {
+          "id": 7201,
+          "name": "Tora",
+          "raster": null
+        },
+        {
+          "id": 7197,
+          "name": "Palha",
+          "raster": null
+        },
+        {
+          "id": 7106,
+          "name": "Chifre de Bode",
+          "raster": null
+        },
+        {
+          "id": 7065,
+          "name": "Pele de Lontra",
+          "raster": null
+        },
+        {
+          "id": 2707,
+          "name": "Gusli",
+          "raster": null
+        }
+      ],
+      "note": "Inventário inicial dos itens e interações; completar NPCs e combates do acesso."
+    },
+    {
+      "title": "Canção da Raposa",
+      "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Can%C3%A7%C3%A3o_da_Raposa",
+      "additionalPoints": [
+        {
+          "id": 463,
+          "name": "Soldado do Portão",
+          "navi": "amatsu 171/174",
+          "raster": null,
+          "source": "https://ragnaplace.com/pt/ro/latam/map/amatsu/amatsu"
+        },
+        {
+          "id": null,
+          "name": "Vovó",
+          "navi": "ama_in01 22/111"
+        },
+        {
+          "id": null,
+          "name": "Senhor do Palácio",
+          "navi": "ama_in02 200/176"
+        },
+        {
+          "id": 464,
+          "name": "Kouji",
+          "navi": "amatsu 189/166",
+          "raster": null,
+          "source": "https://ragnaplace.com/pt/ro/latam/map/amatsu/amatsu"
+        }
+      ],
+      "items": [
+        {
+          "id": 7160,
+          "name": "Passe Imperial",
+          "raster": null
+        }
+      ],
+      "note": "Kouji: wiki registra y=165; mapa LATAM atual y=166. Inventário parcial da cadeia."
+    }
+  ],
+  "episodeRoutes": {
+    "notes": "Priorizar etapas que realmente liberam destino da placa; confirmar pré-requisitos e alternativas de passe.",
+    "novoMundo": [
+      "novo-mundo",
+      "outra-dimensao"
+    ],
+    "prontera": [
+      "novo-mundo",
+      "16-1"
+    ],
+    "rudus": [
+      "novo-mundo",
+      "16-1",
+      "16-2",
+      "17-1"
+    ],
+    "varmunt": [
+      "novo-mundo",
+      "16-1",
+      "16-2",
+      "17-1",
+      "17-2"
+    ],
+    "rachelEpisode18": [
+      "novo-mundo",
+      "16-1",
+      "16-2",
+      "17-1",
+      "17-2",
+      "18 (a catalogar)"
+    ]
+  }
+}
