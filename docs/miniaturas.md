@@ -352,3 +352,27 @@ Os pontos de NPC/objeto sob `npcReferences` aumentaram de 86 para 130, todos com
 ### Lote reaproveitado — 1.26.9
 
 16 PNGs adicionais de monstros e 68 referências NPC/objeto com imagem (67 do lote pessoal 01 e a reutilização do sprite do NPC 4508 para o NPC 5647, explicitamente identificados no mesmo grupo visual LATAM). Consulte [registro por ID, origem, caminho e SHA-256](visual-lote-01-reuso-1.26.9.json). Os bytes do lote foram preservados e os PNGs verificados. Não foi feita nova coleta de imagens nem alegada licença de redistribuição.
+
+## Placa 40–69 completa em monstros e itens — v1.27.17
+
+15 PNGs novos dos alvos pendentes da segunda placa, obtidos do gateway de render do RagnaPlace pelo ID do alvo (o ID do monstro é o próprio identificador do sprite; nenhuma confusão de variante é possível). O nome em inglês do Divine Pride confere a tradução LATAM de cada ID. Onze renders chegaram como APNG e foram convertidos em quadro estático action-0, removendo apenas os chunks de animação. Crédito Gravity / RagnaPlace; licença de redistribuição não verificada, uso pessoal do proprietário. Recibo com SHA-256: `docs/visual-gateway-npcs-1.27.17.json` (NPCs) e a seção de monstros abaixo.
+
+| Alvo | Arquivo | Identidade e origem |
+|---|---|---|
+| Arenoso | arenoso.png | [Render RagnaPlace](https://render.ragnaplace.com/c/gateway-laro_job-1165_action-0_enableShadow-false.png) · [Divine Pride Sandman](https://www.divine-pride.net/database/monster/1165) |
+| Crocodilo | crocodilo.png | [Render RagnaPlace](https://render.ragnaplace.com/c/gateway-laro_job-1271_action-0_enableShadow-false.png) · [Divine Pride Alligator](https://www.divine-pride.net/database/monster/1271) |
+| Estrela do Mar | estrela-do-mar.png | [Render RagnaPlace](https://render.ragnaplace.com/c/gateway-laro_job-1266_action-0_enableShadow-false.png) · [Divine Pride Aster](https://www.divine-pride.net/database/monster/1266) |
+| Golem Estalactítico | golem-estalactitico.png | [Render RagnaPlace](https://render.ragnaplace.com/c/gateway-laro_job-1278_action-0_enableShadow-false.png) · [Divine Pride Stalactic Golem](https://www.divine-pride.net/database/monster/1278) |
+| Grove | grove.png | [Render RagnaPlace](https://render.ragnaplace.com/c/gateway-laro_job-1687_action-0_enableShadow-false.png) · [Divine Pride Grove](https://www.divine-pride.net/database/monster/1687) |
+| Isis | isis.png | [Render RagnaPlace](https://render.ragnaplace.com/c/gateway-laro_job-1029_action-0_enableShadow-false.png) · [Divine Pride Isis](https://www.divine-pride.net/database/monster/1029) |
+| Lontra | lontra.png | [Render RagnaPlace](https://render.ragnaplace.com/c/gateway-laro_job-1323_action-0_enableShadow-false.png) · [Divine Pride Sea Otter](https://www.divine-pride.net/database/monster/1323) |
+| Magnólia | magnolia.png | [Render RagnaPlace](https://render.ragnaplace.com/c/gateway-laro_job-1138_action-0_enableShadow-false.png) · [Divine Pride Magnolia](https://www.divine-pride.net/database/monster/1138) |
+| Marinheiro Ágil | marinheiro-agil.png | [Render RagnaPlace](https://render.ragnaplace.com/c/gateway-laro_job-2676_action-0_enableShadow-false.png) · [Divine Pride Swift Sailor Skeleton](https://www.divine-pride.net/database/monster/2676) |
+| Megalith | megalith.png | [Render RagnaPlace](https://render.ragnaplace.com/c/gateway-laro_job-1274_action-0_enableShadow-false.png) · [Divine Pride Megalith](https://www.divine-pride.net/database/monster/1274) |
+| Molusco | molusco.png | [Render RagnaPlace](https://render.ragnaplace.com/c/gateway-laro_job-1074_action-0_enableShadow-false.png) · [Divine Pride Shellfish](https://www.divine-pride.net/database/monster/1074) |
+| Réquiem | requiem.png | [Render RagnaPlace](https://render.ragnaplace.com/c/gateway-laro_job-1164_action-0_enableShadow-false.png) · [Divine Pride Requiem](https://www.divine-pride.net/database/monster/1164) |
+| Sohee | sohee.png | [Render RagnaPlace](https://render.ragnaplace.com/c/gateway-laro_job-1170_action-0_enableShadow-false.png) · [Divine Pride Sohee](https://www.divine-pride.net/database/monster/1170) |
+| Verit | verit.png | [Render RagnaPlace](https://render.ragnaplace.com/c/gateway-laro_job-1032_action-0_enableShadow-false.png) · [Divine Pride Verit](https://www.divine-pride.net/database/monster/1032) |
+| Zerom | zerom.png | [Render RagnaPlace](https://render.ragnaplace.com/c/gateway-laro_job-1178_action-0_enableShadow-false.png) · [Divine Pride Zerom](https://www.divine-pride.net/database/monster/1178) |
+
+Os 13 itens pendentes da mesma placa receberam imagem de coleção 75×100 do Divine Pride pelo ID exato (nomes conferidos: Amulet = Amuleto, Old Papyrus = Antigo Papiro, Clam Flesh = Carne de Ostra, Single Cell = Célula Única, Old Coin = Dobrão, Memento = Espólio, Nipper = Garra de Crustáceo, Girl's Handkerchief = Lenço de Menina, Hahwa Ale = Licor de Lotus — bebida coreana do vilarejo abandonado —, Skel = Osso, Worm Peeling = Pele de Verme, Squid Ink = Tinta de Polvo, Grit = Torrão de Areia), creditados Gravity / Divine Pride, licença não verificada, uso pessoal.

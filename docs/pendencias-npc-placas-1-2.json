@@ -1,31 +1,7 @@
 {
   "schema": 1,
-  "catalogVersion": "1.27.8",
+  "catalogVersion": "1.27.17",
   "pending": [
-    {
-      "id": 5648,
-      "name": "Moça Assustada",
-      "coord": "payon 217/94",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5648/moca-assustada",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 77
-    },
-    {
-      "id": 5649,
-      "name": "Vovozinha",
-      "coord": "payon 237/64",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5649/vovozinha",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 863
-    },
-    {
-      "id": 5650,
-      "name": "Vovozinho",
-      "coord": "payon 239/64",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5650/vovozinho",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 866
-    },
     {
       "id": 6238,
       "name": "Paulinho",
@@ -34,32 +10,6 @@
       "status": "sprite_identificado_sem_doador_local",
       "spriteId": 745,
       "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/3018/novo-aventureiro"
-    },
-    {
-      "id": 6239,
-      "name": "Aninha",
-      "coord": "prt_fild05 351/220",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/6239/aninha",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 703,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1525/las"
-    },
-    {
-      "id": 5431,
-      "name": "Guarda",
-      "coord": "pay_arche 41/133",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5431/guarda",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 708,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5584/guarda"
-    },
-    {
-      "id": 3018,
-      "name": "Instrutora Pontis",
-      "coord": "izlude 132/207",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/3018/instrutora-pontis",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 745
     },
     {
       "id": 2973,
@@ -76,49 +26,6 @@
       "source": "https://ragnaplace.com/pt/ro/latam/npc/2974/ambulante",
       "status": "ficha_individual_confirmada_sem_doador_local",
       "identitySource": "https://ragnaplace.com/pt/ro/latam/map/izlu2dun/ilha-byalan"
-    },
-    {
-      "id": 5646,
-      "name": "Pesquisador",
-      "coord": "payon 198/111",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5646",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 754
-    },
-    {
-      "id": 1978,
-      "name": "Estudante de Magia",
-      "coord": "geffen 126/113",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/1978",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 755
-    },
-    {
-      "id": 1080,
-      "name": "Soldado",
-      "coord": "comodo 326/215",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/1080",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 707,
-      "spriteEvidence": "https://ragnaplace.com/en/ro/latam/npc/1081/vigilante"
-    },
-    {
-      "id": 1081,
-      "name": "Soldado",
-      "coord": "comodo 170/347",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/1081",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 707,
-      "spriteEvidence": "https://ragnaplace.com/en/ro/latam/npc/1081/vigilante"
-    },
-    {
-      "id": 929,
-      "name": "Explorador",
-      "coord": "cmd_fild01 40/320",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/929",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 742,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1785/bruxa"
     },
     {
       "id": 1077,
@@ -224,306 +131,6 @@
       "identitySource": "https://ragnaplace.com/pt/ro/latam/map/hugel/hugel",
       "status": "historia_regional_confirmada_sprite_sem_doador_local",
       "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2575/pescador-raimundo"
-    },
-    {
-      "id": 5867,
-      "name": "Escrivã da Cavalaria",
-      "coord": "prontera 62/339",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5867/escriva-da-cavalaria",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5867/escriva-da-cavalaria",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 893,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/893/jt4fhuwoman"
-    },
-    {
-      "id": 1881,
-      "name": "Líder da Tropa",
-      "coord": "gef_fild10 78/340",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/1881/lider-da-tropa",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_fild10/arredores-de-geffen-10",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 468,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/468/jt4mknightblack"
-    },
-    {
-      "id": 1882,
-      "name": "Integrante da Tropa",
-      "coord": "gef_fild10 215/194",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/1882/integrante-da-tropa",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_fild10/arredores-de-geffen-10",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 751,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/751/jt4mcru"
-    },
-    {
-      "id": 5332,
-      "name": "Integrante da Tropa",
-      "coord": "orcsdun01 161/135",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5332/integrante-da-tropa",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/orcsdun01/caverna-dos-orcs-1",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 674,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/674/jt4geffen06"
-    },
-    {
-      "id": 1884,
-      "name": "Vice-Líder da Tropa",
-      "coord": "gef_fild11 128/351",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/1884/vice-lider-da-tropa",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_fild11/arredores-de-geffen-11",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 733,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/733/jt4mjobknight1"
-    },
-    {
-      "id": 1885,
-      "name": "Integrante da Tropa",
-      "coord": "gef_fild11 177/227",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/1885/integrante-da-tropa",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_fild11/arredores-de-geffen-11",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 676,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/676/jt4geffen08"
-    },
-    {
-      "id": 5138,
-      "name": "Velho Professor",
-      "coord": "morocc 151/86",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5138/velho-professor",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5138/velho-professor",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 897,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/897/jt4mhugranfa"
-    },
-    {
-      "id": 4477,
-      "name": "Jovem Andarilho",
-      "coord": "moc_fild17 358/277",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/4477/jovem-andarilho",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/moc_fild17",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 896,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/896/jt4mhuboy"
-    },
-    {
-      "id": 4803,
-      "name": "Velho Professor",
-      "coord": "moc_ruins 104/122",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/4803/velho-professor",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/moc_ruins",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 897,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/897/jt4mhugranfa"
-    },
-    {
-      "id": 4805,
-      "name": "Membro Ernesto",
-      "coord": "moc_ruins 101/124",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/4805/membro-ernesto",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/moc_ruins",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 881,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/881/jt4msitdown"
-    },
-    {
-      "id": 4733,
-      "name": "Líder Maximus",
-      "coord": "moc_pryd01 20/192",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/4733/lider-maximus",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/moc_pryd01/piramide-1",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 964,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/964/jt4mrusbald"
-    },
-    {
-      "id": 5643,
-      "name": "Aldeão",
-      "coord": "payon 192/109",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5643/aldeao",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/payon/payon",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 842,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/842/jt4mthaiold"
-    },
-    {
-      "id": 5458,
-      "name": "Leno",
-      "coord": "pay_dun00 155/174",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5458/leno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun00",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10244,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10244/jt4mswdreno"
-    },
-    {
-      "id": 5472,
-      "name": "Monge Andarilho",
-      "coord": "pay_dun02 134/123",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5472/monge-andarilho",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun02",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 834,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/834/jt4mbuddhist"
-    },
-    {
-      "id": 5484,
-      "name": "Espírito Maligno",
-      "coord": "pay_dun03 38/129",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5484/espirito-maligno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10042,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred"
-    },
-    {
-      "id": 5486,
-      "name": "Espírito Maligno",
-      "coord": "pay_dun03 43/79",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5486/espirito-maligno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10042,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred"
-    },
-    {
-      "id": 5483,
-      "name": "Espírito Maligno",
-      "coord": "pay_dun03 52/132",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5483/espirito-maligno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10042,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred"
-    },
-    {
-      "id": 5485,
-      "name": "Espírito Maligno",
-      "coord": "pay_dun03 55/106",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5485/espirito-maligno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10042,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred"
-    },
-    {
-      "id": 5482,
-      "name": "Espírito Maligno",
-      "coord": "pay_dun03 63/126",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5482/espirito-maligno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10042,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred"
-    },
-    {
-      "id": 5491,
-      "name": "Espírito Maligno",
-      "coord": "pay_dun03 68/42",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5491/espirito-maligno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10042,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred"
-    },
-    {
-      "id": 5487,
-      "name": "Espírito Maligno",
-      "coord": "pay_dun03 70/82",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5487/espirito-maligno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10042,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred"
-    },
-    {
-      "id": 5489,
-      "name": "Espírito Maligno",
-      "coord": "pay_dun03 84/63",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5489/espirito-maligno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10042,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred"
-    },
-    {
-      "id": 5488,
-      "name": "Espírito Maligno",
-      "coord": "pay_dun03 84/82",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5488/espirito-maligno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10042,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred"
-    },
-    {
-      "id": 5490,
-      "name": "Espírito Maligno",
-      "coord": "pay_dun03 93/66",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5490/espirito-maligno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10042,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred"
-    },
-    {
-      "id": 5492,
-      "name": "Espírito Maligno",
-      "coord": "pay_dun03 113/85",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5492/espirito-maligno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10042,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred"
-    },
-    {
-      "id": 5493,
-      "name": "Espírito Maligno",
-      "coord": "pay_dun03 117/50",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5493/espirito-maligno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10042,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred"
-    },
-    {
-      "id": 5480,
-      "name": "Espírito Maligno",
-      "coord": "pay_dun03 164/120",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5480/espirito-maligno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10042,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred"
-    },
-    {
-      "id": 5478,
-      "name": "Espírito Maligno",
-      "coord": "pay_dun03 210/133",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5478/espirito-maligno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10042,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred"
-    },
-    {
-      "id": 5479,
-      "name": "Espírito Maligno",
-      "coord": "pay_dun03 211/84",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5479/espirito-maligno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10042,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred"
-    },
-    {
-      "id": 5481,
-      "name": "Espírito Maligno",
-      "coord": "pay_dun03 248/232",
-      "source": "https://ragnaplace.com/pt/ro/latam/npc/5481/espirito-maligno",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
-      "status": "sprite_identificado_sem_doador_local",
-      "spriteId": 10042,
-      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred"
     }
   ],
   "regionalLabelsWithoutId": [],
@@ -557,6 +164,458 @@
       "spriteId": 857,
       "donor": 4507,
       "receipt": "visual-reuso-sprites-1.27.8.json"
+    },
+    {
+      "id": 5648,
+      "name": "Moça Assustada",
+      "coord": "payon 217/94",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5648/moca-assustada",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 77,
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 5649,
+      "name": "Vovozinha",
+      "coord": "payon 237/64",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5649/vovozinha",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 863,
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 5650,
+      "name": "Vovozinho",
+      "coord": "payon 239/64",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5650/vovozinho",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 866,
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 6239,
+      "name": "Aninha",
+      "coord": "prt_fild05 351/220",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/6239/aninha",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 703,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1525/las",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 5431,
+      "name": "Guarda",
+      "coord": "pay_arche 41/133",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5431/guarda",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 708,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5584/guarda",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 3018,
+      "name": "Instrutora Pontis",
+      "coord": "izlude 132/207",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/3018/instrutora-pontis",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 745,
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 5646,
+      "name": "Pesquisador",
+      "coord": "payon 198/111",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5646",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 754,
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 1978,
+      "name": "Estudante de Magia",
+      "coord": "geffen 126/113",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1978",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 755,
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 1080,
+      "name": "Soldado",
+      "coord": "comodo 326/215",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1080",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 707,
+      "spriteEvidence": "https://ragnaplace.com/en/ro/latam/npc/1081/vigilante",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 1081,
+      "name": "Soldado",
+      "coord": "comodo 170/347",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1081",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 707,
+      "spriteEvidence": "https://ragnaplace.com/en/ro/latam/npc/1081/vigilante",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
+    },
+    {
+      "id": 929,
+      "name": "Explorador",
+      "coord": "cmd_fild01 40/320",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/929",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 742,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1785/bruxa",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 5867,
+      "name": "Escrivã da Cavalaria",
+      "coord": "prontera 62/339",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5867/escriva-da-cavalaria",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5867/escriva-da-cavalaria",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 893,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/893/jt4fhuwoman",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 1881,
+      "name": "Líder da Tropa",
+      "coord": "gef_fild10 78/340",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1881/lider-da-tropa",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_fild10/arredores-de-geffen-10",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 468,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/468/jt4mknightblack",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 1882,
+      "name": "Integrante da Tropa",
+      "coord": "gef_fild10 215/194",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1882/integrante-da-tropa",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_fild10/arredores-de-geffen-10",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 751,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/751/jt4mcru",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 5332,
+      "name": "Integrante da Tropa",
+      "coord": "orcsdun01 161/135",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5332/integrante-da-tropa",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/orcsdun01/caverna-dos-orcs-1",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 674,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/674/jt4geffen06",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 1884,
+      "name": "Vice-Líder da Tropa",
+      "coord": "gef_fild11 128/351",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1884/vice-lider-da-tropa",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_fild11/arredores-de-geffen-11",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 733,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/733/jt4mjobknight1",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 1885,
+      "name": "Integrante da Tropa",
+      "coord": "gef_fild11 177/227",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1885/integrante-da-tropa",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_fild11/arredores-de-geffen-11",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 676,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/676/jt4geffen08",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 5138,
+      "name": "Velho Professor",
+      "coord": "morocc 151/86",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5138/velho-professor",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5138/velho-professor",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 897,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/897/jt4mhugranfa",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 4477,
+      "name": "Jovem Andarilho",
+      "coord": "moc_fild17 358/277",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/4477/jovem-andarilho",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/moc_fild17",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 896,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/896/jt4mhuboy",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 4803,
+      "name": "Velho Professor",
+      "coord": "moc_ruins 104/122",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/4803/velho-professor",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/moc_ruins",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 897,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/897/jt4mhugranfa",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
+    },
+    {
+      "id": 4805,
+      "name": "Membro Ernesto",
+      "coord": "moc_ruins 101/124",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/4805/membro-ernesto",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/moc_ruins",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 881,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/881/jt4msitdown",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 4733,
+      "name": "Líder Maximus",
+      "coord": "moc_pryd01 20/192",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/4733/lider-maximus",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/moc_pryd01/piramide-1",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 964,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/964/jt4mrusbald",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 5643,
+      "name": "Aldeão",
+      "coord": "payon 192/109",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5643/aldeao",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/payon/payon",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 842,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/842/jt4mthaiold",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 5458,
+      "name": "Leno",
+      "coord": "pay_dun00 155/174",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5458/leno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun00",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10244,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10244/jt4mswdreno",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 5472,
+      "name": "Monge Andarilho",
+      "coord": "pay_dun02 134/123",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5472/monge-andarilho",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun02",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 834,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/834/jt4mbuddhist",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 5484,
+      "name": "Espírito Maligno",
+      "coord": "pay_dun03 38/129",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5484/espirito-maligno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10042,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
+    },
+    {
+      "id": 5486,
+      "name": "Espírito Maligno",
+      "coord": "pay_dun03 43/79",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5486/espirito-maligno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10042,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
+    },
+    {
+      "id": 5483,
+      "name": "Espírito Maligno",
+      "coord": "pay_dun03 52/132",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5483/espirito-maligno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10042,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
+    },
+    {
+      "id": 5485,
+      "name": "Espírito Maligno",
+      "coord": "pay_dun03 55/106",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5485/espirito-maligno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10042,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
+    },
+    {
+      "id": 5482,
+      "name": "Espírito Maligno",
+      "coord": "pay_dun03 63/126",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5482/espirito-maligno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10042,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
+    },
+    {
+      "id": 5491,
+      "name": "Espírito Maligno",
+      "coord": "pay_dun03 68/42",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5491/espirito-maligno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10042,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
+    },
+    {
+      "id": 5487,
+      "name": "Espírito Maligno",
+      "coord": "pay_dun03 70/82",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5487/espirito-maligno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10042,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
+    },
+    {
+      "id": 5489,
+      "name": "Espírito Maligno",
+      "coord": "pay_dun03 84/63",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5489/espirito-maligno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10042,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
+    },
+    {
+      "id": 5488,
+      "name": "Espírito Maligno",
+      "coord": "pay_dun03 84/82",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5488/espirito-maligno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10042,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
+    },
+    {
+      "id": 5490,
+      "name": "Espírito Maligno",
+      "coord": "pay_dun03 93/66",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5490/espirito-maligno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10042,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
+    },
+    {
+      "id": 5492,
+      "name": "Espírito Maligno",
+      "coord": "pay_dun03 113/85",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5492/espirito-maligno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10042,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
+    },
+    {
+      "id": 5493,
+      "name": "Espírito Maligno",
+      "coord": "pay_dun03 117/50",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5493/espirito-maligno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10042,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
+    },
+    {
+      "id": 5480,
+      "name": "Espírito Maligno",
+      "coord": "pay_dun03 164/120",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5480/espirito-maligno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10042,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
+    },
+    {
+      "id": 5478,
+      "name": "Espírito Maligno",
+      "coord": "pay_dun03 210/133",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5478/espirito-maligno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10042,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred",
+      "receipt": "visual-gateway-npcs-1.27.17.json"
+    },
+    {
+      "id": 5479,
+      "name": "Espírito Maligno",
+      "coord": "pay_dun03 211/84",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5479/espirito-maligno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10042,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
+    },
+    {
+      "id": 5481,
+      "name": "Espírito Maligno",
+      "coord": "pay_dun03 248/232",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5481/espirito-maligno",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+      "status": "imagem_publicada_1.27.17",
+      "spriteId": 10042,
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10042/jt4energyred",
+      "receipt": "visual-gateway-aliases-1.27.17.json",
+      "viaAlias": true
     }
-  ]
+  ],
+  "note": "Pendências NPC das placas 1–39 e 40–69. Imagens publicadas em 1.27.17 via gateway de render RagnaPlace (recibos visual-gateway-npcs/aliases-1.27.17.json)."
 }

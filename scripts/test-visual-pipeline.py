@@ -32,7 +32,9 @@ assert not any(e["kind"]=="access" for qs in direct["missionsByBoard"].values() 
 assert any(e["key"]=="npc:2117" and e["status"]=="pending" for q in direct["missionsByBoard"]["100–110"] for e in q["entities"])
 
 entities=[e for q in plan["missionsByBoard"]["40–69"] for e in q["entities"]]
-assert any(e["key"]=="item:25074" and e["status"]=="pending" for e in entities)
+assert any(e["key"]=="npc:125" and e["status"]=="pending" for e in entities)
+assert any(e["key"]=="item:25074" and e["status"]=="image" for e in entities)
+assert any(e["key"]=="npc:5478" and e["status"]=="image" for e in entities)
 assert any(e["key"]=="item:950" and e["status"]=="image" for e in entities)
 assert any(e["kind"]=="npc" and e["key"]=="npc:1081" for e in entities)
 

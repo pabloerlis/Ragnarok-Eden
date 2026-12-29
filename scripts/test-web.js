@@ -214,9 +214,9 @@ setImmediate(()=>{
   assert.equal(Object.keys(data.itemReferences).length,43);
   assert.match(run("compactObjectiveSummary([{action:'coletar',target:'Coração de Sereia',count:2},{action:'coletar',target:'Dobrão',count:1}])"),/assets\/items\/950.png.*2 × Coração de Sereia.*1 × Dobrão/);
   assert.match(run("monsterThumbnail({action:'coletar',target:'Coração de Sereia'})"),/assets\/items\/950.png/);
-  assert.equal(run("monsterThumbnail({action:'coletar',target:'Dobrão'})"),'');
-  run("window.EdenGitVisuals={get:(kind,id)=>kind==='item'&&id===25074?'fixture.png':''}");
-  assert.match(run("monsterThumbnail({action:'esconder',target:'Dobrão'})"),/fixture\.png/);
+  assert.equal(run("monsterThumbnail({action:'coletar',target:'Areia Molhada'})"),'');
+  run("window.EdenGitVisuals={get:(kind,id)=>kind==='item'&&id===7124?'fixture.png':''}");
+  assert.match(run("monsterThumbnail({action:'esconder',target:'Areia Molhada'})"),/fixture\.png/);
   assert.equal(run("monsterThumbnail({action:'coletar',target:'Dobrão falso'})"),'');
   run("delete window.EdenGitVisuals");
 
@@ -289,8 +289,8 @@ setImmediate(()=>{
   // Even in the native shell, uninstalled reference images retain an explicit source.
   run("window.EdenGitVisuals.get=()=>''");
   assert.match(run("monsterReferenceLinks({objectives:[{action:'caçar',target:'Megalodon'}]})"),/href="https:\/\/ragnaplace\.com\/pt\/ro\/latam\/mob\/1064"/);
-  assert.match(run("npcReferenceLink('payon 217/94')"),/Ver ficha online/);
-  assert.match(run("pendingItemLinks({objectives:[{action:'coletar',target:'Amuleto'}]})"),/href="https:\/\/ragnaplace\.com\/pt\/ro\/latam\/item\/609"/);
+  assert.match(run("npcReferenceLink('prt_fild05 353/221')"),/Ver ficha online/);
+  assert.match(run("pendingItemLinks({objectives:[{action:'coletar',target:'Areia Molhada'}]})"),/href="https:\/\/ragnaplace\.com\/pt\/ro\/latam\/item\/7124"/);
   assert.equal(run("pendingItemLinks({objectives:[{action:'coletar',target:'Perna de Gafanhoto'}]})"),'');
   assert.match(run("pendingMapLink('moro_vol')"),/href="https:\/\/latamro\.com\/mapa\/moro_vol\/"/);
   assert.equal(run("pendingMapLink('pay_fild03')"),'');
@@ -305,9 +305,9 @@ setImmediate(()=>{
   assert.match(run("visualSettings()"),/Mapas de missões <b>12\/245/);
   run("window.EdenVisuals.get=()=>''");
 
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>109/311','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/245'])assert.ok(coverage.includes(value),value);
-  run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===25074?'git-visuals/item-25074.png':'',stats:()=>({available:1,onDemand:1})}");
-  assert.match(run("visualSettings()"),/Itens do Éden <b>6\/43/);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>150/311','Monstros do Éden <b>193/345','Itens do Éden <b>18/43','Mapas de missões <b>11/245'])assert.ok(coverage.includes(value),value);
+  run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
+  assert.match(run("visualSettings()"),/Itens do Éden <b>19\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");
   // An exploratory text search includes above-level missions; bulk selection remains gated.
   run("profile().level=50; state.prefs.query='magmaring'");
