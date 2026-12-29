@@ -266,3 +266,10 @@ Execute [RETOMADA.md](RETOMADA.md), seção **Próxima ação**, usando os núme
 - Cobertura direta 74→82/110 NPCs/objetos (16 IDs pendentes + 12 sem ID); geral 233→241/311. 1–39 10/11; 40–69 46/52; 100–110 4/14. 1128 rasters existentes preservados, manifesto 256/300. Catálogo 1.27.22, sem APK novo.
 - Testes: validador, estáticos, pipeline, pacote, índice Git, incremental, 11 suítes JS unitárias e criptografia Python aprovados. Navegador indisponível: Chromium wrapper presente, executável ausente; teste de interoperabilidade Java diferido ao CI por JDK ausente. Android físico não testado.
 - Próxima ação: arquivo exato Seravi #52, depois lacunas da 40–69; demais IDs localizados e conflitos registrados no RETOMADA.md.
+
+## 29/12/2026 — 1.27.23, três imagens diretas e correções de identidade
+
+- Thiago 2118 → Integrante da Tropa 1882 (#751), Talita 7518 → Menina Florista 1729 (#62), Lartal 5139 → Aninha 6239 (#703). Recibo: [visual-reuso-sprites-1.27.23.json](visual-reuso-sprites-1.27.23.json). Mesmos sprites confirmados por ficha e coordenadas; arquivos existentes, sem novo raster.
+- Lartal (morocc 228/104), Caçador Harim (6746, ra_fild08 274/352), Jardineira Minne (7922, veins 183/91) e Vigia de Veins (7923, veins 157/29) identificados; os três últimos ainda sem imagem. Amigo do Mago agora ID 2714, ice_dun01 149/168.
+- Direto: 85/110 NPC/objetos; 311/311 monstros, 43/43 itens, 181/181 mapas, 7/7 placas. Geral 244/315 NPC/objetos cadastrados. Mantida atualização por Git, sem alteração do APK.
+- Android físico a cargo do proprietário. Testes automatizados e manifesto permanecem parte da entrega.

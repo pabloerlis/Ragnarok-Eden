@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.22",
+  "version": "1.27.23",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -22591,7 +22591,14 @@
       "id": 2118,
       "name": "Thiago",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/2118/thiago",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/glast_01"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/glast_01",
+      "image": {
+        "path": "assets/npcs/1882.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-751_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por ficha LATAM (docs/pendencias-npc-placas-1-2.json, 1.27.8); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1882/integrante-da-tropa",
+        "sharedSpriteFromNpc": 1882
+      }
     },
     "rachel 91/134": {
       "id": 6903,
@@ -22665,10 +22672,10 @@
       "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6996/vendedor-de-reliquias-sagradas"
     },
     "ice_dun01 149/168": {
-      "id": 2713,
+      "id": 2714,
       "name": "Amigo do Mago",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/2713/amigo-do-mago",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5822/catalogador-magico"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2714/amigo-do-mago",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ice_dun01/caverna-de-gelo-1"
     },
     "tha_t01 160/84": {
       "id": 7517,
@@ -22680,7 +22687,14 @@
       "id": 7518,
       "name": "Talita",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/7518/talita",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/tha_t01/torre-de-thanatos-1"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/tha_t01/torre-de-thanatos-1",
+      "image": {
+        "path": "assets/npcs/1729.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-62_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1729",
+        "sharedSpriteFromNpc": 1729
+      }
     },
     "rachel 161/243": {
       "id": 6904,
@@ -22704,6 +22718,37 @@
         "source": "https://render.ragnaplace.com/c/gateway-laro_job-643_action-0_enableShadow-false.png",
         "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
       }
+    },
+    "morocc 228/104": {
+      "id": 5139,
+      "name": "Lartal",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5139/lartal",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/5139/lartal",
+      "image": {
+        "path": "assets/npcs/6239.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-703_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por ficha LATAM (docs/pendencias-npc-placas-1-2.json, 1.27.8); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6239/aninha",
+        "sharedSpriteFromNpc": 6239
+      }
+    },
+    "ra_fild08 274/352": {
+      "id": 6746,
+      "name": "Caçador Harim",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6746/cacador-harim",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6746/cacador-harim"
+    },
+    "veins 183/91": {
+      "id": 7922,
+      "name": "Jardineira Minne",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7922/jardineira-minne",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7922/jardineira-minne"
+    },
+    "veins 157/29": {
+      "id": 7923,
+      "name": "Vigia de Veins",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7923/vigia-de-veins",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7570/yis"
     }
   },
   "boardReferences": {

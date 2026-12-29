@@ -1,0 +1,51 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.23",
+  "aliases": [
+    {
+      "id": 2118,
+      "donor": 1882,
+      "map": "glast_01",
+      "x": 67,
+      "y": 193,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1882/integrante-da-tropa",
+      "verifiedAt": "https://ragnaplace.com/en/ro/latam/npc/1882/raid-knight",
+      "verifiedSpriteId": 751,
+      "verification": "Mesmo sprite #751: Chiave (Thiago) 2118, glast_01 67/193; nome e código gla100dq2 conferidos.",
+      "name": "Thiago",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/2118/thiago",
+      "path": "assets/npcs/1882.png",
+      "sha256": "7505b63651ef64afa98d61bfd03cec3c86be5264a9be538aabca7563df7a5740"
+    },
+    {
+      "id": 7518,
+      "donor": 1729,
+      "map": "tha_t01",
+      "x": 162,
+      "y": 84,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1729",
+      "verifiedAt": "https://ragnaplace.com/pt/ro/latam/npc/1729/menina-florista",
+      "verifiedSpriteId": 62,
+      "verification": "Mesmo sprite #62: Talita 7518, tha_t01 162/84.",
+      "name": "Talita",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/7518/talita",
+      "path": "assets/npcs/1729.png",
+      "sha256": "b51cdacb45658a1ccf4d2b7d9b3fea96dd32aa5f8ac84385211d573d4ab8a676"
+    },
+    {
+      "id": 5139,
+      "donor": 6239,
+      "map": "morocc",
+      "x": 228,
+      "y": 104,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6239/aninha",
+      "verifiedAt": "https://ragnaplace.com/en/ro/latam/npc/5139/lartal",
+      "verifiedSpriteId": 703,
+      "verification": "Ficha Lartal 5139 em morocc 228/104; mesmo sprite #703 que Ann (Aninha) 6239, prt_fild05 351/220.",
+      "name": "Lartal",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5139/lartal",
+      "path": "assets/npcs/6239.png",
+      "sha256": "aa078850c5d144f9ac047a4f8f87ad3842a520ae0fc946984bceeb2e1c42fd1c"
+    }
+  ]
+}
