@@ -291,7 +291,7 @@ setImmediate(()=>{
   // Even in the native shell, uninstalled reference images retain an explicit source.
   run("window.EdenGitVisuals.get=()=>''");
   assert.match(run("monsterReferenceLinks({objectives:[{action:'caçar',target:'Megalodon'}]})"),/href="https:\/\/ragnaplace\.com\/pt\/ro\/latam\/mob\/1064"/);
-  assert.match(run("npcReferenceLink('prt_fild05 353/221')"),/Ver ficha online/);
+  assert.match(run("npcReferenceLink('comodo 166/137')"),/Ver ficha online/);
   run("delete db.itemReferences['Areia Molhada'].image");
   assert.match(run("pendingItemLinks({objectives:[{action:'coletar',target:'Areia Molhada'}]})"),/href="https:\/\/ragnaplace\.com\/pt\/ro\/latam\/item\/7124"/);
   run("db.itemReferences['Areia Molhada'].image=savedItemImg");
@@ -311,7 +311,7 @@ setImmediate(()=>{
   assert.match(run("visualSettings()"),/Mapas de missões <b>245\/245/);
   run("window.EdenVisuals.get=()=>''");
 
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>233/311','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>245/245'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>241/311','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>245/245'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>43\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");

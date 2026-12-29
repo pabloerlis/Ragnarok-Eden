@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.21",
+  "version": "1.27.22",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -21662,7 +21662,14 @@
     "prt_fild05 353/221": {
       "id": 6238,
       "name": "Paulinho",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/6238/paulinho"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6238/paulinho",
+      "image": {
+        "path": "assets/npcs/1979.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-706_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1979/petito",
+        "sharedSpriteFromNpc": 1979
+      }
     },
     "prt_fild05 351/220": {
       "id": 6239,
@@ -21779,17 +21786,38 @@
     "comodo 249/300": {
       "id": 1079,
       "name": "Bunny",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/1079/bunny"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1079/bunny",
+      "image": {
+        "path": "assets/npcs/6020.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-46_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6020/chef-real",
+        "sharedSpriteFromNpc": 6020
+      }
     },
     "iz_dun01 121/158": {
       "id": 2956,
       "name": "Membro Ernesto",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/2956/membro-ernesto"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2956/membro-ernesto",
+      "image": {
+        "path": "assets/npcs/4805.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-881_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por ficha LATAM (docs/pendencias-npc-placas-1-2.json, 1.27.8); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4805/membro-ernesto",
+        "sharedSpriteFromNpc": 4805
+      }
     },
     "iz_dun02 229/231": {
       "id": 2960,
       "name": "Líder Maximus",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/2960/lider-maximus"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2960/lider-maximus",
+      "image": {
+        "path": "assets/npcs/4733.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-964_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por ficha LATAM (docs/pendencias-npc-placas-1-2.json, 1.27.8); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4733/lider-maximus",
+        "sharedSpriteFromNpc": 4733
+      }
     },
     "iz_dun02 228/229": {
       "id": 2958,
@@ -21829,7 +21857,14 @@
     "alb2trea 94/77": {
       "id": 66,
       "name": "Pesquisador de Naufrágios",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/66/pesquisador-de-naufragios"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/66/pesquisador-de-naufragios",
+      "image": {
+        "path": "assets/npcs/6033.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-883_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6033/lavador-de-loucas",
+        "sharedSpriteFromNpc": 6033
+      }
     },
     "alberta_in 70/185": {
       "id": 190,
@@ -21839,7 +21874,14 @@
     "hugel 100/149": {
       "id": 2575,
       "name": "Pescador Raimundo",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/2575/pescador-raimundo"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2575/pescador-raimundo",
+      "image": {
+        "path": "assets/npcs/334.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-712_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/334/zelador-do-relogio",
+        "sharedSpriteFromNpc": 334
+      }
     },
     "prontera 59/339": {
       "id": 5866,
@@ -22566,13 +22608,27 @@
       "id": 8632,
       "name": "Membro Ernesto",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/8632/membro-ernesto",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild07"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild07",
+      "image": {
+        "path": "assets/npcs/4805.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-881_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por ficha LATAM (docs/pendencias-npc-placas-1-2.json, 1.27.8); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4805/membro-ernesto",
+        "sharedSpriteFromNpc": 4805
+      }
     },
     "yuno_fild07 228/172": {
       "id": 8634,
       "name": "Líder Maximus",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/8634/lider-maximus",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild07"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild07",
+      "image": {
+        "path": "assets/npcs/4733.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-964_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por ficha LATAM (docs/pendencias-npc-placas-1-2.json, 1.27.8); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4733/lider-maximus",
+        "sharedSpriteFromNpc": 4733
+      }
     },
     "hugel 198/105": {
       "id": 2579,
