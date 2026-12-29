@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.27.10** · **343** missões.
-- Placas: **7/7**; pontos NPC/objeto cadastrados: **106/256**.
-- Monstros nomeados em missões: **178/345**; itens: **5/43**; mapas: **11/195**.
+- Catálogo: **1.27.11** · **343** missões.
+- Placas: **7/7**; pontos NPC/objeto cadastrados: **106/276**.
+- Monstros nomeados em missões: **178/345**; itens: **5/43**; mapas: **11/198**.
 - Arquivos raster locais/agrupados: **274**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **225/300** arquivos · **3,483,570** bytes / 32 MiB.
+- Manifesto: **225/300** arquivos · **3,499,372** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Cobertura por placa/grupo
@@ -17,10 +17,10 @@ Cada célula corresponde a imagens disponíveis / entidades distintas no grupo. 
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 1–39 | 12 | 1/1 | 1/11 | 14/14 | 3/3 | 11/11 | 0 |
 | 40–69 | 34 | 1/1 | 1/52 | 38/53 | 2/15 | 1/30 | 3 |
-| 70–99 | 47 | 1/1 | 0/26 | 45/62 | 0/2 | 0/41 | 18 |
+| 70–99 | 47 | 1/1 | 0/31 | 45/62 | 0/2 | 0/41 | 3 |
 | 100–110 | 40 | 1/1 | 1/15 | 26/42 | 0/7 | 0/24 | 14 |
 | 120–140 | 44 | 1/1 | 1/11 | 37/53 | — | 0/25 | 19 |
-| 130+ | 33 | 1/1 | 5/6 | 14/14 | — | 0/35 | 8 |
+| 130+ | 33 | 1/1 | 20/26 | 14/14 | — | 0/38 | 14 |
 | Entrega | 20 | — | 1/1 | — | 3/20 | 0/1 | 0 |
 | Especiais | 74 | 1/1 | 1/3 | 2/74 | — | 4/72 | 8 |
 | SJM | 22 | — | 0/22 | — | — | 0/22 | 23 |
@@ -28,7 +28,7 @@ Cada célula corresponde a imagens disponíveis / entidades distintas no grupo. 
 
 ## Fila de IDs estruturados
 
-- **641** IDs distintos sem imagem: NPC/objeto: 166, Monstros: 232, Itens: 243.
+- **661** IDs distintos sem imagem: NPC/objeto: 186, Monstros: 232, Itens: 243.
 - Mapas e referências sem ID estão na tabela por grupo, não no total de IDs numéricos.
 - Itens Éden sem identidade: 0; ocorrências sem identidade nos episódios: 67.
 

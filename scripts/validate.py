@@ -105,6 +105,9 @@ for q in quests:
     require(access.get("type") in {"normal","quest","npc","item","unknown"} and nonempty(access.get("note")), f"Acesso inválido: {qid}")
     if access.get("navi"):
         require(coordinate(access["navi"]), f"Coordenada de acesso inválida: {qid}")
+    if "steps" in access:
+        steps=access["steps"]
+        require(access["type"]=="quest" and isinstance(steps,list) and bool(steps) and all(isinstance(step,dict) and nonempty(step.get("label")) and isinstance(step.get("navi"),list) and bool(step["navi"]) and all(coordinate(x) for x in step["navi"]) for step in steps),f"Etapas de acesso inválidas: {qid}")
     if q.get("npcCoord"):
         require(coordinate(q["npcCoord"]), f"Coordenada NPC inválida: {qid}")
     refs = q.get("sources")

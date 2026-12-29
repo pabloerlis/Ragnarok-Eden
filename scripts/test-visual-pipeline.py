@@ -61,6 +61,13 @@ for mission in plan["missionsByBoard"]["40–69"]:
 # Access references now enter each mission's visual queue by exact coordinate.
 advanced=next(q for q in plan["missionsByBoard"]["130+"] if q["name"]=="Sauna Meditatio")
 assert any(e["key"]=="npc:672" and e["status"]=="image" for e in advanced["entities"])
+assert {"npc:672","npc:583","npc:591","npc:596","npc:597","npc:609"} <= {e["key"] for e in advanced["entities"] if e["status"]=="image"}
+warehouse=next(q for q in plan["missionsByBoard"]["130+"] if q["name"]=="Armazém Tártaro II")
+assert {"npc:573","npc:575","npc:576","npc:577","npc:578"} <= {e["key"] for e in warehouse["entities"] if e["status"]=="image"}
+assert any(e["key"]=="map:ba_2whs01" for e in warehouse["entities"])
+border=next(q for q in plan["missionsByBoard"]["70–99"] if q["name"]=="Itens Valiosos")
+assert {"npc:333","npc:8364","npc:8365","npc:8366","npc:8653","npc:8654"} <= {e["key"] for e in border["entities"] if e["status"]=="pending"}
+
 early=next(q for q in plan["missionsByBoard"]["70–99"] if q["name"]=="Arauto do Templo")
 assert any(e["key"]=="npc:561" and e["status"]=="pending" for e in early["entities"])
 unconfirmed=next(q for q in plan["missionsByBoard"]["130+"] if q["name"]=="Cidade de Verus")

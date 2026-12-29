@@ -113,6 +113,15 @@ def inventory(repo):
             else:
                 # An access coordinate could be a portal, not necessarily an NPC.
                 record("access",coord,None)
+        for step in access.get("steps",[]):
+            for coord in step["navi"]:
+                ref=catalog["npcReferences"].get(coord)
+                code=coord.split()[0]
+                if ref:
+                    record("npc",ref["name"],f"npc:{ref['id']}",bool(ref.get("image")))
+                elif coord!=access.get("navi"):
+                    record("access",coord,None)
+                record("map",code,"map:"+code,((web/"assets/maps"/(code+".webp")).is_file() or (repo/"visuals/packed/assets/maps"/(code+".webp")).is_file()))
         for coord in quest.get("regionalNpcCoords",[])+quest.get("regionalTargetCoords",[]):
             ref=catalog["npcReferences"][coord]
             record("npc",ref["name"],f"npc:{ref['id']}",bool(ref.get("image")))

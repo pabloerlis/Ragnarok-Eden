@@ -651,8 +651,8 @@ async function testAccessSearch(browser) {
     assert.ok(await page.getByRole('heading',{name:'Nenhum acesso encontrado'}).isVisible());
     await page.locator('.access-search [data-action="clear-access-search"]').tap();
     assert.equal(await page.locator('.access-card').count(),initial);
-    await page.locator('.access-card').nth(0).locator('summary').tap();
-    await page.locator('.access-card').nth(1).locator('summary').tap();
+    await page.locator('.access-card').nth(0).locator(':scope > summary').tap();
+    await page.locator('.access-card').nth(1).locator(':scope > summary').tap();
     await page.waitForFunction(()=>document.querySelectorAll('.access-card[open]').length===1);
     await noOverflow(page,'access search and single disclosure');
     await screenshot(page,'mobile-acessos-busca');
@@ -853,14 +853,27 @@ async function testAccessVisuals(browser) {
     await clickView(page,'access');
     for(const [title,npc] of [['Mistério na Sauna','Esfriga'],['Legado do Sábio','Lukie'],['Ritual de Coroação','Camareiro Belle'],['Caminho da Oração','Autômata Elly'],['Segredo no Armazém','Sibila']]){
       await page.locator('#access-search').fill(title);
-      const entry=page.locator('.access-card').filter({has:page.locator('.access-point img[alt="'+npc+'"]')}).first();
-      await entry.locator('summary').tap();
-      const img=entry.locator('.access-point img[alt="'+npc+'"]');
+      const entry=page.locator('.access-card').filter({has:page.locator('.access-point > .npc-reference img[alt="'+npc+'"]')}).first();
+      await entry.locator(':scope > summary').tap();
+      const img=entry.locator('.access-point > .npc-reference img[alt="'+npc+'"]');
       await img.scrollIntoViewIfNeeded();
       await page.waitForFunction(n=>[...document.querySelectorAll('.access-point img')].some(i=>i.alt===n&&i.complete&&i.naturalWidth>0),npc);
       assert.ok(await img.isVisible(),npc);
-      assert.equal(await entry.locator('.access-point [data-action="copy"]').count(),1);
+      assert.equal(await entry.locator('.access-point > .map-line [data-action="copy"]').count(),1);
       await noOverflow(page,'access portrait '+npc);
+      if(title==='Segredo no Armazém'){
+        const chain=entry.locator('.access-chain');
+        await chain.locator(':scope > summary').tap();
+        const keys=chain.locator('img[alt="Chave de Emergência"]');
+        assert.equal(await keys.count(),3);
+        for(const key of await keys.all()){
+          await key.scrollIntoViewIfNeeded();
+          assert.ok(await key.isVisible());
+          await key.evaluate(i=>i.decode());
+          assert.ok(await key.evaluate(i=>i.naturalWidth>0));
+        }
+        await noOverflow(page,'access warehouse keys');
+      }
     }
     assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
     console.log('OK: cinco retratos de acesso existentes carregados offline em mobile.');

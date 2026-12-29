@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.10",
+  "version": "1.27.11",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-29",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -3770,7 +3770,16 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "aldebaran 114/180",
+        "yuno_fild01 196/154",
+        "yuno_fild01 193/158",
+        "yuno_fild01 189/154",
+        "yuno_fild08 179/200",
+        "yuno_fild08 172/198"
+      ],
+      "regionalNote": "NPCs da história regional Fronteira: estes pontos liberam as diárias; Animais no Campus envolve a Aluna e Itens Valiosos envolve o Ambulante. As missões também estão nas placas do Éden."
     },
     {
       "board": "70–99",
@@ -3816,7 +3825,16 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "aldebaran 114/180",
+        "yuno_fild01 196/154",
+        "yuno_fild01 193/158",
+        "yuno_fild01 189/154",
+        "yuno_fild08 179/200",
+        "yuno_fild08 172/198"
+      ],
+      "regionalNote": "NPCs da história regional Fronteira: estes pontos liberam as diárias; Animais no Campus envolve a Aluna e Itens Valiosos envolve o Ambulante. As missões também estão nas placas do Éden."
     },
     {
       "board": "70–99",
@@ -4362,7 +4380,12 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "yuno_fild08 172/194",
+        "ein_fild06 163/173"
+      ],
+      "regionalNote": "História regional: Enrico encaminha o jogador a Fred, que libera as diárias. Estes são os pontos da cadeia, não necessariamente o solicitante de cada diária. As missões também estão nas placas do Éden."
     },
     {
       "board": "70–99",
@@ -4397,7 +4420,12 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "yuno_fild08 172/194",
+        "ein_fild06 163/173"
+      ],
+      "regionalNote": "História regional: Enrico encaminha o jogador a Fred, que libera as diárias. Estes são os pontos da cadeia, não necessariamente o solicitante de cada diária. As missões também estão nas placas do Éden."
     },
     {
       "board": "70–99",
@@ -4432,7 +4460,12 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "yuno_fild08 172/194",
+        "ein_fild06 163/173"
+      ],
+      "regionalNote": "História regional: Enrico encaminha o jogador a Fred, que libera as diárias. Estes são os pontos da cadeia, não necessariamente o solicitante de cada diária. As missões também estão nas placas do Éden."
     },
     {
       "board": "70–99",
@@ -4467,7 +4500,12 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "yuno_fild08 172/194",
+        "ein_fild06 163/173"
+      ],
+      "regionalNote": "História regional: Enrico encaminha o jogador a Fred, que libera as diárias. Estes são os pontos da cadeia, não necessariamente o solicitante de cada diária. As missões também estão nas placas do Éden."
     },
     {
       "board": "70–99",
@@ -4502,7 +4540,12 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "yuno_fild08 172/194",
+        "ein_fild06 163/173"
+      ],
+      "regionalNote": "História regional: Enrico encaminha o jogador a Fred, que libera as diárias. Estes são os pontos da cadeia, não necessariamente o solicitante de cada diária. As missões também estão nas placas do Éden."
     },
     {
       "board": "70–99",
@@ -4538,7 +4581,12 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "yuno_fild08 172/194",
+        "ein_fild06 163/173"
+      ],
+      "regionalNote": "História regional: Enrico encaminha o jogador a Fred, que libera as diárias. Estes são os pontos da cadeia, não necessariamente o solicitante de cada diária. As missões também estão nas placas do Éden."
     },
     {
       "board": "70–99",
@@ -4581,7 +4629,12 @@
       "access": {
         "type": "normal",
         "note": "Nenhuma quest de acesso indicada na tabela; confirme eventuais requisitos locais."
-      }
+      },
+      "regionalNpcCoords": [
+        "yuno_fild08 172/194",
+        "ein_fild06 163/173"
+      ],
+      "regionalNote": "História regional: Enrico encaminha o jogador a Fred, que libera as diárias. Estes são os pontos da cadeia, não necessariamente o solicitante de cada diária. As missões também estão nas placas do Éden."
     },
     {
       "board": "70–99",
@@ -9443,7 +9496,55 @@
         "type": "quest",
         "title": "Legado do Sábio / Mistério na Sauna",
         "navi": "ba_in01 384/38",
-        "note": "Avance no episódio 17.2 após Ilusión. Caso a sauna esteja fechada, a guia comunitária indica Esfriga e a missão Mistério na Sauna."
+        "note": "Avance no episódio 17.2 após Ilusión. Caso a sauna esteja fechada, a guia comunitária indica Esfriga e a missão Mistério na Sauna.",
+        "steps": [
+          {
+            "label": "Iniciar no interior da Mansão",
+            "navi": [
+              "ba_in01 384/38"
+            ]
+          },
+          {
+            "label": "Falar com Esfriga na sauna",
+            "navi": [
+              "ba_bath 165/43"
+            ]
+          },
+          {
+            "label": "Investigar a caldeira",
+            "navi": [
+              "ba_bath 286/68"
+            ]
+          },
+          {
+            "label": "Encontrar Lukie",
+            "navi": [
+              "ba_bath 270/94"
+            ]
+          },
+          {
+            "label": "Voltar à entrada e ao vestiário",
+            "navi": [
+              "ba_bath 165/43",
+              "ba_bath 203/58"
+            ]
+          },
+          {
+            "label": "Instalar 4 armadilhas",
+            "navi": [
+              "ba_bath 55/55",
+              "ba_bath 306/121",
+              "ba_bath 21/276",
+              "ba_bath 155/305"
+            ]
+          },
+          {
+            "label": "Resolver o mistério",
+            "navi": [
+              "ba_bath 286/298"
+            ]
+          }
+        ]
       }
     },
     {
@@ -9480,8 +9581,51 @@
       "access": {
         "type": "quest",
         "title": "Legado do Sábio / Silêncio na Biblioteca",
-        "navi": "ba_maison 71/145",
-        "note": "Avance no episódio 17.2 após Ilusión. O guia comunitário indica Tamarin e Silêncio na Biblioteca para desbloquear o Corredor das Memórias."
+        "navi": "ba_maison 70/145",
+        "note": "Avance no episódio 17.2 após Ilusión. O guia comunitário indica Tamarin e Silêncio na Biblioteca para desbloquear o Corredor das Memórias.",
+        "steps": [
+          {
+            "label": "Iniciar com Tamarin",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Encontrar o grupo na fonte",
+            "navi": [
+              "ba_maison 85/111"
+            ]
+          },
+          {
+            "label": "Entrar na biblioteca",
+            "navi": [
+              "ba_maison 197/103",
+              "ba_in01 211/183"
+            ]
+          },
+          {
+            "label": "Registro com Bibliotecária Beta",
+            "navi": [
+              "ba_lib 157/19"
+            ]
+          },
+          {
+            "label": "Localizar o grupo de Du Lian",
+            "navi": [
+              "ba_lib 84/85",
+              "ba_lib 112/266",
+              "ba_lib 293/234",
+              "ba_lib 96/208",
+              "ba_lib 199/233"
+            ]
+          },
+          {
+            "label": "Retornar à bibliotecária",
+            "navi": [
+              "ba_lib 157/19"
+            ]
+          }
+        ]
       }
     },
     {
@@ -9519,7 +9663,45 @@
         "type": "quest",
         "title": "Legado do Sábio",
         "navi": "sp_cor 255/285",
-        "note": "Conclua Ilusión (17.1) e inicie Legado do Sábio com Lukie; a primeira etapa do episódio 17.2 libera a Estação de Esgoto."
+        "note": "Conclua Ilusión (17.1) e inicie Legado do Sábio com Lukie; a primeira etapa do episódio 17.2 libera a Estação de Esgoto.",
+        "steps": [
+          {
+            "label": "Lukie no Distrito COR",
+            "navi": [
+              "sp_cor 255/285"
+            ]
+          },
+          {
+            "label": "Resgatar no esgoto",
+            "navi": [
+              "ba_pw02 93/93"
+            ]
+          },
+          {
+            "label": "Passagem pela Usina Mágica",
+            "navi": [
+              "ba_pw01 14/115"
+            ]
+          },
+          {
+            "label": "Chegar à Mansão",
+            "navi": [
+              "ba_in01 20/319"
+            ]
+          },
+          {
+            "label": "Encontrar Tamarin",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Registrar-se como convidado",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          }
+        ]
       }
     },
     {
@@ -9557,7 +9739,45 @@
         "type": "quest",
         "title": "Legado do Sábio",
         "navi": "sp_cor 255/285",
-        "note": "Conclua Ilusión (17.1), avance Legado do Sábio com Lukie até a etapa O Retardatário do Esgoto, que libera a primeira Usina Mágica."
+        "note": "Conclua Ilusión (17.1), avance Legado do Sábio com Lukie até a etapa O Retardatário do Esgoto, que libera a primeira Usina Mágica.",
+        "steps": [
+          {
+            "label": "Lukie no Distrito COR",
+            "navi": [
+              "sp_cor 255/285"
+            ]
+          },
+          {
+            "label": "Resgatar no esgoto",
+            "navi": [
+              "ba_pw02 93/93"
+            ]
+          },
+          {
+            "label": "Passagem pela Usina Mágica",
+            "navi": [
+              "ba_pw01 14/115"
+            ]
+          },
+          {
+            "label": "Chegar à Mansão",
+            "navi": [
+              "ba_in01 20/319"
+            ]
+          },
+          {
+            "label": "Encontrar Tamarin",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Registrar-se como convidado",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          }
+        ]
       }
     },
     {
@@ -9984,7 +10204,45 @@
         "type": "quest",
         "title": "Legado do Sábio",
         "navi": "sp_cor 255/285",
-        "note": "Conclua Ilusión (17.1) e avance Legado do Sábio. Para a placa, o destino é o mapa ba_lost, não a versão de instância de Pitayas."
+        "note": "Conclua Ilusión (17.1) e avance Legado do Sábio. Para a placa, o destino é o mapa ba_lost, não a versão de instância de Pitayas.",
+        "steps": [
+          {
+            "label": "Lukie no Distrito COR",
+            "navi": [
+              "sp_cor 255/285"
+            ]
+          },
+          {
+            "label": "Resgatar no esgoto",
+            "navi": [
+              "ba_pw02 93/93"
+            ]
+          },
+          {
+            "label": "Passagem pela Usina Mágica",
+            "navi": [
+              "ba_pw01 14/115"
+            ]
+          },
+          {
+            "label": "Chegar à Mansão",
+            "navi": [
+              "ba_in01 20/319"
+            ]
+          },
+          {
+            "label": "Encontrar Tamarin",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Registrar-se como convidado",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          }
+        ]
       }
     },
     {
@@ -10237,7 +10495,45 @@
         "type": "quest",
         "title": "Legado do Sábio",
         "navi": "sp_cor 255/285",
-        "note": "Conclua Ilusión (17.1) e avance Legado do Sábio para liberar a Mansão e o Armazém Tártaro."
+        "note": "Conclua Ilusión (17.1) e avance Legado do Sábio para liberar a Mansão e o Armazém Tártaro.",
+        "steps": [
+          {
+            "label": "Lukie no Distrito COR",
+            "navi": [
+              "sp_cor 255/285"
+            ]
+          },
+          {
+            "label": "Resgatar no esgoto",
+            "navi": [
+              "ba_pw02 93/93"
+            ]
+          },
+          {
+            "label": "Passagem pela Usina Mágica",
+            "navi": [
+              "ba_pw01 14/115"
+            ]
+          },
+          {
+            "label": "Chegar à Mansão",
+            "navi": [
+              "ba_in01 20/319"
+            ]
+          },
+          {
+            "label": "Encontrar Tamarin",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Registrar-se como convidado",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          }
+        ]
       }
     },
     {
@@ -10381,7 +10677,42 @@
         "type": "quest",
         "title": "Segredo no Armazém",
         "navi": "ba_2whs01 150/51",
-        "note": "Após Legado do Sábio, inicie Segredo no Armazém com Sibila. As chaves de emergência da missão liberam o acesso ao segundo andar."
+        "note": "Após Legado do Sábio, inicie Segredo no Armazém com Sibila. As chaves de emergência da missão liberam o acesso ao segundo andar.",
+        "steps": [
+          {
+            "label": "Sibila",
+            "navi": [
+              "ba_2whs01 150/51"
+            ]
+          },
+          {
+            "label": "Caçar e relatar",
+            "navi": [
+              "ba_2whs01 150/51"
+            ]
+          },
+          {
+            "label": "Verificar o portão",
+            "navi": [
+              "ba_2whs01 277/290",
+              "ba_2whs01 150/51"
+            ]
+          },
+          {
+            "label": "Encontrar 3 chaves",
+            "navi": [
+              "ba_2whs01 110/217",
+              "ba_2whs01 14/282",
+              "ba_2whs01 222/257"
+            ]
+          },
+          {
+            "label": "Abrir o segundo andar",
+            "navi": [
+              "ba_2whs01 277/290"
+            ]
+          }
+        ]
       }
     },
     {
@@ -10632,7 +10963,45 @@
         "type": "quest",
         "title": "Legado do Sábio",
         "navi": "sp_cor 255/285",
-        "note": "Conclua Ilusión (17.1) e avance Legado do Sábio para liberar a Mansão Varmunt. O mapa de caça é ba_pw03, a segunda Usina Mágica; a exigência exata do portal não foi confirmada."
+        "note": "Conclua Ilusión (17.1) e avance Legado do Sábio para liberar a Mansão Varmunt. O mapa de caça é ba_pw03, a segunda Usina Mágica; a exigência exata do portal não foi confirmada.",
+        "steps": [
+          {
+            "label": "Lukie no Distrito COR",
+            "navi": [
+              "sp_cor 255/285"
+            ]
+          },
+          {
+            "label": "Resgatar no esgoto",
+            "navi": [
+              "ba_pw02 93/93"
+            ]
+          },
+          {
+            "label": "Passagem pela Usina Mágica",
+            "navi": [
+              "ba_pw01 14/115"
+            ]
+          },
+          {
+            "label": "Chegar à Mansão",
+            "navi": [
+              "ba_in01 20/319"
+            ]
+          },
+          {
+            "label": "Encontrar Tamarin",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Registrar-se como convidado",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          }
+        ]
       }
     },
     {
@@ -19897,6 +20266,126 @@
       "id": 5481,
       "name": "Espírito Maligno",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/5481/espirito-maligno"
+    },
+    "yuno_fild08 198/200": {
+      "id": 8655,
+      "name": "Guarda da Academia",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/8655/guarda-da-academia",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild08"
+    },
+    "aldebaran 143/132": {
+      "id": 334,
+      "name": "Zelador do Relógio",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/334/zelador-do-relogio",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/aldebaran"
+    },
+    "glast_01 205/131": {
+      "id": 2114,
+      "name": "Cláudio",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2114/claudio",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/glast_01"
+    },
+    "glast_01 206/291": {
+      "id": 2115,
+      "name": "Arcebispo Cansado",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2115/arcebispo-cansado",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/glast_01"
+    },
+    "glast_01 204/291": {
+      "id": 2116,
+      "name": "Feiticeiro Abatido",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2116/feiticeiro-abatido",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/glast_01"
+    },
+    "geffen 40/113": {
+      "id": 1979,
+      "name": "Petito",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1979/petito",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/geffen"
+    },
+    "gef_tower 48/140": {
+      "id": 1922,
+      "name": "Homem Cansado",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1922/homem-cansado",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_tower"
+    },
+    "alberta 210/120": {
+      "id": 127,
+      "name": "Soldado Tibalto",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/127/soldado-tibalto",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/alberta"
+    },
+    "tur_dun03 105/76": {
+      "id": 7604,
+      "name": "Capitão Expedito",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7604/capitao-expedito",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/tur_dun03"
+    },
+    "yuno_fild01 193/158": {
+      "id": 8365,
+      "name": "Capitão César",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/8365/capitao-cesar",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01"
+    },
+    "hugel 91/142": {
+      "id": 2576,
+      "name": "Ferreiro Hudson",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2576/ferreiro-hudson",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/hugel"
+    },
+    "ra_fild12 296/200": {
+      "id": 6755,
+      "name": "Guarda Aeroportuário",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6755/guarda-aeroportuario",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ra_fild12"
+    },
+    "rachel 192/138": {
+      "id": 6901,
+      "name": "Leonardo",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6901/leonardo",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/rachel"
+    },
+    "aldebaran 114/180": {
+      "id": 333,
+      "name": "Senhora de Idade",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/333/senhora-de-idade",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/aldebaran"
+    },
+    "yuno_fild01 196/154": {
+      "id": 8364,
+      "name": "Guarda da Fronteira",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/8364/guarda-da-fronteira",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01"
+    },
+    "yuno_fild01 189/154": {
+      "id": 8366,
+      "name": "Aluna da Academia",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/8366/aluna-da-academia",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01"
+    },
+    "yuno_fild08 179/200": {
+      "id": 8653,
+      "name": "Aluna da Academia",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/8653/aluna-da-academia",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild08"
+    },
+    "yuno_fild08 172/198": {
+      "id": 8654,
+      "name": "Ambulante",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/8654/ambulante",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild08"
+    },
+    "yuno_fild08 172/194": {
+      "id": 8656,
+      "name": "Enrico Schumacher",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/8656/enrico-schumacher",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild08"
+    },
+    "ein_fild06 163/173": {
+      "id": 1537,
+      "name": "Fred Schumacher",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1537/fred-schumacher",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ein_fild06"
     }
   },
   "boardReferences": {

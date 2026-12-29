@@ -145,6 +145,18 @@ setImmediate(()=>{
   }
   assert.match(run("card(db.quests.find(q=>q.name==='Sauna Meditatio'),true)"),/<div class="access-point">.*alt="Esfriga"/);
   assert.match(run("accessResults()"),/<div class="access-point">.*alt="Lukie"/);
+  const libraryAccess=run("card(db.quests.find(q=>q.name==='Corredor das Memórias'),true)");
+  assert.match(libraryAccess,/Etapas de acesso/);
+  for(const name of ['Tamarin','Bibliotecária Beta','Fonte'])assert.ok(libraryAccess.includes('alt="'+name+'"'),name);
+  const warehouse=run("card(db.quests.find(q=>q.name==='Armazém Tártaro II'),true)");
+  for(const name of ['Sibila','Portão','Chave de Emergência'])assert.ok(warehouse.includes('alt="'+name+'"'),name);
+  const initial=run("card(db.quests.find(q=>q.name==='Estação de Esgoto'),true)");
+  for(const name of ['Lukie','Larcis','Tamarin','Gerente Alpha'])assert.ok(initial.includes('alt="'+name+'"'),name);
+  const border=run("card(db.quests.find(q=>q.name==='Itens Valiosos'),true)");
+  for(const name of ['Senhora de Idade','Aluna da Academia','Ambulante'])assert.ok(border.includes(name),name);
+  const einbroch=run("card(db.quests.find(q=>q.name==='Patrulhamento'),true)");
+  for(const name of ['Enrico Schumacher','Fred Schumacher'])assert.ok(einbroch.includes(name),name);
+
   assert.doesNotMatch(run("accessReference({type:'normal',navi:'sp_cor 255/285'})"),/<img/);
   assert.doesNotMatch(run("accessReference({type:'quest',navi:'moc_para01 133/170'})"),/<img/);
   assert.match(run("accessReference({type:'quest',navi:'ayothaya 83 132'})"),/Dusit/);
@@ -231,7 +243,7 @@ setImmediate(()=>{
   vm.runInContext(fs.readFileSync('web/monster-sprites.js','utf8'),context);
   run("window.EdenVisuals={get:()=>'',stats:()=>({total:0,bundled:0,availableCounts:{item:0}})}");
   const coverage=run("visualSettings()");
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>106/256','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/195'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>106/276','Monstros do Éden <b>178/345','Itens do Éden <b>5/43','Mapas de missões <b>11/198'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===25074?'git-visuals/item-25074.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>6\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");

@@ -424,7 +424,9 @@ function npcReferenceLink(coord) {
 function accessReference(a){
   if(!a?.navi)return '';
   const portrait=['npc','quest'].includes(a.type)?npcReferenceLink(a.navi):'';
-  return '<div class="access-point">'+(portrait?portrait:'')+'<div class="map-line">'+mapButton(a.navi)+'</div></div>';
+  const steps=Array.isArray(a.steps)?a.steps:[];
+  const chain=steps.length?'<details class="map-section access-chain"><summary>Etapas de acesso · '+steps.length+'</summary>'+steps.map(step=>'<div class="map-section"><strong>'+esc(step.label)+'</strong>'+step.navi.map(coord=>{const code=coord.split(' ')[0];return '<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(coord)+'</div>'+npcReferenceLink(coord)}).join('')+'</div>').join('')+'</details>':'';
+  return '<div class="access-point">'+(portrait?portrait:'')+'<div class="map-line">'+mapButton(a.navi)+'</div>'+chain+'</div>';
 }
 function boardReferenceLink(board) {
   const refs=db?.boardReferences;
@@ -1096,7 +1098,7 @@ function visualSettings(){
   const targets=new Set([...Object.keys(window.EdenMobSprites||{}),...Object.keys(db.monsterReferences||{})]);
   const totalMonsters=[...targets].filter(target=>Boolean(monsterThumbnail({action:'caçar',target}))).length;
   const items=Object.keys(db.itemReferences||{}),itemCount=items.filter(target=>Boolean(monsterThumbnail({action:'coletar',target}))).length;
-  const maps=new Set(db.quests.flatMap(q=>q.maps||[])),mapCount=[...maps].filter(code=>Boolean(gitVisualThumbnail('map',code,code))).length;
+  const maps=new Set(db.quests.flatMap(q=>[...(q.maps||[]),...(q.access?.steps||[]).flatMap(s=>s.navi.map(n=>n.split(' ')[0]))])),mapCount=[...maps].filter(code=>Boolean(gitVisualThumbnail('map',code,code))).length;
   return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+boards.length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+npcs.length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+targets.size+'</b></span><span>Itens do Éden <b>'+itemCount+'/'+items.length+'</b></span><span>Mapas de missões <b>'+mapCount+'/'+maps.size+'</b></span><span>Itens adicionais <b>'+stats.availableCounts.item+'</b></span></div>'+
     (stats.problem?'<p class="error-text">'+esc(stats.problem)+'</p>':'')+(stats.bundleProblem?'<p class="error-text">'+esc(stats.bundleProblem)+'</p>':'')+
     (stats.local?'<small>'+stats.local+' imagem(ns) com procedência de arquivo local.</small>':'')+
