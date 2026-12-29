@@ -54,26 +54,27 @@ def render(repo):
         "",
         "Entidades diretas das missões, sem pré-requisitos de mapa: placas, NPCs/objetos, alvos, itens e mapas de caça/entrega. Imagens disponíveis / total distinto; fontes de drop e exemplos de mapa são referências complementares.",
         "",
-        "| Grupo | Missões | " + " | ".join(LABELS) + " | Sem ID |",
+        "| Grupo | Missões | " + " | ".join(LABELS) + " | Sem ID numérico |",
         "|---|---:|" + "---:|" * (len(KINDS) + 1),
     ]
     for board,batch in direct["missionsByBoard"].items():
         if board in ("SJM","Diárias"):continue
         rows=entities(batch)
         cells=[cell(counts(rows,kind)) for kind in KINDS]
-        lines.append("| "+" | ".join([board,str(len(batch)),*cells,str(sum(e["status"]=="identity" for e in rows))])+" |")
+        lines.append("| "+" | ".join([board,str(len(batch)),*cells,str(sum(e["status"]=="identity" or (e["key"] or "").startswith("object:") for e in rows))])+" |")
     lines.extend(["","## Cobertura geral (inclui acessos, etapa posterior)","",
                   "Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complementares; pontos sem ID podem ser portais. Links e imagens privadas não verificadas não contam.","",
-                  "| Grupo | Missões | "+" | ".join(LABELS)+" | Sem ID |","|---|---:|"+"---:|"*(len(KINDS)+1)])
+                  "| Grupo | Missões | "+" | ".join(LABELS)+" | Sem ID numérico |","|---|---:|"+"---:|"*(len(KINDS)+1)])
     for board, batch in plan["missionsByBoard"].items():
         rows = entities(batch)
         cells = [cell(counts(rows, kind)) for kind in KINDS]
-        unknown = sum(e["status"] == "identity" for e in rows)
+        unknown = sum(e["status"] == "identity" or (e["key"] or "").startswith("object:") for e in rows)
         lines.append("| " + " | ".join([board, str(len(batch)), *cells, str(unknown)]) + " |")
     lines.extend([
         "", "## Fila de IDs estruturados", "",
         f"- **{len(plan['pending'])}** IDs distintos sem imagem: " +
         ", ".join(f"{name}: {pending.get(kind, 0)}" for kind, name in zip(KINDS[1:4], LABELS[1:4])) + ".",
+        f"- Objetos regionais sem ID numérico: **{len(plan['objectPending'])}/{len(plan['objectTargets'])}** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.",
         f"- **{len(plan['mapPending'])}** mapas diretos sem imagem (códigos exatos); aparecem em mapPending e no recorte directPending. Referências sem ID estão na tabela por grupo.",
         f"- Itens Éden sem identidade: {c['unresolvedQuestItemNames']}; ocorrências sem identidade nos episódios: {c['unresolved']}.",
         "", "## Episódios e acessos", "", "| Episódio | IDs com imagem / identificados | Ocorrências sem ID |",

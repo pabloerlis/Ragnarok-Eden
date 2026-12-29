@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.24",
+  "version": "1.27.25",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -1817,12 +1817,14 @@
       "regionalObjects": [
         {
           "name": "Caixas Antigas",
-          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados."
+          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados.",
+          "objectKey": "alberta-caixas-antigas"
         },
         {
           "name": "Objeto Suspeito",
           "coord": "treasure01 60/156",
-          "note": "Da história de Drake; ID ainda não confirmado."
+          "note": "Da história de Drake; ID ainda não confirmado.",
+          "objectKey": "alberta-objeto-suspeito"
         }
       ]
     },
@@ -1881,12 +1883,14 @@
       "regionalObjects": [
         {
           "name": "Caixas Antigas",
-          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados."
+          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados.",
+          "objectKey": "alberta-caixas-antigas"
         },
         {
           "name": "Objeto Suspeito",
           "coord": "treasure01 60/156",
-          "note": "Da história de Drake; ID ainda não confirmado."
+          "note": "Da história de Drake; ID ainda não confirmado.",
+          "objectKey": "alberta-objeto-suspeito"
         }
       ]
     },
@@ -1947,12 +1951,14 @@
       "regionalObjects": [
         {
           "name": "Caixas Antigas",
-          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados."
+          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados.",
+          "objectKey": "alberta-caixas-antigas"
         },
         {
           "name": "Objeto Suspeito",
           "coord": "treasure01 60/156",
-          "note": "Da história de Drake; ID ainda não confirmado."
+          "note": "Da história de Drake; ID ainda não confirmado.",
+          "objectKey": "alberta-objeto-suspeito"
         }
       ]
     },
@@ -2026,12 +2032,14 @@
       "regionalObjects": [
         {
           "name": "Caixas Antigas",
-          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados."
+          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados.",
+          "objectKey": "alberta-caixas-antigas"
         },
         {
           "name": "Objeto Suspeito",
           "coord": "treasure01 60/156",
-          "note": "Da história de Drake; ID ainda não confirmado."
+          "note": "Da história de Drake; ID ainda não confirmado.",
+          "objectKey": "alberta-objeto-suspeito"
         }
       ]
     },
@@ -2098,12 +2106,14 @@
       "regionalObjects": [
         {
           "name": "Caixas Antigas",
-          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados."
+          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados.",
+          "objectKey": "alberta-caixas-antigas"
         },
         {
           "name": "Objeto Suspeito",
           "coord": "treasure01 60/156",
-          "note": "Da história de Drake; ID ainda não confirmado."
+          "note": "Da história de Drake; ID ainda não confirmado.",
+          "objectKey": "alberta-objeto-suspeito"
         }
       ]
     },
@@ -3350,7 +3360,8 @@
       "regionalObjects": [
         {
           "name": "Poço",
-          "note": "Objeto da história inicial de Payon; posição e ID ainda não confirmados."
+          "note": "Objeto da história inicial de Payon; posição e ID ainda não confirmados.",
+          "objectKey": "payon-poco"
         }
       ],
       "regionalNpcCoords": [
@@ -3402,7 +3413,8 @@
       "regionalObjects": [
         {
           "name": "Poço",
-          "note": "Objeto da história inicial de Payon; posição e ID ainda não confirmados."
+          "note": "Objeto da história inicial de Payon; posição e ID ainda não confirmados.",
+          "objectKey": "payon-poco"
         }
       ],
       "regionalTargetCoords": [
@@ -26472,6 +26484,21 @@
           "unlock": "Novo Mundo."
         }
       ]
+    }
+  },
+  "regionalObjectReferences": {
+    "alberta-caixas-antigas": {
+      "name": "Caixas Antigas",
+      "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta"
+    },
+    "alberta-objeto-suspeito": {
+      "name": "Objeto Suspeito",
+      "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta",
+      "coord": "treasure01 60/156"
+    },
+    "payon-poco": {
+      "name": "Poço",
+      "source": "https://ragnaplace.com/en/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Payon"
     }
   }
 }

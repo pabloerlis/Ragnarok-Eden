@@ -425,6 +425,18 @@ function npcReferenceLink(coord) {
   const thumbnail=link?referenceThumbnail(ref,'npcs'):'';
   return link?'<span class="monster-reference npc-reference'+(thumbnail?' has-thumbnail':'')+'">'+thumbnail+'<span>'+(thumbnail?'<strong>'+esc(ref.name)+'</strong>':'<strong>'+esc(ref.name)+'</strong> · Imagem pendente · '+externalLink(ref.url,'Ver ficha online'))+'</span></span>':'';
 }
+// Regional objects are keyed by their documented quest identity, not an
+// invented numeric NPC ID. Pending objects never present a broken image.
+function regionalObjectThumbnail(o){
+  const ref=db?.regionalObjectReferences?.[o?.objectKey];
+  if(!ref||ref.name!==o.name||!window.EdenVisuals?.sourceMatches?.('object:'+o.objectKey,ref.source))return '';
+  const uri=window.EdenVisuals?.get('object',o.objectKey);
+  return uri?'<img class="monster-thumbnail reference-thumbnail" src="'+esc(uri)+'" alt="'+esc(ref.name)+'" width="56" height="56" loading="lazy" decoding="async">':'';
+}
+function regionalObjectVisual(o){
+  const thumbnail=regionalObjectThumbnail(o);
+  return '<div class="map-line">'+thumbnail+'<strong>'+esc(o.name)+'</strong>'+(o.coord?mapButton(o.coord.replace('/',' ')):'')+'</div><p class="muted">'+esc(o.note)+(thumbnail?'':' · Imagem pendente')+'</p>';
+}
 // Access coordinates can also denote a portal or generic point. Only render an
 // NPC when the exact coordinate is already registered, never by title similarity.
 function accessVisualImage(v){
@@ -659,7 +671,7 @@ function card(q,forceOpen=false,rewardKind='base') {
     '<div class="quest-context"><span>'+esc(title)+'</span></div>'+
     '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+nums+imageCredit+monsterReferenceLinks(q)+pendingItemLinks(q)+'</div>'+
     '<div class="map-section"><div class="map-section-heading"><span>'+(q.kind==='delivery'?'Local da entrega':'Mapa'+(q.maps.length>1?'s':''))+'</span><span class="evidence '+(mapSourced?'sourced':'suggested')+'">'+esc(mapBadge)+'</span></div><div class="map-line">'+(q.maps.length?q.maps.map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)+pendingMapLink(m)).join(''):'<span class="muted">Mapa a confirmar</span>')+'</div></div>'+
-    (q.regionalNpcCoords?.length?'<div class="map-section"><div class="map-section-heading"><span>NPCs da história regional</span></div><p class="muted">'+esc(q.regionalNote||'')+'</p>'+q.regionalNpcCoords.map(coord=>'<div class="map-line">'+mapButton(coord.replace('/',' '))+'</div>'+npcReferenceLink(coord)).join('')+(q.regionalObjects||[]).map(o=>'<div class="map-line"><strong>'+esc(o.name)+'</strong>'+(o.coord?mapButton(o.coord.replace('/',' ')):'')+'</div><p class="muted">'+esc(o.note)+' · Imagem pendente</p>').join('')+'</div>':'')+
+    (q.regionalNpcCoords?.length?'<div class="map-section"><div class="map-section-heading"><span>NPCs da história regional</span></div><p class="muted">'+esc(q.regionalNote||'')+'</p>'+q.regionalNpcCoords.map(coord=>'<div class="map-line">'+mapButton(coord.replace('/',' '))+'</div>'+npcReferenceLink(coord)).join('')+(q.regionalObjects||[]).map(regionalObjectVisual).join('')+'</div>':'')+
     (q.regionalTargetCoords?.length?'<details class="map-section"><summary>Pontos de interação · '+esc(db.npcReferences?.[q.regionalTargetCoords[0]]?.name||'Alvos regionais')+' ('+q.regionalTargetCoords.length+')</summary>'+q.regionalTargetCoords.map(coord=>'<div class="map-line">'+mapButton(coord.replace('/',' '))+'</div>'+npcReferenceLink(coord)).join('')+'</details>':'')+
     boardNpcVisuals(q)+boardDropVisuals(q)+boardMapMonsterVisuals(q)+repeatInfo(q)+relatedHuntPanel(q,relations)+
     '<div class="access-row"><span class="access-tag '+esc(access.type)+'">'+(access.type==='quest'?'⚿':access.type==='npc'?'⌖':access.type==='item'?'◈':'?')+' '+esc(accessible)+(access.title?' · '+esc(access.title):'')+'</span></div>'+
@@ -1199,6 +1211,7 @@ function visualSettings(){
   const hasNpc=(r,kind)=>Boolean(referenceThumbnail(r,kind));
   const boardCount=boards.filter(r=>hasNpc(r,'boards')).length;
   const npcCount=npcs.filter(r=>hasNpc(r,'npcs')).length;
+  const objects=Object.entries(db.regionalObjectReferences||{}),objectCount=objects.filter(([objectKey,r])=>Boolean(regionalObjectThumbnail({...r,objectKey}))).length;
   const targets=new Set([...Object.keys(window.EdenMobSprites||{}),...Object.keys(db.monsterReferences||{})]);
   const totalMonsters=[...targets].filter(target=>Boolean(monsterThumbnail({action:'caçar',target}))).length;
   const items=Object.keys(db.itemReferences||{}),itemCount=items.filter(target=>Boolean(monsterThumbnail({action:'coletar',target}))).length;
@@ -1207,7 +1220,7 @@ function visualSettings(){
   const prerequisites=new Map(db.quests.flatMap(q=>accessRouteSteps(q.access).flatMap(s=>(s.visuals||[]).map(v=>[v.kind+':'+(v.id??v.name),v]))));
   const prerequisiteCount=[...prerequisites.values()].filter(v=>Boolean(accessRouteImage(v))).length;
   const maps=new Set(db.quests.flatMap(q=>[...(q.maps||[]),...(q.access?.navi?[q.access.navi.split(' ')[0]]:[]),...[...(q.access?.steps||[]),...accessRouteSteps(q.access)].flatMap(s=>s.navi.map(n=>n.split(' ')[0]))])),mapCount=[...maps].filter(code=>Boolean(gitVisualThumbnail('map',code,code))).length;
-  return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+boards.length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+npcs.length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+targets.size+'</b></span><span>Itens do Éden <b>'+itemCount+'/'+items.length+'</b></span><span>Mapas de missões <b>'+mapCount+'/'+maps.size+'</b></span><span>Itens/monstros de acesso <b>'+accessCount+'/'+accessEntities.size+'</b></span><span>Entidades dos pré-requisitos <b>'+prerequisiteCount+'/'+prerequisites.size+'</b></span><span>Itens adicionais <b>'+stats.availableCounts.item+'</b></span><span>Mapas adicionais <b>'+(stats.availableCounts.map||0)+'</b></span></div>'+
+  return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+boards.length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+npcs.length+'</b></span><span>Objetos regionais <b>'+objectCount+'/'+objects.length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+targets.size+'</b></span><span>Itens do Éden <b>'+itemCount+'/'+items.length+'</b></span><span>Mapas de missões <b>'+mapCount+'/'+maps.size+'</b></span><span>Itens/monstros de acesso <b>'+accessCount+'/'+accessEntities.size+'</b></span><span>Entidades dos pré-requisitos <b>'+prerequisiteCount+'/'+prerequisites.size+'</b></span><span>Itens adicionais <b>'+stats.availableCounts.item+'</b></span><span>Mapas adicionais <b>'+(stats.availableCounts.map||0)+'</b></span></div>'+
     (stats.problem?'<p class="error-text">'+esc(stats.problem)+'</p>':'')+(stats.bundleProblem?'<p class="error-text">'+esc(stats.bundleProblem)+'</p>':'')+
     (stats.local?'<small>'+stats.local+' imagem(ns) com procedência de arquivo local.</small>':'')+
     '<button data-action="visual-import" class="primary" '+(!stats.ready||stats.problem?'disabled':'')+'>Importar pacote de imagens</button><button data-action="visual-clear" class="secondary danger" '+(!stats.total?'disabled':'')+'>Remover imagens importadas</button><small>As imagens importadas ficam separadas do backup dos personagens. Mantenha uma cópia dos pacotes.</small>';
@@ -1217,7 +1230,7 @@ function visualSettings(){
 let localVisualRefs=[],localVisualRaster=null,localVisualRead=0,localVisualEpisodes=null,localVisualLoading=null;
 function visualLocalMatch(){
   const ref=localVisualRefs.find(r=>r.key===$('#visual-local-id').value);
-  $('#visual-local-match').textContent=ref?ref.key+' · '+ref.source:'Escolha uma entidade com ID confirmado.';
+  $('#visual-local-match').textContent=ref?ref.key+' · '+ref.source:'Escolha uma entidade identificada no catálogo.';
   $('#visual-local-confirm').checked=false;
 }
 function visualLocalChoices(){

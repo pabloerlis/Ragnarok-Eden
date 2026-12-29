@@ -3,7 +3,14 @@
 // character backup never touch this store. No remote images or scripts execute.
 (function(root){
   const MAX_IMAGE=350000,MAX_PACK=16000000,MAX_TOTAL=24000000,MAX_ENTRIES=1800;
-  const KEY=/^(?:(?:npc|mob|item):[1-9]\d{0,8}|map:[a-z0-9_]{1,40})$/;
+  const KEY=/^(?:(?:npc|mob|item):[1-9]\d{0,8}|map:[a-z0-9_]{1,40}|object:[a-z0-9-]{1,60})$/;
+  // These mission objects have a verified quest identity but no stable numeric
+  // NPC ID. Only exact registered pairs can be imported, without fake IDs.
+  const OBJECT_SOURCES=Object.freeze({
+    'alberta-caixas-antigas':'https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta',
+    'alberta-objeto-suspeito':'https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta',
+    'payon-poco':'https://ragnaplace.com/en/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Payon'
+  });
   const cache=new Map(),bundled=new Map(),encrypted=new Map();
   let encryptedStatus="unsupported",encryptedProblem="",encryptedGeneration=0;
   let bundleProblem='';
@@ -14,6 +21,7 @@
   function sourceMatches(key,source){
     if(typeof key!=='string'||!KEY.test(key)||typeof source!=='string'||source.length>1024||/\s/.test(source))return false;
     const [kind,id]=key.split(':');
+    if(kind==='object')return Object.prototype.hasOwnProperty.call(OBJECT_SOURCES,id)&&OBJECT_SOURCES[id]===source;
     if(kind==='map'){
       const ragnaMap=new RegExp('^https://ragnaplace\\.com/(?:(?:pt|en|es|de|zh-s|zh-t|ja)/ro/latam|pt/laro-pt)/map/'+id+'(?:/[a-z0-9-]+)?/?$');
       return ragnaMap.test(source)||source==='https://latamro.com/mapa/'+id||source==='https://latamro.com/mapa/'+id+'/';
@@ -161,6 +169,7 @@
       records.set(key,{key,kind,id,name,source,names:[name]});
     }
     for(const r of Object.values(catalog?.npcReferences||{}))add('npc',r.id,r.name,r.url);
+    for(const [id,r] of Object.entries(catalog?.regionalObjectReferences||{}))add('object',id,r.name,r.source);
     for(const r of Object.values(catalog?.boardReferences||{}))add('npc',r.id,r.name,r.url);
     for(const [name,r] of Object.entries(catalog?.monsterReferences||{}))add('mob',r.id,name,r.url);
     for(const [name,r] of Object.entries(catalog?.itemReferences||{}))add('item',r.id,name,r.url);
@@ -207,6 +216,6 @@
     const row=cache.get(kind+':'+id)||encrypted.get(kind+':'+id)||bundled.get(kind+':'+id);
     return row?'data:'+row.mime+';base64,'+row.data:'';
   }
-  function stats(){const counts={npc:0,mob:0,item:0,map:0};let local=0;for(const [k,row] of cache){counts[k.split(':')[0]]++;if(row.provenance?.type==='local')local++;}const all=new Set([...cache.keys(),...bundled.keys(),...encrypted.keys()]),availableCounts={npc:0,mob:0,item:0,map:0};for(const key of all)availableCounts[key.split(':')[0]]++;return {ready,problem,bundleProblem,encryptedStatus,encryptedProblem,encrypted:encrypted.size,total:cache.size,bundled:bundled.size,available:all.size,availableCounts,counts,local};}
+  function stats(){const counts={npc:0,mob:0,item:0,map:0,object:0};let local=0;for(const [k,row] of cache){counts[k.split(':')[0]]++;if(row.provenance?.type==='local')local++;}const all=new Set([...cache.keys(),...bundled.keys(),...encrypted.keys()]),availableCounts={npc:0,mob:0,item:0,map:0,object:0};for(const key of all)availableCounts[key.split(':')[0]]++;return {ready,problem,bundleProblem,encryptedStatus,encryptedProblem,encrypted:encrypted.size,total:cache.size,bundled:bundled.size,available:all.size,availableCounts,counts,local};}
   root.EdenVisuals=Object.freeze({load,reloadEncrypted,importPack,clear,get,stats,parse,parseBundle,validateRecord,sourceMatches,imageSourceValid,readLocalFile,references});
 })(typeof window!=='undefined'?window:globalThis);

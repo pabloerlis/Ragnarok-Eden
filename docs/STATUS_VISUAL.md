@@ -2,18 +2,18 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.27.24** · **343** missões.
+- Catálogo: **1.27.25** · **343** missões.
 - Placas: **7/7**; pontos NPC/objeto cadastrados: **245/320**.
 - Monstros nomeados em missões e acessos: **364/365**; itens: **77/77**; mapas: **245/245**.
 - Arquivos raster locais/agrupados: **1128**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **9,597,189** bytes / 32 MiB.
+- Manifesto: **256/300** arquivos · **9,600,053** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
 
 Entidades diretas das missões, sem pré-requisitos de mapa: placas, NPCs/objetos, alvos, itens e mapas de caça/entrega. Imagens disponíveis / total distinto; fontes de drop e exemplos de mapa são referências complementares.
 
-| Grupo | Missões | Placas | NPC/objeto | Monstros | Itens | Mapas | Sem ID |
+| Grupo | Missões | Placas | NPC/objeto | Monstros | Itens | Mapas | Sem ID numérico |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 1–39 | 12 | 1/1 | 10/11 | 14/14 | 3/3 | 11/11 | 0 |
 | 40–69 | 34 | 1/1 | 46/52 | 53/53 | 15/15 | 30/30 | 3 |
@@ -28,7 +28,7 @@ Entidades diretas das missões, sem pré-requisitos de mapa: placas, NPCs/objeto
 
 Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complementares; pontos sem ID podem ser portais. Links e imagens privadas não verificadas não contam.
 
-| Grupo | Missões | Placas | NPC/objeto | Monstros | Itens | Mapas | Sem ID |
+| Grupo | Missões | Placas | NPC/objeto | Monstros | Itens | Mapas | Sem ID numérico |
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 1–39 | 12 | 1/1 | 10/11 | 14/14 | 3/3 | 11/11 | 0 |
 | 40–69 | 34 | 1/1 | 46/53 | 53/53 | 15/15 | 31/31 | 3 |
@@ -44,6 +44,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 ## Fila de IDs estruturados
 
 - **90** IDs distintos sem imagem: NPC/objeto: 90, Monstros: 0, Itens: 0.
+- Objetos regionais sem ID numérico: **3/3** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.
 - **0** mapas diretos sem imagem (códigos exatos); aparecem em mapPending e no recorte directPending. Referências sem ID estão na tabela por grupo.
 - Itens Éden sem identidade: 0; ocorrências sem identidade nos episódios: 772.
 

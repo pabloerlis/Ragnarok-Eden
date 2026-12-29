@@ -28,6 +28,13 @@ distingue imagens, IDs sem raster e entidades sem ID. Mapas ausentes são
 registrados no inventário, não tratados como PNGs numéricos do pipeline.
 Não confundir a fila por ID com a contagem de monstros por nome; elas se cruzam.
 
+Desde 1.27.25, `objectTargets` e `objectPending` incluem os três objetos
+regionais sem ID numérico. As chaves `object:alberta-caixas-antigas`,
+`object:alberta-objeto-suspeito` e `object:payon-poco` são identificadores
+locais, validados contra a fonte exata da missão. Aparecem no importador
+local e no pacote web. A imagem só entra na cobertura quando o raster
+correspondente está no pacote; a chave em si não conta como imagem.
+
 ### Entrada revisada
 
 `docs/visual-sources.json` é o registro persistente de imagens **com direito

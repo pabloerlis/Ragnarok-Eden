@@ -280,3 +280,10 @@ Execute [RETOMADA.md](RETOMADA.md), seção **Próxima ação**, usando os núme
 - Leno 3894, Caetano 7921, Lulu 4898 e Nahadan 2577 identificados por nome/código e coordenada. Vestígios 3895 substitui o ID antigo 3894. Biólogo 2973 e Fantasma do Drake 190 tiveram identidade reconfirmada. Nahadan aparece nas três missões Lago do Abismo, não no lugar do Pescador Raimundo.
 - Direto 86/110 NPC/objeto (21 IDs pendentes, 3 objetos sem ID), 311/311 monstros, 43/43 itens, 181/181 mapas, 7/7 placas. Geral 245/320 NPC/objeto. 1128 rasters, nenhum raster novo.
 - Sem APK novo. Android físico a cargo do proprietário. Próximo passo: 21 imagens diretas sem arquivo correspondente e três objetos dinâmicos; não avançar para acessos antes de esgotar as pendências diretas.
+
+## 29/12/2026 — 1.27.25, suporte a imagens de objetos regionais sem ID numérico
+
+- Caixas Antigas, Objeto Suspeito e Poço têm chaves locais estáveis e fonte regional documentada; nenhuma atribuição artificial de ID do jogo. O Objeto Suspeito preserva treasure01 60/156; coordenadas dos outros dois continuam sem confirmação.
+- Importador local, pacote web, lista de referências, fila/validador e renderização agora aceitam essas três chaves, rejeitam chaves/fontes desconhecidas e exibem pendência enquanto não há arquivo. O teste sintético fica apenas na suíte e não é contabilizado.
+- Confirmada Noviça Thelma 6904 (#916) na ficha LATAM; não há PNG desse sprite no acervo disponível. Cobertura direta inalterada 86/110; 24 lacunas reais. Nenhum raster novo nesta versão.
+- Sem mudança nativa no Android; catálogo 1.27.25.

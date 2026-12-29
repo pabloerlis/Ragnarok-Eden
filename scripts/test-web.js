@@ -36,6 +36,10 @@ assert.throws(()=>visuals.parse(visualPack([{...latamRow,source:'https://latamro
 assert.throws(()=>visuals.parse(visualPack([{...visualRow,source:visualRow.source+'\n'}])),/corresponde/);
 const localRow={...latamRow,provenance:{type:'local',filename:'captura.png',description:'captura própria de teste',confirmed:true}};
 delete localRow.imageSource;
+const objectRow={...localRow,key:'object:payon-poco',name:'Poço',source:data.regionalObjectReferences['payon-poco'].source};
+assert.equal(visuals.parse(visualPack([objectRow]))[0].key,'object:payon-poco');
+assert.throws(()=>visuals.parse(visualPack([{...objectRow,key:'object:inventado'}])),/corresponde/);
+assert.throws(()=>visuals.parse(visualPack([{...objectRow,source:data.regionalObjectReferences['alberta-objeto-suspeito'].source}])),/corresponde/);
 const acceptedLocal=visuals.parse(visualPack([localRow]))[0];
 assert.equal(acceptedLocal.provenance.filename,'captura.png');
 assert.equal(acceptedLocal.provenance.description,'captura própria de teste');
@@ -51,6 +55,7 @@ assert.throws(()=>visuals.parse(visualPack([{...latamRow,imageSource:'https://la
 const episodeData=JSON.parse(fs.readFileSync('web/episodes.json','utf8'));
 const knownRefs=visuals.references(data,episodeData),knownKeys=new Set(knownRefs.map(r=>r.key));
 assert.equal(knownRefs.length,knownKeys.size);
+for(const id of Object.keys(data.regionalObjectReferences))assert.ok(knownKeys.has("object:"+id));
 for(const q of data.quests)for(const m of q.maps)assert.ok(knownKeys.has("map:"+m),m);
 for(const [name,r] of Object.entries(data.monsterReferences))assert.ok(knownKeys.has('mob:'+r.id),name);
 for(const r of Object.values(data.itemReferences))assert.ok(knownKeys.has('item:'+r.id));
@@ -128,6 +133,14 @@ setImmediate(()=>{
   const lakeQuests=run("db.quests.filter(q=>['120-140-120-dragoes-do-lago','120-140-120-dragoes-do-subsolo','120-140-120-dragao-do-tesouro'].includes(q.id))");
   assert.equal(lakeQuests.length,3);
   for(const q of lakeQuests){assert.equal(q.npc,'Nahadan');assert.equal(q.npcCoord,'hugel 69 121');}
+  const objectTest=run("db.quests.find(q=>q.id==='40-69-50-ritual-de-exorcismo').regionalObjects[0]");
+  context.objectTest=objectTest;
+  assert.match(run('regionalObjectVisual(objectTest)'),/Imagem pendente/);
+  run("var previousVisuals=window.EdenVisuals;window.EdenVisuals={sourceMatches:(key,src)=>key==='object:payon-poco'&&src===db.regionalObjectReferences['payon-poco'].source,get:(kind,id)=>kind==='object'&&id==='payon-poco'?'data:image/png;base64,AAAA':''}");
+  assert.match(run('regionalObjectVisual(objectTest)'),/<img[^>]+alt="Poço"/);
+  assert.doesNotMatch(run('regionalObjectVisual(objectTest)'),/Imagem pendente/);
+  assert.doesNotMatch(run("regionalObjectVisual({...objectTest,objectKey:'inventado'})"),/<img/);
+  run('window.EdenVisuals=previousVisuals');
   // Each verified alias must render an existing packed PNG, not an external link.
   for(const shard of fs.readdirSync('web').filter(x=>/^packed-visuals-\d+\.js$/.test(x)).sort()){vm.runInContext(fs.readFileSync('web/'+shard,'utf8'),context);}
   for(const file of fs.readdirSync('docs').filter(x=>/^visual-reuso-sprites-.*\.json$/.test(x))){

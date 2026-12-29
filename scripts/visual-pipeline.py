@@ -24,7 +24,12 @@ ROOT = Path(__file__).resolve().parents[1]
 MAX_IMAGE = 262_500
 MAX_BUNDLE = 8_000_000
 MAX_ENCRYPTED_PLAIN = 5_900_000
-KEY = re.compile(r"(?:(?:npc|mob|item):[1-9][0-9]{0,8}|map:[a-z0-9_]{1,40})")
+KEY = re.compile(r"(?:(?:npc|mob|item):[1-9][0-9]{0,8}|map:[a-z0-9_]{1,40}|object:[a-z0-9-]{1,60})")
+OBJECT_SOURCES = {
+    "alberta-caixas-antigas": "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta",
+    "alberta-objeto-suspeito": "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta",
+    "payon-poco": "https://ragnaplace.com/en/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Payon",
+}
 SHA = re.compile(r"[0-9a-f]{64}")
 MIME = {"PNG": "image/png", "JPEG": "image/jpeg", "GIF": "image/gif", "WEBP": "image/webp"}
 
@@ -44,6 +49,7 @@ def digest(raw):
 def source_matches(key, url):
     if not isinstance(key,str) or not KEY.fullmatch(key) or not isinstance(url,str):return False
     kind, ident = key.split(":")
+    if kind=="object":return ident in OBJECT_SOURCES and url==OBJECT_SOURCES[ident]
     if kind=="map":
         return bool(re.fullmatch(rf"https://ragnaplace\.com/(?:(?:pt|en|es|de|zh-s|zh-t|ja)/ro/latam|pt/laro-pt)/map/{ident}(?:/[a-z0-9-]+)?/?",url)) or url in (f"https://latamro.com/mapa/{ident}",f"https://latamro.com/mapa/{ident}/")
     return isinstance(url, str) and bool(re.fullmatch(
@@ -70,7 +76,7 @@ def inventory(repo, include_access=True):
             if file.is_file() and digest(file.read_bytes())==row["sha256"]:
                 if re.fullmatch(r"map:[a-z0-9_]{1,40}",key): git_map_keys.add(key)
                 elif KEY.fullmatch(key): git_keys.add(key)
-    plan = audit["inventory"](catalog, episodes, {k for k in known_public if not k.startswith("map:")}|git_keys, [], "local-checkout", sprites, include_rows=True)
+    plan = audit["inventory"](catalog, episodes, {k for k in known_public if not k.startswith(("map:","object:"))}|git_keys, [], "local-checkout", sprites, include_rows=True)
     plan["coverage"]["historicalNamedMonsters"] = len(sprites)
     plan["coverage"]["publicBundle"] = len(known_public)
     plan["coverage"]["gitIndexed"] = len(git_keys | git_map_keys)
@@ -102,11 +108,24 @@ def inventory(repo, include_access=True):
     plan["mapTargets"]=[map_targets[key] for key in sorted(map_targets)]
     plan["mapPending"]=[r for r in plan["mapTargets"] if not (r["historicalLocal"] or r["coveredByPack"])]
 
+    # Regional objects have exact documented identities without game NPC IDs.
+    # Keep this inventory separate so numeric-ID metrics remain truthful.
+    object_targets=[]
+    for ident,ref in sorted(catalog.get("regionalObjectReferences",{}).items()):
+        key="object:"+ident
+        if not source_matches(key,ref.get("source")):raise ValueError("Objeto regional sem fonte exata: "+ident)
+        contexts=[{"type":"eden-object","board":q["board"],"quest":q["id"]} for q in catalog["quests"]
+                  if any(o.get("objectKey")==ident for o in q.get("regionalObjects",[]))]
+        object_targets.append({"key":key,"kind":"object","name":ref["name"],"sources":[ref["source"]],
+                               "historicalLocal":False,"coveredByPack":key in known_public,"contexts":contexts})
+    plan["objectTargets"]=object_targets
+    plan["objectPending"]=[r for r in object_targets if not r["coveredByPack"]]
+
     # A mission-oriented report includes map codes and missing NPC identities,
     # even when they are absent from the exact numeric-ID registry.
     from collections import defaultdict
     boards=defaultdict(list)
-    covered_keys={r["key"] for r in plan["identified"]+plan["mapTargets"] if r["historicalLocal"] or r["coveredByPack"]}
+    covered_keys={r["key"] for r in plan["identified"]+plan["mapTargets"]+plan["objectTargets"] if r["historicalLocal"] or r["coveredByPack"]}
     for quest in catalog["quests"]:
         entities=[]
         def record(kind,name,key,local=False):
@@ -162,7 +181,7 @@ def inventory(repo, include_access=True):
             ref=catalog["npcReferences"][coord]
             record("npc",ref["name"],f"npc:{ref['id']}",bool(ref.get("image")))
         for obj in quest.get("regionalObjects",[]):
-            record("npc",obj["name"],None)
+            record("npc",obj["name"],"object:"+obj["objectKey"] if obj.get("objectKey") else None)
         for obj in quest["objectives"]:
             name=obj["target"]
             kind="mob" if obj["action"]=="caçar" else "item"
@@ -301,7 +320,7 @@ def acquire(entry, cache, registry_dir, fetcher=fetch_url):
 
 
 def build(registry, plan, baseline, cache, registry_dir, fetcher=fetch_url):
-    targets = {r["key"]: r for r in plan["identified"]+plan.get("mapTargets",[])}
+    targets = {r["key"]: r for r in plan["identified"]+plan.get("mapTargets",[])+plan.get("objectTargets",[])}
     rows = list(baseline["images"])
     seen = {r["key"] for r in rows}
     entries = validate_registry(registry, targets, {r["key"]:r for r in rows})
@@ -412,14 +431,14 @@ def main():
         if args.direct:
             eligible=[m for b,ms in report["missionsByBoard"].items() if b not in ("SJM","Diárias") and (not args.board or b==args.board) for m in ms]
             keys={e["key"] for m in eligible for e in m["entities"] if e["status"]=="pending"}
-            report["directPending"]=[r for r in report["pending"]+report["mapPending"] if r["key"] in keys]
+            report["directPending"]=[r for r in report["pending"]+report["mapPending"]+report["objectPending"] if r["key"] in keys]
             report["directScope"]=args.board or "Placas do Éden"
         args.out.write_bytes(wire(report))
         if not 0 <= args.next <= 100:
             p.error("--next deve estar entre 0 e 100")
         c=report["coverage"]
         print(f'Imagens históricas: {c["historicalNamedMonsters"]}; bundle público: {c["publicBundle"]}; Git por ID: {c["gitIndexed"]}; IDs pendentes: {c["missingUnique"]}; ocorrências sem ID em episódios: {c["unresolved"]}; itens Éden sem ID: {c["unresolvedQuestItemNames"]}; envelope: {c["encryptedEnvelope"]}.')
-        pending=report["pending"]+(report["mapPending"] if args.direct else [])
+        pending=report["pending"]+((report["mapPending"]+report["objectPending"]) if args.direct else [])
         if args.board or args.direct:
             missions=report["missionsByBoard"].get(args.board) if args.board else [m for board,ms in report["missionsByBoard"].items() if board not in ("SJM","Diárias") for m in ms]
             if missions is None: p.error("Placa não encontrada")
@@ -429,8 +448,9 @@ def main():
             keys={e["key"] for e in unique.values() if e["status"]=="pending"}
             for kind in sorted({k[0] for k in unique}):
                 counts=Counter(e["status"] for e in unique.values() if e["kind"]==kind)
-                print(f"{kind}: {counts['image']}/{sum(counts.values())} com imagem; {counts['pending']} pendentes; {counts['identity']} sem ID")
+                print(f"{kind}: {counts['image']}/{sum(counts.values())} com imagem; {counts['pending']} pendentes; {counts['identity']} sem referência")
             pending=[r for r in pending if r["key"] in keys]
+            if args.direct:print(f"Objetos regionais sem ID numérico: {sum(r['kind']=='object' for r in pending)} pendentes (chaves locais).")
         for r in pending[:args.next]:
             print(f"{r['key']}\t{r['name']}\t{r['sources'][0] if r['sources'] else ''}")
         return

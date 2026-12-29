@@ -227,6 +227,15 @@ require(isinstance(npc_refs, dict), "Referências de NPC inválidas")
 for coord, ref in npc_refs.items():
     require(exact_coord(coord), f"Coordenada de referência NPC inválida: {coord}")
     check_npc_ref(ref, coord, "npcs")
+# Object references are based on an exact quest/source, not fabricated NPC IDs.
+object_refs = data.get("regionalObjectReferences", {})
+object_sources = runpy.run_path(str(root.parent/"scripts/visual-pipeline.py"))["OBJECT_SOURCES"]
+require(isinstance(object_refs,dict) and set(object_refs)==set(object_sources), "Referências de objetos regionais divergentes")
+for ident, ref in object_refs.items():
+    require(isinstance(ref,dict) and nonempty(ref.get("name")) and ref.get("source")==object_sources[ident]
+            and ("coord" not in ref or exact_coord(ref["coord"])) and "id" not in ref,
+            f"Identidade de objeto regional inválida: {ident}")
+used_objects=set()
 for quest in quests:
     if "regionalNpcCoords" in quest:
         coords=quest["regionalNpcCoords"]
@@ -238,6 +247,15 @@ for quest in quests:
         objects=quest["regionalObjects"]
         require(quest["kind"]=="plate" and bool(quest.get("regionalNpcCoords")) and isinstance(objects,list) and objects and all(isinstance(o,dict) and nonempty(o.get("name")) and nonempty(o.get("note")) and ("coord" not in o or exact_coord(o["coord"])) for o in objects),f"Objeto regional inválido: {quest['id']}")
         require(len({o["name"] for o in objects})==len(objects),f"Objetos regionais duplicados: {quest['id']}")
+        for obj in objects:
+            ident=obj.get("objectKey")
+            ref=object_refs.get(ident,{})
+            require(ref.get("name")==obj["name"] and ref.get("coord")==obj.get("coord")
+                    and ref.get("source") in [sources[k] for k in quest["sources"]],
+                    f"Objeto regional sem referência exata: {quest['id']}/{ident}")
+            used_objects.add(ident)
+require(used_objects==set(object_refs),"Objeto regional sem missão")
+
 
 board_refs = data.get("boardReferences", {})
 require(isinstance(board_refs, dict), "Referências de placa inválidas")
@@ -257,7 +275,7 @@ bundle_keys = set()
 source_matches=runpy.run_path(str(root.parent/"scripts/visual-pipeline.py"))["source_matches"]
 for rec in bundle["images"]:
     key = rec.get("key") if isinstance(rec, dict) else None
-    require(isinstance(key, str) and bool(re.fullmatch(r"(?:(?:npc|mob|item):[1-9]\d{0,8}|map:[a-z0-9_]{1,40})", key))
+    require(isinstance(key, str) and bool(re.fullmatch(r"(?:(?:npc|mob|item):[1-9]\d{0,8}|map:[a-z0-9_]{1,40}|object:[a-z0-9-]{1,60})", key))
             and key not in bundle_keys, "Identidade visual incorporada inválida/duplicada")
     bundle_keys.add(key)
     kind, ident = key.split(":")
@@ -307,7 +325,7 @@ print(f"Somente ficha online: {len(named_targets)-mob_local} monstros; "
 # Validate structured episode visual entities and report independent coverage.
 episode_catalog = read_json(root / "episodes.json")
 episode_images = set()
-known_bundle_keys = {f"npc:{ref['id']}" for ref in [*npc_refs.values(), *board_refs.values()]} | {f"mob:{ref['id']}" for ref in monster_refs.values()}
+known_bundle_keys = {"object:"+ident for ident in object_refs} | {f"npc:{ref['id']}" for ref in [*npc_refs.values(), *board_refs.values()]} | {f"mob:{ref['id']}" for ref in monster_refs.values()}
 for ep in episode_catalog["episodes"]:
     entries = [x for ph in ep["main"] + ep["side"] for x in ph["steps"]] + ep["daily"] + ep["equipment"]
     entities = {}

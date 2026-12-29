@@ -50,10 +50,10 @@ for mission in plan["missionsByBoard"]["40–69"]:
 
 for mission in plan["missionsByBoard"]["40–69"]:
     if mission["id"] in {"40-69-40-resgatar-amigos","40-69-40-barata-do-mar","40-69-40-tesouro-do-mar","40-69-40-limpando-o-navio","40-69-40-navio-assombrado"}:
-        npcs={e["key"] for e in mission["entities"] if e["kind"]=="npc" and e["key"]}
-        unresolved={e["name"] for e in mission["entities"] if e["kind"]=="npc" and e["status"]=="identity"}
+        npcs={e["key"] for e in mission["entities"] if e["kind"]=="npc" and (e["key"] or "").startswith("npc:")}
+        objects={e["name"] for e in mission["entities"] if (e["key"] or "").startswith("object:")}
         assert npcs=={"npc:125","npc:7568","npc:191","npc:66","npc:190","npc:79"}, mission["id"]
-        assert unresolved=={"Caixas Antigas","Objeto Suspeito"}
+        assert objects=={"Caixas Antigas","Objeto Suspeito"}
     if mission["id"] in {"40-69-40-guerra-na-praia","40-69-40-catador-de-ostras"}:
         assert {e["key"] for e in mission["entities"] if e["kind"]=="npc"}=={"npc:2575"}
 
@@ -66,11 +66,17 @@ for mission in plan["missionsByBoard"]["40–69"]:
     if mission["id"]=="40-69-40-a-caixa-da-mumia":
         assert {e["key"] for e in mission["entities"] if e["kind"]=="npc"}=={"npc:5138","npc:4477","npc:4803","npc:4805","npc:4733"}
     if mission["id"]=="40-69-50-oferenda-aos-espiritos":
-        npcs={e["key"] for e in mission["entities"] if e["kind"]=="npc" and e["key"]}
+        npcs={e["key"] for e in mission["entities"] if e["kind"]=="npc" and (e["key"] or "").startswith("npc:")}
         assert npcs=={"npc:5643","npc:5431","npc:5458","npc:5472"}|{f"npc:{i}" for i in range(5478,5494)}
         assert any(e["key"]=="map:pay_dun03" for e in mission["entities"])
         assert not any(e["key"]=="map:pay_dun02" for e in mission["entities"])
 
+assert {r["key"] for r in plan["objectTargets"]}=={"object:alberta-caixas-antigas","object:alberta-objeto-suspeito","object:payon-poco"}
+assert {r["key"] for r in plan["objectPending"]} == {r["key"] for r in plan["objectTargets"] if not r["coveredByPack"]}
+assert all(r["contexts"] for r in plan["objectTargets"])
+assert m["source_matches"]("object:payon-poco","https://ragnaplace.com/en/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Payon")
+assert not m["source_matches"]("object:payon-poco","https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta")
+assert not m["source_matches"]("object:inventado","https://ragnaplace.com/en/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Payon")
 # Access references now enter each mission's visual queue by exact coordinate.
 advanced=next(q for q in plan["missionsByBoard"]["130+"] if q["name"]=="Sauna Meditatio")
 assert any(e["key"]=="npc:672" and e["status"]=="image" for e in advanced["entities"])
@@ -108,6 +114,11 @@ with tempfile.TemporaryDirectory() as temp:
     entry_map={"key":map_target["key"],"file":"map.png","sha256":m["digest"](raw),"approved":True,"permission":"Original synthetic fixture","rightsHolder":"Test fixture","evidence":"https://example.org/test"}
     packed,_=m["build"]({"schema":1,"images":[entry_map]},plan,{"schema":1,"images":[]},root_temp/"cache",root_temp)
     assert packed["images"][0]["key"]=="map:iz_dun02" and packed["images"][0]["source"]==map_target["sources"][0]
+    object_entry=entry_map|{"key":"object:payon-poco"}
+    packed_object,_=m["build"]({"schema":1,"images":[object_entry]},plan,{"schema":1,"images":[]},root_temp/"cache",root_temp)
+    assert packed_object["images"][0]["key"]=="object:payon-poco"
+    subprocess.run(["node","-e","const fs=require('fs'),vm=require('vm');const c=vm.createContext({window:{},atob});vm.runInContext(fs.readFileSync('web/private-visuals.js','utf8'),c);const r=c.window.EdenVisuals.parseBundle(fs.readFileSync(0,'utf8'));if(r.length!==1||r[0].key!=='object:payon-poco')process.exit(1);"],input=m["wire"](packed_object),cwd=root,check=True)
+
 
 entry = {"key":target["key"],"url":"https://example.org/fixture.png","sha256":m["digest"](raw),
          "approved":True,"permission":"Original test fixture for this regression only",
