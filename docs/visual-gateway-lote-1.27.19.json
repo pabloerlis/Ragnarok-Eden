@@ -1,0 +1,2872 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.19",
+  "origin": "render.ragnaplace.com gateway (monstros, action-0) e static.divine-pride.net coleção (itens)",
+  "processing": "Renders APNG convertidos em quadro estático (chunks acTL/fcTL/fdAT removidos).",
+  "mobs": [
+    {
+      "key": "mob:20275",
+      "name": "Arqueiro Wootan",
+      "stage": "diárias",
+      "file": "assets/mobs/arqueiro-wootan.png",
+      "dpIdentity": "Ancient Wootan Shooter",
+      "bytes": 11583,
+      "sha256": "5fcb1493d3be0d62daffe7828d6f1ee5272d206e2d63a9276d054d3e270fbff3"
+    },
+    {
+      "key": "mob:20525",
+      "name": "Bafinho Caótico",
+      "stage": "diárias",
+      "file": "assets/mobs/bafinho-caotico.png",
+      "dpIdentity": "Chaos Baphomet Jr.",
+      "bytes": 3681,
+      "sha256": "fed256d3374463eeebce2f62cf417ae030de61fe0241b621dec274ba5555f80d"
+    },
+    {
+      "key": "mob:20803",
+      "name": "Deviace Abismal",
+      "stage": "diárias",
+      "file": "assets/mobs/deviace-abismal.png",
+      "dpIdentity": "Abysmal Deviace",
+      "bytes": 3299,
+      "sha256": "ea8b76d99cad59a950d9d9e96d57373676f51ac9ab84a036d0411693e1d7c1a0"
+    },
+    {
+      "key": "mob:20274",
+      "name": "Disparador de Pedras",
+      "stage": "diárias",
+      "file": "assets/mobs/disparador-de-pedras.png",
+      "dpIdentity": "Ancient Stone Shooter",
+      "bytes": 10318,
+      "sha256": "617f46a27fece25d726fb98eb66bb79f1b148e714c571039a1c2376348f254ae"
+    },
+    {
+      "key": "mob:20810",
+      "name": "Dramoh Abismal",
+      "stage": "diárias",
+      "file": "assets/mobs/dramoh-abismal.png",
+      "dpIdentity": "Abysmal King Dramoh",
+      "bytes": 8198,
+      "sha256": "c2d5b90a5911bfbc30d0be5dfb70d67a1fea559ba9d09025ee5ad000fb47c31b"
+    },
+    {
+      "key": "mob:20809",
+      "name": "Fen Abismal",
+      "stage": "diárias",
+      "file": "assets/mobs/fen-abismal.png",
+      "dpIdentity": "Abysmal Phen",
+      "bytes": 3541,
+      "sha256": "5fe5c23c5f23b6846f53ae9215d661ad2e67197f1f0059e1f195401460275f8b"
+    },
+    {
+      "key": "mob:20262",
+      "name": "Fragmento de Alma",
+      "stage": "diárias",
+      "file": "assets/mobs/fragmento-de-alma.png",
+      "dpIdentity": "Soul Fragment",
+      "bytes": 1880,
+      "sha256": "cc831b154e5fa70aff41092bafaf208908a12df9089936657d568f728fde11a9"
+    },
+    {
+      "key": "mob:20529",
+      "name": "Ghostring Caótico",
+      "stage": "diárias",
+      "file": "assets/mobs/ghostring-caotico.png",
+      "dpIdentity": "Chaos Ghostring",
+      "bytes": 2709,
+      "sha256": "5fc0603f9642fe3f6ef00f32d7d544d848d95f04fd81013dab245dd72122bf3b"
+    },
+    {
+      "key": "mob:21387",
+      "name": "Guerreiro Andre",
+      "stage": "diárias",
+      "file": "assets/mobs/guerreiro-andre.png",
+      "dpIdentity": "Diligent Soldier Andre",
+      "bytes": 5124,
+      "sha256": "5342d263a342135c42b695e20beeb3515fccccc0c86f4c47d99c78362d785b2f"
+    },
+    {
+      "key": "mob:20528",
+      "name": "Louva-Caos",
+      "stage": "diárias",
+      "file": "assets/mobs/louva-caos.png",
+      "dpIdentity": "Chaos Mantis",
+      "bytes": 3635,
+      "sha256": "b3c8234730c38547c778640e0052649065e284bb56fa4e89f70c3369ac9cb4c3"
+    },
+    {
+      "key": "mob:20276",
+      "name": "Lutador Wootan",
+      "stage": "diárias",
+      "file": "assets/mobs/lutador-wootan.png",
+      "dpIdentity": "Ancient Wootan Fighter",
+      "bytes": 12417,
+      "sha256": "9fa5ee5a06fbbc604573004fa8cc94ce372b06a47774088361bb18b312b5d496"
+    },
+    {
+      "key": "mob:20530",
+      "name": "Mantis Caótico",
+      "stage": "diárias",
+      "file": "assets/mobs/mantis-caotico.png",
+      "dpIdentity": "Chaos Killer Mantis",
+      "bytes": 4179,
+      "sha256": "3f87c0eea40d78525a91496cdd5bd4473f039857a341c8986dc95bef19254090"
+    },
+    {
+      "key": "mob:20804",
+      "name": "Marse Abismal",
+      "stage": "diárias",
+      "file": "assets/mobs/marse-abismal.png",
+      "dpIdentity": "Abysmal Marse",
+      "bytes": 3456,
+      "sha256": "7a21f18b6e7d6e4f48f7f46fcacd093857a76ad26429dbefe6a4d51fe32a39ba"
+    },
+    {
+      "key": "mob:20272",
+      "name": "Megalith Ancestral",
+      "stage": "diárias",
+      "file": "assets/mobs/megalith-ancestral.png",
+      "dpIdentity": "Ancient Megalith",
+      "bytes": 5619,
+      "sha256": "b57fa23113cf05a387334d143451ce59322c92c2d0e4a51b7b46e5fe27b1e122"
+    },
+    {
+      "key": "mob:20527",
+      "name": "Mosca Caótica",
+      "stage": "diárias",
+      "file": "assets/mobs/mosca-caotica.png",
+      "dpIdentity": "Chaos Hunter Fly",
+      "bytes": 2986,
+      "sha256": "961b10e02c4a2fd4cb57a676559df5edb1de61d983cb2f6b68ff49ee4ccc7761"
+    },
+    {
+      "key": "mob:20263",
+      "name": "Obsidiana Sinistra",
+      "stage": "diárias",
+      "file": "assets/mobs/obsidiana-sinistra.png",
+      "dpIdentity": "Sinister Dwelling Obsidian",
+      "bytes": 2641,
+      "sha256": "97b441dc9b9c237b03def91ceec4bff9c80b1a607ee5aec4e14cba5d915c1d2b"
+    },
+    {
+      "key": "mob:20807",
+      "name": "Peixe Abismal",
+      "stage": "diárias",
+      "file": "assets/mobs/peixe-abismal.png",
+      "dpIdentity": "Abysmal Swordfish",
+      "bytes": 5736,
+      "sha256": "999fa0c15bc1c0f65f90e090d4f2f85ade28b4312e833ed140c7f97011f4bdf5"
+    },
+    {
+      "key": "mob:21390",
+      "name": "Piere Diligente",
+      "stage": "diárias",
+      "file": "assets/mobs/piere-diligente.png",
+      "dpIdentity": "Diligent Piere",
+      "bytes": 3132,
+      "sha256": "9cc291d7b7327f4ca7c5713d19cfc4b04a55e8457f0b199d3bf4a654c7e40b41"
+    },
+    {
+      "key": "mob:20531",
+      "name": "Poporing Caótico",
+      "stage": "diárias",
+      "file": "assets/mobs/poporing-caotico.png",
+      "dpIdentity": "Chaos Poporing",
+      "bytes": 2684,
+      "sha256": "9dd48c7dc0c579e5614d5d9eb095f275689f0ba507a367881d9cb8cbba113aad"
+    },
+    {
+      "key": "mob:20806",
+      "name": "Sedora Abismal",
+      "stage": "diárias",
+      "file": "assets/mobs/sedora-abismal.png",
+      "dpIdentity": "Abysmal Sedora",
+      "bytes": 6280,
+      "sha256": "328678cab48550ac206d796c812b40782e585abf21737bb07ce5ae3f2c114f4d"
+    },
+    {
+      "key": "mob:20526",
+      "name": "Sorrateiro Caótico",
+      "stage": "diárias",
+      "file": "assets/mobs/sorrateiro-caotico.png",
+      "dpIdentity": "Chaos Side Winder",
+      "bytes": 2891,
+      "sha256": "267d233e46adf28993101755b4823de5fd45f47f5b107d5d2d7056925dcda2b7"
+    },
+    {
+      "key": "mob:20801",
+      "name": "Sropho Abismal",
+      "stage": "diárias",
+      "file": "assets/mobs/sropho-abismal.png",
+      "dpIdentity": "Abysmal Sropho",
+      "bytes": 6887,
+      "sha256": "8fe1de89b7e833a4120b26cb1e52123ed3ebadcc7cf1663affffc68c1b54cd42"
+    },
+    {
+      "key": "mob:20808",
+      "name": "Strouf Abismal",
+      "stage": "diárias",
+      "file": "assets/mobs/strouf-abismal.png",
+      "dpIdentity": "Abysmal Strouf",
+      "bytes": 12045,
+      "sha256": "dab9c8144541bc985d3796c639c95b5f48419cd118e56b9378db327a24be09e5"
+    },
+    {
+      "key": "mob:20532",
+      "name": "Talo Caótico",
+      "stage": "diárias",
+      "file": "assets/mobs/talo-caotico.png",
+      "dpIdentity": "Chaotic Stem Worm",
+      "bytes": 3675,
+      "sha256": "ada369d6fbf8ed605027d2c391f01a5d0a164f5d90d64da1301e55a449d5aeab"
+    },
+    {
+      "key": "mob:20270",
+      "name": "Trilobita Ancestral",
+      "stage": "diárias",
+      "file": "assets/mobs/trilobita-ancestral.png",
+      "dpIdentity": "Ancient Tri Joint",
+      "bytes": 3197,
+      "sha256": "38db2cda95e4081c0f36c8a65cf9044e18d99125dbe395b0e5e9612bc8f1c9fe"
+    },
+    {
+      "key": "mob:20256",
+      "name": "Ursinho Amarelo",
+      "stage": "diárias",
+      "file": "assets/mobs/ursinho-amarelo.png",
+      "dpIdentity": "Yellow Teddy Bear",
+      "bytes": 2817,
+      "sha256": "662f4037952b1a342e1d5dde0dad79a7e90a980c0c044a565f15228252b64f29"
+    },
+    {
+      "key": "mob:20259",
+      "name": "Ursinho Azul",
+      "stage": "diárias",
+      "file": "assets/mobs/ursinho-azul.png",
+      "dpIdentity": "Blue Teddy Bear",
+      "bytes": 3193,
+      "sha256": "2997a6c5171fe47f400b6e05e570acc21298f3f4252f80f5b204eeffac2f0fc4"
+    },
+    {
+      "key": "mob:20258",
+      "name": "Ursinho Branco",
+      "stage": "diárias",
+      "file": "assets/mobs/ursinho-branco.png",
+      "dpIdentity": "White Teddy Bear",
+      "bytes": 2792,
+      "sha256": "9fb542570a22daca2402d16c0614203a4eb56e86f3e2821c073e30bfe4c74ea7"
+    },
+    {
+      "key": "mob:20257",
+      "name": "Ursinho Verde",
+      "stage": "diárias",
+      "file": "assets/mobs/ursinho-verde.png",
+      "dpIdentity": "Green Teddy Bear",
+      "bytes": 2850,
+      "sha256": "ed0f5dc0e062f8756f3feb0b9e8210bd1d4bf5af73138247b5f6aa4ef90c346d"
+    },
+    {
+      "key": "mob:20255",
+      "name": "Ursinho Vermelho",
+      "stage": "diárias",
+      "file": "assets/mobs/ursinho-vermelho.png",
+      "dpIdentity": "Red Teddy Bear",
+      "bytes": 2942,
+      "sha256": "e49418bb73d3064e2526a80216c227eda68e14362613f86d43838b5818b1d085"
+    },
+    {
+      "key": "mob:21394",
+      "name": "Vitata Diligente",
+      "stage": "diárias",
+      "file": "assets/mobs/vitata-diligente.png",
+      "dpIdentity": "Diligent Vitata",
+      "bytes": 2240,
+      "sha256": "17aff6422df6d8380ded658e338493a26252cd64d22fbfaf62077960c0eb1c37"
+    },
+    {
+      "key": "mob:20365",
+      "name": "Caput",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-20365.png",
+      "dpIdentity": "Twin Caput",
+      "bytes": 2958,
+      "sha256": "a56209849fb6ed25beeda11275c5e825b428794ff249eb6157499ec877823901"
+    },
+    {
+      "key": "mob:3627",
+      "name": "Caça-Coração",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-3627.png",
+      "dpIdentity": "Heart Hunter Guard",
+      "bytes": 4106,
+      "sha256": "70b753a74a64e74f8e4177345d8ff3f9b0af80b74dec862648f8658ee1919524"
+    },
+    {
+      "key": "mob:20361",
+      "name": "Dolor",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-20361.png",
+      "dpIdentity": "Dolor",
+      "bytes": 6992,
+      "sha256": "35be9ad8a38c3291c87e2b1e571bfcfb76e02124b3ce23d583e0dd745e480db5"
+    },
+    {
+      "key": "mob:20340",
+      "name": "EL-A17T",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-20340.png",
+      "dpIdentity": "EL",
+      "bytes": 23542,
+      "sha256": "e0415c543c1e33c4fef34a567c2b4a97a68a92752026a457569127d8cbf10f68"
+    },
+    {
+      "key": "mob:20352",
+      "name": "Gás Venenoso (Gás Letal)",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-20352.png",
+      "dpIdentity": "Fatal Pompom",
+      "bytes": 4378,
+      "sha256": "0924b9a9e08af9d8eaf847e83c7bcca054b673e38b88da0c2974506b200aa6da"
+    },
+    {
+      "key": "mob:20363",
+      "name": "Venenum",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-20363.png",
+      "dpIdentity": "Venenum",
+      "bytes": 5495,
+      "sha256": "93fd1ff2d8a77ce9475cc642e754cba7f2b7355602ff36d38bea7ae5dcb90ae2"
+    },
+    {
+      "key": "mob:20353",
+      "name": "Vítima (Cobaia Detida)",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-20353.png",
+      "dpIdentity": "Gloomy Crob",
+      "bytes": 6992,
+      "sha256": "35be9ad8a38c3291c87e2b1e571bfcfb76e02124b3ce23d583e0dd745e480db5"
+    },
+    {
+      "key": "mob:20630",
+      "name": "Beta Quebrada",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-20630.png",
+      "dpIdentity": "Broken Beta",
+      "bytes": 5089,
+      "sha256": "6871eb8cc06a39315fbf98f1b64d01a29d599a01aafd209bc57058e624503117"
+    },
+    {
+      "key": "mob:3448",
+      "name": "Amdarais Imortal",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-3448.png",
+      "dpIdentity": "Powerful Amdarais",
+      "bytes": 6437,
+      "sha256": "aff2a4eb30e57de541dfc459a9eee7b5b0c20bc61cf4a8dfe5ca6f9254b8cab2"
+    },
+    {
+      "key": "mob:3445",
+      "name": "Arqueiro Imortal",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-3445.png",
+      "dpIdentity": "Powerful Archer Skeleton",
+      "bytes": 5863,
+      "sha256": "bd10ae6d2410f1fc3fc2729dc37eab90d88afb3723e8183d7623199b0da5636b"
+    },
+    {
+      "key": "mob:3450",
+      "name": "Bijou",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-3450.png",
+      "dpIdentity": "Bijou",
+      "bytes": 9554,
+      "sha256": "77dc905493b3fb57ab08a32410d23117e8fb360e2b5eec06b5428804e055725a"
+    },
+    {
+      "key": "mob:3626",
+      "name": "Caça-Coração Gigante",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-3626.png",
+      "dpIdentity": "Upgraded Heart Hunter",
+      "bytes": 4106,
+      "sha256": "70b753a74a64e74f8e4177345d8ff3f9b0af80b74dec862648f8658ee1919524"
+    },
+    {
+      "key": "mob:3630",
+      "name": "Elena Bolkova",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-3630.png",
+      "dpIdentity": "Elena Bolkova",
+      "bytes": 5904,
+      "sha256": "330895634ba3ba623092585789c52e12e6a46a26f4359e563ca7dbccc64eb90a"
+    },
+    {
+      "key": "mob:3446",
+      "name": "Esqueleto Imortal",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-3446.png",
+      "dpIdentity": "Powerful Skeleton",
+      "bytes": 5219,
+      "sha256": "a71b02c98f7fc1358c1c49d14cf19f7cc79484654897e2dbb073085130fdb5a9"
+    },
+    {
+      "key": "mob:3454",
+      "name": "Intruso",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-3454.png",
+      "dpIdentity": "Suspicious Intruder",
+      "bytes": 4106,
+      "sha256": "70b753a74a64e74f8e4177345d8ff3f9b0af80b74dec862648f8658ee1919524"
+    },
+    {
+      "key": "mob:1406",
+      "name": "Kapha",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-1406.png",
+      "dpIdentity": "Kapha",
+      "bytes": 5343,
+      "sha256": "b070ae84fbee7d52f95f9fdc7e990e11d56648666d97a6276b524a5d4ebd769c"
+    },
+    {
+      "key": "mob:3628",
+      "name": "Malícia",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-3628.png",
+      "dpIdentity": "Heart Hunter Ebel",
+      "bytes": 12910,
+      "sha256": "fcd7c54047488e7efe570ecd06b0d98c65d60eefc296016805ec67404c47d564"
+    },
+    {
+      "key": "mob:3447",
+      "name": "Soldado Imortal",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/mob-3447.png",
+      "dpIdentity": "Powerful Soldier Skeleton",
+      "bytes": 5347,
+      "sha256": "b43cf93c295421db6c1afef66fbafdd74eb6c5ddf2b166e2e2e9e1a5022455ea"
+    },
+    {
+      "key": "mob:20348",
+      "name": "A013-Caput (Missão OS)",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20348.png",
+      "dpIdentity": "Twin Caput",
+      "bytes": 2958,
+      "sha256": "a56209849fb6ed25beeda11275c5e825b428794ff249eb6157499ec877823901"
+    },
+    {
+      "key": "mob:20355",
+      "name": "Bellare",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20355.png",
+      "dpIdentity": "Heart Hunter Velare",
+      "bytes": 5161,
+      "sha256": "6f80fd0fecc38ef33b9e8ffa6378b30b5850f5891a9063975dbe482075a7db07"
+    },
+    {
+      "key": "mob:20350",
+      "name": "Bellare (Missão OS)",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20350.png",
+      "dpIdentity": "Bellare",
+      "bytes": 5161,
+      "sha256": "6f80fd0fecc38ef33b9e8ffa6378b30b5850f5891a9063975dbe482075a7db07"
+    },
+    {
+      "key": "mob:20349",
+      "name": "Dolor (Missão OS)",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20349.png",
+      "dpIdentity": "Dolor",
+      "bytes": 6992,
+      "sha256": "35be9ad8a38c3291c87e2b1e571bfcfb76e02124b3ce23d583e0dd745e480db5"
+    },
+    {
+      "key": "mob:20346",
+      "name": "Miguel (Missão OS)",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20346.png",
+      "dpIdentity": "Miguel",
+      "bytes": 8382,
+      "sha256": "0cab6db10bb64ad55eebf2afaf7e4a2f55027eeb5ffd34c3c9861083489a9458"
+    },
+    {
+      "key": "mob:20357",
+      "name": "Sanare",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20357.png",
+      "dpIdentity": "Heart Hunter Sanare",
+      "bytes": 9967,
+      "sha256": "f212ba759def490baa97aab0087bf7eba19c70ad636ca7545dd2475fcebaa5bf"
+    },
+    {
+      "key": "mob:20637",
+      "name": "Almoxarife",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20637.png",
+      "dpIdentity": "Broken Warehouse Manager",
+      "bytes": 5938,
+      "sha256": "5f74bdaa490db3feebbb5cbcd81287295b12770a8ba92682c8604277e0da59e9"
+    },
+    {
+      "key": "mob:20699",
+      "name": "Bellare Elite",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20699.png",
+      "dpIdentity": "Heart Hunter Commander",
+      "bytes": 4927,
+      "sha256": "cf1060b44b9592c5d03b93bff97ca9d6adf3a27f125caa2da90134528f150118"
+    },
+    {
+      "key": "mob:20687",
+      "name": "Cachoeira Poluída",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20687.png",
+      "dpIdentity": "Sewage Waterfall",
+      "bytes": 3078,
+      "sha256": "54d96509e8164f41ab4c41a1001db49a64b8d8d1a6233485dcc54bb1137af6b8"
+    },
+    {
+      "key": "mob:20646",
+      "name": "Carpa Escaldada",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20646.png",
+      "dpIdentity": "Boiling Water Piranha",
+      "bytes": 22014,
+      "sha256": "9d93c06a5bc313fb844638bcb5000eb474d9c6e9018302d42052b3568fe7604e"
+    },
+    {
+      "key": "mob:20682",
+      "name": "Caçador de Coração do Tártaro",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20682.png",
+      "dpIdentity": "Heart Hunter Skirmisher",
+      "bytes": 4106,
+      "sha256": "70b753a74a64e74f8e4177345d8ff3f9b0af80b74dec862648f8658ee1919524"
+    },
+    {
+      "key": "mob:20686",
+      "name": "Cãibra Poluído",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20686.png",
+      "dpIdentity": "Sewage Clamp",
+      "bytes": 2463,
+      "sha256": "fe1d8189c0d8f2285db774f9debfce810252c1c88532be969a9a2f2401582071"
+    },
+    {
+      "key": "mob:20689",
+      "name": "Dolor Viciada",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20689.png",
+      "dpIdentity": "Spell Addicted Dolor",
+      "bytes": 6706,
+      "sha256": "1a5d0a87c45a96f21c6c93491ff5bf2d4a605df330e4f9a99dfaf607f5df9b84"
+    },
+    {
+      "key": "mob:20634",
+      "name": "Empregada Quebrada (balde)",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20634.png",
+      "dpIdentity": "Broken Cleaner",
+      "bytes": 5670,
+      "sha256": "637610c3d9d49727c1de743dd245b3a333883ed2ddfbc230d8803ecd3e13a2b3"
+    },
+    {
+      "key": "mob:20633",
+      "name": "Empregada Quebrada (cano)",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20633.png",
+      "dpIdentity": "Broken Cleaner",
+      "bytes": 5639,
+      "sha256": "4af5aea00411ad64ee3f1eb86108e3ad67561c3bdf6d442495f0bf48d29e13a6"
+    },
+    {
+      "key": "mob:20684",
+      "name": "Grimório Errante",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20684.png",
+      "dpIdentity": "Roaming Spellbook",
+      "bytes": 2973,
+      "sha256": "bd4ed276b8d724e93c3322a0d3e83929d40be9b4d74449b226c2ff7df47296d2"
+    },
+    {
+      "key": "mob:20620",
+      "name": "Kappa",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20620.png",
+      "dpIdentity": "&#xB808;&#xB4DC;&#xD398;&#xD37C;",
+      "bytes": 18806,
+      "sha256": "65508fab89f1880a404cd3332a8e94bc586194b107a91bfc9f4ecedfd8d7b6d0"
+    },
+    {
+      "key": "mob:20621",
+      "name": "Lambda",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20621.png",
+      "dpIdentity": "Senior Red Pepper",
+      "bytes": 18806,
+      "sha256": "65508fab89f1880a404cd3332a8e94bc586194b107a91bfc9f4ecedfd8d7b6d0"
+    },
+    {
+      "key": "mob:20690",
+      "name": "Magia Liberta",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20690.png",
+      "dpIdentity": "Released Spell",
+      "bytes": 3964,
+      "sha256": "b546b5da6183e14f30c750d1e070722d53dcc6ac20c4da2e28478fe43e7836f0"
+    },
+    {
+      "key": "mob:20644",
+      "name": "Marc Escaldado",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20644.png",
+      "dpIdentity": "Boiling Water Marc",
+      "bytes": 12639,
+      "sha256": "ee85efba57d5160b14a649d14ada705f220694af838b64bee18f750fbc17e8ba"
+    },
+    {
+      "key": "mob:20668",
+      "name": "Papilia Rubra",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20668.png",
+      "dpIdentity": "Grand Papillia",
+      "bytes": 14247,
+      "sha256": "c5ee4cb8ad6ad7478e09b4e347f0c2c89f8ca9e1a6aa38ae59385e9f0d8923b3"
+    },
+    {
+      "key": "mob:20667",
+      "name": "Papilia Violeta",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20667.png",
+      "dpIdentity": "Silva Papilla",
+      "bytes": 14354,
+      "sha256": "2728b43e026868724a4bea06a77d0dd0b5915abdc0d745b170e2c7b6ed0e3be0"
+    },
+    {
+      "key": "mob:20679",
+      "name": "Parte de Guardião",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20679.png",
+      "dpIdentity": "Guardian Parts",
+      "bytes": 6700,
+      "sha256": "430580e6976a47b7e0011296b8a989d0e406691408686b953f6159af6efde350"
+    },
+    {
+      "key": "mob:20650",
+      "name": "Pitaya Amarela",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20650.png",
+      "dpIdentity": "Pitaya",
+      "bytes": 3998,
+      "sha256": "4c91255f78675a599da38fb7da3e9920f7aee028f468bb3bba0f331f0e4918c3"
+    },
+    {
+      "key": "mob:20651",
+      "name": "Pitaya Azul",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20651.png",
+      "dpIdentity": "Pitaya",
+      "bytes": 3876,
+      "sha256": "2bd6fb89b966e962f1dc7625707c06c83bb1ef42a0e105c951710137f8c56510"
+    },
+    {
+      "key": "mob:20652",
+      "name": "Pitaya Roxa",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20652.png",
+      "dpIdentity": "Pitaya",
+      "bytes": 3951,
+      "sha256": "e092fae7381ddfd15ff7a5dbd86ec65e746434c62cae3bc22ecbcaf75c197b1c"
+    },
+    {
+      "key": "mob:20653",
+      "name": "Pitaya Verde",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20653.png",
+      "dpIdentity": "Pitaya",
+      "bytes": 4056,
+      "sha256": "311c09831fa350f42b7686f88adf4b9761d50c89c217ef5f9ae4cacc255f35da"
+    },
+    {
+      "key": "mob:20649",
+      "name": "Pitaya Vermelha",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20649.png",
+      "dpIdentity": "Pitaya",
+      "bytes": 4052,
+      "sha256": "c944edc5c9079780e23f82b7fffbfd4200fcf7f19fe4db7004e73617e64cbe16"
+    },
+    {
+      "key": "mob:20642",
+      "name": "Sweety",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20642.png",
+      "dpIdentity": "Sweety",
+      "bytes": 6057,
+      "sha256": "f4ed7c47d1ecb3c8b3b1fa406bd56c25f8a522ece115d6dda94d8ca16f966e64"
+    },
+    {
+      "key": "mob:20683",
+      "name": "Traça-de-Livro",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20683.png",
+      "dpIdentity": "Bookworm",
+      "bytes": 3575,
+      "sha256": "c320e989ab1848c65be9ca4e75b44254efa6abe8c9f073ec0364cef25984f80f"
+    },
+    {
+      "key": "mob:20685",
+      "name": "Venenum Poluído",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20685.png",
+      "dpIdentity": "Sewage Venenum",
+      "bytes": 6184,
+      "sha256": "cd15aee136ea0a46d2b578015785ac081d21302f56822740bc07c9a0d18d5ad1"
+    },
+    {
+      "key": "mob:20659",
+      "name": "Árvore de Pitaya",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20659.png",
+      "dpIdentity": "Pitaya Boss",
+      "bytes": 13200,
+      "sha256": "d8df3a2a6555827a3edbbfc23af45f75eab719c479b0557dc3b09f3ab56dc54e"
+    },
+    {
+      "key": "mob:20641",
+      "name": "Ômega Quebrada",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-20641.png",
+      "dpIdentity": "Broken Cleaning Robot &#x3A9;",
+      "bytes": 2899,
+      "sha256": "3f7804dec38d798b032355eb912d0c742eeb33190344c12ca8dfdd16d6780d06"
+    },
+    {
+      "key": "mob:3474",
+      "name": "Cavaleiro Imortal",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-3474.png",
+      "dpIdentity": "Immortal Cursed Knight",
+      "bytes": 20815,
+      "sha256": "0811f0588fab3370444b4e9c4d3e328852b8fd8098029adce5db0ebc811021cf"
+    },
+    {
+      "key": "mob:3478",
+      "name": "Guardião da Chave",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-3478.png",
+      "dpIdentity": "Sky Fortress Key Keeper",
+      "bytes": 8880,
+      "sha256": "182efe1eb01b3036ce4abaa54177828fb94a43aad212d8d72600efec4c2079f0"
+    },
+    {
+      "key": "mob:3473",
+      "name": "Jack Wolf",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-3473.png",
+      "dpIdentity": "Stephen Jack Ernest Wolf",
+      "bytes": 20790,
+      "sha256": "46b477fd889fe0ca2d02224be3c966e9d5d92af0cc52e059b989aaf672c88755"
+    },
+    {
+      "key": "mob:3442",
+      "name": "Lobo de Gelo",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-3442.png",
+      "dpIdentity": "Frozen Wolf",
+      "bytes": 4871,
+      "sha256": "71ccce5f2c4cf35e9522c923debd9cff00848a7472aa6606b9b46f3aea882219"
+    },
+    {
+      "key": "mob:1148",
+      "name": "Medusa",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-1148.png",
+      "dpIdentity": "Medusa",
+      "bytes": 6528,
+      "sha256": "6d3ca69b98fac6436f3372cd1fc99f5358d00b901d899f90cd671e30d6135ecf"
+    },
+    {
+      "key": "mob:3444",
+      "name": "Observador",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-3444.png",
+      "dpIdentity": "Watcher",
+      "bytes": 2562,
+      "sha256": "d11d224b517037420fa34989f90069d8d60512b42417cbc7dda673ed0d5301dd"
+    },
+    {
+      "key": "mob:3455",
+      "name": "Prato Luxuoso",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-3455.png",
+      "dpIdentity": "Plate",
+      "bytes": 1020,
+      "sha256": "f58dfc82660d7deec58d34791a896807ea38f5d13553783d6b561e995b95a194"
+    },
+    {
+      "key": "mob:3443",
+      "name": "Tappy",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-3443.png",
+      "dpIdentity": "Tappy",
+      "bytes": 2794,
+      "sha256": "9b480ca42baa95775c3eb24ad140fe10d63bef2929bb1f5deb7a7d58661c8f52"
+    },
+    {
+      "key": "mob:3475",
+      "name": "Xamã Imortal",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-3475.png",
+      "dpIdentity": "Immortal Wind Ghost",
+      "bytes": 8939,
+      "sha256": "3d842168ae83e3aefe9d1ade44e336969a7981ffdcf5cd87ad74b49644b8ea36"
+    },
+    {
+      "key": "mob:3476",
+      "name": "Zumbi Imortal",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-3476.png",
+      "dpIdentity": "Immortal Zombie Soldier",
+      "bytes": 4754,
+      "sha256": "720dae9208f797be071c8eefed75f900461bf0775c1ff5f6e4172933de46b72b"
+    },
+    {
+      "key": "mob:3621",
+      "name": "Fofinho",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-3621.png",
+      "dpIdentity": "Child&#x27;s Pet",
+      "bytes": 14573,
+      "sha256": "6ad531c60fb327219202cf5f889943aff0190f08dad898e9ca4366ad09fb4347"
+    },
+    {
+      "key": "mob:3632",
+      "name": "Quimera Disforme",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-3632.png",
+      "dpIdentity": "Material Chimera",
+      "bytes": 3660,
+      "sha256": "1dca79dcfe945162744f206ae164bb402bd5e3d8ed1eaf5a8009d13cf5e6e28a"
+    },
+    {
+      "key": "mob:3631",
+      "name": "Quimera Humana",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-3631.png",
+      "dpIdentity": "Human Chimera",
+      "bytes": 4838,
+      "sha256": "7b97b9ab1bc779b6a4e8a3a3741d4711e738482bc3151fedc92f705947ce7ac0"
+    },
+    {
+      "key": "mob:3629",
+      "name": "Rancor de Arma",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-3629.png",
+      "dpIdentity": "Grudge of Broken Gun",
+      "bytes": 1563,
+      "sha256": "aecded7225822083bbe02aef3a19dcc5870d058f9414e1c750f0cba27841bb08"
+    },
+    {
+      "key": "mob:3826",
+      "name": "Y.S.F.01",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/mob-3826.png",
+      "dpIdentity": "YSF01 Seyren",
+      "bytes": 7707,
+      "sha256": "11cf47b786028f3619c8a2ea8983dd96c6f09a7baa0e61903b59bbd1db7f5688"
+    }
+  ],
+  "items": [
+    {
+      "key": "item:25668",
+      "name": "Arma Danificada",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-25668.png",
+      "dpIdentity": "Broken Weapon",
+      "bytes": 5472,
+      "sha256": "fef2d9d35253d384f13cb0b80f4e0cefcc8bc0e480c90c1a4b0160edc6c31085"
+    },
+    {
+      "key": "item:25669",
+      "name": "Chip Misterioso",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-25669.png",
+      "dpIdentity": "Unknown Part",
+      "bytes": 6421,
+      "sha256": "006caf50bc07a3c9a9a9823036a98eb1cfe4335102f651941c51af78c388fcd9"
+    },
+    {
+      "key": "item:25723",
+      "name": "Núcleo COR",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-25723.png",
+      "dpIdentity": "Cor Core",
+      "bytes": 7447,
+      "sha256": "501aa93ac7d67bcf90071d50acd579857e50575c44b6b43d28d3a4ffd019fd1b"
+    },
+    {
+      "key": "item:1000232",
+      "name": "Comunicador de Autômato",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-1000232.png",
+      "dpIdentity": "Robot Communication Chip",
+      "bytes": 3008,
+      "sha256": "b9da9a3522894e8e1fb848a4c2ae3f0d5ebd49a81da335d54b5a31a970dd1b57"
+    },
+    {
+      "key": "item:7110",
+      "name": "Espada Chanfrada",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-7110.png",
+      "dpIdentity": "Broken Sword",
+      "bytes": 3526,
+      "sha256": "3ffc4acafe362c2f2de68f5e8b0e97eaf811f65db5b7d677fb9a4642f36e2bdd"
+    },
+    {
+      "key": "item:610",
+      "name": "Folha de Yggdrasil",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-610.png",
+      "dpIdentity": "Yggdrasil Leaf",
+      "bytes": 2966,
+      "sha256": "1eb51a9acf511674bab4222a3c238cd35edb4549ab75f3b9ba0e56c89d0ef483"
+    },
+    {
+      "key": "item:7326",
+      "name": "Líquido Fluorescente",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-7326.png",
+      "dpIdentity": "Fluorescent Liquid",
+      "bytes": 5320,
+      "sha256": "876ca0a94de3be3575f34c9d379f3aa49ab8357f6f44358076f5fed21c5ed237"
+    },
+    {
+      "key": "item:1000226",
+      "name": "Núcleo de Autômata Quebrada",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-1000226.png",
+      "dpIdentity": "Broken Robot Core",
+      "bytes": 8748,
+      "sha256": "10807ab610ec8c8a5180ff54e417ea6608e9e5cf7d3750c1d539068a2a1fe249"
+    },
+    {
+      "key": "item:25155",
+      "name": "Brasão de Honra",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-25155.png",
+      "dpIdentity": "Schwartz&#x27;s Honor Token",
+      "bytes": 7785,
+      "sha256": "3d15b0a1d04c7a35390f1de01489985ef84d8d819a968650387b50f27f6c4b8a"
+    },
+    {
+      "key": "item:7190",
+      "name": "Casco de Inseto",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-7190.png",
+      "dpIdentity": "Solid Husk",
+      "bytes": 5716,
+      "sha256": "379682ecea7df4552ebc178c9f65ea937ce2565a98a555600a7ccb9b4a0ebd5b"
+    },
+    {
+      "key": "item:7027",
+      "name": "Chave para o Subterrâneo",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-7027.png",
+      "dpIdentity": "Key of Underground",
+      "bytes": 2956,
+      "sha256": "52a63ab9c0489be05b6af5b7843156c739830e7e62f542286d52d82df5496919"
+    },
+    {
+      "key": "item:7106",
+      "name": "Chifre de Bode",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-7106.png",
+      "dpIdentity": "Antelope Horn",
+      "bytes": 3676,
+      "sha256": "aa0d203cf7696d20c9a42818085b88d548865105e7fb26ff45ac3ef55fa2c874"
+    },
+    {
+      "key": "item:6933",
+      "name": "Convite pro Banquete",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-6933.png",
+      "dpIdentity": "Banquet Invitation",
+      "bytes": 9019,
+      "sha256": "f412088ad6aae196f85cd1ffd58c3a733bed05d70d38339f64862446c9b75a54"
+    },
+    {
+      "key": "item:721",
+      "name": "Esmeralda",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-721.png",
+      "dpIdentity": "Emerald",
+      "bytes": 3007,
+      "sha256": "cf8d1faf5f9ae6d55dbc763c47433f97285e7e92366a224910a7be280cec43e5"
+    },
+    {
+      "key": "item:25179",
+      "name": "Estrela da Bênção",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-25179.png",
+      "dpIdentity": "Blessing Star",
+      "bytes": 10515,
+      "sha256": "355674f35d4cf59b0e8c641ceff142219f062f7d8d3594e0004573c1c55785cb"
+    },
+    {
+      "key": "item:2707",
+      "name": "Gusli",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-2707.png",
+      "dpIdentity": "GUSLI",
+      "bytes": 7718,
+      "sha256": "4b1c51e130a18cba32c1ad4493dc6b8ea9768db53c623b9655f4126590520648"
+    },
+    {
+      "key": "item:909",
+      "name": "Jellopy",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-909.png",
+      "dpIdentity": "Jellopy",
+      "bytes": 5160,
+      "sha256": "99abf353d3dabf0d848b8554e21d84910978f0ea10c4cc819a78b942cf7e4fcc"
+    },
+    {
+      "key": "item:7312",
+      "name": "Jubileu",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-7312.png",
+      "dpIdentity": "Jubilee",
+      "bytes": 5226,
+      "sha256": "61a50ee77ede8f8eb3ed0dc15141dacadc21ef772313f0d6435f46c059ae8c43"
+    },
+    {
+      "key": "item:7287",
+      "name": "Linha Abençoada",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-7287.png",
+      "dpIdentity": "Holier Threads",
+      "bytes": 14116,
+      "sha256": "6112d8376ad35e31c60f4c6ab490e89bc1ae755b9a47c3785a78fddbf3ce15e3"
+    },
+    {
+      "key": "item:7285",
+      "name": "Linha Sagrada",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-7285.png",
+      "dpIdentity": "Holy Threads",
+      "bytes": 14116,
+      "sha256": "6112d8376ad35e31c60f4c6ab490e89bc1ae755b9a47c3785a78fddbf3ce15e3"
+    },
+    {
+      "key": "item:6919",
+      "name": "Marca de Honra",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-6919.png",
+      "dpIdentity": "Honor Token",
+      "bytes": 13064,
+      "sha256": "c66a348666bf9b6fae7dc52c03a12a645ba4d650437a5f15f6ada3f91438fd68"
+    },
+    {
+      "key": "item:7167",
+      "name": "Misterioso Metal em Pano",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-7167.png",
+      "dpIdentity": "Strange Steel Piece",
+      "bytes": 6220,
+      "sha256": "ba6801810dcd08d30e0647773f345cff20fa12987f70e26132d375f5a5bc75ab"
+    },
+    {
+      "key": "item:1022",
+      "name": "Nove Caudas",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-1022.png",
+      "dpIdentity": "Nine Tails",
+      "bytes": 3847,
+      "sha256": "ff72180d1e1f839ee67185f3b9415a275760abd4b3c94f16b14ef661f55597dc"
+    },
+    {
+      "key": "item:7197",
+      "name": "Palha",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-7197.png",
+      "dpIdentity": "Tough Vines",
+      "bytes": 6372,
+      "sha256": "39c5b89c1c7e85ce35583a117193aa1ae616779cb47cda2937ae04b853258c1a"
+    },
+    {
+      "key": "item:7317",
+      "name": "Parafuso Enferrujado",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-7317.png",
+      "dpIdentity": "Rusty Screw",
+      "bytes": 4052,
+      "sha256": "c2adb225b69f445d33c86ab641ea017625a81132f3bc4e9ac0d5b1c0a6cbcabf"
+    },
+    {
+      "key": "item:7160",
+      "name": "Passe Imperial",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-7160.png",
+      "dpIdentity": "Feudal Lord Permit",
+      "bytes": 5665,
+      "sha256": "7753cd738e665ecdf0d512bd96dba3255bf0a0b08267a7d4ba216684fd002234"
+    },
+    {
+      "key": "item:7065",
+      "name": "Pele de Lontra",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-7065.png",
+      "dpIdentity": "Sea",
+      "bytes": 8694,
+      "sha256": "1bdb2be3607fa378fdebfd4c19aea013fc8261ca3a5cefbf171fbfbb563b3ef0"
+    },
+    {
+      "key": "item:23087",
+      "name": "Pochete de Couro",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-23087.png",
+      "dpIdentity": "Small Leather Bag",
+      "bytes": 7766,
+      "sha256": "b5040c598307241e9fe4f87914d5125f24fcf2619cdc359d97b945db5888a543"
+    },
+    {
+      "key": "item:25154",
+      "name": "Pólvora Velha",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-25154.png",
+      "dpIdentity": "Antique Gunpowder",
+      "bytes": 4160,
+      "sha256": "2e1686ce3789df077961f3c9730584981e29621e1c71935564d0429bc1665613"
+    },
+    {
+      "key": "item:723",
+      "name": "Rubi",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-723.png",
+      "dpIdentity": "Ruby",
+      "bytes": 6241,
+      "sha256": "b92c7e3b76949758393959ecfd31a890556161f7e0ab0df8318d7718aa577dd1"
+    },
+    {
+      "key": "item:1059",
+      "name": "Tecido",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-1059.png",
+      "dpIdentity": "Fabric",
+      "bytes": 2809,
+      "sha256": "2ed63ad72b866643a0ef40ace5bfc775a455074cb8c01a70041f3d871ef953a0"
+    },
+    {
+      "key": "item:7201",
+      "name": "Tora",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-7201.png",
+      "dpIdentity": "Log",
+      "bytes": 8938,
+      "sha256": "681e81bca01e6471371bbc428495bc8eb01031ad83594f34137e4c68e0467fa5"
+    },
+    {
+      "key": "item:7325",
+      "name": "Tubo Flexível",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-7325.png",
+      "dpIdentity": "Flexible Tube",
+      "bytes": 4493,
+      "sha256": "7bc0178974f6806619fd43fa3e23a3db137bd5d839fb1a9211c900a8902a9847"
+    },
+    {
+      "key": "item:523",
+      "name": "Água Benta",
+      "stage": "acesso",
+      "file": "assets/episode-visuals/item-523.png",
+      "dpIdentity": "Holy Water",
+      "bytes": 5356,
+      "sha256": "5c893ce6b6bb1fbf2daa6d808b6112616bcc5f746cd93840b2d27034785664e1"
+    },
+    {
+      "key": "item:25666",
+      "name": "Bracelete de Identificação",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-25666.png",
+      "dpIdentity": "Identification Bracelet",
+      "bytes": 3701,
+      "sha256": "1fca92e3cac67d3d097d1aa774043fef80f3567cc2bef2bd3ac5a70689e72a14"
+    },
+    {
+      "key": "item:15376",
+      "name": "Colete Ilusión A",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-15376.png",
+      "dpIdentity": "Illusion Armor A",
+      "bytes": 9799,
+      "sha256": "f58345c4c996588860b56e0d04ea141b3c25937ec636e3c05ef8e527b715208f"
+    },
+    {
+      "key": "item:15377",
+      "name": "Colete Ilusión B",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-15377.png",
+      "dpIdentity": "Illusion Armor B",
+      "bytes": 9816,
+      "sha256": "ca5ced2af525a84be4a36ab5d8a812f63c1dae8d0800cb1da4ebabf840aa7286"
+    },
+    {
+      "key": "item:20933",
+      "name": "Motor Ilusión A",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-20933.png",
+      "dpIdentity": "Illusion Engine wing A",
+      "bytes": 10177,
+      "sha256": "da2f5d1196f4e3bc6fcc7bd652e1d9765e62eeeb1fecf953f1dc686bf5e2c5d2"
+    },
+    {
+      "key": "item:20934",
+      "name": "Motor Ilusión B",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-20934.png",
+      "dpIdentity": "Illusion Engine wing B",
+      "bytes": 10164,
+      "sha256": "9fdc5de36a23173cd308b855a965bf509822d2bfb072adbbb2423c60ff013e3b"
+    },
+    {
+      "key": "item:22196",
+      "name": "Perna Ilusión A",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-22196.png",
+      "dpIdentity": "Illusion Leg A",
+      "bytes": 7110,
+      "sha256": "a823a33a50ee4f81eb416563c26fde3707246917ef6b8019d07d649e1a5e63f0"
+    },
+    {
+      "key": "item:22197",
+      "name": "Perna Ilusión B",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-22197.png",
+      "dpIdentity": "Illusion Leg B",
+      "bytes": 7124,
+      "sha256": "a96698e3e502c8574653dd73d8e6ca8f7a8df74c36e4df85f49dcbefcee968e2"
+    },
+    {
+      "key": "item:32209",
+      "name": "Soquete Ilusión A",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-32209.png",
+      "dpIdentity": "Illusion Battle Chip R [1]",
+      "bytes": 6983,
+      "sha256": "2ab4c72ad26656e5b0ec8bde2fc648afa10b3f4cb842c4ac026cb4cdea5a310e"
+    },
+    {
+      "key": "item:32210",
+      "name": "Soquete Ilusión B",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-32210.png",
+      "dpIdentity": "Illusion Battle Chip L [1]",
+      "bytes": 6979,
+      "sha256": "952eb497296b903cdad7c1f22ad6e9620dd37d734e5e93614f6b65b16ba4fee3"
+    },
+    {
+      "key": "item:32207",
+      "name": "Turbina Ilusión A",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-32207.png",
+      "dpIdentity": "Illusion Booster R [1]",
+      "bytes": 6628,
+      "sha256": "413fa688bc7cd298e661130044d997583b77a6092430da20b3840352ce99a3cd"
+    },
+    {
+      "key": "item:32208",
+      "name": "Turbina Ilusión B",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-32208.png",
+      "dpIdentity": "Illusion Booster L [1]",
+      "bytes": 6620,
+      "sha256": "afc1c50f8cca0702a16b3d67fb70183e82e4e169c8c3273b902ee2ee56493904"
+    },
+    {
+      "key": "item:101455",
+      "name": "[Apoio] Refinador de Automatron",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-101455.png",
+      "dpIdentity": "[Booster] Automatron Refiner",
+      "bytes": 8812,
+      "sha256": "8acd254024b06ef17209b41594865a5391ec779e1fe47d9a7f77463d482f24a8"
+    },
+    {
+      "key": "item:1000099",
+      "name": "Biscoito da Jardineira",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-1000099.png",
+      "dpIdentity": "Gardener&#x27;s Cookie",
+      "bytes": 15150,
+      "sha256": "480b52d065c90776fe581036bfced6428bde5d4380f62f7421070eeacee1d6ab"
+    },
+    {
+      "key": "item:100160",
+      "name": "Caixa de Automódulos",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-100160.png",
+      "dpIdentity": "Automatic Module Box",
+      "bytes": 7796,
+      "sha256": "3c988cd7b03667185384c9519003966f566b0b2158dfdbe9ae2894d2754c0c76"
+    },
+    {
+      "key": "item:1000225",
+      "name": "Chip de Batata",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-1000225.png",
+      "dpIdentity": "Potato Chip",
+      "bytes": 3038,
+      "sha256": "9692af3739ec7b1fa634a7dfc98ec738e77ab0e8131aed616510b58845866551"
+    },
+    {
+      "key": "item:450127",
+      "name": "Colete Automatron A [1]",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450127.png",
+      "dpIdentity": "Automatic Armor A",
+      "bytes": 7913,
+      "sha256": "ebddfd9793e262d7bd583d865e8983d5f78bd622e898a06588613dcd3ecd5c09"
+    },
+    {
+      "key": "item:450128",
+      "name": "Colete Automatron B",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450128.png",
+      "dpIdentity": "Automatic Armor B",
+      "bytes": 8130,
+      "sha256": "61ec7671a0b1f945fde0127569d02d0e2a71195ad3dad8a38bd9d65686c90db6"
+    },
+    {
+      "key": "item:480020",
+      "name": "Motor Automatron A",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-480020.png",
+      "dpIdentity": "Automatic Engine wing A",
+      "bytes": 5597,
+      "sha256": "03e891319d763d1e696937c4840a4a063a898c2714ee599794300102ec3224cb"
+    },
+    {
+      "key": "item:480021",
+      "name": "Motor Automatron B",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-480021.png",
+      "dpIdentity": "Automatic Engine wing B",
+      "bytes": 5795,
+      "sha256": "c944f824638b6db4ba79afbc9bef87eb2aeb6df2e42ed4d1fe483037d72c6759"
+    },
+    {
+      "key": "item:470022",
+      "name": "Perna Automatron A",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-470022.png",
+      "dpIdentity": "Automatic Leg A",
+      "bytes": 5307,
+      "sha256": "735cb7bd0f00f72f3ee4244aa4177be99bff7f1d989bb9f316bcb0521dbc4290"
+    },
+    {
+      "key": "item:470023",
+      "name": "Perna Automatron B",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-470023.png",
+      "dpIdentity": "Automatic Leg B",
+      "bytes": 5538,
+      "sha256": "9f296687f500b4d941b93a5816fc2ae36f16bcde8479c76592ace9a9d09cc8f7"
+    },
+    {
+      "key": "item:1000231",
+      "name": "Peça de Autômata Quebrada",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-1000231.png",
+      "dpIdentity": "Broken Robot Part",
+      "bytes": 3207,
+      "sha256": "f62f1724b7a6a46f0f7d57928fb8fee6aa4168ba581b8b092c9a22a0ad5c4923"
+    },
+    {
+      "key": "item:100252",
+      "name": "Refinador de Automatron",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-100252.png",
+      "dpIdentity": "Automatic Upgrade Cube",
+      "bytes": 9800,
+      "sha256": "a4880b84cb71faa21b422b96b143a3bf6ce42b69fc4eb40d4a68631ebd7d831b"
+    },
+    {
+      "key": "item:100251",
+      "name": "Refinador de Ilusión",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-100251.png",
+      "dpIdentity": "Illusion Upgrade Cube",
+      "bytes": 10202,
+      "sha256": "23eff263ea67c5a7e601f3b464ba1fa985657f38d08bab9098230c325f5ee349"
+    },
+    {
+      "key": "item:490026",
+      "name": "Soquete Automatron A",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-490026.png",
+      "dpIdentity": "Automatic Battle Chip R [1]",
+      "bytes": 4897,
+      "sha256": "dd957d221313ae48e84967c91be35149074a748a17fbbabcf54f86f5c06839ef"
+    },
+    {
+      "key": "item:490027",
+      "name": "Soquete Automatron B",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-490027.png",
+      "dpIdentity": "Automatic Battle Chip L [1]",
+      "bytes": 5114,
+      "sha256": "eace8fb59a4a3aba3702bb062a43aa7d2551751dbed56ad19a1d951e0bf0638d"
+    },
+    {
+      "key": "item:490024",
+      "name": "Turbina Automatron A",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-490024.png",
+      "dpIdentity": "Automatic Booster R [1]",
+      "bytes": 5637,
+      "sha256": "5463b3fcc8652c53a2184c78f42f0570d478ab7fbfd5e7179b4ea6c00039751c"
+    },
+    {
+      "key": "item:490025",
+      "name": "Turbina Automatron B",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-490025.png",
+      "dpIdentity": "Automatic Booster L [1]",
+      "bytes": 5822,
+      "sha256": "421ae5822aeaac48964f031a3fa2bd1a7e61c78624e313b27bbb7343df7d74f8"
+    },
+    {
+      "key": "item:1000103",
+      "name": "Vale Varmida",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-1000103.png",
+      "dpIdentity": "Barmil Ticket",
+      "bytes": 5425,
+      "sha256": "e7ba84ac0f52ba5b6703843f4af9d5ad3dc96d225e2edd1bc0a3f6a3076e2505"
+    },
+    {
+      "key": "item:6926",
+      "name": "A História de Rune-Midgard",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-6926.png",
+      "dpIdentity": "Rune",
+      "bytes": 8872,
+      "sha256": "d748c7140380b1df001ba7a4d20ea899ab9ae378ccfadc1c82df538ec2364243"
+    },
+    {
+      "key": "item:14505",
+      "name": "Acesso à Fortaleza",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-14505.png",
+      "dpIdentity": "Sky Fortress Ticket",
+      "bytes": 7011,
+      "sha256": "da5555e744fb18ed25afa44aedc66a1e123de738ad58d7a3a0f36c4f348393b1"
+    },
+    {
+      "key": "item:7043",
+      "name": "Areia Fina",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-7043.png",
+      "dpIdentity": "Fine Sand",
+      "bytes": 4094,
+      "sha256": "c06c24dab02ce4ce83d3e75746ce8e4205450e533c1d15c68f34f959f899647a"
+    },
+    {
+      "key": "item:6930",
+      "name": "Baú de Negócios",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-6930.png",
+      "dpIdentity": "Sample of New Business Item",
+      "bytes": 10927,
+      "sha256": "39b7bd223779272c808c9fa4739dc127b29651fbeb507290d7cb0261c5ff4989"
+    },
+    {
+      "key": "item:6960",
+      "name": "Chave da Fortaleza",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-6960.png",
+      "dpIdentity": "Sky Fortress Key",
+      "bytes": 6116,
+      "sha256": "fb47f6b06ccb8463989452348cb72495b8e88f93793ebb044c2b90c901847615"
+    },
+    {
+      "key": "item:6921",
+      "name": "Desumidificador",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-6921.png",
+      "dpIdentity": "Dehumidifier",
+      "bytes": 10167,
+      "sha256": "748af86a2a95b730b87687a7ac97ad06a4e7159f75a79883c08653f7e46df6f0"
+    },
+    {
+      "key": "item:6931",
+      "name": "Documento Secreto",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-6931.png",
+      "dpIdentity": "Top Secret Document",
+      "bytes": 7993,
+      "sha256": "46fea5823f4399545906f749bc0d7279cc22df34955c1206aa645180acd7d361"
+    },
+    {
+      "key": "item:28900",
+      "name": "Escudo da Realeza",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-28900.png",
+      "dpIdentity": "Royal Guard Shield [1]",
+      "bytes": 11239,
+      "sha256": "1409145abe531c49196f2df81954df41bd13e127f57002ed64f6fb3ba6a9863b"
+    },
+    {
+      "key": "item:710",
+      "name": "Flor das Ilusões",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-710.png",
+      "dpIdentity": "Illusion Flower",
+      "bytes": 8150,
+      "sha256": "c89f4e897f618d6fd2b01cb96c3c9fa88b8632c479c089fecb55de63c96e0f72"
+    },
+    {
+      "key": "item:582",
+      "name": "Laranja",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-582.png",
+      "dpIdentity": "Orange",
+      "bytes": 8245,
+      "sha256": "ba56921cbad68e98f3edd7018e7481c3830b36a4aff8add1ac4e6322ee8ac42e"
+    },
+    {
+      "key": "item:568",
+      "name": "Limão",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-568.png",
+      "dpIdentity": "Lemon",
+      "bytes": 6117,
+      "sha256": "9fdb4cdc7a897e72afd9fc35ade5f7189826188fd0de4b08984c13505e517354"
+    },
+    {
+      "key": "item:6922",
+      "name": "Lixa",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-6922.png",
+      "dpIdentity": "Sandpaper",
+      "bytes": 7497,
+      "sha256": "105eb064526fc26ee847ee047bcca9218598bcdbac44fd3d5d86642febf6cb82"
+    },
+    {
+      "key": "item:6923",
+      "name": "Luz Flamejante",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-6923.png",
+      "dpIdentity": "Bright Light",
+      "bytes": 10483,
+      "sha256": "4651aa85c19472c59d31885491196d3f5868626d880bfab7e8b7a40c6885ce86"
+    },
+    {
+      "key": "item:6254",
+      "name": "Medalhão de Carne",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-6254.png",
+      "dpIdentity": "Beef Head",
+      "bytes": 6129,
+      "sha256": "02966345c0e37710ad0bb83f8546a21ef3540267a9d0cd34dda30d7ed43098d2"
+    },
+    {
+      "key": "item:490014",
+      "name": "Nobre Anel Físico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-490014.png",
+      "dpIdentity": "Noblesse Attack Ring [1]",
+      "bytes": 8667,
+      "sha256": "21ef62d8f2aa7ac9b689626c71adb3486b877b789fa6ae46c00d6234f9fee2c3"
+    },
+    {
+      "key": "item:490015",
+      "name": "Nobre Anel Mágico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-490015.png",
+      "dpIdentity": "Noblesse Magic Ring [1]",
+      "bytes": 8446,
+      "sha256": "e07ce77803a3b281a66169270eb0fc872919238da0041413963eb0224e4ed93e"
+    },
+    {
+      "key": "item:470016",
+      "name": "Nobre Bota Física",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-470016.png",
+      "dpIdentity": "Noblesse Attack Boots [1]",
+      "bytes": 12217,
+      "sha256": "554294f5e712f0e78b63299cf8b13ac442ffe92a19ffd5f5434b4f9682f18337"
+    },
+    {
+      "key": "item:470017",
+      "name": "Nobre Bota Mágica",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-470017.png",
+      "dpIdentity": "Noblesse Magic Boots [1]",
+      "bytes": 12255,
+      "sha256": "32903f71902d14288b7cb2ec1f519823ab0f72127b915acbc04e3c5bd8989e06"
+    },
+    {
+      "key": "item:480012",
+      "name": "Nobre Capa Física",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-480012.png",
+      "dpIdentity": "Noblesse Attack Manteau [1]",
+      "bytes": 10756,
+      "sha256": "7133347b9477a21ebb2466c354d09b08c0938ec6cf2ecfc4f8b480c0a32532f3"
+    },
+    {
+      "key": "item:480014",
+      "name": "Nobre Capa Mágica",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-480014.png",
+      "dpIdentity": "Noblesse Magic Manteau [1]",
+      "bytes": 10984,
+      "sha256": "a71f63500669731da6022205211c1844476fb1bce6698ef7a9895290d444a410"
+    },
+    {
+      "key": "item:450026",
+      "name": "Nobre Traje Adoramus",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450026.png",
+      "dpIdentity": "Noblesse Adora Robe [1]",
+      "bytes": 12237,
+      "sha256": "fa5430c3c105f871e64daa71c51dcc7bbdb0094690a7067dc597ba70a536d1a5"
+    },
+    {
+      "key": "item:450036",
+      "name": "Nobre Traje Animal",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450036.png",
+      "dpIdentity": "Noblesse Picky Robe [1]",
+      "bytes": 11889,
+      "sha256": "420b8fec0b04a195f38d4fdc373848dd162c6000f295d00161182d9a0c679747"
+    },
+    {
+      "key": "item:450023",
+      "name": "Nobre Traje Certeiro",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450023.png",
+      "dpIdentity": "Noblesse Aimed Suit [1]",
+      "bytes": 12504,
+      "sha256": "45c15fca1832feea6b5253889392f3e0a8a99b52aa1f04fcf09b7e1942d22e75"
+    },
+    {
+      "key": "item:450050",
+      "name": "Nobre Traje Corporal",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450050.png",
+      "dpIdentity": "Noblesse Knuckle Suit [1]",
+      "bytes": 9407,
+      "sha256": "332d537307d7cf286da0d5b5e4bea02eff3e219773fd400808f60469744e8ddc"
+    },
+    {
+      "key": "item:450033",
+      "name": "Nobre Traje Crítico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450033.png",
+      "dpIdentity": "Noblesse Assassin Suit [1]",
+      "bytes": 8335,
+      "sha256": "3c42b895bc4a740f4ad378fbb2765db28ebd262e2fc52f015bd61255b9180737"
+    },
+    {
+      "key": "item:450043",
+      "name": "Nobre Traje Diamante",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450043.png",
+      "dpIdentity": "Noblesse Dust Robe [1]",
+      "bytes": 12470,
+      "sha256": "f4a1c4c22762e81556620120dea63c1027bd4ed5eb84c7658a01e83828c03969"
+    },
+    {
+      "key": "item:450018",
+      "name": "Nobre Traje Draconiano",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450018.png",
+      "dpIdentity": "Noblesse Breath Armor [1]",
+      "bytes": 8516,
+      "sha256": "4d26711bb4edb83b15f17e4662fa3c3ac01dd442a17ebe06728a9b6d051e14ff"
+    },
+    {
+      "key": "item:450040",
+      "name": "Nobre Traje Escarlate",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450040.png",
+      "dpIdentity": "Noblesse Crimson Robe [1]",
+      "bytes": 9769,
+      "sha256": "2518e6f4a3253ba180d0c84b2ee36ff1b4b0b384d89e311c5e1d2f5df7b64597"
+    },
+    {
+      "key": "item:450048",
+      "name": "Nobre Traje Eswhoo",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450048.png",
+      "dpIdentity": "Noblesse Eswhoo Robe [1]",
+      "bytes": 10567,
+      "sha256": "b23b272a368f0f082377b440366c8936008b14da24bf425491b4299bad8c3b54"
+    },
+    {
+      "key": "item:450021",
+      "name": "Nobre Traje Exorcista",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450021.png",
+      "dpIdentity": "Noblesse Genesis Armor [1]",
+      "bytes": 8658,
+      "sha256": "16fae83984fd786e8cc9afaad947541cc47130bc29153659611f432ac86b29d8"
+    },
+    {
+      "key": "item:450038",
+      "name": "Nobre Traje Expurgante",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450038.png",
+      "dpIdentity": "Noblesse Trip Suit [1]",
+      "bytes": 12640,
+      "sha256": "5815cddc852459dde978360d2a94ae73509f2d8705561f0c5a3c33294a41cb05"
+    },
+    {
+      "key": "item:450034",
+      "name": "Nobre Traje Fatal",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450034.png",
+      "dpIdentity": "Noblesse Fatal Suit [1]",
+      "bytes": 11651,
+      "sha256": "542248bb64fc2544f562590926f516a8a1bb855b6733bd8fc1565b3dba7b068a"
+    },
+    {
+      "key": "item:450019",
+      "name": "Nobre Traje Flamejante",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450019.png",
+      "dpIdentity": "Noblesse Knight Armor [1]",
+      "bytes": 9092,
+      "sha256": "723407a3770781914a130652b03703f9c621b3678ed2c7dd4e2c637c884116ec"
+    },
+    {
+      "key": "item:450037",
+      "name": "Nobre Traje Florestal",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450037.png",
+      "dpIdentity": "Noblesse Catnip Robe [1]",
+      "bytes": 11798,
+      "sha256": "2ef4538f689a8d0bc45cba132f718b8fdc1a687d172def63117793c84bf0b801"
+    },
+    {
+      "key": "item:450028",
+      "name": "Nobre Traje Furacão",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450028.png",
+      "dpIdentity": "Noblesse Tornado Armor [1]",
+      "bytes": 11489,
+      "sha256": "9b0a43c79c4df67644343565ed03518cc9932c37109f834348ec1cffcb5097f2"
+    },
+    {
+      "key": "item:450121",
+      "name": "Nobre Traje Físico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450121.png",
+      "dpIdentity": "Noblesse Super Novice Suit [1]",
+      "bytes": 10409,
+      "sha256": "e6377d7967905f96396d35b7b8320e3d9e760eee479728c6171741310cf76bb8"
+    },
+    {
+      "key": "item:450041",
+      "name": "Nobre Traje Gélido",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450041.png",
+      "dpIdentity": "Noblesse Frost Robe [1]",
+      "bytes": 9890,
+      "sha256": "3233d6f4cc6b4b101880742d3a98d62cf69985643129028d0ea7e0d9223c5fd6"
+    },
+    {
+      "key": "item:450039",
+      "name": "Nobre Traje Labareda",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450039.png",
+      "dpIdentity": "Noblesse Fire Rain Suit [1]",
+      "bytes": 12313,
+      "sha256": "4f003a43176b828dd4d07f3b2c09563e96692bcc6babca619547eef8d9091109"
+    },
+    {
+      "key": "item:450032",
+      "name": "Nobre Traje Loki",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450032.png",
+      "dpIdentity": "Noblesse Rolling Suit [1]",
+      "bytes": 9422,
+      "sha256": "9c0cf6c7bb468595eb3366a446952bff2b9910241cfa3d57c616ed03a5b62a68"
+    },
+    {
+      "key": "item:450027",
+      "name": "Nobre Traje Lumen",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450027.png",
+      "dpIdentity": "Noblesse Duple Robe [1]",
+      "bytes": 11413,
+      "sha256": "bf1bafe43098d13a4ae66d4ff72a3678b2ae8008556eb0529033d64705b0c534"
+    },
+    {
+      "key": "item:450045",
+      "name": "Nobre Traje Lunar",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450045.png",
+      "dpIdentity": "Noblesse Moon Suit [1]",
+      "bytes": 10333,
+      "sha256": "b00cf2a57b7ba1d402201a888259fe14e879bcaf90a77c90391c8709bc111d71"
+    },
+    {
+      "key": "item:450051",
+      "name": "Nobre Traje Lutador",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450051.png",
+      "dpIdentity": "Noblesse Tiger Suit [1]",
+      "bytes": 8790,
+      "sha256": "09802feb438f5065ff7c30e347d0c02024dc3b0d01d3bbf51550363139f07e77"
+    },
+    {
+      "key": "item:450029",
+      "name": "Nobre Traje Mecânico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450029.png",
+      "dpIdentity": "Noblesse Vulcan Armor [1]",
+      "bytes": 11686,
+      "sha256": "f847d192d53aebd4015425d01fdcea146dfe03c85d3caf01f1d209dc4879d645"
+    },
+    {
+      "key": "item:450035",
+      "name": "Nobre Traje Meteórico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450035.png",
+      "dpIdentity": "Noblesse Stalker Suit [1]",
+      "bytes": 11424,
+      "sha256": "1b82b42500842ea1529bbd6e1631a7f45c459431956101fcde4728e3f7e33bc4"
+    },
+    {
+      "key": "item:450025",
+      "name": "Nobre Traje Musical",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450025.png",
+      "dpIdentity": "Noblesse Reverb Suit [1]",
+      "bytes": 13121,
+      "sha256": "68d426e714e464d9b102903c58f4bb066f1e9fe4a5f16a29350f7957943cc7d9"
+    },
+    {
+      "key": "item:450122",
+      "name": "Nobre Traje Mágico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450122.png",
+      "dpIdentity": "Noblesse Super Novice Robe [1]",
+      "bytes": 9774,
+      "sha256": "c0f5cf093736f18c4715d74dd5d21428197caeddd454fe2dc6e8e1b3437f8246"
+    },
+    {
+      "key": "item:450046",
+      "name": "Nobre Traje Ninpou",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450046.png",
+      "dpIdentity": "Noblesse Ninja Suit [1]",
+      "bytes": 8966,
+      "sha256": "ae8044a28ee212dc6b8f2800f758b20d0c491b8354794208335b764fff36281c"
+    },
+    {
+      "key": "item:450020",
+      "name": "Nobre Traje Perfurante",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450020.png",
+      "dpIdentity": "Noblesse Spear Armor [1]",
+      "bytes": 8917,
+      "sha256": "b133ec9425d086e8b09ee39411d6f3b337748752f93f6ba037b212a189acc625"
+    },
+    {
+      "key": "item:450022",
+      "name": "Nobre Traje Preciso",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450022.png",
+      "dpIdentity": "Noblesse Sharp Suit [1]",
+      "bytes": 12588,
+      "sha256": "d6613b6abe35d57d01eaf5bc3af7e5b558f40acb16dad0fa41642b8ea6048284"
+    },
+    {
+      "key": "item:450030",
+      "name": "Nobre Traje Prótons",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450030.png",
+      "dpIdentity": "Noblesse Cart Cannon Suit [1]",
+      "bytes": 11242,
+      "sha256": "b2dd7984ebf3bb8d862295178d575ecb9270eb8762bdddf5ec878f05df9bb181"
+    },
+    {
+      "key": "item:450042",
+      "name": "Nobre Traje Psíquico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450042.png",
+      "dpIdentity": "Noblesse Psychic Robe [1]",
+      "bytes": 12769,
+      "sha256": "341bd3d3cce3e2aa32037147b291731a4bcb6c3bb72fc43c2404b5644b1c318b"
+    },
+    {
+      "key": "item:450044",
+      "name": "Nobre Traje Solar",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450044.png",
+      "dpIdentity": "Noblesse Sun Suit  [1]",
+      "bytes": 10642,
+      "sha256": "1d9d6e0a1c17440f7fe5da97d19249a15cb980cd2dfee350778223080077dd01"
+    },
+    {
+      "key": "item:450049",
+      "name": "Nobre Traje Sombrio",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450049.png",
+      "dpIdentity": "Noblesse Explosion Robe [1]",
+      "bytes": 10727,
+      "sha256": "47849765d2e52c365e05c677e96871b9d4c59e387a4fabdd4030cd5c7d557ded"
+    },
+    {
+      "key": "item:450024",
+      "name": "Nobre Traje Temporal",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450024.png",
+      "dpIdentity": "Noblesse Severe Suit [1]",
+      "bytes": 13274,
+      "sha256": "b85f6d9fecb852fb5fabc8bebba0006c40005ab999f98a4d5fcbb0a9620c53d1"
+    },
+    {
+      "key": "item:450047",
+      "name": "Nobre Traje Togatana",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450047.png",
+      "dpIdentity": "Noblesse Kunai Suit [1]",
+      "bytes": 9275,
+      "sha256": "102d95629f65e68fbd5f915afaf6f7a79540d124f1ec2ab1635188e6152d15cb"
+    },
+    {
+      "key": "item:450031",
+      "name": "Nobre Traje Tornado",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450031.png",
+      "dpIdentity": "Noblesse Cart Tornado Suit [1]",
+      "bytes": 12181,
+      "sha256": "4e343d9f398ff7b0a0d7c4fa4db3b03688eacd5c03f2fb381056b69c4f6c7b16"
+    },
+    {
+      "key": "item:6924",
+      "name": "Olho de Sangue",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-6924.png",
+      "dpIdentity": "Red Eye",
+      "bytes": 5247,
+      "sha256": "cd959af3a138d02169b1daef58ca2121f749946eaa107259469e69657ec458db"
+    },
+    {
+      "key": "item:22847",
+      "name": "Passaporte para Prontera",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-22847.png",
+      "dpIdentity": "Prontera Badge",
+      "bytes": 10558,
+      "sha256": "0e1dc62f0eaf01bdc004007c5f14e8412e1a1abaed920939df24ab037f3a4452"
+    },
+    {
+      "key": "item:6927",
+      "name": "Pedra do Mar",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-6927.png",
+      "dpIdentity": "Sea Stone",
+      "bytes": 11351,
+      "sha256": "683b6c613bc1fbea46f781469ba398b3d98f14dae326511e11cd83560712d804"
+    },
+    {
+      "key": "item:949",
+      "name": "Pluma",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-949.png",
+      "dpIdentity": "Feather",
+      "bytes": 5534,
+      "sha256": "009a5a529a7f8bc430e8426bbd981be9e943499cc7a3aa3520429c374b9b5884"
+    },
+    {
+      "key": "item:6935",
+      "name": "Prato Luxuoso",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-6935.png",
+      "dpIdentity": "High",
+      "bytes": 9278,
+      "sha256": "07912711c76962e46963bf02ed6f4fadc52bb347b3aba2a3e044a4917f0748d1"
+    },
+    {
+      "key": "item:12055",
+      "name": "Pão de Carne Picante",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-12055.png",
+      "dpIdentity": "Spicy Fried Bao",
+      "bytes": 6814,
+      "sha256": "e0bc35a5a5b97e97c9e4fbb2f992d19550f7d19926da81f4ecccbc6cc4a82644"
+    },
+    {
+      "key": "item:722",
+      "name": "Pérola",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-722.png",
+      "dpIdentity": "Pearl",
+      "bytes": 3178,
+      "sha256": "e5ae9ed61297c1a720a89dde5b3eaf5fb5f3ff4ac839706b1354e5764acc1504"
+    },
+    {
+      "key": "item:7001",
+      "name": "Pó de Bolor",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-7001.png",
+      "dpIdentity": "Mould Powder",
+      "bytes": 2764,
+      "sha256": "d2ba0dd8eddcd28e7d62b3b5f9d2c56f02704c6b5075dd47f555653f0f859d55"
+    },
+    {
+      "key": "item:748",
+      "name": "Rosa Eterna",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-748.png",
+      "dpIdentity": "Witherless Rose",
+      "bytes": 7226,
+      "sha256": "1341cda41043fe6197dbdb8ed6a93bcbe15438313a4b707fc81565787654d854"
+    },
+    {
+      "key": "item:12065",
+      "name": "Salada Verde",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-12065.png",
+      "dpIdentity": "Green Salad",
+      "bytes": 6357,
+      "sha256": "34bb799c8544d6e48a8303abb0c8017c0a449a8bea9684cb7527dd0249261523"
+    },
+    {
+      "key": "item:7166",
+      "name": "Seda Macia",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-7166.png",
+      "dpIdentity": "Soft Silk",
+      "bytes": 5817,
+      "sha256": "6864e83608cc6f856d5998ed92b703ab86b93094680e659d287e260175b23bd7"
+    },
+    {
+      "key": "item:100128",
+      "name": "Ticket Nobre de Refino",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-100128.png",
+      "dpIdentity": "Noblesses Refine Ticket",
+      "bytes": 3905,
+      "sha256": "a2920489875f83a24649627280b7160268942f8b7a53d91bd8951f095676d81c"
+    },
+    {
+      "key": "item:15146",
+      "name": "Vestimenta Arrogante",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-15146.png",
+      "dpIdentity": "Flattery Robe [1]",
+      "bytes": 11116,
+      "sha256": "ff2a8f8f15fd702c8b8310be8f4a1fd3fa4e8ffb627a137a5f9bab183b6a50b4"
+    },
+    {
+      "key": "item:15147",
+      "name": "Vestimenta Exuberante",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-15147.png",
+      "dpIdentity": "Abusive Robe [1]",
+      "bytes": 11116,
+      "sha256": "ff2a8f8f15fd702c8b8310be8f4a1fd3fa4e8ffb627a137a5f9bab183b6a50b4"
+    },
+    {
+      "key": "item:970",
+      "name": "Álcool",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-970.png",
+      "dpIdentity": "Alcohol",
+      "bytes": 3194,
+      "sha256": "6d7f719958c03df6dc8e657a3a61a02fbba9820ed3e0d673a780fb7ed2a2fc6b"
+    },
+    {
+      "key": "item:25182",
+      "name": "Adaga de Assassino",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-25182.png",
+      "dpIdentity": "Assassin&#x27;s Mark Dagger",
+      "bytes": 4154,
+      "sha256": "b6a0c012d326967730b549c58cb61ad965f98f7e705b5d827b228fea3dcacbad"
+    },
+    {
+      "key": "item:25162",
+      "name": "Anchova Crocante",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-25162.png",
+      "dpIdentity": "Crispy Anchovy",
+      "bytes": 10721,
+      "sha256": "55f9ddbaed559c43c788e0a615d5b60f023cc1506c1537ab9527b093523fd1da"
+    },
+    {
+      "key": "item:28425",
+      "name": "Anel Mercenário A",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-28425.png",
+      "dpIdentity": "Mercenary Ring A",
+      "bytes": 6197,
+      "sha256": "4b1ca16300b91b62a05b146c4a2c1812e53a76ce1d0a6c1a24f742574653e64c"
+    },
+    {
+      "key": "item:28426",
+      "name": "Anel Mercenário B",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-28426.png",
+      "dpIdentity": "Mercenary Ring B",
+      "bytes": 6197,
+      "sha256": "4b1ca16300b91b62a05b146c4a2c1812e53a76ce1d0a6c1a24f742574653e64c"
+    },
+    {
+      "key": "item:25180",
+      "name": "Antigas Alianças",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-25180.png",
+      "dpIdentity": "Old Rings",
+      "bytes": 7191,
+      "sha256": "1e4ca1d817bebdeeaf6c5afc52d95382c8fd31ed70db929fd421ecb67b5633f2"
+    },
+    {
+      "key": "item:999",
+      "name": "Aço",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-999.png",
+      "dpIdentity": "Steel",
+      "bytes": 3291,
+      "sha256": "12d163f7eed569fe0531dcdae018365f56c3d65a695e76256e4d6e558987b928"
+    },
+    {
+      "key": "item:25161",
+      "name": "Bolacha Caseira",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-25161.png",
+      "dpIdentity": "Delicious Handmade Cookie",
+      "bytes": 3620,
+      "sha256": "899e008a3715a4793416da8eb18ad45c586335900602a6a052b0aea336ba83b8"
+    },
+    {
+      "key": "item:25152",
+      "name": "Buquê Cerimonial",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-25152.png",
+      "dpIdentity": "Cherished Bouquet",
+      "bytes": 13959,
+      "sha256": "f54b89844ffd2d257f4e723d3c29ef174a908a63745b2a337ad8e754c2b56696"
+    },
+    {
+      "key": "item:1003",
+      "name": "Carvão",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-1003.png",
+      "dpIdentity": "Coal",
+      "bytes": 3060,
+      "sha256": "46a0e13873188ad210e45c5131c205087535b68888fb366633f7f46152b677b3"
+    },
+    {
+      "key": "item:19115",
+      "name": "Chapéu da República",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-19115.png",
+      "dpIdentity": "Republic Hat [1]",
+      "bytes": 7709,
+      "sha256": "b18748717514aff054c92a6f16136f1365043e9bc27c97b7ffd06bfd71515aa3"
+    },
+    {
+      "key": "item:12046",
+      "name": "Chá de Ervas com Uvas",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-12046.png",
+      "dpIdentity": "Grape Juice Herbal Tea",
+      "bytes": 5269,
+      "sha256": "2b90511c66c3721802181f2110ac2c44d625ec666d410bef3cb6dc896063a345"
+    },
+    {
+      "key": "item:12048",
+      "name": "Chá de Ervas e Mel",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-12048.png",
+      "dpIdentity": "Honey Herbal Tea",
+      "bytes": 5661,
+      "sha256": "2627c8101080419dd23e56ce3192c82c39dea9c35b49ff95d1af1e30a6c7bbc2"
+    },
+    {
+      "key": "item:12047",
+      "name": "Chá Vermelho de Outono",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-12047.png",
+      "dpIdentity": "Autumn Red Tea",
+      "bytes": 7504,
+      "sha256": "5b4a2f61db53f3a07def468fcd9ddbaa420f9d6d6b5b076ff364311e0802a40e"
+    },
+    {
+      "key": "item:25185",
+      "name": "Colar com Medalhão",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-25185.png",
+      "dpIdentity": "Locket Pendant",
+      "bytes": 11546,
+      "sha256": "e5db794e82cef6cc22ef76bb4d5ffb359fca1c769635a6208025e6f3259925f9"
+    },
+    {
+      "key": "item:994",
+      "name": "Coração Flamejante",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-994.png",
+      "dpIdentity": "Flame Heart",
+      "bytes": 5019,
+      "sha256": "e447f9b0f6f8bc27b32fbd1119627d294724e7c39e66dea65d8e27b6998e02ad"
+    },
+    {
+      "key": "item:25183",
+      "name": "Dedal de Arco",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-25183.png",
+      "dpIdentity": "Decorated Archer&#x27;s Thimble",
+      "bytes": 5707,
+      "sha256": "c542006a7aacbc1716e01f4474a10f3b90e419f3b10d72725f958ce2c8c8831e"
+    },
+    {
+      "key": "item:985",
+      "name": "Elunium",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-985.png",
+      "dpIdentity": "Elunium",
+      "bytes": 4651,
+      "sha256": "a6da9a53aea8c1da66b1b894e137e5a66488ef393e301b69643c6a9221ccc1ba"
+    },
+    {
+      "key": "item:998",
+      "name": "Ferro",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-998.png",
+      "dpIdentity": "Iron",
+      "bytes": 5114,
+      "sha256": "3443cd0af0343db9546af995ca2876a4cb7b87d0497d5de43ae100b5a7f9f92c"
+    },
+    {
+      "key": "item:7321",
+      "name": "Fragmento de Cristal",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-7321.png",
+      "dpIdentity": "Crystal Fragment",
+      "bytes": 5428,
+      "sha256": "7171b0c81c39160b5f19d8e2dde9df82bfb0e8d5e6c7e9292ddb826243cafc84"
+    },
+    {
+      "key": "item:7315",
+      "name": "Fragmento de Cristal Negro",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-7315.png",
+      "dpIdentity": "Dark Crystal Fragment",
+      "bytes": 3285,
+      "sha256": "f93afe6503e4a0000f189aea3e382f49de13e88b5b3e41a0608d442eaffad862"
+    },
+    {
+      "key": "item:1000",
+      "name": "Fragmento Estelar",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-1000.png",
+      "dpIdentity": "Star Crumb",
+      "bytes": 6541,
+      "sha256": "8c55b74a77d89e381c2317d4aaac5e8bdcb69a9a42282ccf30021217ac8e41e1"
+    },
+    {
+      "key": "item:995",
+      "name": "Gelo Místico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-995.png",
+      "dpIdentity": "Mystic Frozen",
+      "bytes": 6875,
+      "sha256": "6fbd83ebd13765cbefc72e058cb2b0192013df50c00646df859833a65b2860e6"
+    },
+    {
+      "key": "item:490017",
+      "name": "Ilustre Anel Físico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-490017.png",
+      "dpIdentity": "Imperial Attack Ring [1]",
+      "bytes": 8667,
+      "sha256": "21ef62d8f2aa7ac9b689626c71adb3486b877b789fa6ae46c00d6234f9fee2c3"
+    },
+    {
+      "key": "item:490018",
+      "name": "Ilustre Anel Mágico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-490018.png",
+      "dpIdentity": "Imperial Magic Ring [1]",
+      "bytes": 8446,
+      "sha256": "e07ce77803a3b281a66169270eb0fc872919238da0041413963eb0224e4ed93e"
+    },
+    {
+      "key": "item:470018",
+      "name": "Ilustre Bota Física",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-470018.png",
+      "dpIdentity": "Imperial Attack Boots [1]",
+      "bytes": 12217,
+      "sha256": "554294f5e712f0e78b63299cf8b13ac442ffe92a19ffd5f5434b4f9682f18337"
+    },
+    {
+      "key": "item:470019",
+      "name": "Ilustre Bota Mágica",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-470019.png",
+      "dpIdentity": "Imperial Magic Boots [1]",
+      "bytes": 12255,
+      "sha256": "32903f71902d14288b7cb2ec1f519823ab0f72127b915acbc04e3c5bd8989e06"
+    },
+    {
+      "key": "item:480016",
+      "name": "Ilustre Capa Física",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-480016.png",
+      "dpIdentity": "Imperial Attack Manteau [1]",
+      "bytes": 10756,
+      "sha256": "7133347b9477a21ebb2466c354d09b08c0938ec6cf2ecfc4f8b480c0a32532f3"
+    },
+    {
+      "key": "item:480017",
+      "name": "Ilustre Capa Mágica",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-480017.png",
+      "dpIdentity": "Imperial Magic Manteau [1]",
+      "bytes": 10984,
+      "sha256": "a71f63500669731da6022205211c1844476fb1bce6698ef7a9895290d444a410"
+    },
+    {
+      "key": "item:100135",
+      "name": "Ilustre Licença (ver ficha)",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-100135.png",
+      "dpIdentity": "Imperial Physical Modification Permit (Armor)",
+      "bytes": 8056,
+      "sha256": "6d2e8aa9a5be390655c7ed59d733957a794aeb35c89401c881cadc25b09a0c33"
+    },
+    {
+      "key": "item:100131",
+      "name": "Ilustre Recibo Físico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-100131.png",
+      "dpIdentity": "Imperial Physical Modification Permit (Garment)",
+      "bytes": 8056,
+      "sha256": "6d2e8aa9a5be390655c7ed59d733957a794aeb35c89401c881cadc25b09a0c33"
+    },
+    {
+      "key": "item:100132",
+      "name": "Ilustre Recibo Mágico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-100132.png",
+      "dpIdentity": "Imperial Magical Modification Permit (Garment)",
+      "bytes": 7966,
+      "sha256": "47f45e2d173cd85637d129cff2026128c1ec2b98814ad2bfb0b963b10277ed96"
+    },
+    {
+      "key": "item:450060",
+      "name": "Ilustre Traje Adoramus",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450060.png",
+      "dpIdentity": "Imperial Adora Robe [1]",
+      "bytes": 12237,
+      "sha256": "fa5430c3c105f871e64daa71c51dcc7bbdb0094690a7067dc597ba70a536d1a5"
+    },
+    {
+      "key": "item:450072",
+      "name": "Ilustre Traje Animal",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450072.png",
+      "dpIdentity": "Imperial Picky Robe [1]",
+      "bytes": 11889,
+      "sha256": "420b8fec0b04a195f38d4fdc373848dd162c6000f295d00161182d9a0c679747"
+    },
+    {
+      "key": "item:450057",
+      "name": "Ilustre Traje Certeiro",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450057.png",
+      "dpIdentity": "Imperial Aimed Suit [1]",
+      "bytes": 12504,
+      "sha256": "45c15fca1832feea6b5253889392f3e0a8a99b52aa1f04fcf09b7e1942d22e75"
+    },
+    {
+      "key": "item:450062",
+      "name": "Ilustre Traje Corporal",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450062.png",
+      "dpIdentity": "Imperial Knuckle Suit [1]",
+      "bytes": 9407,
+      "sha256": "332d537307d7cf286da0d5b5e4bea02eff3e219773fd400808f60469744e8ddc"
+    },
+    {
+      "key": "item:450069",
+      "name": "Ilustre Traje Crítico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450069.png",
+      "dpIdentity": "Imperial Assassin Suit [1]",
+      "bytes": 8335,
+      "sha256": "3c42b895bc4a740f4ad378fbb2765db28ebd262e2fc52f015bd61255b9180737"
+    },
+    {
+      "key": "item:450079",
+      "name": "Ilustre Traje Diamante",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450079.png",
+      "dpIdentity": "Imperial Dust Robe [1]",
+      "bytes": 12470,
+      "sha256": "f4a1c4c22762e81556620120dea63c1027bd4ed5eb84c7658a01e83828c03969"
+    },
+    {
+      "key": "item:450052",
+      "name": "Ilustre Traje Draconiano",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450052.png",
+      "dpIdentity": "Imperial Breath Armor [1]",
+      "bytes": 8516,
+      "sha256": "4d26711bb4edb83b15f17e4662fa3c3ac01dd442a17ebe06728a9b6d051e14ff"
+    },
+    {
+      "key": "item:450076",
+      "name": "Ilustre Traje Escarlate",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450076.png",
+      "dpIdentity": "Imperial Crimson Robe [1]",
+      "bytes": 9769,
+      "sha256": "2518e6f4a3253ba180d0c84b2ee36ff1b4b0b384d89e311c5e1d2f5df7b64597"
+    },
+    {
+      "key": "item:450084",
+      "name": "Ilustre Traje Eswhoo",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450084.png",
+      "dpIdentity": "Imperial Eswhoo Robe [1]",
+      "bytes": 10567,
+      "sha256": "b23b272a368f0f082377b440366c8936008b14da24bf425491b4299bad8c3b54"
+    },
+    {
+      "key": "item:450055",
+      "name": "Ilustre Traje Exorcista",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450055.png",
+      "dpIdentity": "Imperial Genesis Armor [1]",
+      "bytes": 8658,
+      "sha256": "16fae83984fd786e8cc9afaad947541cc47130bc29153659611f432ac86b29d8"
+    },
+    {
+      "key": "item:450074",
+      "name": "Ilustre Traje Expurgante",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450074.png",
+      "dpIdentity": "Imperial Trip Suit [1]",
+      "bytes": 12640,
+      "sha256": "5815cddc852459dde978360d2a94ae73509f2d8705561f0c5a3c33294a41cb05"
+    },
+    {
+      "key": "item:450070",
+      "name": "Ilustre Traje Fatal",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450070.png",
+      "dpIdentity": "Imperial Fatal Suit [1]",
+      "bytes": 11651,
+      "sha256": "542248bb64fc2544f562590926f516a8a1bb855b6733bd8fc1565b3dba7b068a"
+    },
+    {
+      "key": "item:450053",
+      "name": "Ilustre Traje Flamejante",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450053.png",
+      "dpIdentity": "Imperial Knight Armor [1]",
+      "bytes": 9092,
+      "sha256": "723407a3770781914a130652b03703f9c621b3678ed2c7dd4e2c637c884116ec"
+    },
+    {
+      "key": "item:450073",
+      "name": "Ilustre Traje Florestal",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450073.png",
+      "dpIdentity": "Imperial Catnip Robe [1]",
+      "bytes": 11798,
+      "sha256": "2ef4538f689a8d0bc45cba132f718b8fdc1a687d172def63117793c84bf0b801"
+    },
+    {
+      "key": "item:450064",
+      "name": "Ilustre Traje Furacão",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450064.png",
+      "dpIdentity": "Imperial Tornado Armor [1]",
+      "bytes": 11489,
+      "sha256": "9b0a43c79c4df67644343565ed03518cc9932c37109f834348ec1cffcb5097f2"
+    },
+    {
+      "key": "item:450123",
+      "name": "Ilustre Traje Físico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450123.png",
+      "dpIdentity": "Imperial Super Novice Suit [1]",
+      "bytes": 10409,
+      "sha256": "e6377d7967905f96396d35b7b8320e3d9e760eee479728c6171741310cf76bb8"
+    },
+    {
+      "key": "item:450077",
+      "name": "Ilustre Traje Gélido",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450077.png",
+      "dpIdentity": "Imperial Frost Robe [1]",
+      "bytes": 9890,
+      "sha256": "3233d6f4cc6b4b101880742d3a98d62cf69985643129028d0ea7e0d9223c5fd6"
+    },
+    {
+      "key": "item:450075",
+      "name": "Ilustre Traje Labareda",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450075.png",
+      "dpIdentity": "Imperial Fire Rain Suit [1]",
+      "bytes": 12313,
+      "sha256": "4f003a43176b828dd4d07f3b2c09563e96692bcc6babca619547eef8d9091109"
+    },
+    {
+      "key": "item:450068",
+      "name": "Ilustre Traje Loki",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450068.png",
+      "dpIdentity": "Imperial Rolling Suit [1]",
+      "bytes": 9422,
+      "sha256": "9c0cf6c7bb468595eb3366a446952bff2b9910241cfa3d57c616ed03a5b62a68"
+    },
+    {
+      "key": "item:450061",
+      "name": "Ilustre Traje Lumen",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450061.png",
+      "dpIdentity": "Imperial Duple Robe [1]",
+      "bytes": 11413,
+      "sha256": "bf1bafe43098d13a4ae66d4ff72a3678b2ae8008556eb0529033d64705b0c534"
+    },
+    {
+      "key": "item:450081",
+      "name": "Ilustre Traje Lunar",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450081.png",
+      "dpIdentity": "Imperial Moon Suit [1]",
+      "bytes": 10333,
+      "sha256": "b00cf2a57b7ba1d402201a888259fe14e879bcaf90a77c90391c8709bc111d71"
+    },
+    {
+      "key": "item:450063",
+      "name": "Ilustre Traje Lutador",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450063.png",
+      "dpIdentity": "Imperial Tiger Suit [1]",
+      "bytes": 8790,
+      "sha256": "09802feb438f5065ff7c30e347d0c02024dc3b0d01d3bbf51550363139f07e77"
+    },
+    {
+      "key": "item:450065",
+      "name": "Ilustre Traje Mecânico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450065.png",
+      "dpIdentity": "Imperial Vulcan Armor [1]",
+      "bytes": 11686,
+      "sha256": "f847d192d53aebd4015425d01fdcea146dfe03c85d3caf01f1d209dc4879d645"
+    },
+    {
+      "key": "item:450071",
+      "name": "Ilustre Traje Meteórico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450071.png",
+      "dpIdentity": "Imperial Stalker Suit [1]",
+      "bytes": 11424,
+      "sha256": "1b82b42500842ea1529bbd6e1631a7f45c459431956101fcde4728e3f7e33bc4"
+    },
+    {
+      "key": "item:450059",
+      "name": "Ilustre Traje Musical",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450059.png",
+      "dpIdentity": "Imperial Reverb Suit [1]",
+      "bytes": 13121,
+      "sha256": "68d426e714e464d9b102903c58f4bb066f1e9fe4a5f16a29350f7957943cc7d9"
+    },
+    {
+      "key": "item:450124",
+      "name": "Ilustre Traje Mágico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450124.png",
+      "dpIdentity": "Imperial Super Novice Robe [1]",
+      "bytes": 9774,
+      "sha256": "c0f5cf093736f18c4715d74dd5d21428197caeddd454fe2dc6e8e1b3437f8246"
+    },
+    {
+      "key": "item:450082",
+      "name": "Ilustre Traje Ninpou",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450082.png",
+      "dpIdentity": "Imperial Ninja Suit [1]",
+      "bytes": 8966,
+      "sha256": "ae8044a28ee212dc6b8f2800f758b20d0c491b8354794208335b764fff36281c"
+    },
+    {
+      "key": "item:450054",
+      "name": "Ilustre Traje Perfurante",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450054.png",
+      "dpIdentity": "Imperial Spear Armor [1]",
+      "bytes": 8917,
+      "sha256": "b133ec9425d086e8b09ee39411d6f3b337748752f93f6ba037b212a189acc625"
+    },
+    {
+      "key": "item:450056",
+      "name": "Ilustre Traje Preciso",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450056.png",
+      "dpIdentity": "Imperial Sharp Suit [1]",
+      "bytes": 12588,
+      "sha256": "d6613b6abe35d57d01eaf5bc3af7e5b558f40acb16dad0fa41642b8ea6048284"
+    },
+    {
+      "key": "item:450066",
+      "name": "Ilustre Traje Prótons",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450066.png",
+      "dpIdentity": "Imperial Cart Cannon Suit [1]",
+      "bytes": 11242,
+      "sha256": "b2dd7984ebf3bb8d862295178d575ecb9270eb8762bdddf5ec878f05df9bb181"
+    },
+    {
+      "key": "item:450078",
+      "name": "Ilustre Traje Psíquico",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450078.png",
+      "dpIdentity": "Imperial Psychic Robe [1]",
+      "bytes": 12769,
+      "sha256": "341bd3d3cce3e2aa32037147b291731a4bcb6c3bb72fc43c2404b5644b1c318b"
+    },
+    {
+      "key": "item:450080",
+      "name": "Ilustre Traje Solar",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450080.png",
+      "dpIdentity": "Imperial Sun Suit [1]",
+      "bytes": 10642,
+      "sha256": "1d9d6e0a1c17440f7fe5da97d19249a15cb980cd2dfee350778223080077dd01"
+    },
+    {
+      "key": "item:450085",
+      "name": "Ilustre Traje Sombrio",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450085.png",
+      "dpIdentity": "Imperial Explosion Robe [1]",
+      "bytes": 10727,
+      "sha256": "47849765d2e52c365e05c677e96871b9d4c59e387a4fabdd4030cd5c7d557ded"
+    },
+    {
+      "key": "item:450058",
+      "name": "Ilustre Traje Temporal",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450058.png",
+      "dpIdentity": "Imperial Severe Suit [1]",
+      "bytes": 13274,
+      "sha256": "b85f6d9fecb852fb5fabc8bebba0006c40005ab999f98a4d5fcbb0a9620c53d1"
+    },
+    {
+      "key": "item:450083",
+      "name": "Ilustre Traje Togatana",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450083.png",
+      "dpIdentity": "Imperial Kunai Suit [1]",
+      "bytes": 9275,
+      "sha256": "102d95629f65e68fbd5f915afaf6f7a79540d124f1ec2ab1635188e6152d15cb"
+    },
+    {
+      "key": "item:450067",
+      "name": "Ilustre Traje Tornado",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-450067.png",
+      "dpIdentity": "Imperial Cart Tornado Suit [1]",
+      "bytes": 12181,
+      "sha256": "4e343d9f398ff7b0a0d7c4fa4db3b03688eacd5c03f2fb381056b69c4f6c7b16"
+    },
+    {
+      "key": "item:25160",
+      "name": "Livro Alugado",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-25160.png",
+      "dpIdentity": "Borrowed Book",
+      "bytes": 7962,
+      "sha256": "6dd014531bca5b8950e028a9c2c3c3bc85012a4d73191ca29ff6871fedded781"
+    },
+    {
+      "key": "item:7068",
+      "name": "Madeira Queimada",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-7068.png",
+      "dpIdentity": "Burnt Tree",
+      "bytes": 7617,
+      "sha256": "a851a619f51340b238539c782c7ecd258b4bfd453d0c6a2d6d045dd6cb0baff8"
+    },
+    {
+      "key": "item:25184",
+      "name": "Materiais de Costura",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-25184.png",
+      "dpIdentity": "Portable Sewingbox",
+      "bytes": 8098,
+      "sha256": "3bd5541e4c6c400e3fb39d73720783b161045ce566b75c8a9472ae1d3d9a7931"
+    },
+    {
+      "key": "item:6244",
+      "name": "Mistura de Pólvora",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-6244.png",
+      "dpIdentity": "Gun Powder",
+      "bytes": 6581,
+      "sha256": "fc0bf8f51634d676969863f649426e7f4879de6d3b2808f1168f2ad63522c4f9"
+    },
+    {
+      "key": "item:12062",
+      "name": "Mousse de Chocolate",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-12062.png",
+      "dpIdentity": "Chocolate Mousse Cake",
+      "bytes": 7298,
+      "sha256": "e214cd4e7587ca58d50699d4d766c36770eee46017efd48cdb986578a6a989e5"
+    },
+    {
+      "key": "item:997",
+      "name": "Natureza Grandiosa",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-997.png",
+      "dpIdentity": "Great Nature",
+      "bytes": 5325,
+      "sha256": "bc0a7f48d7833f0c22d14360310250180e8a13a46d6be8c68fa8ddb45a51db55"
+    },
+    {
+      "key": "item:984",
+      "name": "Oridecon",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-984.png",
+      "dpIdentity": "Oridecon",
+      "bytes": 6567,
+      "sha256": "9f1d72337d8391f52b0d669c2a60b66f27c33d7963d888192c1163276abbc0b6"
+    },
+    {
+      "key": "item:25163",
+      "name": "Panfleto de Loja",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-25163.png",
+      "dpIdentity": "Arms Shop Ad",
+      "bytes": 6371,
+      "sha256": "f138caf69e33cb099ff0af6ce86fbde2cdfecda8325800b1607fe671be4e3a44"
+    },
+    {
+      "key": "item:7111",
+      "name": "Pedaço de Papel",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-7111.png",
+      "dpIdentity": "Slick Paper",
+      "bytes": 3884,
+      "sha256": "71cd8a6a940ae8b9b29f89175d874ac0696d2ab3dc643354c8cfac43041cb2c9"
+    },
+    {
+      "key": "item:7319",
+      "name": "Placa de Ferro Usada",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-7319.png",
+      "dpIdentity": "Used Iron Plate",
+      "bytes": 6948,
+      "sha256": "22f80ccbc84d8e96ab3e77261eef7e8e23063affffce81dcbe5cde0dc3d708f7"
+    },
+    {
+      "key": "item:6213",
+      "name": "Pó Explosivo",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-6213.png",
+      "dpIdentity": "Explosive Powder",
+      "bytes": 4977,
+      "sha256": "72ea7f7e2518d91fa898fb8afb4b46c8411e9ce7762eb612229fbe0682760fc6"
+    },
+    {
+      "key": "item:25153",
+      "name": "Resto de Arma Quebrada",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-25153.png",
+      "dpIdentity": "Broken Gun Wreck",
+      "bytes": 6190,
+      "sha256": "9c45bdaa41394714e66e0d3e44110808372e732907ac8488830e96bcd45d9242"
+    },
+    {
+      "key": "item:25151",
+      "name": "Revólver da Rachel",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-25151.png",
+      "dpIdentity": "Rachel&#x27;s Revolver",
+      "bytes": 6190,
+      "sha256": "9c45bdaa41394714e66e0d3e44110808372e732907ac8488830e96bcd45d9242"
+    },
+    {
+      "key": "item:25181",
+      "name": "Rosário de Madeira",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-25181.png",
+      "dpIdentity": "Wood Rosary",
+      "bytes": 7190,
+      "sha256": "0ed1933dbeff835dabbe05c868fe2ef3b328eaa970566261cc42ae7ff3e0dbeb"
+    },
+    {
+      "key": "item:12063",
+      "name": "Salada de Frutas",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-12063.png",
+      "dpIdentity": "Fruit Mix",
+      "bytes": 6145,
+      "sha256": "8215ac608086d432c0c227129ecf391d7c28747780246ec241216629845157a3"
+    },
+    {
+      "key": "item:100129",
+      "name": "Ticket Ilustre de Refino",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-100129.png",
+      "dpIdentity": "Imperial Refine Ticket",
+      "bytes": 3905,
+      "sha256": "a2920489875f83a24649627280b7160268942f8b7a53d91bd8951f095676d81c"
+    },
+    {
+      "key": "item:996",
+      "name": "Vento Bruto",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-996.png",
+      "dpIdentity": "Rough Wind",
+      "bytes": 3963,
+      "sha256": "bacf100792125c746e2c5fb588608817e00a0f08b6047659b4395ab1216fd363"
+    },
+    {
+      "key": "item:15163",
+      "name": "Vestimenta Atraente",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-15163.png",
+      "dpIdentity": "Agenda Robe [1]",
+      "bytes": 11650,
+      "sha256": "5154ff2f15941ac4e93897e10e1f4d867ef6ec1d506a98158492dbb392f4b7d8"
+    },
+    {
+      "key": "item:15164",
+      "name": "Vestimenta Consulente",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-15164.png",
+      "dpIdentity": "Consultation Robe [1]",
+      "bytes": 11650,
+      "sha256": "5154ff2f15941ac4e93897e10e1f4d867ef6ec1d506a98158492dbb392f4b7d8"
+    },
+    {
+      "key": "item:20456",
+      "name": "Vestígios de Combate",
+      "stage": "episodio",
+      "file": "assets/episode-visuals/item-20456.png",
+      "dpIdentity": "Costume: Combat Vestige",
+      "bytes": 7911,
+      "sha256": "4c1c457aa430dcaee9b698e367e24156f67c945a2844ae8c6e07ca3e82cc6d64"
+    }
+  ]
+}

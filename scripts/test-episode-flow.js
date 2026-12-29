@@ -98,7 +98,7 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.equal(run('episodeChecks().has("'+ymir+'")'),true);
   run("episodeTab='daily';episodeSideId='conflito'");
   assert.match(run('episodePage()'),/assets\/mobs\/majoruros.png/);
-  assert.match(run('episodePage()'),/latam\/mob\/3450/);
+  assert.match(run('episodePage()'),/assets\/episode-visuals\/mob-3450\.png/);
   assert.match(run('episodePage()'),/Invasão da Fortaleza Voadora/);
   run('profile().level=140');tick(prison);tick(fort);
   assert.equal(run('episodeChecks().has("'+prison+'")'),true);
@@ -111,7 +111,7 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   run("episodeTab='equipment'");
   assert.match(run('episodePage()'),/10 Marcas de Honra por peça/);
   assert.match(run('episodePage()'),/5955\/nobre-mascate/);
-  assert.match(run('episodePage()'),/latam\/item\/6919/);
+  assert.match(run('episodePage()'),/assets\/episode-visuals\/item-6919\.png/);
   assert.equal(run("episodeVisualValid({kind:'mob',name:'Dolor',id:20361,url:'https://ragnaplace.com/pt/ro/latam/mob/20362'})"),false);
   assert.equal(run("episodeVisualValid({kind:'item',name:'Marca de Honra',id:6919,url:'javascript:bad'})"),false);
   assert.equal(run("episodeVisualValid({kind:'mob',name:'Pendente'})"),true);
@@ -129,11 +129,11 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.equal(run('episodeChecks().has("'+terraDaily+'")'),true);
   run("episodeTab='main';episodePhaseId='werner-historia'");
   assert.match(run('episodePage()'),/Aurora, Sonho, Eternidade, Pureza/);
-  assert.match(run('episodePage()'),/latam\/item\/25179/);
+  assert.match(run('episodePage()'),/assets\/episode-visuals\/item-25179\.png/);
   run("episodeTab='daily'");
   assert.match(run('episodePage()'),/20 Caça-Coração, depois 25/);
   assert.match(run('episodePage()'),/10 Quimeras Humanas e 10 Quimeras Disformes/);
-  assert.match(run('episodePage()'),/latam\/mob\/3631/);
+  assert.match(run('episodePage()'),/assets\/episode-visuals\/mob-3631\.png/);
   run("episodeAction({dataset:{action:'episode-reset-daily'}})");
   assert.equal(run('episodeChecks().has("'+terraDaily+'")'),false);
   assert.equal(run('episodeChecks().has("'+twins+'")'),true);
@@ -142,7 +142,7 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   run("episodeTab='equipment'");
   assert.match(run('episodePage()'),/Equipamentos Ilustres · nível 125/);
   assert.match(run('episodePage()'),/10 Brasões de Honra por peça/);
-  assert.match(run('episodePage()'),/latam\/item\/450081/);
+  assert.match(run('episodePage()'),/assets\/episode-visuals\/item-450081\.png/);
   assert.match(run('episodePage()'),/Ilustre Traje Lunar/);
   assert.match(run('episodePage()'),/Nível insuficiente/);
   assert.equal(data.episodes.find(x=>x.id==='16-2').equipment.find(x=>x.id==='armaduras').visuals.filter(x=>x.kind==='item').length,36);
@@ -167,7 +167,7 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   run("profile().level=110;episodeChange({id:'episode-select',value:'17-1'});episodeTab='daily';episodeSideId='ocupacao-os'");
   assert.match(run('episodePage()'),/Equipe Eco/);
   assert.match(run('episodePage()'),/Missão OS/);
-  assert.match(run('episodePage()'),/latam\/mob\/20346/);
+  assert.match(run('episodePage()'),/assets\/episode-visuals\/mob-20346\.png/);
   assert.equal(run("episodeCurrent().side.find(p=>p.id==='ocupacao-os').steps.length"),6);
   console.log('Episódios e acessos: 163 passos principais, OS, níveis, referências, miniaturas existentes, persistência e reset independente OK.');
 })().catch(e=>{console.error(e);process.exitCode=1;});

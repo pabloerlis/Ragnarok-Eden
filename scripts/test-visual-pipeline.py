@@ -83,9 +83,9 @@ assert {"npc:333","npc:8364","npc:8365","npc:8366","npc:8653","npc:8654"} <= {e[
 
 whale=next(q for q in plan["missionsByBoard"]["70–99"] if q["name"]=="Pesadelo Soviético")
 assert {"npc:5243","mob:1068","mob:1264","mob:1069","mob:1044"} <= {e["key"] for e in whale["entities"] if e["status"]=="image"}
-assert {"item:2707","item:7201","mob:1406"} <= {e["key"] for e in whale["entities"] if e["status"]=="pending"}
+assert {"item:2707","item:7201","mob:1406"} <= {e["key"] for e in whale["entities"] if e["status"]=="image"}
 assert any(e["key"]=="map:mosk_in" for e in whale["entities"])
-assert {"item:2707","item:7201","mob:1406"} <= {e["key"] for e in plan["pending"]}
+assert not any(e["key"] in {"item:2707","item:7201","mob:1406"} for e in plan["pending"])
 early=next(q for q in plan["missionsByBoard"]["70–99"] if q["name"]=="Arauto do Templo")
 assert any(e["key"]=="npc:561" and e["status"]=="pending" for e in early["entities"])
 unconfirmed=next(q for q in plan["missionsByBoard"]["130+"] if q["name"]=="Cidade de Verus")

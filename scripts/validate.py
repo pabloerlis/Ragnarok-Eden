@@ -58,6 +58,7 @@ for key, label in data.get("sourceLabels",{}).items():
 access_routes=runpy.run_path(str(root.parent/"scripts/access-routes.py"))["routes"](read_json(root/"episodes.json"))
 require(data.get("accessRoutes")==access_routes, "Roteiros de acesso desatualizados")
 quests = data["quests"]
+access_images = set()
 require(isinstance(quests,list) and quests, "Catálogo vazio")
 seen = set()
 boards = {"1–39": (1,39), "40–69":(40,69), "70–99":(70,99), "100–110":(100,110), "120–140":(120,140), "130+":(130,190)}
@@ -120,6 +121,11 @@ for q in quests:
         visuals=access["visuals"]
         require(isinstance(visuals,list) and all(isinstance(v,dict) and v.get("kind") in ("mob","item") and integer(v.get("id"),1) and nonempty(v.get("name")) and nonempty(v.get("role")) and v.get("url")==f"https://ragnaplace.com/pt/ro/latam/{v['kind']}/{v['id']}" and ("count" not in v or integer(v["count"],1)) for v in visuals),f"Entidades de acesso inválidas: {qid}")
         require(len({(v["kind"],v["id"]) for v in visuals})==len(visuals),f"Entidades de acesso duplicadas: {qid}")
+        for v in visuals:
+            if "image" in v:
+                img = v["image"]
+                require(isinstance(img,dict) and img.get("path")==f"assets/episode-visuals/{v['kind']}-{v['id']}.png" and nonempty(img.get("source")) and nonempty(img.get("permission")), f"Imagem de acesso sem procedência: {qid}/{v['name']}")
+                access_images.add(img["path"])
     if "stepsSource" in access:
         require(isinstance(access["stepsSource"],str) and urlparse(access["stepsSource"]).scheme=="https" and urlparse(access["stepsSource"]).hostname in {"ragnaplace.com","ro.gnjoyamericas.com"},f"Fonte de etapas inválida: {qid}")
     if q.get("npcCoord"):
@@ -174,6 +180,9 @@ for name,ref in item_refs.items():
         check_png(asset_file(img["path"]))
         item_paths.add(img["path"])
 require(item_paths==asset_paths("items"), "PNG de item sem registro")
+for path in sorted(access_images):
+    require(asset_file(path).is_file(), f"Imagem de acesso não encontrada: {path}")
+    check_png(asset_file(path))
 drop_relations=data.get("dropRelations",{})
 require(isinstance(drop_relations,dict),"Relações de drop inválidas")
 for name,row in drop_relations.items():
@@ -331,7 +340,7 @@ for ep in episode_catalog["episodes"]:
     links = sum("url" in v and not embedded(v) for v in entities.values())
     print(f"Episódio {ep['id']} — inventário parcial: {local} imagens existentes, {links} fichas online, {len(entities)-local-links} identificações pendentes ({len(entities)} entidades estruturadas).")
 require(bundle_keys <= known_bundle_keys, "Imagem incorporada sem identidade cadastrada")
-require(episode_images == asset_paths("episode-visuals"), "Imagem de episódio sem registro")
+require(episode_images | access_images == asset_paths("episode-visuals"), "Imagem de episódio sem registro")
 
 adj = data.get("mapAdjacency",{})
 adjSources = data.get("mapAdjacencySources",{})

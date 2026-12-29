@@ -102,7 +102,8 @@ async function test(browser,width,mobile){
     const nobre=p.locator('details.episode-phase').filter({hasText:'Equipamentos Nobres'});
     await nobre.locator('summary').click();
     assert.match(await nobre.textContent(),/10 Marcas de Honra por peça/);
-    assert.equal(await nobre.getByRole('link',{name:'Marca de Honra',exact:true}).getAttribute('href'),'https://ragnaplace.com/pt/ro/latam/item/6919');
+    assert.ok(await nobre.locator('img.monster-thumbnail').count());
+    assert.match(await nobre.textContent(),/Marca de Honra/);
     await noOverflow();await p.screenshot({path:path.join(out,'episode-161-equipment-'+width+'.png')});
     await p.locator('#episode-select').selectOption('16-2');
     assert.match(await p.locator('.episode-progress-heading').nth(1).textContent(),/0 de 33/);
@@ -113,7 +114,8 @@ async function test(browser,width,mobile){
     await p.locator('[data-action="episode-tab"][data-key="daily"]').click();
     const quim=p.locator('details.episode-phase').filter({hasText:'Pesquisa de Quimeras'});
     await quim.locator('summary').click();
-    assert.equal(await quim.getByRole('link',{name:'Quimera Humana',exact:true}).getAttribute('href'),'https://ragnaplace.com/pt/ro/latam/mob/3631');
+    assert.ok(await quim.locator('img.monster-thumbnail').count());
+    assert.match(await quim.textContent(),/Quimera Humana/);
     await quim.locator('#ep-16-2--daily--quimeras').check();
     await p.locator('[data-action="episode-reset-daily"]').click();
     assert.ok(!(await saved()).profiles.default.episodeChecks.includes('ep-16-2--daily--quimeras'));

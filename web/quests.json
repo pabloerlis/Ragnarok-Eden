@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.18",
+  "version": "1.27.19",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -3997,7 +3997,12 @@
             "name": "Chave para o Subterrâneo",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7027",
             "role": "Levar para entrada",
-            "count": 1
+            "count": 1,
+            "image": {
+              "path": "assets/episode-visuals/item-7027.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7027.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           }
         ]
       }
@@ -5110,7 +5115,12 @@
             "name": "Casco de Inseto",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7190",
             "role": "Material",
-            "count": 1
+            "count": 1,
+            "image": {
+              "path": "assets/episode-visuals/item-7190.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7190.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5118,7 +5128,12 @@
             "name": "Água Benta",
             "url": "https://ragnaplace.com/pt/ro/latam/item/523",
             "role": "Material",
-            "count": 3
+            "count": 3,
+            "image": {
+              "path": "assets/episode-visuals/item-523.png",
+              "source": "https://static.divine-pride.net/images/items/collection/523.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5126,7 +5141,12 @@
             "name": "Tecido",
             "url": "https://ragnaplace.com/pt/ro/latam/item/1059",
             "role": "Material",
-            "count": 3
+            "count": 3,
+            "image": {
+              "path": "assets/episode-visuals/item-1059.png",
+              "source": "https://static.divine-pride.net/images/items/collection/1059.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5134,7 +5154,12 @@
             "name": "Nove Caudas",
             "url": "https://ragnaplace.com/pt/ro/latam/item/1022",
             "role": "Material",
-            "count": 3
+            "count": 3,
+            "image": {
+              "path": "assets/episode-visuals/item-1022.png",
+              "source": "https://static.divine-pride.net/images/items/collection/1022.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5142,7 +5167,12 @@
             "name": "Folha de Yggdrasil",
             "url": "https://ragnaplace.com/pt/ro/latam/item/610",
             "role": "Material",
-            "count": 1
+            "count": 1,
+            "image": {
+              "path": "assets/episode-visuals/item-610.png",
+              "source": "https://static.divine-pride.net/images/items/collection/610.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5150,7 +5180,12 @@
             "name": "Linha Sagrada",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7285",
             "role": "Receber",
-            "count": 1
+            "count": 1,
+            "image": {
+              "path": "assets/episode-visuals/item-7285.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7285.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5158,7 +5193,12 @@
             "name": "Linha Abençoada",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7287",
             "role": "Receber para segundo andar",
-            "count": 1
+            "count": 1,
+            "image": {
+              "path": "assets/episode-visuals/item-7287.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7287.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           }
         ]
       },
@@ -5367,7 +5407,12 @@
             "name": "Jubileu",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7312",
             "role": "Material",
-            "count": 10
+            "count": 10,
+            "image": {
+              "path": "assets/episode-visuals/item-7312.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7312.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5375,7 +5420,12 @@
             "name": "Parafuso Enferrujado",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7317",
             "role": "Material",
-            "count": 10
+            "count": 10,
+            "image": {
+              "path": "assets/episode-visuals/item-7317.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7317.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5383,7 +5433,12 @@
             "name": "Misterioso Metal em Pano",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7167",
             "role": "Material",
-            "count": 10
+            "count": 10,
+            "image": {
+              "path": "assets/episode-visuals/item-7167.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7167.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5391,7 +5446,12 @@
             "name": "Tubo Flexível",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7325",
             "role": "Material",
-            "count": 5
+            "count": 5,
+            "image": {
+              "path": "assets/episode-visuals/item-7325.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7325.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5399,7 +5459,12 @@
             "name": "Tora",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7201",
             "role": "Material",
-            "count": 30
+            "count": 30,
+            "image": {
+              "path": "assets/episode-visuals/item-7201.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7201.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5407,7 +5472,12 @@
             "name": "Palha",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7197",
             "role": "Material",
-            "count": 20
+            "count": 20,
+            "image": {
+              "path": "assets/episode-visuals/item-7197.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7197.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5415,7 +5485,12 @@
             "name": "Chifre de Bode",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7106",
             "role": "Material",
-            "count": 20
+            "count": 20,
+            "image": {
+              "path": "assets/episode-visuals/item-7106.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7106.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5423,7 +5498,12 @@
             "name": "Pele de Lontra",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7065",
             "role": "Material",
-            "count": 10
+            "count": 10,
+            "image": {
+              "path": "assets/episode-visuals/item-7065.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7065.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5431,7 +5511,12 @@
             "name": "Gusli",
             "url": "https://ragnaplace.com/pt/ro/latam/item/2707",
             "role": "Receber e equipar",
-            "count": 1
+            "count": 1,
+            "image": {
+              "path": "assets/episode-visuals/item-2707.png",
+              "source": "https://static.divine-pride.net/images/items/collection/2707.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "mob",
@@ -5452,7 +5537,12 @@
             "id": 1406,
             "name": "Kapha",
             "url": "https://ragnaplace.com/pt/ro/latam/mob/1406",
-            "role": "Combate no barco (conforme nível)"
+            "role": "Combate no barco (conforme nível)",
+            "image": {
+              "path": "assets/episode-visuals/mob-1406.png",
+              "source": "https://render.ragnaplace.com/c/gateway-laro_job-1406_action-0_enableShadow-false.png",
+              "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "mob",
@@ -5589,7 +5679,12 @@
             "name": "Jubileu",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7312",
             "role": "Material",
-            "count": 10
+            "count": 10,
+            "image": {
+              "path": "assets/episode-visuals/item-7312.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7312.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5597,7 +5692,12 @@
             "name": "Parafuso Enferrujado",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7317",
             "role": "Material",
-            "count": 10
+            "count": 10,
+            "image": {
+              "path": "assets/episode-visuals/item-7317.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7317.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5605,7 +5705,12 @@
             "name": "Misterioso Metal em Pano",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7167",
             "role": "Material",
-            "count": 10
+            "count": 10,
+            "image": {
+              "path": "assets/episode-visuals/item-7167.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7167.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5613,7 +5718,12 @@
             "name": "Tubo Flexível",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7325",
             "role": "Material",
-            "count": 5
+            "count": 5,
+            "image": {
+              "path": "assets/episode-visuals/item-7325.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7325.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5621,7 +5731,12 @@
             "name": "Tora",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7201",
             "role": "Material",
-            "count": 30
+            "count": 30,
+            "image": {
+              "path": "assets/episode-visuals/item-7201.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7201.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5629,7 +5744,12 @@
             "name": "Palha",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7197",
             "role": "Material",
-            "count": 20
+            "count": 20,
+            "image": {
+              "path": "assets/episode-visuals/item-7197.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7197.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5637,7 +5757,12 @@
             "name": "Chifre de Bode",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7106",
             "role": "Material",
-            "count": 20
+            "count": 20,
+            "image": {
+              "path": "assets/episode-visuals/item-7106.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7106.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5645,7 +5770,12 @@
             "name": "Pele de Lontra",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7065",
             "role": "Material",
-            "count": 10
+            "count": 10,
+            "image": {
+              "path": "assets/episode-visuals/item-7065.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7065.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "item",
@@ -5653,7 +5783,12 @@
             "name": "Gusli",
             "url": "https://ragnaplace.com/pt/ro/latam/item/2707",
             "role": "Receber e equipar",
-            "count": 1
+            "count": 1,
+            "image": {
+              "path": "assets/episode-visuals/item-2707.png",
+              "source": "https://static.divine-pride.net/images/items/collection/2707.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "mob",
@@ -5674,7 +5809,12 @@
             "id": 1406,
             "name": "Kapha",
             "url": "https://ragnaplace.com/pt/ro/latam/mob/1406",
-            "role": "Combate no barco (conforme nível)"
+            "role": "Combate no barco (conforme nível)",
+            "image": {
+              "path": "assets/episode-visuals/mob-1406.png",
+              "source": "https://render.ragnaplace.com/c/gateway-laro_job-1406_action-0_enableShadow-false.png",
+              "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "mob",
@@ -5890,7 +6030,12 @@
             "name": "Passe Imperial",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7160",
             "role": "Receber e manter no inventário",
-            "count": 1
+            "count": 1,
+            "image": {
+              "path": "assets/episode-visuals/item-7160.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7160.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           }
         ]
       },
@@ -6004,7 +6149,12 @@
             "name": "Passe Imperial",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7160",
             "role": "Receber e manter no inventário",
-            "count": 1
+            "count": 1,
+            "image": {
+              "path": "assets/episode-visuals/item-7160.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7160.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           }
         ]
       }
@@ -6111,7 +6261,12 @@
             "name": "Passe Imperial",
             "url": "https://ragnaplace.com/pt/ro/latam/item/7160",
             "role": "Receber e manter no inventário",
-            "count": 1
+            "count": 1,
+            "image": {
+              "path": "assets/episode-visuals/item-7160.png",
+              "source": "https://static.divine-pride.net/images/items/collection/7160.png",
+              "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           }
         ]
       }
@@ -11366,21 +11521,36 @@
             "name": "Dolor",
             "id": 20361,
             "url": "https://ragnaplace.com/pt/ro/latam/mob/20361",
-            "role": "Investigação de Rudus"
+            "role": "Investigação de Rudus",
+            "image": {
+              "path": "assets/episode-visuals/mob-20361.png",
+              "source": "https://render.ragnaplace.com/c/gateway-laro_job-20361_action-0_enableShadow-false.png",
+              "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "mob",
             "name": "Venenum",
             "id": 20363,
             "url": "https://ragnaplace.com/pt/ro/latam/mob/20363",
-            "role": "Investigação de Rudus"
+            "role": "Investigação de Rudus",
+            "image": {
+              "path": "assets/episode-visuals/mob-20363.png",
+              "source": "https://render.ragnaplace.com/c/gateway-laro_job-20363_action-0_enableShadow-false.png",
+              "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "mob",
             "name": "Caput",
             "id": 20365,
             "url": "https://ragnaplace.com/pt/ro/latam/mob/20365",
-            "role": "Investigação de Rudus"
+            "role": "Investigação de Rudus",
+            "image": {
+              "path": "assets/episode-visuals/mob-20365.png",
+              "source": "https://render.ragnaplace.com/c/gateway-laro_job-20365_action-0_enableShadow-false.png",
+              "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           }
         ],
         "routeIds": [
@@ -11719,21 +11889,36 @@
             "name": "Dolor",
             "id": 20361,
             "url": "https://ragnaplace.com/pt/ro/latam/mob/20361",
-            "role": "Investigação de Rudus"
+            "role": "Investigação de Rudus",
+            "image": {
+              "path": "assets/episode-visuals/mob-20361.png",
+              "source": "https://render.ragnaplace.com/c/gateway-laro_job-20361_action-0_enableShadow-false.png",
+              "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "mob",
             "name": "Venenum",
             "id": 20363,
             "url": "https://ragnaplace.com/pt/ro/latam/mob/20363",
-            "role": "Investigação de Rudus"
+            "role": "Investigação de Rudus",
+            "image": {
+              "path": "assets/episode-visuals/mob-20363.png",
+              "source": "https://render.ragnaplace.com/c/gateway-laro_job-20363_action-0_enableShadow-false.png",
+              "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           },
           {
             "kind": "mob",
             "name": "Caput",
             "id": 20365,
             "url": "https://ragnaplace.com/pt/ro/latam/mob/20365",
-            "role": "Investigação de Rudus"
+            "role": "Investigação de Rudus",
+            "image": {
+              "path": "assets/episode-visuals/mob-20365.png",
+              "source": "https://render.ragnaplace.com/c/gateway-laro_job-20365_action-0_enableShadow-false.png",
+              "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+            }
           }
         ],
         "routeIds": [
@@ -22937,7 +23122,12 @@
                   "kind": "mob",
                   "name": "Dolor",
                   "id": 20361,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20361"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20361",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-20361.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-20361_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -22951,7 +23141,12 @@
                   "kind": "mob",
                   "name": "Venenum",
                   "id": 20363,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20363"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20363",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-20363.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-20363_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -22965,7 +23160,12 @@
                   "kind": "mob",
                   "name": "Caput",
                   "id": 20365,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20365"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20365",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-20365.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-20365_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -22982,7 +23182,12 @@
                   "kind": "item",
                   "name": "Núcleo COR",
                   "id": 25723,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/25723"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25723",
+                  "image": {
+                    "path": "assets/episode-visuals/item-25723.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/25723.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -23022,13 +23227,23 @@
                   "kind": "mob",
                   "name": "Caça-Coração (Traidor)",
                   "id": 3627,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-3627.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-3627_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "mob",
                   "name": "Gás Venenoso (Gás Letal)",
                   "id": 20352,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20352"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20352",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-20352.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-20352_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -23060,7 +23275,12 @@
                   "kind": "mob",
                   "name": "Vítima (Cobaia Detida)",
                   "id": 20353,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20353"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20353",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-20353.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-20353_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -23076,7 +23296,12 @@
                   "kind": "item",
                   "name": "Chip Misterioso",
                   "id": 25669,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/25669"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25669",
+                  "image": {
+                    "path": "assets/episode-visuals/item-25669.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/25669.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             }
@@ -23254,7 +23479,12 @@
                   "kind": "mob",
                   "name": "EL-A17T",
                   "id": 20340,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20340"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20340",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-20340.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-20340_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -23270,13 +23500,23 @@
                   "kind": "item",
                   "name": "Núcleo COR",
                   "id": 25723,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/25723"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25723",
+                  "image": {
+                    "path": "assets/episode-visuals/item-25723.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/25723.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "item",
                   "name": "Arma Danificada",
                   "id": 25668,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/25668"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25668",
+                  "image": {
+                    "path": "assets/episode-visuals/item-25668.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/25668.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -23321,19 +23561,34 @@
                   "kind": "item",
                   "name": "Folha de Yggdrasil",
                   "id": 610,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/610"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/610",
+                  "image": {
+                    "path": "assets/episode-visuals/item-610.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/610.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "item",
                   "name": "Espada Chanfrada",
                   "id": 7110,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/7110"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/7110",
+                  "image": {
+                    "path": "assets/episode-visuals/item-7110.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/7110.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "item",
                   "name": "Líquido Fluorescente",
                   "id": 7326,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/7326"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/7326",
+                  "image": {
+                    "path": "assets/episode-visuals/item-7326.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/7326.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -23421,13 +23676,23 @@
                   "kind": "mob",
                   "name": "Beta Quebrada",
                   "id": 20630,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20630"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20630",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-20630.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-20630_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "item",
                   "name": "Comunicador de Autômato",
                   "id": 1000232,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/1000232"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/1000232",
+                  "image": {
+                    "path": "assets/episode-visuals/item-1000232.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/1000232.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -23581,7 +23846,12 @@
                   "kind": "item",
                   "name": "Núcleo de Autômata Quebrada",
                   "id": 1000226,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/1000226"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/1000226",
+                  "image": {
+                    "path": "assets/episode-visuals/item-1000226.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/1000226.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -23750,7 +24020,12 @@
                   "kind": "item",
                   "name": "Convite pro Banquete",
                   "id": 6933,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/6933"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6933",
+                  "image": {
+                    "path": "assets/episode-visuals/item-6933.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/6933.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -23852,7 +24127,12 @@
                   "kind": "item",
                   "name": "Marca de Honra",
                   "id": 6919,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6919",
+                  "image": {
+                    "path": "assets/episode-visuals/item-6919.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/6919.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             }
@@ -23936,7 +24216,12 @@
                   "kind": "mob",
                   "name": "Intruso",
                   "id": 3454,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3454"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3454",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-3454.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-3454_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -24033,7 +24318,12 @@
                   "kind": "item",
                   "name": "Marca de Honra",
                   "id": 6919,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6919",
+                  "image": {
+                    "path": "assets/episode-visuals/item-6919.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/6919.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             }
@@ -24092,19 +24382,34 @@
                   "kind": "mob",
                   "name": "Arqueiro Imortal",
                   "id": 3445,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3445"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3445",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-3445.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-3445_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "mob",
                   "name": "Esqueleto Imortal",
                   "id": 3446,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3446"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3446",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-3446.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-3446_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "mob",
                   "name": "Soldado Imortal",
                   "id": 3447,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3447"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3447",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-3447.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-3447_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -24118,7 +24423,12 @@
                   "kind": "mob",
                   "name": "Amdarais Imortal",
                   "id": 3448,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3448"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3448",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-3448.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-3448_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -24132,7 +24442,12 @@
                   "kind": "mob",
                   "name": "Bijou",
                   "id": 3450,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3450"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3450",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-3450.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-3450_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "npc",
@@ -24166,7 +24481,12 @@
                   "kind": "item",
                   "name": "Marca de Honra",
                   "id": 6919,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6919",
+                  "image": {
+                    "path": "assets/episode-visuals/item-6919.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/6919.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -24568,7 +24888,12 @@
                   "kind": "mob",
                   "name": "Elena Bolkova",
                   "id": 3630,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3630"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3630",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-3630.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-3630_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "npc",
@@ -24580,7 +24905,12 @@
                   "kind": "item",
                   "name": "Brasão de Honra",
                   "id": 25155,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155",
+                  "image": {
+                    "path": "assets/episode-visuals/item-25155.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/25155.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -24695,7 +25025,12 @@
                   "kind": "item",
                   "name": "Brasão de Honra",
                   "id": 25155,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155",
+                  "image": {
+                    "path": "assets/episode-visuals/item-25155.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/25155.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             }
@@ -24779,7 +25114,12 @@
                   "kind": "mob",
                   "name": "Caça-Coração",
                   "id": 3627,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-3627.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-3627_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "npc",
@@ -24801,13 +25141,23 @@
                   "kind": "item",
                   "name": "Pólvora Velha",
                   "id": 25154,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/25154"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25154",
+                  "image": {
+                    "path": "assets/episode-visuals/item-25154.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/25154.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "mob",
                   "name": "Caça-Coração",
                   "id": 3627,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-3627.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-3627_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "npc",
@@ -24831,13 +25181,23 @@
                   "kind": "mob",
                   "name": "Caça-Coração",
                   "id": 3627,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-3627.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-3627_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "mob",
                   "name": "Caça-Coração Gigante",
                   "id": 3626,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3626"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3626",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-3626.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-3626_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -24861,13 +25221,23 @@
                   "kind": "item",
                   "name": "Pólvora Velha",
                   "id": 25154,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/25154"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25154",
+                  "image": {
+                    "path": "assets/episode-visuals/item-25154.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/25154.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "mob",
                   "name": "Caça-Coração",
                   "id": 3627,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3627",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-3627.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-3627_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -24881,7 +25251,12 @@
                   "kind": "mob",
                   "name": "Malícia",
                   "id": 3628,
-                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3628"
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/3628",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-3628.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-3628_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "npc",
@@ -24893,7 +25268,12 @@
                   "kind": "item",
                   "name": "Brasão de Honra",
                   "id": 25155,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155",
+                  "image": {
+                    "path": "assets/episode-visuals/item-25155.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/25155.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             }
@@ -24983,13 +25363,23 @@
                   "kind": "item",
                   "name": "Estrela da Bênção",
                   "id": 25179,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/25179"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25179",
+                  "image": {
+                    "path": "assets/episode-visuals/item-25179.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/25179.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "item",
                   "name": "Pochete de Couro",
                   "id": 23087,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/23087"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/23087",
+                  "image": {
+                    "path": "assets/episode-visuals/item-23087.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/23087.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             }
@@ -25020,7 +25410,12 @@
                   "kind": "item",
                   "name": "Estrela da Bênção",
                   "id": 25179,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/25179"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25179",
+                  "image": {
+                    "path": "assets/episode-visuals/item-25179.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/25179.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -25042,7 +25437,12 @@
                   "kind": "item",
                   "name": "Marca de Honra",
                   "id": 6919,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/6919"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/6919",
+                  "image": {
+                    "path": "assets/episode-visuals/item-6919.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/6919.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -25071,7 +25471,12 @@
                   "kind": "item",
                   "name": "Brasão de Honra",
                   "id": 25155,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/25155",
+                  "image": {
+                    "path": "assets/episode-visuals/item-25155.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/25155.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -25212,7 +25617,12 @@
                   "kind": "item",
                   "name": "Jellopy",
                   "id": 909,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/909"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/909",
+                  "image": {
+                    "path": "assets/episode-visuals/item-909.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/909.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -25234,13 +25644,23 @@
                   "kind": "item",
                   "name": "Esmeralda",
                   "id": 721,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/721"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/721",
+                  "image": {
+                    "path": "assets/episode-visuals/item-721.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/721.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "item",
                   "name": "Rubi",
                   "id": 723,
-                  "url": "https://ragnaplace.com/pt/ro/latam/item/723"
+                  "url": "https://ragnaplace.com/pt/ro/latam/item/723",
+                  "image": {
+                    "path": "assets/episode-visuals/item-723.png",
+                    "source": "https://static.divine-pride.net/images/items/collection/723.png",
+                    "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },

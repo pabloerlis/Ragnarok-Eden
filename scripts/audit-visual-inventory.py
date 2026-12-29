@@ -51,7 +51,7 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
     for quest in q["quests"]:
         for v in quest.get("access",{}).get("visuals",[]):
             ref=q.get("itemReferences",{}).get(v["name"],{})
-            local=(v["kind"]=="mob" and v["name"] in sprite_names) or (v["kind"]=="item" and ref.get("id")==v["id"] and bool(ref.get("image")))
+            local=bool(v.get("image")) or (v["kind"]=="mob" and v["name"] in sprite_names) or (v["kind"]=="item" and ref.get("id")==v["id"] and bool(ref.get("image")))
             add(v["kind"],v["id"],v["name"],v["url"],{"type":"eden-access","board":quest["board"],"quest":quest["id"]},local)
         access=quest.get("access",{})
         route_ids=access.get("routeIds",[])+([access["alternativeRoute"]] if access.get("alternativeRoute") else [])

@@ -898,7 +898,7 @@ async function testAccessVisuals(browser) {
     await minister.evaluate(i=>i.decode());
     assert.ok(await minister.evaluate(i=>i.naturalWidth>0));
     const mobs=whale.locator('.access-entities img');
-    assert.equal(await mobs.count(),4);
+    assert.equal(await mobs.count(),14);
     for(const mob of await mobs.all()){
       await mob.scrollIntoViewIfNeeded();await mob.evaluate(i=>i.decode());assert.ok(await mob.evaluate(i=>i.naturalWidth>0));
     }

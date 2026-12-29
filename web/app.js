@@ -431,6 +431,8 @@ function accessVisualImage(v){
   if(!v||!Number.isInteger(v.id)||v.id<1||!['mob','item'].includes(v.kind))return '';
   const direct=privateVisualThumbnail(v.kind,v.id,v.name);
   if(direct)return direct;
+  if(v.image&&v.image.path==='assets/episode-visuals/'+v.kind+'-'+v.id+'.png')
+    return '<img class="monster-thumbnail" src="'+esc(visualAssetSrc(v.image.path))+'" alt="'+esc(v.name)+'" width="56" height="56" loading="lazy" decoding="async">';
   if(v.kind==='mob')return monsterThumbnail({action:'caçar',target:v.name});
   const ref=db?.itemReferences?.[v.name];
   return ref?.id===v.id?monsterThumbnail({action:'coletar',target:v.name}):'';

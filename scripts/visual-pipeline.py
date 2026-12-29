@@ -138,7 +138,7 @@ def inventory(repo, include_access=True):
             record("map",code,"map:"+code,((web/"assets/maps"/(code+".webp")).is_file() or (repo/"visuals/packed/assets/maps"/(code+".webp")).is_file()))
         for v in access.get("visuals",[]):
             ref=catalog.get("itemReferences",{}).get(v["name"],{})
-            local=(v["kind"]=="mob" and v["name"] in sprites) or (v["kind"]=="item" and ref.get("id")==v["id"] and bool(ref.get("image")))
+            local=bool(v.get("image")) or (v["kind"]=="mob" and v["name"] in sprites) or (v["kind"]=="item" and ref.get("id")==v["id"] and bool(ref.get("image")))
             record(v["kind"],v["name"],f"{v['kind']}:{v['id']}",local)
         route_ids=access.get("routeIds",[])+([access["alternativeRoute"]] if access.get("alternativeRoute") else [])
         shared_steps=[step for rid in route_ids for phase in catalog["accessRoutes"][rid]["phases"] for step in phase["steps"]]
