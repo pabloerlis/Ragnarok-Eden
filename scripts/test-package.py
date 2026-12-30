@@ -105,6 +105,17 @@ def verify_palette(css):
                 ratio=(b+0.05)/(a+0.05)
                 assert ratio >= 4.5, f'contrast below 4.5:1 for {fg}/{bg}: {ratio:.2f}'
                 ratios.append(ratio)
+    # The appended semantic palette has its own dark and light blocks.
+    semantic=text[text.index("/* 1.28 — semantic color system"):]
+    dark_block=semantic.split(":root[data-theme=light]",1)[0]
+    light_block=semantic.split(":root[data-theme=light]",1)[1].split("}",1)[0]
+    for block in (dark_block,light_block):
+        colors=dict(re.findall(r'--([A-Za-z0-9-]+):\s*(#[0-9A-Fa-f]{6})\b',block))
+        for fg,bg in (("tone-current","op-current-bg"),("tone-next","op-next-bg"),("tone-guide","op-other-bg")):
+            a,b=sorted((luminance(colors[fg]),luminance(colors[bg])))
+            ratio=(b+0.05)/(a+0.05)
+            assert ratio>=4.5,f"semantic contrast below 4.5:1: {fg}/{bg}: {ratio:.2f}"
+            ratios.append(ratio)
     return min(ratios)
 
 

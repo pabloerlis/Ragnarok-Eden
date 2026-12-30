@@ -74,7 +74,7 @@ function element(k) {
 const store = {};
 const handlers={};
 const context = vm.createContext({
-   document:{querySelector:element,querySelectorAll:()=>[],addEventListener(name,fn){if(name==='click')handlers[name]=fn;}},
+   document:{querySelector:element,querySelectorAll:()=>[],addEventListener(name,fn){if(name==='click'||name==='change')handlers[name]=fn;}},
    localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},
    fetch:async()=>({ok:true,json:async()=>data}),
    window:{scrollTo(){},EdenFilters:require('../web/filter-engine.js')}, console, setTimeout:()=>0,clearTimeout:()=>{},confirm:()=>true
@@ -107,6 +107,38 @@ setImmediate(()=>{
   assert.equal(run("status(db.quests.find(q=>q.id==='"+heartId+"'))"),'delivered');
   run("delete profile().progress['"+heartId+"'];profile().level="+oldLevel+";persist()");
 
+  // Context rows are present immediately, across filters and without a second disclosure.
+  assert.match(relatedHtml,/<section class="related-hunts opportunity-panel"/);
+  assert.match(relatedHtml,/data-opportunity-map="ice_dun02"/);
+  assert.match(relatedHtml,/data-opportunity-map="ice_dun01"/);
+  assert.match(relatedHtml,/data-action="opportunity-accept"/);
+  const opportunityClick=(id,origin,map)=>handlers.click({target:{closest:()=>({dataset:{action:'opportunity-accept',id,origin,map}})}});
+  run('var progressBeforeOpportunity=JSON.stringify(profile().progress); profile().level=100');
+  opportunityClick(qid,'ice_dun02','ice_dun02');
+  assert.equal(run("status(db.quests.find(q=>q.id==='"+qid+"'))"),'working');
+  assert.equal(run("status(db.quests.find(q=>q.id==='"+heartId+"'))"),'working');
+  assert.equal(run("status(db.quests.find(q=>q.id==='"+titanId+"'))"),'working');
+  assert.equal(run("status(db.quests.find(q=>q.id==='entrega-coracao-glacial'))"),'available');
+  run("profile().progress['"+heartId+"'].checks=[0]");
+  opportunityClick(qid,'ice_dun02','ice_dun02');
+  assert.equal(run("profile().progress['"+heartId+"'].checks.length"),1);
+  const objectiveChange=(id,index,checked)=>handlers.change({target:{dataset:{action:'related-objective',id,index:String(index)},checked}});
+  objectiveChange(heartId,0,false);
+  assert.equal(run("profile().progress['"+heartId+"'].checks.length"),0);
+  objectiveChange(heartId,0,true);
+  assert.equal(run("profile().progress['"+heartId+"'].checks.length"),1);
+  opportunityClick(qid,'ice_dun02','all');
+  assert.equal(run("status(db.quests.find(q=>q.id==='entrega-coracao-glacial'))"),'available');
+  assert.equal(run("profile().progress['"+heartId+"'].checks.length"),1);
+  const beforeInvalid=run('JSON.stringify(profile().progress)');
+  opportunityClick(qid,'ice_dun02','inventado');
+  assert.equal(run('JSON.stringify(profile().progress)'),beforeInvalid);
+  run("profile().level=120");
+  const towerHtml=run("card(db.quests.find(q=>q.name==='Uma Caixa Viva'),true)");
+  assert.match(towerHtml,/data-opportunity-map="tha_t06".*data-opportunity-map="tha_t07"/);
+  assert.match(towerHtml,/Via Escadaria de Thanatos/);
+  assert.match(towerHtml,/data-action="opportunity-map"/);
+  run("profile().progress=JSON.parse(progressBeforeOpportunity); profile().level="+oldLevel+";persist()");
   run("window.EdenPackedVisuals={'assets/npcs/697.png':[12,'iVBORw0KGgoAAAAA']}");
   const regionalHtml=run("card(db.quests.find(q=>q.id==='1-39-30-churrasco-ruim'),true)");
   assert.match(regionalHtml,/NPCs da história regional/);

@@ -82,6 +82,18 @@
     }
     return distances;
   }
+  function knownPath(graph,start,end,limit=15){
+    const paths=new Map([[start,[start]]]),queue=[start];
+    for(let i=0;i<queue.length;i++){
+      const map=queue[i],path=paths.get(map);
+      if(map===end)return path;
+      if(path.length-1>=limit)continue;
+      for(const next of Array.isArray(graph?.[map])?graph[map]:[])if(typeof next==='string'&&!paths.has(next)){
+        paths.set(next,[...path,next]);queue.push(next);
+      }
+    }
+    return [];
+  }
   function huntIndex(db){
     const index=new Map();
     for(const q of db.quests||[])if(q.repeat&&q.mapEvidence==='source')for(const m of q.maps||[]){
@@ -152,6 +164,48 @@
     }
     return out.sort((a,b)=>b.score-a.score||b.maps.length-a.maps.length||collator.compare(a.quest.name,b.quest.name)||collator.compare(a.quest.id,b.quest.id));
   }
+  // Local opportunity plan. A map is a candidate farming location, not a
+  // promise that all objectives can be completed there. Only recorded directed
+  // edges are used; no inference from map names, numbers or regional labels.
+  function mapOpportunity(q,db,origin,level=Infinity,getStatus=()=> 'available'){
+    const index=relationIndex(db);
+    if(!farmMaps(q).includes(origin))return {groups:[],other:relatedMissions(q,index,[])};
+    const related=relatedMissions(q,index,[origin]);
+    const byId=new Map(related.map(r=>[r.quest.id,r]));
+    const seen=new Set([q.id]);
+    const sortRows=rows=>rows.sort((a,b)=>
+      Number(getStatus(a.quest)==='delivered')-Number(getStatus(b.quest)==='delivered')||
+      Number(a.quest.level>level)-Number(b.quest.level>level)||
+      b.score-a.score||collator.compare(a.quest.name,b.quest.name)||collator.compare(a.quest.id,b.quest.id));
+    const rowsAt=map=>sortRows((index.byMap.get(map)||[]).filter(h=>!seen.has(h.id)).map(h=>{
+      const r=byId.get(h.id);
+      return {...(r||{quest:h,mobs:[],items:[],drops:[],score:0}),maps:map===origin?[map]:[]};
+    }));
+    const groups=[];
+    const add=(map,rows,from,hops)=>{
+      rows.forEach(r=>seen.add(r.quest.id));
+      groups.push({map,rows,from,hops,path:knownPath(db.mapAdjacency,from,map)});
+    };
+    add(origin,rowsAt(origin),origin,0);
+    // Every further stop is within two documented connections of the original map. Choose
+    // the next reachable stop with the fewest known hops, then most eligible
+    // unfinished missions. Disconnected branches explicitly restart at origin.
+    const initialDistances=knownDistances(db.mapAdjacency,origin,2);
+    const neighbors=new Set([...initialDistances.keys()].filter(m=>m!==origin&&rowsAt(m).length));
+    let current=origin;
+    while(neighbors.size){
+      const distances=knownDistances(db.mapAdjacency,current);
+      const choices=[...neighbors].map(map=>{
+        const rows=rowsAt(map);
+        return {map,rows,hops:distances.get(map)??Infinity,useful:rows.filter(r=>r.quest.level<=level&&getStatus(r.quest)!=='delivered').length};
+      }).filter(r=>r.rows.length).sort((a,b)=>Number(b.useful>0)-Number(a.useful>0)||a.hops-b.hops||b.useful-a.useful||collator.compare(a.map,b.map));
+      if(!choices.length)break;
+      const best=choices[0], reachable=Number.isFinite(best.hops);
+      add(best.map,best.rows,reachable?current:origin,reachable?best.hops:initialDistances.get(best.map));
+      neighbors.delete(best.map);current=best.map;
+    }
+    return {groups,other:sortRows(related.filter(r=>!seen.has(r.quest.id)))};
+  }
   function prepare(f,db,level=Infinity){
     const sets=Object.fromEntries(keys.map(k=>[k,new Set(f[k]||[])]));
     const distances=f.nearMap?knownDistances(db.mapAdjacency,f.nearMap,f.hops):new Map();
@@ -195,6 +249,6 @@
     return true;
   }
   function count(f){return keys.reduce((n,k)=>n+(f[k]?.length?1:0),0)+Number(Boolean(f.nearMap))+Number(f.minBase!=='')+Number(f.minJob!=='');}
-  const api=Object.freeze({keys,labels,empty,sanitize,createIndex,validForIndex,knownDistances,huntIndex,relatedHunts,relationIndex,relatedMissions,prepare,matches,distance,count,normalize});
+  const api=Object.freeze({keys,labels,empty,sanitize,createIndex,validForIndex,knownDistances,huntIndex,relatedHunts,relationIndex,relatedMissions,mapOpportunity,prepare,matches,distance,count,normalize});
   if(typeof module==='object'&&module.exports)module.exports=api;else global.EdenFilters=api;
 })(typeof globalThis==='object'?globalThis:this);

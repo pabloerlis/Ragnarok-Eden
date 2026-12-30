@@ -2,6 +2,15 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.28.0 — 30/12/2026
+
+- Repaginação contextual: `F.mapOpportunity` agrupa missões pelo código confirmado do mapa, depois mapas a até duas conexões dirigidas a partir do mapa inicial. Deduplicação por ID, escolha de mapa de referência, percurso conhecido (vias e quantidade de conexões), aviso de ramo separado e distinção de entregas. Sem inferência de portal por nome, sem promessa de acesso desbloqueado.
+- Ao abrir missão, aproveitamento do mapa já aparece sem expandir outro menu. Inclusão em lote por mapa ou sequência, marcação manual dos objetivos e entrega no contexto, NPC e acesso consultáveis, cópia de /navi. Missões acima do nível ou entregues são recolhidas. Filtros globais não ocultam oportunidades, com aviso explícito. Inclusão não altera contadores de missões previamente aceitas nem executa ações no jogo.
+- Paleta semântica: verde para mapa atual, azul para próximos mapas/rota, dourado para XP, âmbar para acesso, violeta para guias; subtom das placas, cores dos estados, bordas e sombreamento. Temas claro e escuro, colunas adaptáveis e alvos de toque de 44px.
+- Caso Thanatos: seis arestas confirmadas nos diretórios LATAM [6º andar](https://ragnaplace.com/en/ro/latam/map/tha_t06) e [7º andar](https://ragnaplace.com/en/ro/latam/map/tha_t07), incluindo `thana_step`; não foi inventada uma ligação direta entre os dois andares. Conexões são por código de mapa, não garantia física de atravessar toda a escadaria sem condições.
+- Validador, 6 suítes Python e 11 JS unitárias aprovados. Regressões de contexto, associação e lote, múltiplos mapas, comandos e contraste semântico adicionadas. Cinco suítes Playwright bloqueadas por executável Chromium ausente; sem validação visual renderizada, Java interop ou Android físico. Nenhuma imagem nova; cobertura das missões preservada.
+- Próximo passo: validar visual no aparelho do proprietário; depois continuar três objetos diretos e os 83 IDs sem raster.
+
 ## Lote 1.27.42 — 30/12/2026
 
 - 29 registros LATAM por coordenada: 22 agentes SJM e 7 NPCs de Diárias. 15 novos vínculos de miniatura por classe exata (11 SJM e 4 Diárias), sem novos bytes de raster. IDs de Lippiri e Dora reconciliados; Kenna identificada por posição, classe ainda desconhecida.

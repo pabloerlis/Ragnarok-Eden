@@ -669,8 +669,8 @@ async function testMapSynergy(browser){
     await q.waitFor();
     await q.locator('[data-action="mission-toggle"]').tap();
     const panel=q.locator('.related-hunts');
-    assert.match(await panel.locator('summary').textContent(),/Coração Glacial.*Titã de Gelo/);
-    await panel.locator('summary').tap();
+    assert.equal(await panel.isVisible(),true);
+    assert.equal(await panel.locator('[data-opportunity-map=ice_dun02]').isVisible(),true);
     const heart=panel.locator('[data-related-quest="100-110-100-minhas-bebidas-geladas"]');
     const titan=panel.locator('[data-related-quest="100-110-100-cristais-sao-duros"]');
     assert.match(await heart.textContent(),/Drop confirmado: Yeti → Coração Glacial/);
@@ -681,7 +681,7 @@ async function testMapSynergy(browser){
     assert.ok(!(await selected())['100-110-100-minhas-bebidas-geladas']?.selected);
     await heart.locator('[data-action="related-accept"]').tap();
     assert.equal((await selected())['100-110-100-minhas-bebidas-geladas'].selected,true);
-    assert.equal(await heart.locator('[data-action="related-accept"]').isDisabled(),true);
+    assert.equal(await heart.locator('[data-action="related-progress"]').isVisible(),true);
     assert.ok(!(await selected())['100-110-100-cristais-sao-duros']?.selected);
     await noOverflow(page,'related missions mobile');
     await screenshot(page,'mobile-aproveitamento-mapa');
@@ -699,7 +699,7 @@ async function testComplementaryHunts(browser){
     assert.match(await q.locator('.hunt-indicator').textContent(),/1 caçada extra/);
     await q.locator('[data-action="mission-toggle"]').tap();
     const panel=q.locator('.related-hunts');
-    await panel.locator('summary').tap();
+    assert.equal(await panel.isVisible(),true);
     await panel.locator('[data-action="copy"][data-value="/navi ve_fild03 348/230"]').tap();
     assert.equal(await page.evaluate(()=>window.__qaCopied),'/navi ve_fild03 348/230');
     await panel.locator('[data-action="related-accept"][data-id="sjm-ve-fild03"]').tap();

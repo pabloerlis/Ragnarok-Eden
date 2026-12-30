@@ -48,6 +48,12 @@ Se já houver checkout, conserve alterações locais do proprietário; faça fet
 - Prefira menus expansíveis, poucas informações visíveis por vez e layout responsivo, evitando rolagem longa desnecessária. Teste estado vazio, busca sem resultados, objetivos sem imagem, textos longos e uso em tela pequena.
 - Não mude o contrato de sincronização, esquema ou persistência sem necessidade documentada; não coloque dados de usuário ou credenciais no GitHub.
 
+### Aproveitamento contextual do mapa (1.28.0)
+
+- `F.mapOpportunity(q,db,origin,level,status)` em filter-engine.js é o motor de contexto: mapa de referência com evidência de fonte, missões de todo o catálogo, vizinhos a até duas conexões dirigidas do inicial, paradas ordenadas pelo menor número de conexões conhecidas entre paradas e elegibilidade. Não confundir distância de grafo com tempo ou acesso livre. Relações de drop/entrega sem mapa comum ficam em outro bloco.
+- `relatedHuntPanel` da missão expandida mostra diretamente os grupos; o seletor de mapa alternativo é contextual e não muda filtros. A inclusão de grupo ou sequência recomputa candidatos do catálogo, aceita só missões disponíveis no nível, grava uma vez e preserva progresso. O checklist contextual só modifica o objetivo explicitamente marcado; não automatiza jogo, entregas ou contadores relacionados.
+- Cores semânticas `--tone-*` e painéis `--op-*` no fim de styles.css têm variantes claro/escuro. Novas ações contextuais devem ter contraste e área de toque adequados; manter nomes e status visíveis sem depender de cor. Testar com test-filter-engine.js, test-web.js, test-quality.js e test-package.py.
+
 ### Episódios e quests
 
 - Adicione novos episódios ao array `episodes` de `web/episodes.json` (schema 1). Cada entrada tem ID fixo, requisitos, níveis, notas e listas `main`, `side`, `daily`, `equipment`, `sources`. Fases e passos têm IDs estáveis; os comandos de NPC devem utilizar código de mapa e coordenadas confirmadas (`mapa x/y`). Não invente valores ou traduções. Indique explicitamente lacunas, opcionais e sequência de pré-requisitos. Os dados de 17.1 são a referência de estrutura, não a fonte dos dados de outros episódios.

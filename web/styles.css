@@ -1523,3 +1523,151 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 .access-prerequisite{padding-inline-start:8px}
 .access-prerequisites p{margin:4px 0 8px;font-size:13px;line-height:1.45}
 .access-prerequisites summary{cursor:pointer;padding-block:6px;font-weight:600}
+
+/* 1.28 — semantic color system and in-place map opportunities.
+   Color supplements explicit labels and status text, never replaces them. */
+:root {
+  --tone-catalog:#efca87; --tone-route:#84c8ff; --tone-access:#f3be88;
+  --tone-guide:#c4b1f6; --tone-episode:#e0a8dd; --tone-settings:#aabdd1;
+  --tone-current:#7ce0ba; --tone-next:#8fc9ff; --tone-reward:#f1cf90;
+  --op-current-bg:#19332e; --op-next-bg:#1b2e42; --op-other-bg:#2b2638;
+  --op-current-line:#3c806a; --op-next-line:#426c96; --op-other-line:#665986;
+  --op-shadow:0 4px 14px rgba(0,0,0,.18);
+}
+:root[data-theme=light] {
+  --tone-catalog:#825614; --tone-route:#225d91; --tone-access:#8b491e;
+  --tone-guide:#62419c; --tone-episode:#8c397c; --tone-settings:#425c75;
+  --tone-current:#16684c; --tone-next:#245f94; --tone-reward:#805414;
+  --op-current-bg:#e2f3e9; --op-next-bg:#e7f0fc; --op-other-bg:#f0e9f7;
+  --op-current-line:#79ac97; --op-next-line:#85aace; --op-other-line:#b7a4ce;
+  --op-shadow:0 3px 12px rgba(29,57,82,.08);
+}
+.sidebar-nav [data-view],.bottom-nav [data-view]{--nav-tone:var(--tone-settings)}
+[data-view=catalog]{--nav-tone:var(--tone-catalog)!important}
+[data-view=plan]{--nav-tone:var(--tone-route)!important}
+[data-view=access]{--nav-tone:var(--tone-access)!important}
+[data-view=guides]{--nav-tone:var(--tone-guide)!important}
+[data-view=episodes]{--nav-tone:var(--tone-episode)!important}
+.sidebar-nav button>span:first-child,.bottom-nav button>span:first-child{color:var(--nav-tone)}
+.sidebar-nav button.active,.bottom-nav button.active{background:var(--surface-raised);color:var(--nav-tone);border-color:var(--nav-tone);box-shadow:0 2px 7px #0002}
+.sidebar-nav button.active{border-left-width:3px}
+.bottom-nav button.active{border-top:2px solid var(--nav-tone)}
+.brand-mark,.mobile-brand .brand-mark{color:var(--tone-catalog);border-color:var(--tone-catalog);background:var(--surface-raised)}
+.topbar{box-shadow:0 2px 12px #0002}
+.compact-filters .search input{border-color:var(--op-next-line);box-shadow:var(--op-shadow)}
+.compact-filters>.filter-advanced{border-left:3px solid var(--tone-next)}
+.compact-toolbar>.bulk-disclosure{border-left:3px solid var(--tone-current)}
+.compact-toolbar>.display-options{border-left:3px solid var(--tone-settings)}
+.active-filter-chip{border-color:var(--op-next-line);background:var(--op-next-bg);color:var(--tone-next)}
+.board-accordion{--board-tone:var(--tone-catalog);border-left:3px solid var(--board-tone);box-shadow:var(--op-shadow)}
+.board-accordion[data-board-tone="0"],.board-accordion[data-board-tone="1"]{--board-tone:var(--tone-current)}
+.board-accordion[data-board-tone="2"],.board-accordion[data-board-tone="3"]{--board-tone:var(--tone-next)}
+.board-accordion[data-board-tone="4"],.board-accordion[data-board-tone="5"]{--board-tone:var(--tone-guide)}
+.board-accordion[data-board-tone="6"]{--board-tone:var(--tone-episode)}
+.board-accordion[data-board-tone="7"]{--board-tone:var(--tone-catalog)}
+.board-accordion[data-board-tone="8"],.board-accordion[data-board-tone="9"]{--board-tone:var(--tone-access)}
+.board-accordion.expanded{border-color:var(--board-tone)}
+.board-toggle .board-preview>strong{color:var(--board-tone)}
+.board-accordion.expanded>.board-toggle{background:var(--surface-raised)}
+.board-recommended{color:var(--board-tone)!important}
+.quest.compact-quest{box-shadow:var(--op-shadow);border-left:3px solid var(--line)}
+.quest.compact-quest[data-mission-state=working]{border-left-color:var(--tone-next)}
+.quest.compact-quest[data-mission-state=ready]{border-left-color:var(--tone-reward)}
+.quest.compact-quest[data-mission-state=delivered]{border-left-color:var(--tone-current)}
+.quest.compact-quest.expanded{border-color:var(--op-next-line);border-left-color:var(--tone-next)}
+.quest.compact-quest.expanded>.quest-toggle{background:var(--op-next-bg)}
+.quest-toggle .mission-plaque{background:var(--op-next-bg);color:var(--tone-next);border:1px solid var(--op-next-line)}
+.quest-toggle .mission-plaque strong,.quest-toggle .mission-plaque small{color:var(--tone-next)}
+.quest-preview-xp,.rewards dd{color:var(--tone-reward)}
+.hunt-indicator{color:var(--tone-current);font-weight:650}
+.status.working,:root[data-theme=light] .status.working{background:var(--op-next-bg);color:var(--tone-next);border:1px solid var(--op-next-line)}
+.status.ready,:root[data-theme=light] .status.ready{background:var(--surface-raised);color:var(--tone-reward);border:1px solid var(--tone-reward)}
+.status.finished,:root[data-theme=light] .status.finished{background:var(--op-current-bg);color:var(--tone-current);border:1px solid var(--op-current-line)}
+.obj-summary{color:var(--tone-current);font-weight:700}
+.obj-list{background:var(--surface);border:1px solid var(--op-current-line);border-radius:10px;padding:9px;min-width:0}
+.obj-row{border-radius:8px}
+.map-section-heading{color:var(--tone-next)}
+.map-code{border-color:var(--op-next-line)}
+.rewards{border-color:var(--line);background:var(--surface-raised);border-left:3px solid var(--tone-reward)}
+.rewards dt{color:var(--muted)}
+.access-row{border-left:3px solid var(--tone-access)}
+.access-tag.quest,.access-tag.npc,.access-tag.item{color:var(--tone-access)}
+.route-tabs button[aria-pressed=true]{background:var(--op-next-bg);color:var(--tone-next);border-color:var(--op-next-line)}
+.journey-step-marker,.journey-marker{background:var(--op-next-bg);color:var(--tone-next);border-color:var(--op-next-line)}
+.episode-overview,.episode-phase{border-left:3px solid var(--tone-episode)}
+.booster-stage,.booster-overview{border-left-color:var(--tone-guide)}
+.settings-panel>summary{color:var(--tone-settings)}
+.access-card>summary{color:var(--tone-access)}
+
+/* Actionable route context is expanded immediately with the mission. */
+.opportunity-panel.related-hunts{display:grid;gap:10px;min-width:0;padding:0;border:0;background:transparent;overflow:visible}
+.op-panel-head{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px 13px;border-radius:11px;background:linear-gradient(115deg,var(--op-current-bg),var(--surface-raised));border:1px solid var(--op-current-line);box-shadow:var(--op-shadow)}
+.op-panel-head h3{font-size:16px;letter-spacing:-.02em;color:var(--tone-current)}
+.op-panel-head small{display:block;color:var(--muted);font-size:12px;margin-top:3px}
+.op-map-select{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-size:12px;color:var(--muted)}
+.op-map-select select{width:100%;font-size:14px;border-color:var(--op-next-line)}
+.opportunity-stop{--stop-tone:var(--tone-current);--stop-bg:var(--op-current-bg);--stop-line:var(--op-current-line);border:1px solid var(--stop-line);border-radius:11px;background:var(--surface);min-width:0;overflow:hidden;box-shadow:var(--op-shadow)}
+.opportunity-stop.op-near{--stop-tone:var(--tone-next);--stop-bg:var(--op-next-bg);--stop-line:var(--op-next-line)}
+.op-stop-head{display:flex;gap:9px;align-items:center;padding:10px 12px;background:var(--stop-bg);border-bottom:1px solid var(--stop-line);min-width:0}
+.op-stop-head>div:last-child{flex:1;min-width:0;overflow-wrap:anywhere}
+.op-stop-head strong{color:var(--stop-tone);font-size:14px;display:block;line-height:1.25}
+.op-stop-head small{display:block;font-size:12px;margin-top:3px;color:var(--muted);overflow-wrap:anywhere}
+.op-stop-number{flex:none;width:27px;height:27px;display:grid;place-items:center;border:1px solid var(--stop-line);border-radius:50%;color:var(--stop-tone);font-weight:800;font-size:13px;background:var(--surface)}
+.op-stop-head .git-visual,.op-stop-head .monster-thumbnail{width:42px;height:42px;flex:0 0 42px}
+.op-stop-body{display:grid;gap:8px;min-width:0;padding:9px}
+.op-stop-caption{font-size:12px;color:var(--muted);line-height:1.35}
+.op-bulk{width:100%;min-height:44px;background:var(--stop-bg,var(--op-current-bg));border:1px solid var(--stop-line,var(--op-current-line));color:var(--stop-tone,var(--tone-current));font-weight:750;line-height:1.25;text-align:center;white-space:normal;box-shadow:none}
+.op-bulk-all{background:var(--tone-current);color:var(--surface-inset);border-color:var(--tone-current)}
+:root[data-theme=light] .op-bulk-all{color:#fff}
+.opportunity-row.related-hunt{display:grid;gap:5px;min-width:0;padding:10px;border:1px solid var(--line);border-radius:9px;background:var(--surface-inset)}
+.op-row-title{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:5px}
+.op-row-title strong{font-size:14px;line-height:1.35;flex:1;min-width:110px;overflow-wrap:anywhere}
+.op-row-title .status{font-size:11px;white-space:nowrap}
+.op-meta{font-size:11px!important;color:var(--tone-reward)}
+.opportunity-row .related-reason{font-size:11px;color:var(--muted);line-height:1.35;margin:0}
+.opportunity-row .compact-objectives{gap:5px;margin:1px 0}
+.opportunity-row .compact-objective{color:var(--text);background:var(--surface-raised);border-radius:6px;padding:3px 6px;font-size:12px}
+.opportunity-checks .compact-objective{min-height:44px;cursor:pointer}
+.opportunity-checks .compact-objective:has(input:checked){background:var(--op-current-bg);color:var(--tone-current)}
+.opportunity-checks input{accent-color:var(--tone-current);width:18px;height:18px}
+.op-row-actions{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;min-width:0}
+.op-row-actions .op-add{flex:1 1 auto;min-height:44px;color:var(--tone-current);border-color:var(--op-current-line);padding:7px 10px;font-size:12px}
+.op-access{color:var(--tone-access)}
+.op-locked{color:var(--danger)}
+.op-npc{flex:1 1 160px;display:flex;gap:5px;align-items:center;flex-wrap:wrap;min-width:0}
+.op-npc .map-code{min-height:44px;flex:1 1 auto}
+.op-npc summary,.op-later summary{cursor:pointer;font-size:12px;color:var(--muted);padding:8px;min-height:38px}
+.op-later{border-top:1px solid var(--line)}
+.op-later .opportunity-row+.opportunity-row{margin-top:6px}
+.op-other{display:grid;gap:7px;padding:9px;background:var(--op-other-bg);border:1px solid var(--op-other-line);border-radius:10px;min-width:0}
+.op-other h4{font-size:13px;color:var(--tone-guide);margin:0 0 2px}
+.op-footnote{color:var(--muted);font-size:11px;line-height:1.5;margin:0 2px}
+@media(min-width:1050px){
+  .op-stop-body,.op-other{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .op-stop-caption,.op-bulk,.op-later,.op-other h4{grid-column:1/-1}
+}
+@media(max-width:480px){
+  .quest-body{padding:8px;gap:9px}
+  .op-stop-head{padding:9px}
+  .op-stop-body{padding:7px}
+  .opportunity-row.related-hunt{padding:8px}
+  .op-row-title strong{min-width:90px}
+  .op-stop-head small{font-size:11px}
+  .op-bulk{font-size:13px}
+}
+/* Keep the same semantic distinctions in the light palette. */
+:root[data-theme=light] .sidebar-nav button.active,
+:root[data-theme=light] .bottom-nav button.active{background:var(--surface-raised);color:var(--nav-tone);border-color:var(--nav-tone)}
+:root[data-theme=light] .quest-toggle .mission-plaque{background:var(--op-next-bg);color:var(--tone-next);border-color:var(--op-next-line)}
+:root[data-theme=light] .active-filter-chip{background:var(--op-next-bg);border-color:var(--op-next-line);color:var(--tone-next)}
+:root[data-theme=light] .route-tabs button[aria-pressed=true]{background:var(--op-next-bg);color:var(--tone-next);border-color:var(--op-next-line)}
+:root[data-theme=light] .rewards dd{color:var(--tone-reward)}
+:root[data-theme=light] .map-section-heading{color:var(--tone-next)}
+:root[data-theme=light] .obj-summary{color:var(--tone-current)}
+:root[data-theme=light] .journey-step-marker,:root[data-theme=light] .journey-marker{background:var(--op-next-bg);color:var(--tone-next);border-color:var(--op-next-line)}
+.op-stop-head .op-via{color:var(--stop-tone);font-size:11px}
+.op-copy{flex:none;width:44px;min-height:44px;padding:0;color:var(--stop-tone);border-color:var(--stop-line);background:var(--surface);font-size:20px}
+.op-stop-head>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.op-access-detail{min-width:0;font-size:12px}
+.op-access-detail>summary{cursor:pointer;min-height:40px;display:list-item;padding-block:7px;overflow-wrap:anywhere;color:var(--tone-access)}
+.op-access-detail>p{font-size:12px;color:var(--muted);padding:0 3px 7px;overflow-wrap:anywhere}

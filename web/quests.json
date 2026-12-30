@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.42",
+  "version": "1.28.0",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -17604,7 +17604,8 @@
     "iz_d05_i": "Ilusão do Mar — Templo Abismal",
     "ant_d02_i": "Ilusão das Gêmeas",
     "com_d02_i": "Ilusão de Luanda",
-    "prt_mz03_i": "Ilusão do Labirinto"
+    "prt_mz03_i": "Ilusão do Labirinto",
+    "thana_step": "Escadaria de Thanatos"
   },
   "sourceLabels": {
     "eden": "RagnaPlace · catálogo comunitário do Éden",
@@ -19081,7 +19082,8 @@
       "tha_t05"
     ],
     "tha_t05": [
-      "tha_t04"
+      "tha_t04",
+      "tha_t06"
     ],
     "umbala": [
       "moc_para01"
@@ -19135,6 +19137,17 @@
     ],
     "yuno_fild12": [
       "yuno_fild01"
+    ],
+    "tha_t06": [
+      "tha_t05",
+      "thana_step"
+    ],
+    "thana_step": [
+      "tha_t06",
+      "tha_t07"
+    ],
+    "tha_t07": [
+      "thana_step"
     ]
   },
   "mapAdjacencySources": {
@@ -19704,7 +19717,8 @@
       "tha_t05": "https://ragnaplace.com/pt/ro/latam/map/tha_t04"
     },
     "tha_t05": {
-      "tha_t04": "https://ragnaplace.com/pt/ro/latam/map/tha_t04"
+      "tha_t04": "https://ragnaplace.com/pt/ro/latam/map/tha_t04",
+      "tha_t06": "https://ragnaplace.com/en/ro/latam/map/tha_t06"
     },
     "umbala": {
       "moc_para01": "https://ragnaplace.com/pt/ro/latam/map/moc_para01"
@@ -19758,6 +19772,17 @@
     },
     "yuno_fild12": {
       "yuno_fild01": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01"
+    },
+    "tha_t06": {
+      "tha_t05": "https://ragnaplace.com/en/ro/latam/map/tha_t06",
+      "thana_step": "https://ragnaplace.com/en/ro/latam/map/tha_t06"
+    },
+    "thana_step": {
+      "tha_t06": "https://ragnaplace.com/en/ro/latam/map/tha_t06",
+      "tha_t07": "https://ragnaplace.com/en/ro/latam/map/tha_t07"
+    },
+    "tha_t07": {
+      "thana_step": "https://ragnaplace.com/en/ro/latam/map/tha_t07"
     }
   },
   "routeDataAudit": {
@@ -19770,9 +19795,9 @@
     "priorityElementsVerified": 92,
     "elementMapsRead": 164,
     "portalSourceMaps": 65,
-    "portalNodes": 175,
-    "portalEdges": 283,
-    "questMapsInGraph": 86,
+    "portalNodes": 178,
+    "portalEdges": 289,
+    "questMapsInGraph": 90,
     "note": "Correspondências por nome/alias explícito no mapa da missão, sem inferir a propriedade pelo nome. Maldito e Morto-vivo correspondem à mesma propriedade. Portais dirigidos com código de mapa explícito no diretório LATAM da RagnaPlace; cobertura parcial, sem garantia de acesso, tempo de caminhada ou conexão em tempo real."
   },
   "npcReferences": {
