@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.41",
+  "version": "1.27.42",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -23425,6 +23425,256 @@
         "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
         "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6401",
         "sharedSpriteFromNpc": 6401
+      }
+    },
+    "ein_fild06 257/351": {
+      "id": 1538,
+      "name": "Agente Infinity",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1538"
+    },
+    "gef_fild06 209/31": {
+      "id": 1865,
+      "name": "Agente Geppel",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1865",
+      "image": {
+        "path": "assets/npcs/6902.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-929_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6902/fazendeiro-cheda",
+        "sharedSpriteFromNpc": 6902
+      }
+    },
+    "lhz_fild01 240/107": {
+      "id": 3588,
+      "name": "Agente Lippiri",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3588",
+      "image": {
+        "path": "assets/npcs/4477.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-896_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por ficha LATAM (docs/pendencias-npc-placas-1-2.json, 1.27.8); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4477/jovem-andarilho",
+        "sharedSpriteFromNpc": 4477
+      }
+    },
+    "mal_dun01 141/126": {
+      "id": 4090,
+      "name": "Agente Madewon",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4090"
+    },
+    "hu_fild01 133/157": {
+      "id": 2463,
+      "name": "Agente Hugo",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2463",
+      "image": {
+        "path": "assets/npcs/7017.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-571_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7017",
+        "sharedSpriteFromNpc": 7017
+      }
+    },
+    "tur_dun01 159/46": {
+      "id": 7596,
+      "name": "Agente Terel",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7596"
+    },
+    "ein_fild03 135/46": {
+      "id": 1532,
+      "name": "Agente Tailing",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1532",
+      "image": {
+        "path": "assets/npcs/6144.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-65_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6144/guarda",
+        "sharedSpriteFromNpc": 6144
+      }
+    },
+    "lhz_fild03 167/344": {
+      "id": 3590,
+      "name": "Agente Madaka",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3590"
+    },
+    "tur_dun02 151/256": {
+      "id": 7598,
+      "name": "Agente Tydon",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7598"
+    },
+    "tur_dun03 125/186": {
+      "id": 7606,
+      "name": "Agente Tsen",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7606"
+    },
+    "ra_fild12 50/219": {
+      "id": 6756,
+      "name": "Agente Karina",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6756"
+    },
+    "ice_dun01 161/13": {
+      "id": 2716,
+      "name": "Agente Dora",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2716"
+    },
+    "ra_fild08 163/47": {
+      "id": 6747,
+      "name": "Agente Ersia",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6747"
+    },
+    "ra_fild04 274/69": {
+      "id": 6743,
+      "name": "Agente Sukumari",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6743",
+      "image": {
+        "path": "assets/npcs/4482.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-707_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4482",
+        "sharedSpriteFromNpc": 4482
+      }
+    },
+    "ve_fild07 158/354": {
+      "id": 7813,
+      "name": "Agente Chaveco",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7813"
+    },
+    "ra_fild03 368/183": {
+      "id": 6742,
+      "name": "Agente Lauren",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6742",
+      "image": {
+        "path": "assets/npcs/4482.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-707_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4482",
+        "sharedSpriteFromNpc": 4482
+      }
+    },
+    "ra_fild05 48/356": {
+      "id": 6744,
+      "name": "Agente Valangela",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6744",
+      "image": {
+        "path": "assets/npcs/4482.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-707_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4482",
+        "sharedSpriteFromNpc": 4482
+      }
+    },
+    "ra_fild01 224/319": {
+      "id": 6740,
+      "name": "Agente Siaro",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6740",
+      "image": {
+        "path": "assets/npcs/4482.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-707_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4482",
+        "sharedSpriteFromNpc": 4482
+      }
+    },
+    "ve_fild01 354/280": {
+      "id": 7799,
+      "name": "Agente Suiron",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7799"
+    },
+    "ve_fild04 52/242": {
+      "id": 7804,
+      "name": "Agente Rania",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7804",
+      "image": {
+        "path": "assets/npcs/4482.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-707_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4482",
+        "sharedSpriteFromNpc": 4482
+      }
+    },
+    "ra_fild06 292/39": {
+      "id": 6745,
+      "name": "Agente Kantu",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6745",
+      "image": {
+        "path": "assets/npcs/4482.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-707_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4482",
+        "sharedSpriteFromNpc": 4482
+      }
+    },
+    "ve_fild03 348/230": {
+      "id": 7803,
+      "name": "Agente Dew",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7803",
+      "image": {
+        "path": "assets/npcs/4482.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-707_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4482",
+        "sharedSpriteFromNpc": 4482
+      }
+    },
+    "ein_d02_i 170/193": {
+      "id": 1481,
+      "name": "Steven",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1481"
+    },
+    "ein_d02_i 168/206": {
+      "id": 1506,
+      "name": "Ursinho Triste",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1506"
+    },
+    "ein_d02_i 191/192": {
+      "id": 1507,
+      "name": "Ceramista",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1507",
+      "image": {
+        "path": "assets/npcs/7061.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-893_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7061",
+        "sharedSpriteFromNpc": 7061
+      }
+    },
+    "iz_d04_i 127/228": {
+      "id": 2951,
+      "name": "Jeremias",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2951",
+      "image": {
+        "path": "assets/npcs/6401.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-47_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6401",
+        "sharedSpriteFromNpc": 6401
+      }
+    },
+    "iz_d05_i 138/186": {
+      "id": 2954,
+      "name": "Kenna",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2954"
+    },
+    "anthell02 177/190": {
+      "id": 507,
+      "name": "Mirko",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/507",
+      "image": {
+        "path": "assets/npcs/5646.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-754_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por ficha LATAM (docs/pendencias-npc-placas-1-2.json, 1.27.8); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5646",
+        "sharedSpriteFromNpc": 5646
+      }
+    },
+    "com_d02_i 241/255": {
+      "id": 988,
+      "name": "Oficial Luanda",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/988",
+      "image": {
+        "path": "assets/npcs/539.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-843_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/539/aik",
+        "sharedSpriteFromNpc": 539
       }
     }
   },

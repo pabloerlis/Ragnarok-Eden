@@ -1,0 +1,470 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.42",
+  "note": "Identidades LATAM por posição; classes SJM por script de referência e fichas indexadas; só doadores com classe idêntica na origem do raster existente. Nenhum raster novo.",
+  "records": [
+    {
+      "id": 1538,
+      "name": "Agente Infinity",
+      "map": "ein_fild06",
+      "x": 257,
+      "y": 351,
+      "missions": [
+        "sjm-ein-fild06"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ein_fild06",
+      "spriteId": 815,
+      "spriteConstant": "JT_4_F_CHNDRESS1",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/111/kunyang",
+      "donor": null,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 1865,
+      "name": "Agente Geppel",
+      "map": "gef_fild06",
+      "x": 209,
+      "y": 31,
+      "missions": [
+        "sjm-gef-fild06"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_fild06",
+      "spriteId": 929,
+      "spriteConstant": "JT_4_M_MIDDLE",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6902/fazendeiro-cheda",
+      "donor": 6902,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 3588,
+      "name": "Agente Lippiri",
+      "map": "lhz_fild01",
+      "x": 240,
+      "y": 107,
+      "missions": [
+        "sjm-lhz-fild01"
+      ],
+      "identitySource": "https://ragnaplace.com/es/ro/latam/map/lhz_fild01",
+      "spriteId": 896,
+      "spriteConstant": "JT_4_M_HUBOY",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4477/jovem-andarilho",
+      "donor": 4477,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt",
+      "identityNote": "Índice antigo 3587; listagem recente e mesmo sprite confirmam 3588, 3587 é Mulher Misteriosa.",
+      "additionalEvidence": "https://ragnaplace.com/en/ro/latam/npc/5827/storage-keeper"
+    },
+    {
+      "id": 4090,
+      "name": "Agente Madewon",
+      "map": "mal_dun01",
+      "x": 141,
+      "y": 126,
+      "missions": [
+        "sjm-mal-dun01"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/mal_dun01",
+      "spriteId": 644,
+      "spriteConstant": "JT_4_F_TAEKWON",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5634/ari",
+      "donor": null,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 2463,
+      "name": "Agente Hugo",
+      "map": "hu_fild01",
+      "x": 133,
+      "y": 157,
+      "missions": [
+        "sjm-hu-fild01"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/hu_fild01",
+      "spriteId": 571,
+      "spriteConstant": "JT_4_MAL_CAPTAIN",
+      "spriteEvidence": "https://ragnaplace.com/en/ro/international/npc/2382/investigator-hugo",
+      "donor": 7017,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 7596,
+      "name": "Agente Terel",
+      "map": "tur_dun01",
+      "x": 159,
+      "y": 46,
+      "missions": [
+        "sjm-tur-dun01"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/tur_dun01",
+      "spriteId": 476,
+      "spriteConstant": "JT_4_M_BRZ_MAN1",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7596",
+      "donor": null,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 1532,
+      "name": "Agente Tailing",
+      "map": "ein_fild03",
+      "x": 135,
+      "y": 46,
+      "missions": [
+        "sjm-ein-fild03"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ein_fild03",
+      "spriteId": 65,
+      "spriteConstant": "JT_1_M_YOUNGKNIGHT",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/3041/aaron",
+      "donor": 6144,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 3590,
+      "name": "Agente Madaka",
+      "map": "lhz_fild03",
+      "x": 167,
+      "y": 344,
+      "missions": [
+        "sjm-lhz-fild03"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/lhz_fild03",
+      "spriteId": 728,
+      "spriteConstant": "JT_4_F_JOB_KNIGHT",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/3590",
+      "donor": null,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 7598,
+      "name": "Agente Tydon",
+      "map": "tur_dun02",
+      "x": 151,
+      "y": 256,
+      "missions": [
+        "sjm-tur-dun02"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/tur_dun02",
+      "spriteId": 637,
+      "spriteConstant": "JT_4_M_NINJA_BLUE",
+      "spriteEvidence": "https://ragnaplace.com/en/ro/latam/npc/2919/ninja-guide",
+      "donor": null,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 7606,
+      "name": "Agente Tsen",
+      "map": "tur_dun03",
+      "x": 125,
+      "y": 186,
+      "missions": [
+        "sjm-tur-dun03"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/tur_dun03",
+      "spriteId": 567,
+      "spriteConstant": "JT_4_M_SIT_NOVICE",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6637/cliente",
+      "donor": null,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 6756,
+      "name": "Agente Karina",
+      "map": "ra_fild12",
+      "x": 50,
+      "y": 219,
+      "missions": [
+        "sjm-ra-fild12"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ra_fild12",
+      "spriteId": 725,
+      "spriteConstant": "JT_4_F_JOB_ASSASSIN",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6756",
+      "donor": null,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 2716,
+      "name": "Agente Dora",
+      "map": "ice_dun01",
+      "x": 161,
+      "y": 13,
+      "missions": [
+        "sjm-ice-dun01"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ice_dun01",
+      "spriteId": 700,
+      "spriteConstant": "JT_8_F_GIRL",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1936/nia",
+      "donor": null,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt",
+      "identityNote": "ID antigo 2715; ficha de mapa atual indica 2716, 2715 é Tamonga."
+    },
+    {
+      "id": 6747,
+      "name": "Agente Ersia",
+      "map": "ra_fild08",
+      "x": 163,
+      "y": 47,
+      "missions": [
+        "sjm-ra-fild08"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ra_fild08",
+      "spriteId": 93,
+      "spriteConstant": "JT_4_F_04",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5100/comerciante",
+      "donor": null,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 6743,
+      "name": "Agente Sukumari",
+      "map": "ra_fild04",
+      "x": 274,
+      "y": 69,
+      "missions": [
+        "sjm-ra-fild04"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ra_fild04",
+      "spriteId": 707,
+      "spriteConstant": "JT_4_M_MOC_SOLDIER",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7803/agente-dew",
+      "donor": 4482,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 7813,
+      "name": "Agente Chaveco",
+      "map": "ve_fild07",
+      "x": 158,
+      "y": 354,
+      "missions": [
+        "sjm-ve-fild07"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ve_fild07",
+      "spriteId": 122,
+      "spriteConstant": "JT_2_M_DYEINGER",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7813",
+      "donor": null,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 6742,
+      "name": "Agente Lauren",
+      "map": "ra_fild03",
+      "x": 368,
+      "y": 183,
+      "missions": [
+        "sjm-ra-fild03"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ra_fild03",
+      "spriteId": 707,
+      "spriteConstant": "JT_4_M_MOC_SOLDIER",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7803/agente-dew",
+      "donor": 4482,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 6744,
+      "name": "Agente Valangela",
+      "map": "ra_fild05",
+      "x": 48,
+      "y": 356,
+      "missions": [
+        "sjm-ra-fild05"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ra_fild05",
+      "spriteId": 707,
+      "spriteConstant": "JT_4_M_MOC_SOLDIER",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7803/agente-dew",
+      "donor": 4482,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 6740,
+      "name": "Agente Siaro",
+      "map": "ra_fild01",
+      "x": 224,
+      "y": 319,
+      "missions": [
+        "sjm-ra-fild01"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ra_fild01",
+      "spriteId": 707,
+      "spriteConstant": "JT_4_M_MOC_SOLDIER",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7803/agente-dew",
+      "donor": 4482,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 7799,
+      "name": "Agente Suiron",
+      "map": "ve_fild01",
+      "x": 354,
+      "y": 280,
+      "missions": [
+        "sjm-ve-fild01"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ve_fild01",
+      "spriteId": 95,
+      "spriteConstant": "JT_4_F_SISTER",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5921/missionaria-roseta",
+      "donor": null,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 7804,
+      "name": "Agente Rania",
+      "map": "ve_fild04",
+      "x": 52,
+      "y": 242,
+      "missions": [
+        "sjm-ve-fild04"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ve_fild04",
+      "spriteId": 707,
+      "spriteConstant": "JT_4_M_MOC_SOLDIER",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7803/agente-dew",
+      "donor": 4482,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 6745,
+      "name": "Agente Kantu",
+      "map": "ra_fild06",
+      "x": 292,
+      "y": 39,
+      "missions": [
+        "sjm-ra-fild06"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ra_fild06",
+      "spriteId": 707,
+      "spriteConstant": "JT_4_M_MOC_SOLDIER",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7803/agente-dew",
+      "donor": 4482,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 7803,
+      "name": "Agente Dew",
+      "map": "ve_fild03",
+      "x": 348,
+      "y": 230,
+      "missions": [
+        "sjm-ve-fild03"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ve_fild03",
+      "spriteId": 707,
+      "spriteConstant": "JT_4_M_MOC_SOLDIER",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7803/agente-dew",
+      "donor": 4482,
+      "coordinateScript": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/juno_monster_society.txt"
+    },
+    {
+      "id": 1481,
+      "name": "Steven",
+      "map": "ein_d02_i",
+      "x": 170,
+      "y": 193,
+      "missions": [
+        "daily-bear-outros"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ein_d02_i",
+      "spriteId": 98,
+      "spriteConstant": "JT_4W_M_02",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5588/estudioso-de-monstros",
+      "donor": null
+    },
+    {
+      "id": 1506,
+      "name": "Ursinho Triste",
+      "map": "ein_d02_i",
+      "x": 168,
+      "y": 206,
+      "missions": [
+        "daily-bear-desastrosos"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ein_d02_i",
+      "spriteId": 10294,
+      "spriteConstant": "JT_4_TEDDY_BEAR_B_L",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1506/ursinho-triste",
+      "donor": null
+    },
+    {
+      "id": 1507,
+      "name": "Ceramista",
+      "map": "ein_d02_i",
+      "x": 191,
+      "y": 192,
+      "missions": [
+        "daily-bear-iluminado"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ein_d02_i",
+      "spriteId": 893,
+      "spriteConstant": "JT_4_F_HUWOMAN",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1507/ceramista",
+      "donor": 7061
+    },
+    {
+      "id": 2951,
+      "name": "Jeremias",
+      "map": "iz_d04_i",
+      "x": 127,
+      "y": 228,
+      "missions": [
+        "daily-sea-criaturas"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/iz_d04_i",
+      "spriteId": 47,
+      "spriteConstant": "JT_1_M_01",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2951/jeremias",
+      "donor": 6401
+    },
+    {
+      "id": 2954,
+      "name": "Kenna",
+      "map": "iz_d05_i",
+      "x": 138,
+      "y": 186,
+      "missions": [
+        "daily-sea-peixes",
+        "daily-sea-especies"
+      ],
+      "identitySource": "https://ragnaplace.com/en/ro/latam/map/iz_d05_i/illusion-of-underwater-2f",
+      "spriteId": null,
+      "spriteConstant": null,
+      "spriteEvidence": null,
+      "donor": null,
+      "identityNote": "Coordenada e identidade confirmadas; classe não confirmada."
+    },
+    {
+      "id": 507,
+      "name": "Mirko",
+      "map": "anthell02",
+      "x": 177,
+      "y": 190,
+      "missions": [
+        "daily-twin-mesma"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/anthell02",
+      "spriteId": 754,
+      "spriteConstant": "JT_4_M_SAGE_A",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/507/mirko",
+      "donor": 5646
+    },
+    {
+      "id": 988,
+      "name": "Oficial Luanda",
+      "map": "com_d02_i",
+      "x": 241,
+      "y": 255,
+      "missions": [
+        "daily-luanda-wootan",
+        "daily-luanda-megalito"
+      ],
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i",
+      "spriteId": 843,
+      "spriteConstant": "JT_4_M_THAIONGBAK",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/988/oficial-luanda",
+      "donor": 539
+    }
+  ]
+}

@@ -38,6 +38,16 @@ assert all(e["status"]=="image" for e in first if e["kind"] in ("board","npc","m
 assert not any(e["kind"]=="access" for qs in direct["missionsByBoard"].values() for q in qs for e in q["entities"])
 assert any(e["key"]=="npc:2117" and e["status"]=="image" for q in direct["missionsByBoard"]["100–110"] for e in q["entities"])
 
+# SJM and daily quest NPCs: every identity is based on its exact quest coordinate.
+sjm_npcs={e["key"]:e["status"] for q in plan["missionsByBoard"]["SJM"] for e in q["entities"] if e["kind"]=="npc" and (e["key"] or "").startswith("npc:")}
+assert len(sjm_npcs)==22
+assert sum(s=="image" for s in sjm_npcs.values())==11
+daily_npcs={e["key"]:e["status"] for q in plan["missionsByBoard"]["Diárias"] for e in q["entities"] if e["kind"]=="npc" and (e["key"] or "").startswith("npc:")}
+assert len(daily_npcs)==8
+assert any(e["kind"]=="npc" and e["status"]=="identity" for q in plan["missionsByBoard"]["Diárias"] for e in q["entities"])
+assert sum(s=="image" for s in daily_npcs.values())==5
+assert daily_npcs["npc:2954"]!="image"
+
 entities=[e for q in plan["missionsByBoard"]["40–69"] for e in q["entities"]]
 assert any(e["key"]=="npc:125" and e["status"]=="image" for e in entities)
 assert any(e["key"]=="item:25074" and e["status"]=="image" for e in entities)

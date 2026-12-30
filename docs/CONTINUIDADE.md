@@ -2,6 +2,14 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.27.42 — 30/12/2026
+
+- 29 registros LATAM por coordenada: 22 agentes SJM e 7 NPCs de Diárias. 15 novos vínculos de miniatura por classe exata (11 SJM e 4 Diárias), sem novos bytes de raster. IDs de Lippiri e Dora reconciliados; Kenna identificada por posição, classe ainda desconhecida.
+- SJM 11/22, Diárias 5/9; cadastro NPC/objeto 324/388 (309/359 anteriormente). A fila passa de 69 a 83 IDs porque 14 referências antes sem identidade não têm PNG correspondente. Três objetos diretos ainda pendentes; não declarar cobertura completa.
+- [Identidades e evidências](identidades-sjm-diarias-1.27.42.json), [recibo com SHA-256](visual-reuso-sprites-1.27.42.json).
+- Validador, seis suítes Python e dez JS unitárias: aprovados. Navegador indisponível e Android físico a cargo do proprietário.
+- Próximo passo: objetos diretos, classe de Kenna, acervo das classes SJM/Diárias pendentes e demais IDs de acesso/episódios.
+
 ## Lote 1.27.41 — 30/12/2026
 
 - 7 entidades visualmente integradas com PNGs existentes: Pilha de Pólvora (29 ocorrências), Objeto Suspeito da Base (14), Arivero (6), luz azul de passagem (1) e os três mutantes incompletos da Ocupação OS (20348–20350), substituindo a entidade genérica. Nenhum raster novo.
