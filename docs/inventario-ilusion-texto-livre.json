@@ -1,0 +1,279 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.28",
+  "episode": "17-1",
+  "title": "Ilusión",
+  "note": "Inventário de entidades em texto livre do episódio 17.1: pontos /navi sem registro em npcReferences e NPCs com ID sem imagem. Não são imagens instaladas. Identificações kRO (Divine Pride) documentadas onde a coordenada coincide; falta o ID LATAM para registrar como imagem (ficha LATAM via índice do Google na próxima janela, ou seção Outros servidores das fichas bRO/kRO).",
+  "npcsWithIdNoImage": [
+    {
+      "id": 7237,
+      "name": "Fazendeiro",
+      "navi": "sp_cor 246/97",
+      "sec": "daily",
+      "step": "Dia na Fazenda / Trabalhando na Fazenda"
+    },
+    {
+      "id": 7264,
+      "name": "Oficial de Operações",
+      "navi": "sp_cor 160/55",
+      "sec": "daily",
+      "step": "Missão OS (repetível)"
+    }
+  ],
+  "naviWithoutId": [
+    {
+      "navi": "einbech 219/80",
+      "sec": "main",
+      "step": "Encontrar a Rebelião",
+      "kro": {
+        "dpid": "58415",
+        "dpname": "Rebellion Crew",
+        "sprite": 10197,
+        "note": "membro da Rebeliao; JT_4_M_REBELLION2 (mesma classe de Julian/Milo River)"
+      }
+    },
+    {
+      "navi": "ein_fild05 156/288",
+      "sec": "main",
+      "step": "Abrir Rudus",
+      "kro": null
+    },
+    {
+      "navi": "sp_rudus 27/300",
+      "sec": "main",
+      "step": "Inspecionar três pontos",
+      "kro": {
+        "dpid": "58825",
+        "dpname": "Doghole",
+        "sprite": 10043,
+        "note": "objeto do ponto de inspecao; mesma classe do Portao registrado (575=#10043)"
+      }
+    },
+    {
+      "navi": "lighthalzen 56/270",
+      "sec": "main",
+      "step": "Entrada da instância",
+      "kro": {
+        "dpid": "58421",
+        "dpname": "Rebellion Guard",
+        "sprite": 852,
+        "note": "Guarda da Republica; NPC cinematico; ficha bRO 2356 indexada; nome kRO diverge (Rebellion/Republica), mesma coordenada e etapa"
+      }
+    },
+    {
+      "navi": "lighthalzen 55/278",
+      "sec": "main",
+      "step": "Entrada da instância",
+      "kro": null
+    },
+    {
+      "navi": "lhz_in01 163/258",
+      "sec": "main",
+      "step": "Sede da Rekenber",
+      "kro": {
+        "dpid": "58584",
+        "dpname": "Employee",
+        "sprite": 855,
+        "note": "sede da Rekenber"
+      }
+    },
+    {
+      "navi": "lighthalzen 53/277",
+      "sec": "main",
+      "step": "Regenschirm",
+      "kro": null
+    },
+    {
+      "navi": "rgsr_in 158/83",
+      "sec": "main",
+      "step": "Regenschirm",
+      "kro": null
+    },
+    {
+      "navi": "rgsr_in 18/49",
+      "sec": "main",
+      "step": "Regenschirm",
+      "kro": null
+    },
+    {
+      "navi": "ein_fild03 278/269",
+      "sec": "main",
+      "step": "Investigar o campo",
+      "kro": {
+        "dpid": "53942",
+        "dpname": "Rebellion Crew",
+        "sprite": 4215,
+        "note": "ponto de investigacao do campo"
+      }
+    },
+    {
+      "navi": "ein_fild03 347/219",
+      "sec": "main",
+      "step": "Investigar o campo",
+      "kro": {
+        "dpid": "58619",
+        "dpname": "NPC sem sprite no DP",
+        "sprite": null,
+        "note": "NPC oculto; pagina sem spritesheet"
+      }
+    },
+    {
+      "navi": "ein_fild03 268/207",
+      "sec": "main",
+      "step": "Investigar o campo",
+      "kro": {
+        "dpid": "58673",
+        "dpname": "NPC sem sprite no DP",
+        "sprite": null,
+        "note": "NPC oculto"
+      }
+    },
+    {
+      "navi": "ein_fild03 218/266",
+      "sec": "main",
+      "step": "Investigar o campo",
+      "kro": {
+        "dpid": "53965",
+        "dpname": "NPC sem sprite no DP",
+        "sprite": null,
+        "note": "NPC oculto"
+      }
+    },
+    {
+      "navi": "einbech 219/80",
+      "sec": "main",
+      "step": "Envelope de Dien",
+      "kro": {
+        "dpid": "58415",
+        "dpname": "Rebellion Crew",
+        "sprite": 10197,
+        "note": "membro da Rebeliao; JT_4_M_REBELLION2 (mesma classe de Julian/Milo River)"
+      }
+    },
+    {
+      "navi": "rebel_in 68/41",
+      "sec": "main",
+      "step": "Envelope de Dien",
+      "kro": {
+        "dpid": "58621",
+        "dpname": "Rebellion Crew",
+        "sprite": 4215,
+        "note": "entrega do envelope de Dien"
+      }
+    },
+    {
+      "navi": "sp_os 252/358",
+      "sec": "main",
+      "step": "Entregar o envelope",
+      "kro": {
+        "dpid": "53939",
+        "dpname": "Dien",
+        "sprite": 10185,
+        "note": "Dien em sp_os 252/359 (1 tile); mesma classe do Dien registrado (664=#10185)"
+      }
+    },
+    {
+      "navi": "sp_cor 168/81",
+      "sec": "main",
+      "step": "Rebelde e trabalhadores",
+      "kro": null
+    },
+    {
+      "navi": "sp_cor 122/140",
+      "sec": "main",
+      "step": "Rebelde e trabalhadores",
+      "kro": null
+    },
+    {
+      "navi": "sp_cor 137/210",
+      "sec": "main",
+      "step": "Investigar o desfecho",
+      "kro": null
+    },
+    {
+      "navi": "sp_cor 255/284",
+      "sec": "main",
+      "step": "Finalizar com Lukie",
+      "kro": null
+    },
+    {
+      "navi": "sp_cor 132/144",
+      "sec": "side",
+      "step": "Conversar com quatro testemunhas",
+      "kro": null
+    },
+    {
+      "navi": "sp_cor 224/77",
+      "sec": "side",
+      "step": "Conversar com quatro testemunhas",
+      "kro": null
+    },
+    {
+      "navi": "sp_cor 151/180",
+      "sec": "side",
+      "step": "Conversar com quatro testemunhas",
+      "kro": null
+    },
+    {
+      "navi": "sp_cor 70/263",
+      "sec": "side",
+      "step": "Conversar com quatro testemunhas",
+      "kro": null
+    },
+    {
+      "navi": "sp_rudus 228/350",
+      "sec": "side",
+      "step": "Investigar Rudus",
+      "kro": null
+    },
+    {
+      "navi": "sp_rudus 55/137",
+      "sec": "side",
+      "step": "Obter o Bracelete de Identificação",
+      "kro": null
+    },
+    {
+      "navi": "sp_rudus 236/46",
+      "sec": "side",
+      "step": "Obter o Bracelete de Identificação",
+      "kro": null
+    },
+    {
+      "navi": "sp_rudus 221/165",
+      "sec": "side",
+      "step": "Obter o Bracelete de Identificação",
+      "kro": null
+    },
+    {
+      "navi": "sp_rudus 332/235",
+      "sec": "side",
+      "step": "Obter o Bracelete de Identificação",
+      "kro": null
+    },
+    {
+      "navi": "sp_rudus 364/134",
+      "sec": "side",
+      "step": "Obter o Bracelete de Identificação",
+      "kro": null
+    },
+    {
+      "navi": "sp_cor 106/136",
+      "sec": "equipment",
+      "step": "Encantamentos do conjunto",
+      "kro": null
+    },
+    {
+      "navi": "sp_cor 136/156",
+      "sec": "equipment",
+      "step": "Equipamentos de Honra — Grácil",
+      "kro": null
+    }
+  ],
+  "counts": {
+    "naviTotal": 70,
+    "semId": 32,
+    "comIdSemImagem": 2,
+    "kroIdentificados": 8
+  },
+  "nextAction": "Para cada identificação kRO com sprite, localizar o ID LATAM (ficha LATAM indexada pelo Google ou seção Outros servidores) e então registrar como npcReferences/visual do passo. Oscar (lighthalzen 55/278) sem par kRO: buscar ficha por nome na próxima janela."
+}
