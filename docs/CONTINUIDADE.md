@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.29.2 — 30/12/2026
+
+- Três objetos regionais das placas 40–69 recebem minimapa local rotulado como localização (não retrato), comandos e instruções específicas: Caixas Antigas e Objeto Suspeito no Navio Fantasma; Poço na história inicial de Payon. Duas capturas exatas localizadas e registradas; captura do Poço não confirmada. Nenhum raster novo; as três fotos continuam pendentes.
+- Kenna 2954 confirmada na classe JT_4_M_02 #84 pela lista de mesmo sprite LATAM de Briashen e coordenada exata. Fila reconciliada de 78/78 IDs NPC pendentes em 55 classes, sem correspondência no acervo de sprites registrado. Novo gerador `scripts/visual-class-queue.py` mantém o índice consolidado; evidências em `identidades-regionais-1.29.2.json`. Banco Vazio e Aparato de Segurança são pontos sem sprite próprio pelo script de referência; exibem rótulo informativo sem fingir imagem nem eliminar a lacuna de captura.
+- Validador, seis suítes Python e onze JS unitárias passaram; status visual e fila de classes conferidos. Cinco suítes de navegador indisponíveis por falta de Chromium; teste Android não realizado.
+- Próximo passo: capturas regionais, depois as 55 classes, demais monstros/itens e acessos. APK inalterado.
+
 ## Lote 1.29.1 — 30/12/2026
 
 - Aba Acessos: renderização progressiva de cartões, cadeias, campanhas e fases. Apenas o conteúdo aberto é inserido no DOM; fechar libera o markup das imagens. Busca indexada por catálogo, incluindo todas as etapas fechadas. Dados, imagens, comandos, agrupamento de acessos e APK-base preservados.

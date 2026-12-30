@@ -47,12 +47,12 @@ def read_packs(paths):
 
 def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=False):
     all_rows, unresolved, visual_only = {}, [], []
-    def add(kind, ident, name, url, context, local=False, instance=None):
+    def add(kind, ident, name, url, context, local=False, instance=None, interaction=None):
         if kind=="npc" and ident is None and url is None and instance_sprite_donor(q["npcReferences"],instance):
             visual_only.append({"kind":kind,"name":name,"context":context,"instanceSprite":instance})
             return
         if not isinstance(ident, int) or isinstance(ident, bool) or ident <= 0:
-            unresolved.append({"kind":kind,"name":name,"context":context})
+            unresolved.append({"kind":kind,"name":name,"context":context, **({"interactionPoint":interaction} if interaction else {})})
             return
         key = f"{kind}:{ident}"
         if not KEY.fullmatch(key): raise ValueError(f"ID inválido: {key}")
@@ -82,7 +82,7 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
                         ref=q.get("itemReferences",{}).get(v["name"],{})
                         ident=v.get("id")
                         local=bool(v.get("image") or (ident and v["kind"]=="mob" and v["name"] in sprite_names) or (ident and v["kind"]=="item" and ref.get("id")==ident and ref.get("image")))
-                        add(v["kind"],ident,v["name"],v.get("url"),{"type":"eden-access","board":quest["board"],"quest":quest["id"],"route":rid,"step":step["id"]},local,v.get("instanceSprite"))
+                        add(v["kind"],ident,v["name"],v.get("url"),{"type":"eden-access","board":quest["board"],"quest":quest["id"],"route":rid,"step":step["id"]},local,v.get("instanceSprite"),v.get("interactionPoint"))
         for obj in quest["objectives"]:
             if obj["action"] == "caçar": continue
             ref=q.get("itemReferences",{}).get(obj["target"],{})
@@ -96,7 +96,7 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
                 # Mirror episodeVisuals: reuse exact-name historical sprites only
                 # for entities with a confirmed ID; never infer a similar variant.
                 local = bool(v.get("image") or (v.get("kind") == "mob" and v.get("id") and v.get("name") in sprite_names))
-                add(v["kind"],v.get("id"),v["name"],v.get("url"),{"type":"episode","episode":ep["id"],"episodeTitle":ep["title"],"section":path[0] if path else "", "path":".".join(path),"card":value.get("id"),"title":value.get("title")},local,v.get("instanceSprite"))
+                add(v["kind"],v.get("id"),v["name"],v.get("url"),{"type":"episode","episode":ep["id"],"episodeTitle":ep["title"],"section":path[0] if path else "", "path":".".join(path),"card":value.get("id"),"title":value.get("title")},local,v.get("instanceSprite"),v.get("interactionPoint"))
             for k,v in value.items():
                 if k not in ("visuals","sources"): visit(v,ep,path+(k,))
     for ep in episodes["episodes"]: visit(ep,ep)

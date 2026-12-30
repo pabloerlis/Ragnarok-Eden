@@ -6318,7 +6318,11 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Aparato de Segurança"
+                  "name": "Aparato de Segurança",
+                  "interactionPoint": {
+                    "class": "CLEAR_NPC",
+                    "evidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/WernerLaboratoryCentralRoom.txt"
+                  }
                 }
               ]
             },
@@ -7611,7 +7615,11 @@
             },
             {
               "kind": "npc",
-              "name": "Banco Vazio"
+              "name": "Banco Vazio",
+              "interactionPoint": {
+                "class": "HIDDEN_NPC",
+                "evidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/quests_16_2.txt"
+              }
             },
             {
               "kind": "item",
@@ -8172,7 +8180,11 @@
             },
             {
               "kind": "npc",
-              "name": "Aparato de Segurança"
+              "name": "Aparato de Segurança",
+              "interactionPoint": {
+                "class": "CLEAR_NPC",
+                "evidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/WernerLaboratoryCentralRoom.txt"
+              }
             },
             {
               "kind": "mob",

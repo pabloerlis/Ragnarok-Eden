@@ -1,0 +1,42 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.29.2",
+  "note": "Referências de localização verificadas e classe de Kenna. Nenhuma captura ou raster novo instalado; as três imagens dos objetos continuam pendentes.",
+  "npcClasses": [
+    {
+      "id": 2954,
+      "name": "Kenna",
+      "coord": "iz_d05_i 138/186",
+      "spriteId": 84,
+      "spriteConstant": "JT_4_M_02",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/2954/kenna",
+      "sameSpriteSource": "https://ragnaplace.com/pt/ro/latam/npc/508/briashen",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/84/jt4m02",
+      "localRaster": false
+    }
+  ],
+  "regionalObjects": [
+    {
+      "key": "object:alberta-caixas-antigas",
+      "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta",
+      "referenceScreenshot": "https://media.browiki.org/f/fe/AlbertaRegional04.png",
+      "map": "treasure01",
+      "note": "Captura de referência mostra caixas e posições aproximadas; não extrair coordenadas numéricas do minimapa."
+    },
+    {
+      "key": "object:alberta-objeto-suspeito",
+      "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta",
+      "referenceScreenshot": "https://media.browiki.org/c/c1/AlbertaRegional06.png",
+      "coord": "treasure01 60/156",
+      "map": "treasure01",
+      "note": "Captura mostra exatamente a interação, distinta do objeto da Base Militar."
+    },
+    {
+      "key": "object:payon-poco",
+      "source": "https://ragnaplace.com/en/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Payon",
+      "map": "payon",
+      "approach": "payon 192/109",
+      "note": "Coordenada do Aldeão, não do Poço. A captura do passo anterior não comprova a aparência do Poço."
+    }
+  ]
+}

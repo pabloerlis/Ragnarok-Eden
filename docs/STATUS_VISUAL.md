@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.29.1** · **343** missões.
+- Catálogo: **1.29.2** · **343** missões.
 - Placas: **7/7**; pontos NPC/objeto cadastrados: **324/388**.
 - Monstros nomeados em missões e acessos: **364/365**; itens: **77/77**; mapas: **245/245**.
 - Arquivos raster locais/agrupados: **1158**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **9,847,519** bytes / 32 MiB.
+- Manifesto: **256/300** arquivos · **9,850,659** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -47,6 +47,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 - Objetos regionais sem ID numérico: **3/3** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.
 - **0** mapas diretos sem imagem (códigos exatos); aparecem em mapPending e no recorte directPending. Referências sem ID estão na tabela por grupo.
 - Ocorrências com imagem por classe de NPC/objeto scriptado, sem ID LATAM de navegação: **66** (separadas da contagem de IDs).
+- Destas ocorrências sem imagem, **16** são pontos de interação sem sprite próprio documentados; continuam sem captura de cenário.
 - Itens Éden sem identidade: 0; ocorrências ainda sem ID e sem imagem (episódios e rotas): 89.
 
 ## Episódios e acessos

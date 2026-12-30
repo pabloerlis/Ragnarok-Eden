@@ -438,8 +438,18 @@ function regionalObjectThumbnail(o){
   return uri?'<img class="monster-thumbnail reference-thumbnail" src="'+esc(uri)+'" alt="'+esc(ref.name)+'" width="56" height="56" loading="lazy" decoding="async">':'';
 }
 function regionalObjectVisual(o){
-  const thumbnail=regionalObjectThumbnail(o);
-  return '<div class="map-line">'+thumbnail+'<strong>'+esc(o.name)+'</strong>'+(o.coord?mapButton(o.coord.replace('/',' ')):'')+'</div><p class="muted">'+esc(o.note)+(thumbnail?'':' · Imagem pendente')+'</p>';
+  const thumbnail=regionalObjectThumbnail(o),ref=db?.regionalObjectReferences?.[o.objectKey],code=ref?.map;
+  const position=o.coord||code;
+  const location=position?'<div class="map-line">'+gitVisualThumbnail('map',code||position.split(' ')[0],db.mapLabels?.[code]||code)+'<span>Mapa de localização</span>'+mapButton(position.replace('/',' '))+'</div>':'';
+  return '<div class="map-section regional-object"><div class="map-line">'+thumbnail+'<strong>'+esc(o.name)+'</strong></div>'+location+'<p class="muted">'+esc(o.note)+(thumbnail?'':' · Foto do objeto pendente')+'</p></div>';
+}
+function interactionPointValid(v){
+  const r=v?.interactionPoint;
+  return !!(v?.kind==='npc'&&v.id===undefined&&v.url===undefined&&v.image===undefined&&v.instanceSprite===undefined&&r&&
+    ['CLEAR_NPC','HIDDEN_NPC'].includes(r.class)&&typeof r.evidence==='string'&&/^https:\/\/github\.com\/rathena\/rathena\/blob\/[0-9a-f]{40}\/npc\/re\/(?:instances|quests)\/[A-Za-z0-9_]+\.txt$/.test(r.evidence));
+}
+function interactionPointLabel(v){
+  return interactionPointValid(v)?'Ponto de interação · sem sprite próprio':'';
 }
 // Access coordinates can also denote a portal or generic point. Only render an
 // NPC when the exact coordinate is already registered, never by title similarity.
@@ -503,7 +513,7 @@ function accessRouteVisuals(step){
   const entities=(step.visuals||[]).filter(v=>!(v.kind==='npc'&&pointIds.has(v.id)));
   return entities.length?'<div class="episode-visuals" aria-label="Entidades da etapa">'+entities.map(v=>{
     const img=accessRouteImage(v);
-    return '<span class="episode-visual">'+img+'<span>'+esc(v.name)+(!img?'<small>Imagem pendente</small>':'')+'</span></span>';
+    return '<span class="episode-visual">'+img+'<span>'+esc(v.name)+(!img?'<small>'+esc(interactionPointLabel(v)||'Imagem pendente')+'</small>':'')+'</span></span>';
   }).join('')+'</div>':'';
 }
 function accessDisclosure(cls,title,part,attrs,lazy,content){

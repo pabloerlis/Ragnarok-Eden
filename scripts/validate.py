@@ -233,7 +233,8 @@ object_sources = runpy.run_path(str(root.parent/"scripts/visual-pipeline.py"))["
 require(isinstance(object_refs,dict) and set(object_refs)==set(object_sources), "Referências de objetos regionais divergentes")
 for ident, ref in object_refs.items():
     require(isinstance(ref,dict) and nonempty(ref.get("name")) and ref.get("source")==object_sources[ident]
-            and ("coord" not in ref or exact_coord(ref["coord"])) and "id" not in ref,
+            and ("coord" not in ref or exact_coord(ref["coord"])) and "id" not in ref
+            and ("map" not in ref or (ref["map"] in data.get("mapLabels", {}) and ("coord" not in ref or ref["coord"].split()[0]==ref["map"]))),
             f"Identidade de objeto regional inválida: {ident}")
 used_objects=set()
 for quest in quests:
@@ -339,6 +340,9 @@ for ep in episode_catalog["episodes"]:
             key = (v["kind"], v.get("id", v["name"]))
             require(key not in seen_visuals, f"Entidade duplicada em {ep['id']}/{entry['id']}: {key}")
             seen_visuals.add(key)
+            if "interactionPoint" in v:
+                r=v["interactionPoint"]
+                require(v["kind"]=="npc" and not any(k in v for k in ("id","url","image","instanceSprite")) and isinstance(r,dict) and r.get("class") in ("CLEAR_NPC","HIDDEN_NPC") and isinstance(r.get("evidence"),str) and bool(re.fullmatch(r"https://github\.com/rathena/rathena/blob/[0-9a-f]{40}/npc/re/(?:instances|quests)/[A-Za-z0-9_]+\.txt",r["evidence"])),f"Ponto de interação inválido: {v['name']}")
             if "instanceSprite" in v:
                 r=v["instanceSprite"]
                 require(v["kind"]=="npc" and not any(k in v for k in ("id","url","image")) and isinstance(r,dict), f"Sprite de instância inválido: {v['name']}")

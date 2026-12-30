@@ -136,6 +136,11 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.match(run('episodePage()'),/10 Marcas de Honra por peça/);
   assert.match(run('episodePage()'),/assets\/npcs\/3018\.png.*Nobre Mascate/);
   assert.match(run('episodePage()'),/assets\/episode-visuals\/item-6919\.png/);
+  const interaction=JSON.stringify({kind:'npc',name:'Banco Vazio',interactionPoint:{class:'HIDDEN_NPC',evidence:'https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/quests_16_2.txt'}});
+  assert.equal(run("episodeVisualValid("+interaction+")"),true);
+  assert.match(run("episodeVisuals({visuals:["+interaction+"]})"),/sem sprite próprio/);
+  assert.doesNotMatch(run("episodeVisuals({visuals:["+interaction+"]})"),/<img/);
+  assert.equal(run("episodeVisualValid({..."+interaction+",id:1})"),false);
   assert.equal(run("episodeVisualValid({kind:'mob',name:'Dolor',id:20361,url:'https://ragnaplace.com/pt/ro/latam/mob/20362'})"),false);
   assert.equal(run("episodeVisualValid({kind:'item',name:'Marca de Honra',id:6919,url:'javascript:bad'})"),false);
   assert.equal(run("episodeVisualValid({kind:'mob',name:'Pendente'})"),true);

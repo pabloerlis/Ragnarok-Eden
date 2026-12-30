@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.29.1",
+  "version": "1.29.2",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -1817,13 +1817,13 @@
       "regionalObjects": [
         {
           "name": "Caixas Antigas",
-          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados.",
+          "note": "Procure as caixas distribuídas pelo primeiro andar do Navio Fantasma; esconda os dobrões conforme a história. A caixa volta após 30 segundos. Não há coordenadas individuais confirmadas.",
           "objectKey": "alberta-caixas-antigas"
         },
         {
           "name": "Objeto Suspeito",
           "coord": "treasure01 60/156",
-          "note": "Da história de Drake; ID ainda não confirmado.",
+          "note": "Durante a história de Drake, puxe o objeto com cuidado em 60/156 para obter a Espada do Almirante.",
           "objectKey": "alberta-objeto-suspeito"
         }
       ]
@@ -1883,13 +1883,13 @@
       "regionalObjects": [
         {
           "name": "Caixas Antigas",
-          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados.",
+          "note": "Procure as caixas distribuídas pelo primeiro andar do Navio Fantasma; esconda os dobrões conforme a história. A caixa volta após 30 segundos. Não há coordenadas individuais confirmadas.",
           "objectKey": "alberta-caixas-antigas"
         },
         {
           "name": "Objeto Suspeito",
           "coord": "treasure01 60/156",
-          "note": "Da história de Drake; ID ainda não confirmado.",
+          "note": "Durante a história de Drake, puxe o objeto com cuidado em 60/156 para obter a Espada do Almirante.",
           "objectKey": "alberta-objeto-suspeito"
         }
       ]
@@ -1951,13 +1951,13 @@
       "regionalObjects": [
         {
           "name": "Caixas Antigas",
-          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados.",
+          "note": "Procure as caixas distribuídas pelo primeiro andar do Navio Fantasma; esconda os dobrões conforme a história. A caixa volta após 30 segundos. Não há coordenadas individuais confirmadas.",
           "objectKey": "alberta-caixas-antigas"
         },
         {
           "name": "Objeto Suspeito",
           "coord": "treasure01 60/156",
-          "note": "Da história de Drake; ID ainda não confirmado.",
+          "note": "Durante a história de Drake, puxe o objeto com cuidado em 60/156 para obter a Espada do Almirante.",
           "objectKey": "alberta-objeto-suspeito"
         }
       ]
@@ -2032,13 +2032,13 @@
       "regionalObjects": [
         {
           "name": "Caixas Antigas",
-          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados.",
+          "note": "Procure as caixas distribuídas pelo primeiro andar do Navio Fantasma; esconda os dobrões conforme a história. A caixa volta após 30 segundos. Não há coordenadas individuais confirmadas.",
           "objectKey": "alberta-caixas-antigas"
         },
         {
           "name": "Objeto Suspeito",
           "coord": "treasure01 60/156",
-          "note": "Da história de Drake; ID ainda não confirmado.",
+          "note": "Durante a história de Drake, puxe o objeto com cuidado em 60/156 para obter a Espada do Almirante.",
           "objectKey": "alberta-objeto-suspeito"
         }
       ]
@@ -2106,13 +2106,13 @@
       "regionalObjects": [
         {
           "name": "Caixas Antigas",
-          "note": "Espalhadas no Navio Fantasma; posições e ID ainda não confirmados.",
+          "note": "Procure as caixas distribuídas pelo primeiro andar do Navio Fantasma; esconda os dobrões conforme a história. A caixa volta após 30 segundos. Não há coordenadas individuais confirmadas.",
           "objectKey": "alberta-caixas-antigas"
         },
         {
           "name": "Objeto Suspeito",
           "coord": "treasure01 60/156",
-          "note": "Da história de Drake; ID ainda não confirmado.",
+          "note": "Durante a história de Drake, puxe o objeto com cuidado em 60/156 para obter a Espada do Almirante.",
           "objectKey": "alberta-objeto-suspeito"
         }
       ]
@@ -3360,7 +3360,7 @@
       "regionalObjects": [
         {
           "name": "Poço",
-          "note": "Objeto da história inicial de Payon; posição e ID ainda não confirmados.",
+          "note": "Na história inicial, fale primeiro com o Aldeão em Payon (192/109) e depois interaja com o poço até Leno aparecer. O ponto exato do poço não foi confirmado.",
           "objectKey": "payon-poco"
         }
       ],
@@ -3413,7 +3413,7 @@
       "regionalObjects": [
         {
           "name": "Poço",
-          "note": "Objeto da história inicial de Payon; posição e ID ainda não confirmados.",
+          "note": "Na história inicial, fale primeiro com o Aldeão em Payon (192/109) e depois interaja com o poço até Leno aparecer. O ponto exato do poço não foi confirmado.",
           "objectKey": "payon-poco"
         }
       ],
@@ -17605,7 +17605,8 @@
     "ant_d02_i": "Ilusão das Gêmeas",
     "com_d02_i": "Ilusão de Luanda",
     "prt_mz03_i": "Ilusão do Labirinto",
-    "thana_step": "Escadaria de Thanatos"
+    "thana_step": "Escadaria de Thanatos",
+    "payon": "Payon"
   },
   "sourceLabels": {
     "eden": "RagnaPlace · catálogo comunitário do Éden",
@@ -26918,7 +26919,11 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Aparato de Segurança"
+                  "name": "Aparato de Segurança",
+                  "interactionPoint": {
+                    "class": "CLEAR_NPC",
+                    "evidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/WernerLaboratoryCentralRoom.txt"
+                  }
                 }
               ]
             },
@@ -27509,16 +27514,19 @@
   "regionalObjectReferences": {
     "alberta-caixas-antigas": {
       "name": "Caixas Antigas",
-      "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta"
+      "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta",
+      "map": "treasure01"
     },
     "alberta-objeto-suspeito": {
       "name": "Objeto Suspeito",
       "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta",
-      "coord": "treasure01 60/156"
+      "coord": "treasure01 60/156",
+      "map": "treasure01"
     },
     "payon-poco": {
       "name": "Poço",
-      "source": "https://ragnaplace.com/en/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Payon"
+      "source": "https://ragnaplace.com/en/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Payon",
+      "map": "payon"
     }
   }
 }

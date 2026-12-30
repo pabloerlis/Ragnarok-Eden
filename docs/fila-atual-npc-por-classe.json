@@ -1,0 +1,4515 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.29.2",
+  "note": "Classes confirmadas por evidências históricas; candidato local não é imagem instalada. Consultar as fontes antes de vincular.",
+  "pendingNpcIds": 78,
+  "identifiedNpcIds": 78,
+  "distinctClasses": 55,
+  "classes": [
+    {
+      "spriteId": 49,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7237,
+          "name": "Fazendeiro",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7237/fazendeiro"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "sp_cor 246/97"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 57,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6099,
+          "name": "Mordomo",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6099/mordomo"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_cas_q 80/80"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 69,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6001,
+          "name": "Empregada",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6001/empregada"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_cas 322/216"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 6128,
+          "name": "Empregada",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6128/empregada"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_cas_q 93/10"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 79,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6460,
+          "name": "Irmã Magaleta",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6460"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_monk 93/254"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "side",
+              "path": "side.2.steps.2",
+              "card": "magaleta",
+              "title": "Irmã Magaleta"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-16-2-1.27.36.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 84,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 2954,
+          "name": "Kenna",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/2954"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "iz_d05_i 138/186"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-regionais-1.29.2.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 93,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6747,
+          "name": "Agente Ersia",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6747"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ra_fild08 163/47"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-sjm-diarias-1.27.42.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 95,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7799,
+          "name": "Agente Suiron",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7799"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ve_fild01 354/280"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-sjm-diarias-1.27.42.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 98,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 1481,
+          "name": "Steven",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/1481"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ein_d02_i 170/193"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-sjm-diarias-1.27.42.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 100,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 113,
+          "name": "Marinheiro",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/113"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "alberta 245/82"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 287,
+          "name": "Equipe de Promoções",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/287"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "aldebaran 127/138"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-menina-das-flores",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-brilho-fatal",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-rei-do-novo-mundo",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-menina-veneno",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-marcador-de-paginas",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-belos-musculos",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-conto-de-fadas",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-espinhos-perigosos",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-poder-do-chifre",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-120-alerta-venenoso",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-120-animal-pateta",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-parece-uma-joia",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-um-unico-chifre",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-sao-dois-chifres",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-chifres-de-galho",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-chifres-de-pinca",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-140-animais-de-fogo",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-140-criaturas-de-fogo",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-carinha-felpudo",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-fada-travessa",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-sauna-meditatio",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-corredor-das-memorias",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-estacao-de-esgoto",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-usina-magica-i",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prontera-destruida",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-150-estufa-de-pitayas",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-160-deposito-rudus-i",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-armazem-tartaro-i",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-labirinto-de-oz",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-deposito-rudus-ii",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-armazem-tartaro-ii",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-i",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-ii",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-190-usina-magica-ii",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-vespa-vagalume-fugaz",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-pinguicula-brutal",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-centopeia-agil",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-dolomedes-alfa",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-scaraba-galhado-fugaz",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-plagiador-alfa",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-pequeno-fatum-feroz",
+              "route": "outra-dimensao",
+              "step": "aldebaran"
+            },
+            {
+              "type": "episode",
+              "episode": "outra-dimensao",
+              "episodeTitle": "Outra Dimensão · acesso clássico",
+              "section": "main",
+              "path": "main.0.steps.1",
+              "card": "aldebaran",
+              "title": "Membro em Aldebaran"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-acessos-1.27.35.json"
+          ]
+        },
+        {
+          "id": 1935,
+          "name": "Equipe de Promoções",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/1935"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "geffen 90/67"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-menina-das-flores",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-brilho-fatal",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-rei-do-novo-mundo",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-menina-veneno",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-marcador-de-paginas",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-belos-musculos",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-conto-de-fadas",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-espinhos-perigosos",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-poder-do-chifre",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-120-alerta-venenoso",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-120-animal-pateta",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-parece-uma-joia",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-um-unico-chifre",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-sao-dois-chifres",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-chifres-de-galho",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-chifres-de-pinca",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-140-animais-de-fogo",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-140-criaturas-de-fogo",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-carinha-felpudo",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-fada-travessa",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-sauna-meditatio",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-corredor-das-memorias",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-estacao-de-esgoto",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-usina-magica-i",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prontera-destruida",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-150-estufa-de-pitayas",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-160-deposito-rudus-i",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-armazem-tartaro-i",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-labirinto-de-oz",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-deposito-rudus-ii",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-armazem-tartaro-ii",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-i",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-ii",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-190-usina-magica-ii",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-vespa-vagalume-fugaz",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-pinguicula-brutal",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-centopeia-agil",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-dolomedes-alfa",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-scaraba-galhado-fugaz",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-plagiador-alfa",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-pequeno-fatum-feroz",
+              "route": "outra-dimensao",
+              "step": "geffen"
+            },
+            {
+              "type": "episode",
+              "episode": "outra-dimensao",
+              "episodeTitle": "Outra Dimensão · acesso clássico",
+              "section": "main",
+              "path": "main.0.steps.2",
+              "card": "geffen",
+              "title": "Membro em Geffen"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-acessos-1.27.35.json"
+          ]
+        },
+        {
+          "id": 2975,
+          "name": "Equipe de Promoções",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/2975"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "izlude 99/136"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-menina-das-flores",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-brilho-fatal",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-rei-do-novo-mundo",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-menina-veneno",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-marcador-de-paginas",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-belos-musculos",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-conto-de-fadas",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-espinhos-perigosos",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-poder-do-chifre",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-120-alerta-venenoso",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-120-animal-pateta",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-parece-uma-joia",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-um-unico-chifre",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-sao-dois-chifres",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-chifres-de-galho",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-chifres-de-pinca",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-140-animais-de-fogo",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-140-criaturas-de-fogo",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-carinha-felpudo",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-fada-travessa",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-sauna-meditatio",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-corredor-das-memorias",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-estacao-de-esgoto",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-usina-magica-i",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prontera-destruida",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-150-estufa-de-pitayas",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-160-deposito-rudus-i",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-armazem-tartaro-i",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-labirinto-de-oz",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-deposito-rudus-ii",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-armazem-tartaro-ii",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-i",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-ii",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-190-usina-magica-ii",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-vespa-vagalume-fugaz",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-pinguicula-brutal",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-centopeia-agil",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-dolomedes-alfa",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-scaraba-galhado-fugaz",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-plagiador-alfa",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-pequeno-fatum-feroz",
+              "route": "outra-dimensao",
+              "step": "izlude"
+            },
+            {
+              "type": "episode",
+              "episode": "outra-dimensao",
+              "episodeTitle": "Outra Dimensão · acesso clássico",
+              "section": "main",
+              "path": "main.0.steps.3",
+              "card": "izlude",
+              "title": "Membro em Izlude"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-acessos-1.27.35.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 109,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 3610,
+          "name": "Primeiro Oficial",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/3610"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "lhz_in01 32/22"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-menina-das-flores",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-brilho-fatal",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-rei-do-novo-mundo",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-menina-veneno",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-marcador-de-paginas",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-belos-musculos",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-conto-de-fadas",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-espinhos-perigosos",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-poder-do-chifre",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-120-alerta-venenoso",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-120-animal-pateta",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-parece-uma-joia",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-um-unico-chifre",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-sao-dois-chifres",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-chifres-de-galho",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-chifres-de-pinca",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-140-animais-de-fogo",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-140-criaturas-de-fogo",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-carinha-felpudo",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-fada-travessa",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-sauna-meditatio",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-corredor-das-memorias",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-estacao-de-esgoto",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-usina-magica-i",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prontera-destruida",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-150-estufa-de-pitayas",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-160-deposito-rudus-i",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-armazem-tartaro-i",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-labirinto-de-oz",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-deposito-rudus-ii",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-armazem-tartaro-ii",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-i",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-ii",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-190-usina-magica-ii",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-vespa-vagalume-fugaz",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-pinguicula-brutal",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-centopeia-agil",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-dolomedes-alfa",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-scaraba-galhado-fugaz",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-plagiador-alfa",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-pequeno-fatum-feroz",
+              "route": "outra-dimensao",
+              "step": "oficiais"
+            },
+            {
+              "type": "episode",
+              "episode": "outra-dimensao",
+              "episodeTitle": "Outra Dimensão · acesso clássico",
+              "section": "main",
+              "path": "main.1.steps.6",
+              "card": "oficiais",
+              "title": "Oficiais da sede"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-acessos-1.27.35.json"
+          ]
+        },
+        {
+          "id": 5953,
+          "name": "Recrutador",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/5953"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_cas 207/166"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-menina-das-flores",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-menina-das-flores",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-brilho-fatal",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-brilho-fatal",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-rei-do-novo-mundo",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-rei-do-novo-mundo",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-menina-veneno",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-menina-veneno",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-marcador-de-paginas",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-marcador-de-paginas",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-belos-musculos",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-belos-musculos",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-conto-de-fadas",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-conto-de-fadas",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-espinhos-perigosos",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-espinhos-perigosos",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-poder-do-chifre",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-poder-do-chifre",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-120-alerta-venenoso",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-120-alerta-venenoso",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-120-animal-pateta",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-120-animal-pateta",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-parece-uma-joia",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-parece-uma-joia",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-um-unico-chifre",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-um-unico-chifre",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-sao-dois-chifres",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-sao-dois-chifres",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-chifres-de-galho",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-chifres-de-galho",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-chifres-de-pinca",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-chifres-de-pinca",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-140-animais-de-fogo",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-140-animais-de-fogo",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-140-criaturas-de-fogo",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-140-criaturas-de-fogo",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-carinha-felpudo",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-carinha-felpudo",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-fada-travessa",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-fada-travessa",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-sauna-meditatio",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-sauna-meditatio",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-corredor-das-memorias",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-corredor-das-memorias",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-estacao-de-esgoto",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-estacao-de-esgoto",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-usina-magica-i",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-usina-magica-i",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prontera-destruida",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prontera-destruida",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-150-estufa-de-pitayas",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-150-estufa-de-pitayas",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-160-deposito-rudus-i",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-160-deposito-rudus-i",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-armazem-tartaro-i",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-armazem-tartaro-i",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-labirinto-de-oz",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-labirinto-de-oz",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-deposito-rudus-ii",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-deposito-rudus-ii",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-armazem-tartaro-ii",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-armazem-tartaro-ii",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-i",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-i",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-ii",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-ii",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-190-usina-magica-ii",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-190-usina-magica-ii",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-vespa-vagalume-fugaz",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-vespa-vagalume-fugaz",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-pinguicula-brutal",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-pinguicula-brutal",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-centopeia-agil",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-centopeia-agil",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-dolomedes-alfa",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-dolomedes-alfa",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-scaraba-galhado-fugaz",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-scaraba-galhado-fugaz",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-plagiador-alfa",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-plagiador-alfa",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-pequeno-fatum-feroz",
+              "route": "outra-dimensao",
+              "step": "recrutador"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-pequeno-fatum-feroz",
+              "route": "outra-dimensao",
+              "step": "retorno"
+            },
+            {
+              "type": "episode",
+              "episode": "outra-dimensao",
+              "episodeTitle": "Outra Dimensão · acesso clássico",
+              "section": "main",
+              "path": "main.0.steps.0",
+              "card": "recrutador",
+              "title": "Recrutador em Prontera"
+            },
+            {
+              "type": "episode",
+              "episode": "outra-dimensao",
+              "episodeTitle": "Outra Dimensão · acesso clássico",
+              "section": "main",
+              "path": "main.0.steps.4",
+              "card": "retorno",
+              "title": "Voltar ao Recrutador"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-acessos-1.27.35.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 120,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 152,
+          "name": "Vovô Tartaruga",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/152"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "alberta_in 23/104"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 121,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 84,
+          "name": "Pesquisador",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/84/pesquisador"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "alberta 245/91"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 122,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7813,
+          "name": "Agente Chaveco",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7813"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ve_fild07 158/354"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-sjm-diarias-1.27.42.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 476,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7596,
+          "name": "Agente Terel",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7596"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "tur_dun01 159/46"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-sjm-diarias-1.27.42.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 550,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 1733,
+          "name": "Pequeno Buraco",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/1733"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "einbroch 270/267"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-sauna-meditatio",
+              "route": "16-2",
+              "step": "buraco"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-corredor-das-memorias",
+              "route": "16-2",
+              "step": "buraco"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-estacao-de-esgoto",
+              "route": "16-2",
+              "step": "buraco"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-usina-magica-i",
+              "route": "16-2",
+              "step": "buraco"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-150-estufa-de-pitayas",
+              "route": "16-2",
+              "step": "buraco"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-160-deposito-rudus-i",
+              "route": "16-2",
+              "step": "buraco"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-armazem-tartaro-i",
+              "route": "16-2",
+              "step": "buraco"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-labirinto-de-oz",
+              "route": "16-2",
+              "step": "buraco"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-deposito-rudus-ii",
+              "route": "16-2",
+              "step": "buraco"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-armazem-tartaro-ii",
+              "route": "16-2",
+              "step": "buraco"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-i",
+              "route": "16-2",
+              "step": "buraco"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-ii",
+              "route": "16-2",
+              "step": "buraco"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-190-usina-magica-ii",
+              "route": "16-2",
+              "step": "buraco"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "main",
+              "path": "main.1.steps.1",
+              "card": "buraco",
+              "title": "Pequeno Buraco"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-clana-1.27.37.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 567,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7606,
+          "name": "Agente Tsen",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7606"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "tur_dun03 125/186"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-sjm-diarias-1.27.42.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 573,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6591,
+          "name": "Cientista Doyeon",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6591/cientista-doyeon"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_q 249/79"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 575,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 1665,
+          "name": "Idosa Sonolenta",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/1665"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "einbech 170/143"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.1",
+              "card": "panfletagem",
+              "title": "Dia de Panfletagem"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 637,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7598,
+          "name": "Agente Tydon",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7598"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "tur_dun02 151/256"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-sjm-diarias-1.27.42.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 644,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 4090,
+          "name": "Agente Madewon",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/4090"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "mal_dun01 141/126"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-sjm-diarias-1.27.42.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 700,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 2716,
+          "name": "Agente Dora",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/2716"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ice_dun01 161/13"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-sjm-diarias-1.27.42.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 725,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6756,
+          "name": "Agente Karina",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6756"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ra_fild12 50/219"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-sjm-diarias-1.27.42.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 727,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 5778,
+          "name": "Caçadora Sherine",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/5778"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "payon_in03 194/39"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "side",
+              "path": "side.2.steps.3",
+              "card": "sherine",
+              "title": "Caçadora Sherine"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-16-2-1.27.36.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 728,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 3590,
+          "name": "Agente Madaka",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/3590"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "lhz_fild03 167/344"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-sjm-diarias-1.27.42.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 735,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6104,
+          "name": "Mago Nillem",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6104/mago-nillem"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_cas_q 28/28"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 736,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6516,
+          "name": "Prisioneiro 95EB72",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6516/prisioneiro-95eb72"
+          ],
+          "contexts": [
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "16-1-prisao",
+              "step": "ef"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "side",
+              "path": "side.6.steps.3",
+              "card": "ef",
+              "title": "Setores E e F"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "daily",
+              "path": "daily.10",
+              "card": "prisao-e",
+              "title": "Prisão E — chama"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 737,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6518,
+          "name": "Prisioneiro 103GD214",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6518/prisioneiro-103gd214"
+          ],
+          "contexts": [
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "16-1-prisao",
+              "step": "gh"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "side",
+              "path": "side.6.steps.4",
+              "card": "gh",
+              "title": "Setores G e H"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "daily",
+              "path": "daily.12",
+              "card": "prisao-g",
+              "title": "Prisão G — flor"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 748,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7213,
+          "name": "Pesquisador Escondido",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7213"
+          ],
+          "contexts": [
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 7215,
+          "name": "Pesquisador Escondido",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7215"
+          ],
+          "contexts": [
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 7217,
+          "name": "Pesquisador Escondido",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7217"
+          ],
+          "contexts": [
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 7219,
+          "name": "Pesquisador Escondido",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7219"
+          ],
+          "contexts": [
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 7221,
+          "name": "Pesquisador Escondido",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7221"
+          ],
+          "contexts": [
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 7223,
+          "name": "Tubo Suspeito",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7223"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "slabw01 143/100"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 7225,
+          "name": "Pesquisador Escondido",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7225"
+          ],
+          "contexts": [
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 7227,
+          "name": "Pesquisador Escondido",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7227"
+          ],
+          "contexts": [
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 761,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 428,
+          "name": "Vovó",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/428/vovo"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ama_in01 22/111"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 762,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 430,
+          "name": "Máscara de Kitsune",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/430/mascara-de-kitsune"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ama_in01 180/173"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 764,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 464,
+          "name": "Kouji",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/464/kouji"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "amatsu 189/166"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 767,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 452,
+          "name": "Soldado",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/452/soldado"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ama_in02 115/177"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 462,
+          "name": "Soldado do Portão",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/462"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "amatsu 164/174"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 463,
+          "name": "Soldado do Portão",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/463/soldado-do-portao"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "amatsu 171/174"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 768,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 454,
+          "name": "Lorde do Palácio",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/454/lorde-do-palacio"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ama_in02 200/176"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 776,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 110,
+          "name": "Barqueiro de Kunlun",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/110"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "alberta 245/62"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 815,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 111,
+          "name": "Kunyang",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/111"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "alberta 245/40"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 1538,
+          "name": "Agente Infinity",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/1538"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ein_fild06 257/351"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-sjm-diarias-1.27.42.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 840,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 540,
+          "name": "Xamã",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/540/xama"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ayo_in01 181/193"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 880,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7024,
+          "name": "Hogar",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7024"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "rebel_in 90/40"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "equipment",
+              "path": "equipment.4",
+              "card": "encantos",
+              "title": "Encantamentos de Hogar"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-clana-1.27.37.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 899,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 3597,
+          "name": "Guarda",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/3597"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "lhz_in01 124/234"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-menina-das-flores",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-brilho-fatal",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-rei-do-novo-mundo",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-menina-veneno",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-marcador-de-paginas",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-belos-musculos",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-conto-de-fadas",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-espinhos-perigosos",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-poder-do-chifre",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-120-alerta-venenoso",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-120-animal-pateta",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-parece-uma-joia",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-um-unico-chifre",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-sao-dois-chifres",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-chifres-de-galho",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-chifres-de-pinca",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-140-animais-de-fogo",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-140-criaturas-de-fogo",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-carinha-felpudo",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-fada-travessa",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-sauna-meditatio",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-corredor-das-memorias",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-estacao-de-esgoto",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-usina-magica-i",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prontera-destruida",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-150-estufa-de-pitayas",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-160-deposito-rudus-i",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-armazem-tartaro-i",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-labirinto-de-oz",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-deposito-rudus-ii",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-armazem-tartaro-ii",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-i",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-ii",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-190-usina-magica-ii",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-vespa-vagalume-fugaz",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-pinguicula-brutal",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-centopeia-agil",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-dolomedes-alfa",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-scaraba-galhado-fugaz",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-plagiador-alfa",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-pequeno-fatum-feroz",
+              "route": "outra-dimensao",
+              "step": "guarda"
+            },
+            {
+              "type": "episode",
+              "episode": "outra-dimensao",
+              "episodeTitle": "Outra Dimensão · acesso clássico",
+              "section": "main",
+              "path": "main.1.steps.0",
+              "card": "guarda",
+              "title": "Guarda em Lighthalzen"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-acessos-1.27.35.json"
+          ]
+        },
+        {
+          "id": 3601,
+          "name": "Guarda",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/3601"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "lhz_in01 130/232"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-menina-das-flores",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-brilho-fatal",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-100-rei-do-novo-mundo",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-menina-veneno",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-marcador-de-paginas",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-belos-musculos",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-conto-de-fadas",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-espinhos-perigosos",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "100–110",
+              "quest": "100-110-110-poder-do-chifre",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-120-alerta-venenoso",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-120-animal-pateta",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-parece-uma-joia",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-um-unico-chifre",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-sao-dois-chifres",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-chifres-de-galho",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-chifres-de-pinca",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-140-animais-de-fogo",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-140-criaturas-de-fogo",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-carinha-felpudo",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "120–140",
+              "quest": "120-140-130-fada-travessa",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-sauna-meditatio",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-corredor-das-memorias",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-estacao-de-esgoto",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-usina-magica-i",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prontera-destruida",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-150-estufa-de-pitayas",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-160-deposito-rudus-i",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-armazem-tartaro-i",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-labirinto-de-oz",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-deposito-rudus-ii",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-armazem-tartaro-ii",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-i",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-ii",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-190-usina-magica-ii",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-vespa-vagalume-fugaz",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-pinguicula-brutal",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-centopeia-agil",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-dolomedes-alfa",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-scaraba-galhado-fugaz",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-plagiador-alfa",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "eden-access",
+              "board": "Especiais",
+              "quest": "especial-pequeno-fatum-feroz",
+              "route": "outra-dimensao",
+              "step": "portao"
+            },
+            {
+              "type": "episode",
+              "episode": "outra-dimensao",
+              "episodeTitle": "Outra Dimensão · acesso clássico",
+              "section": "main",
+              "path": "main.2.steps.0",
+              "card": "portao",
+              "title": "Entrar na Ruptura"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-acessos-1.27.35.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 909,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6515,
+          "name": "Prisioneiro 243DV17",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6515/prisioneiro-243dv17"
+          ],
+          "contexts": [
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "16-1-prisao",
+              "step": "cd"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "side",
+              "path": "side.6.steps.2",
+              "card": "cd",
+              "title": "Setores C e D"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 963,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 5230,
+          "name": "Senhor Estranho",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/5230/senhor-estranho"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "mosk_fild01 86/104"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 965,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 5242,
+          "name": "Czar Alexei III",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/5242/czar-alexei-iii"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "mosk_in 131/92"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 993,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6100,
+          "name": "Po Richard",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6100/po-richard"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_cas_q 93/74"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10046,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7212,
+          "name": "Armário Suspeito",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7212"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "slabw01 235/137"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 7214,
+          "name": "Armário Suspeito",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7214"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "slabw01 254/131"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 7216,
+          "name": "Vão Suspeito",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7216"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "slabw01 247/111"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 7218,
+          "name": "Vão Suspeito",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7218"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "slabw01 255/63"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 7220,
+          "name": "Mesa Suspeita",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7220"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "slabw01 179/58"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 7222,
+          "name": "Experimento Suspeito",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7222"
+          ],
+          "contexts": [
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 7224,
+          "name": "Estante Suspeita",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7224"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "slabw01 247/34"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        },
+        {
+          "id": 7226,
+          "name": "Lixeira Suspeita",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7226"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "slabw01 231/125"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10120,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6108,
+          "name": "Friedrich S. Heine",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6108/friedrich-s-heine"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_cas_q 21/83"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10125,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6126,
+          "name": "Katrin Wigner",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6126/katrin-wigner"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_cas_q 96/7"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10134,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6521,
+          "name": "Guarda",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6521/guarda"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_q 156/324"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "daily",
+              "path": "daily.14",
+              "card": "vidas",
+              "title": "Salvando Vidas — invasão de Prontera"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10135,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6484,
+          "name": "Prisioneiro 265CM154",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6484/prisioneiro-265cm154"
+          ],
+          "contexts": [
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "16-1-prisao",
+              "step": "cd"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "side",
+              "path": "side.6.steps.2",
+              "card": "cd",
+              "title": "Setores C e D"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "daily",
+              "path": "daily.9",
+              "card": "prisao-c",
+              "title": "Prisão C — lixo"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10137,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6483,
+          "name": "Prisioneiro 267BD184",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6483/prisioneiro-267bd184"
+          ],
+          "contexts": [
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "16-1-prisao",
+              "step": "ab"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "side",
+              "path": "side.6.steps.1",
+              "card": "ab",
+              "title": "Setores A e B"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "daily",
+              "path": "daily.8",
+              "card": "prisao-b",
+              "title": "Prisão B — olhos"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10138,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6519,
+          "name": "Prisioneiro 55HK115",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6519/prisioneiro-55hk115"
+          ],
+          "contexts": [
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "16-1-prisao",
+              "step": "gh"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "side",
+              "path": "side.6.steps.4",
+              "card": "gh",
+              "title": "Setores G e H"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "daily",
+              "path": "daily.13",
+              "card": "prisao-h",
+              "title": "Prisão H — lixas"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10184,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7029,
+          "name": "Ridsh",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7029"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "rebel_in 166/86"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.11",
+              "card": "carta-ridsh",
+              "title": "Festa: Carta de Ridsh"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10186,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7030,
+          "name": "Cotnes",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7030"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "rebel_in 166/88"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.12",
+              "card": "aneis-cotnes",
+              "title": "Festa: Anéis de Cotnes"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10188,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 1669,
+          "name": "Pessoa Desmaiada",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/1669"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "einbech 74/130"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-sauna-meditatio",
+              "route": "16-2",
+              "step": "einbech"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-corredor-das-memorias",
+              "route": "16-2",
+              "step": "einbech"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-estacao-de-esgoto",
+              "route": "16-2",
+              "step": "einbech"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-130-usina-magica-i",
+              "route": "16-2",
+              "step": "einbech"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-150-estufa-de-pitayas",
+              "route": "16-2",
+              "step": "einbech"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-160-deposito-rudus-i",
+              "route": "16-2",
+              "step": "einbech"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-armazem-tartaro-i",
+              "route": "16-2",
+              "step": "einbech"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-labirinto-de-oz",
+              "route": "16-2",
+              "step": "einbech"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-170-deposito-rudus-ii",
+              "route": "16-2",
+              "step": "einbech"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-armazem-tartaro-ii",
+              "route": "16-2",
+              "step": "einbech"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-i",
+              "route": "16-2",
+              "step": "einbech"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-180-lobo-cinzento-ii",
+              "route": "16-2",
+              "step": "einbech"
+            },
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-190-usina-magica-ii",
+              "route": "16-2",
+              "step": "einbech"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "main",
+              "path": "main.1.steps.2",
+              "card": "einbech",
+              "title": "Acompanhar Nalandro"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-clana-1.27.37.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10203,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7264,
+          "name": "Oficial de Operações",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7264"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "sp_cor 160/55"
+            },
+            {
+              "type": "episode",
+              "episode": "17-1",
+              "episodeTitle": "17.1 · Ilusión",
+              "section": "daily",
+              "path": "daily.5",
+              "card": "missao-os",
+              "title": "Missão OS (repetível)"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10294,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 1506,
+          "name": "Ursinho Triste",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/1506"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ein_d02_i 168/206"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-sjm-diarias-1.27.42.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10391,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 85,
+          "name": "Diário de Bordo",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/85/diario-de-bordo"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "alberta 245/117"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/fila-npc-por-classe-1.27.34.json"
+          ]
+        }
+      ]
+    }
+  ],
+  "unknownClasses": [],
+  "conflicts": []
+}

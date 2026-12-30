@@ -204,7 +204,9 @@ setImmediate(()=>{
   const albertaHtml=run("card(db.quests.find(q=>q.id==='40-69-40-tesouro-do-mar'),true)");
   for(const name of ['Timothy','Kayle','Auxiliar da Zonda','Pesquisador de Naufrágios','Fantasma do Drake','Caixas Antigas','Objeto Suspeito'])assert.ok(albertaHtml.includes(name),name);
   assert.match(albertaHtml,/\/navi treasure01 60\/156/);
-  assert.match(albertaHtml,/ID ainda não confirmado.*Imagem pendente/);
+  assert.match(albertaHtml,/Foto do objeto pendente/);
+  assert.match(albertaHtml,/Mapa de localização/);
+  assert.match(albertaHtml,/Espada do Almirante/);
   const hugelHtml=run("card(db.quests.find(q=>q.id==='40-69-40-catador-de-ostras'),true)");
   assert.match(hugelHtml,/Pescador Raimundo/);
   assert.match(hugelHtml,/\/navi hugel 100\/149/);
@@ -224,10 +226,12 @@ setImmediate(()=>{
   for(const q of lakeQuests){assert.equal(q.npc,'Nahadan');assert.equal(q.npcCoord,'hugel 69 121');}
   const objectTest=run("db.quests.find(q=>q.id==='40-69-50-ritual-de-exorcismo').regionalObjects[0]");
   context.objectTest=objectTest;
-  assert.match(run('regionalObjectVisual(objectTest)'),/Imagem pendente/);
+  assert.match(run('regionalObjectVisual(objectTest)'),/Foto do objeto pendente/);
+  assert.match(run('regionalObjectVisual(objectTest)'),/assets\/maps\/payon\.webp/);
+  assert.match(run('regionalObjectVisual(objectTest)'),/\/navi payon\x22/);
   run("var previousVisuals=window.EdenVisuals;window.EdenVisuals={sourceMatches:(key,src)=>key==='object:payon-poco'&&src===db.regionalObjectReferences['payon-poco'].source,get:(kind,id)=>kind==='object'&&id==='payon-poco'?'data:image/png;base64,AAAA':''}");
   assert.match(run('regionalObjectVisual(objectTest)'),/<img[^>]+alt="Poço"/);
-  assert.doesNotMatch(run('regionalObjectVisual(objectTest)'),/Imagem pendente/);
+  assert.doesNotMatch(run('regionalObjectVisual(objectTest)'),/Foto do objeto pendente/);
   assert.doesNotMatch(run("regionalObjectVisual({...objectTest,objectKey:'inventado'})"),/<img/);
   run('window.EdenVisuals=previousVisuals');
   // Each verified alias must render an existing packed PNG, not an external link.
