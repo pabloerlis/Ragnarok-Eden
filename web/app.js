@@ -174,13 +174,29 @@ function trimOpen(set,limit){while(limit>0&&set.size>limit)set.delete(set.values
 function expandItem(set,key,limit){if(!set.has(key)){set.add(key);trimOpen(set,limit);}}
 function toggleItem(set,key,limit){if(set.has(key))set.delete(key);else expandItem(set,key,limit);}
 function keepHeaderInView(id){const el=$('#'+id),r=el?.getBoundingClientRect?.();if(r&&(r.top<72||r.bottom>window.innerHeight-70))el.scrollIntoView?.({block:'start'});}
+// The fixed search dock and the selection bar must stack below the sticky
+// topbar, whose height changes with the sync progress section. Measure it
+// instead of hard-coding pixels; the unit-test sandbox has no layout engine,
+// so every read is optional-chained and the whole routine is a safe no-op there.
+function updateStickyMetrics(){
+  const barBox=$('.topbar')?.getBoundingClientRect?.(),dockBox=$('.search-dock')?.getBoundingClientRect?.();
+  const style=document.documentElement?.style;
+  if(!style?.setProperty)return;
+  if(barBox&&barBox.height>0)style.setProperty('--top-offset',barBox.height+'px');
+  style.setProperty('--dock-h',dockBox&&dockBox.height>0?dockBox.height+'px':'0px');
+}
+const scheduleStickyMetrics=()=>{(window.requestAnimationFrame||(f=>f()))(updateStickyMetrics)};
+window.addEventListener?.('resize',()=>scheduleStickyMetrics());
 function revealBoardContents(id){
   const header=$('#'+id);
   if(!header||header.getAttribute('aria-expanded')!=='true'){keepHeaderInView(id);return;}
   // Opening a long board must expose the mission names, not just its bulk button.
   // Use window scroll explicitly rather than WebView-dependent scrollIntoView alignment.
   const r=header.getBoundingClientRect(), bar=$('.topbar')?.getBoundingClientRect();
-  const inset=Math.max(8,(bar?.bottom??64)+8);
+  // Boards open below the fixed search dock as well, not just the topbar.
+  const dockBottom=$('.search-dock')?.getBoundingClientRect?.()?.bottom;
+  const dockInset=dockBottom&&dockBottom>(bar?.bottom??64)&&dockBottom<window.innerHeight?dockBottom-(bar?.bottom??64):0;
+  const inset=Math.max(8,(bar?.bottom??64)+8+dockInset);
   const top=Math.max(0,window.scrollY+r.top-inset);
   // A board portrait and its navigation row can make the expanded header
   // taller on short screens. Reveal at least the whole first mission when
@@ -635,7 +651,7 @@ function relatedHuntPanel(q,relations,maps,defaultMap){
     const move=g.map===origin?'Neste mapa':!live.length?'Só para consulta':(g.hops===1?'1 conexão':g.hops+' conexões')+' desde '+(db.mapLabels?.[g.from]||g.from);
     const branch=g.map!==origin&&i>0&&g.from!==groups[i-1].map?' · ramo a partir do mapa inicial':'';
     const via=g.path.length>2?'<small class="op-via">Via '+esc(g.path.slice(1,-1).map(m=>db.mapLabels?.[m]||m).join(' → '))+'</small>':'';
-    return '<section class="opportunity-stop '+(g.map===origin?'op-current':'op-near')+'" data-opportunity-map="'+esc(g.map)+'"><header class="op-stop-head"><span class="op-stop-number">'+(i+1)+'</span>'+gitVisualThumbnail('map',g.map,mapName(g.map))+'<div><strong>'+esc(move+branch)+'</strong><small>'+esc(mapName(g.map))+'</small>'+via+'</div>'+(getPrefs().missionPresentation==='sheets'?'<button class="op-copy sheet-map-link" data-action="sheet-map" data-id="'+esc(q.id)+'" data-map="'+esc(g.map)+'" aria-label="'+esc('Abrir mapa '+mapName(g.map))+'" title="Abrir mapa">›</button>':'')+'<button class="op-copy" data-action="copy" data-value="/navi '+esc(g.map)+'" aria-label="'+esc('Copiar /navi '+g.map)+'" title="Copiar comando de mapa">⧉</button></header><div class="op-stop-body">'+(g.map===origin?'<small class="op-stop-caption">Inclui a missão aberta; '+g.rows.length+' outra(s) neste mapa.</small>':'')+(live.length?'<small class="op-stop-caption">'+live.length+' missões no seu nível · '+number(xp)+' XP base adicional</small>':'')+(fresh.length?'<button class="op-bulk" data-action="opportunity-accept" data-id="'+esc(q.id)+'" data-origin="'+esc(origin)+'" data-map="'+esc(g.map)+'">Adicionar '+fresh.length+' à rota deste mapa</button>':'')+live.map(r=>row(r,g.map)).join('')+(later.length?'<details class="op-later"><summary>'+later.length+' acima do nível ou entregues</summary>'+later.map(r=>row(r,g.map)).join('')+'</details>':'')+'</div></section>';
+    return '<section class="opportunity-stop '+(g.map===origin?'op-current':'op-near')+'" data-opportunity-map="'+esc(g.map)+'"><header class="op-stop-head"><span class="op-stop-number">'+(i+1)+'</span>'+gitVisualThumbnail('map',g.map,mapName(g.map))+'<div><strong>'+esc(move+branch)+'</strong><small>'+esc(mapName(g.map))+'</small>'+via+'</div>'+(getPrefs().missionPresentation==='sheets'?'<button class="op-copy sheet-map-link" data-action="sheet-map" data-id="'+esc(q.id)+'" data-map="'+esc(g.map)+'" aria-label="'+esc('Abrir mapa '+mapName(g.map))+'" title="Abrir mapa">›</button>':'')+(g.map===origin?'':'<button class="op-copy" data-action="copy" data-value="/navi '+esc(g.map)+'" aria-label="'+esc('Copiar /navi '+g.map)+'" title="Copiar comando de mapa">⧉</button>')+'</header><div class="op-stop-body">'+(g.map===origin?'<small class="op-stop-caption">Inclui a missão aberta; '+g.rows.length+' outra(s) neste mapa.</small>':'')+(live.length?'<small class="op-stop-caption">'+live.length+' missões no seu nível · '+number(xp)+' XP base adicional</small>':'')+(fresh.length?'<button class="op-bulk" data-action="opportunity-accept" data-id="'+esc(q.id)+'" data-origin="'+esc(origin)+'" data-map="'+esc(g.map)+'">Adicionar '+fresh.length+' à rota deste mapa</button>':'')+live.map(r=>row(r,g.map)).join('')+(later.length?'<details class="op-later"><summary>'+later.length+' acima do nível ou entregues</summary>'+later.map(r=>row(r,g.map)).join('')+'</details>':'')+'</div></section>';
   }).join('');
   return '<section class="related-hunts opportunity-panel" data-hunt-panel="'+esc(q.id)+'" aria-label="Aproveitamento do mapa"><header class="op-panel-head"><div><h3>Aproveitamento do mapa</h3><small>Mesmo mapa primeiro · vizinhos até 2 conexões do inicial.</small></div></header>'+(maps.length>1&&q.kind!=='delivery'&&q.mapEvidence==='source'?'<label class="op-map-select">Mapa de referência<select data-action="opportunity-map" data-id="'+esc(q.id)+'">'+options(maps.map(m=>[m,mapName(m)]),origin)+'</select></label>':'')+(groups.length>1&&allFresh.length?'<button class="op-bulk op-bulk-all" data-action="opportunity-accept" data-id="'+esc(q.id)+'" data-origin="'+esc(origin)+'" data-map="all">Adicionar '+allFresh.length+' missões da sequência</button>':'')+groupHtml+(!groups.length&&origin?'<p class="muted">Nenhuma outra missão confirmada neste mapa ou nos mapas a até 2 conexões.</p>':'')+(other.length?'<section class="op-other"><h4>Outras relações · local separado</h4>'+other.map(r=>row(r)).join('')+'</section>':'')+'<p class="op-footnote">Sugestões de todo o catálogo, independentemente dos filtros. Conexões conhecidas por código de mapa; confirme acessos e contadores no jogo. Itens de entrega têm quantidades próprias.</p></section>';
 }
@@ -989,7 +1005,8 @@ function catalogTools(){
 function catalog() {
   const p=getPrefs(), qs=filtered();
   return '<div class="heading compact-heading"><div><h1>Éden e caçadas</h1>'+(selectedBoards(p).length?'<p>'+esc(selectedBoards(p).length===1?plaqueLabel(selectedBoards(p)[0]):selectedBoards(p).length+' placas selecionadas')+'</p>':'')+'</div></div>'+mobileProfile()+
-    '<section class="filters compact-filters" aria-label="Filtros de missão"><div class="field search"><label class="visually-hidden" for="search">Buscar missão, monstro ou mapa</label><input id="search" type="search" placeholder="Buscar missão, monstro ou mapa" value="'+esc(p.query)+'" autocomplete="off" maxlength="160"><button class="search-clear" data-action="clear-search" aria-label="Limpar busca" '+(!p.query?'hidden':'')+'>×</button></div><div id="search-suggestions">'+searchSuggestions(qs)+'</div>'+
+    '<div class="search-dock" role="search" aria-label="Busca fixa de missões"><div class="field search"><label class="visually-hidden" for="search">Buscar missão, monstro ou mapa</label><input id="search" type="search" placeholder="Buscar missão, monstro ou mapa" value="'+esc(p.query)+'" autocomplete="off" maxlength="160"><button class="search-clear" data-action="clear-search" aria-label="Limpar busca" '+(!p.query?'hidden':'')+'>×</button></div></div>'+
+    '<section class="filters compact-filters" aria-label="Filtros de missão"><div id="search-suggestions">'+searchSuggestions(qs)+'</div>'+
     '<div class="filter-row primary-filters"><label class="filter-label">Nível<select id="exact" aria-label="Nível da missão">'+quickLevelOptions(p)+'</select></label>'+
     '<button id="global-search" data-action="global-search" class="link-button" '+(!selectedBoards(p).length?'hidden':'')+'>Todas as placas</button></div>'+
     advancedFilters()+'<div class="board-selector">'+facetPicker('boards')+'</div><div id="active-filters">'+activeFilterChips()+'</div><div id="search-level-notice" aria-live="polite">'+searchLevelNotice(qs)+'</div>'+
@@ -1227,7 +1244,7 @@ function route() {
   const selected=selectedInRoute(),working=selected.filter(q=>status(q)==='working'),ready=selected.filter(q=>status(q)==='ready');
   return '<div class="heading"><div><h1>Minha rota</h1><p>'+missionCount(selected.length)+' · '+ready.length+' prontas</p></div></div>'+mobileProfile()+
     ((routeMode==='checklist'||!selected.length)?'<div class="route-top-actions">'+clearRouteButton()+'<button class="secondary" data-action="toggle-selection" '+(!selected.length?'disabled':'')+'>'+ (selectionMode?'Sair da seleção':'Selecionar') +'</button></div>'+undoPanel()+routeLibrary()+selectionPanel():'')+
-    (selected.length?routeSearchField(selected.length)+routeSettings(working)+'<div class="route-tabs" role="group" aria-label="Modo da rota">'+[['checklist','Checklist'],['journey','Expedição'],['guided','Guiada']].map(([key,label])=>'<button data-action="route-mode" data-key="'+key+'" aria-pressed="'+(routeMode===key)+'">'+label+'</button>').join('')+'</div><div id="route-results">'+routeResults()+'</div>'
+    (selected.length?'<div class="search-dock" role="search" aria-label="Busca fixa da rota">'+routeSearchField(selected.length)+'</div>'+routeSettings(working)+'<div class="route-tabs" role="group" aria-label="Modo da rota">'+[['checklist','Checklist'],['journey','Expedição'],['guided','Guiada']].map(([key,label])=>'<button data-action="route-mode" data-key="'+key+'" aria-pressed="'+(routeMode===key)+'">'+label+'</button>').join('')+'</div><div id="route-results">'+routeResults()+'</div>'
     :'<div class="empty"><h2>Monte sua rota</h2><p>Adicione uma missão no catálogo ou marque um objetivo para começar.</p><button class="primary" data-view="catalog">Explorar missões</button></div>');
 }
 let accessQuery='',accessOpen='';
@@ -1288,8 +1305,8 @@ function toggleAccessPart(target){
 }
 function accessPage(){
   const unknown=db.quests.filter(q=>q.access.type==='unknown'||q.access.type==='normal').length;
-  return '<div class="heading"><div><h1 class="access-title">Acessos</h1></div></div>'+mapManager()+
-    '<div class="field search access-search"><label class="visually-hidden" for="access-search">Buscar mapa, missão ou monstro</label><input type="search" id="access-search" placeholder="Buscar mapa, missão ou monstro" autocomplete="off" value="'+esc(accessQuery)+'"><button class="search-clear" data-action="clear-access-search" aria-label="Limpar busca de acessos" '+(!accessQuery?'hidden':'')+'>×</button></div>'+
+  return '<div class="heading"><div><h1 class="access-title">Acessos</h1></div></div>'+
+    '<div class="search-dock" role="search" aria-label="Busca fixa de acessos"><div class="field search access-search"><label class="visually-hidden" for="access-search">Buscar mapa, missão ou monstro</label><input type="search" id="access-search" placeholder="Buscar mapa, missão ou monstro" autocomplete="off" value="'+esc(accessQuery)+'"><button class="search-clear" data-action="clear-access-search" aria-label="Limpar busca de acessos" '+(!accessQuery?'hidden':'')+'>×</button></div></div>'+mapManager()+
     '<details class="disclosure-section access-notice"><summary>Acessos a confirmar <small>'+unknown+' fichas</small></summary><div class="access-content"><p>A ausência de requisito na fonte não significa entrada livre. Verifique a ficha da missão e confirme no servidor.</p><button class="secondary" data-action="access-unknown">Ver fichas a confirmar</button></div></details>'+
     '<div id="access-results">'+accessResults()+'</div>'+
     '<details class="disclosure-section access-notice"><summary>Referência oficial</summary><div class="access-content"><p>A atualização oficial de fevereiro de 2026 documenta entradas facilitadas em cinco áreas: '+externalLink(db.sources.official,'ler patch oficial')+'.</p></div></details>';
@@ -1614,6 +1631,7 @@ function render() {
   syncingUI();
   if(sheetStack.length)renderSheet('refresh',focus);else if(focus) $(focus)?.focus?.({preventScroll:true});
   if(view==='catalog'){const chip=$('.filters .chip.active'),parent=chip?.parentElement;if(parent&&parent.scrollWidth>parent.clientWidth)parent.scrollLeft=Math.max(0,chip.offsetLeft-parent.offsetLeft-(parent.clientWidth-chip.offsetWidth)/2);}
+  scheduleStickyMetrics();
 }
 function renderResults(resetLimit=true) {
   if(view!=='catalog')return;
@@ -1673,7 +1691,7 @@ function syncingUI() {
   $$('[data-action="sync"]').forEach(b=>{b.disabled=syncing||window.EdenPersonalOffline===true;if(view==='settings')b.textContent=syncing?'Atualizando…':'Verificar atualização';});
   const panel=$('#sync-progress');
   panel.hidden=!syncSnapshot;
-  if(!syncSnapshot){const status=$('#sync-status');if(status)status.textContent='';return;}
+  if(!syncSnapshot){const status=$('#sync-status');if(status)status.textContent='';scheduleStickyMetrics();return;}
   const display=syncView(syncSnapshot),bar=$('#sync-progress-bar');
   if($('#sync-stage').textContent!==display.label)$('#sync-stage').textContent=display.label;
   $('#sync-percent').textContent=display.percent===null?'':display.percent+'% dos dados';
@@ -1682,6 +1700,7 @@ function syncingUI() {
   bar.hidden=display.terminal&&display.phase!=='installed';
   if(display.percent===null)bar.removeAttribute?.('value');else bar.value=display.percent;
   const status=$('#sync-status');if(status)status.textContent=display.label+(display.detail?' — '+display.detail:'');
+  scheduleStickyMetrics();
 }
 function receiveSyncProgress(snapshot){
   if(!snapshot||typeof snapshot.phase!=='string'||!Object.prototype.hasOwnProperty.call(syncLabels,snapshot.phase))return;

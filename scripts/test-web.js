@@ -283,6 +283,21 @@ setImmediate(()=>{
   run("accessOpen=''");
   assert.doesNotMatch(run("accessResults()"),/<img\b/);
   console.log('Access initial HTML:',Buffer.byteLength(initialAccess),'bytes; inline images:',(initialAccess.match(/<img\b/g)||[]).length);
+  // Fixed search header: each main view keeps its search in the sticky dock,
+  // above the filters panel, the route tabs and the map manager respectively.
+  const dockCatalog=run("catalog()");
+  assert.ok(dockCatalog.indexOf('class="search-dock"')>=0&&dockCatalog.indexOf('id="search"')>dockCatalog.indexOf('search-dock'),'dock da placa envolve o campo de busca');
+  assert.ok(dockCatalog.indexOf('search-dock')<dockCatalog.indexOf('class="filters compact-filters"'),'dock fica acima do painel de filtros');
+  assert.ok(dockCatalog.indexOf('id="search"')<dockCatalog.indexOf('id="search-suggestions"'),'sugestões seguem o campo');
+  run("profile().progress['"+qid+"']={selected:true,checks:[],delivered:false,objectiveKeys:objectiveKeys(db.quests.find(q=>q.id==='"+qid+"'))}");
+  const dockRoute=run("route()");
+  assert.ok(dockRoute.indexOf('class="search-dock"')>=0&&dockRoute.indexOf('id="route-search"')>dockRoute.indexOf('search-dock'),'dock da rota envolve o campo de busca');
+  assert.ok(dockRoute.indexOf('search-dock')<dockRoute.indexOf('class="route-tabs"'),'dock fica acima das abas da rota');
+  assert.ok(dockRoute.indexOf('id="search"')<0,'busca da placa não vaza para a rota');
+  const dockAccess=run("accessPage()");
+  assert.ok(dockAccess.indexOf('class="search-dock"')>=0&&dockAccess.indexOf('id="access-search"')>dockAccess.indexOf('search-dock'),'dock de acessos envolve o campo de busca');
+  assert.ok(dockAccess.indexOf('search-dock')<dockAccess.indexOf('map-manager'),'dock fica acima do gerenciador de mapas');
+  run("delete profile().progress['"+qid+"'];persist()");
   const libraryAccess=run("card(db.quests.find(q=>q.name==='Corredor das Memórias'),true)");
   assert.match(libraryAccess,/Etapas de acesso/);
   for(const name of ['Tamarin','Bibliotecária Beta','Fonte'])assert.ok(libraryAccess.includes('alt="'+name+'"'),name);

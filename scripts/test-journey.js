@@ -286,7 +286,52 @@ async function facets(browser){
   console.log('OK: 360px combined filters, search within dropdowns, multi-level, proximity, chips, persistence and filtered batch.');
  }finally{await ctx.close();}
 }
+async function stickySearch(browser){
+ const {ctx,page,badRequests,errors}=await launchPage(browser,true);
+ try{
+  const viewport=page.viewportSize();
+  const fixedInView=async selector=>{
+    const box=await page.locator(selector).boundingBox();
+    assert.ok(box,selector+' existe');
+    assert.ok(box.y>=0,selector+' não pode sair por cima');
+    assert.ok(box.y+box.height<=viewport.height+1,selector+' deve permanecer visível');
+    return box;
+  };
+  // Placas: the main search stays pinned below the topbar while the list scrolls.
+  const topbar=await page.locator('.topbar').boundingBox();
+  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+  const search=await fixedInView('#search');
+  assert.ok(search.y>=topbar.y+topbar.height-2,'a busca fixa fica abaixo do cabeçalho');
+  await page.evaluate(()=>window.scrollTo(0,0));
+  // Minha rota: after adding a mission, its search is fixed and still filters live.
+  await page.evaluate(()=>{
+    const quest=db.quests.find(q=>q.id==='100-110-100-dragoes-de-fogo');
+    profile().progress[quest.id]={selected:true,checks:[],delivered:false,objectiveKeys:objectiveKeys(quest)};
+    persist();switchView('plan');
+  });
+  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+  await fixedInView('#route-search');
+  await page.locator('#route-search').fill('dragões');
+  assert.equal(await page.locator('#route-results [data-quest]').count(),1,'busca fixa da rota filtra ao digitar');
+  await page.locator('#route-search').fill('qaqaqa_nonexistent');
+  assert.equal(await page.locator('#route-results [data-quest]').count(),0);
+  // Acessos: the fixed search stays visible and the internal map search keeps
+  // its own scrollable list below it.
+  await navigation(page,'access').tap();
+  await page.evaluate(()=>window.scrollTo(0,document.body.scrollHeight));
+  await fixedInView('#access-search');
+  await page.locator('.map-manager > summary').tap();
+  await page.locator('#access-map-query').fill('pron');
+  assert.ok(await page.locator('#access-map-results .map-manager-row').count()>=1,'busca interna de mapas filtra a própria lista');
+  const list=await page.locator('#access-map-results').evaluate(node=>getComputedStyle(node).maxHeight);
+  assert.notEqual(list,'none','lista de mapas rola sob o próprio campo de busca');
+  await noOverflow(page,'360px fixed search docks');
+  assert.deepEqual(errors,[],'Sticky search JS/CSP errors');
+  assert.deepEqual(badRequests,[],'Sticky search external requests');
+  console.log('OK: busca fixa no topo em Placas, Minha rota e Acessos; busca interna acima da própria lista.');
+ }finally{await ctx.close();}
+}
 (async()=>{
  const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader']});
- try{await desktop(browser);await mobile(browser);await facets(browser);}finally{await browser.close();}
+ try{await desktop(browser);await mobile(browser);await facets(browser);await stickySearch(browser);}finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

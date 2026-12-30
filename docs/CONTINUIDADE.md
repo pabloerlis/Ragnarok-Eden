@@ -2,6 +2,17 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.0 — 31/12/2026
+
+- **Busca fixa no topo, como pedido pelo proprietário:** as buscas principais de **Placas do Éden**, **Minha rota** e **Acessos** ficam agora num cabeçalho fixo (`.search-dock`, `position:sticky` imediatamente abaixo do topbar), sempre visíveis enquanto a lista rola. IDs, handlers, botões de limpar e foco preservados (`#search`, `#route-search`, `#access-search`): sugestões, filtros salvos e teclado continuam idênticos.
+- Buscas internas seguem **acima de suas próprias listas roláveis**, sem empilhar vários campos no topo: busca de facetas acima da lista rolável de escolhas (já existente) e a busca de "Meus mapas liberados" com lista própria rolável (`#access-map-results`, máximo 300 px).
+- Geometria medida em vez de pixel fixo: `updateStickyMetrics()` grava `--top-offset` (altura real do topbar, que cresce com o progresso de atualização) e `--dock-h`; a barra de seleção empilha abaixo do dock (`top:calc(var(--top-offset) + var(--dock-h) + 10px)`); `scroll-padding-top` via `:has(.search-dock)` faz âncoras pararem sob o dock; `revealBoardContents` desconta o dock ao abrir placas. Tema claro ganhou fundo claro no topbar+dock. Rotina é no-op seguro no sandbox dos testes unitários (sem motor de layout).
+- **Retomada do trabalho interrompido de outro modelo:** a barra de busca fixa não estava commitada (a main seguia em 1.29.2); foi implementada aqui do zero seguindo o plano descrito pelo proprietário, incluindo os testes de rota que faltavam.
+- **Regressão de 1.28.0 consertada (CI vermelho desde dc120fa):** o cartão de missão exibia dois comandos de cópia idênticos `/navi` do próprio mapa (o `map-code` da seção de mapa e o `op-copy` da parada "atual" do painel de oportunidades). A parada atual deixa de repetir o comando — as outras paradas (próximos mapas) mantêm o seu. `test-quality.js` completo (sem `QUALITY_RELATED_ONLY`) voltou a passar; a falha era invisível ao outro modelo porque o Chromium não estava disponível no ambiente dele.
+- Testes: nova suíte `stickySearch` em `test-journey.js` (busca fixa visível ao rolar nas três abas em 360px; busca da rota filtra ao digitar; lista interna de mapas rolável) e asserções de dock em `test-web.js` (dock envolve a busca e precede filtros/abas/gerenciador em cada aba). Validador, 6 suítes Python e as 16 suítes JS aprovadas — com as cinco suítes de navegador rodando localmente (Chromium disponível), ao contrário dos lotes 1.29.x. Capturas verificadas: mobile/desktop, rolado, rota, acessos, tema claro e modo seleção (empilhamento topbar → dock → seleção).
+- Versão 1.30.0; manifesto 256/300 · 9.853.153 bytes. Cobertura visual inalterada (324/388 pontos NPC/objeto; 83 IDs sem raster); nenhuma imagem alterada. APK inalterado.
+- Próximo passo: conferir no Android físico a fixação ao rolar e o teclado sobre o campo fixo; depois retomar as pendências visuais (3 capturas regionais, 55 classes sem raster e demais IDs).
+
 ## Lote 1.29.2 — 30/12/2026
 
 - Três objetos regionais das placas 40–69 recebem minimapa local rotulado como localização (não retrato), comandos e instruções específicas: Caixas Antigas e Objeto Suspeito no Navio Fantasma; Poço na história inicial de Payon. Duas capturas exatas localizadas e registradas; captura do Poço não confirmada. Nenhum raster novo; as três fotos continuam pendentes.

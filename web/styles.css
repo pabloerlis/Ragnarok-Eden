@@ -14,6 +14,8 @@
   --danger:#ffb5b5;
   --r:14px;
   --side:248px;
+  --top-offset:64px;
+  --dock-h:0px;
   font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
   font-size:15px;
   line-height:1.45;
@@ -21,6 +23,8 @@
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-padding-top:76px;scroll-padding-bottom:86px}
+/* Anchor scrolls and scrollIntoView must also clear the fixed search dock. */
+html:has(.search-dock){scroll-padding-top:calc(var(--top-offset) + var(--dock-h) + 12px)}
 body{margin:0;background:var(--bg);color:var(--text);font-variant-numeric:tabular-nums}
 button,input,select,textarea{font:inherit;color:inherit;min-width:0}
 button{cursor:pointer}
@@ -91,6 +95,14 @@ button:hover:not(:disabled){border-color:#778477}
 .search::before{content:"⌕";font-size:25px;position:absolute;left:12px;top:6px;color:var(--muted);pointer-events:none}
 .search-clear{position:absolute;right:2px;top:2px;background:transparent;border:0;font-size:25px;width:44px;min-height:44px;padding:0;color:var(--muted)}
 .search-scope{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--muted);font-size:12px;margin-top:-8px}
+/* Fixed search header: the active view's main search stays pinned below the
+   sticky topbar, so it remains visible while the list scrolls. --top-offset
+   and --dock-h are measured by app.js (updateStickyMetrics) whenever the
+   topbar or the dock changes height. */
+.search-dock{position:sticky;top:var(--top-offset);z-index:4;display:grid;gap:8px;padding:9px 0 11px;margin:0 0 4px;background:rgba(16,22,20,.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.search-dock .route-search-panel{margin:0}
+.search-dock .route-search-panel #route-search-count{padding:0 2px}
+#access-map-results{max-height:300px;overflow:auto;overscroll-behavior:contain}
 .link-button{background:transparent;border:1px solid transparent;color:var(--gold-2);font-size:13px;min-height:34px;padding:6px 2px;text-decoration:underline;text-underline-offset:3px}
 .chips{display:flex;gap:7px;padding:1px 0 3px;flex-wrap:wrap}
 .chip{font-size:13px;border-radius:22px;min-height:40px;padding:7px 12px;background:transparent;color:var(--muted);white-space:nowrap;flex-shrink:0}
@@ -1217,6 +1229,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 [data-element=sagrado]{--element:#f8dc93}[data-element=sombrio]{--element:#c9afff}[data-element=veneno]{--element:#eda1d9}[data-element=fantasma]{--element:#acd4dc}[data-element=maldito]{--element:#e9a2b0}[data-element=neutro]{--element:var(--muted)}
 /* Light theme overrides also cover the older dark-specific component styles. */
 :root[data-theme=light]{color-scheme:light;--bg:#f2f5fa;--surface:#ffffff;--surface-raised:#e5edf5;--surface-inset:#f8faff;--line:#bbc9db;--text:#192a43;--muted:#42536a;--gold:#24684f;--gold-2:#1c654e;--green:#247452;--warning:#795019;--danger:#942f36}
+:root[data-theme=light] .topbar,:root[data-theme=light] .search-dock{background:rgba(242,245,250,.97)}
 :root[data-theme=light] :is(.brand-mark,.sidebar-nav button.active,.side-boards button.active,.bottom-nav button.active,.mini-plaque,.quest-toggle .mission-plaque,.active-filter-chip,.route-tabs button[aria-pressed=true],.journey-step-marker,.journey-marker,.obj-row.checked,.facet-choice:has(input:checked),.facet-choice:hover,.status.ready,.status.finished){background:#dbeee5;border-color:#91bba9;color:var(--gold-2)}
 :root[data-theme=light] :is(.status.working,.access-tag.quest,.access-tag.npc,.access-tag.item,.review-note,.notice,.journey-warning,.level-warning){background:#fff1df;color:#794912;border-color:#d6b68e}
 :root[data-theme=light] .level-warning,:root[data-theme=light] .search-level-notice strong{background:#fff1f0;color:var(--danger);border-color:#d8a19f}
@@ -1251,7 +1264,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 .guide-location .map-label{display:none}
 .guide-location .map-code{min-height:44px}
 
-.selection-bar{position:sticky;top:58px;z-index:5}
+.selection-bar{position:sticky;top:calc(var(--top-offset) + var(--dock-h) + 10px);z-index:4}
 
 /* Complementary hunts: compact indicator and optional expansion. */
 .hunt-indicator{display:block;color:var(--green);font-weight:600;font-size:.75rem;line-height:1.45}
