@@ -2,6 +2,12 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.3 — 30/12/2026
+
+- Acesso à Ilusão da Tartaruga adicionado independentemente das placas: nível 150, 11 etapas, NPCs, dois mapas e referências LATAM. A abertura é direta pelo Soldado Elivar em Alberta; a ilha comum permanece separada. A divergência da wiki sobre Agressor Ominoso está sinalizada. Nenhuma missão ou progresso existente alterado.
+- Arquitetura: `standaloneAccesses` no catálogo, indexada na aba Acessos e validada separadamente. Busca por título, mapa e etapas; fontes clicáveis e /navi. Imagens do novo acesso ainda pendentes (não contam na cobertura existente).
+- Manifesto 1.30.3 regenerado; atualização web sem APK novo. Retomar as pendências anteriores de placas e verificação do APK-base 6.
+
 ## Lote 1.30.2 — 31/12/2026
 
 - **Voltar do Android (pedido do proprietário):** o voltar do sistema (botão ou gesto) agora espelha o botão **Voltar** das janelas de missão, em vez de sair do aplicativo. Ordem de precedência: fecha o diálogo nativo aberto (novo personagem, backup, importar imagens, limpar rota), depois volta uma janela de missão pela navegação já existente e só sai com nada aberto.

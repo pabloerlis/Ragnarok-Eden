@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "version": "1.30.2",
+  "version": "1.30.3",
   "server": "LATAM / Nidhogg",
-  "updated": "2026-12-31",
+  "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
   "monsterReferences": {
     "Megalodon": {
@@ -1265,7 +1265,10 @@
     "regionalPayonTown": "https://ragnaplace.com/pt/ro/latam/map/payon/payon",
     "regionalPayonCave0": "https://ragnaplace.com/pt/ro/latam/map/pay_dun00",
     "regionalPayonCave2": "https://ragnaplace.com/pt/ro/latam/map/pay_dun02",
-    "regionalPayonSpirits": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3"
+    "regionalPayonSpirits": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
+    "turtleIllusionGuide": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_da_Tartaruga",
+    "turtleIllusion16101": "https://ragnaplace.com/pt/ro/latam/quest/16101/ilusao-da-tartaruga",
+    "turtleIllusion16102": "https://ragnaplace.com/pt/ro/latam/quest/16102/ilusao-da-tartaruga"
   },
   "quests": [
     {
@@ -17606,7 +17609,9 @@
     "com_d02_i": "Ilusão de Luanda",
     "prt_mz03_i": "Ilusão do Labirinto",
     "thana_step": "Escadaria de Thanatos",
-    "payon": "Payon"
+    "payon": "Payon",
+    "tur_d03_i": "Ilusão da Tartaruga (1)",
+    "tur_d04_i": "Ilusão da Tartaruga (2)"
   },
   "sourceLabels": {
     "eden": "RagnaPlace · catálogo comunitário do Éden",
@@ -18123,7 +18128,10 @@
     "regionalPayonTown": "Identidade e localização · LATAM",
     "regionalPayonCave0": "Identidade e localização · LATAM",
     "regionalPayonCave2": "Identidade e localização · LATAM",
-    "regionalPayonSpirits": "Identidade e localização · LATAM"
+    "regionalPayonSpirits": "Identidade e localização · LATAM",
+    "turtleIllusionGuide": "bROWiki LATAM · Ilusão da Tartaruga",
+    "turtleIllusion16101": "RagnaPlace LATAM · Quest 16101",
+    "turtleIllusion16102": "RagnaPlace LATAM · Quest 16102"
   },
   "mapMonsters": {
     "ecl_fild01": [
@@ -18503,7 +18511,9 @@
     "ayo_fild01": "https://latamro.com/mapa/ayo_fild01/",
     "gon_fild01": "https://latamro.com/mapa/gon_fild01/",
     "mosk_fild02": "https://latamro.com/mapa/mosk_fild02/",
-    "ama_fild01": "https://latamro.com/mapa/ama_fild01/"
+    "ama_fild01": "https://latamro.com/mapa/ama_fild01/",
+    "tur_d03_i": "https://ragnaplace.com/pt/ro/latam/map/tur_d03_i",
+    "tur_d04_i": "https://ragnaplace.com/pt/ro/latam/map/tur_d04_i"
   },
   "audit": {
     "date": "2026-12-20",
@@ -27883,5 +27893,142 @@
       "source": "https://ragnaplace.com/en/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Payon",
       "map": "payon"
     }
-  }
+  },
+  "standaloneAccesses": [
+    {
+      "id": "ilusao-tartaruga",
+      "type": "quest",
+      "title": "Ilusão da Tartaruga",
+      "level": 150,
+      "navi": "alberta 211/28",
+      "note": "Nível base 150. Comece com o Soldado Elivar (Eilvar no diário de quests), em Alberta. Ele transporta diretamente para a Vila das Boas Tartarugas; não confunda com o acesso à ilha comum. Recompensa documentada: 3.600.000 XP base, 2.400.000 XP classe e 5 Pedras Ilusionais.",
+      "maps": [
+        "tur_d03_i",
+        "tur_d04_i"
+      ],
+      "steps": [
+        {
+          "label": "1. Em Alberta, fale com Elivar e aceite examinar o fragmento para ser transportado.",
+          "navi": [
+            "alberta 211/28"
+          ]
+        },
+        {
+          "label": "2. Converse com a Garota e aceite investigar os moradores.",
+          "navi": [
+            "tur_d03_i 139/186"
+          ]
+        },
+        {
+          "label": "3. Fale com o Homem impaciente.",
+          "navi": [
+            "tur_d03_i 80/180"
+          ]
+        },
+        {
+          "label": "4. Fale com o Soldado bravo.",
+          "navi": [
+            "tur_d03_i 234/187"
+          ]
+        },
+        {
+          "label": "5. No segundo andar, procure a Moça debilitada.",
+          "navi": [
+            "tur_d04_i 96/111"
+          ]
+        },
+        {
+          "label": "6. Procure o Arqueólogo Leiphen para iniciar a caçada.",
+          "navi": [
+            "tur_d04_i 26/167"
+          ]
+        },
+        {
+          "label": "7. Derrote 10 Batedores Ominosos e 10 Solidificadores Ominosos; entregue 10 Carnes Estragadas a Leiphen.",
+          "navi": [
+            "tur_d04_i 26/167"
+          ]
+        },
+        {
+          "label": "8. Derrote 10 Aquecedores Ominosos e 10 Congeladores Ominosos; volte a Leiphen. A wiki também menciona Agressor Ominoso, mas os registros LATAM 16101/16102 não o incluem: confira o contador no jogo.",
+          "navi": [
+            "tur_d04_i 26/167"
+          ]
+        },
+        {
+          "label": "9. Volte à Moça debilitada.",
+          "navi": [
+            "tur_d04_i 96/111"
+          ]
+        },
+        {
+          "label": "10. Volte à Garota e converse até descobrir seu nome e receber a recompensa.",
+          "navi": [
+            "tur_d03_i 139/186"
+          ]
+        },
+        {
+          "label": "11. Saia pela Luz Oscilante e volte a Elivar para encerrar o acesso.",
+          "navi": [
+            "alberta 211/28"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "mob",
+          "id": 3800,
+          "name": "Batedor Ominoso",
+          "role": "Caçada",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/3800"
+        },
+        {
+          "kind": "mob",
+          "id": 3802,
+          "name": "Solidificador Ominoso",
+          "role": "Caçada",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/3802"
+        },
+        {
+          "kind": "mob",
+          "id": 3803,
+          "name": "Aquecedor Ominoso",
+          "role": "Caçada",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/3803"
+        },
+        {
+          "kind": "mob",
+          "id": 3801,
+          "name": "Congelador Ominoso",
+          "role": "Caçada",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/3801"
+        },
+        {
+          "kind": "item",
+          "id": 7564,
+          "name": "Carne Estragada",
+          "role": "Entrega",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/item/7564"
+        },
+        {
+          "kind": "item",
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "role": "Recompensa",
+          "count": 5,
+          "url": "https://ragnaplace.com/pt/ro/latam/item/25271"
+        }
+      ],
+      "sources": [
+        "turtleIllusionGuide",
+        "turtleIllusion16101",
+        "turtleIllusion16102"
+      ]
+    }
+  ]
 }

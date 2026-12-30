@@ -57,6 +57,18 @@ for key, label in data.get("sourceLabels",{}).items():
     require(key in sources and nonempty(label), f"Rótulo de fonte inválido: {key}")
 access_routes=runpy.run_path(str(root.parent/"scripts/access-routes.py"))["routes"](read_json(root/"episodes.json"))
 require(data.get("accessRoutes")==access_routes, "Roteiros de acesso desatualizados")
+standalone_accesses = data.get("standaloneAccesses", [])
+require(isinstance(standalone_accesses, list), "Acessos independentes inválidos")
+standalone_ids = set()
+for a in standalone_accesses:
+    aid = a.get("id")
+    require(nonempty(aid) and aid not in standalone_ids and a.get("type") == "quest" and nonempty(a.get("title")) and nonempty(a.get("note")), f"Acesso independente inválido: {aid}")
+    standalone_ids.add(aid)
+    require(integer(a.get("level"), 1) and a["level"] <= 300 and coordinate(a.get("navi")), f"Requisito de acesso inválido: {aid}")
+    require(isinstance(a.get("maps"), list) and bool(a["maps"]) and all(map_code(m) and m in data["mapLabels"] for m in a["maps"]), f"Mapas de acesso inválidos: {aid}")
+    require(isinstance(a.get("sources"), list) and bool(a["sources"]) and all(k in sources for k in a["sources"]), f"Fontes de acesso inválidas: {aid}")
+    require(isinstance(a.get("steps"), list) and bool(a["steps"]) and all(nonempty(step.get("label")) and isinstance(step.get("navi"), list) and all(coordinate(c) for c in step["navi"]) for step in a["steps"]), f"Etapas independentes inválidas: {aid}")
+    require(all(v.get("kind") in ("mob", "item") and integer(v.get("id"), 1) and nonempty(v.get("name")) and nonempty(v.get("role")) and integer(v.get("count"), 1) and v.get("url") == f"https://ragnaplace.com/pt/ro/latam/{v['kind']}/{v['id']}" for v in a.get("visuals", [])), f"Entidades de acesso inválidas: {aid}")
 quests = data["quests"]
 access_images = set()
 require(isinstance(quests,list) and quests, "Catálogo vazio")

@@ -1259,6 +1259,10 @@ function accessEntryIndex(){
       old.qs.push(q);d.set(key,old);
     }
   }
+  for(const a of db.standaloneAccesses||[]){
+    const key=a.type+'|'+a.title,old=d.get(key);
+    d.set(key,{...old,...a,qs:old?.qs||[]});
+  }
   accessIndexDb=db;accessIndex=d;accessSearchIndex=null;
   return d;
 }
@@ -1266,13 +1270,15 @@ function accessEntries(){
   const d=accessEntryIndex(),terms=norm(accessQuery).trim().split(/\s+/).filter(Boolean);
   if(!terms.length)return [...d.entries()];
   if(!accessSearchIndex)accessSearchIndex=new Map([...d].map(([key,a])=>{
-    const hay=norm([a.title,a.type,accessLabels[a.type],a.note,a.navi,...(a.steps||[]).flatMap(s=>[s.label,...s.navi]),...(a.visuals||[]).map(v=>v.name),...accessRoutes(a).map(r=>r.title),...accessRouteSteps(a).flatMap(s=>[s.title,...s.navi,...(s.visuals||[]).map(v=>v.name)]),...a.qs.flatMap(q=>[q.name,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),...q.objectives.map(o=>o.target)])].join(' '));
+    const hay=norm([a.title,a.type,accessLabels[a.type],a.note,a.navi,a.level,...(a.maps||[]).flatMap(m=>[m,db.mapLabels?.[m]]),...(a.steps||[]).flatMap(s=>[s.label,...s.navi]),...(a.visuals||[]).map(v=>v.name),...accessRoutes(a).map(r=>r.title),...accessRouteSteps(a).flatMap(s=>[s.title,...s.navi,...(s.visuals||[]).map(v=>v.name)]),...a.qs.flatMap(q=>[q.name,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),...q.objectives.map(o=>o.target)])].join(' '));
     return [key,hay];
   }));
   return [...d].filter(([key])=>terms.every(t=>accessSearchIndex.get(key).includes(t)));
 }
 function accessCardContent(a){
-  return '<p>'+esc(a.note)+'</p>'+accessReference(a,true)+'<small>'+missionCount(a.qs.length)+' relacionadas</small><div class="map-line">'+[...new Set(a.qs.flatMap(q=>q.maps))].map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)).join('')+'</div>';
+  const maps=[...new Set([...(a.maps||[]),...a.qs.flatMap(q=>q.maps)])];
+  const refs=(a.sources||[]).map(k=>externalLink(db.sources[k],db.sourceLabels?.[k]||k)).filter(Boolean);
+  return '<p>'+esc(a.note)+'</p>'+accessReference(a,true)+(a.qs.length?'<small>'+missionCount(a.qs.length)+' relacionadas</small>':'')+'<div class="map-line">'+maps.map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)).join('')+'</div>'+(refs.length?'<div class="map-section"><small>Fontes</small>'+refs.join(' ')+'</div>':'');
 }
 function accessResults(){
   const entries=accessEntries();

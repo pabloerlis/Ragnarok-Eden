@@ -274,6 +274,16 @@ setImmediate(()=>{
     assert.equal((html.match(/data-action="copy"/g)||[]).length,1);
   }
   assert.match(run("card(db.quests.find(q=>q.name==='Sauna Meditatio'),true)"),/<div class="access-point">.*alt="Esfriga"/);
+  // Independent accesses are searchable without inserting artificial Eden quests.
+  run("accessQuery='Ilusão da Tartaruga'");
+  assert.equal(run("accessEntries().length"),1);
+  assert.equal(run("accessEntries()[0][1].qs.length"),0);
+  assert.equal(run("accessEntries()[0][1].level"),150);
+  assert.match(run("accessChainContent(accessEntries()[0][1])"),/Leiphen/);
+  assert.match(run("accessCardContent(accessEntries()[0][1])"),/tur_d04_i/);
+  run("accessQuery='tur_d03_i'");
+  assert.equal(run("accessEntries().length"),1);
+  run("accessQuery=''");
   const initialAccess=run("accessPage()");
   assert.ok(Buffer.byteLength(initialAccess)<100000,'access landing page exceeds 100 KB');
   assert.doesNotMatch(initialAccess,/<img\b|data:image\//);
