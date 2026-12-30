@@ -22,6 +22,9 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.match(run("episodeNavi(['einbech 219/80'])"),/assets\/npcs\/1534\.png.*Membro da Rebelião/);
   assert.match(run("episodeNavi(['moscovia 135/49'])"),/assets\/npcs\/4733\.png.*Sr\. Ibanoff/);
   assert.match(run("episodeNavi(['prt_cas_q 80/23'])"),/assets\/npcs\/6125\.png.*Jurgen Wigner/);
+  assert.match(run("episodeNavi(['prt_prison 243/265'])"),/assets\/npcs\/190\.png.*Prisioneiro 243AD265/);
+  assert.doesNotMatch(run("episodeNavi(['prt_prison 243/259'])"),/Prisioneiro 243AD265/);
+  assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:6477,name:'Prisioneiro 243AD265',url:'https://ragnaplace.com/pt/ro/latam/npc/6477/prisioneiro-243ad265'}]})"),/assets\/npcs\/190\.png.*Prisioneiro 243AD265/);
   assert.doesNotMatch(run("episodeNavi(['sp_rudus 130/201'])"),/Ver referência online/);
 
   assert.match(run('episodePage()'),/\/navi prt_cas_q 21\/39/);

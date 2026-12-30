@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.27.34 — 30/12/2026
+
+- Prisioneiro 243AD265 (6477) em prt_prison 243/265 ligado ao sprite #969 do Fantasma do Drake 190. Comandos de aproximação e IDs das etapas não foram modificados. Cobertura 285/323 pontos, 52 IDs ainda sem raster, 16.1 agora 99/106.
+- Pesquisa de classes dos 52 IDs restantes concluída: 35 classes distintas, nenhuma com correspondente documentado nos rasters existentes. Fila consolidada [fila-npc-por-classe-1.27.34.json](fila-npc-por-classe-1.27.34.json), fonte por ID em [pendencias-npc-lote-1.27.34.json](pendencias-npc-lote-1.27.34.json) e nos lotes anteriores. Czar e Kitsune confirmados por fichas de outros servidores com referência explícita LATAM e coordenada idêntica.
+- Validador, seis suítes Python, onze suítes JS unitárias e status visual passaram. Teste de navegador journey não iniciou (Chromium ausente); Android físico não testado.
+- Próximo passo: procurar acervo correspondente aos três objetos regionais e às 35 classes; não repetir pesquisa de classes. Em paralelo, estruturar texto livre e identificar o monstro da prova quando houver evidência.
+
 ## Lote 1.27.33 — 30/12/2026
 
 - Sr. Ibanoff 5200 (#964) e Jurgen Wigner 6124 (#989) agora exibem miniaturas locais reutilizadas; cobertura 284/322, 53 IDs estruturados pendentes. Nenhum raster novo. Recibo [visual-reuso-sprites-1.27.33.json](visual-reuso-sprites-1.27.33.json).

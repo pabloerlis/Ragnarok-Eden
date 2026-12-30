@@ -1,0 +1,1339 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.34",
+  "note": "Snapshot da fila de IDs sem imagem; evidência da classe não é arquivo de imagem. Conflitos não são resolvidos automaticamente; não deduzir identidade por aparência.",
+  "structuredPending": 52,
+  "classIdentified": 52,
+  "distinctClasses": 35,
+  "classes": [
+    {
+      "spriteId": 49,
+      "entities": [
+        {
+          "id": 7237,
+          "name": "Fazendeiro",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7237/fazendeiro"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "sp_cor 246/97"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.31.json",
+          "evidence": "https://ragnaplace.com/de/ro/latam/npc/7237/farm-worker"
+        }
+      ]
+    },
+    {
+      "spriteId": 57,
+      "entities": [
+        {
+          "id": 6099,
+          "name": "Mordomo",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6099/mordomo"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_cas_q 80/80"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.33.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6099/mordomo"
+        }
+      ]
+    },
+    {
+      "spriteId": 69,
+      "entities": [
+        {
+          "id": 6001,
+          "name": "Empregada",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6001/empregada"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_cas 322/216"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.30.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/2012/ventriloquo"
+        },
+        {
+          "id": 6128,
+          "name": "Empregada",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6128/empregada"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_cas_q 93/10"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.30.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/2012/ventriloquo"
+        }
+      ]
+    },
+    {
+      "spriteId": 100,
+      "entities": [
+        {
+          "id": 113,
+          "name": "Marinheiro",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/113"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "alberta 245/82"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.31.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/113/marinheiro"
+        }
+      ]
+    },
+    {
+      "spriteId": 120,
+      "entities": [
+        {
+          "id": 152,
+          "name": "Vovô Tartaruga",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/152"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "alberta_in 23/104"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.30.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5587/bebado"
+        }
+      ]
+    },
+    {
+      "spriteId": 121,
+      "entities": [
+        {
+          "id": 84,
+          "name": "Pesquisador",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/84/pesquisador"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "alberta 245/91"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.31.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/84/pesquisador"
+        }
+      ]
+    },
+    {
+      "spriteId": 573,
+      "entities": [
+        {
+          "id": 6591,
+          "name": "Cientista Doyeon",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6591/cientista-doyeon"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_q 249/79"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6591/cientista-doyeon"
+        }
+      ]
+    },
+    {
+      "spriteId": 575,
+      "entities": [
+        {
+          "id": 1665,
+          "name": "Idosa Sonolenta",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/1665"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "einbech 170/143"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.1",
+              "card": "panfletagem",
+              "title": "Dia de Panfletagem"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.33.json",
+          "evidence": "https://ragnaplace.com/pt/ro/br/npc/1169/idosa-sonolenta"
+        }
+      ]
+    },
+    {
+      "spriteId": 735,
+      "entities": [
+        {
+          "id": 6104,
+          "name": "Mago Nillem",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6104/mago-nillem"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_cas_q 28/28"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.31.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/4393/mago-de-rune-midgard"
+        }
+      ]
+    },
+    {
+      "spriteId": 736,
+      "entities": [
+        {
+          "id": 6516,
+          "name": "Prisioneiro 95EB72",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6516/prisioneiro-95eb72"
+          ],
+          "contexts": [
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "16-1-prisao",
+              "step": "ef"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "side",
+              "path": "side.6.steps.3",
+              "card": "ef",
+              "title": "Setores E e F"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "daily",
+              "path": "daily.10",
+              "card": "prisao-e",
+              "title": "Prisão E — chama"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6516/prisioneiro-95eb72"
+        }
+      ]
+    },
+    {
+      "spriteId": 737,
+      "entities": [
+        {
+          "id": 6518,
+          "name": "Prisioneiro 103GD214",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6518/prisioneiro-103gd214"
+          ],
+          "contexts": [
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "16-1-prisao",
+              "step": "gh"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "side",
+              "path": "side.6.steps.4",
+              "card": "gh",
+              "title": "Setores G e H"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "daily",
+              "path": "daily.12",
+              "card": "prisao-g",
+              "title": "Prisão G — flor"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6518/prisioneiro-103gd214"
+        }
+      ]
+    },
+    {
+      "spriteId": 748,
+      "entities": [
+        {
+          "id": 7223,
+          "name": "Tubo Suspeito",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7223"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "slabw01 143/100"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.31.json",
+          "evidence": "https://ragnaplace.com/pt/ro/sprite/748/jt4malchea"
+        },
+        {
+          "id": 7213,
+          "name": "Pesquisador Escondido",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7213"
+          ],
+          "contexts": [
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.31.json",
+          "evidence": "https://ragnaplace.com/pt/ro/sprite/748/jt4malchea"
+        },
+        {
+          "id": 7215,
+          "name": "Pesquisador Escondido",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7215"
+          ],
+          "contexts": [
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.31.json",
+          "evidence": "https://ragnaplace.com/pt/ro/sprite/748/jt4malchea"
+        },
+        {
+          "id": 7217,
+          "name": "Pesquisador Escondido",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7217"
+          ],
+          "contexts": [
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.31.json",
+          "evidence": "https://ragnaplace.com/pt/ro/sprite/748/jt4malchea"
+        },
+        {
+          "id": 7219,
+          "name": "Pesquisador Escondido",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7219"
+          ],
+          "contexts": [
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.31.json",
+          "evidence": "https://ragnaplace.com/pt/ro/sprite/748/jt4malchea"
+        },
+        {
+          "id": 7221,
+          "name": "Pesquisador Escondido",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7221"
+          ],
+          "contexts": [
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.31.json",
+          "evidence": "https://ragnaplace.com/pt/ro/sprite/748/jt4malchea"
+        },
+        {
+          "id": 7225,
+          "name": "Pesquisador Escondido",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7225"
+          ],
+          "contexts": [
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.31.json",
+          "evidence": "https://ragnaplace.com/pt/ro/sprite/748/jt4malchea"
+        },
+        {
+          "id": 7227,
+          "name": "Pesquisador Escondido",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7227"
+          ],
+          "contexts": [
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.31.json",
+          "evidence": "https://ragnaplace.com/pt/ro/sprite/748/jt4malchea"
+        }
+      ]
+    },
+    {
+      "spriteId": 761,
+      "entities": [
+        {
+          "id": 428,
+          "name": "Vovó",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/428/vovo"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ama_in01 22/111"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/428/vovo"
+        }
+      ]
+    },
+    {
+      "spriteId": 762,
+      "entities": [
+        {
+          "id": 430,
+          "name": "Máscara de Kitsune",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/430/mascara-de-kitsune"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ama_in01 180/173"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/en/ro/international/npc/379/kitsune-mask"
+        }
+      ]
+    },
+    {
+      "spriteId": 764,
+      "entities": [
+        {
+          "id": 464,
+          "name": "Kouji",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/464/kouji"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "amatsu 189/166"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/464/kouji"
+        }
+      ]
+    },
+    {
+      "spriteId": 767,
+      "entities": [
+        {
+          "id": 452,
+          "name": "Soldado",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/452/soldado"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ama_in02 115/177"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.33.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/462/soldado-do-portao"
+        },
+        {
+          "id": 462,
+          "name": "Soldado do Portão",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/462"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "amatsu 164/174"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.33.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/462/soldado-do-portao"
+        },
+        {
+          "id": 463,
+          "name": "Soldado do Portão",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/463/soldado-do-portao"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "amatsu 171/174"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.33.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/462/soldado-do-portao"
+        }
+      ]
+    },
+    {
+      "spriteId": 768,
+      "entities": [
+        {
+          "id": 454,
+          "name": "Lorde do Palácio",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/454/lorde-do-palacio"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ama_in02 200/176"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/454/lorde-do-palacio"
+        }
+      ]
+    },
+    {
+      "spriteId": 776,
+      "entities": [
+        {
+          "id": 110,
+          "name": "Barqueiro de Kunlun",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/110"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "alberta 245/62"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.33.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/110/barqueiro-de-kunlun"
+        }
+      ]
+    },
+    {
+      "spriteId": 815,
+      "entities": [
+        {
+          "id": 111,
+          "name": "Kunyang",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/111"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "alberta 245/40"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.33.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/111/kunyang"
+        }
+      ]
+    },
+    {
+      "spriteId": 840,
+      "entities": [
+        {
+          "id": 540,
+          "name": "Xamã",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/540/xama"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ayo_in01 181/193"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.30.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/542/comerciante-de-ferramentas"
+        }
+      ]
+    },
+    {
+      "spriteId": 909,
+      "entities": [
+        {
+          "id": 6515,
+          "name": "Prisioneiro 243DV17",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6515/prisioneiro-243dv17"
+          ],
+          "contexts": [
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "16-1-prisao",
+              "step": "cd"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "side",
+              "path": "side.6.steps.2",
+              "card": "cd",
+              "title": "Setores C e D"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6515/prisioneiro-243dv17"
+        }
+      ]
+    },
+    {
+      "spriteId": 963,
+      "entities": [
+        {
+          "id": 5230,
+          "name": "Senhor Estranho",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/5230/senhor-estranho"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "mosk_fild01 86/104"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5230/senhor-estranho"
+        }
+      ]
+    },
+    {
+      "spriteId": 965,
+      "entities": [
+        {
+          "id": 5242,
+          "name": "Czar Alexei III",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/5242/czar-alexei-iii"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "mosk_in 131/92"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/en/ro/id/npc/3671/czar-alexsay-iii"
+        }
+      ]
+    },
+    {
+      "spriteId": 993,
+      "entities": [
+        {
+          "id": 6100,
+          "name": "Po Richard",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6100/po-richard"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_cas_q 93/74"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.33.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6100/po-richard"
+        }
+      ]
+    },
+    {
+      "spriteId": 10046,
+      "entities": [
+        {
+          "id": 7212,
+          "name": "Armário Suspeito",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7212"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "slabw01 235/137"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.31.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante"
+        },
+        {
+          "id": 7214,
+          "name": "Armário Suspeito",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7214"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "slabw01 254/131"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.31.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante"
+        },
+        {
+          "id": 7224,
+          "name": "Estante Suspeita",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7224"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "slabw01 247/34"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante"
+        },
+        {
+          "id": 7226,
+          "name": "Lixeira Suspeita",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7226"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "slabw01 231/125"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante"
+        },
+        {
+          "id": 7220,
+          "name": "Mesa Suspeita",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7220"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "slabw01 179/58"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante"
+        },
+        {
+          "id": 7216,
+          "name": "Vão Suspeito",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7216"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "slabw01 247/111"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante"
+        },
+        {
+          "id": 7218,
+          "name": "Vão Suspeito",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7218"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "slabw01 255/63"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante"
+        },
+        {
+          "id": 7222,
+          "name": "Experimento Suspeito",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7222"
+          ],
+          "contexts": [
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.16",
+              "card": "pesquisadores",
+              "title": "Pesquisadores Escondidos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante"
+        }
+      ]
+    },
+    {
+      "spriteId": 10120,
+      "entities": [
+        {
+          "id": 6108,
+          "name": "Friedrich S. Heine",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6108/friedrich-s-heine"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_cas_q 21/83"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.33.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6108/friedrich-s-heine"
+        }
+      ]
+    },
+    {
+      "spriteId": 10125,
+      "entities": [
+        {
+          "id": 6126,
+          "name": "Katrin Wigner",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6126/katrin-wigner"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_cas_q 96/7"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.33.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6126/katrin-wigner"
+        }
+      ]
+    },
+    {
+      "spriteId": 10134,
+      "entities": [
+        {
+          "id": 6521,
+          "name": "Guarda",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6521/guarda"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_q 156/324"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "daily",
+              "path": "daily.14",
+              "card": "vidas",
+              "title": "Salvando Vidas — invasão de Prontera"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6521/guarda"
+        }
+      ]
+    },
+    {
+      "spriteId": 10135,
+      "entities": [
+        {
+          "id": 6484,
+          "name": "Prisioneiro 265CM154",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6484/prisioneiro-265cm154"
+          ],
+          "contexts": [
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "16-1-prisao",
+              "step": "cd"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "side",
+              "path": "side.6.steps.2",
+              "card": "cd",
+              "title": "Setores C e D"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "daily",
+              "path": "daily.9",
+              "card": "prisao-c",
+              "title": "Prisão C — lixo"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6484/prisioneiro-265cm154"
+        }
+      ]
+    },
+    {
+      "spriteId": 10137,
+      "entities": [
+        {
+          "id": 6483,
+          "name": "Prisioneiro 267BD184",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6483/prisioneiro-267bd184"
+          ],
+          "contexts": [
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "16-1-prisao",
+              "step": "ab"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "side",
+              "path": "side.6.steps.1",
+              "card": "ab",
+              "title": "Setores A e B"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "daily",
+              "path": "daily.8",
+              "card": "prisao-b",
+              "title": "Prisão B — olhos"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1780/dracula"
+        }
+      ]
+    },
+    {
+      "spriteId": 10138,
+      "entities": [
+        {
+          "id": 6519,
+          "name": "Prisioneiro 55HK115",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6519/prisioneiro-55hk115"
+          ],
+          "contexts": [
+            {
+              "type": "eden-access",
+              "board": "130+",
+              "quest": "130-140-prisao-de-prontera",
+              "route": "16-1-prisao",
+              "step": "gh"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "side",
+              "path": "side.6.steps.4",
+              "card": "gh",
+              "title": "Setores G e H"
+            },
+            {
+              "type": "episode",
+              "episode": "16-1",
+              "episodeTitle": "16.1 · Banquete Real",
+              "section": "daily",
+              "path": "daily.13",
+              "card": "prisao-h",
+              "title": "Prisão H — lixas"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6519/prisioneiro-55hk115"
+        }
+      ]
+    },
+    {
+      "spriteId": 10184,
+      "entities": [
+        {
+          "id": 7029,
+          "name": "Ridsh",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7029"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "rebel_in 166/86"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.11",
+              "card": "carta-ridsh",
+              "title": "Festa: Carta de Ridsh"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.30.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/665/ridsh"
+        }
+      ]
+    },
+    {
+      "spriteId": 10186,
+      "entities": [
+        {
+          "id": 7030,
+          "name": "Cotnes",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7030"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "rebel_in 166/88"
+            },
+            {
+              "type": "episode",
+              "episode": "16-2",
+              "episodeTitle": "16.2 · Terra Gloria",
+              "section": "daily",
+              "path": "daily.12",
+              "card": "aneis-cotnes",
+              "title": "Festa: Anéis de Cotnes"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.30.json",
+          "evidence": "https://ragnaplace.com/es/ro/latam/npc/666/cotnes"
+        }
+      ]
+    },
+    {
+      "spriteId": 10203,
+      "entities": [
+        {
+          "id": 7264,
+          "name": "Oficial de Operações",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7264"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "sp_cor 160/55"
+            },
+            {
+              "type": "episode",
+              "episode": "17-1",
+              "episodeTitle": "17.1 · Ilusión",
+              "section": "daily",
+              "path": "daily.5",
+              "card": "missao-os",
+              "title": "Missão OS (repetível)"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.30.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7264/oficial-de-operacoes"
+        }
+      ]
+    },
+    {
+      "spriteId": 10391,
+      "entities": [
+        {
+          "id": 85,
+          "name": "Diário de Bordo",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/85/diario-de-bordo"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "alberta 245/117"
+            }
+          ],
+          "evidenceFile": "docs/pendencias-npc-lote-1.27.34.json",
+          "evidence": "https://ragnaplace.com/pt/ro/latam/npc/85/diario-de-bordo"
+        }
+      ]
+    }
+  ],
+  "identityOrClassPending": [],
+  "conflictingClasses": [],
+  "regionalObjects": [
+    {
+      "key": "object:alberta-caixas-antigas",
+      "kind": "object",
+      "name": "Caixas Antigas",
+      "sources": [
+        "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta"
+      ],
+      "historicalLocal": false,
+      "coveredByPack": false,
+      "contexts": [
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-resgatar-amigos"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-barata-do-mar"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-tesouro-do-mar"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-limpando-o-navio"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-navio-assombrado"
+        }
+      ]
+    },
+    {
+      "key": "object:alberta-objeto-suspeito",
+      "kind": "object",
+      "name": "Objeto Suspeito",
+      "sources": [
+        "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta"
+      ],
+      "historicalLocal": false,
+      "coveredByPack": false,
+      "contexts": [
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-resgatar-amigos"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-barata-do-mar"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-tesouro-do-mar"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-limpando-o-navio"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-40-navio-assombrado"
+        }
+      ]
+    },
+    {
+      "key": "object:payon-poco",
+      "kind": "object",
+      "name": "Poço",
+      "sources": [
+        "https://ragnaplace.com/en/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Payon"
+      ],
+      "historicalLocal": false,
+      "coveredByPack": false,
+      "contexts": [
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-50-ritual-de-exorcismo"
+        },
+        {
+          "type": "eden-object",
+          "board": "40–69",
+          "quest": "40-69-50-oferenda-aos-espiritos"
+        }
+      ]
+    }
+  ]
+}

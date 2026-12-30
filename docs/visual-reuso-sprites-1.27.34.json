@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.34",
+  "aliases": [
+    {
+      "id": 6477,
+      "donor": 190,
+      "map": "prt_prison",
+      "x": 243,
+      "y": 265,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/190/fantasma-do-drake",
+      "verifiedAt": "https://ragnaplace.com/pt/ro/latam/npc/6477/prisioneiro-243ad265",
+      "verifiedSpriteId": 969,
+      "verification": "Ficha LATAM atual lista Fantasma do Drake 190 em alberta_in 70/185 e Prisioneiro 6477 em prt_prison 243/265 na seção Mesmo sprite; link Ver sprite aponta a #969, classe corroborada pela ficha bRO de Fantasma do Drake 133. O ponto real do NPC não substitui o comando de aproximação 243/259.",
+      "name": "Prisioneiro 243AD265",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/6477/prisioneiro-243ad265",
+      "path": "assets/npcs/190.png",
+      "sha256": "986300131031a15f4c6a7423d8f1dc43b0489e31c3027b03b5575f5e6b14fff3"
+    }
+  ]
+}

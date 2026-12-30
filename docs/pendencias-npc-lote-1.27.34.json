@@ -1,0 +1,196 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.34",
+  "note": "Identificações sem raster; registrar classes não altera a cobertura.",
+  "entries": [
+    {
+      "id": 6515,
+      "name": "Prisioneiro 243DV17",
+      "coord": "prt_prison 243/17",
+      "spriteId": 909,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6515/prisioneiro-243dv17",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado.",
+      "verification": "Ficha LATAM atual e destino numérico do link Ver sprite; consulta da página de sprite em si indisponível."
+    },
+    {
+      "id": 6484,
+      "name": "Prisioneiro 265CM154",
+      "coord": "prt_prison 265/154",
+      "spriteId": 10135,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6484/prisioneiro-265cm154",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado.",
+      "verification": "Ficha LATAM atual e destino numérico do link Ver sprite; consulta da página de sprite em si indisponível."
+    },
+    {
+      "id": 6519,
+      "name": "Prisioneiro 55HK115",
+      "coord": "prt_prison 55/115",
+      "spriteId": 10138,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6519/prisioneiro-55hk115",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado.",
+      "verification": "Ficha LATAM atual e destino numérico do link Ver sprite; consulta da página de sprite em si indisponível."
+    },
+    {
+      "id": 6516,
+      "name": "Prisioneiro 95EB72",
+      "coord": "prt_prison 95/72",
+      "spriteId": 736,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6516/prisioneiro-95eb72",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado.",
+      "verification": "Ficha LATAM atual e destino numérico do link Ver sprite; consulta da página de sprite em si indisponível."
+    },
+    {
+      "id": 6518,
+      "name": "Prisioneiro 103GD214",
+      "coord": "prt_prison 103/214",
+      "spriteId": 737,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6518/prisioneiro-103gd214",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado.",
+      "verification": "Ficha LATAM atual e destino numérico do link Ver sprite; consulta da página de sprite em si indisponível."
+    },
+    {
+      "id": 6483,
+      "name": "Prisioneiro 267BD184",
+      "coord": "prt_prison 267/184",
+      "spriteId": 10137,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1780/dracula",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado.",
+      "verification": "Mesma classe na ficha LATAM (ID e coordenada), corroborada pela ficha bRO Drácula 1284."
+    },
+    {
+      "id": 7216,
+      "name": "Vão Suspeito",
+      "coord": "slabw01 247/111",
+      "spriteId": 10046,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado.",
+      "verification": "Ficha LATAM Planta Brilhante #10046 enumera os oito objetos Werner, incluindo os dois armários já documentados; são pontos de energia, não réplicas do móvel correspondente."
+    },
+    {
+      "id": 7218,
+      "name": "Vão Suspeito",
+      "coord": "slabw01 255/63",
+      "spriteId": 10046,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado.",
+      "verification": "Ficha LATAM Planta Brilhante #10046 enumera os oito objetos Werner, incluindo os dois armários já documentados; são pontos de energia, não réplicas do móvel correspondente."
+    },
+    {
+      "id": 7220,
+      "name": "Mesa Suspeita",
+      "coord": "slabw01 179/58",
+      "spriteId": 10046,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado.",
+      "verification": "Ficha LATAM Planta Brilhante #10046 enumera os oito objetos Werner, incluindo os dois armários já documentados; são pontos de energia, não réplicas do móvel correspondente."
+    },
+    {
+      "id": 7222,
+      "name": "Experimento Suspeito",
+      "coord": "slabw01 143/100",
+      "spriteId": 10046,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado.",
+      "verification": "Ficha LATAM Planta Brilhante #10046 enumera os oito objetos Werner, incluindo os dois armários já documentados; são pontos de energia, não réplicas do móvel correspondente."
+    },
+    {
+      "id": 7224,
+      "name": "Estante Suspeita",
+      "coord": "slabw01 247/34",
+      "spriteId": 10046,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado.",
+      "verification": "Ficha LATAM Planta Brilhante #10046 enumera os oito objetos Werner, incluindo os dois armários já documentados; são pontos de energia, não réplicas do móvel correspondente."
+    },
+    {
+      "id": 7226,
+      "name": "Lixeira Suspeita",
+      "coord": "slabw01 231/125",
+      "spriteId": 10046,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado.",
+      "verification": "Ficha LATAM Planta Brilhante #10046 enumera os oito objetos Werner, incluindo os dois armários já documentados; são pontos de energia, não réplicas do móvel correspondente."
+    },
+    {
+      "id": 85,
+      "name": "Diário de Bordo",
+      "coord": "alberta 245/117",
+      "spriteId": 10391,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/85/diario-de-bordo",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado.",
+      "verification": "Ficha LATAM confirma #10391."
+    },
+    {
+      "id": 428,
+      "name": "Vovó",
+      "coord": "ama_in01 22/111",
+      "spriteId": 761,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/428/vovo",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado.",
+      "verification": "Mapa atual confirma identidade; destino numérico do link Ver sprite, página de sprite indisponível."
+    },
+    {
+      "id": 6521,
+      "name": "Guarda",
+      "coord": "prt_q 156/324",
+      "spriteId": 10134,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6521/guarda",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado.",
+      "verification": "Ficha atual e página JT_4_EP16_SPIEGEL #10134."
+    },
+    {
+      "id": 6591,
+      "name": "Cientista Doyeon",
+      "coord": "prt_q 249/79",
+      "spriteId": 573,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6591/cientista-doyeon",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado.",
+      "verification": "Ficha atual e página JT_4_M_MAYOR #573."
+    },
+    {
+      "id": 464,
+      "name": "Kouji",
+      "coord": "amatsu 189/166",
+      "spriteId": 764,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/464/kouji",
+      "verification": "Ficha LATAM atual e página JT_4_M_JPNCHIBI #764, ID atual 464 confirmado.",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado."
+    },
+    {
+      "id": 454,
+      "name": "Lorde do Palácio",
+      "coord": "ama_in02 200/176",
+      "spriteId": 768,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/454/lorde-do-palacio",
+      "verification": "Ficha LATAM atual e página JT_8_M_JPNMASTER #768.",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado."
+    },
+    {
+      "id": 5230,
+      "name": "Senhor Estranho",
+      "coord": "mosk_fild01 86/104",
+      "spriteId": 963,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5230/senhor-estranho",
+      "verification": "Ficha LATAM atual e página JT_4_M_GUSLIMAN #963.",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado."
+    },
+    {
+      "id": 5242,
+      "name": "Czar Alexei III",
+      "coord": "mosk_in 131/92",
+      "spriteId": 965,
+      "evidence": "https://ragnaplace.com/en/ro/id/npc/3671/czar-alexsay-iii",
+      "verification": "Ficha idRO, coordenada idêntica ao mapa LATAM, Outros servidores identifica explicitamente LATAM 5242; página JT_4_M_RUSKING #965.",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado."
+    },
+    {
+      "id": 430,
+      "name": "Máscara de Kitsune",
+      "coord": "ama_in01 180/173",
+      "spriteId": 762,
+      "evidence": "https://ragnaplace.com/en/ro/international/npc/379/kitsune-mask",
+      "verification": "Ficha iRO, coordenada idêntica ao mapa LATAM atual, Outros servidores identifica explicitamente LATAM 430; página JT_4_M_JPN2 #762.",
+      "status": "Classe identificada; raster correspondente não localizado no acervo instalado."
+    }
+  ]
+}
