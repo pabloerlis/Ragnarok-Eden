@@ -5695,7 +5695,9 @@
                 },
                 {
                   "kind": "npc",
-                  "name": "Pequeno Buraco"
+                  "name": "Pequeno Buraco",
+                  "id": 1733,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1733"
                 }
               ]
             },
@@ -5730,7 +5732,9 @@
                 },
                 {
                   "kind": "npc",
-                  "name": "Pessoa desacordada"
+                  "name": "Pessoa Desmaiada",
+                  "id": 1669,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1669"
                 }
               ]
             },
@@ -7101,7 +7105,9 @@
             },
             {
               "kind": "npc",
-              "name": "Idoso Cansado"
+              "name": "Idoso Cansado",
+              "id": 1664,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/1664"
             },
             {
               "kind": "item",
@@ -7198,7 +7204,7 @@
           "title": "Pedidos de Lukie",
           "npc": "Lukie na Clana",
           "requirement": "Terra Gloria concluído; reinício às 4h",
-          "text": "Uma opção aleatória: Denny — 10 Fornalhas Velhas, 5 Aços e 15 Placas de Ferro Usado; Cyan — 10 Fornalhas Velhas, 10 Madeiras Queimadas e 3 Carvões; Magenta — 5 Obsidianas, 5 Minerais, 10 Fragmentos de Cristal e 10 Fragmentos de Cristal Negro. Confira a opção recebida. As três espécies Fornalha Velha, Obsidiana e Mineral são encontradas no segundo andar da Mina de Einbech (ein_dun02). Denny e Cyan têm variantes na Clana: confirme o NPC indicado pelo Lukie.",
+          "text": "Uma opção aleatória: Denny — 10 Fornalhas Velhas, 5 Aços e 15 Placas de Ferro Usado; Cyan — 10 Fornalhas Velhas, 10 Madeiras Queimadas e 3 Carvões; Magenta — 5 Obsidianas, 5 Minerais, 10 Fragmentos de Cristal e 10 Fragmentos de Cristal Negro. Confira a opção recebida. As três espécies Fornalha Velha, Obsidiana e Mineral são encontradas no segundo andar da Mina de Einbech (ein_dun02). Denny e Cyan têm variantes na Clana: confirme o NPC indicado pelo Lukie. As referências de Denny (94/71, 95/65, 90/62) e Cyan (90/66, 90/59) são variantes de diálogo; use apenas o interlocutor indicado na missão.",
           "reward": "3 Brasões + 200 mil EXP base/classe",
           "navi": [
             "rebel_in 88/61",
@@ -7213,11 +7219,33 @@
             },
             {
               "kind": "npc",
-              "name": "Denny"
+              "name": "Denny (94/71)",
+              "id": 7055,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7055"
             },
             {
               "kind": "npc",
-              "name": "Cyan"
+              "name": "Denny (95/65)",
+              "id": 7056,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7056"
+            },
+            {
+              "kind": "npc",
+              "name": "Denny (90/62)",
+              "id": 7057,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7057"
+            },
+            {
+              "kind": "npc",
+              "name": "Cyan (90/66)",
+              "id": 7058,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7058"
+            },
+            {
+              "kind": "npc",
+              "name": "Cyan (90/59)",
+              "id": 7059,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7059"
             },
             {
               "kind": "npc",
@@ -7412,7 +7440,7 @@
           "title": "Gata Perdida",
           "npc": "Milo River",
           "requirement": "Terra Gloria concluído; reinício às 4h",
-          "text": "Receba a anchova; interaja com os bancos nos quatro pontos de Einbech até localizar Charity. Volte a Milo.",
+          "text": "Receba a anchova; interaja com os bancos nos quatro pontos de Einbech até localizar Charity. Volte a Milo. Os quatro comandos continuam sendo os pontos de interação dos bancos. As fichas de Charity indicam as posições do gato próximo a cada banco.",
           "reward": "10 Brasões na primeira conclusão; depois 3 + 100 mil EXP base/classe",
           "navi": [
             "rebel_in 108/27",
@@ -7430,7 +7458,27 @@
             },
             {
               "kind": "npc",
-              "name": "Charity"
+              "name": "Charity (256/104)",
+              "id": 1659,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/1659"
+            },
+            {
+              "kind": "npc",
+              "name": "Charity (34/203)",
+              "id": 1660,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/1660"
+            },
+            {
+              "kind": "npc",
+              "name": "Charity (141/98)",
+              "id": 1661,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/1661"
+            },
+            {
+              "kind": "npc",
+              "name": "Charity (245/129)",
+              "id": 1662,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/1662"
             },
             {
               "kind": "npc",
@@ -7630,7 +7678,9 @@
             },
             {
               "kind": "npc",
-              "name": "Bibliotecária"
+              "name": "Bibliotecária",
+              "id": 6387,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6387"
             },
             {
               "kind": "item",
@@ -7832,7 +7882,9 @@
             },
             {
               "kind": "item",
-              "name": "Chá Sofisticado"
+              "name": "Chá Sofisticado",
+              "id": 25165,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25165"
             },
             {
               "kind": "item",
@@ -7879,7 +7931,9 @@
             },
             {
               "kind": "item",
-              "name": "Carta Antiga"
+              "name": "Carta Antiga",
+              "id": 25167,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25167"
             },
             {
               "kind": "item",
@@ -7926,7 +7980,9 @@
             },
             {
               "kind": "item",
-              "name": "Anéis Brilhantes"
+              "name": "Anéis Brilhantes",
+              "id": 25166,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25166"
             },
             {
               "kind": "item",
@@ -8913,7 +8969,9 @@
           "visuals": [
             {
               "kind": "npc",
-              "name": "Strasse"
+              "name": "Strasse",
+              "id": 7077,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7077"
             },
             {
               "kind": "item",
@@ -9009,7 +9067,9 @@
           "visuals": [
             {
               "kind": "npc",
-              "name": "Hogar"
+              "name": "Hogar",
+              "id": 7024,
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7024"
             },
             {
               "kind": "item",

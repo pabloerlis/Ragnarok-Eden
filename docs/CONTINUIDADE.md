@@ -2,6 +2,14 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.27.37 — 30/12/2026
+
+- Identificados 15 pontos NPC/objeto em Terra Gloria; 12 miniaturas reaproveitadas (Strasse, Idoso Cansado, Bibliotecária, quatro Charity, três Denny e dois Cyan). Hogar #880, Pessoa Desmaiada #10188 e Pequeno Buraco #550 sem PNG local.
+- Três itens de Festa identificados: Chá Sofisticado 25165, Anéis Brilhantes 25166 e Carta Antiga 25167, sem imagem. Identidades por catálogo LATAM e guia de missão, sem copiar arquivos novos.
+- 306/356 pontos cadastrados, 68 IDs estruturados sem imagem, 200 ocorrências de texto livre sem ID (antes 238). Preservados comandos de interação e progresso; variante de diálogo não é meta cumulativa. Três objetos regionais diretos continuam pendentes.
+- [Evidências](identidades-clana-1.27.37.json), [recibo](visual-reuso-sprites-1.27.37.json). Validador, seis suítes Python (interop Java sem JDK), dez suítes JS unitárias e status passaram; navegador e Android físico não testados.
+- Próximo passo: entidades explícitas de 16.1 e 17.1 e objetos scriptados de 16.2. Arinoa/Arivero não encontrados nas listas atuais consultadas; preservar lacuna até obter identidade LATAM.
+
 ## Lote 1.27.36 — 30/12/2026
 
 - Identificados nove NPCs de 16.2. Sete miniaturas passam a aparecer pelo acervo existente: Crux 3571/8529, Spica 6146, Philopontess 3762, Windsor 6388, Guile 6690 e Cleaver 8680. Magaleta 6460 (#79) e Sherine 5778 (#727) ficam sem imagem. Nenhum raster novo.

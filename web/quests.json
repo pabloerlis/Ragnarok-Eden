@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.36",
+  "version": "1.27.37",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -23216,6 +23216,180 @@
         "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2576/ferreiro-hudson",
         "sharedSpriteFromNpc": 2576
       }
+    },
+    "rebel_in 74/67": {
+      "id": 7077,
+      "name": "Strasse",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7077",
+      "identitySource": "https://ragnaplace.com/es/ro/latam/npc/7077/strasse",
+      "image": {
+        "path": "assets/npcs/669.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10084_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/669/tatio",
+        "sharedSpriteFromNpc": 669
+      }
+    },
+    "rebel_in 90/40": {
+      "id": 7024,
+      "name": "Hogar",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7024",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7024/hogar"
+    },
+    "einbech 79/100": {
+      "id": 1664,
+      "name": "Idoso Cansado",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1664",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/1664/idoso-cansado",
+      "image": {
+        "path": "assets/npcs/7921.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-574_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7921/caetano",
+        "sharedSpriteFromNpc": 7921
+      }
+    },
+    "prt_in 165/89": {
+      "id": 6387,
+      "name": "Bibliotecária",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6387",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6018/scarlet-jaha",
+      "image": {
+        "path": "assets/npcs/6018.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-71_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6018/scarlet-jaha",
+        "sharedSpriteFromNpc": 6018
+      }
+    },
+    "einbech 256/104": {
+      "id": 1659,
+      "name": "Charity",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1659",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7018/charity",
+      "image": {
+        "path": "assets/npcs/4484.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-876_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4484",
+        "sharedSpriteFromNpc": 4484
+      }
+    },
+    "einbech 34/203": {
+      "id": 1660,
+      "name": "Charity",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1660",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7018/charity",
+      "image": {
+        "path": "assets/npcs/4484.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-876_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4484",
+        "sharedSpriteFromNpc": 4484
+      }
+    },
+    "einbech 141/98": {
+      "id": 1661,
+      "name": "Charity",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1661",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7018/charity",
+      "image": {
+        "path": "assets/npcs/4484.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-876_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4484",
+        "sharedSpriteFromNpc": 4484
+      }
+    },
+    "einbech 245/129": {
+      "id": 1662,
+      "name": "Charity",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1662",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7018/charity",
+      "image": {
+        "path": "assets/npcs/4484.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-876_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4484",
+        "sharedSpriteFromNpc": 4484
+      }
+    },
+    "rebel_in 94/71": {
+      "id": 7055,
+      "name": "Denny",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7055",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7352/membro-da-rebeliao",
+      "image": {
+        "path": "assets/npcs/7352.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10198_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7352/membro-da-rebeliao",
+        "sharedSpriteFromNpc": 7352
+      }
+    },
+    "rebel_in 95/65": {
+      "id": 7056,
+      "name": "Denny",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7056",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7352/membro-da-rebeliao",
+      "image": {
+        "path": "assets/npcs/7352.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10198_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7352/membro-da-rebeliao",
+        "sharedSpriteFromNpc": 7352
+      }
+    },
+    "rebel_in 90/62": {
+      "id": 7057,
+      "name": "Denny",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7057",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7352/membro-da-rebeliao",
+      "image": {
+        "path": "assets/npcs/7352.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10198_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7352/membro-da-rebeliao",
+        "sharedSpriteFromNpc": 7352
+      }
+    },
+    "rebel_in 90/66": {
+      "id": 7058,
+      "name": "Cyan",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7058",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7059/cyan",
+      "image": {
+        "path": "assets/npcs/7353.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10202_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7353/membro-da-rebeliao",
+        "sharedSpriteFromNpc": 7353
+      }
+    },
+    "rebel_in 90/59": {
+      "id": 7059,
+      "name": "Cyan",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7059",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7059/cyan",
+      "image": {
+        "path": "assets/npcs/7353.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10202_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7353/membro-da-rebeliao",
+        "sharedSpriteFromNpc": 7353
+      }
+    },
+    "einbech 74/130": {
+      "id": 1669,
+      "name": "Pessoa Desmaiada",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1669",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/1669/pessoa-desmaiada"
+    },
+    "einbroch 270/267": {
+      "id": 1733,
+      "name": "Pequeno Buraco",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1733",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/1733/pequeno-buraco"
     }
   },
   "boardReferences": {
@@ -25853,7 +26027,9 @@
                 },
                 {
                   "kind": "npc",
-                  "name": "Pequeno Buraco"
+                  "name": "Pequeno Buraco",
+                  "id": 1733,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1733"
                 }
               ]
             },
@@ -25888,7 +26064,9 @@
                 },
                 {
                   "kind": "npc",
-                  "name": "Pessoa desacordada"
+                  "name": "Pessoa Desmaiada",
+                  "id": 1669,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1669"
                 }
               ]
             },

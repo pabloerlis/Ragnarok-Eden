@@ -129,6 +129,10 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:5951,name:'Coordenador',url:'https://ragnaplace.com/pt/ro/latam/npc/5951'}]})"),/assets\/npcs\/127\.png.*Coordenador/);
   assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:3571,name:'Crux',url:'https://ragnaplace.com/pt/ro/latam/npc/3571'}]})"),/assets\/npcs\/791\.png.*Crux/);
   assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:8680,name:'Ferreiro Cleaver',url:'https://ragnaplace.com/pt/ro/latam/npc/8680'}]})"),/assets\/npcs\/2576\.png.*Ferreiro Cleaver/);
+  assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:7077,name:'Strasse',url:'https://ragnaplace.com/pt/ro/latam/npc/7077'}]})"),/assets\/npcs\/669\.png.*Strasse/);
+  assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:1659,name:'Charity',url:'https://ragnaplace.com/pt/ro/latam/npc/1659'}]})"),/assets\/npcs\/4484\.png.*Charity/);
+  assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:7059,name:'Cyan',url:'https://ragnaplace.com/pt/ro/latam/npc/7059'}]})"),/assets\/npcs\/7353\.png.*Cyan/);
+
 
 
   run("episodeChange({id:'episode-select',value:'17-1'})");

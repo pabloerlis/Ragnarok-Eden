@@ -1,0 +1,162 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.37",
+  "npcs": [
+    {
+      "id": 7077,
+      "name": "Strasse",
+      "coord": "rebel_in 74/67",
+      "spriteId": 10084,
+      "evidence": "https://ragnaplace.com/es/ro/latam/npc/7077/strasse",
+      "donor": 669
+    },
+    {
+      "id": 7024,
+      "name": "Hogar",
+      "coord": "rebel_in 90/40",
+      "spriteId": 880,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7024/hogar",
+      "donor": null
+    },
+    {
+      "id": 1664,
+      "name": "Idoso Cansado",
+      "coord": "einbech 79/100",
+      "spriteId": 574,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1664/idoso-cansado",
+      "donor": 7921
+    },
+    {
+      "id": 6387,
+      "name": "Bibliotecária",
+      "coord": "prt_in 165/89",
+      "spriteId": 71,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6018/scarlet-jaha",
+      "donor": 6018
+    },
+    {
+      "id": 1659,
+      "name": "Charity",
+      "coord": "einbech 256/104",
+      "spriteId": 876,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7018/charity",
+      "donor": 4484
+    },
+    {
+      "id": 1660,
+      "name": "Charity",
+      "coord": "einbech 34/203",
+      "spriteId": 876,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7018/charity",
+      "donor": 4484
+    },
+    {
+      "id": 1661,
+      "name": "Charity",
+      "coord": "einbech 141/98",
+      "spriteId": 876,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7018/charity",
+      "donor": 4484
+    },
+    {
+      "id": 1662,
+      "name": "Charity",
+      "coord": "einbech 245/129",
+      "spriteId": 876,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7018/charity",
+      "donor": 4484
+    },
+    {
+      "id": 7055,
+      "name": "Denny",
+      "coord": "rebel_in 94/71",
+      "spriteId": 10198,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7352/membro-da-rebeliao",
+      "donor": 7352
+    },
+    {
+      "id": 7056,
+      "name": "Denny",
+      "coord": "rebel_in 95/65",
+      "spriteId": 10198,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7352/membro-da-rebeliao",
+      "donor": 7352
+    },
+    {
+      "id": 7057,
+      "name": "Denny",
+      "coord": "rebel_in 90/62",
+      "spriteId": 10198,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7352/membro-da-rebeliao",
+      "donor": 7352
+    },
+    {
+      "id": 7058,
+      "name": "Cyan",
+      "coord": "rebel_in 90/66",
+      "spriteId": 10202,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7059/cyan",
+      "donor": 7353
+    },
+    {
+      "id": 7059,
+      "name": "Cyan",
+      "coord": "rebel_in 90/59",
+      "spriteId": 10202,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7059/cyan",
+      "donor": 7353
+    },
+    {
+      "id": 1669,
+      "name": "Pessoa Desmaiada",
+      "coord": "einbech 74/130",
+      "spriteId": 10188,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1669/pessoa-desmaiada",
+      "donor": null
+    },
+    {
+      "id": 1733,
+      "name": "Pequeno Buraco",
+      "coord": "einbroch 270/267",
+      "spriteId": 550,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1733/pequeno-buraco",
+      "donor": null
+    }
+  ],
+  "items": [
+    {
+      "id": 25165,
+      "name": "Chá Sofisticado",
+      "image": null,
+      "evidence": [
+        "https://ragnaplace.com/ko/ro/latam/item?categorie=etc&page=49",
+        "https://wiki.muhro.eu/Terra_Gloria_Dailies"
+      ]
+    },
+    {
+      "id": 25167,
+      "name": "Carta Antiga",
+      "image": null,
+      "evidence": [
+        "https://ragnaplace.com/ko/ro/latam/item?categorie=etc&page=49",
+        "https://wiki.muhro.eu/Terra_Gloria_Dailies"
+      ]
+    },
+    {
+      "id": 25166,
+      "name": "Anéis Brilhantes",
+      "image": null,
+      "evidence": [
+        "https://ragnaplace.com/ko/ro/latam/item?categorie=etc&page=49",
+        "https://wiki.muhro.eu/Terra_Gloria_Dailies"
+      ]
+    }
+  ],
+  "notes": [
+    "Classes #880 Hogar, #10188 Pessoa Desmaiada e #550 Pequeno Buraco sem PNG local.",
+    "Posições verificadas de gato e as aproximações de banco não são os mesmos pontos. Denny/Cyan têm variantes de diálogo; não são objetivos cumulativos.",
+    "Três itens de Festa localizados por constante e ID, sem imagem.",
+    "Arinoa/Arivero não constam no índice de Clana e posições documentadas do guia não aparecem nos mapas consultados; não atribuir ID bRO.",
+    "Banco Vazio não encontrado na lista LATAM de Einbech; não confundir com Charity."
+  ]
+}
