@@ -29,7 +29,13 @@
       "additionalIdentityEvidence": [
         "https://ragnaplace.com/en/ro/latam/npc/1078/cerabi",
         "https://ratemyragnarok.com/npcs/"
-      ]
+      ],
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/en/ro/sprite/52/jt1mhof",
+        "image": "https://render.ragnaplace.com/c/gateway-iro_job-52_action-0_frame-0_enableShadow-false.png",
+        "note": "Frame frontal real exibido em 30/12/2026; a própria ficha LATAM identifica a classe compartilhada 52. O visualizador usa iRO; confirmar identidade e bytes no pipeline antes de instalar."
+      }
     },
     {
       "key": "npc:2973",
@@ -323,7 +329,13 @@
       "npcId": 2714,
       "spriteClass": 704,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-2714.png"
+      "expectedFile": "npc-2714.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/sprite/704/jt4mbibi",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-704_action-0_frame-0_enableShadow-false.png",
+        "note": "Frame frontal real exibido em 30/12/2026; classe 704 no visualizador LATAM. Confirmar bytes no pipeline antes de instalar."
+      }
     },
     {
       "key": "npc:6746",
@@ -581,5 +593,6 @@
   "additionalSpriteIndex": {
     "url": "https://ratemyragnarok.com/npcs/",
     "note": "Índice de classes kRO; a classe #52 (1_m_hof) está disponível na listagem. Não usar classes como IDs de NPC LATAM. Não é pacote incorporado."
-  }
+  },
+  "nextAcquisitionAction": "Começar pelos dois PNGs renderizados verificados (Seravi e Amigo do Mago), usando os nomes expectedFile. Baixar pela página do sprite, validar bytes e classe e executar o pipeline visual existente. Para os demais NPCs, seguir o link Ver sprite da ficha LATAM e selecionar o frame frontal ou Baixar PNG; não confundir número de NPC com classe, nem supor chave de servidor única. Os objetos continuam separados. Não considerar o novo material integrado até passar pelo pipeline e aparecer no catálogo instalado."
 }
