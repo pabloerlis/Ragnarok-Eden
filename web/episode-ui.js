@@ -17,7 +17,7 @@ const episodeValidCoord=c=>typeof c==='string'&&/^[a-z0-9_]+(?: \d{1,3}\/\d{1,3}
 function episodeVisualValid(v){
   if(!v||!['mob','item','npc'].includes(v.kind)||typeof v.name!=='string'||!v.name.trim())return false;
   if(v.id===undefined)return v.url===undefined&&v.image===undefined;
-  if(!Number.isInteger(v.id)||v.id<1||typeof v.url!=='string'||!new RegExp('^https://ragnaplace\\.com/(?:pt|en|es)/ro/latam/'+v.kind+'/'+v.id+'(?:/[a-z0-9-]+)?/?$').test(v.url))return false;
+  if(!Number.isInteger(v.id)||v.id<1||typeof v.url!=='string'||(!new RegExp('^https://ragnaplace\\.com/(?:pt|en|es)/ro/latam/'+v.kind+'/'+v.id+'(?:/[a-z0-9-]+)?/?$').test(v.url)&&!(v.kind==='mob'&&(v.url==='https://latamro.com/monstro/'+v.id||v.url==='https://latamro.com/monstro/'+v.id+'/'))))return false;
   const img=v.image;
   return img===undefined||(img&&img.path==='assets/episode-visuals/'+v.kind+'-'+v.id+'.png'&&typeof img.source==='string'&&img.source.trim()&&typeof img.permission==='string'&&img.permission.trim());
 }

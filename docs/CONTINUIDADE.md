@@ -2,6 +2,14 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.27.35 — 30/12/2026
+
+- Novo Mundo e Outra Dimensão: nove pontos de NPC identificados, dois novos vínculos a PNGs históricos (Tat 4497 → Ambulante 8654, #495; Coordenador 5951 → Soldado Tibalto 127, #752). Sete NPCs permanecem sem arquivo correspondente (classes #100, #109, #899).
+- Monstro de evento 1851, Yakuza (Soldado da Aliança), identificado por fonte LATAM e mapa da prova. Não há miniatura local; nenhuma substituição por variante comum. Validador Python e JS aceitam URL LATAM alternativa somente para o mesmo ID de monstro.
+- 772 → 299 ocorrências sem ID, sem alterar IDs de etapas ou comandos de aproximação. 287/332 pontos cadastrados com imagem; 59 NPCs e 1 monstro distintos na fila estruturada. Os três objetos diretos regionais permanecem pendentes; cobertura de monstros 364/365.
+- [Identidades](identidades-acessos-1.27.35.json), [recibo](visual-reuso-sprites-1.27.35.json), [status](STATUS_VISUAL.md). Validador, seis suítes Python (interop Java pendente sem JDK), dez suítes JS unitárias e status passaram. Navegador e Android físico não testados.
+- Próximo passo: classificar texto livre restante dos episódios 16.2, 16.1 e 17.1; preservar prioridade dos três objetos diretos quando houver novo acervo. Não repetir a identificação de classes concluída.
+
 ## Lote 1.27.34 — 30/12/2026
 
 - Prisioneiro 243AD265 (6477) em prt_prison 243/265 ligado ao sprite #969 do Fantasma do Drake 190. Comandos de aproximação e IDs das etapas não foram modificados. Cobertura 285/323 pontos, 52 IDs ainda sem raster, 16.1 agora 99/106.

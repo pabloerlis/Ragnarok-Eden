@@ -122,6 +122,12 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.equal(run("episodeVisualValid({kind:'mob',name:'Dolor',id:20361,url:'https://ragnaplace.com/pt/ro/latam/mob/20362'})"),false);
   assert.equal(run("episodeVisualValid({kind:'item',name:'Marca de Honra',id:6919,url:'javascript:bad'})"),false);
   assert.equal(run("episodeVisualValid({kind:'mob',name:'Pendente'})"),true);
+  assert.equal(run("episodeVisualValid({kind:'mob',name:'Yakuza',id:1851,url:'https://latamro.com/monstro/1851/'})"),true);
+  assert.equal(run("episodeVisualValid({kind:'mob',name:'Yakuza',id:1851,url:'https://latamro.com/monstro/1852/'})"),false);
+  assert.equal(run("episodeVisualValid({kind:'npc',name:'Yakuza',id:1851,url:'https://latamro.com/monstro/1851/'})"),false);
+  assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:4497,name:'Agente Tat',url:'https://ragnaplace.com/pt/ro/latam/npc/4497'}]})"),/assets\/npcs\/8654\.png.*Agente Tat/);
+  assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:5951,name:'Coordenador',url:'https://ragnaplace.com/pt/ro/latam/npc/5951'}]})"),/assets\/npcs\/127\.png.*Coordenador/);
+
   run("episodeChange({id:'episode-select',value:'17-1'})");
   assert.equal(run('episodeProgress(episodeCurrent()).complete'),true);
   run("episodeChange({id:'episode-select',value:'16-2'});profile().level=99");

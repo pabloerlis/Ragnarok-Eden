@@ -9241,7 +9241,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Agente Tat"
+                  "name": "Agente Tat",
+                  "id": 4497,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/4497"
                 }
               ]
             },
@@ -9312,7 +9314,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Recrutador"
+                  "name": "Recrutador",
+                  "id": 5953,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/5953"
                 }
               ]
             },
@@ -9326,7 +9330,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Membro de Promoções (Aldebaran)"
+                  "name": "Membro de Promoções (Aldebaran)",
+                  "id": 287,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/287"
                 },
                 {
                   "kind": "item",
@@ -9353,7 +9359,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Membro de Promoções (Geffen)"
+                  "name": "Membro de Promoções (Geffen)",
+                  "id": 1935,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1935"
                 },
                 {
                   "kind": "item",
@@ -9389,7 +9397,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Membro de Promoções (Izlude)"
+                  "name": "Membro de Promoções (Izlude)",
+                  "id": 2975,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/2975"
                 }
               ]
             },
@@ -9403,7 +9413,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Recrutador"
+                  "name": "Recrutador",
+                  "id": 5953,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/5953"
                 }
               ]
             }
@@ -9424,7 +9436,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Guarda da sede"
+                  "name": "Guarda da sede",
+                  "id": 3597,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3597"
                 }
               ]
             },
@@ -9454,7 +9468,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Coordenador (Prontera)"
+                  "name": "Coordenador (Prontera)",
+                  "id": 5951,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/5951"
                 }
               ]
             },
@@ -9516,7 +9532,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Oficiais"
+                  "name": "Primeiro Oficial",
+                  "id": 3610,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3610"
                 }
               ]
             },
@@ -9555,7 +9573,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Guarda de transporte"
+                  "name": "Guarda de transporte",
+                  "id": 3601,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3601"
                 }
               ]
             },
@@ -9578,7 +9598,7 @@
             {
               "id": "prova",
               "title": "Munkenro — prova de caça",
-              "text": "Aceite a prova de 15 minutos. O guia LATAM menciona 30–50 soldados no roteiro e 50 no resumo; siga a meta no contador do jogo. Se já houver uma prova ativa, espere a próxima.",
+              "text": "Aceite a prova de 15 minutos. O guia LATAM menciona 30–50 soldados no roteiro e 50 no resumo; siga a meta no contador do jogo. Se já houver uma prova ativa, espere a próxima. A base LATAM identifica a variante de evento como Yakuza (ID 1851; sem geração fixa registrada).",
               "navi": [
                 "moc_fild22b 230/197"
               ],
@@ -9591,7 +9611,9 @@
                 },
                 {
                   "kind": "mob",
-                  "name": "Soldado (prova)"
+                  "name": "Yakuza (Soldado da Aliança — prova)",
+                  "id": 1851,
+                  "url": "https://latamro.com/monstro/1851/"
                 }
               ]
             },

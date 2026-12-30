@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.34",
+  "version": "1.27.35",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -23045,6 +23045,74 @@
         "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/190/fantasma-do-drake",
         "sharedSpriteFromNpc": 190
       }
+    },
+    "moc_fild22b 182/179": {
+      "id": 4497,
+      "name": "Agente Pata de Gato (Tat)",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/4497",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/3030/mercador-doram",
+      "image": {
+        "path": "assets/npcs/8654.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-495_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/8654/ambulante",
+        "sharedSpriteFromNpc": 8654
+      }
+    },
+    "prt_cas 207/166": {
+      "id": 5953,
+      "name": "Recrutador",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5953",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/133/mordomo-dos-walthers"
+    },
+    "aldebaran 127/138": {
+      "id": 287,
+      "name": "Equipe de Promoções",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/287",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/2975/equipe-de-promocoes"
+    },
+    "geffen 90/67": {
+      "id": 1935,
+      "name": "Equipe de Promoções",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1935",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/2975/equipe-de-promocoes"
+    },
+    "izlude 99/136": {
+      "id": 2975,
+      "name": "Equipe de Promoções",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2975",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/2975/equipe-de-promocoes"
+    },
+    "lhz_in01 124/234": {
+      "id": 3597,
+      "name": "Guarda",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3597",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5831/guia-do-shopping"
+    },
+    "prt_cas 19/98": {
+      "id": 5951,
+      "name": "Coordenador da Aliança",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5951",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/1975/ford",
+      "image": {
+        "path": "assets/npcs/127.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-752_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/127/soldado-tibalto",
+        "sharedSpriteFromNpc": 127
+      }
+    },
+    "lhz_in01 32/22": {
+      "id": 3610,
+      "name": "Primeiro Oficial",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3610",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/133/mordomo-dos-walthers"
+    },
+    "lhz_in01 130/232": {
+      "id": 3601,
+      "name": "Guarda",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3601",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5831/guia-do-shopping"
     }
   },
   "boardReferences": {
@@ -26420,7 +26488,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Agente Tat"
+                  "name": "Agente Tat",
+                  "id": 4497,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/4497"
                 }
               ]
             },
@@ -26464,7 +26534,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Recrutador"
+                  "name": "Recrutador",
+                  "id": 5953,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/5953"
                 }
               ]
             },
@@ -26478,7 +26550,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Membro de Promoções (Aldebaran)"
+                  "name": "Membro de Promoções (Aldebaran)",
+                  "id": 287,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/287"
                 },
                 {
                   "kind": "item",
@@ -26505,7 +26579,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Membro de Promoções (Geffen)"
+                  "name": "Membro de Promoções (Geffen)",
+                  "id": 1935,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/1935"
                 },
                 {
                   "kind": "item",
@@ -26541,7 +26617,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Membro de Promoções (Izlude)"
+                  "name": "Membro de Promoções (Izlude)",
+                  "id": 2975,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/2975"
                 }
               ]
             },
@@ -26555,7 +26633,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Recrutador"
+                  "name": "Recrutador",
+                  "id": 5953,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/5953"
                 }
               ]
             }
@@ -26576,7 +26656,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Guarda da sede"
+                  "name": "Guarda da sede",
+                  "id": 3597,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3597"
                 }
               ]
             },
@@ -26606,7 +26688,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Coordenador (Prontera)"
+                  "name": "Coordenador (Prontera)",
+                  "id": 5951,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/5951"
                 }
               ]
             },
@@ -26668,7 +26752,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Oficiais"
+                  "name": "Primeiro Oficial",
+                  "id": 3610,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3610"
                 }
               ]
             },
@@ -26707,7 +26793,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Guarda de transporte"
+                  "name": "Guarda de transporte",
+                  "id": 3601,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3601"
                 }
               ]
             },
@@ -26730,7 +26818,7 @@
             {
               "id": "prova",
               "title": "Munkenro — prova de caça",
-              "text": "Aceite a prova de 15 minutos. O guia LATAM menciona 30–50 soldados no roteiro e 50 no resumo; siga a meta no contador do jogo. Se já houver uma prova ativa, espere a próxima.",
+              "text": "Aceite a prova de 15 minutos. O guia LATAM menciona 30–50 soldados no roteiro e 50 no resumo; siga a meta no contador do jogo. Se já houver uma prova ativa, espere a próxima. A base LATAM identifica a variante de evento como Yakuza (ID 1851; sem geração fixa registrada).",
               "navi": [
                 "moc_fild22b 230/197"
               ],
@@ -26743,7 +26831,9 @@
                 },
                 {
                   "kind": "mob",
-                  "name": "Soldado (prova)"
+                  "name": "Yakuza (Soldado da Aliança — prova)",
+                  "id": 1851,
+                  "url": "https://latamro.com/monstro/1851/"
                 }
               ]
             },

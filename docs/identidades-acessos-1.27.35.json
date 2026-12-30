@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.35",
+  "npcs": [
+    {
+      "id": 4497,
+      "name": "Agente Pata de Gato (Tat)",
+      "coord": "moc_fild22b 182/179",
+      "spriteId": 495,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/3030/mercador-doram",
+      "donor": 8654
+    },
+    {
+      "id": 5953,
+      "name": "Recrutador",
+      "coord": "prt_cas 207/166",
+      "spriteId": 109,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/133/mordomo-dos-walthers",
+      "donor": null
+    },
+    {
+      "id": 287,
+      "name": "Equipe de Promoções",
+      "coord": "aldebaran 127/138",
+      "spriteId": 100,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/2975/equipe-de-promocoes",
+      "donor": null
+    },
+    {
+      "id": 1935,
+      "name": "Equipe de Promoções",
+      "coord": "geffen 90/67",
+      "spriteId": 100,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/2975/equipe-de-promocoes",
+      "donor": null
+    },
+    {
+      "id": 2975,
+      "name": "Equipe de Promoções",
+      "coord": "izlude 99/136",
+      "spriteId": 100,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/2975/equipe-de-promocoes",
+      "donor": null
+    },
+    {
+      "id": 3597,
+      "name": "Guarda",
+      "coord": "lhz_in01 124/234",
+      "spriteId": 899,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5831/guia-do-shopping",
+      "donor": null
+    },
+    {
+      "id": 5951,
+      "name": "Coordenador da Aliança",
+      "coord": "prt_cas 19/98",
+      "spriteId": 752,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1975/ford",
+      "donor": 127
+    },
+    {
+      "id": 3610,
+      "name": "Primeiro Oficial",
+      "coord": "lhz_in01 32/22",
+      "spriteId": 109,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/133/mordomo-dos-walthers",
+      "donor": null
+    },
+    {
+      "id": 3601,
+      "name": "Guarda",
+      "coord": "lhz_in01 130/232",
+      "spriteId": 899,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5831/guia-do-shopping",
+      "donor": null
+    }
+  ],
+  "monster": {
+    "id": 1851,
+    "name": "Yakuza",
+    "constant": "EVENT_MOBSTER",
+    "evidence": [
+      "https://latamro.com/monstro/1851/",
+      "https://varmunt.com.br/en/maps/moc_fild22b",
+      "https://www.divine-pride.net/database/quest/10077/onward-to-the-other-world",
+      "https://ragnaroksearch.com/renewal/monsters/1851-mobster"
+    ],
+    "image": null
+  },
+  "notes": [
+    "IDs 287/1935/2975 confirmados na mesma lista LATAM atual, em vez dos IDs anteriores 286/1934/2974.",
+    "Comandos de aproximação Izlude 98/136 e guarda 130/231 preservados; fichas indicam os NPCs a uma célula de distância.",
+    "Somente classes 495 e 752 têm doador local; as classes 100, 109 e 899 continuam sem raster documentado."
+  ]
+}

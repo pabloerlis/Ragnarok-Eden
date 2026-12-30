@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.35",
+  "aliases": [
+    {
+      "id": 4497,
+      "donor": 8654,
+      "map": "moc_fild22b",
+      "x": 182,
+      "y": 179,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/8654/ambulante",
+      "verifiedAt": "https://ragnaplace.com/pt/ro/latam/npc/3030/mercador-doram",
+      "verifiedSpriteId": 495,
+      "verification": "Ficha LATAM Mesmo sprite contém ambos os IDs com coordenadas exatas. Classe coincide com a origem do PNG doador.",
+      "name": "Agente Pata de Gato (Tat)",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/4497",
+      "path": "assets/npcs/8654.png",
+      "sha256": "b569f11d364bd6755d10b52768d95f3f9859d673ce7bcced192869d28f0821d7"
+    },
+    {
+      "id": 5951,
+      "donor": 127,
+      "map": "prt_cas",
+      "x": 19,
+      "y": 98,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/127/soldado-tibalto",
+      "verifiedAt": "https://ragnaplace.com/pt/ro/latam/npc/1975/ford",
+      "verifiedSpriteId": 752,
+      "verification": "Ficha LATAM Mesmo sprite contém ambos os IDs com coordenadas exatas. Classe coincide com a origem do PNG doador.",
+      "name": "Coordenador da Aliança",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5951",
+      "path": "assets/npcs/127.png",
+      "sha256": "231d4d44a7f5b4adb12c5418450348e982e187c329f81eb3b9505e70869e1286"
+    }
+  ]
+}

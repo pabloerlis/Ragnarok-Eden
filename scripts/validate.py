@@ -344,7 +344,7 @@ for ep in episode_catalog["episodes"]:
                 require(integer(v["id"], 1), f"ID de entidade inválido: {v['name']}")
                 known_bundle_keys.add(f"{v['kind']}:{v['id']}")
                 pattern = rf"https://ragnaplace\.com/(?:pt|en|es)/ro/latam/{v['kind']}/{v['id']}(?:/[a-z0-9-]+)?/?"
-                require(isinstance(v.get("url"),str) and bool(re.fullmatch(pattern,v["url"])), f"URL de entidade inválida: {v['name']}")
+                require(isinstance(v.get("url"),str) and (bool(re.fullmatch(pattern,v["url"])) or (v["kind"]=="mob" and v["url"] in (f"https://latamro.com/monstro/{v['id']}",f"https://latamro.com/monstro/{v['id']}/"))), f"URL de entidade inválida: {v['name']}")
             if "image" in v:
                 img = v["image"]
                 require(isinstance(img,dict) and img.get("path")==f"assets/episode-visuals/{v['kind']}-{v['id']}.png" and nonempty(img.get("source")) and nonempty(img.get("permission")), f"Imagem de episódio sem procedência: {v['name']}")
