@@ -40,6 +40,70 @@
       "coord": "alberta 245/82",
       "evidence": "https://ragnaplace.com/pt/ro/latam/npc/113/marinheiro",
       "status": "Identidade e classe confirmadas; não foi localizada imagem da classe entre as referências locais."
+    },
+    {
+      "id": 7213,
+      "name": "Pesquisador Escondido",
+      "coord": "slabw01 235/137",
+      "spriteId": 748,
+      "evidence": "https://ragnaplace.com/pt/ro/sprite/748/jt4malchea",
+      "status": "Classe identificada, imagem local não localizada."
+    },
+    {
+      "id": 7215,
+      "name": "Pesquisador Escondido",
+      "coord": "slabw01 254/131",
+      "spriteId": 748,
+      "evidence": "https://ragnaplace.com/pt/ro/sprite/748/jt4malchea",
+      "status": "Classe identificada, imagem local não localizada."
+    },
+    {
+      "id": 7217,
+      "name": "Pesquisador Escondido",
+      "coord": "slabw01 247/111",
+      "spriteId": 748,
+      "evidence": "https://ragnaplace.com/pt/ro/sprite/748/jt4malchea",
+      "status": "Classe identificada, imagem local não localizada."
+    },
+    {
+      "id": 7219,
+      "name": "Pesquisador Escondido",
+      "coord": "slabw01 255/63",
+      "spriteId": 748,
+      "evidence": "https://ragnaplace.com/pt/ro/sprite/748/jt4malchea",
+      "status": "Classe identificada, imagem local não localizada."
+    },
+    {
+      "id": 7221,
+      "name": "Pesquisador Escondido",
+      "coord": "slabw01 180/57",
+      "spriteId": 748,
+      "evidence": "https://ragnaplace.com/pt/ro/sprite/748/jt4malchea",
+      "status": "Classe identificada, imagem local não localizada."
+    },
+    {
+      "id": 7223,
+      "name": "Tubo Suspeito",
+      "coord": "slabw01 143/100",
+      "spriteId": 748,
+      "evidence": "https://ragnaplace.com/pt/ro/sprite/748/jt4malchea",
+      "status": "Classe identificada, imagem local não localizada."
+    },
+    {
+      "id": 7225,
+      "name": "Pesquisador Escondido",
+      "coord": "slabw01 247/34",
+      "spriteId": 748,
+      "evidence": "https://ragnaplace.com/pt/ro/sprite/748/jt4malchea",
+      "status": "Classe identificada, imagem local não localizada."
+    },
+    {
+      "id": 7227,
+      "name": "Pesquisador Escondido",
+      "coord": "slabw01 231/124",
+      "spriteId": 748,
+      "evidence": "https://ragnaplace.com/pt/ro/sprite/748/jt4malchea",
+      "status": "Classe identificada, imagem local não localizada."
     }
   ]
 }

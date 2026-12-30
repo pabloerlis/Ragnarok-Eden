@@ -2,6 +2,11 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Pesquisa Werner — 30/12/2026
+
+- Classe visual #748 confirmada para sete pesquisadores escondidos e Tubo Suspeito 7223, por ficha LATAM com IDs e coordenadas. Nenhum raster localizado ou instalado; cobertura inalterada. Evidências em pendencias-npc-lote-1.27.31.json.
+- Próximo passo: buscar raster adequado para #748 e para os três objetos diretos das placas, preservando identificação por coordenada.
+
 ## Pesquisa complementar — 30/12/2026
 
 - Confirmada a classe do Marinheiro 113 (alberta 245/82): JT_4W_SAILOR #100, ficha LATAM documentada em pendencias-npc-lote-1.27.31.json. Sem raster local correspondente identificado; nenhuma imagem instalada.
