@@ -215,7 +215,7 @@ setImmediate(()=>{
   assert.match(run("boardMapMonsterVisuals(db.quests.find(q=>q.maps.includes('verus01')))"),/Monstros registrados nos mapas/);
   assert.match(run("boardNpcVisuals(db.quests.find(q=>q.npc==='Zeca'))"),/alt="Zeca"/);
   assert.match(run("boardNpcVisuals(db.quests.find(q=>q.npc==='Padre Lúcifer'))"),/Padre Lúcifer/);
-  assert.doesNotMatch(run("boardNpcVisuals(db.quests.find(q=>q.npc==='Padre Lúcifer'))"),/<img[^>]+alt="Padre Lúcifer"/);
+  assert.match(run("boardNpcVisuals(db.quests.find(q=>q.npc==='Padre Lúcifer'))"),/<img[^>]+alt="Padre Lúcifer"/);
 
   // Shared prerequisites must remain scoped to the dependent Eden missions.
   for(const title of ['Banquete Real','Terra Gloria','Novo Mundo · acesso rápido','Alternativa ao acesso rápido · Outra Dimensão']) assert.ok(rudus.includes(title),title);
@@ -312,7 +312,10 @@ setImmediate(()=>{
   // Even in the native shell, uninstalled reference images retain an explicit source.
   run("window.EdenGitVisuals.get=()=>''");
   assert.match(run("monsterReferenceLinks({objectives:[{action:'caçar',target:'Megalodon'}]})"),/href="https:\/\/ragnaplace\.com\/pt\/ro\/latam\/mob\/1064"/);
+  run("seraviImageBackup=db.npcReferences['comodo 166/137'].image");
+  run("delete db.npcReferences['comodo 166/137'].image");
   assert.match(run("npcReferenceLink('comodo 166/137')"),/Ver ficha online/);
+  run("db.npcReferences['comodo 166/137'].image=seraviImageBackup");
   run("delete db.itemReferences['Areia Molhada'].image");
   assert.match(run("pendingItemLinks({objectives:[{action:'coletar',target:'Areia Molhada'}]})"),/href="https:\/\/ragnaplace\.com\/pt\/ro\/latam\/item\/7124"/);
   run("db.itemReferences['Areia Molhada'].image=savedItemImg");
@@ -332,7 +335,7 @@ setImmediate(()=>{
   assert.match(run("visualSettings()"),/Mapas de missões <b>245\/245/);
   run("window.EdenVisuals.get=()=>''");
 
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>245/320','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>245/245'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>266/320','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>245/245'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>43\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");

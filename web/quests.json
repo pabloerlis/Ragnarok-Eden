@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.25",
+  "version": "1.27.26",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -21720,7 +21720,12 @@
       "id": 2973,
       "name": "Biólogo",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/2973",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5666/cara-bem-vestido"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5666/cara-bem-vestido",
+      "image": {
+        "path": "assets/npcs/2973.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-798_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "izlu2dun 108/68": {
       "id": 2974,
@@ -21797,7 +21802,12 @@
     "comodo 166/137": {
       "id": 1078,
       "name": "Seravi",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/1078/seravi"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1078/seravi",
+      "image": {
+        "path": "assets/npcs/1078.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-52_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "comodo 249/300": {
       "id": 1079,
@@ -21838,7 +21848,12 @@
     "iz_dun02 228/229": {
       "id": 2958,
       "name": "Membro Kysekili",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/2958/membro-kysekili"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2958/membro-kysekili",
+      "image": {
+        "path": "assets/npcs/2958.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-582_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "alberta 154/224": {
       "id": 125,
@@ -21886,7 +21901,12 @@
       "id": 190,
       "name": "Fantasma do Drake",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/190/fantasma-do-drake",
-      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/190/drakes-ghost"
+      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/190/drakes-ghost",
+      "image": {
+        "path": "assets/npcs/190.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-969_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "hugel 100/149": {
       "id": 2575,
@@ -22391,13 +22411,23 @@
       "id": 333,
       "name": "Senhora de Idade",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/333/senhora-de-idade",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/aldebaran"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/aldebaran",
+      "image": {
+        "path": "assets/npcs/333.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-74_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "yuno_fild01 196/154": {
       "id": 8364,
       "name": "Guarda da Fronteira",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/8364/guarda-da-fronteira",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild01",
+      "image": {
+        "path": "assets/npcs/8364.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-105_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "yuno_fild01 189/154": {
       "id": 8366,
@@ -22596,13 +22626,23 @@
       "id": 8617,
       "name": "Diligente do Museu",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/8617/diligente-do-museu",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild03"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/yuno_fild03",
+      "image": {
+        "path": "assets/npcs/8617.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-632_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "glast_01 213/294": {
       "id": 2117,
       "name": "Padre Lúcifer",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/2117/padre-lucifer",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/glast_01"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/glast_01",
+      "image": {
+        "path": "assets/npcs/2117.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-60_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "glast_01 67/193": {
       "id": 2118,
@@ -22680,25 +22720,45 @@
       "id": 6902,
       "name": "Fazendeiro Cheda",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/6902/fazendeiro-cheda",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6902/fazendeiro-cheda"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6902/fazendeiro-cheda",
+      "image": {
+        "path": "assets/npcs/6902.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-929_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "ra_fild01 225/325": {
       "id": 6739,
       "name": "Caçador Sarim",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/6739/cacador-sarim",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6996/vendedor-de-reliquias-sagradas"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6996/vendedor-de-reliquias-sagradas",
+      "image": {
+        "path": "assets/npcs/6739.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-943_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "ice_dun01 149/168": {
       "id": 2714,
       "name": "Amigo do Mago",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/2714/amigo-do-mago",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ice_dun01/caverna-de-gelo-1"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ice_dun01/caverna-de-gelo-1",
+      "image": {
+        "path": "assets/npcs/2714.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-704_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "tha_t01 160/84": {
       "id": 7517,
       "name": "Felícia",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/7517/felicia",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/tha_t01/torre-de-thanatos-1"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/tha_t01/torre-de-thanatos-1",
+      "image": {
+        "path": "assets/npcs/7517.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10166_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "tha_t01 162/84": {
       "id": 7518,
@@ -22717,13 +22777,23 @@
       "id": 6904,
       "name": "Noviça Thelma",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/6904/novica-thelma",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6904/novica-thelma"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6904/novica-thelma",
+      "image": {
+        "path": "assets/npcs/6904.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-916_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "lighthalzen 328/202": {
       "id": 3895,
       "name": "Vestígios",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/3895/vestigios",
-      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/3895/traces-of-a-bonfire"
+      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/3895/traces-of-a-bonfire",
+      "image": {
+        "path": "assets/npcs/3895.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-649_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "geffen 129/46": {
       "id": 1980,
@@ -22753,19 +22823,34 @@
       "id": 6746,
       "name": "Caçador Harim",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/6746/cacador-harim",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6746/cacador-harim"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6746/cacador-harim",
+      "image": {
+        "path": "assets/npcs/6746.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-928_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "veins 183/91": {
       "id": 7922,
       "name": "Jardineira Minne",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/7922/jardineira-minne",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7922/jardineira-minne"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7922/jardineira-minne",
+      "image": {
+        "path": "assets/npcs/7922.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-914_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "veins 157/29": {
       "id": 7923,
       "name": "Vigia de Veins",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/7923/vigia-de-veins",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7570/yis"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7570/yis",
+      "image": {
+        "path": "assets/npcs/7923.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-939_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "lighthalzen 200/314": {
       "id": 3891,
@@ -22784,25 +22869,45 @@
       "id": 3894,
       "name": "Leno",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/3894/leno",
-      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/3894/leno"
+      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/3894/leno",
+      "image": {
+        "path": "assets/npcs/3894.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-875_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "veins 182/130": {
       "id": 7921,
       "name": "Caetano",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/7921/caetano",
-      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/7921/craven"
+      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/7921/craven",
+      "image": {
+        "path": "assets/npcs/7921.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-574_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "mora 101/53": {
       "id": 4898,
       "name": "Lulu",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/4898/lulu",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/4898/lulu"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/4898/lulu",
+      "image": {
+        "path": "assets/npcs/4898.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-518_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "hugel 69/121": {
       "id": 2577,
       "name": "Nahadan",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/2577/nahadan",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/2577/nahadan"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/2577/nahadan",
+      "image": {
+        "path": "assets/npcs/2577.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-746_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     }
   },
   "boardReferences": {

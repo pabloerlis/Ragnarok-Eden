@@ -1,0 +1,218 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.26",
+  "origin": "render.ragnaplace.com gateway (action-0, frame-0)",
+  "identity": "classes de sprite confirmadas pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); renders verificados no navegador pelo proprietário e dimensões conferidas; constantes JT conferidas no ai4rei",
+  "images": [
+    {
+      "key": "npc:190",
+      "name": "Fantasma do Drake",
+      "spriteId": 969,
+      "spriteName": "JT_4_M_DRAKE",
+      "path": "assets/npcs/190.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-969_action-0_enableShadow-false.png",
+      "sha256": "986300131031a15f4c6a7423d8f1dc43b0489e31c3027b03b5575f5e6b14fff3",
+      "bytes": 3251
+    },
+    {
+      "key": "npc:333",
+      "name": "Senhora de Idade",
+      "spriteId": 74,
+      "spriteName": "JT_1_F_MERCHANT_02",
+      "path": "assets/npcs/333.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-74_action-0_enableShadow-false.png",
+      "sha256": "809a0b0ce64834fe610f883b41cdbf7d0e6a1e184cfa1be6d54187965f6d04c0",
+      "bytes": 2342
+    },
+    {
+      "key": "npc:1078",
+      "name": "Seravi",
+      "spriteId": 52,
+      "spriteName": "JT_1_M_HOF",
+      "path": "assets/npcs/1078.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-52_action-0_enableShadow-false.png",
+      "sha256": "a7633f44c4e23e98c19f68a9d2e3a5c5bb3c2702057bb2267250f8c5fd2d1c5a",
+      "bytes": 3465
+    },
+    {
+      "key": "npc:2117",
+      "name": "Padre Lúcifer",
+      "spriteId": 60,
+      "spriteName": "JT_1_M_PASTOR",
+      "path": "assets/npcs/2117.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-60_action-0_enableShadow-false.png",
+      "sha256": "ef48a1de7820ed36ba63a2919f4dd737917087705d78d273d516811151ac2479",
+      "bytes": 2808
+    },
+    {
+      "key": "npc:2577",
+      "name": "Nahadan",
+      "spriteId": 746,
+      "spriteName": "JT_4_F_MONK",
+      "path": "assets/npcs/2577.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-746_action-0_enableShadow-false.png",
+      "sha256": "73e97a910315281af46eeffef78f2bbd5cdd6c277701da55ebb479157e47c6f6",
+      "bytes": 2408
+    },
+    {
+      "key": "npc:2714",
+      "name": "Amigo do Mago",
+      "spriteId": 704,
+      "spriteName": "JT_4_M_BIBI",
+      "path": "assets/npcs/2714.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-704_action-0_enableShadow-false.png",
+      "sha256": "74775028fb9563a5e972c4de3626f5415081e65f77164b9b6f0dbe42ba55b841",
+      "bytes": 2178
+    },
+    {
+      "key": "npc:2958",
+      "name": "Membro Kysekili",
+      "spriteId": 582,
+      "spriteName": "JT_4_M_MALAYA",
+      "path": "assets/npcs/2958.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-582_action-0_enableShadow-false.png",
+      "sha256": "7d0251c1a194fc6c388a11f05db0b4fa64d989c2981bf81886a4c9bb0fb9fe16",
+      "bytes": 2752
+    },
+    {
+      "key": "npc:2973",
+      "name": "Biólogo",
+      "spriteId": 798,
+      "spriteName": "JT_4_M_NFMAN",
+      "path": "assets/npcs/2973.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-798_action-0_enableShadow-false.png",
+      "sha256": "4d20ce74595e2b069d7d90207ca3899515756f3849f1cd8d53a0e74aec87edd6",
+      "bytes": 2327
+    },
+    {
+      "key": "npc:3894",
+      "name": "Leno",
+      "spriteId": 875,
+      "spriteName": "JT_4_M_PECOKNIGHT",
+      "path": "assets/npcs/3894.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-875_action-0_enableShadow-false.png",
+      "sha256": "d1b6b8884e3eb3b721b840b395309e02352df84cb77a243470058b26d13edcf5",
+      "bytes": 3884
+    },
+    {
+      "key": "npc:3895",
+      "name": "Vestígios",
+      "spriteId": 649,
+      "spriteName": "JT_4_TRACE",
+      "path": "assets/npcs/3895.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-649_action-0_enableShadow-false.png",
+      "sha256": "9b071af10d6179660d48fa049add50a79bf22314835fad667b8cfb99e1146e5a",
+      "bytes": 1312
+    },
+    {
+      "key": "npc:4898",
+      "name": "Lulu",
+      "spriteId": 518,
+      "spriteName": "JT_4_F_RAFLE_PK",
+      "path": "assets/npcs/4898.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-518_action-0_enableShadow-false.png",
+      "sha256": "a5acbb46431a618076751ab6f280e13133c9d1b159aead7da82c939e03631e9e",
+      "bytes": 1918
+    },
+    {
+      "key": "npc:6739",
+      "name": "Caçador Sarim",
+      "spriteId": 943,
+      "spriteName": "JT_4_M_DESERT",
+      "path": "assets/npcs/6739.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-943_action-0_enableShadow-false.png",
+      "sha256": "d5b1f47294150d8bc9b4103f1b9f41389b3f8eb08cd761c58374e6eb54df5b31",
+      "bytes": 2646
+    },
+    {
+      "key": "npc:6746",
+      "name": "Caçador Harim",
+      "spriteId": 928,
+      "spriteName": "JT_4_M_MIDDLE1",
+      "path": "assets/npcs/6746.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-928_action-0_enableShadow-false.png",
+      "sha256": "ef70c03b466e6b0a210064c1db5bb356447319c652e4b9aabe4305b579f66252",
+      "bytes": 3134
+    },
+    {
+      "key": "npc:6902",
+      "name": "Fazendeiro Cheda",
+      "spriteId": 929,
+      "spriteName": "JT_4_M_MIDDLE",
+      "path": "assets/npcs/6902.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-929_action-0_enableShadow-false.png",
+      "sha256": "e71a8ff6fb4d940e28e5e09cbc431d7b03f707231af5e3620dd8ee6ed96375c9",
+      "bytes": 2527
+    },
+    {
+      "key": "npc:6904",
+      "name": "Noviça Thelma",
+      "spriteId": 916,
+      "spriteName": "JT_4_F_MASK1",
+      "path": "assets/npcs/6904.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-916_action-0_enableShadow-false.png",
+      "sha256": "a4c1a8bfe73b11c11bae2e4294cd3bad96986bfc66adf9c567a3593e708e5c9b",
+      "bytes": 2539
+    },
+    {
+      "key": "npc:7517",
+      "name": "Felícia",
+      "spriteId": 10166,
+      "spriteName": "JT_4_DR_F_02",
+      "path": "assets/npcs/7517.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10166_action-0_enableShadow-false.png",
+      "sha256": "a335fee22e954958e82bcd53264038dd280eda84d4db504468244b84478e73fa",
+      "bytes": 1898
+    },
+    {
+      "key": "npc:7921",
+      "name": "Caetano",
+      "spriteId": 574,
+      "spriteName": "JT_4_M_BARYO_OLD",
+      "path": "assets/npcs/7921.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-574_action-0_enableShadow-false.png",
+      "sha256": "80d94fbc7db33e2cad76a8e6ec69cea157beef9a94916eec7454f6bf4bcaeb6b",
+      "bytes": 2033
+    },
+    {
+      "key": "npc:7922",
+      "name": "Jardineira Minne",
+      "spriteId": 914,
+      "spriteName": "JT_4_F_CHILD",
+      "path": "assets/npcs/7922.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-914_action-0_enableShadow-false.png",
+      "sha256": "ad7f738284816e5ab04b69c1b635a31ed76c25e27253ff4b612e4d8184a1bd04",
+      "bytes": 2261
+    },
+    {
+      "key": "npc:7923",
+      "name": "Vigia de Veins",
+      "spriteId": 939,
+      "spriteName": "JT_4_DST_SOLDIER",
+      "path": "assets/npcs/7923.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-939_action-0_enableShadow-false.png",
+      "sha256": "67fefbe69987580139cf4ab69c3696b4a459b27d7eb0d7a877441c0e5535855a",
+      "bytes": 3248
+    },
+    {
+      "key": "npc:8364",
+      "name": "Guarda da Fronteira",
+      "spriteId": 105,
+      "spriteName": "JT_8W_SOLDIER",
+      "path": "assets/npcs/8364.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-105_action-0_enableShadow-false.png",
+      "sha256": "812a9c8973f0b40cb72241cb42e602478a88b5a39fc71b9ae0f43271a637ba4c",
+      "bytes": 3125
+    },
+    {
+      "key": "npc:8617",
+      "name": "Diligente do Museu",
+      "spriteId": 632,
+      "spriteName": "JT_4_M_GUNSLINGER",
+      "path": "assets/npcs/8617.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-632_action-0_enableShadow-false.png",
+      "sha256": "06027543811c6588e637ac4cb9d0c767a02d0f5180edb46811fe97868d48531b",
+      "bytes": 2749
+    }
+  ]
+}

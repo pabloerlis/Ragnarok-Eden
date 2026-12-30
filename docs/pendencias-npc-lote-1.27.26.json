@@ -1,0 +1,238 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.26",
+  "method": "Lote executado a partir de docs/pendencias-visuais-placas-1.27.25.json: classes de sprite confirmadas pelo proprietário por ficha LATAM em 1.27.22–1.27.25; renders do gateway com URL verificada pelo proprietário no navegador; dimensões intrínsecas conferidas contra as registradas no documento; constantes JT conferidas no ai4rei NPC list.",
+  "entries": [
+    {
+      "id": 190,
+      "name": "Fantasma do Drake",
+      "coords": [
+        "alberta_in 70/185"
+      ],
+      "spriteClass": 969,
+      "spriteName": "JT_4_M_DRAKE",
+      "evidence": "Classe de sprite 969 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 56x118 conferidas no arquivo baixado); constante JT_4_M_DRAKE no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 333,
+      "name": "Senhora de Idade",
+      "coords": [
+        "aldebaran 114/180"
+      ],
+      "spriteClass": 74,
+      "spriteName": "JT_1_F_MERCHANT_02",
+      "evidence": "Classe de sprite 74 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 36x95 conferidas no arquivo baixado); constante JT_1_F_MERCHANT_02 no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 1078,
+      "name": "Seravi",
+      "coords": [
+        "comodo 166/137"
+      ],
+      "spriteClass": 52,
+      "spriteName": "JT_1_M_HOF",
+      "evidence": "Classe de sprite 52 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 61x120 conferidas no arquivo baixado); constante JT_1_M_HOF no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 2117,
+      "name": "Padre Lúcifer",
+      "coords": [
+        "glast_01 213/294"
+      ],
+      "spriteClass": 60,
+      "spriteName": "JT_1_M_PASTOR",
+      "evidence": "Classe de sprite 60 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 63x101 conferidas no arquivo baixado); constante JT_1_M_PASTOR no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 2577,
+      "name": "Nahadan",
+      "coords": [
+        "hugel 69/121"
+      ],
+      "spriteClass": 746,
+      "spriteName": "JT_4_F_MONK",
+      "evidence": "Classe de sprite 746 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 51x89 conferidas no arquivo baixado); constante JT_4_F_MONK no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 2714,
+      "name": "Amigo do Mago",
+      "coords": [
+        "ice_dun01 149/168"
+      ],
+      "spriteClass": 704,
+      "spriteName": "JT_4_M_BIBI",
+      "evidence": "Classe de sprite 704 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 0x0 conferidas no arquivo baixado); constante JT_4_M_BIBI no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 2958,
+      "name": "Membro Kysekili",
+      "coords": [
+        "iz_dun02 228/229"
+      ],
+      "spriteClass": 582,
+      "spriteName": "JT_4_M_MALAYA",
+      "evidence": "Classe de sprite 582 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 40x100 conferidas no arquivo baixado); constante JT_4_M_MALAYA no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 2973,
+      "name": "Biólogo",
+      "coords": [
+        "izlu2dun 105/68"
+      ],
+      "spriteClass": 798,
+      "spriteName": "JT_4_M_NFMAN",
+      "evidence": "Classe de sprite 798 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 37x96 conferidas no arquivo baixado); constante JT_4_M_NFMAN no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 3894,
+      "name": "Leno",
+      "coords": [
+        "lighthalzen 208/314"
+      ],
+      "spriteClass": 875,
+      "spriteName": "JT_4_M_PECOKNIGHT",
+      "evidence": "Classe de sprite 875 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 71x116 conferidas no arquivo baixado); constante JT_4_M_PECOKNIGHT no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 3895,
+      "name": "Vestígios",
+      "coords": [
+        "lighthalzen 328/202"
+      ],
+      "spriteClass": 649,
+      "spriteName": "JT_4_TRACE",
+      "evidence": "Classe de sprite 649 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 59x39 conferidas no arquivo baixado); constante JT_4_TRACE no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 4898,
+      "name": "Lulu",
+      "coords": [
+        "mora 101/53"
+      ],
+      "spriteClass": 518,
+      "spriteName": "JT_4_F_RAFLE_PK",
+      "evidence": "Classe de sprite 518 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 44x53 conferidas no arquivo baixado); constante JT_4_F_RAFLE_PK no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 6739,
+      "name": "Caçador Sarim",
+      "coords": [
+        "ra_fild01 225/325"
+      ],
+      "spriteClass": 943,
+      "spriteName": "JT_4_M_DESERT",
+      "evidence": "Classe de sprite 943 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 41x98 conferidas no arquivo baixado); constante JT_4_M_DESERT no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 6746,
+      "name": "Caçador Harim",
+      "coords": [
+        "ra_fild08 274/352"
+      ],
+      "spriteClass": 928,
+      "spriteName": "JT_4_M_MIDDLE1",
+      "evidence": "Classe de sprite 928 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 50x110 conferidas no arquivo baixado); constante JT_4_M_MIDDLE1 no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 6902,
+      "name": "Fazendeiro Cheda",
+      "coords": [
+        "rachel 247/120"
+      ],
+      "spriteClass": 929,
+      "spriteName": "JT_4_M_MIDDLE",
+      "evidence": "Classe de sprite 929 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 40x95 conferidas no arquivo baixado); constante JT_4_M_MIDDLE no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 6904,
+      "name": "Noviça Thelma",
+      "coords": [
+        "rachel 161/243"
+      ],
+      "spriteClass": 916,
+      "spriteName": "JT_4_F_MASK1",
+      "evidence": "Classe de sprite 916 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 44x106 conferidas no arquivo baixado); constante JT_4_F_MASK1 no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 7517,
+      "name": "Felícia",
+      "coords": [
+        "tha_t01 160/84"
+      ],
+      "spriteClass": 10166,
+      "spriteName": "JT_4_DR_F_02",
+      "evidence": "Classe de sprite 10166 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 33x66 conferidas no arquivo baixado); constante JT_4_DR_F_02 no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 7921,
+      "name": "Caetano",
+      "coords": [
+        "veins 182/130"
+      ],
+      "spriteClass": 574,
+      "spriteName": "JT_4_M_BARYO_OLD",
+      "evidence": "Classe de sprite 574 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 36x96 conferidas no arquivo baixado); constante JT_4_M_BARYO_OLD no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 7922,
+      "name": "Jardineira Minne",
+      "coords": [
+        "veins 183/91"
+      ],
+      "spriteClass": 914,
+      "spriteName": "JT_4_F_CHILD",
+      "evidence": "Classe de sprite 914 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 38x85 conferidas no arquivo baixado); constante JT_4_F_CHILD no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 7923,
+      "name": "Vigia de Veins",
+      "coords": [
+        "veins 157/29"
+      ],
+      "spriteClass": 939,
+      "spriteName": "JT_4_DST_SOLDIER",
+      "evidence": "Classe de sprite 939 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 69x100 conferidas no arquivo baixado); constante JT_4_DST_SOLDIER no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 8364,
+      "name": "Guarda da Fronteira",
+      "coords": [
+        "yuno_fild01 196/154"
+      ],
+      "spriteClass": 105,
+      "spriteName": "JT_8W_SOLDIER",
+      "evidence": "Classe de sprite 105 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 67x119 conferidas no arquivo baixado); constante JT_8W_SOLDIER no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    },
+    {
+      "id": 8617,
+      "name": "Diligente do Museu",
+      "coords": [
+        "yuno_fild03 40/150"
+      ],
+      "spriteClass": 632,
+      "spriteName": "JT_4_M_GUNSLINGER",
+      "evidence": "Classe de sprite 632 confirmada pelo proprietador por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json); render verificado no navegador pelo proprietador (dimensoes 54x101 conferidas no arquivo baixado); constante JT_4_M_GUNSLINGER no ai4rei",
+      "evidenceType": "ficha-latam-proprietario"
+    }
+  ]
+}
