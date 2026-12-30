@@ -269,7 +269,7 @@ public class MainActivity extends Activity {
             if(hash.equals(installedHash)){terminal="current";message="Você já está na versão mais recente.";return;}
             progress("manifest",0,0,0,0,"","");
             JSONObject m=new JSONObject(new String(manifest,StandardCharsets.UTF_8));
-            if(m.getInt("schema")!=1 || m.optInt("minShell",1)>5)throw new IOException("A versão requer um novo aplicativo-base.");
+            if(m.getInt("schema")!=1 || m.optInt("minShell",1)>6)throw new IOException("A versão requer um novo aplicativo-base.");
             JSONArray files=m.getJSONArray("files");numberOfFiles=files.length();if(numberOfFiles>300)throw new IOException("Manifesto excede o limite.");
             Set<String> paths=new HashSet<>();
             int fullTotal=0, eagerFiles=0;
@@ -406,4 +406,16 @@ public class MainActivity extends Activity {
     private static void delete(File f){if(f.isDirectory()){File[] a=f.listFiles();if(a!=null)for(File x:a)delete(x);}f.delete();}
     private void cleanup(String keep){File[] a=store.listFiles();if(a!=null)for(File f:a)if(f.getName().matches("[a-f0-9]{64}")&&!f.getName().equals(keep))delete(f);}
     @Override protected void onDestroy(){if(web!=null){web.removeJavascriptInterface("EdenHost");web.destroy();}executor.shutdown();super.onDestroy();}
+    @Override public void onBackPressed(){
+        if(web==null){super.onBackPressed();return;}
+        // Android back mirrors the in-app "Voltar": the page closes any open
+        // native dialog first (window.edenAndroidBack), then the WebView walks
+        // the mission-window history (pushState/popstate, same document).
+        // Only with nothing left does back leave the app.
+        web.evaluateJavascript("window.edenAndroidBack?window.edenAndroidBack():false", value -> {
+            if("true".equals(value))return;
+            if(web.canGoBack())web.goBack();
+            else finish();
+        });
+    }
 }

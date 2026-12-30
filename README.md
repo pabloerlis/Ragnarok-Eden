@@ -41,6 +41,11 @@ O script `scripts/build-personal-offline.py` oferece uma cópia HTML **privada e
 - No APK-base 1, a interface usa uma barra indeterminada sem inventar percentual; a camada nativa antiga só informa o resultado final. O pacote web mantém `minShell: 1`. Para progresso completo, é necessário instalar o APK-base 2 uma única vez, disponível em [Actions](https://github.com/pabloerlis/Ragnarok-Eden/actions/runs/51932129656), desde que a assinatura seja compatível. Exporte o backup antes; não desinstale o APK anterior sem backup. Depois, as atualizações apenas web continuam pelo botão Atualizar.
 - O protocolo preserva a origem WebView, as verificações SHA-256, o armazenamento local e a instalação em staging. A interface bloqueia o botão durante a operação, mostra falhas/versão atual e restaura o último resultado após recarregar a WebView.
 
+## Voltar do Android (v1.30.2 / APK-base 6)
+
+- No APK-base 6, o voltar do sistema (botão ou gesto) espelha o botão **Voltar** das janelas: fecha primeiro o diálogo aberto (novo personagem, backup, importar imagens, limpar rota), depois volta uma janela de missão pela mesma navegação do aplicativo e só sai quando não há mais nada aberto. Nas bases anteriores, o voltar do Android sai do aplicativo; o botão interno segue funcionando em todas as versões.
+- O mecanismo é o histórico do próprio WebView (mesmo documento, `pushState`/`popstate`) mais o gancho `window.edenAndroidBack` do conteúdo; o pacote web 1.30.2 é compatível com as bases antigas — o comportamento novo aparece ao instalar o APK-base 6 (release `v6.0.0-lab`), com o mesmo botão **Atualizar** para o conteúdo.
+
 ## Correção de nomenclatura de BioLab (v1.16.1–1.16.2)
 - A caçada especial nível 130 exibe **Laurell Weinder Alfa — Cobaia Mago**; buscas pelos nomes alternativos Laura Wendell Alfa e Laura Wendel Alpha também encontram a missão. O objetivo exato, o ID e o progresso permanecem inalterados.
 - A variante Alfa tem 3 exemplares cadastrados no BioLab 2, com respawn de 3 min nas bases LATAM; a nota do objetivo diferencia a população do mapa da meta da caçada especial, que ainda depende de confirmação em jogo. A Cobaia Mago regular exige 30 abates.

@@ -190,6 +190,13 @@ setImmediate(()=>{
   navClick('sheet-close');flushHistory();
   assert.equal(run('sheetStack.length'),0);
   delete context.window.history;
+  // The Android shell consults this hook on system back: it must close the
+  // top-most native dialog and report true, or report false when none is open.
+  assert.equal(run("window.edenAndroidBack()"),false);
+  run("var edenDialogFake={id:'profile-dialog',closed:false,close(){edenDialogFake.closed=true}};var edenQSA=document.querySelectorAll;document.querySelectorAll=s=>s==='dialog[open]'?[edenDialogFake]:edenQSA(s);");
+  assert.equal(run("window.edenAndroidBack()"),true);
+  assert.equal(run("edenDialogFake.closed"),true);
+  run("document.querySelectorAll=edenQSA");
   // The old inline presentation remains selectable.
   run("getPrefs().missionPresentation='inline'");
   navClick('mission-toggle',qid);

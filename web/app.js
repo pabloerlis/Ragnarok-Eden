@@ -1613,6 +1613,15 @@ window.addEventListener?.('popstate',ev=>{
   }else if(sheetStack.length){sheetHistoryManaged=false;applySheetStack([],'back');}
 });
 $('#mission-sheet').addEventListener('cancel',ev=>{ev.preventDefault();sheetGoTo(sheetStack.length-1);});
+// The Android shell consults this hook on the system back: it closes the
+// top-most native dialog (profile, backup, import, clear-route). The mission
+// window is deliberately excluded — it owns the browser history, so the
+// shell's WebView goBack() walks it through popstate instead.
+window.edenAndroidBack=function(){
+  const open=[...document.querySelectorAll('dialog[open]')].filter(d=>d.id!=='mission-sheet');
+  if(open.length){open[open.length-1].close();return true;}
+  return false;
+};
 function render() {
   if(!db)return;
   const focus=focusKey(document.activeElement);

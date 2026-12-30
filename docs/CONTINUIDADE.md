@@ -2,6 +2,15 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.2 — 31/12/2026
+
+- **Voltar do Android (pedido do proprietário):** o voltar do sistema (botão ou gesto) agora espelha o botão **Voltar** das janelas de missão, em vez de sair do aplicativo. Ordem de precedência: fecha o diálogo nativo aberto (novo personagem, backup, importar imagens, limpar rota), depois volta uma janela de missão pela navegação já existente e só sai com nada aberto.
+- Como foi feito: `onBackPressed` no MainActivity consulta a página (`window.edenAndroidBack`, novo gancho em app.js que fecha o diálogo `dialog[open]` mais alto, exceto a janela de missão); sem diálogo, `web.canGoBack()` → `web.goBack()`, que dispara o `popstate` do histórico mesmo-documento (pushState/popstate do 1.29.0) e volta a janela; com histórico vazio, comportamento padrão de saída. Sem androidx; o manifest não ativa o predictive-back, então `onBackPressed` segue recebendo o gesto em targetSdk 34.
+- **Exige a instalação do APK-base 6** (release `v6.0.0-lab`; versionCode 6, versionName 6.0.0-lab, `minShell` aceito até 6). O arquivo `.github/workflows/build-android.yml` não pôde ser alterado por este token (falta a permissão Workflows no PAT) — o release foi publicado manualmente pela API com o APK compilado pelo CI, e a definição pretendida do workflow está salva em [docs/build-android-v6.yml](build-android-v6.yml) para o proprietário aplicar (ou conceder a permissão Workflows ao token). O gancho web é aditivo: nas bases antigas nunca é chamado, o pacote 1.30.2 permanece compatível com shell 5 e o conteúdo segue atualizando pelo botão **Atualizar** sem trocar de APK.
+- Testes: nova suíte `androidBack` no test-journey.js — em navegador real, `page.goBack()` fecha a janela de missão aberta (mesmo caminho do WebView) e o gancho fecha o diálogo de novo personagem retornando true/false conforme o estado; asserções do gancho no test-web.js (fecha o diálogo simulado; false sem diálogos). Validador, 6 suítes Python e 16 JS aprovados. Compilação do shell verificada pelo workflow *Compilar APK laboratório* no push (android/**).
+- Cobertura visual e catálogo de missões inalterados (388/388 pontos; 343 missões). Conteúdo 1.30.2.
+- Próxima ação no RETOMADA.md: proprietário instala a base 6 (backup antes) e confere o voltar nas três situações; lacunas visuais seguem as mesmas (3 capturas regionais, ocorrências sem ID).
+
 ## Lote 1.30.1 — 31/12/2026
 
 - **Fila de classes fechada: todo ID numérico do catálogo agora tem imagem.** O proprietário confirmou a busca fixa do 1.30.0 no Android e pediu o avanço das pendências; a fila [fila-atual-npc-por-classe.json](fila-atual-npc-por-classe.json) (78 IDs NPC em 55 classes, todas com classe confirmada por ficha LATAM indexada e nenhuma com candidato local) foi renderizada inteira pelo gateway.

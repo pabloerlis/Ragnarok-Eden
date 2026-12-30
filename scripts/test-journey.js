@@ -331,7 +331,35 @@ async function stickySearch(browser){
   console.log('OK: busca fixa no topo em Placas, Minha rota e Acessos; busca interna acima da própria lista.');
  }finally{await ctx.close();}
 }
+async function androidBack(browser){
+ const {ctx,page,badRequests,errors}=await launchPage(browser);
+ try{
+  // The shell routes Android back to WebView goBack(). Same-document history
+  // pushed by the mission sheet must close it via popstate, like the in-app
+  // Voltar button.
+  await page.evaluate(()=>{getPrefs().missionPresentation='sheets';persist();render();});
+  await page.waitForSelector('.board-list');
+  const board=page.locator('.board-toggle');
+  if(!await board.first().evaluate(e=>e.getAttribute('aria-expanded')==='true'))await board.first().click();
+  await page.waitForSelector('[data-quest]:visible');
+  const card=page.locator('[data-quest]').first();
+  await card.locator('[data-action="mission-toggle"]').first().click();
+  await page.waitForSelector('#mission-sheet[open]');
+  await page.goBack();
+  await page.waitForFunction(()=>!document.querySelector('#mission-sheet[open]'));
+  // The page hook must close the top-most native dialog and report true;
+  // with nothing open it reports false so the shell can exit.
+  await page.locator('#new-profile').click();
+  await page.waitForSelector('#profile-dialog[open]');
+  assert.equal(await page.evaluate(()=>window.edenAndroidBack()),true);
+  assert.equal(await page.locator('#profile-dialog[open]').count(),0,'gancho fecha o diálogo aberto');
+  assert.equal(await page.evaluate(()=>window.edenAndroidBack()),false);
+  assert.deepEqual(errors,[],'Android back JS/CSP errors');
+  assert.deepEqual(badRequests,[],'Android back external requests');
+  console.log('OK: voltar do Android fecha janela de missão pelo histórico e diálogos pelo gancho da página.');
+ }finally{await ctx.close();}
+}
 (async()=>{
  const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader']});
- try{await desktop(browser);await mobile(browser);await facets(browser);await stickySearch(browser);}finally{await browser.close();}
+ try{await desktop(browser);await mobile(browser);await facets(browser);await stickySearch(browser);await androidBack(browser);}finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});
