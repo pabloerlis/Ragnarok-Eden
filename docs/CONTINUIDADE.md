@@ -298,3 +298,8 @@ Execute [RETOMADA.md](RETOMADA.md), seção **Próxima ação**, usando os núme
 
 - ROLA Tools confirma as capturas rotuladas das Caixas Antigas e do Objeto Suspeito (passos 5 e 8 da Missão Regional de Alberta); URLs de evidência na fila de aquisição. A cadeia do Poço foi corroborada pelo guia de Payon e pela ficha kRO 47165 do Divine Pride, mas o raster da classe #844 não é um poço reconhecível. Não o usar como substituto.
 - RateMyRagnarok oferece um segundo índice de classes, incluindo #52 (1_m_hof) de Seravi. Nenhuma captura ou sprite novo incorporado; cobertura 86/110. A fila distingue evidência visual online de imagem instalada.
+
+### 1.27.25 — confirmação das fontes PNG restantes
+
+- Os 20 frames frontais LATAM restantes, incluindo Seravi, carregaram no navegador como imagens com dimensões conhecidas; Amigo do Mago já estava verificado no lote anterior. A fila JSON registra todas as 21 URLs e dimensões disponíveis. As capturas de Alberta permanecem como referências; Poço ainda sem raster inequívoco.
+- Nenhum arquivo de imagem foi instalado. Cobertura visual direta 86/110 NPCs e objetos, versão web inalterada. Retomar pela incorporação de acervo real, não pela repetição da busca de URLs.

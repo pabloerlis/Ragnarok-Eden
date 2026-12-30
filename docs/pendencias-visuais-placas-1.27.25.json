@@ -32,9 +32,11 @@
       ],
       "visualEvidence": {
         "status": "rendered-png-verified-not-installed",
-        "page": "https://ragnaplace.com/en/ro/sprite/52/jt1mhof",
-        "image": "https://render.ragnaplace.com/c/gateway-iro_job-52_action-0_frame-0_enableShadow-false.png",
-        "note": "Frame frontal real exibido em 30/12/2026; a própria ficha LATAM identifica a classe compartilhada 52. O visualizador usa iRO; confirmar identidade e bytes no pipeline antes de instalar."
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/1078/seravi",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-52_action-0_frame-0_enableShadow-false.png",
+        "width": 61,
+        "height": 120,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
       }
     },
     {
@@ -56,7 +58,15 @@
       "npcId": 2973,
       "spriteClass": 798,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-2973.png"
+      "expectedFile": "npc-2973.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/2973",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-798_action-0_frame-0_enableShadow-false.png",
+        "width": 37,
+        "height": 96,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "object:alberta-caixas-antigas",
@@ -124,7 +134,15 @@
       "npcId": 190,
       "spriteClass": 969,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-190.png"
+      "expectedFile": "npc-190.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/190/fantasma-do-drake",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-969_action-0_frame-0_enableShadow-false.png",
+        "width": 56,
+        "height": 118,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:2958",
@@ -145,7 +163,15 @@
       "npcId": 2958,
       "spriteClass": 582,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-2958.png"
+      "expectedFile": "npc-2958.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/2958/membro-kysekili",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-582_action-0_frame-0_enableShadow-false.png",
+        "width": 40,
+        "height": 100,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "object:alberta-objeto-suspeito",
@@ -245,7 +271,15 @@
       "npcId": 7921,
       "spriteClass": 574,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-7921.png"
+      "expectedFile": "npc-7921.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/7921/caetano",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-574_action-0_frame-0_enableShadow-false.png",
+        "width": 36,
+        "height": 96,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:8364",
@@ -266,7 +300,15 @@
       "npcId": 8364,
       "spriteClass": 105,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-8364.png"
+      "expectedFile": "npc-8364.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/8364/guarda-da-fronteira",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-105_action-0_frame-0_enableShadow-false.png",
+        "width": 67,
+        "height": 119,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:3894",
@@ -287,7 +329,15 @@
       "npcId": 3894,
       "spriteClass": 875,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-3894.png"
+      "expectedFile": "npc-3894.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/3894/leno",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-875_action-0_frame-0_enableShadow-false.png",
+        "width": 71,
+        "height": 116,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:333",
@@ -308,7 +358,15 @@
       "npcId": 333,
       "spriteClass": 74,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-333.png"
+      "expectedFile": "npc-333.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/333/senhora-de-idade",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-74_action-0_frame-0_enableShadow-false.png",
+        "width": 36,
+        "height": 95,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:2714",
@@ -356,7 +414,15 @@
       "npcId": 6746,
       "spriteClass": 928,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-6746.png"
+      "expectedFile": "npc-6746.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/6746/cacador-harim",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-928_action-0_frame-0_enableShadow-false.png",
+        "width": 50,
+        "height": 110,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:6739",
@@ -377,7 +443,15 @@
       "npcId": 6739,
       "spriteClass": 943,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-6739.png"
+      "expectedFile": "npc-6739.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/6739/cacador-sarim",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-943_action-0_frame-0_enableShadow-false.png",
+        "width": 41,
+        "height": 98,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:8617",
@@ -398,7 +472,15 @@
       "npcId": 8617,
       "spriteClass": 632,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-8617.png"
+      "expectedFile": "npc-8617.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/8617/diligente-do-museu",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-632_action-0_frame-0_enableShadow-false.png",
+        "width": 54,
+        "height": 101,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:6902",
@@ -419,7 +501,15 @@
       "npcId": 6902,
       "spriteClass": 929,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-6902.png"
+      "expectedFile": "npc-6902.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/6902/fazendeiro-cheda",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-929_action-0_frame-0_enableShadow-false.png",
+        "width": 40,
+        "height": 95,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:7517",
@@ -440,7 +530,15 @@
       "npcId": 7517,
       "spriteClass": 10166,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-7517.png"
+      "expectedFile": "npc-7517.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/7517/felicia",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-10166_action-0_frame-0_enableShadow-false.png",
+        "width": 33,
+        "height": 66,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:7922",
@@ -461,7 +559,15 @@
       "npcId": 7922,
       "spriteClass": 914,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-7922.png"
+      "expectedFile": "npc-7922.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/7922/jardineira-minne",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-914_action-0_frame-0_enableShadow-false.png",
+        "width": 38,
+        "height": 85,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:2117",
@@ -482,7 +588,15 @@
       "npcId": 2117,
       "spriteClass": 60,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-2117.png"
+      "expectedFile": "npc-2117.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/2117/padre-lucifer",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-60_action-0_frame-0_enableShadow-false.png",
+        "width": 63,
+        "height": 101,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:7923",
@@ -503,7 +617,15 @@
       "npcId": 7923,
       "spriteClass": 939,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-7923.png"
+      "expectedFile": "npc-7923.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/7923/vigia-de-veins",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-939_action-0_frame-0_enableShadow-false.png",
+        "width": 69,
+        "height": 100,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:4898",
@@ -524,7 +646,15 @@
       "npcId": 4898,
       "spriteClass": 518,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-4898.png"
+      "expectedFile": "npc-4898.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/4898/lulu",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-518_action-0_frame-0_enableShadow-false.png",
+        "width": 44,
+        "height": 53,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:2577",
@@ -545,7 +675,15 @@
       "npcId": 2577,
       "spriteClass": 746,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-2577.png"
+      "expectedFile": "npc-2577.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/2577/nahadan",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-746_action-0_frame-0_enableShadow-false.png",
+        "width": 51,
+        "height": 89,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:6904",
@@ -566,7 +704,15 @@
       "npcId": 6904,
       "spriteClass": 916,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-6904.png"
+      "expectedFile": "npc-6904.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/6904/novica-thelma",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-916_action-0_frame-0_enableShadow-false.png",
+        "width": 44,
+        "height": 106,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     },
     {
       "key": "npc:3895",
@@ -587,12 +733,20 @@
       "npcId": 3895,
       "spriteClass": 649,
       "spriteClassEvidence": "docs/RETOMADA.md (lotes 1.27.22–1.27.25)",
-      "expectedFile": "npc-3895.png"
+      "expectedFile": "npc-3895.png",
+      "visualEvidence": {
+        "status": "rendered-png-verified-not-installed",
+        "page": "https://ragnaplace.com/pt/ro/latam/npc/3895/vestigios",
+        "image": "https://render.ragnaplace.com/c/gateway-laro_job-649_action-0_frame-0_enableShadow-false.png",
+        "width": 59,
+        "height": 39,
+        "note": "PNG carregado no navegador e dimensões intrínsecas confirmadas para a classe de sprite documentada. Não é imagem instalada."
+      }
     }
   ],
   "additionalSpriteIndex": {
     "url": "https://ratemyragnarok.com/npcs/",
     "note": "Índice de classes kRO; a classe #52 (1_m_hof) está disponível na listagem. Não usar classes como IDs de NPC LATAM. Não é pacote incorporado."
   },
-  "nextAcquisitionAction": "Começar pelos dois PNGs renderizados verificados (Seravi e Amigo do Mago), usando os nomes expectedFile. Baixar pela página do sprite, validar bytes e classe e executar o pipeline visual existente. Para os demais NPCs, seguir o link Ver sprite da ficha LATAM e selecionar o frame frontal ou Baixar PNG; não confundir número de NPC com classe, nem supor chave de servidor única. Os objetos continuam separados. Não considerar o novo material integrado até passar pelo pipeline e aparecer no catálogo instalado."
+  "nextAcquisitionAction": "Os 21 NPCs agora têm URL de PNG verificável registrada (20 conferidas neste lote no navegador, Amigo do Mago no lote anterior); conservar a correspondência por classe. As duas capturas de Alberta também estão referenciadas. O Poço ainda não tem imagem inequívoca. Não contabilizar URLs como imagens instaladas; falta acervo de entrada compatível e instalação pelo pipeline. Não repetir pesquisa das mesmas URLs."
 }
