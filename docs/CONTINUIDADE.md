@@ -2,6 +2,12 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Pesquisa complementar à 1.27.38 — 30/12/2026
+
+- Executor indisponível (`409 environment_offline`); continuada a pesquisa via conector GitHub e fontes LATAM. Confirmados Guarda da favela #3804 (classe 868, doador 3592) e Homem/Bruno #3901 (classe 47, doador 6401). Posições, fases e fontes em [pesquisa-terra-gloria-1.27.38.json](pesquisa-terra-gloria-1.27.38.json).
+- Os dois aliases aguardam instalação e validação; não foram contados como imagens. Catálogo, manifesto e STATUS_VISUAL permanecem idênticos à 1.27.38. Três objetos diretos permanecem pendentes.
+- Próximo passo: executar a integração dos dois aliases quando o executor voltar e testar antes da publicação da próxima versão de conteúdo.
+
 ## Lote 1.27.38 — 30/12/2026
 
 - Templário Real 6397, biblioteca 56/61, recebe o PNG existente de Ellond Lawrence 6469 (#751); preservada aproximação 57/61. Nenhum raster novo.

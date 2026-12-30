@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.38",
+  "status": "confirmed-identities-awaiting-installation-and-validation",
+  "reason": "Ambiente executor falhou na inicialização (409 environment_offline). Nenhuma alteração em web/ ou no manifesto, nenhuma nova imagem instalada.",
+  "identities": [
+    {
+      "kind": "npc",
+      "id": 3804,
+      "name": "Guarda",
+      "position": "lighthalzen 267/200",
+      "approach": "lighthalzen 266/200",
+      "spriteId": 868,
+      "constant": "JT_4_M_LGTGUARD",
+      "donor": 3592,
+      "donorPath": "assets/npcs/3592.png",
+      "donorCatalogRef": "https://ragnaplace.com/pt/ro/latam/npc/3592",
+      "targetUrl": "https://ragnaplace.com/pt/ro/latam/npc/3804/guarda",
+      "sources": [
+        "https://ragnaplace.com/pt/ro/wiki/browiki/Terra_Gloria",
+        "https://ragnaplace.com/pt/ro/latam/npc/3804/guarda",
+        "https://ragnaplace.com/pt/ro/sprite/868/jt4mlgtguard",
+        "https://ragnaplace.com/en/ro/br/npc/2390/guarda"
+      ],
+      "episode": "16-2",
+      "phase": "investigacao",
+      "step": "bairro",
+      "note": "Posição de aproximação 266/200 preservada; não tratar 184/292 como posição do NPC."
+    },
+    {
+      "kind": "npc",
+      "id": 3901,
+      "name": "Homem (Bruno)",
+      "position": "lighthalzen 309/263",
+      "spriteId": 47,
+      "constant": "JT_1_M_01",
+      "donor": 6401,
+      "donorPath": "assets/npcs/6401.png",
+      "donorCatalogRef": "https://ragnaplace.com/pt/ro/latam/npc/6401",
+      "targetUrl": "https://ragnaplace.com/en/ro/latam/npc/3901/man",
+      "sources": [
+        "https://ragnaplace.com/pt/ro/wiki/browiki/Terra_Gloria",
+        "https://ragnaplace.com/en/ro/latam/npc/3901/man",
+        "https://ragnaplace.com/en/ro/sprite/47/jt1m01",
+        "https://ragnaplace.com/en/ro/br/npc/2372/homem"
+      ],
+      "episode": "16-2",
+      "phase": "investigacao",
+      "step": "bruno",
+      "note": "Homem com sufixo ep162_02, posição exata; não confundir com 3899 ep162_01."
+    }
+  ],
+  "regionalObjects": {
+    "status": "still-missing-raster",
+    "keys": [
+      "object:alberta-caixas-antigas",
+      "object:alberta-objeto-suspeito",
+      "object:payon-poco"
+    ],
+    "note": "Evidência anterior permanece válida. Pesquisa por nomes e mapa não retornou novo identificador LATAM inequívoco."
+  },
+  "followup": "Na próxima sessão com executor: adicionar os dois pontos ao catálogo e associar os visuais das etapas em web/episodes.json e cópia correspondente de accessRoutes se existir; aplicar reuse-npc-sprites.py conservando os metadados dos doadores e comandos navi. Executar manifest.py, validate.py, visual-status.py e suítes. Conferir contagens efetivas, publicar versão seguinte."
+}
