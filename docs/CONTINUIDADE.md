@@ -322,3 +322,14 @@ Execute [RETOMADA.md](RETOMADA.md), seção **Próxima ação**, usando os núme
 - Evidência adicional registrada para o futuro: Cientista Doyeon tem segunda instância LATAM 1168 (Espaço Dimensional, JT_4_M_MAYOR #573 por ficha indexada) sem ponto/entidade rastreada no catálogo — fica para o inventário de texto livre. Ficha do doador de Mason Bender (4511) ainda sem JT no trecho indexado; ficha bRO do Prisioneiro 103GD214 (4479) visível mas sem sprite no trecho.
 - Constantes JT conferidas no ai4rei (10130, 10310, 968 — todas idênticas). Recibo: [visual-gateway-npcs-1.27.27.json](visual-gateway-npcs-1.27.27.json); evidências: [pendencias-npc-lote-1.27.27.json](pendencias-npc-lote-1.27.27.json). Manifesto 256/300.
 - Testes: validador, pacote, estáticos, pipeline, índice Git, incremental e as 16 suítes JS aprovados (contagem 269/320). Regressão de navegador no CI. Sem teste Android físico.
+
+## 30/12/2026 — 1.27.28, 4 NPCs por doadores LATAM indexados
+
+- Continuação da colheita (janela de busca reaberta após espera). Pontos NPC: 269→**273/320**.
+- **Ilustre Mascate 7007 = JT_4_M_REPAIR #851** — doador LATAM Link 3796 (ficha indexada: Sprites #851) lista Ilustre Mascate7007 em rebel_in 99/51, coordenada exata do catálogo.
+- **Ferreiro Jack 1612 = JT_4_M_MIDDLE1 #928** — doador LATAM Morador 8440 (sms02) lista Ferreiro Jack1612 no mesmo sprite.
+- **Entregador de Móveis 5886 = JT_1_M_HOF #52** — doador LATAM Coletor de Sucata 8102 (Sprites #52) lista Entregador de Móveis5886 · Prontera 68,68, coordenada exata.
+- **Homem Cansado 1663 = JT_4_M_SEAMAN #709** — doador LATAM Roberto 973 (Einbech) lista Homem Cansado1663 · Einbech 71,168, coordenada exata.
+- Candidatos documentados no recibo para a próxima janela: Mason Bender 7023 (#904 JT_4_M_KHMAN por ficha iRO 6343; doadores LATAM 4511/4683 confirmam o vínculo, JT ausente do trecho) e Empregada 6001 (NPC kRO 메이드 4506 lista a LATAM 6001 em ep16wig02 entre outros servidores; JT do kRO ausente do trecho). Prisioneiros: fichas bRO indexadas sem JT; códigos ausentes do DP; test.ragnaplace.com inacessível (503).
+- Constantes JT conferidas no ai4rei (851, 928, 52, 709 — todas idênticas). Recibo: [visual-gateway-npcs-1.27.28.json](visual-gateway-npcs-1.27.28.json); evidências: [pendencias-npc-lote-1.27.28.json](pendencias-npc-lote-1.27.28.json). Manifesto 256/300.
+- Testes: validador, pacote, estáticos, pipeline, índice Git, incremental e as 16 suítes JS aprovados (contagem 273/320). Regressão de navegador no CI. Sem teste Android físico.

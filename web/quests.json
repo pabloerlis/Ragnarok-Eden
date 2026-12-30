@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.27",
+  "version": "1.27.28",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -21176,7 +21176,12 @@
     "rebel_in 99/51": {
       "name": "Ilustre Mascate",
       "id": 7007,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7007"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7007",
+      "image": {
+        "path": "assets/npcs/7007.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-851_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por doador de ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.28.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "rebel_in 109/54": {
       "name": "Jana Levedev",
@@ -21369,7 +21374,12 @@
     "ein_in01 38/21": {
       "name": "Ferreiro Jack",
       "id": 1612,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/1612"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1612",
+      "image": {
+        "path": "assets/npcs/1612.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-928_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por doador de ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.28.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "einbroch 239/269": {
       "name": "Pessoa Incomum",
@@ -21411,7 +21421,12 @@
     "einbech 71/168": {
       "name": "Homem Cansado",
       "id": 1663,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/1663"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1663",
+      "image": {
+        "path": "assets/npcs/1663.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-709_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por doador de ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.28.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "prt_cas_q 18/37": {
       "name": "Skia Nerius",
@@ -21544,7 +21559,12 @@
     "prontera 68/68": {
       "name": "Entregador de Móveis",
       "id": 5886,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/5886"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5886",
+      "image": {
+        "path": "assets/npcs/5886.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-52_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por doador de ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.28.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "yuno_fild01 242/175": {
       "name": "Helmut Lugenburg",

@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.27.27",
+  "catalogVersion": "1.27.28",
   "files": [
     {
       "path": "app.js",
@@ -1245,13 +1245,13 @@
     },
     {
       "path": "packed-visuals-002.js",
-      "size": 1994784,
-      "sha256": "7c6889d9970d1ec64f24c38226707b6d57a4e0d9f0dd41a7a87592235d7e2648"
+      "size": 1987710,
+      "sha256": "299cda98bd9b562dd1d8d6e54c7b8cb5b2cb5cebb465643b82e0bf5932dd30f0"
     },
     {
       "path": "packed-visuals-003.js",
-      "size": 379574,
-      "sha256": "0e93b33264a0b92a5e678603e2acf21dd06a5bb1cb716856a49771ad6d91d14a"
+      "size": 402720,
+      "sha256": "2e1eecd16cf0e9e7a0b9b6755f18195e54174602005084f10a68e5359b05e628"
     },
     {
       "path": "private-visuals.js",
@@ -1260,8 +1260,8 @@
     },
     {
       "path": "quests.json",
-      "size": 939918,
-      "sha256": "59be561938bd1e6931ba2f81226a15aba24aefe64a333e3027fe4cfb6c89ef93"
+      "size": 941781,
+      "sha256": "ccab5e2b11940d2b189f7013ea890bac1719ad0f751728f198a9793a93daa8f9"
     },
     {
       "path": "route-engine.js",

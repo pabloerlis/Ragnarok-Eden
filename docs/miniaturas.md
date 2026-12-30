@@ -413,3 +413,7 @@ Constantes JT conferidas no ai4rei NPC list para todos os 57; cinco NPCs têm co
 ## NPCs lote 3 da colheita autônoma — v1.27.27
 
 3 PNGs em `visuals/packed/assets/npcs/<ID>.png` (Agnes Lugenburg #10130, Andrea #10310 — ambos com linha Sprites direta da ficha LATAM indexada no Google — e Berbayeff #968 por doador LATAM "A young man" 5210 em Mesmo sprite). Constantes JT conferidas no ai4rei. Crédito Gravity / RagnaPlace; licença de redistribuição não verificada; uso pessoal do proprietário. Recibo: [visual-gateway-npcs-1.27.27.json](visual-gateway-npcs-1.27.27.json). Pontos NPC: 266→269/320.
+
+## NPCs lote 4 da colheita autônoma — v1.27.28
+
+4 PNGs em `visuals/packed/assets/npcs/<ID>.png` (Ilustre Mascate #851, Ferreiro Jack #928, Entregador de Móveis #52, Homem Cansado #709), todos por doador de ficha LATAM indexado no Google (seção Mesmo sprite com o ID listado; coordenadas conferidas quando expostas). Constantes JT conferidas no ai4rei. Crédito Gravity / RagnaPlace; licença de redistribuição não verificada; uso pessoal do proprietário. Recibo: [visual-gateway-npcs-1.27.28.json](visual-gateway-npcs-1.27.28.json). Pontos NPC: 269→273/320.

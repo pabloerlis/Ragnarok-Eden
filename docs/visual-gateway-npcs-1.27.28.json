@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.28",
+  "origin": "render.ragnaplace.com gateway (action-0)",
+  "identity": "sprite ID por doador de ficha LATAM indexado pelo Google (seção Mesmo sprite, coordenada conferida); constantes JT conferidas no ai4rei",
+  "images": [
+    {
+      "key": "npc:1612",
+      "name": "Ferreiro Jack",
+      "spriteId": 928,
+      "spriteName": "JT_4_M_MIDDLE1",
+      "path": "assets/npcs/1612.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-928_action-0_enableShadow-false.png",
+      "sha256": "ef70c03b466e6b0a210064c1db5bb356447319c652e4b9aabe4305b579f66252",
+      "bytes": 3134
+    },
+    {
+      "key": "npc:1663",
+      "name": "Homem Cansado",
+      "spriteId": 709,
+      "spriteName": "JT_4_M_SEAMAN",
+      "path": "assets/npcs/1663.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-709_action-0_enableShadow-false.png",
+      "sha256": "dabe2ead4c09560d8fd6ddce0e7cf56013e74a53c86839226e6793c02059c964",
+      "bytes": 2656
+    },
+    {
+      "key": "npc:5886",
+      "name": "Entregador de Móveis",
+      "spriteId": 52,
+      "spriteName": "JT_1_M_HOF",
+      "path": "assets/npcs/5886.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-52_action-0_enableShadow-false.png",
+      "sha256": "a7633f44c4e23e98c19f68a9d2e3a5c5bb3c2702057bb2267250f8c5fd2d1c5a",
+      "bytes": 3465
+    },
+    {
+      "key": "npc:7007",
+      "name": "Ilustre Mascate",
+      "spriteId": 851,
+      "spriteName": "JT_4_M_REPAIR",
+      "path": "assets/npcs/7007.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-851_action-0_enableShadow-false.png",
+      "sha256": "1a0861000db852e2b57394c7e74f3811b09c14aee82df6c7dffb16a46a009fc6",
+      "bytes": 2695
+    }
+  ]
+}

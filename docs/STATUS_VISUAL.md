@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.27.27** · **343** missões.
-- Placas: **7/7**; pontos NPC/objeto cadastrados: **269/320**.
+- Catálogo: **1.27.28** · **343** missões.
+- Placas: **7/7**; pontos NPC/objeto cadastrados: **273/320**.
 - Monstros nomeados em missões e acessos: **364/365**; itens: **77/77**; mapas: **245/245**.
-- Arquivos raster locais/agrupados: **1152**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **9,701,089** bytes / 32 MiB.
+- Arquivos raster locais/agrupados: **1156**; imagens por índice Git: **0**; bundle público: **0**.
+- Manifesto: **256/300** arquivos · **9,719,024** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -43,7 +43,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 
 ## Fila de IDs estruturados
 
-- **66** IDs distintos sem imagem: NPC/objeto: 66, Monstros: 0, Itens: 0.
+- **62** IDs distintos sem imagem: NPC/objeto: 62, Monstros: 0, Itens: 0.
 - Objetos regionais sem ID numérico: **3/3** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.
 - **0** mapas diretos sem imagem (códigos exatos); aparecem em mapPending e no recorte directPending. Referências sem ID estão na tabela por grupo.
 - Itens Éden sem identidade: 0; ocorrências sem identidade nos episódios: 772.
@@ -54,8 +54,8 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 |---|---:|---:|
 | 17-1 | 28/29 | 4 |
 | 17-2 | 51/51 | 0 |
-| 16-1 | 97/106 | 6 |
-| 16-2 | 141/165 | 46 |
+| 16-1 | 98/106 | 6 |
+| 16-2 | 144/165 | 46 |
 | novo-mundo | 2/2 | 1 |
 | outra-dimensao | 8/8 | 10 |
 

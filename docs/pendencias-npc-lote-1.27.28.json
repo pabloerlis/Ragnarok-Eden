@@ -1,0 +1,39 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.28",
+  "method": "Identidade por doadores LATAM: fichas indexadas pelo Google cuja seção Mesmo sprite lista o ID pendente, com a linha Sprites: JT_X #N do doador; coordenadas conferidas quando o trecho as expõe; constantes JT conferidas no ai4rei NPC list. Candidatos documentados para a proxima janela: Mason Bender 7023 (#904 JT_4_M_KHMAN por ficha iRO 6343, doadores LATAM 4511/4683 sem JT no trecho), Empregada 6001 (NPC kRO 메이드 4506 lista a LATAM 6001 em ep16wig02 entre outros servidores, JT do kRO ausente do trecho).",
+  "entries": [
+    {
+      "id": 1612,
+      "name": "Ferreiro Jack",
+      "spriteId": 928,
+      "spriteName": "JT_4_M_MIDDLE1",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/8440/morador (ficha LATAM do Morador 8440: Sprites: JT_4_M_MIDDLE1 #928) lista Ferreiro Jack1612 / 16.2rm no mesmo sprite",
+      "evidenceType": "alias-donor"
+    },
+    {
+      "id": 1663,
+      "name": "Homem Cansado",
+      "spriteId": 709,
+      "spriteName": "JT_4_M_SEAMAN",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/973/roberto (ficha LATAM de Roberto 973: Sprites: JT_4_M_SEAMAN #709) lista Homem Cansado1663 / 16.2rm · Einbech 71,168 no mesmo sprite; coordenada confere com o catalogo",
+      "evidenceType": "alias-donor"
+    },
+    {
+      "id": 5886,
+      "name": "Entregador de Móveis",
+      "spriteId": 52,
+      "spriteName": "JT_1_M_HOF",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/8102/coletor-de-sucata (ficha LATAM do Coletor de Sucata 8102: Sprites: JT_1_M_HOF #52) lista Entregador de Móveis5886 / ep16wig · Prontera 68,68 no mesmo sprite; coordenada confere com o catalogo",
+      "evidenceType": "alias-donor"
+    },
+    {
+      "id": 7007,
+      "name": "Ilustre Mascate",
+      "spriteId": 851,
+      "spriteName": "JT_4_M_REPAIR",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/3796/link (ficha LATAM de Link 3796: Sprites: JT_4_M_REPAIR #851) lista Ilustre Mascate7007 / ext162 · Clana Nemieri rebel_in 99,51 no mesmo sprite; coordenada confere com o catalogo",
+      "evidenceType": "alias-donor"
+    }
+  ]
+}
