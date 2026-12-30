@@ -190,7 +190,7 @@ setImmediate(()=>{
   assert.doesNotMatch(run("accessReference({type:'normal',navi:'sp_cor 255/285'})"),/reference-thumbnail/);
   assert.doesNotMatch(run("accessReference({type:'quest',navi:'moc_para01 133/170'})"),/reference-thumbnail/);
   assert.match(run("accessReference({type:'quest',navi:'ayothaya 83 132'})"),/Dusit/);
-  assert.doesNotMatch(run("accessReference({type:'quest',navi:'ayothaya 83 132'})"),/reference-thumbnail/);
+  assert.match(run("accessReference({type:'quest',navi:'ayothaya 83 132'})"),/reference-thumbnail[^>]+alt="Dusit"/);
   vm.runInContext(fs.readFileSync('web/monster-sprites.js','utf8'),context);
   const whale=run("accessReference(db.quests.find(q=>q.name==='Pesadelo Soviético').access)");
   assert.match(whale,/alt="Primeiro Ministro Dimitri"/);
@@ -335,7 +335,7 @@ setImmediate(()=>{
   assert.match(run("visualSettings()"),/Mapas de missões <b>245\/245/);
   run("window.EdenVisuals.get=()=>''");
 
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>273/320','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>245/245'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>280/321','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>245/245'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>43\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");

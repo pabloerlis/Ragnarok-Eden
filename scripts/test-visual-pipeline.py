@@ -97,7 +97,7 @@ assert {"item:2707","item:7201","mob:1406"} <= {e["key"] for e in whale["entitie
 assert any(e["key"]=="map:mosk_in" for e in whale["entities"])
 assert not any(e["key"] in {"item:2707","item:7201","mob:1406"} for e in plan["pending"])
 early=next(q for q in plan["missionsByBoard"]["70–99"] if q["name"]=="Arauto do Templo")
-assert any(e["key"]=="npc:561" and e["status"]=="pending" for e in early["entities"])
+assert any(e["key"]=="npc:561" and e["status"]=="image" for e in early["entities"])
 unconfirmed=next(q for q in plan["missionsByBoard"]["130+"] if q["name"]=="Cidade de Verus")
 assert any(e["kind"]=="access" and e["key"] is None for e in unconfirmed["entities"])
 

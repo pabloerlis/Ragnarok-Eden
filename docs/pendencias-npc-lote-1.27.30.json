@@ -1,0 +1,63 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.30",
+  "note": "Classe confirmada por ficha indexada LATAM direta ou seção Mesmo sprite. Sem PNG local identificado; não contabilizar como imagem. Coordenadas de NPC são da ficha, não necessariamente pontos de aproximação da quest.",
+  "entries": [
+    {
+      "id": 7264,
+      "name": "Oficial de Operações",
+      "spriteId": 10203,
+      "coord": "sp_cor 160/55",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7264/oficial-de-operacoes"
+    },
+    {
+      "id": 6001,
+      "name": "Empregada",
+      "spriteId": 69,
+      "coord": "prt_cas 322/216",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/2012/ventriloquo"
+    },
+    {
+      "id": 6128,
+      "name": "Empregada",
+      "spriteId": 69,
+      "coord": "prt_cas_q 93/10",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/2012/ventriloquo"
+    },
+    {
+      "id": 7030,
+      "name": "Cotnes",
+      "spriteId": 10186,
+      "coord": "rebel_in 166/88",
+      "evidence": "https://ragnaplace.com/es/ro/latam/npc/666/cotnes"
+    },
+    {
+      "id": 7029,
+      "name": "Ridsh",
+      "spriteId": 10184,
+      "coord": "rebel_in 166/86",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/665/ridsh"
+    },
+    {
+      "id": 6483,
+      "name": "Prisioneiro 267BD184",
+      "spriteId": 10137,
+      "coord": "prt_prison 267/184",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1773/dracula"
+    },
+    {
+      "id": 152,
+      "name": "Vovô Tartaruga",
+      "spriteId": 120,
+      "coord": "alberta_in 23/104",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5587/bebado"
+    },
+    {
+      "id": 540,
+      "name": "Xamã",
+      "spriteId": 840,
+      "coord": "ayo_in01 181/193",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/542/comerciante-de-ferramentas"
+    }
+  ]
+}

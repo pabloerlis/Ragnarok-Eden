@@ -18,6 +18,7 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.match(run('episodePage()'),/Nível insuficiente/);
   assert.match(run("episodeNavi(['pub_cat 93/105'])"),/6600.*Tess/);
   assert.match(run("episodeNavi(['sp_rudus 130/200'])"),/7345.*Morning/);
+  assert.match(run("episodeNavi(['lighthalzen 56/270'])"),/assets\/npcs\/8655\.png.*Guarda da República/);
   assert.doesNotMatch(run("episodeNavi(['sp_rudus 130/201'])"),/Ver referência online/);
 
   assert.match(run('episodePage()'),/\/navi prt_cas_q 21\/39/);
@@ -110,7 +111,7 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.equal(run('episodeChecks().has("ep-17-1--daily--morning")'),true);
   run("episodeTab='equipment'");
   assert.match(run('episodePage()'),/10 Marcas de Honra por peça/);
-  assert.match(run('episodePage()'),/5955\/nobre-mascate/);
+  assert.match(run('episodePage()'),/assets\/npcs\/3018\.png.*Nobre Mascate/);
   assert.match(run('episodePage()'),/assets\/episode-visuals\/item-6919\.png/);
   assert.equal(run("episodeVisualValid({kind:'mob',name:'Dolor',id:20361,url:'https://ragnaplace.com/pt/ro/latam/mob/20362'})"),false);
   assert.equal(run("episodeVisualValid({kind:'item',name:'Marca de Honra',id:6919,url:'javascript:bad'})"),false);

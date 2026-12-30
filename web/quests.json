@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.29",
+  "version": "1.27.30",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -19786,7 +19786,14 @@
       "id": 561,
       "name": "Dusit",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/561",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ayothaya/ayothaya"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ayothaya/ayothaya",
+      "image": {
+        "path": "assets/npcs/539.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-843_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/539/aik",
+        "sharedSpriteFromNpc": 539
+      }
     },
     "alberta 245/82": {
       "id": 113,
@@ -20922,7 +20929,14 @@
     "prt_cas 165/260": {
       "name": "Nobre Mascate",
       "id": 5955,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/5955/nobre-mascate"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5955/nobre-mascate",
+      "image": {
+        "path": "assets/npcs/3018.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-745_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por ficha LATAM (docs/pendencias-npc-placas-1-2.json, 1.27.8); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/3018/instrutora-pontis",
+        "sharedSpriteFromNpc": 3018
+      }
     },
     "prt_q 156/324": {
       "name": "Guarda",
@@ -21302,7 +21316,14 @@
     "rebel_in 19/48": {
       "name": "Mason Bender",
       "id": 7023,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7023"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7023",
+      "image": {
+        "path": "assets/npcs/8656.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-904_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/8656/enrico-schumacher",
+        "sharedSpriteFromNpc": 8656
+      }
     },
     "rebel_in 91/67": {
       "name": "Ericsson Adler",
@@ -21349,7 +21370,14 @@
     "rebel_in 90/60": {
       "name": "Magenta",
       "id": 7060,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/7060"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7060",
+      "image": {
+        "path": "assets/npcs/7021.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10195_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7021",
+        "sharedSpriteFromNpc": 7021
+      }
     },
     "rebel_in 166/86": {
       "name": "Ridsh",
@@ -22523,7 +22551,14 @@
       "id": 79,
       "name": "Paul",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/79/paul",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/alberta"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/alberta",
+      "image": {
+        "path": "assets/npcs/7568.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-86_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7568/kayle",
+        "sharedSpriteFromNpc": 7568
+      }
     },
     "alberta 245/91": {
       "id": 84,
@@ -22541,7 +22576,14 @@
       "id": 83,
       "name": "Barqueiro",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/83/barqueiro",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/alberta"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/alberta",
+      "image": {
+        "path": "assets/npcs/1663.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-709_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por doador de ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.28.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1663",
+        "sharedSpriteFromNpc": 1663
+      }
     },
     "amatsu 171/174": {
       "id": 463,
@@ -22942,6 +22984,19 @@
         "path": "assets/npcs/2577.png",
         "source": "https://render.ragnaplace.com/c/gateway-laro_job-746_action-0_enableShadow-false.png",
         "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
+    },
+    "lighthalzen 56/270": {
+      "id": 3904,
+      "name": "Guarda da República",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3904",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/1675/einbech-guide",
+      "image": {
+        "path": "assets/npcs/8655.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-852_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/8655/guarda-da-academia",
+        "sharedSpriteFromNpc": 8655
       }
     }
   },

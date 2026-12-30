@@ -47,6 +47,10 @@ async function test(browser,width,mobile){
     await p.locator('[data-value="/navi prt_cas_q 21/39"]').click();assert.equal(await p.evaluate(()=>window.__copied),'/navi prt_cas_q 21/39');
     await p.locator('#episode-phase-regenschirm').click();
     assert.match(await p.locator('.episode-phase-body:visible').textContent(),/0315/);
+    const republicGuard=p.locator('.episode-phase-body:visible img[alt="Guarda da República"]');
+    await republicGuard.scrollIntoViewIfNeeded();
+    assert.match(await republicGuard.getAttribute('src'),/^(?:data:image\/png;base64,|assets\/npcs\/8655\.png$)/);
+    await republicGuard.evaluate(async img=>{await img.decode();if(!img.naturalWidth)throw Error('Imagem do Guarda da República ausente');});
     assert.equal(await p.locator('.episode-phase-body:visible').count(),1);
     await noOverflow();await p.screenshot({path:path.join(out,'episode-story-'+width+'.png')});
     await p.locator('[data-action="episode-tab"][data-key="daily"]').click();

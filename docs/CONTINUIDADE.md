@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.27.30 — 30/12/2026
+
+- Reuso de sete miniaturas existentes com identidade/classe confirmada: Guarda da República (3904, #852; agora em lighthalzen 56/270), Mason Bender (7023, #904), Magenta (7060, #10195), Dusit (561, #843), Nobre Mascate (5955, #745), Barqueiro (83, #709) e Paul (79, #86). Cobertura de pontos NPC 273/320 → 280/321; fila estruturada 62 → 56 IDs. A adição do Guarda eleva o denominador em um. Nenhum novo raster ou APK; manifesto 256 arquivos, 9.737.473 bytes.
+- Recibo [visual-reuso-sprites-1.27.30.json](visual-reuso-sprites-1.27.30.json) registra identidade, doador, URL consultada, coordenada e SHA-256 do arquivo reaproveitado. O [lote de evidências pendentes](pendencias-npc-lote-1.27.30.json) conserva oito IDs com classe confirmada mas sem PNG local identificado.
+- Validador, seis suítes Python, onze suítes JS unitárias e verificação de status aprovados. Regressões atualizadas para cobertura de Dusit, Nobre Mascate e Guarda da República; Chromium local não iniciou (executável real ausente), regressão de browser adicionada ao CI. Android físico não testado.
+- Próximo passo: continuar pelos 56 IDs pendentes, em particular Fazendeiro, Oficial de Operações e demais NPCs do Ilusion, depois prisões e objetos. Ver RETOMADA.md.
+
 ## Estado confirmado — 28/12/2026
 
 - Repositório: [pabloerlis/Ragnarok-Eden](https://github.com/pabloerlis/Ragnarok-Eden), branch `main`.
