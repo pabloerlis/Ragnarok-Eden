@@ -5602,7 +5602,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Guarda"
+                  "name": "Guarda",
+                  "id": 3804,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3804/guarda"
                 }
               ]
             },
@@ -5617,7 +5619,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Bruno"
+                  "name": "Homem (Bruno)",
+                  "id": 3901,
+                  "url": "https://ragnaplace.com/en/ro/latam/npc/3901/man"
                 },
                 {
                   "kind": "npc",

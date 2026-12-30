@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.38",
+  "version": "1.27.39",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -23402,6 +23402,30 @@
         "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6469/ellond-lawrence",
         "sharedSpriteFromNpc": 6469
       }
+    },
+    "lighthalzen 267/200": {
+      "name": "Guarda",
+      "id": 3804,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3804/guarda",
+      "image": {
+        "path": "assets/npcs/3592.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-868_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/3592",
+        "sharedSpriteFromNpc": 3592
+      }
+    },
+    "lighthalzen 309/263": {
+      "name": "Homem (Bruno)",
+      "id": 3901,
+      "url": "https://ragnaplace.com/en/ro/latam/npc/3901/man",
+      "image": {
+        "path": "assets/npcs/6401.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-47_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6401",
+        "sharedSpriteFromNpc": 6401
+      }
     }
   },
   "boardReferences": {
@@ -25944,7 +25968,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Guarda"
+                  "name": "Guarda",
+                  "id": 3804,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3804/guarda"
                 }
               ]
             },
@@ -25959,7 +25985,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Bruno"
+                  "name": "Homem (Bruno)",
+                  "id": 3901,
+                  "url": "https://ragnaplace.com/en/ro/latam/npc/3901/man"
                 },
                 {
                   "kind": "npc",

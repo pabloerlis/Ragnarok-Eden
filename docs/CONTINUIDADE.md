@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.27.39 — 30/12/2026
+
+- Executor recuperado. Aplicados os dois aliases confirmados no lote de pesquisa: Guarda da favela 3804 (#868, Sikaiz 3592), Homem/Bruno 3901 (#47, Lindt 6401). Comandos de aproximação e IDs de etapas preservados; nenhum raster novo.
+- 309/359 pontos NPC/objeto; 69 IDs estruturados sem raster; ocorrências sem ID 183 → 155; 16.2 com 167/194 IDs identificados com imagem. Três objetos regionais diretos continuam pendentes.
+- [Pesquisa](pesquisa-terra-gloria-1.27.38.json), [recibo](visual-reuso-sprites-1.27.39.json), [status](STATUS_VISUAL.md). Validador, seis suítes Python, dez suítes JS unitárias e status aprovados; interop Java sem JDK; navegador e Android físico não testados.
+- Próximo passo: entidades dinâmicas remanescentes e objetos diretos; usar nomes internos/Outros servidores como método de localização, sem usar diretamente IDs de outros servidores.
+
 ## Pesquisa complementar à 1.27.38 — 30/12/2026
 
 - Executor indisponível (`409 environment_offline`); continuada a pesquisa via conector GitHub e fontes LATAM. Confirmados Guarda da favela #3804 (classe 868, doador 3592) e Homem/Bruno #3901 (classe 47, doador 6401). Posições, fases e fontes em [pesquisa-terra-gloria-1.27.38.json](pesquisa-terra-gloria-1.27.38.json).

@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.39",
+  "aliases": [
+    {
+      "id": 3804,
+      "donor": 3592,
+      "map": "lighthalzen",
+      "x": 267,
+      "y": 200,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/3592",
+      "verifiedAt": "https://ragnaplace.com/pt/ro/latam/npc/3804/guarda",
+      "verifiedSpriteId": 868,
+      "verification": "Posição de aproximação 266/200 preservada; não tratar 184/292 como posição do NPC. Classe exata confirmada pela ficha LATAM e Ver sprite.",
+      "name": "Guarda",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/3804/guarda",
+      "path": "assets/npcs/3592.png",
+      "sha256": "dde105e4954404a6f367879a2c9b81087fc676eeef629bf1b6e9fb32da13bba1"
+    },
+    {
+      "id": 3901,
+      "donor": 6401,
+      "map": "lighthalzen",
+      "x": 309,
+      "y": 263,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6401",
+      "verifiedAt": "https://ragnaplace.com/en/ro/latam/npc/3901/man",
+      "verifiedSpriteId": 47,
+      "verification": "Homem com sufixo ep162_02, posição exata; não confundir com 3899 ep162_01. Classe exata confirmada pela ficha LATAM e Ver sprite.",
+      "name": "Homem (Bruno)",
+      "source": "https://ragnaplace.com/en/ro/latam/npc/3901/man",
+      "path": "assets/npcs/6401.png",
+      "sha256": "d0ee0e734edab289f8942f684f62ba223f35ee6c2993aaac77239d31a6d3e35c"
+    }
+  ]
+}

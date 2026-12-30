@@ -133,6 +133,8 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:1659,name:'Charity',url:'https://ragnaplace.com/pt/ro/latam/npc/1659'}]})"),/assets\/npcs\/4484\.png.*Charity/);
   assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:7059,name:'Cyan',url:'https://ragnaplace.com/pt/ro/latam/npc/7059'}]})"),/assets\/npcs\/7353\.png.*Cyan/);
   assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:6397,name:'Templário Real',url:'https://ragnaplace.com/pt/ro/latam/npc/6397/templario-real'}]})"),/assets\/npcs\/6469\.png.*Templário Real/);
+  assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:3804,name:'Guarda',url:'https://ragnaplace.com/pt/ro/latam/npc/3804/guarda'}]})"),/assets\/npcs\/3592\.png.*Guarda/);
+  assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:3901,name:'Homem (Bruno)',url:'https://ragnaplace.com/en/ro/latam/npc/3901/man'}]})"),/assets\/npcs\/6401\.png.*Bruno/);
   assert.match(run("episodeVisuals({visuals:[{kind:'mob',id:20347,name:'Miguel (história)',url:'https://ragnaplace.com/en/ro/latam/mob/20347/miguelg'}]})"),/20347/);
   assert.doesNotMatch(run("episodeVisuals({visuals:[{kind:'mob',id:20347,name:'Miguel (história)',url:'https://ragnaplace.com/en/ro/latam/mob/20347/miguelg'}]})"),/<img/);
 
