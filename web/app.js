@@ -41,7 +41,7 @@ const cleanFilterSet=raw=>{
 };
 const fresh = () => ({
   active:'default', profiles:{default:{name:'Meu personagem',level:100,progress:{}}},
-  prefs:{board:'Todas',exact:'',eligible:true,sort:'level',boardSorts:{},query:'',facets:F.empty(),journeyMode:'proximity',startMap:'',preferredElement:'',boardLimit:1,missionLimit:1,pageSize:12,theme:'dark',density:'standard',listMode:'boards',favorites:[],favoritesOnly:false,presets:[],savedRoutes:[],guideConfirmed:false}
+  prefs:{board:'Todas',exact:'',eligible:true,sort:'level',boardSorts:{},query:'',facets:F.empty(),journeyMode:'proximity',startMap:'',preferredElement:'',boardLimit:1,missionLimit:1,pageSize:12,theme:'dark',density:'standard',listMode:'boards',missionPresentation:'sheets',favorites:[],favoritesOnly:false,presets:[],savedRoutes:[],guideConfirmed:false}
 });
 
 function cleanState(raw) {
@@ -81,6 +81,7 @@ function cleanState(raw) {
   if(['dark','light','auto'].includes(old.theme))prefs.theme=old.theme;
   if(['standard','compact','comfortable'].includes(old.density))prefs.density=old.density;
   if(['boards','list'].includes(old.listMode))prefs.listMode=old.listMode;
+  if(['sheets','inline'].includes(old.missionPresentation))prefs.missionPresentation=old.missionPresentation;
   prefs.favorites=safeIds(old.favorites);
   prefs.favoritesOnly=old.favoritesOnly===true;
   prefs.guideConfirmed=old.guideConfirmed===true;
@@ -102,6 +103,8 @@ function restore() {
 let state=restore(), view='catalog', db=null, planFilter='all', openDetails=new Set();
 let timer, syncing=false, advancedOpen=false, visibleLimit=48, clearRouteProfile=null;
 const openBoards=new Set(), openMissions=new Set(), openSteps=new Set();
+let sheetStack=[],sheetRootScroll=0,sheetRootFocus='',sheetRootView='',sheetHistoryPending=false,sheetCloseTimer=0;
+const sheetSession=Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);
 let bulkOpen=false, displayOpen=false, profileOpen=false, settingsOpen='', appliedOpen=false;
 let routeQuery='', routeMode='checklist', routeSummaryOpen=false,routeMoreOpen=false,journeyControlsOpen=false;
 const pages=new Map();
@@ -235,7 +238,8 @@ function persist() {
 function toast(msg) {
   const t=$('#toast');
   t.textContent=msg; t.hidden=false;
-  clearTimeout(timer);timer=setTimeout(()=>t.hidden=true,3400);
+  const local=$('#sheet-toast');if(local){local.textContent=msg;local.hidden=!sheetStack.length;}
+  clearTimeout(timer);timer=setTimeout(()=>{t.hidden=true;if(local)local.hidden=true;},3400);
 }
 function entry(q) {
   return profile().progress[q.id] || {selected:false,checks:[],delivered:false,objectiveKeys:objectiveKeys(q)};
@@ -584,7 +588,7 @@ function relatedHuntPanel(q,relations,maps,defaultMap){
     const goals=['working','ready'].includes(st)&&!locked?'<div class="compact-objectives opportunity-checks">'+h.objectives.map((o,i)=>'<label class="compact-objective"><input type="checkbox" data-action="related-objective" data-id="'+esc(h.id)+'" data-index="'+i+'" '+(entry(h).checks.includes(i)?'checked':'')+'>'+monsterThumbnail(o)+'<span>'+esc((o.count!=null?number(o.count)+' × ':'')+o.target)+'</span></label>').join('')+'</div>':compactObjectiveSummary(h.objectives);
     const extra=h.npcCoord?'<div class="op-npc">'+mapButton(h.npcCoord)+'<details><summary>NPC / entrega</summary>'+npcReferenceLink(h.npcCoord)+'</details></div>':'';
     const access=['quest','item','npc'].includes(h.access?.type)?'<details class="op-access-detail"><summary class="op-access">⚿ '+esc(accessLabels[h.access.type])+(h.access.title?' · '+esc(h.access.title):'')+'</summary><p>'+esc(h.access.note||'Confirme no jogo.')+'</p>'+(h.access.navi?mapButton(h.access.navi):'')+'</details>':'';
-    return '<div class="related-hunt opportunity-row" data-related-quest="'+esc(h.id)+'"><div class="op-row-title"><strong>'+esc(h.name)+'</strong>'+statusChip(h,st)+'</div><small class="op-meta">'+esc(plaqueLabel(h.board))+' · Nv. '+h.level+' · '+number(h.xpBase)+' XP'+(h.repeat?' · Diária':'')+'</small>'+goals+(reasons.length?'<small class="related-reason">'+esc(reasons.join(' · '))+'</small>':'')+(h.maps.length>1?'<small>Outros mapas citados: '+esc(h.maps.filter(m=>m!==groupMap).map(m=>db.mapLabels?.[m]||m).join(', '))+'</small>':'')+access+'<div class="op-row-actions">'+(locked?'<small class="op-locked">Requer nível '+h.level+'</small>':'')+action+extra+'</div></div>';
+    return '<div class="related-hunt opportunity-row" data-related-quest="'+esc(h.id)+'"><div class="op-row-title">'+(getPrefs().missionPresentation==='sheets'?'<button class="context-link" data-action="sheet-mission" data-id="'+esc(h.id)+'"><strong>'+esc(h.name)+'</strong><span aria-hidden="true">›</span></button>':'<strong>'+esc(h.name)+'</strong>')+statusChip(h,st)+'</div><small class="op-meta">'+esc(plaqueLabel(h.board))+' · Nv. '+h.level+' · '+number(h.xpBase)+' XP'+(h.repeat?' · Diária':'')+'</small>'+goals+(reasons.length?'<small class="related-reason">'+esc(reasons.join(' · '))+'</small>':'')+(h.maps.length>1?'<small>Outros mapas citados: '+esc(h.maps.filter(m=>m!==groupMap).map(m=>db.mapLabels?.[m]||m).join(', '))+'</small>':'')+access+'<div class="op-row-actions">'+(locked?'<small class="op-locked">Requer nível '+h.level+'</small>':'')+action+extra+'</div></div>';
   };
   const groups=plan.groups.filter(g=>g.map===origin?g.rows.length||plan.groups.length>1:g.rows.length);
   if(!groups.length&&!other.length&&maps.length<2)return '';
@@ -595,7 +599,7 @@ function relatedHuntPanel(q,relations,maps,defaultMap){
     const move=g.map===origin?'Neste mapa':!live.length?'Só para consulta':(g.hops===1?'1 conexão':g.hops+' conexões')+' desde '+(db.mapLabels?.[g.from]||g.from);
     const branch=g.map!==origin&&i>0&&g.from!==groups[i-1].map?' · ramo a partir do mapa inicial':'';
     const via=g.path.length>2?'<small class="op-via">Via '+esc(g.path.slice(1,-1).map(m=>db.mapLabels?.[m]||m).join(' → '))+'</small>':'';
-    return '<section class="opportunity-stop '+(g.map===origin?'op-current':'op-near')+'" data-opportunity-map="'+esc(g.map)+'"><header class="op-stop-head"><span class="op-stop-number">'+(i+1)+'</span>'+gitVisualThumbnail('map',g.map,mapName(g.map))+'<div><strong>'+esc(move+branch)+'</strong><small>'+esc(mapName(g.map))+'</small>'+via+'</div><button class="op-copy" data-action="copy" data-value="/navi '+esc(g.map)+'" aria-label="'+esc('Copiar /navi '+g.map)+'" title="Copiar comando de mapa">⧉</button></header><div class="op-stop-body">'+(g.map===origin?'<small class="op-stop-caption">Inclui a missão aberta; '+g.rows.length+' outra(s) neste mapa.</small>':'')+(live.length?'<small class="op-stop-caption">'+live.length+' missões no seu nível · '+number(xp)+' XP base adicional</small>':'')+(fresh.length?'<button class="op-bulk" data-action="opportunity-accept" data-id="'+esc(q.id)+'" data-origin="'+esc(origin)+'" data-map="'+esc(g.map)+'">Adicionar '+fresh.length+' à rota deste mapa</button>':'')+live.map(r=>row(r,g.map)).join('')+(later.length?'<details class="op-later"><summary>'+later.length+' acima do nível ou entregues</summary>'+later.map(r=>row(r,g.map)).join('')+'</details>':'')+'</div></section>';
+    return '<section class="opportunity-stop '+(g.map===origin?'op-current':'op-near')+'" data-opportunity-map="'+esc(g.map)+'"><header class="op-stop-head"><span class="op-stop-number">'+(i+1)+'</span>'+gitVisualThumbnail('map',g.map,mapName(g.map))+'<div><strong>'+esc(move+branch)+'</strong><small>'+esc(mapName(g.map))+'</small>'+via+'</div>'+(getPrefs().missionPresentation==='sheets'?'<button class="op-copy sheet-map-link" data-action="sheet-map" data-id="'+esc(q.id)+'" data-map="'+esc(g.map)+'" aria-label="'+esc('Abrir mapa '+mapName(g.map))+'" title="Abrir mapa">›</button>':'')+'<button class="op-copy" data-action="copy" data-value="/navi '+esc(g.map)+'" aria-label="'+esc('Copiar /navi '+g.map)+'" title="Copiar comando de mapa">⧉</button></header><div class="op-stop-body">'+(g.map===origin?'<small class="op-stop-caption">Inclui a missão aberta; '+g.rows.length+' outra(s) neste mapa.</small>':'')+(live.length?'<small class="op-stop-caption">'+live.length+' missões no seu nível · '+number(xp)+' XP base adicional</small>':'')+(fresh.length?'<button class="op-bulk" data-action="opportunity-accept" data-id="'+esc(q.id)+'" data-origin="'+esc(origin)+'" data-map="'+esc(g.map)+'">Adicionar '+fresh.length+' à rota deste mapa</button>':'')+live.map(r=>row(r,g.map)).join('')+(later.length?'<details class="op-later"><summary>'+later.length+' acima do nível ou entregues</summary>'+later.map(r=>row(r,g.map)).join('')+'</details>':'')+'</div></section>';
   }).join('');
   return '<section class="related-hunts opportunity-panel" data-hunt-panel="'+esc(q.id)+'" aria-label="Aproveitamento do mapa"><header class="op-panel-head"><div><h3>Aproveitamento do mapa</h3><small>Mesmo mapa primeiro · vizinhos até 2 conexões do inicial.</small></div></header>'+(maps.length>1&&q.kind!=='delivery'&&q.mapEvidence==='source'?'<label class="op-map-select">Mapa de referência<select data-action="opportunity-map" data-id="'+esc(q.id)+'">'+options(maps.map(m=>[m,mapName(m)]),origin)+'</select></label>':'')+(groups.length>1&&allFresh.length?'<button class="op-bulk op-bulk-all" data-action="opportunity-accept" data-id="'+esc(q.id)+'" data-origin="'+esc(origin)+'" data-map="all">Adicionar '+allFresh.length+' missões da sequência</button>':'')+groupHtml+(!groups.length&&origin?'<p class="muted">Nenhuma outra missão confirmada neste mapa ou nos mapas a até 2 conexões.</p>':'')+(other.length?'<section class="op-other"><h4>Outras relações · local separado</h4>'+other.map(r=>row(r)).join('')+'</section>':'')+'<p class="op-footnote">Sugestões de todo o catálogo, independentemente dos filtros. Conexões conhecidas por código de mapa; confirme acessos e contadores no jogo. Itens de entrega têm quantidades próprias.</p></section>';
 }
@@ -690,10 +694,27 @@ function pendingMapLink(code){
   return expected.test(url)?externalLink(url,'Ver mapa online'):'';
 }
 
-function card(q,forceOpen=false,rewardKind='base') {
-  const e=entry(q), s=status(q), id=esc(q.id), expandedRow=forceOpen||openMissions.has(q.id);
+function missionDetails(q,imageCredit=''){
+  const e=entry(q),id=esc(q.id),access=q.access,mapSourced=q.mapEvidence==='source';
+  const aliases=q.objectives.flatMap(o=>Array.isArray(o.aliases)&&o.aliases.length?[o.target+': '+o.aliases.join(', ')]:[]);
+  const links=q.maps.map(m=>externalLink(db.mapLinks?.[m],db.mapLabels?.[m]||m)).filter(Boolean);
+  const elementSources=[...new Set(q.objectives.map(o=>o.elementSource).filter(Boolean))].map(v=>externalLink(db.sources[v]||v,'Fonte do elemento')).filter(Boolean);
+  return '<strong>Acesso</strong><p>'+esc(access.note||'Requisito não documentado. Confirme no jogo.')+'</p>'+
+    accessReference(access)+
+    (q.npc&&!q.npcCoord?'<strong>Solicitante / modo história</strong><p>'+esc(q.npc)+'</p>':'')+
+    '<strong>Confiabilidade do mapa</strong><p>'+(!q.maps.length?'O catálogo não registrou um mapa válido para esta missão. Confira fontes e a placa no jogo.':mapSourced?'Mapa registrado em fonte consultada. A citação não confirma, por si só, todos os objetivos ou regras de acesso do Nidhogg.':'Mapa sugerido por associação de monstros ou área. Verifique a presença dos objetivos no LATAM.')+'</p>'+
+    (links.length?'<strong>Referências de mapa</strong><div class="source-list">'+links.join(' · ')+'</div>':'')+
+    (q.objectiveEvidence?'<strong>Confiabilidade dos objetivos</strong><p>'+esc(q.objectiveEvidence==='client'?'Descrição do cliente PT-LATAM encontrada. Confira nomes, quantidades e eventuais divergências com o contador da missão.':'Objetivos de referência comunitária; confirme na placa.')+'</p>':'')+
+    (elementSources.length?'<strong>Propriedades dos alvos</strong><p>Elementos consultados em base de dados LATAM.</p><div class="source-list">'+elementSources.join(' · ')+'</div>':'')+
+
+    (aliases.length?'<strong>Outros nomes dos alvos</strong><p>'+esc(aliases.join(' · '))+'</p>':'')+
+    '<strong>Fontes da ficha</strong><div class="source-list">'+(sourceLinks(q)||'<span class="muted">Sem referência específica.</span>')+'</div>'+imageCredit+
+    (e.selected?'<button class="secondary danger mini-btn" data-action="remove" data-id="'+id+'">Remover da rota e zerar progresso</button>':'')+'';
+}
+function card(q,forceOpen=false,rewardKind='base',sheet=false) {
+  const e=entry(q), s=status(q), id=esc(q.id), expandedRow=forceOpen||(getPrefs().missionPresentation==='inline'&&openMissions.has(q.id));
   const complete=q.objectives.filter((_,i)=>e.checks.includes(i)).length, locked=q.level>profile().level;
-  const activeContext=view==='catalog'?filterContext:null;
+  const activeContext=view==='catalog'&&(!sheet||sheetStack.length===1)?filterContext:null;
   const compatibleMaps=q.maps.filter(m=>!activeContext?.sets.maps.size||activeContext.sets.maps.has(m));
   const previewMap=activeContext?.f.nearMap?compatibleMaps.slice().sort((a,b)=>(activeContext.distances.get(a)??Infinity)-(activeContext.distances.get(b)??Infinity))[0]:compatibleMaps[0];
   const chosenMap=previewMap||q.maps[0];
@@ -704,9 +725,9 @@ function card(q,forceOpen=false,rewardKind='base') {
   const mapPreview=chosenMap?(db.mapLabels?.[chosenMap]||chosenMap)+(q.maps.length>1?' +'+(q.maps.length-1):''):'Mapa a confirmar';
   const nearDistance=activeContext?.f.nearMap?F.distance(q,activeContext):null;
   const targetPreview=q.objectives.slice(0,2).map(o=>(o.count!=null?number(o.count)+' × ':'')+o.target).join(' · ')+(q.objectives.length>2?' · +'+(q.objectives.length-2):'');
-  const selection=selectionMode&&['catalog','plan'].includes(view)?'<label class="select-mission"><input type="checkbox" data-action="pick-mission" data-id="'+id+'" '+(selectedIds.has(q.id)?'checked':'')+'><span>Selecionar '+esc(q.name)+'</span></label>':'';
-  const start='<article class="quest compact-quest '+(s==='delivered'?'done ':'')+(expandedRow?'expanded':'')+'" data-quest="'+id+'" data-mission-state="'+s+'" aria-labelledby="title-'+id+'">'+selection+
-    '<button type="button" class="quest-toggle" id="quest-toggle-'+id+'" data-action="mission-toggle" data-id="'+id+'" aria-expanded="'+expandedRow+'" aria-controls="quest-body-'+id+'">'+
+  const selection=!sheet&&selectionMode&&['catalog','plan'].includes(view)?'<label class="select-mission"><input type="checkbox" data-action="pick-mission" data-id="'+id+'" '+(selectedIds.has(q.id)?'checked':'')+'><span>Selecionar '+esc(q.name)+'</span></label>':'';
+  const start=sheet?'<article class="quest sheet-quest" data-sheet-quest="'+id+'" data-mission-state="'+s+'">':'<article class="quest compact-quest '+(s==='delivered'?'done ':'')+(expandedRow?'expanded':'')+'" data-quest="'+id+'" data-mission-state="'+s+'" aria-labelledby="title-'+id+'">'+selection+
+    '<button type="button" class="quest-toggle" id="quest-toggle-'+id+'" data-action="mission-toggle" data-id="'+id+'" aria-expanded="'+expandedRow+'" '+(getPrefs().missionPresentation==='sheets'?'aria-haspopup="dialog"':'aria-controls="quest-body-'+id+'"')+'>'+
       '<span class="mini-plaque mission-plaque"><small>NV.</small><strong>'+q.level+'</strong></span>'+
       '<span class="quest-preview"><strong id="title-'+id+'">'+(favorite(q)?'<span class="favorite-mark" aria-label="Favorita">★ </span>':'')+esc(q.name)+'</strong><span class="quest-preview-target">'+esc(targetPreview)+'</span><span class="quest-preview-map">'+esc(mapPreview)+(Number.isFinite(nearDistance)?' · '+(nearDistance===0?'Mesmo mapa':nearDistance+' conexão(ões)'):'')+'</span>'+(relatedHunts.length?'<span class="hunt-indicator">＋ '+relatedHunts.length+' '+(relatedHunts.length===1?'caçada extra':'caçadas extras')+(eligibleHunts<relatedHunts.length?' · '+eligibleHunts+' no nível':'')+'</span>':relations.length?'<span class="hunt-indicator">＋ '+relations.length+' miss'+(relations.length===1?'ão relacionada':'ões relacionadas')+'</span>':q.repeat?'<span class="hunt-indicator">Diária'+(q.kind==='sjm'?' · Água Mineral':'')+'</span>':'')+'</span>'+
       '<span class="quest-preview-meta">'+statusChip(q,s)+'<span class="quest-preview-xp">'+(rewardKind==='job'?number(q.xpJob)+' XP classe':number(q.xpBase)+' XP base')+'</span>'+(e.selected?'<span class="quest-preview-progress">'+(e.delivered?'Entregue':complete+'/'+q.objectives.length+' objetivos')+'</span><span class="quest-mini-progress" aria-hidden="true"><i style="width:'+(100*(e.delivered?1:complete/Math.max(1,q.objectives.length)))+'%"></i></span>':'')+'</span>'+
@@ -723,33 +744,22 @@ function card(q,forceOpen=false,rewardKind='base') {
   const expanded=openDetails.has(q.id);
   const title=q.board==='130+'?'Placa avançada · '+q.group:q.group+' · '+(boardLabels[q.board]||q.board);
   const review=[q.reviewNote,q.note,q.guideNote].filter(x=>typeof x==='string'&&x.trim()).join(' ');
-  const aliases=q.objectives.flatMap(o=>Array.isArray(o.aliases)&&o.aliases.length?[o.target+': '+o.aliases.join(', ')]:[]);
-  const links=q.maps.map(m=>externalLink(db.mapLinks?.[m],db.mapLabels?.[m]||m)).filter(Boolean);
-  const elementSources=[...new Set(q.objectives.map(o=>o.elementSource).filter(Boolean))].map(v=>externalLink(db.sources[v]||v,'Fonte do elemento')).filter(Boolean);
 
-  return start+'<div class="quest-body" id="quest-body-'+id+'">'+
+
+  return start+'<div class="quest-body" id="'+(sheet?'sheet-':'')+'quest-body-'+id+'">'+
     '<div class="quest-context"><span>'+esc(title)+'</span></div>'+
     '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+nums+monsterReferenceLinks(q)+pendingItemLinks(q)+'</div>'+
-    '<div class="map-section"><div class="map-section-heading"><span>'+(q.kind==='delivery'?'Local da entrega':'Mapa'+(q.maps.length>1?'s':''))+'</span><span class="evidence '+(mapSourced?'sourced':'suggested')+'">'+esc(mapBadge)+'</span></div><div class="map-line">'+(q.maps.length?q.maps.map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)+pendingMapLink(m)).join(''):'<span class="muted">Mapa a confirmar</span>')+'</div></div>'+
+    '<div class="map-section"><div class="map-section-heading"><span>'+(q.kind==='delivery'?'Local da entrega':'Mapa'+(q.maps.length>1?'s':''))+'</span><span class="evidence '+(mapSourced?'sourced':'suggested')+'">'+esc(mapBadge)+'</span></div><div class="map-line">'+(q.maps.length?q.maps.map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)+(sheet?'<button class="sheet-map-open" data-action="sheet-map" data-id="'+id+'" data-map="'+esc(m)+'">Ver mapa ›</button>':'')+pendingMapLink(m)).join(''):'<span class="muted">Mapa a confirmar</span>')+'</div></div>'+
     '<div class="access-row"><span class="access-tag '+esc(access.type)+'">'+(access.type==='quest'?'⚿':access.type==='npc'?'⌖':access.type==='item'?'◈':'?')+' '+esc(accessible)+(access.title?' · '+esc(access.title):'')+'</span></div>'+
     (review?'<p class="review-note">'+esc(review)+'</p>':'')+
     '<dl class="rewards"><div><dt>XP base</dt><dd>'+number(q.xpBase)+'</dd></div><div><dt>XP classe</dt><dd>'+number(q.xpJob)+'</dd></div>'+(q.coins?'<div class="coin"><dt>Moedas do Éden</dt><dd>'+number(q.coins)+'</dd></div>':'')+'</dl>'+
-    '<div class="actions"><button class="'+(s==='delivered'||(s==='available'&&locked)?'secondary':'primary')+'" data-action="advance" data-id="'+id+'">'+act+'</button><button class="secondary favorite-button" data-action="favorite" data-id="'+id+'" aria-pressed="'+Boolean(favorite(q))+'">'+(favorite(q)?'★ Favorita':'☆ Favoritar')+'</button><button class="secondary" data-action="detail" data-id="'+id+'" aria-expanded="'+expanded+'" aria-controls="details-'+id+'">'+(expanded?'Fechar detalhes':'Detalhes')+'</button></div>'+
+    '<div class="actions"><button class="'+(s==='delivered'||(s==='available'&&locked)?'secondary':'primary')+'" data-action="advance" data-id="'+id+'">'+act+'</button><button class="secondary favorite-button" data-action="favorite" data-id="'+id+'" aria-pressed="'+Boolean(favorite(q))+'">'+(favorite(q)?'★ Favorita':'☆ Favoritar')+'</button><button class="secondary" data-action="'+(sheet?'sheet-details':'detail')+'" data-id="'+id+'" '+(sheet?'aria-haspopup="dialog"':'aria-expanded="'+expanded+'" aria-controls="details-'+id+'"')+'>'+(sheet?'Acesso e detalhes ›':expanded?'Fechar detalhes':'Detalhes')+'</button></div>'+
     relatedHuntPanel(q,relations,matchingHuntMaps,chosenMap)+
     (q.regionalNpcCoords?.length?'<div class="map-section"><div class="map-section-heading"><span>NPCs da história regional</span></div><p class="muted">'+esc(q.regionalNote||'')+'</p>'+q.regionalNpcCoords.map(coord=>'<div class="map-line">'+mapButton(coord.replace('/',' '))+'</div>'+npcReferenceLink(coord)).join('')+(q.regionalObjects||[]).map(regionalObjectVisual).join('')+'</div>':'')+
     (q.regionalTargetCoords?.length?'<details class="map-section"><summary>Pontos de interação · '+esc(db.npcReferences?.[q.regionalTargetCoords[0]]?.name||'Alvos regionais')+' ('+q.regionalTargetCoords.length+')</summary>'+q.regionalTargetCoords.map(coord=>'<div class="map-line">'+mapButton(coord.replace('/',' '))+'</div>'+npcReferenceLink(coord)).join('')+'</details>':'')+
     boardNpcVisuals(q)+boardDropVisuals(q)+boardMapMonsterVisuals(q)+repeatInfo(q)+
-    '<div class="details" id="details-'+id+'" '+(expanded?'':'hidden')+'><strong>Acesso</strong><p>'+esc(access.note||'Requisito não documentado. Confirme no jogo.')+'</p>'+
-    accessReference(access)+
-    (q.npc&&!q.npcCoord?'<strong>Solicitante / modo história</strong><p>'+esc(q.npc)+'</p>':'')+
-    '<strong>Confiabilidade do mapa</strong><p>'+(!q.maps.length?'O catálogo não registrou um mapa válido para esta missão. Confira fontes e a placa no jogo.':mapSourced?'Mapa registrado em fonte consultada. A citação não confirma, por si só, todos os objetivos ou regras de acesso do Nidhogg.':'Mapa sugerido por associação de monstros ou área. Verifique a presença dos objetivos no LATAM.')+'</p>'+
-    (links.length?'<strong>Referências de mapa</strong><div class="source-list">'+links.join(' · ')+'</div>':'')+
-    (q.objectiveEvidence?'<strong>Confiabilidade dos objetivos</strong><p>'+esc(q.objectiveEvidence==='client'?'Descrição do cliente PT-LATAM encontrada. Confira nomes, quantidades e eventuais divergências com o contador da missão.':'Objetivos de referência comunitária; confirme na placa.')+'</p>':'')+
-    (elementSources.length?'<strong>Propriedades dos alvos</strong><p>Elementos consultados em base de dados LATAM.</p><div class="source-list">'+elementSources.join(' · ')+'</div>':'')+
+    (sheet?'':'<div class="details" id="details-'+id+'" '+(expanded?'':'hidden')+'>'+missionDetails(q,imageCredit)+'</div>')+'</div></article>';
 
-    (aliases.length?'<strong>Outros nomes dos alvos</strong><p>'+esc(aliases.join(' · '))+'</p>':'')+
-    '<strong>Fontes da ficha</strong><div class="source-list">'+(sourceLinks(q)||'<span class="muted">Sem referência específica.</span>')+'</div>'+imageCredit+
-    (e.selected?'<button class="secondary danger mini-btn" data-action="remove" data-id="'+id+'">Remover da rota e zerar progresso</button>':'')+'</div></div></article>';
 }
 function boardSort(b){return getPrefs().boardSorts[b]||'general';}
 function sortBoardRows(rows,order){
@@ -805,11 +815,11 @@ function maybeRevealMatchingBoard(quests) {
 function disclosureControls() {
   const p=getPrefs(), choices=max=>[['0','Sem limite'],...Array.from({length:max},(_,i)=>[String(i+1),String(i+1)])];
   return '<div class="disclosure-controls"><label class="filter-label">Placas abertas<select id="board-limit" aria-label="Quantidade de placas abertas">'+options(choices(boards.length-1),String(p.boardLimit))+'</select></label>'+
-    '<label class="filter-label">Missões / etapas abertas<select id="mission-limit" aria-label="Quantidade de missões ou etapas abertas">'+options(choices(20),String(p.missionLimit))+'</select></label><label class="filter-label">Itens por página<select id="page-size">'+options([['6','6 · Compacta'],['12','12 · Padrão'],['24','24'],['0','Todas']],String(p.pageSize))+'</select></label><label class="filter-label">Densidade<select id="density">'+options([['compact','Compacta'],['standard','Padrão'],['comfortable','Confortável']],p.density)+'</select></label><label class="filter-label">Tema<select id="theme">'+options([['dark','Escuro'],['light','Claro'],['auto','Automático']],p.theme)+'</select></label><label class="filter-label">Lista do catálogo<select id="list-mode">'+options([['boards','Por placas'],['list','Lista contínua']],p.listMode)+'</select></label></div><p class="display-help">Ao atingir o limite, a abertura mais antiga fecha. Sem limite, todas permanecem abertas.</p>';
+    '<label class="filter-label">Missões / etapas abertas<select id="mission-limit" aria-label="Quantidade de missões ou etapas abertas">'+options(choices(20),String(p.missionLimit))+'</select></label><label class="filter-label">Itens por página<select id="page-size">'+options([['6','6 · Compacta'],['12','12 · Padrão'],['24','24'],['0','Todas']],String(p.pageSize))+'</select></label><label class="filter-label">Densidade<select id="density">'+options([['compact','Compacta'],['standard','Padrão'],['comfortable','Confortável']],p.density)+'</select></label><label class="filter-label">Tema<select id="theme">'+options([['dark','Escuro'],['light','Claro'],['auto','Automático']],p.theme)+'</select></label><label class="filter-label">Lista do catálogo<select id="list-mode">'+options([['boards','Por placas'],['list','Lista contínua']],p.listMode)+'</select></label><label class="filter-label">Abrir missões<select id="mission-presentation">'+options([['sheets','Janelas sobrepostas'],['inline','Expandir na lista']],p.missionPresentation)+'</select></label></div><p class="display-help">'+(p.missionPresentation==='sheets'?'Missões abrem em telas separadas; o limite continua válido para as etapas expansíveis.':'Ao atingir o limite, a abertura mais antiga fecha. Sem limite, todas permanecem abertas.')+'</p>';
 }
 function displayOptions() {
   const p=getPrefs(), label=n=>n===0?'∞':String(n);
-  return '<details class="display-options" '+(displayOpen?'open':'')+'><summary><span>Exibição</span><span class="disclosure-count">'+label(p.boardLimit)+(p.boardLimit===1?' placa':' placas')+' · '+label(p.missionLimit)+(p.missionLimit===1?' missão':' missões')+'</span></summary>'+disclosureControls()+'</details>';
+  return '<details class="display-options" '+(displayOpen?'open':'')+'><summary><span>Exibição</span><span class="disclosure-count">'+label(p.boardLimit)+(p.boardLimit===1?' placa':' placas')+' · '+(p.missionPresentation==='sheets'?'Janelas':label(p.missionLimit)+(p.missionLimit===1?' missão':' missões'))+'</span></summary>'+disclosureControls()+'</details>';
 }
 function options(opts,val) {
   return opts.map(([key,label])=>'<option value="'+esc(key)+'" '+(key===val?'selected':'')+'>'+esc(label)+'</option>').join('');
@@ -1378,6 +1388,7 @@ function focusKey(el) {
   if(!el||el===document.body)return null;
   if(el.id)return '#'+el.id;
   const d=el.dataset||{};
+  if(d.action==='sheet-map'&&d.id&&validId(d.id)&&/^[a-zA-Z0-9_]+$/.test(d.map||''))return '[data-action="sheet-map"][data-id="'+d.id+'"][data-map="'+d.map+'"]';
   if(d.action==='opportunity-accept'&&d.id&&validId(d.id)&&/^[a-zA-Z0-9_]+$/.test(d.map||''))return '[data-action="opportunity-accept"][data-id="'+d.id+'"][data-map="'+d.map+'"]';
   if(d.id&&validId(d.id)&&d.action) return '[data-id="'+d.id+'"][data-action="'+d.action+'"]'+(d.index!=null?'[data-index="'+d.index+'"]':'');
   if(d.board)return (el.closest?.('.side-boards')?'.side-boards ':'.chips ')+'[data-board="'+d.board+'"]';
@@ -1386,6 +1397,134 @@ function focusKey(el) {
   if(d.action==='route-mode')return '[data-action="route-mode"][data-key="'+d.key+'"]';
   return null;
 }
+/* One modal surface, a bounded navigation stack. The catalog stays mounted
+   underneath; each frame restores its own scroll and focus after returning. */
+function sheetQuest(id){return db?.quests.find(q=>q.id===id);}
+function sheetFrameValid(f){
+  if(!f||!['mission','details','map'].includes(f.kind)||!sheetQuest(f.id))return false;
+  if(f.kind!=='map')return true;
+  return typeof f.map==='string'&&/^[a-zA-Z0-9_]{1,64}$/.test(f.map)&&
+    (sheetQuest(f.id).maps.includes(f.map)||Object.prototype.hasOwnProperty.call(db.mapLabels||{},f.map)||Object.prototype.hasOwnProperty.call(db.mapAdjacency||{},f.map)||Object.values(db.mapAdjacency||{}).some(v=>v.includes(f.map)));
+}
+function sheetKey(f){return f.kind+':'+(f.kind==='map'?f.map:f.id);}
+function sheetName(f){const q=sheetQuest(f.id);return f.kind==='map'?(db.mapLabels?.[f.map]||f.map):f.kind==='details'?'Acesso e detalhes':q?.name||'Missão';}
+function sheetRootName(){const first=sheetQuest(sheetStack[0]?.id);return sheetRootView==='plan'?'Minha rota':first?plaqueLabel(first.board):'Placas do Éden';}
+let sheetHistoryManaged=false;
+function sheetHistoryData(){return {session:sheetSession,frames:sheetStack.map(f=>({...f})),rootScroll:sheetRootScroll,rootFocus:sheetRootFocus,rootView:sheetRootView};}
+function saveSheetHistory(){
+  if(!sheetHistoryManaged)return;
+  try{window.history.replaceState({...window.history.state,edenSheets:sheetHistoryData()},'');}catch{sheetHistoryManaged=false;}
+}
+function captureSheetFrame(trigger){
+  const f=sheetStack.at(-1);if(!f)return;
+  const body=$('#sheet-body');
+  f.scroll=Math.max(0,body?.scrollTop||0);f.focus=focusKey(trigger||document.activeElement)||'';
+  f.disclosures=[...(body?.querySelectorAll?.('details')||[])].map((d,i)=>d.open?i:-1).filter(i=>i>=0);
+  saveSheetHistory();
+}
+function mapSheetContent(f){
+  const m=f.map,rows=(F.relationIndex(db).byMap.get(m)||[]).slice().sort((a,b)=>
+    Number(a.level>profile().level)-Number(b.level>profile().level)||Number(status(a)==='delivered')-Number(status(b)==='delivered')||a.name.localeCompare(b.name,'pt-BR'));
+  const neighbors=(db.mapAdjacency?.[m]||[]).filter(x=>typeof x==='string');
+  return '<section class="sheet-map-card"><div class="sheet-map-portrait">'+gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+'</div><div>'+mapButton(m)+pendingMapLink(m)+'</div></section>'+
+    '<section class="sheet-section"><h3>Missões neste mapa</h3>'+(rows.length?rows.map(q=>'<button class="sheet-list-row" data-action="sheet-mission" data-id="'+esc(q.id)+'"><div class="sheet-list-text"><strong>'+esc(q.name)+'</strong><small>'+esc(plaqueLabel(q.board))+' · Nv. '+q.level+' · '+number(q.xpBase)+' XP base</small>'+compactObjectiveSummary(q.objectives)+'</div><span class="sheet-list-side">'+statusChip(q,status(q))+'<span aria-hidden="true">›</span></span></button>').join(''):'<p class="muted">Nenhuma missão de caça com esse mapa confirmado no catálogo.</p>')+'</section>'+
+    (neighbors.length?'<section class="sheet-section"><h3>Mapas conectados</h3>'+neighbors.map(n=>'<button class="sheet-list-row" data-action="sheet-map" data-id="'+esc(f.id)+'" data-map="'+esc(n)+'"><div class="sheet-list-text"><strong>'+esc(db.mapLabels?.[n]||n)+'</strong><small>'+esc(n)+' · conexão registrada</small></div><span aria-hidden="true">›</span></button>').join('')+'<p class="muted">Acesso e passagem sujeitos às condições do jogo.</p></section>':'');
+}
+function sheetMeta(f,q){
+  if(f.kind==='map')return '<span class="sheet-chip">Mapa · '+esc(f.map)+'</span><span class="sheet-chip">'+(F.relationIndex(db).byMap.get(f.map)||[]).length+' missões</span>';
+  return '<span class="sheet-chip">'+esc(plaqueLabel(q.board))+'</span><span class="sheet-chip '+(q.level>profile().level?'sheet-locked':'')+'">Nível '+q.level+(q.level>profile().level?' · acima do seu nível':'')+'</span>'+statusChip(q,status(q));
+}
+function sheetDetailCredit(q){return q.objectives.some(o=>monsterThumbnail(o))?'<p class="monster-credit">© Gravity Co., Ltd. &amp; Lee MyoungJin(studio DTDS). All Rights Reserved. Published by GungHo Online Entertainment, Inc. Reutilização e redistribuição proibidas. · '+externalLink('https://ragnarokonline.gungho.jp/support/play-manner/copyright.html','Créditos e condições de uso')+'</p>':'';}
+function renderSheet(direction='refresh',focus=null){
+  const f=sheetStack.at(-1),dialog=$('#mission-sheet'),body=$('#sheet-body');
+  if(!f||!dialog||!body)return;
+  if(!sheetFrameValid(f)){applySheetStack([], 'back');return;}
+  clearTimeout(sheetCloseTimer);
+  const q=sheetQuest(f.id),depth=sheetStack.length,scroll=direction==='refresh'?(body.scrollTop||0):(f.scroll||0);
+  const active=focus||(direction==='refresh'?focusKey(document.activeElement):f.focus);
+  const disclosed=direction==='refresh'?[...(body.querySelectorAll?.('details')||[])].map((d,i)=>d.open?i:-1).filter(i=>i>=0):(f.disclosures||[]);
+  dialog.classList.remove?.('sheet-exiting');
+  if(dialog.dataset){dialog.dataset.depth=String(depth);dialog.dataset.kind=f.kind;dialog.dataset.motion=direction;}
+  $('#sheet-context').textContent=f.kind==='details'?q.name:f.kind==='map'?'Explorar mapa':'Missão · '+(q.group||plaqueLabel(q.board));
+  $('#sheet-title').textContent=sheetName(f);
+  $('#sheet-meta').innerHTML=sheetMeta(f,q);
+  $('#sheet-trail').innerHTML='<button data-action="sheet-ancestor" data-depth="0">'+esc(sheetRootName())+'</button>'+sheetStack.map((x,i)=>'<span class="sheet-trail-divider" aria-hidden="true">›</span>'+(i===depth-1?'<span aria-current="page" class="sheet-trail-current" title="'+esc(sheetName(x))+'">'+esc(sheetName(x))+'</span>':'<button data-action="sheet-ancestor" data-depth="'+(i+1)+'" title="'+esc(sheetName(x))+'">'+esc(sheetName(x))+'</button>')).join('');
+  body.innerHTML=f.kind==='mission'?card(q,true,'base',true):f.kind==='map'?mapSheetContent(f):'<section class="sheet-detail-content details">'+missionDetails(q,sheetDetailCredit(q))+'</section>';
+  const disclosures=body.querySelectorAll?.('details')||[];for(const i of disclosed)if(disclosures[i])disclosures[i].open=true;
+  if(!dialog.open){try{dialog.showModal();}catch{dialog.setAttribute?.('open','');}}
+  document.documentElement?.classList?.add('sheet-open');
+  if(direction!=='refresh'){
+    // Restart CSS animation only when moving across the hierarchy, not on checks.
+    body.classList.remove?.('sheet-enter','sheet-return');void body.offsetWidth;
+    body.classList.add?.(direction==='back'?'sheet-return':'sheet-enter');
+    const trail=$('#sheet-trail');if(trail)trail.scrollLeft=trail.scrollWidth||0;
+  }
+  body.scrollTop=scroll;
+  if(active&&direction!=='forward'&&direction!=='open'){try{body.querySelector?.(active)?.focus?.({preventScroll:true});}catch{}}
+  else if(direction!=='refresh')$('#sheet-title')?.focus?.({preventScroll:true});
+}
+function closeSheetSurface(){
+  const dialog=$('#mission-sheet');if(!dialog)return;
+  const finish=()=>{
+    if(sheetStack.length)return;
+    if(dialog.open)dialog.close();
+    document.documentElement?.classList?.remove('sheet-open');
+    dialog.classList.remove?.('sheet-exiting');
+    $('#sheet-body').innerHTML='';$('#sheet-toast').hidden=true;
+    if(sheetRootView===view){window.scrollTo(0,sheetRootScroll);if(sheetRootFocus)($(sheetRootFocus)||$('#page'))?.focus?.({preventScroll:true});}
+  };
+  if(dialog.open&&!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){dialog.classList.add?.('sheet-exiting');sheetCloseTimer=setTimeout(finish,170);}
+  else finish();
+}
+function applySheetStack(frames,direction='back'){
+  sheetStack=frames.filter(sheetFrameValid).slice(0,12).map(f=>({...f}));
+  if(sheetStack.length)renderSheet(direction);else closeSheetSurface();
+}
+function openSheet(frame,trigger){
+  if(!sheetFrameValid(frame)||sheetHistoryPending)return false;
+  const existing=sheetStack.findIndex(f=>sheetKey(f)===sheetKey(frame));
+  if(existing!==-1){sheetGoTo(existing+1);return true;}
+  if(sheetStack.length>=12){toast('Limite de janelas atingido. Volte a uma janela anterior.');return false;}
+  const first=!sheetStack.length;
+  if(first){
+    sheetRootScroll=window.scrollY||0;sheetRootFocus=focusKey(trigger)||'';sheetRootView=view;
+    sheetHistoryManaged=false;
+    try{if(window.history?.pushState){window.history.replaceState({...window.history.state,edenSheets:sheetHistoryData()},'');sheetHistoryManaged=true;}}catch{}
+  }else{
+    const parent=sheetStack.at(-1);
+    if(parent.kind==='map'&&frame.kind==='mission'&&sheetQuest(frame.id).maps.includes(parent.map))opportunityMaps.set(frame.id,parent.map);
+    captureSheetFrame(trigger);
+  }
+  sheetStack.push({...frame,scroll:0,focus:''});
+  if(sheetHistoryManaged)try{window.history.pushState({...window.history.state,edenSheets:sheetHistoryData()},'');}catch{sheetHistoryManaged=false;}
+  renderSheet(first?'open':'forward');
+  return true;
+}
+function sheetGoTo(depth){
+  if(!Number.isInteger(depth)||depth<0||depth>=sheetStack.length||sheetHistoryPending)return;
+  const steps=sheetStack.length-depth,target=sheetStack.slice(0,depth);
+  if(sheetHistoryManaged){
+    try{
+      sheetHistoryPending=true;
+      window.history.go(-steps);
+      applySheetStack(target,'back');
+      // Browser/WebView implementations may refuse history traversal.
+      setTimeout(()=>{if(sheetHistoryPending){sheetHistoryPending=false;sheetHistoryManaged=false;}},500);
+      return;
+    }catch{sheetHistoryPending=false;sheetHistoryManaged=false;}
+  }
+  applySheetStack(target,'back');
+}
+window.addEventListener?.('popstate',ev=>{
+  const h=ev.state?.edenSheets,wasPending=sheetHistoryPending;sheetHistoryPending=false;
+  if(h?.session===sheetSession&&h.rootView===view&&getPrefs().missionPresentation==='sheets'){
+    const frames=Array.isArray(h.frames)?h.frames:[];
+    sheetHistoryManaged=true;sheetRootScroll=h.rootScroll||0;sheetRootFocus=h.rootFocus||'';sheetRootView=h.rootView;
+    if(wasPending&&frames.length===sheetStack.length&&frames.every((f,i)=>sheetKey(f)===sheetKey(sheetStack[i])))return;
+    applySheetStack(frames,frames.length>sheetStack.length?'forward':'back');
+  }else if(sheetStack.length){sheetHistoryManaged=false;applySheetStack([],'back');}
+});
+$('#mission-sheet').addEventListener('cancel',ev=>{ev.preventDefault();sheetGoTo(sheetStack.length-1);});
 function render() {
   if(!db)return;
   const focus=focusKey(document.activeElement);
@@ -1402,7 +1541,7 @@ function render() {
   setThemes();refreshSide();
   $('#page').innerHTML=view==='guides'?boosterPage():view==='episodes'?episodePage():({catalog,plan:route,access:accessPage,settings,optimizer:optimizerPage})[view]();
   syncingUI();
-  if(focus) $(focus)?.focus?.({preventScroll:true});
+  if(sheetStack.length)renderSheet('refresh',focus);else if(focus) $(focus)?.focus?.({preventScroll:true});
   if(view==='catalog'){const chip=$('.filters .chip.active'),parent=chip?.parentElement;if(parent&&parent.scrollWidth>parent.clientWidth)parent.scrollLeft=Math.max(0,chip.offsetLeft-parent.offsetLeft-(parent.clientWidth-chip.offsetWidth)/2);}
 }
 function renderResults(resetLimit=true) {
@@ -1424,6 +1563,7 @@ function renderResults(resetLimit=true) {
 function switchView(v) {
   if(!['catalog','plan','access','settings','optimizer','guides','episodes'].includes(v)||!db)return;
   const changed=v!==view;
+  if(changed&&sheetStack.length)sheetGoTo(0);
   if(changed)clearSelection();view=v;if(v==='guides')boosterLoad();if(v==='episodes'){if(changed)episodeResetStage();episodeLoad();}render();window.scrollTo(0,0);
   if(changed) $('#page').focus?.({preventScroll:true});
 }
@@ -1589,7 +1729,13 @@ document.addEventListener('click',ev=>{
   if(a?.startsWith('episode-')){episodeAction(b);return;}
   switch(a){
     case 'board-toggle':if(missionBoards.includes(b.dataset.key)){toggleItem(openBoards,b.dataset.key,getPrefs().boardLimit);renderResults(false);revealBoardContents(b.id);}break;
-    case 'mission-toggle':if(q){toggleItem(openMissions,q.id,getPrefs().missionLimit);render();keepHeaderInView(b.id);}break;
+    case 'sheet-back':sheetGoTo(sheetStack.length-1);break;
+    case 'sheet-close':sheetGoTo(0);break;
+    case 'sheet-ancestor':sheetGoTo(Number(b.dataset.depth));break;
+    case 'sheet-mission':if(q)openSheet({kind:'mission',id:q.id},b);break;
+    case 'sheet-details':if(q)openSheet({kind:'details',id:q.id},b);break;
+    case 'sheet-map':if(q)openSheet({kind:'map',id:q.id,map:b.dataset.map},b);break;
+    case 'mission-toggle':if(q){if(getPrefs().missionPresentation==='sheets')openSheet({kind:'mission',id:q.id},b);else{toggleItem(openMissions,q.id,getPrefs().missionLimit);render();keepHeaderInView(b.id);}}break;
     case 'step-toggle':toggleItem(openSteps,b.dataset.key,getPrefs().missionLimit);render();keepHeaderInView(b.id);break;
     case 'accept-board':if(missionBoards.includes(b.dataset.key))requestAcceptBulk('board',b.dataset.key);break;
     case 'accept-board-filtered':if(missionBoards.includes(b.dataset.key))requestAcceptBulk('filtered',b.dataset.key);break;
@@ -1661,6 +1807,7 @@ document.addEventListener('click',ev=>{
     case 'journey-checklist':routeMode='checklist';if(routeQuery.trim())planFilter='all';render();$('#route-checklist')?.scrollIntoView?.({block:'start'});break;
     case 'journey-open':{
       if(!q)break;
+      if(getPrefs().missionPresentation==='sheets'){openSheet({kind:'mission',id:q.id},b);break;}
       if(planFilter!=='all'&&planFilter!==status(q))planFilter='all';
       routeMode='checklist';const lane=status(q), members=routeRows(searchedRoute().filter(x=>status(x)===lane));pages.set('route:'+lane,Math.floor(Math.max(0,members.findIndex(x=>x.id===q.id))/(pageSize()||Math.max(1,members.length))));
       expandItem(openMissions,q.id,getPrefs().missionLimit);render();
@@ -1708,6 +1855,7 @@ document.addEventListener('change',ev=>{
     pages.delete('optimizer');render();return;
   }
   if(id==='guide-confirmed'){p.guideConfirmed=t.checked;guideKey='';persist();render();return;}
+  if(id==='mission-presentation'){if(['sheets','inline'].includes(t.value)){p.missionPresentation=t.value;openMissions.clear();openDetails.clear();persist();render();}return;}
   if(id==='theme'||id==='density'||id==='list-mode'){
     const opts={theme:['dark','light','auto'],density:['compact','standard','comfortable'],'list-mode':['boards','list']};
     if(opts[id].includes(t.value)){p[id==='list-mode'?'listMode':id]=t.value;pages.clear();persist();render();}

@@ -2,6 +2,14 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.29.0 — 30/12/2026
+
+- Missões abrem por padrão em janela sobreposta, sem trocar a lista de origem. Uma superfície modal nativa HTML com pilha lógica de até 12 quadros (missão, mapa, missão relacionada, acesso/detalhes), trilha de navegação clicável, voltar e fechar todas. Reabrir um ancestral volta àquele nível, não duplica ciclos.
+- Histórico web por pushState/popstate, Esc/cancel e controles internos; rolagem, foco e disclosures restaurados no retorno. Ações, progresso, imagens, filtros e atualização mantidos. Modo inline anterior selecionável em Exibição ou Configurações → Interface → Abrir missões. Quadro de mapa mostra missões de código confirmado, comandos e conexões registradas, sem inferir acesso.
+- Nova paleta azul-ardósia em escuro e azul-neutro em claro, cantos de 13–28 px, botões e navegação arredondados, separação visual em profundidade, animações CSS entrada/avanço/retorno/saída e preferência de movimento reduzido. Não foram alteradas as imagens de NPCs, monstros, itens ou mapas.
+- Validador, 6 suítes Python e 11 JS unitárias aprovados; mock cobre navegação direta, histórico, ancestral, fechamento e rolagem. CI de navegador contém novos cenários mobile/desktop; cinco suítes bloqueadas localmente por falta do executável Chromium. Antigos cenários usam a opção inline para continuar verificando esse modo. Sem inspeção visual renderizada, teste Android ou garantia de integração com botão físico do shell (Java nativo não modificado).
+- Cobertura visual e 343 missões preservadas. Próximo passo: conferir janelas no dispositivo, depois retomar três objetos diretos e 83 IDs sem raster.
+
 ## Lote 1.28.0 — 30/12/2026
 
 - Repaginação contextual: `F.mapOpportunity` agrupa missões pelo código confirmado do mapa, depois mapas a até duas conexões dirigidas a partir do mapa inicial. Deduplicação por ID, escolha de mapa de referência, percurso conhecido (vias e quantidade de conexões), aviso de ramo separado e distinção de entregas. Sem inferência de portal por nome, sem promessa de acesso desbloqueado.

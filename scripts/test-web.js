@@ -77,7 +77,7 @@ const context = vm.createContext({
    document:{querySelector:element,querySelectorAll:()=>[],addEventListener(name,fn){if(name==='click'||name==='change')handlers[name]=fn;}},
    localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},
    fetch:async()=>({ok:true,json:async()=>data}),
-   window:{scrollTo(){},EdenFilters:require('../web/filter-engine.js')}, console, setTimeout:()=>0,clearTimeout:()=>{},confirm:()=>true
+   window:{scrollTo(){},addEventListener(name,fn){handlers['window-'+name]=fn;},EdenFilters:require('../web/filter-engine.js')}, console, setTimeout:()=>0,clearTimeout:()=>{},confirm:()=>true
 });
 vm.runInContext(fs.readFileSync("web/map-sprites.js","utf8"),context);
 vm.runInContext(fs.readFileSync("web/app.js","utf8"),context);
@@ -139,6 +139,63 @@ setImmediate(()=>{
   assert.match(towerHtml,/Via Escadaria de Thanatos/);
   assert.match(towerHtml,/data-action="opportunity-map"/);
   run("profile().progress=JSON.parse(progressBeforeOpportunity); profile().level="+oldLevel+";persist()");
+  assert.equal(run('getPrefs().missionPresentation'),'sheets');
+  assert.equal(run("cleanState({...fresh(),prefs:{missionPresentation:'garbage'}}).prefs.missionPresentation"),'sheets');
+  assert.equal(run("cleanState({...fresh(),prefs:{missionPresentation:'inline'}}).prefs.missionPresentation"),'inline');
+  const navClick=(action,id,extra={})=>handlers.click({target:{closest:()=>({dataset:{action,id,...extra}})}});
+  navClick('mission-toggle',qid);
+  assert.equal(run('sheetStack.length'),1);
+  assert.match(element('#sheet-body').innerHTML,/data-sheet-quest="100-110-100-monstro-das-neves"/);
+  assert.match(element('#sheet-body').innerHTML,/Aproveitamento do mapa/);
+  element('#sheet-body').scrollTop=145;
+  navClick('sheet-mission',heartId);
+  assert.equal(run('sheetStack.length'),2);
+  assert.equal(run('sheetStack[0].scroll'),145);
+  assert.match(element('#sheet-trail').innerHTML,/Monstro das Neves.*Minhas Bebidas Geladas/);
+  navClick('sheet-details',heartId);
+  assert.equal(run('sheetStack.length'),3);
+  assert.match(element('#sheet-body').innerHTML,/Confiabilidade do mapa/);
+  navClick('sheet-back');
+  assert.equal(run('sheetStack.length'),2);
+  navClick('sheet-ancestor',undefined,{depth:'1'});
+  assert.equal(run('sheetStack.length'),1);
+  assert.equal(element('#sheet-body').scrollTop,145);
+  navClick('sheet-map',qid,{map:'ice_dun02'});
+  assert.equal(run('sheetStack.length'),2);
+  assert.match(element('#sheet-body').innerHTML,/Missões neste mapa/);
+  navClick('sheet-mission',qid); // revisiting an ancestor closes the child instead of growing a loop.
+  assert.equal(run('sheetStack.length'),1);
+  navClick('sheet-close');
+  assert.equal(run('sheetStack.length'),0);
+  assert.equal(run("status(db.quests.find(q=>q.id==='"+heartId+"'))"),'available');
+  // Simulate same-document browser history separately from the synchronous fallback.
+  let hIndex=0,hPending=null;const hStates=[null];
+  context.window.history={
+    get state(){return hStates[hIndex];},
+    replaceState(v){hStates[hIndex]=JSON.parse(JSON.stringify(v));},
+    pushState(v){hStates.splice(hIndex+1);hStates.push(JSON.parse(JSON.stringify(v)));hIndex++;},
+    go(delta){hPending=hIndex+delta;}
+  };
+  const flushHistory=()=>{assert.ok(hPending!==null);hIndex=hPending;hPending=null;handlers['window-popstate']({state:hStates[hIndex]});};
+  navClick('mission-toggle',qid);
+  navClick('sheet-mission',heartId);
+  navClick('sheet-details',heartId);
+  assert.equal(hStates.length,4);
+  navClick('sheet-back');assert.equal(run('sheetStack.length'),2);flushHistory();
+  assert.equal(run('sheetHistoryPending'),false);
+  navClick('sheet-close');flushHistory();
+  assert.equal(hIndex,0);assert.equal(run('sheetStack.length'),0);
+  context.window.history.go(1);flushHistory();
+  assert.equal(run('sheetStack.length'),1);
+  navClick('sheet-close');flushHistory();
+  assert.equal(run('sheetStack.length'),0);
+  delete context.window.history;
+  // The old inline presentation remains selectable.
+  run("getPrefs().missionPresentation='inline'");
+  navClick('mission-toggle',qid);
+  assert.ok(run("openMissions.has('"+qid+"')"));
+  navClick('mission-toggle',qid);
+  run("getPrefs().missionPresentation='sheets'");
   run("window.EdenPackedVisuals={'assets/npcs/697.png':[12,'iVBORw0KGgoAAAAA']}");
   const regionalHtml=run("card(db.quests.find(q=>q.id==='1-39-30-churrasco-ruim'),true)");
   assert.match(regionalHtml,/NPCs da história regional/);

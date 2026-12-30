@@ -29,7 +29,7 @@ async function noOverflow(page, stage) {
   const sizes = await page.evaluate(() => ({scroll:document.documentElement.scrollWidth, viewport:document.documentElement.clientWidth}));
   assert.ok(sizes.scroll<=sizes.viewport+1, `${stage}: horizontal viewport overflow (${sizes.scroll} > ${sizes.viewport})`);
 }
-async function createContext(browser, viewport, mobile=false) {
+async function createContext(browser, viewport, mobile=false, presentation="inline") {
   const ctx = await browser.newContext({viewport, isMobile:mobile, hasTouch:mobile, deviceScaleFactor:1, locale:'pt-BR'});
   // Serve only the installed local package via route interception. No external HTTP resources.
   const blockedRequests=[];
@@ -61,6 +61,7 @@ async function createContext(browser, viewport, mobile=false) {
   await ctx.setOffline(true);
   await page.goto(`${ORIGIN}/index.html`);
   await waitForList(page);
+  if(presentation==="inline")await page.evaluate(()=>{getPrefs().missionPresentation="inline";persist();render();});
   return {ctx,page,pageErrors,blockedRequests};
 }
 async function testFlow(browser, viewport, name, mobile=false) {
@@ -943,12 +944,61 @@ async function testApplicationKey(browser) {
     console.log('OK: chave global visível em mobile, importação dispara sync, controles avançados recolhidos.');
   }finally{await ctx.close();}
 }
+async function testSheetNavigation(browser, viewport, mobile=false) {
+  const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,viewport,mobile,"sheets");
+  try{
+    await setMobileLevelIfNeeded();
+    await page.locator('#search').fill('Yeti');
+    const id='100-110-100-monstro-das-neves', related='100-110-100-minhas-bebidas-geladas';
+    const trigger=page.locator('[data-quest="'+id+'"] [data-action="mission-toggle"]');
+    await trigger.waitFor();await trigger.click();
+    const modal=page.locator('#mission-sheet'), body=modal.locator('#sheet-body');
+    await modal.waitFor({state:'visible'});
+    assert.equal(await modal.getAttribute('data-depth'),'1');
+    assert.equal(await modal.locator('[data-sheet-quest="'+id+'"]').count(),1);
+    assert.equal(await modal.locator('[data-opportunity-map="ice_dun02"]').isVisible(),true);
+    assert.match(await modal.locator('#sheet-title').textContent(),/Monstro das Neves/);
+    await body.locator('[data-related-quest="'+related+'"] [data-action="sheet-mission"]').click();
+    await page.waitForFunction(()=>sheetStack.length===2);
+    assert.equal(await modal.locator('[data-sheet-quest="'+related+'"]').count(),1);
+    assert.match(await modal.locator('#sheet-trail').textContent(),/Monstro das Neves.*Minhas Bebidas Geladas/);
+    await modal.locator('[data-action="advance"]').click();
+    assert.equal(await page.evaluate(id=>profile().progress[id].selected,related),true);
+    await modal.locator('[data-action="sheet-details"]').click();
+    await page.waitForFunction(()=>sheetStack.length===3);
+    assert.match(await modal.locator('#sheet-title').textContent(),/Acesso e detalhes/);
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(()=>sheetStack.length===2&&!sheetHistoryPending);
+    await modal.locator('[data-action="sheet-ancestor"][data-depth="1"]').click();
+    await page.waitForFunction(()=>sheetStack.length===1&&!sheetHistoryPending);
+    assert.equal(await modal.locator('[data-sheet-quest="'+id+'"]').count(),1);
+    await modal.locator('[data-action="sheet-map"][data-map="ice_dun02"]').first().click();
+    await page.waitForFunction(()=>sheetStack.length===2);
+    assert.match(await modal.locator('#sheet-title').textContent(),/Caverna de Gelo/);
+    assert.ok(await modal.locator('[data-action="sheet-mission"][data-id="'+related+'"]').count());
+    await screenshot(page,mobile?'mobile-janelas-mapa':'desktop-janelas-mapa');
+    await noOverflow(page,'janela sobreposta');
+    await modal.locator('[data-action="sheet-close"]').click();
+    await modal.waitFor({state:'hidden'});
+    await page.waitForFunction(()=>!sheetHistoryPending);
+    assert.equal(await page.locator('#search').inputValue(),'Yeti');
+    assert.equal(await page.evaluate(id=>profile().progress[id].selected,related),true);
+    assert.deepEqual(pageErrors,[]);assert.deepEqual(blockedRequests,[]);
+    assert.equal(await page.evaluate(()=>getPrefs().missionPresentation),'sheets');
+    console.log('OK: janelas de missão, mapa e detalhes, histórico, fechar tudo, filtro e progresso preservados.');
+  }finally{await ctx.close();}
+  async function setMobileLevelIfNeeded(){if(mobile)await setMobileLevel(page,100);}
+}
+
 (async()=>{
   fs.mkdirSync(out,{recursive:true});
   const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader']});
   try {
+    if(process.env.QUALITY_SHEETS_ONLY){await testSheetNavigation(browser,{width:360,height:800},true);await testSheetNavigation(browser,{width:1280,height:900});return;}
     if(process.env.QUALITY_ACCESS_ONLY){await testAccessVisuals(browser);return;}
     await testAccessVisuals(browser);
+    await testSheetNavigation(browser,{width:393,height:873},true);
+    await testSheetNavigation(browser,{width:1280,height:900});
     if(process.env.QUALITY_RELATED_ONLY){await testMapSynergy(browser);await testComplementaryHunts(browser);return;}
     await testMapSynergy(browser);
     await testApplicationKey(browser);

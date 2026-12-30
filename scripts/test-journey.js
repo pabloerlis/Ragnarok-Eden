@@ -72,6 +72,7 @@ async function launchPage(browser,mobile=false){
  await ctx.setOffline(true);
  await page.goto(origin+'/index.html');
  await page.waitForSelector('.board-list');
+ await page.evaluate(()=>{getPrefs().missionPresentation='inline';persist();render();});
  return {ctx,page,badRequests,errors};
 }
 async function desktop(browser){
