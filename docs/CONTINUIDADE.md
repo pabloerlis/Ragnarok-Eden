@@ -2,6 +2,11 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.27.32 — 30/12/2026
+
+- Membro da Rebelião 1672 em einbech 219/80 identificado e ilustrado pelo sprite #10197 já existente de Julian. O ponto novo aumenta tanto o numerador quanto o denominador da cobertura. Evidência e hash no recibo visual-reuso-sprites-1.27.32.json.
+- Próximo passo: localizar imagens para os três objetos diretos das placas, Fazendeiro 7237 e Oficial de Operações 7264, e demais IDs pendentes.
+
 ## Pesquisa Werner — 30/12/2026
 
 - Classe visual #748 confirmada para sete pesquisadores escondidos e Tubo Suspeito 7223, por ficha LATAM com IDs e coordenadas. Nenhum raster localizado ou instalado; cobertura inalterada. Evidências em pendencias-npc-lote-1.27.31.json.

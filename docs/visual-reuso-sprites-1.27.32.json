@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.32",
+  "aliases": [
+    {
+      "id": 1672,
+      "donor": 1534,
+      "map": "einbech",
+      "x": 219,
+      "y": 80,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1534/julian",
+      "verifiedAt": "https://ragnaplace.com/pt/ro/latam/npc/7261/insurgente",
+      "verifiedSpriteId": 10197,
+      "verification": "Ficha LATAM identifica o Membro 1672 einbech 219/80 e Julian 1534 na mesma lista de sprite JT_4_M_REBELLION2 #10197.",
+      "name": "Membro da Rebelião",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1672/membro-da-rebeliao",
+      "path": "assets/npcs/1534.png",
+      "sha256": "8478ef3639bdcac7a0d892bf0f76878f3dce106a12f0e085cb75c632cfa74243"
+    }
+  ]
+}
