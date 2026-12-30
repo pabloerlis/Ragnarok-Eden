@@ -678,12 +678,14 @@
             {
               "id": "miguel",
               "title": "Derrotar Miguel",
-              "text": "Enfrente a versão de história de Miguel; siga os diálogos após a batalha.",
+              "text": "Enfrente Miguel na versão de história (ID 20347, MiguelG), distinta do chefe da missão repetível; siga os diálogos após a batalha.",
               "navi": [],
               "visuals": [
                 {
                   "kind": "mob",
-                  "name": "Miguel (história)"
+                  "name": "Miguel (história)",
+                  "id": 20347,
+                  "url": "https://ragnaplace.com/en/ro/latam/mob/20347/miguelg"
                 }
               ]
             },
@@ -3276,7 +3278,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Cavaleiro Real"
+                  "name": "Templário Real (Cavaleiro Real)",
+                  "id": 6397,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6397/templario-real"
                 }
               ]
             },

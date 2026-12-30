@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.37",
+  "version": "1.27.38",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -23390,6 +23390,18 @@
       "name": "Pequeno Buraco",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/1733",
       "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/1733/pequeno-buraco"
+    },
+    "prt_lib 56/61": {
+      "name": "Templário Real",
+      "id": 6397,
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6397/templario-real",
+      "image": {
+        "path": "assets/npcs/6469.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-751_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6469/ellond-lawrence",
+        "sharedSpriteFromNpc": 6469
+      }
     }
   },
   "boardReferences": {
@@ -25477,7 +25489,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Cavaleiro Real"
+                  "name": "Templário Real (Cavaleiro Real)",
+                  "id": 6397,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6397/templario-real"
                 }
               ]
             },

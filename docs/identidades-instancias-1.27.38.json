@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.38",
+  "identities": [
+    {
+      "kind": "npc",
+      "id": 6397,
+      "name": "Templário Real",
+      "position": "prt_lib 56/61",
+      "approach": "prt_lib 57/61",
+      "spriteId": 751,
+      "donor": 6469,
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/6397/templario-real",
+        "https://ragnaplace.com/pt/ro/sprite/751/jt4mcru",
+        "https://ragnaplace.com/pt/ro/latam/npc/6469/ellond-lawrence"
+      ]
+    },
+    {
+      "kind": "mob",
+      "id": 20347,
+      "name": "Miguel (história)",
+      "constant": "MD_MIGUEL_G",
+      "image": false,
+      "distinctFrom": 20346,
+      "sources": [
+        "https://ragnaplace.com/en/ro/latam/mob/20347/miguelg",
+        "https://wiki.gemstonero.com/expeditions/os_occupation",
+        "https://nn.ai4rei.net/dev/npclist/?qq=112"
+      ]
+    }
+  ],
+  "unresolved": [
+    {
+      "names": [
+        "Skia",
+        "Po Richard",
+        "Fenrir",
+        "Iris"
+      ],
+      "reason": "NPCs de instância não devem receber IDs de NPCs estáticos ou de chefes homônimos. O guia indica diálogos e posições, não IDs LATAM.",
+      "sources": [
+        "https://wiki.gemstonero.com/expeditions/room_of_consciousness",
+        "https://ragnaplace.com/en/ro/wiki/browiki/Banquete_Real"
+      ]
+    },
+    {
+      "names": [
+        "Mutantes da história",
+        "Robô guia"
+      ],
+      "reason": "Não comprovada equivalência com os IDs da diária; manter pendentes.",
+      "sources": [
+        "https://wiki.gemstonero.com/expeditions/os_occupation"
+      ]
+    }
+  ]
+}

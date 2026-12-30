@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.38",
+  "aliases": [
+    {
+      "id": 6397,
+      "donor": 6469,
+      "map": "prt_lib",
+      "x": 56,
+      "y": 61,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6469/ellond-lawrence",
+      "verifiedAt": "https://ragnaplace.com/pt/ro/latam/npc/6397/templario-real",
+      "verifiedSpriteId": 751,
+      "verification": "Mesmo sprite LATAM JT_4_M_CRU; coordenada do NPC 56/61, comando de aproximação preservado em 57/61.",
+      "name": "Templário Real",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/6397/templario-real",
+      "path": "assets/npcs/6469.png",
+      "sha256": "7505b63651ef64afa98d61bfd03cec3c86be5264a9be538aabca7563df7a5740"
+    }
+  ]
+}

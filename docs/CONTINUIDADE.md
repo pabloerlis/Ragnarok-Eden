@@ -2,6 +2,14 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.27.38 — 30/12/2026
+
+- Templário Real 6397, biblioteca 56/61, recebe o PNG existente de Ellond Lawrence 6469 (#751); preservada aproximação 57/61. Nenhum raster novo.
+- Miguel da história (20347, MD_MIGUEL_G) identificado sem imagem; não confundir com 20346, da missão repetível. NPCs dinâmicos e mutantes sem ID inequívoco permanecem pendentes.
+- 307/357 pontos NPC/objeto; 69 IDs estruturados sem raster, 183 ocorrências sem ID (antes 200). Três objetos diretos regionais ainda sem imagem.
+- [Evidências](identidades-instancias-1.27.38.json), [recibo](visual-reuso-sprites-1.27.38.json). Validador, seis suítes Python e dez suítes JS unitárias e status passaram; interop Java sem JDK, navegador e Android físico não testados.
+- Próximo passo: identificar entidades dinâmicas restantes de 16.1, 17.1 e 16.2 e buscar correspondentes exatos para objetos diretos, sem repetir identidades confirmadas.
+
 ## Lote 1.27.37 — 30/12/2026
 
 - Identificados 15 pontos NPC/objeto em Terra Gloria; 12 miniaturas reaproveitadas (Strasse, Idoso Cansado, Bibliotecária, quatro Charity, três Denny e dois Cyan). Hogar #880, Pessoa Desmaiada #10188 e Pequeno Buraco #550 sem PNG local.
