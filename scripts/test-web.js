@@ -263,7 +263,22 @@ setImmediate(()=>{
     assert.equal((html.match(/data-action="copy"/g)||[]).length,1);
   }
   assert.match(run("card(db.quests.find(q=>q.name==='Sauna Meditatio'),true)"),/<div class="access-point">.*alt="Esfriga"/);
-  assert.match(run("accessResults()"),/<div class="access-point">.*alt="Lukie"/);
+  const initialAccess=run("accessPage()");
+  assert.ok(Buffer.byteLength(initialAccess)<100000,'access landing page exceeds 100 KB');
+  assert.doesNotMatch(initialAccess,/<img\b|data:image\//);
+  assert.equal((initialAccess.match(/data-access-key=/g)||[]).length,run("accessEntries().length"));
+  run("accessOpen=accessEntries().find(([k,a])=>a.navi==='sp_cor 255/285')[0]");
+  const openedAccess=run("accessResults()");
+  assert.match(openedAccess,/<div class="access-point">.*alt="Lukie"/);
+  assert.match(openedAccess,/data-access-part="routes"/);
+  assert.doesNotMatch(openedAccess,/Consultar a Rekenber/);
+  assert.equal((openedAccess.match(/data-loaded="1"/g)||[]).length,1);
+  assert.match(run("accessDeferredContent(accessEntryIndex().get(accessOpen),'routes')"),/data-access-part="route"/);
+  assert.match(run("accessDeferredContent(accessEntryIndex().get(accessOpen),'route',0)"),/data-access-part="phase"/);
+  assert.equal(run("accessDeferredContent(accessEntryIndex().get(accessOpen),'phase',0,0)"),run("accessPhaseContent(accessRoutes(accessEntryIndex().get(accessOpen))[0].phases[0])"));
+  run("accessOpen=''");
+  assert.doesNotMatch(run("accessResults()"),/<img\b/);
+  console.log('Access initial HTML:',Buffer.byteLength(initialAccess),'bytes; inline images:',(initialAccess.match(/<img\b/g)||[]).length);
   const libraryAccess=run("card(db.quests.find(q=>q.name==='Corredor das Memórias'),true)");
   assert.match(libraryAccess,/Etapas de acesso/);
   for(const name of ['Tamarin','Bibliotecária Beta','Fonte'])assert.ok(libraryAccess.includes('alt="'+name+'"'),name);

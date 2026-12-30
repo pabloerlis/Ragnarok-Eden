@@ -2,6 +2,12 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.29.1 — 30/12/2026
+
+- Aba Acessos: renderização progressiva de cartões, cadeias, campanhas e fases. Apenas o conteúdo aberto é inserido no DOM; fechar libera o markup das imagens. Busca indexada por catálogo, incluindo todas as etapas fechadas. Dados, imagens, comandos, agrupamento de acessos e APK-base preservados.
+- Regressões de tamanho inicial, ausência de imagens ocultas, busca de etapas, conteúdo sob demanda e desmontagem; testes de navegador atualizados para aguardar a montagem. Medição comparativa no mesmo processo Node/VM: 13.678.579 → 15.946 bytes de HTML inicial (99,88% menor), 2.624 → 0 tags de imagem; geração 307,8 → 1,1 ms em uma execução, sem medir DOM/Android. Validador, seis suítes Python e onze JS unitárias aprovados. Cinco suítes Playwright bloqueadas por Chromium ausente; interop Java não disponível localmente.
+- Próximo passo: verificar abertura, busca e navegação no Android, depois continuar as pendências visuais registradas em RETOMADA.
+
 ## Lote 1.29.0 — 30/12/2026
 
 - Missões abrem por padrão em janela sobreposta, sem trocar a lista de origem. Uma superfície modal nativa HTML com pilha lógica de até 12 quadros (missão, mapa, missão relacionada, acesso/detalhes), trilha de navegação clicável, voltar e fechar todas. Reabrir um ancestral volta àquele nível, não duplica ciclos.

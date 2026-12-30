@@ -1521,6 +1521,7 @@ button:focus-visible,summary:focus-visible,select:focus-visible,input:focus-visi
 /* Nested campaign routes stay compact until opened. */
 .access-prerequisites,.access-prerequisite{min-width:0;overflow-wrap:anywhere}
 .access-prerequisite{padding-inline-start:8px}
+[data-access-body]{display:grid;gap:8px;min-width:0}
 .access-prerequisites p{margin:4px 0 8px;font-size:13px;line-height:1.45}
 .access-prerequisites summary{cursor:pointer;padding-block:6px;font-weight:600}
 

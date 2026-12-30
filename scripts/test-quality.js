@@ -647,7 +647,7 @@ async function testAccessSearch(browser) {
     const matches=page.locator('.access-card');
     assert.ok(await matches.count()>0&&await matches.count()<initial);
     await matches.first().locator(':scope > summary').tap();
-    assert.ok(await matches.first().locator('[data-action="copy"][data-value="/navi prt_prison"]').count());
+    await matches.first().locator('[data-action="copy"][data-value="/navi prt_prison"]').first().waitFor();
     await page.locator('#access-search').fill('no-map-test-nonexistent');
     assert.ok(await page.getByRole('heading',{name:'Nenhum acesso encontrado'}).isVisible());
     await page.locator('.access-search [data-action="clear-access-search"]').tap();
@@ -852,9 +852,15 @@ async function testAccessVisuals(browser) {
   const {ctx,page,pageErrors,blockedRequests}=await createContext(browser,{width:360,height:800},true);
   try {
     await clickView(page,'access');
+    assert.equal(await page.locator('.access-card img').count(),0);
+    const accessByNpc=async npc=>{
+      const key=await page.evaluate(n=>accessEntries().find(([k,a])=>a.navi&&db.npcReferences?.[a.navi.trim().replace(/^(\S+)\s+(\d+)\s+(\d+)$/,'$1 $2/$3')]?.name===n)?.[0],npc);
+      assert.ok(key,'Missing access for '+npc);
+      return page.locator('.access-card[data-access-key='+JSON.stringify(key)+']');
+    };
     for(const [title,npc] of [['Mistério na Sauna','Esfriga'],['Legado do Sábio','Lukie'],['Ritual de Coroação','Camareiro Belle'],['Caminho da Oração','Autômata Elly'],['Segredo no Armazém','Sibila']]){
       await page.locator('#access-search').fill(title);
-      const entry=page.locator('.access-card').filter({has:page.locator('.access-point > .npc-reference img[alt="'+npc+'"]')}).first();
+      const entry=await accessByNpc(npc);
       await entry.locator(':scope > summary').tap();
       const img=entry.locator('.access-point > .npc-reference img[alt="'+npc+'"]');
       await img.scrollIntoViewIfNeeded();
@@ -866,6 +872,7 @@ async function testAccessVisuals(browser) {
         const chain=entry.locator('.access-chain');
         await chain.locator(':scope > summary').tap();
         const keys=chain.locator('img[alt="Chave de Emergência"]');
+        await keys.first().waitFor();
         assert.equal(await keys.count(),3);
         for(const key of await keys.all()){
           await key.scrollIntoViewIfNeeded();
@@ -877,18 +884,23 @@ async function testAccessVisuals(browser) {
       }
     }
     await page.locator('#access-search').fill('Consultar a Rekenber');
-    const prerequisite=page.locator('.access-card').filter({has:page.locator('.access-point > .npc-reference img[alt="Lukie"]')}).first();
+    const prerequisite=await accessByNpc("Lukie");
     await prerequisite.locator(':scope > summary').tap();
     await prerequisite.locator('.access-prerequisites > summary').tap();
+    await prerequisite.locator('.access-prerequisite').first().waitFor();
     const illusion=prerequisite.locator('.access-prerequisite').filter({hasText:'17.1 · Ilusión'});
     await illusion.locator(':scope > summary').tap();
-    const rekenber=illusion.locator(':scope > .map-section').filter({hasText:'Crise na Rekenber'});
+    await illusion.locator('[data-access-part=phase]').first().waitFor();
+    const rekenber=illusion.locator(':scope > [data-access-body] > .map-section').filter({hasText:'Crise na Rekenber'});
     await rekenber.locator(':scope > summary').tap();
     const secretary=rekenber.locator('img[alt="Secretário"]');
     await secretary.scrollIntoViewIfNeeded();
     await secretary.evaluate(i=>i.decode());
     assert.ok(await secretary.isVisible() && await secretary.evaluate(i=>i.naturalWidth>0));
     await noOverflow(page,'access prerequisite campaign');
+    await prerequisite.locator(':scope > summary').tap();
+    await page.waitForFunction(()=>!document.querySelector('.access-card [data-loaded]'));
+    assert.equal(await page.locator('.access-card img').count(),0);
     await page.locator('#access-search').fill('Gusli');
     const whale=page.locator('.access-card').filter({hasText:'Encontrando a Ilha-Baleia'});
     await whale.locator(':scope > summary').tap();

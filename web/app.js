@@ -506,21 +506,47 @@ function accessRouteVisuals(step){
     return '<span class="episode-visual">'+img+'<span>'+esc(v.name)+(!img?'<small>Imagem pendente</small>':'')+'</span></span>';
   }).join('')+'</div>':'';
 }
-function accessRoutePanels(a){
-  const routes=accessRoutes(a);
-  if(!routes.length)return '';
-  const renderRoute=(r,optional)=>'<details class="map-section access-prerequisite"><summary>'+esc((optional?'Alternativa ao acesso rápido · ':'')+r.title)+'</summary><p>'+esc(r.requirement)+'</p>'+r.phases.map(p=>'<details class="map-section"><summary>'+esc(p.title)+' · '+p.steps.length+'</summary>'+p.steps.map(step=>'<div class="map-section"><strong>'+esc(step.title)+'</strong><p>'+esc(step.text)+'</p>'+step.navi.map(coord=>{
-    const code=coord.split(' ')[0];return '<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(coord)+'</div>'+npcReferenceLink(coord);
-  }).join('')+accessRouteVisuals(step)+'</div>').join('')+'</details>').join('')+'</details>';
-  return '<details class="map-section access-prerequisites"><summary>Roteiros de acesso e pré-requisitos</summary><p>Se já concluiu uma etapa, não precisa repeti-la. Para o Novo Mundo, escolha apenas uma das duas rotas. Verifique atalhos ou passes aplicáveis no servidor.</p>'+routes.map((r,i)=>renderRoute(r,Boolean(a.alternativeRoute&&i===routes.length-1))).join('')+'</details>';
+function accessDisclosure(cls,title,part,attrs,lazy,content){
+  return '<details class="map-section '+cls+'"'+(lazy?' data-access-part="'+part+'" '+attrs:'')+'><summary>'+esc(title)+'</summary>'+
+    (lazy?'<div data-access-body></div>':content())+'</details>';
 }
-function accessReference(a){
-  if(!a?.navi)return a?accessVisuals(a)+accessRoutePanels(a):'';
+function accessCoordinate(coord){
+  const code=coord.split(' ')[0];
+  return '<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(coord)+'</div>'+npcReferenceLink(coord);
+}
+function accessPhaseContent(p){
+  return p.steps.map(step=>'<div class="map-section"><strong>'+esc(step.title)+'</strong><p>'+esc(step.text)+'</p>'+step.navi.map(accessCoordinate).join('')+accessRouteVisuals(step)+'</div>').join('');
+}
+function accessRouteContent(r,i,lazy){
+  return '<p>'+esc(r.requirement)+'</p>'+r.phases.map((p,j)=>accessDisclosure('',p.title+' · '+p.steps.length,'phase','data-route-index="'+i+'" data-phase-index="'+j+'"',lazy,()=>accessPhaseContent(p))).join('');
+}
+function accessRoutesContent(a,lazy){
+  const routes=accessRoutes(a);
+  return '<p>Se já concluiu uma etapa, não precisa repeti-la. Para o Novo Mundo, escolha apenas uma das duas rotas. Verifique atalhos ou passes aplicáveis no servidor.</p>'+routes.map((r,i)=>accessDisclosure('access-prerequisite',(a.alternativeRoute&&i===routes.length-1?'Alternativa ao acesso rápido · ':'')+r.title,'route','data-route-index="'+i+'"',lazy,()=>accessRouteContent(r,i,false))).join('');
+}
+function accessRoutePanels(a,lazy=false){
+  return accessRoutes(a).length?accessDisclosure('access-prerequisites','Roteiros de acesso e pré-requisitos','routes','',lazy,()=>accessRoutesContent(a,false)):'';
+}
+function accessChainContent(a){
+  return (a.steps||[]).map(step=>'<div class="map-section"><strong>'+esc(step.label)+'</strong>'+step.navi.map(accessCoordinate).join('')+'</div>').join('')+accessVisuals(a);
+}
+function accessReference(a,lazy=false){
+  if(!a?.navi)return a?accessVisuals(a)+accessRoutePanels(a,lazy):'';
   const portrait=['npc','quest'].includes(a.type)?npcReferenceLink(a.navi):'';
   const steps=Array.isArray(a.steps)?a.steps:[];
   const code=a.navi.split(' ')[0];
-  const chain=steps.length?'<details class="map-section access-chain"><summary>Etapas de acesso · '+steps.length+'</summary>'+steps.map(step=>'<div class="map-section"><strong>'+esc(step.label)+'</strong>'+step.navi.map(coord=>{const code=coord.split(' ')[0];return '<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(coord)+'</div>'+npcReferenceLink(coord)}).join('')+'</div>').join('')+accessVisuals(a)+'</details>':'';
-  return '<div class="access-point">'+(portrait?portrait:'')+'<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(a.navi)+'</div>'+chain+(!steps.length?accessVisuals(a):'')+accessRoutePanels(a)+'</div>';
+  const chain=steps.length?accessDisclosure('access-chain','Etapas de acesso · '+steps.length,'chain','',lazy,()=>accessChainContent(a)):'';
+  return '<div class="access-point">'+portrait+'<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(a.navi)+'</div>'+chain+(!steps.length?accessVisuals(a):'')+accessRoutePanels(a,lazy)+'</div>';
+}
+function accessDeferredContent(a,part,routeIndex,phaseIndex){
+  if(!a)return '';
+  if(part==='chain')return accessChainContent(a);
+  if(part==='routes')return accessRoutesContent(a,true);
+  const r=accessRoutes(a)[Number(routeIndex)];
+  if(!r)return '';
+  if(part==='route')return accessRouteContent(r,Number(routeIndex),true);
+  if(part==='phase'&&r.phases[Number(phaseIndex)])return accessPhaseContent(r.phases[Number(phaseIndex)]);
+  return '';
 }
 function boardReferenceLink(board) {
   const refs=db?.boardReferences;
@@ -1195,7 +1221,9 @@ function route() {
     :'<div class="empty"><h2>Monte sua rota</h2><p>Adicione uma missão no catálogo ou marque um objetivo para começar.</p><button class="primary" data-view="catalog">Explorar missões</button></div>');
 }
 let accessQuery='',accessOpen='';
-function accessEntries(){
+let accessIndexDb=null,accessIndex=new Map(),accessSearchIndex=null;
+function accessEntryIndex(){
+  if(accessIndexDb===db)return accessIndex;
   const d=new Map();
   for(const q of db.quests){
     const a=q.access;
@@ -1204,16 +1232,49 @@ function accessEntries(){
       old.qs.push(q);d.set(key,old);
     }
   }
-  const terms=norm(accessQuery).trim().split(/\s+/).filter(Boolean);
-  return [...d.entries()].filter(([key,a])=>{
+  accessIndexDb=db;accessIndex=d;accessSearchIndex=null;
+  return d;
+}
+function accessEntries(){
+  const d=accessEntryIndex(),terms=norm(accessQuery).trim().split(/\s+/).filter(Boolean);
+  if(!terms.length)return [...d.entries()];
+  if(!accessSearchIndex)accessSearchIndex=new Map([...d].map(([key,a])=>{
     const hay=norm([a.title,a.type,accessLabels[a.type],a.note,a.navi,...(a.steps||[]).flatMap(s=>[s.label,...s.navi]),...(a.visuals||[]).map(v=>v.name),...accessRoutes(a).map(r=>r.title),...accessRouteSteps(a).flatMap(s=>[s.title,...s.navi,...(s.visuals||[]).map(v=>v.name)]),...a.qs.flatMap(q=>[q.name,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),...q.objectives.map(o=>o.target)])].join(' '));
-    return terms.every(t=>hay.includes(t));
-  });
+    return [key,hay];
+  }));
+  return [...d].filter(([key])=>terms.every(t=>accessSearchIndex.get(key).includes(t)));
+}
+function accessCardContent(a){
+  return '<p>'+esc(a.note)+'</p>'+accessReference(a,true)+'<small>'+missionCount(a.qs.length)+' relacionadas</small><div class="map-line">'+[...new Set(a.qs.flatMap(q=>q.maps))].map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)).join('')+'</div>';
 }
 function accessResults(){
   const entries=accessEntries();
   return '<p class="access-count" role="status">'+entries.length+' '+(entries.length===1?'acesso encontrado':'acessos encontrados')+'</p>'+
-    (entries.length?'<div class="access-list">'+entries.map(([key,a])=>'<details name="access-sections" class="access-card disclosure-section" data-access-key="'+esc(key)+'" '+(accessOpen===key?'open':'')+'><summary><span>'+esc(a.title||'Requisito registrado')+'</span><small>'+esc(accessLabels[a.type])+'</small></summary><div class="access-content"><p>'+esc(a.note)+'</p>'+accessReference(a)+'<small>'+missionCount(a.qs.length)+' relacionadas</small><div class="map-line">'+[...new Set(a.qs.flatMap(q=>q.maps))].map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)).join('')+'</div></div></details>').join('')+'</div>':'<div class="empty"><h3>Nenhum acesso encontrado</h3><p>Tente o nome do mapa, missão ou monstro.</p><button class="secondary" data-action="clear-access-search">Limpar busca</button></div>');
+    (entries.length?'<div class="access-list">'+entries.map(([key,a])=>{
+      const open=accessOpen===key;
+      return '<details name="access-sections" class="access-card disclosure-section" data-access-key="'+esc(key)+'" '+(open?'open':'')+'><summary><span>'+esc(a.title||'Requisito registrado')+'</span><small>'+esc(accessLabels[a.type])+'</small></summary><div class="access-content" data-access-content'+(open?' data-loaded="1"':'')+'>'+(open?accessCardContent(a):'')+'</div></details>';
+    }).join('')+'</div>':'<div class="empty"><h3>Nenhum acesso encontrado</h3><p>Tente o nome do mapa, missão ou monstro.</p><button class="secondary" data-action="clear-access-search">Limpar busca</button></div>');
+}
+function mountAccessBody(body,open,renderContent){
+  if(!body)return;
+  if(open&&!body.dataset.loaded){body.innerHTML=renderContent();body.dataset.loaded='1';}
+  else if(!open){body.replaceChildren();delete body.dataset.loaded;}
+}
+function toggleAccessCard(target){
+  const key=target.dataset.accessKey;
+  if(target.open){
+    accessOpen=key;
+    $$('.access-card').filter(d=>d!==target).forEach(d=>{
+      if(d.open)d.open=false;
+      const body=d.querySelector(':scope > [data-access-content]');
+      if(body?.dataset.loaded)mountAccessBody(body,false);
+    });
+  }else if(accessOpen===key)accessOpen='';
+  mountAccessBody(target.querySelector(':scope > [data-access-content]'),target.open,()=>accessCardContent(accessEntryIndex().get(key)));
+}
+function toggleAccessPart(target){
+  const a=accessEntryIndex().get(target.closest('[data-access-key]')?.dataset.accessKey);
+  mountAccessBody(target.querySelector(':scope > [data-access-body]'),target.open,()=>accessDeferredContent(a,target.dataset.accessPart,target.dataset.routeIndex,target.dataset.phaseIndex));
 }
 function accessPage(){
   const unknown=db.quests.filter(q=>q.access.type==='unknown'||q.access.type==='normal').length;
@@ -1903,7 +1964,7 @@ document.addEventListener('change',ev=>{
   else if(id==='sort'){if(t.value==='proximity'&&!p.facets.nearMap){toast('Escolha um mapa de referência para ordenar por proximidade.');t.value=p.sort;return;}p.sort=t.value;persist();renderResults();}
 });
 document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='search'){getPrefs().query=t.value;renderResults();}else if(t.id==='route-search'){updateRouteSearch(t.value);}else if(t.id==='access-search'){accessQuery=t.value;updateAccessSearch();}else if(t.id==='access-map-query'){accessMapQuery=t.value;$('#access-map-results').innerHTML=mapManagerResults();}else if(t.dataset.facetSearch){const key=t.dataset.facetSearch;facetSearches[key]=t.value;const term=F.normalize(t.value);t.closest('.facet-picker')?.querySelectorAll('[data-choice-search]').forEach(node=>node.hidden=!node.dataset.choiceSearch.includes(term));}});
-document.addEventListener('toggle',ev=>{if(ev.target.isConnected===false)return;if(ev.target.classList?.contains('saved-disclosure'))savedFiltersOpen=ev.target.open;else if(ev.target.classList?.contains('optimizer-config'))optimizerOpen=ev.target.open;else if(ev.target.classList?.contains('route-library'))routeLibraryOpen=ev.target.open;else if(ev.target.classList?.contains('route-summary'))routeSummaryOpen=ev.target.open;else if(ev.target.classList?.contains('route-more'))routeMoreOpen=ev.target.open;else if(ev.target.classList?.contains('guide-settings'))guideSettingsOpen=ev.target.open;else if(ev.target.classList?.contains('map-manager'))accessMapManagerOpen=ev.target.open;else if(ev.target.classList?.contains('catalog-tools'))toolsOpen=ev.target.open;else if(ev.target.classList?.contains('facet-picker')){const key=ev.target.dataset.facet;if(ev.target.open)openFacets.add(key);else openFacets.delete(key);}else if(ev.target.classList?.contains('filter-advanced'))advancedOpen=ev.target.open;else if(ev.target.classList?.contains('display-options'))displayOpen=ev.target.open;else if(ev.target.classList?.contains('bulk-disclosure'))bulkOpen=ev.target.open;else if(ev.target.classList?.contains('profile-mobile'))profileOpen=ev.target.open;else if(ev.target.classList?.contains('applied-filters'))appliedOpen=ev.target.open;else if(ev.target.classList?.contains('journey-config'))journeyControlsOpen=ev.target.open;else if(ev.target.dataset?.accessKey){const key=ev.target.dataset.accessKey;if(ev.target.open){accessOpen=key;$$('.access-card[open]').filter(d=>d!==ev.target).forEach(d=>d.open=false);}else if(accessOpen===key)accessOpen='';}else if(ev.target.dataset?.settings){const key=ev.target.dataset.settings;if(ev.target.open){settingsOpen=key;$$('.settings-panel[open]').filter(d=>d!==ev.target).forEach(d=>d.open=false);}else if(settingsOpen===key)settingsOpen='';}},true);
+document.addEventListener('toggle',ev=>{if(ev.target.isConnected===false)return;if(ev.target.classList?.contains('saved-disclosure'))savedFiltersOpen=ev.target.open;else if(ev.target.classList?.contains('optimizer-config'))optimizerOpen=ev.target.open;else if(ev.target.classList?.contains('route-library'))routeLibraryOpen=ev.target.open;else if(ev.target.classList?.contains('route-summary'))routeSummaryOpen=ev.target.open;else if(ev.target.classList?.contains('route-more'))routeMoreOpen=ev.target.open;else if(ev.target.classList?.contains('guide-settings'))guideSettingsOpen=ev.target.open;else if(ev.target.classList?.contains('map-manager'))accessMapManagerOpen=ev.target.open;else if(ev.target.classList?.contains('catalog-tools'))toolsOpen=ev.target.open;else if(ev.target.classList?.contains('facet-picker')){const key=ev.target.dataset.facet;if(ev.target.open)openFacets.add(key);else openFacets.delete(key);}else if(ev.target.classList?.contains('filter-advanced'))advancedOpen=ev.target.open;else if(ev.target.classList?.contains('display-options'))displayOpen=ev.target.open;else if(ev.target.classList?.contains('bulk-disclosure'))bulkOpen=ev.target.open;else if(ev.target.classList?.contains('profile-mobile'))profileOpen=ev.target.open;else if(ev.target.classList?.contains('applied-filters'))appliedOpen=ev.target.open;else if(ev.target.classList?.contains('journey-config'))journeyControlsOpen=ev.target.open;else if(ev.target.dataset?.accessKey)toggleAccessCard(ev.target);else if(ev.target.dataset?.accessPart)toggleAccessPart(ev.target);else if(ev.target.dataset?.settings){const key=ev.target.dataset.settings;if(ev.target.open){settingsOpen=key;$$('.settings-panel[open]').filter(d=>d!==ev.target).forEach(d=>d.open=false);}else if(settingsOpen===key)settingsOpen='';}},true);
 $('#clear-route-dialog').addEventListener('cancel',()=>{clearRouteProfile=null;});
 $('#new-profile').addEventListener('click',newProfile);
 $('#sync').addEventListener('click',sync);
