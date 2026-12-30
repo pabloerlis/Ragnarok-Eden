@@ -5565,7 +5565,9 @@
                 },
                 {
                   "kind": "npc",
-                  "name": "Spica Nerius"
+                  "name": "Spica Nerius",
+                  "id": 6146,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6146"
                 }
               ]
             },
@@ -5579,7 +5581,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Crux"
+                  "name": "Crux",
+                  "id": 3571,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3571"
                 }
               ]
             },
@@ -5629,7 +5633,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Crux"
+                  "name": "Crux",
+                  "id": 8529,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/8529"
                 }
               ]
             },
@@ -5643,7 +5649,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Philophontess"
+                  "name": "Philopontess",
+                  "id": 3762,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3762"
                 }
               ]
             }
@@ -6795,7 +6803,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Cavaleiro Windsor"
+                  "name": "Cavaleiro Windsor",
+                  "id": 6388,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6388"
                 },
                 {
                   "kind": "item",
@@ -6831,7 +6841,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Irmã Magaleta"
+                  "name": "Irmã Magaleta",
+                  "id": 6460,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6460"
                 },
                 {
                   "kind": "item",
@@ -6856,7 +6868,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Caçadora Sherine"
+                  "name": "Caçadora Sherine",
+                  "id": 5778,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/5778"
                 },
                 {
                   "kind": "item",
@@ -6881,7 +6895,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Marovitz Guile"
+                  "name": "Marovitz Guile",
+                  "id": 6690,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6690"
                 },
                 {
                   "kind": "item",
@@ -6906,7 +6922,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Ferreiro"
+                  "name": "Ferreiro Cleaver",
+                  "id": 8680,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/8680"
                 },
                 {
                   "kind": "item",

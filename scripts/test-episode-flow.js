@@ -127,6 +127,9 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.equal(run("episodeVisualValid({kind:'npc',name:'Yakuza',id:1851,url:'https://latamro.com/monstro/1851/'})"),false);
   assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:4497,name:'Agente Tat',url:'https://ragnaplace.com/pt/ro/latam/npc/4497'}]})"),/assets\/npcs\/8654\.png.*Agente Tat/);
   assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:5951,name:'Coordenador',url:'https://ragnaplace.com/pt/ro/latam/npc/5951'}]})"),/assets\/npcs\/127\.png.*Coordenador/);
+  assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:3571,name:'Crux',url:'https://ragnaplace.com/pt/ro/latam/npc/3571'}]})"),/assets\/npcs\/791\.png.*Crux/);
+  assert.match(run("episodeVisuals({visuals:[{kind:'npc',id:8680,name:'Ferreiro Cleaver',url:'https://ragnaplace.com/pt/ro/latam/npc/8680'}]})"),/assets\/npcs\/2576\.png.*Ferreiro Cleaver/);
+
 
   run("episodeChange({id:'episode-select',value:'17-1'})");
   assert.equal(run('episodeProgress(episodeCurrent()).complete'),true);

@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.27.35** · **343** missões.
-- Placas: **7/7**; pontos NPC/objeto cadastrados: **287/332**.
+- Catálogo: **1.27.36** · **343** missões.
+- Placas: **7/7**; pontos NPC/objeto cadastrados: **294/341**.
 - Monstros nomeados em missões e acessos: **364/365**; itens: **77/77**; mapas: **245/245**.
 - Arquivos raster locais/agrupados: **1158**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **9,747,006** bytes / 32 MiB.
+- Manifesto: **256/300** arquivos · **9,754,283** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -35,7 +35,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 | 70–99 | 47 | 1/1 | 31/47 | 67/67 | 20/20 | 54/54 | 10 |
 | 100–110 | 40 | 1/1 | 23/30 | 42/43 | 10/10 | 37/37 | 7 |
 | 120–140 | 44 | 1/1 | 19/26 | 53/54 | 3/3 | 44/44 | 15 |
-| 130+ | 33 | 1/1 | 118/153 | 31/32 | 17/17 | 78/78 | 94 |
+| 130+ | 33 | 1/1 | 122/154 | 31/32 | 17/17 | 78/78 | 88 |
 | Entrega | 20 | — | 1/1 | — | 20/20 | 1/1 | 0 |
 | Especiais | 74 | 1/1 | 11/18 | 74/75 | 3/3 | 89/89 | 14 |
 | SJM | 22 | — | 0/22 | — | — | 23/23 | 23 |
@@ -43,10 +43,10 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 
 ## Fila de IDs estruturados
 
-- **60** IDs distintos sem imagem: NPC/objeto: 59, Monstros: 1, Itens: 0.
+- **62** IDs distintos sem imagem: NPC/objeto: 61, Monstros: 1, Itens: 0.
 - Objetos regionais sem ID numérico: **3/3** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.
 - **0** mapas diretos sem imagem (códigos exatos); aparecem em mapPending e no recorte directPending. Referências sem ID estão na tabela por grupo.
-- Itens Éden sem identidade: 0; ocorrências sem identidade nos episódios: 299.
+- Itens Éden sem identidade: 0; ocorrências sem identidade nos episódios: 238.
 
 ## Episódios e acessos
 
@@ -55,7 +55,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 | 17-1 | 30/31 | 4 |
 | 17-2 | 51/51 | 0 |
 | 16-1 | 99/106 | 6 |
-| 16-2 | 146/165 | 46 |
+| 16-2 | 153/174 | 37 |
 | novo-mundo | 3/3 | 0 |
 | outra-dimensao | 9/17 | 0 |
 

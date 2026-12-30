@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.35",
+  "version": "1.27.36",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -23113,6 +23113,109 @@
       "name": "Guarda",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/3601",
       "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5831/guia-do-shopping"
+    },
+    "lhz_airport 189/39": {
+      "id": 3571,
+      "name": "Crux",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3571",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/791/crux",
+      "image": {
+        "path": "assets/npcs/791.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10118_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/791/crux",
+        "sharedSpriteFromNpc": 791
+      }
+    },
+    "y_airport 168/41": {
+      "id": 8529,
+      "name": "Crux",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/8529",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/791/crux",
+      "image": {
+        "path": "assets/npcs/791.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10118_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/791/crux",
+        "sharedSpriteFromNpc": 791
+      }
+    },
+    "prt_cas_q 23/36": {
+      "id": 6146,
+      "name": "Spica Nerius",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6146",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5991/spica-nerius",
+      "image": {
+        "path": "assets/npcs/5991.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10115_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5991/spica-nerius",
+        "sharedSpriteFromNpc": 5991
+      }
+    },
+    "lhz_in02 239/148": {
+      "id": 3762,
+      "name": "Philopontess",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3762",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6600/philopontess",
+      "image": {
+        "path": "assets/npcs/6600.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10182_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6600/philopontess",
+        "sharedSpriteFromNpc": 6600
+      }
+    },
+    "prt_in 177/26": {
+      "id": 6388,
+      "name": "Cavaleiro Windsor",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6388",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5860/membro-da-ordem-de-cavaleiros",
+      "image": {
+        "path": "assets/npcs/1884.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-733_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por ficha LATAM (docs/pendencias-npc-placas-1-2.json, 1.27.8); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1884/vice-lider-da-tropa",
+        "sharedSpriteFromNpc": 1884
+      }
+    },
+    "prt_monk 93/254": {
+      "id": 6460,
+      "name": "Irmã Magaleta",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6460",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/2527/freira"
+    },
+    "payon_in03 194/39": {
+      "id": 5778,
+      "name": "Caçadora Sherine",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5778",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/2532/cacadora-da-guilda"
+    },
+    "que_job01 89/91": {
+      "id": 6690,
+      "name": "Marovitz Guile",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6690",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5967/ministro",
+      "image": {
+        "path": "assets/npcs/6119.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-55_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6119/ian-walther",
+        "sharedSpriteFromNpc": 6119
+      }
+    },
+    "yuno_in01 163/31": {
+      "id": 8680,
+      "name": "Ferreiro Cleaver",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/8680",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5455/ferreiro-ilusional",
+      "image": {
+        "path": "assets/npcs/2576.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10004_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2576/ferreiro-hudson",
+        "sharedSpriteFromNpc": 2576
+      }
     }
   },
   "boardReferences": {
@@ -25620,7 +25723,9 @@
                 },
                 {
                   "kind": "npc",
-                  "name": "Spica Nerius"
+                  "name": "Spica Nerius",
+                  "id": 6146,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6146"
                 }
               ]
             },
@@ -25634,7 +25739,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Crux"
+                  "name": "Crux",
+                  "id": 3571,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3571"
                 }
               ]
             },
@@ -25684,7 +25791,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Crux"
+                  "name": "Crux",
+                  "id": 8529,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/8529"
                 }
               ]
             },
@@ -25698,7 +25807,9 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Philophontess"
+                  "name": "Philopontess",
+                  "id": 3762,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3762"
                 }
               ]
             }

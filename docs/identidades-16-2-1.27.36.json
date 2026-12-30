@@ -1,0 +1,82 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.36",
+  "npcs": [
+    {
+      "id": 3571,
+      "name": "Crux",
+      "coord": "lhz_airport 189/39",
+      "spriteId": 10118,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/791/crux",
+      "donor": 791
+    },
+    {
+      "id": 8529,
+      "name": "Crux",
+      "coord": "y_airport 168/41",
+      "spriteId": 10118,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/791/crux",
+      "donor": 791
+    },
+    {
+      "id": 6146,
+      "name": "Spica Nerius",
+      "coord": "prt_cas_q 23/36",
+      "spriteId": 10115,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5991/spica-nerius",
+      "donor": 5991
+    },
+    {
+      "id": 3762,
+      "name": "Philopontess",
+      "coord": "lhz_in02 239/148",
+      "spriteId": 10182,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6600/philopontess",
+      "donor": 6600
+    },
+    {
+      "id": 6388,
+      "name": "Cavaleiro Windsor",
+      "coord": "prt_in 177/26",
+      "spriteId": 733,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5860/membro-da-ordem-de-cavaleiros",
+      "donor": 1884
+    },
+    {
+      "id": 6460,
+      "name": "Irmã Magaleta",
+      "coord": "prt_monk 93/254",
+      "spriteId": 79,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/2527/freira",
+      "donor": null
+    },
+    {
+      "id": 5778,
+      "name": "Caçadora Sherine",
+      "coord": "payon_in03 194/39",
+      "spriteId": 727,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/2532/cacadora-da-guilda",
+      "donor": null
+    },
+    {
+      "id": 6690,
+      "name": "Marovitz Guile",
+      "coord": "que_job01 89/91",
+      "spriteId": 55,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5967/ministro",
+      "donor": 6119
+    },
+    {
+      "id": 8680,
+      "name": "Ferreiro Cleaver",
+      "coord": "yuno_in01 163/31",
+      "spriteId": 10004,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5455/ferreiro-ilusional",
+      "donor": 2576
+    }
+  ],
+  "notes": [
+    "Irmã Magaleta #79 e Caçadora Sherine #727 sem PNG local; fichas de classe confirmadas.",
+    "Spica 6146 distinta de Nihil e de Skia, comando de aproximação original preservado."
+  ]
+}

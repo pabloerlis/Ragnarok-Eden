@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.27.36 — 30/12/2026
+
+- Identificados nove NPCs de 16.2. Sete miniaturas passam a aparecer pelo acervo existente: Crux 3571/8529, Spica 6146, Philopontess 3762, Windsor 6388, Guile 6690 e Cleaver 8680. Magaleta 6460 (#79) e Sherine 5778 (#727) ficam sem imagem. Nenhum raster novo.
+- 294/341 pontos NPC/objeto; 62 IDs estruturados sem imagem. 238 ocorrências sem identidade, contra 299 no lote anterior. Preservados comandos de aproximação, IDs e dados de progresso.
+- [Evidências](identidades-16-2-1.27.36.json), [recibo](visual-reuso-sprites-1.27.36.json). Validador, seis suítes Python e dez suítes JS unitárias mais status passaram; interop Java não executada (JDK ausente), navegador e Android físico não testados.
+- Próximo passo: investigar os NPCs das diárias e teleportes de Clana Nemieri e os três itens; não repetir os pontos e classes resolvidos; priorizar três objetos diretos quando houver material correspondente.
+
 ## Lote 1.27.35 — 30/12/2026
 
 - Novo Mundo e Outra Dimensão: nove pontos de NPC identificados, dois novos vínculos a PNGs históricos (Tat 4497 → Ambulante 8654, #495; Coordenador 5951 → Soldado Tibalto 127, #752). Sete NPCs permanecem sem arquivo correspondente (classes #100, #109, #899).
