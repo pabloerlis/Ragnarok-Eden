@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.27.33 — 30/12/2026
+
+- Sr. Ibanoff 5200 (#964) e Jurgen Wigner 6124 (#989) agora exibem miniaturas locais reutilizadas; cobertura 284/322, 53 IDs estruturados pendentes. Nenhum raster novo. Recibo [visual-reuso-sprites-1.27.33.json](visual-reuso-sprites-1.27.33.json).
+- Dez identidades/classes adicionais verificadas sem raster local ([pendencias-npc-lote-1.27.33.json](pendencias-npc-lote-1.27.33.json)). Fichas acessadas seguindo links do índice de mapas até Ver sprite; método documentado em RETOMADA. Não usar IDs deslocados do mapa antigo de Amatsu.
+- Validador, seis suítes Python, onze suítes JS unitárias e status visual aprovados; teste de navegador journey não iniciou (Chromium ausente), Android físico não testado.
+- Próximo passo: repetir o método para os demais IDs das prisões, Werner e Moscóvia, mantendo as três lacunas diretas das placas no topo da fila.
+
 ## Lote 1.27.32 — 30/12/2026
 
 - Membro da Rebelião 1672 em einbech 219/80 identificado e ilustrado pelo sprite #10197 já existente de Julian. O ponto novo aumenta tanto o numerador quanto o denominador da cobertura. Evidência e hash no recibo visual-reuso-sprites-1.27.32.json.

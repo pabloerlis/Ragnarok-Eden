@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.32",
+  "version": "1.27.33",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -20794,7 +20794,14 @@
     "prt_cas_q 80/23": {
       "name": "Jurgen Wigner",
       "id": 6124,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/6124/jurgen-wigner"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6124/jurgen-wigner",
+      "image": {
+        "path": "assets/npcs/6125.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-989_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6125/jurgen-wigner",
+        "sharedSpriteFromNpc": 6125
+      }
     },
     "prt_cas_q 95/9": {
       "name": "Jurgen Wigner",
@@ -22655,7 +22662,14 @@
       "id": 5200,
       "name": "Sr. Ibanoff",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/5200/sr-ibanoff",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/moscovia"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/moscovia",
+      "image": {
+        "path": "assets/npcs/4733.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-964_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por ficha LATAM (docs/pendencias-npc-placas-1-2.json, 1.27.8); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4733/lider-maximus",
+        "sharedSpriteFromNpc": 4733
+      }
     },
     "mosk_fild01 86/104": {
       "id": 5230,

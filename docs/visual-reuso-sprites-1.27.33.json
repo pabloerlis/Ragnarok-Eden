@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.33",
+  "aliases": [
+    {
+      "id": 5200,
+      "donor": 4733,
+      "map": "moscovia",
+      "x": 135,
+      "y": 49,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/4733/lider-maximus",
+      "verifiedAt": "https://ragnaplace.com/pt/ro/latam/npc/7338/trabalhador",
+      "verifiedSpriteId": 964,
+      "verification": "Ficha LATAM lista Ibanoff 5200 em moscovia 135/49 e Maximus 4733 em moc_pryd01 20/192 no mesmo sprite JT_4_M_RUSBALD #964.",
+      "name": "Sr. Ibanoff",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5200/sr-ibanoff",
+      "path": "assets/npcs/4733.png",
+      "sha256": "74f2b9201b6caf3fa1a80ea83e759a48a26c2285bbdfc7f0748dd3843ae49c0f"
+    },
+    {
+      "id": 6124,
+      "donor": 6125,
+      "map": "prt_cas_q",
+      "x": 80,
+      "y": 23,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6125/jurgen-wigner",
+      "verifiedAt": "https://ragnaplace.com/pt/ro/latam/npc/6124/jurgen-wigner",
+      "verifiedSpriteId": 989,
+      "verification": "Ficha LATAM atual lista Jurgen 6124 em prt_cas_q 80/23 e Jurgen 6125 em prt_cas_q 95/9 no mesmo sprite JT_4_M_4THPRIN1 #989 (Ver sprite).",
+      "name": "Jurgen Wigner",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/6124/jurgen-wigner",
+      "path": "assets/npcs/6125.png",
+      "sha256": "e3d57379c77085f5c64b22f3e5842012f405f56a6f8fe601d3ede67c379cc19d"
+    }
+  ]
+}

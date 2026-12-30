@@ -1,0 +1,95 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.33",
+  "note": "Classes identificadas; raster local correspondente não encontrado. Ficha LATAM de Soldado 462 consultada no dia confirma IDs atuais 462/463 e 452, apesar de índice de mapa antigo mostrar 461/462. Kouji 464 fica pendente até ficha atual confirmar identidade.",
+  "entries": [
+    {
+      "id": 6108,
+      "name": "Friedrich S. Heine",
+      "coord": "prt_cas_q 21/83",
+      "spriteId": 10120,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6108/friedrich-s-heine",
+      "status": "Classe identificada; raster local correspondente não encontrado.",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10120/jt4ep16stolz"
+    },
+    {
+      "id": 6126,
+      "name": "Katrin Wigner",
+      "coord": "prt_cas_q 96/7",
+      "spriteId": 10125,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6126/katrin-wigner",
+      "status": "Classe identificada; raster local correspondente não encontrado.",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/10125/jt4ep16poe"
+    },
+    {
+      "id": 6100,
+      "name": "Po Richard",
+      "coord": "prt_cas_q 93/74",
+      "spriteId": 993,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6100/po-richard",
+      "status": "Classe identificada; raster local correspondente não encontrado.",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/993/jt4m6thprin1"
+    },
+    {
+      "id": 6099,
+      "name": "Mordomo",
+      "coord": "prt_cas_q 80/80",
+      "spriteId": 57,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6099/mordomo",
+      "status": "Classe identificada; raster local correspondente não encontrado.",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/57/jt1mlibrarymaster"
+    },
+    {
+      "id": 110,
+      "name": "Barqueiro de Kunlun",
+      "coord": "alberta 245/62",
+      "spriteId": 776,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/110/barqueiro-de-kunlun",
+      "status": "Classe identificada; raster local correspondente não encontrado."
+    },
+    {
+      "id": 111,
+      "name": "Kunyang",
+      "coord": "alberta 245/40",
+      "spriteId": 815,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/111/kunyang",
+      "status": "Classe identificada; raster local correspondente não encontrado."
+    },
+    {
+      "id": 462,
+      "name": "Soldado do Portão",
+      "coord": "amatsu 164/174",
+      "spriteId": 767,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/462/soldado-do-portao",
+      "status": "Classe identificada; raster local correspondente não encontrado.",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/767"
+    },
+    {
+      "id": 463,
+      "name": "Soldado do Portão",
+      "coord": "amatsu 171/174",
+      "spriteId": 767,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/462/soldado-do-portao",
+      "status": "Classe identificada; raster local correspondente não encontrado.",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/767"
+    },
+    {
+      "id": 452,
+      "name": "Soldado",
+      "coord": "ama_in02 115/177",
+      "spriteId": 767,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/462/soldado-do-portao",
+      "status": "Classe identificada; raster local correspondente não encontrado.",
+      "spriteEvidence": "https://ragnaplace.com/pt/ro/sprite/767"
+    },
+    {
+      "id": 1665,
+      "name": "Idosa Sonolenta",
+      "coord": "einbech 170/143",
+      "spriteId": 575,
+      "evidence": "https://ragnaplace.com/pt/ro/br/npc/1169/idosa-sonolenta",
+      "status": "Classe identificada; raster local correspondente não encontrado.",
+      "verification": "Ficha bRO de mesma coordenada identifica explicitamente a instância LATAM 1665 em Outros servidores."
+    }
+  ]
+}

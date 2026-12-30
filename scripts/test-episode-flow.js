@@ -20,6 +20,8 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.match(run("episodeNavi(['sp_rudus 130/200'])"),/7345.*Morning/);
   assert.match(run("episodeNavi(['lighthalzen 56/270'])"),/assets\/npcs\/8655\.png.*Guarda da República/);
   assert.match(run("episodeNavi(['einbech 219/80'])"),/assets\/npcs\/1534\.png.*Membro da Rebelião/);
+  assert.match(run("episodeNavi(['moscovia 135/49'])"),/assets\/npcs\/4733\.png.*Sr\. Ibanoff/);
+  assert.match(run("episodeNavi(['prt_cas_q 80/23'])"),/assets\/npcs\/6125\.png.*Jurgen Wigner/);
   assert.doesNotMatch(run("episodeNavi(['sp_rudus 130/201'])"),/Ver referência online/);
 
   assert.match(run('episodePage()'),/\/navi prt_cas_q 21\/39/);
