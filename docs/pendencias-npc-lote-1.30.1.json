@@ -1,0 +1,877 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.30.1",
+  "method": "Render por classe confirmada (gateway job-<classe>) para todos os IDs da fila consolidada; itens por coleção Divine Pride; monstros pelo próprio ID. Sem exceções: nenhuma imagem foi deduzida por aparência — todas as classes têm evidência de ficha registrada nos arquivos referenciados.",
+  "entries": [
+    {
+      "id": 7237,
+      "name": "Fazendeiro",
+      "coords": [
+        "sp_cor 246/97"
+      ],
+      "spriteId": 49,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7237/fazendeiro (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6099,
+      "name": "Mordomo",
+      "coords": [
+        "prt_cas_q 80/80"
+      ],
+      "spriteId": 57,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6099/mordomo (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6001,
+      "name": "Empregada",
+      "coords": [
+        "prt_cas 322/216"
+      ],
+      "spriteId": 69,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6001/empregada (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6128,
+      "name": "Empregada",
+      "coords": [
+        "prt_cas_q 93/10"
+      ],
+      "spriteId": 69,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6128/empregada (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6460,
+      "name": "Irmã Magaleta",
+      "coords": [
+        "prt_monk 93/254"
+      ],
+      "spriteId": 79,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6460 (classe confirmada; ver docs/identidades-16-2-1.27.36.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 2954,
+      "name": "Kenna",
+      "coords": [
+        "iz_d05_i 138/186"
+      ],
+      "spriteId": 84,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/2954 (classe confirmada; ver docs/identidades-regionais-1.29.2.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6747,
+      "name": "Agente Ersia",
+      "coords": [
+        "ra_fild08 163/47"
+      ],
+      "spriteId": 93,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6747 (classe confirmada; ver docs/identidades-sjm-diarias-1.27.42.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7799,
+      "name": "Agente Suiron",
+      "coords": [
+        "ve_fild01 354/280"
+      ],
+      "spriteId": 95,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7799 (classe confirmada; ver docs/identidades-sjm-diarias-1.27.42.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 1481,
+      "name": "Steven",
+      "coords": [
+        "ein_d02_i 170/193"
+      ],
+      "spriteId": 98,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1481 (classe confirmada; ver docs/identidades-sjm-diarias-1.27.42.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 113,
+      "name": "Marinheiro",
+      "coords": [
+        "alberta 245/82"
+      ],
+      "spriteId": 100,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/113 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 287,
+      "name": "Equipe de Promoções",
+      "coords": [
+        "aldebaran 127/138"
+      ],
+      "spriteId": 100,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/287 (classe confirmada; ver docs/identidades-acessos-1.27.35.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 1935,
+      "name": "Equipe de Promoções",
+      "coords": [
+        "geffen 90/67"
+      ],
+      "spriteId": 100,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1935 (classe confirmada; ver docs/identidades-acessos-1.27.35.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 2975,
+      "name": "Equipe de Promoções",
+      "coords": [
+        "izlude 99/136"
+      ],
+      "spriteId": 100,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/2975 (classe confirmada; ver docs/identidades-acessos-1.27.35.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 3610,
+      "name": "Primeiro Oficial",
+      "coords": [
+        "lhz_in01 32/22"
+      ],
+      "spriteId": 109,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/3610 (classe confirmada; ver docs/identidades-acessos-1.27.35.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 5953,
+      "name": "Recrutador",
+      "coords": [
+        "prt_cas 207/166"
+      ],
+      "spriteId": 109,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5953 (classe confirmada; ver docs/identidades-acessos-1.27.35.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 152,
+      "name": "Vovô Tartaruga",
+      "coords": [
+        "alberta_in 23/104"
+      ],
+      "spriteId": 120,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/152 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 84,
+      "name": "Pesquisador",
+      "coords": [
+        "alberta 245/91"
+      ],
+      "spriteId": 121,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/84/pesquisador (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7813,
+      "name": "Agente Chaveco",
+      "coords": [
+        "ve_fild07 158/354"
+      ],
+      "spriteId": 122,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7813 (classe confirmada; ver docs/identidades-sjm-diarias-1.27.42.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7596,
+      "name": "Agente Terel",
+      "coords": [
+        "tur_dun01 159/46"
+      ],
+      "spriteId": 476,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7596 (classe confirmada; ver docs/identidades-sjm-diarias-1.27.42.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 1733,
+      "name": "Pequeno Buraco",
+      "coords": [
+        "einbroch 270/267"
+      ],
+      "spriteId": 550,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1733 (classe confirmada; ver docs/identidades-clana-1.27.37.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7606,
+      "name": "Agente Tsen",
+      "coords": [
+        "tur_dun03 125/186"
+      ],
+      "spriteId": 567,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7606 (classe confirmada; ver docs/identidades-sjm-diarias-1.27.42.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6591,
+      "name": "Cientista Doyeon",
+      "coords": [
+        "prt_q 249/79"
+      ],
+      "spriteId": 573,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6591/cientista-doyeon (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 1665,
+      "name": "Idosa Sonolenta",
+      "coords": [
+        "einbech 170/143"
+      ],
+      "spriteId": 575,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1665 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7598,
+      "name": "Agente Tydon",
+      "coords": [
+        "tur_dun02 151/256"
+      ],
+      "spriteId": 637,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7598 (classe confirmada; ver docs/identidades-sjm-diarias-1.27.42.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 4090,
+      "name": "Agente Madewon",
+      "coords": [
+        "mal_dun01 141/126"
+      ],
+      "spriteId": 644,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/4090 (classe confirmada; ver docs/identidades-sjm-diarias-1.27.42.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 2716,
+      "name": "Agente Dora",
+      "coords": [
+        "ice_dun01 161/13"
+      ],
+      "spriteId": 700,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/2716 (classe confirmada; ver docs/identidades-sjm-diarias-1.27.42.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6756,
+      "name": "Agente Karina",
+      "coords": [
+        "ra_fild12 50/219"
+      ],
+      "spriteId": 725,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6756 (classe confirmada; ver docs/identidades-sjm-diarias-1.27.42.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 5778,
+      "name": "Caçadora Sherine",
+      "coords": [
+        "payon_in03 194/39"
+      ],
+      "spriteId": 727,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5778 (classe confirmada; ver docs/identidades-16-2-1.27.36.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 3590,
+      "name": "Agente Madaka",
+      "coords": [
+        "lhz_fild03 167/344"
+      ],
+      "spriteId": 728,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/3590 (classe confirmada; ver docs/identidades-sjm-diarias-1.27.42.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6104,
+      "name": "Mago Nillem",
+      "coords": [
+        "prt_cas_q 28/28"
+      ],
+      "spriteId": 735,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6104/mago-nillem (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6516,
+      "name": "Prisioneiro 95EB72",
+      "coords": [],
+      "spriteId": 736,
+      "episodeOnly": true,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6516/prisioneiro-95eb72 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6518,
+      "name": "Prisioneiro 103GD214",
+      "coords": [],
+      "spriteId": 737,
+      "episodeOnly": true,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6518/prisioneiro-103gd214 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7213,
+      "name": "Pesquisador Escondido",
+      "coords": [],
+      "spriteId": 748,
+      "episodeOnly": true,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7213 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7215,
+      "name": "Pesquisador Escondido",
+      "coords": [],
+      "spriteId": 748,
+      "episodeOnly": true,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7215 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7217,
+      "name": "Pesquisador Escondido",
+      "coords": [],
+      "spriteId": 748,
+      "episodeOnly": true,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7217 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7219,
+      "name": "Pesquisador Escondido",
+      "coords": [],
+      "spriteId": 748,
+      "episodeOnly": true,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7219 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7221,
+      "name": "Pesquisador Escondido",
+      "coords": [],
+      "spriteId": 748,
+      "episodeOnly": true,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7221 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7223,
+      "name": "Tubo Suspeito",
+      "coords": [
+        "slabw01 143/100"
+      ],
+      "spriteId": 748,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7223 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7225,
+      "name": "Pesquisador Escondido",
+      "coords": [],
+      "spriteId": 748,
+      "episodeOnly": true,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7225 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7227,
+      "name": "Pesquisador Escondido",
+      "coords": [],
+      "spriteId": 748,
+      "episodeOnly": true,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7227 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 428,
+      "name": "Vovó",
+      "coords": [
+        "ama_in01 22/111"
+      ],
+      "spriteId": 761,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/428/vovo (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 430,
+      "name": "Máscara de Kitsune",
+      "coords": [
+        "ama_in01 180/173"
+      ],
+      "spriteId": 762,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/430/mascara-de-kitsune (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 464,
+      "name": "Kouji",
+      "coords": [
+        "amatsu 189/166"
+      ],
+      "spriteId": 764,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/464/kouji (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 452,
+      "name": "Soldado",
+      "coords": [
+        "ama_in02 115/177"
+      ],
+      "spriteId": 767,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/452/soldado (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 462,
+      "name": "Soldado do Portão",
+      "coords": [
+        "amatsu 164/174"
+      ],
+      "spriteId": 767,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/462 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 463,
+      "name": "Soldado do Portão",
+      "coords": [
+        "amatsu 171/174"
+      ],
+      "spriteId": 767,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/463/soldado-do-portao (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 454,
+      "name": "Lorde do Palácio",
+      "coords": [
+        "ama_in02 200/176"
+      ],
+      "spriteId": 768,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/454/lorde-do-palacio (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 110,
+      "name": "Barqueiro de Kunlun",
+      "coords": [
+        "alberta 245/62"
+      ],
+      "spriteId": 776,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/110 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 111,
+      "name": "Kunyang",
+      "coords": [
+        "alberta 245/40"
+      ],
+      "spriteId": 815,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/111 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 1538,
+      "name": "Agente Infinity",
+      "coords": [
+        "ein_fild06 257/351"
+      ],
+      "spriteId": 815,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1538 (classe confirmada; ver docs/identidades-sjm-diarias-1.27.42.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 540,
+      "name": "Xamã",
+      "coords": [
+        "ayo_in01 181/193"
+      ],
+      "spriteId": 840,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/540/xama (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7024,
+      "name": "Hogar",
+      "coords": [
+        "rebel_in 90/40"
+      ],
+      "spriteId": 880,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7024 (classe confirmada; ver docs/identidades-clana-1.27.37.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 3597,
+      "name": "Guarda",
+      "coords": [
+        "lhz_in01 124/234"
+      ],
+      "spriteId": 899,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/3597 (classe confirmada; ver docs/identidades-acessos-1.27.35.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 3601,
+      "name": "Guarda",
+      "coords": [
+        "lhz_in01 130/232"
+      ],
+      "spriteId": 899,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/3601 (classe confirmada; ver docs/identidades-acessos-1.27.35.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6515,
+      "name": "Prisioneiro 243DV17",
+      "coords": [],
+      "spriteId": 909,
+      "episodeOnly": true,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6515/prisioneiro-243dv17 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 5230,
+      "name": "Senhor Estranho",
+      "coords": [
+        "mosk_fild01 86/104"
+      ],
+      "spriteId": 963,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5230/senhor-estranho (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 5242,
+      "name": "Czar Alexei III",
+      "coords": [
+        "mosk_in 131/92"
+      ],
+      "spriteId": 965,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5242/czar-alexei-iii (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6100,
+      "name": "Po Richard",
+      "coords": [
+        "prt_cas_q 93/74"
+      ],
+      "spriteId": 993,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6100/po-richard (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7212,
+      "name": "Armário Suspeito",
+      "coords": [
+        "slabw01 235/137"
+      ],
+      "spriteId": 10046,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7212 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7214,
+      "name": "Armário Suspeito",
+      "coords": [
+        "slabw01 254/131"
+      ],
+      "spriteId": 10046,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7214 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7216,
+      "name": "Vão Suspeito",
+      "coords": [
+        "slabw01 247/111"
+      ],
+      "spriteId": 10046,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7216 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7218,
+      "name": "Vão Suspeito",
+      "coords": [
+        "slabw01 255/63"
+      ],
+      "spriteId": 10046,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7218 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7220,
+      "name": "Mesa Suspeita",
+      "coords": [
+        "slabw01 179/58"
+      ],
+      "spriteId": 10046,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7220 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7222,
+      "name": "Experimento Suspeito",
+      "coords": [],
+      "spriteId": 10046,
+      "episodeOnly": true,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7222 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7224,
+      "name": "Estante Suspeita",
+      "coords": [
+        "slabw01 247/34"
+      ],
+      "spriteId": 10046,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7224 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7226,
+      "name": "Lixeira Suspeita",
+      "coords": [
+        "slabw01 231/125"
+      ],
+      "spriteId": 10046,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7226 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6108,
+      "name": "Friedrich S. Heine",
+      "coords": [
+        "prt_cas_q 21/83"
+      ],
+      "spriteId": 10120,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6108/friedrich-s-heine (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6126,
+      "name": "Katrin Wigner",
+      "coords": [
+        "prt_cas_q 96/7"
+      ],
+      "spriteId": 10125,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6126/katrin-wigner (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6521,
+      "name": "Guarda",
+      "coords": [
+        "prt_q 156/324"
+      ],
+      "spriteId": 10134,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6521/guarda (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6484,
+      "name": "Prisioneiro 265CM154",
+      "coords": [],
+      "spriteId": 10135,
+      "episodeOnly": true,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6484/prisioneiro-265cm154 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6483,
+      "name": "Prisioneiro 267BD184",
+      "coords": [],
+      "spriteId": 10137,
+      "episodeOnly": true,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6483/prisioneiro-267bd184 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 6519,
+      "name": "Prisioneiro 55HK115",
+      "coords": [],
+      "spriteId": 10138,
+      "episodeOnly": true,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6519/prisioneiro-55hk115 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7029,
+      "name": "Ridsh",
+      "coords": [
+        "rebel_in 166/86"
+      ],
+      "spriteId": 10184,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7029 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7030,
+      "name": "Cotnes",
+      "coords": [
+        "rebel_in 166/88"
+      ],
+      "spriteId": 10186,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7030 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 1669,
+      "name": "Pessoa Desmaiada",
+      "coords": [
+        "einbech 74/130"
+      ],
+      "spriteId": 10188,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1669 (classe confirmada; ver docs/identidades-clana-1.27.37.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 7264,
+      "name": "Oficial de Operações",
+      "coords": [
+        "sp_cor 160/55"
+      ],
+      "spriteId": 10203,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7264 (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 1506,
+      "name": "Ursinho Triste",
+      "coords": [
+        "ein_d02_i 168/206"
+      ],
+      "spriteId": 10294,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/1506 (classe confirmada; ver docs/identidades-sjm-diarias-1.27.42.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 85,
+      "name": "Diário de Bordo",
+      "coords": [
+        "alberta 245/117"
+      ],
+      "spriteId": 10391,
+      "episodeOnly": false,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/85/diario-de-bordo (classe confirmada; ver docs/fila-npc-por-classe-1.27.34.json)",
+      "evidenceType": "ficha-latam-classe-consolidada"
+    },
+    {
+      "id": 20347,
+      "name": "Miguel (história)",
+      "kind": "mob",
+      "episodeOnly": true,
+      "evidence": "https://render.ragnaplace.com/c/gateway-laro_job-20347_action-0_enableShadow-false.png",
+      "evidenceType": "gateway-monstro"
+    },
+    {
+      "id": 1851,
+      "name": "Yakuza (Soldado da Aliança — prova)",
+      "kind": "mob",
+      "episodeOnly": true,
+      "evidence": "https://render.ragnaplace.com/c/gateway-laro_job-1851_action-0_enableShadow-false.png",
+      "evidenceType": "gateway-monstro"
+    },
+    {
+      "id": 25165,
+      "name": "Chá Sofisticado",
+      "kind": "item",
+      "episodeOnly": true,
+      "evidence": "https://static.divine-pride.net/images/items/collection/25165.png",
+      "evidenceType": "dp-item"
+    },
+    {
+      "id": 25167,
+      "name": "Carta Antiga",
+      "kind": "item",
+      "episodeOnly": true,
+      "evidence": "https://static.divine-pride.net/images/items/collection/25167.png",
+      "evidenceType": "dp-item"
+    },
+    {
+      "id": 25166,
+      "name": "Anéis Brilhantes",
+      "kind": "item",
+      "episodeOnly": true,
+      "evidence": "https://static.divine-pride.net/images/items/collection/25166.png",
+      "evidenceType": "dp-item"
+    }
+  ]
+}

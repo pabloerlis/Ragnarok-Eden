@@ -726,7 +726,12 @@
                   "kind": "mob",
                   "name": "Miguel (história)",
                   "id": 20347,
-                  "url": "https://ragnaplace.com/en/ro/latam/mob/20347/miguelg"
+                  "url": "https://ragnaplace.com/en/ro/latam/mob/20347/miguelg",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-20347.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-20347_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -4210,7 +4215,12 @@
                   "kind": "npc",
                   "name": "Prisioneiro 267BD184",
                   "id": 6483,
-                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6483/prisioneiro-267bd184"
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6483/prisioneiro-267bd184",
+                  "image": {
+                    "path": "assets/episode-visuals/npc-6483.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-10137_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -4227,13 +4237,23 @@
                   "kind": "npc",
                   "name": "Prisioneiro 265CM154",
                   "id": 6484,
-                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6484/prisioneiro-265cm154"
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6484/prisioneiro-265cm154",
+                  "image": {
+                    "path": "assets/episode-visuals/npc-6484.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-10135_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "npc",
                   "name": "Prisioneiro 243DV17",
                   "id": 6515,
-                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6515/prisioneiro-243dv17"
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6515/prisioneiro-243dv17",
+                  "image": {
+                    "path": "assets/episode-visuals/npc-6515.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-909_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -4250,7 +4270,12 @@
                   "kind": "npc",
                   "name": "Prisioneiro 95EB72",
                   "id": 6516,
-                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6516/prisioneiro-95eb72"
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6516/prisioneiro-95eb72",
+                  "image": {
+                    "path": "assets/episode-visuals/npc-6516.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-736_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "npc",
@@ -4278,13 +4303,23 @@
                   "kind": "npc",
                   "name": "Prisioneiro 103GD214",
                   "id": 6518,
-                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6518/prisioneiro-103gd214"
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6518/prisioneiro-103gd214",
+                  "image": {
+                    "path": "assets/episode-visuals/npc-6518.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-737_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 },
                 {
                   "kind": "npc",
                   "name": "Prisioneiro 55HK115",
                   "id": 6519,
-                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6519/prisioneiro-55hk115"
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/6519/prisioneiro-55hk115",
+                  "image": {
+                    "path": "assets/episode-visuals/npc-6519.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-10138_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -4563,7 +4598,12 @@
               "kind": "npc",
               "name": "Prisioneiro 267BD184",
               "id": 6483,
-              "url": "https://ragnaplace.com/pt/ro/latam/npc/6483/prisioneiro-267bd184"
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6483/prisioneiro-267bd184",
+              "image": {
+                "path": "assets/episode-visuals/npc-6483.png",
+                "source": "https://render.ragnaplace.com/c/gateway-laro_job-10137_action-0_enableShadow-false.png",
+                "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             },
             {
               "kind": "mob",
@@ -4605,7 +4645,12 @@
               "kind": "npc",
               "name": "Prisioneiro 265CM154",
               "id": 6484,
-              "url": "https://ragnaplace.com/pt/ro/latam/npc/6484/prisioneiro-265cm154"
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6484/prisioneiro-265cm154",
+              "image": {
+                "path": "assets/episode-visuals/npc-6484.png",
+                "source": "https://render.ragnaplace.com/c/gateway-laro_job-10135_action-0_enableShadow-false.png",
+                "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             }
           ]
         },
@@ -4625,7 +4670,12 @@
               "kind": "npc",
               "name": "Prisioneiro 95EB72",
               "id": 6516,
-              "url": "https://ragnaplace.com/pt/ro/latam/npc/6516/prisioneiro-95eb72"
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6516/prisioneiro-95eb72",
+              "image": {
+                "path": "assets/episode-visuals/npc-6516.png",
+                "source": "https://render.ragnaplace.com/c/gateway-laro_job-736_action-0_enableShadow-false.png",
+                "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             },
             {
               "kind": "item",
@@ -4703,7 +4753,12 @@
               "kind": "npc",
               "name": "Prisioneiro 103GD214",
               "id": 6518,
-              "url": "https://ragnaplace.com/pt/ro/latam/npc/6518/prisioneiro-103gd214"
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6518/prisioneiro-103gd214",
+              "image": {
+                "path": "assets/episode-visuals/npc-6518.png",
+                "source": "https://render.ragnaplace.com/c/gateway-laro_job-737_action-0_enableShadow-false.png",
+                "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             },
             {
               "kind": "item",
@@ -4734,7 +4789,12 @@
               "kind": "npc",
               "name": "Prisioneiro 55HK115",
               "id": 6519,
-              "url": "https://ragnaplace.com/pt/ro/latam/npc/6519/prisioneiro-55hk115"
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/6519/prisioneiro-55hk115",
+              "image": {
+                "path": "assets/episode-visuals/npc-6519.png",
+                "source": "https://render.ragnaplace.com/c/gateway-laro_job-10138_action-0_enableShadow-false.png",
+                "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             },
             {
               "kind": "mob",
@@ -8029,7 +8089,12 @@
               "kind": "item",
               "name": "Chá Sofisticado",
               "id": 25165,
-              "url": "https://ragnaplace.com/pt/ro/latam/item/25165"
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25165",
+              "image": {
+                "path": "assets/episode-visuals/item-25165.png",
+                "source": "https://static.divine-pride.net/images/items/collection/25165.png",
+                "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             },
             {
               "kind": "item",
@@ -8078,7 +8143,12 @@
               "kind": "item",
               "name": "Carta Antiga",
               "id": 25167,
-              "url": "https://ragnaplace.com/pt/ro/latam/item/25167"
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25167",
+              "image": {
+                "path": "assets/episode-visuals/item-25167.png",
+                "source": "https://static.divine-pride.net/images/items/collection/25167.png",
+                "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             },
             {
               "kind": "item",
@@ -8127,7 +8197,12 @@
               "kind": "item",
               "name": "Anéis Brilhantes",
               "id": 25166,
-              "url": "https://ragnaplace.com/pt/ro/latam/item/25166"
+              "url": "https://ragnaplace.com/pt/ro/latam/item/25166",
+              "image": {
+                "path": "assets/episode-visuals/item-25166.png",
+                "source": "https://static.divine-pride.net/images/items/collection/25166.png",
+                "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             },
             {
               "kind": "item",
@@ -8397,49 +8472,89 @@
               "kind": "npc",
               "name": "Pesquisador Escondido",
               "id": 7213,
-              "url": "https://ragnaplace.com/pt/ro/latam/npc/7213"
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7213",
+              "image": {
+                "path": "assets/episode-visuals/npc-7213.png",
+                "source": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png",
+                "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             },
             {
               "kind": "npc",
               "name": "Pesquisador Escondido",
               "id": 7215,
-              "url": "https://ragnaplace.com/pt/ro/latam/npc/7215"
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7215",
+              "image": {
+                "path": "assets/episode-visuals/npc-7215.png",
+                "source": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png",
+                "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             },
             {
               "kind": "npc",
               "name": "Pesquisador Escondido",
               "id": 7217,
-              "url": "https://ragnaplace.com/pt/ro/latam/npc/7217"
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7217",
+              "image": {
+                "path": "assets/episode-visuals/npc-7217.png",
+                "source": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png",
+                "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             },
             {
               "kind": "npc",
               "name": "Pesquisador Escondido",
               "id": 7219,
-              "url": "https://ragnaplace.com/pt/ro/latam/npc/7219"
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7219",
+              "image": {
+                "path": "assets/episode-visuals/npc-7219.png",
+                "source": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png",
+                "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             },
             {
               "kind": "npc",
               "name": "Pesquisador Escondido",
               "id": 7221,
-              "url": "https://ragnaplace.com/pt/ro/latam/npc/7221"
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7221",
+              "image": {
+                "path": "assets/episode-visuals/npc-7221.png",
+                "source": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png",
+                "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             },
             {
               "kind": "npc",
               "name": "Pesquisador Escondido",
               "id": 7225,
-              "url": "https://ragnaplace.com/pt/ro/latam/npc/7225"
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7225",
+              "image": {
+                "path": "assets/episode-visuals/npc-7225.png",
+                "source": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png",
+                "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             },
             {
               "kind": "npc",
               "name": "Pesquisador Escondido",
               "id": 7227,
-              "url": "https://ragnaplace.com/pt/ro/latam/npc/7227"
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7227",
+              "image": {
+                "path": "assets/episode-visuals/npc-7227.png",
+                "source": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png",
+                "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             },
             {
               "kind": "npc",
               "name": "Experimento Suspeito",
               "id": 7222,
-              "url": "https://ragnaplace.com/pt/ro/latam/npc/7222"
+              "url": "https://ragnaplace.com/pt/ro/latam/npc/7222",
+              "image": {
+                "path": "assets/episode-visuals/npc-7222.png",
+                "source": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png",
+                "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             }
           ]
         },
@@ -9840,7 +9955,12 @@
                   "kind": "mob",
                   "name": "Yakuza (Soldado da Aliança — prova)",
                   "id": 1851,
-                  "url": "https://latamro.com/monstro/1851/"
+                  "url": "https://latamro.com/monstro/1851/",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-1851.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-1851_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },

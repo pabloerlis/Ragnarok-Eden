@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.30.0** · **343** missões.
-- Placas: **7/7**; pontos NPC/objeto cadastrados: **324/388**.
-- Monstros nomeados em missões e acessos: **364/365**; itens: **77/77**; mapas: **245/245**.
-- Arquivos raster locais/agrupados: **1158**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **9,853,176** bytes / 32 MiB.
+- Catálogo: **1.30.1** · **343** missões.
+- Placas: **7/7**; pontos NPC/objeto cadastrados: **388/388**.
+- Monstros nomeados em missões e acessos: **365/365**; itens: **77/77**; mapas: **245/245**.
+- Arquivos raster locais/agrupados: **1241**; imagens por índice Git: **0**; bundle público: **0**.
+- Manifesto: **256/300** arquivos · **10,356,985** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -32,18 +32,18 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 1–39 | 12 | 1/1 | 11/11 | 14/14 | 3/3 | 11/11 | 0 |
 | 40–69 | 34 | 1/1 | 50/53 | 53/53 | 15/15 | 31/31 | 3 |
-| 70–99 | 47 | 1/1 | 31/47 | 67/67 | 20/20 | 54/54 | 10 |
-| 100–110 | 40 | 1/1 | 23/30 | 42/43 | 10/10 | 37/37 | 7 |
-| 120–140 | 44 | 1/1 | 19/26 | 53/54 | 3/3 | 44/44 | 15 |
-| 130+ | 33 | 1/1 | 128/154 | 31/32 | 17/17 | 78/78 | 79 |
+| 70–99 | 47 | 1/1 | 47/47 | 67/67 | 20/20 | 54/54 | 10 |
+| 100–110 | 40 | 1/1 | 30/30 | 43/43 | 10/10 | 37/37 | 7 |
+| 120–140 | 44 | 1/1 | 26/26 | 54/54 | 3/3 | 44/44 | 15 |
+| 130+ | 33 | 1/1 | 147/154 | 32/32 | 17/17 | 78/78 | 79 |
 | Entrega | 20 | — | 1/1 | — | 20/20 | 1/1 | 0 |
-| Especiais | 74 | 1/1 | 11/18 | 74/75 | 3/3 | 89/89 | 14 |
-| SJM | 22 | — | 11/22 | — | — | 23/23 | 1 |
-| Diárias | 17 | — | 5/9 | 34/34 | — | 6/6 | 1 |
+| Especiais | 74 | 1/1 | 18/18 | 75/75 | 3/3 | 89/89 | 14 |
+| SJM | 22 | — | 22/22 | — | — | 23/23 | 1 |
+| Diárias | 17 | — | 8/9 | 34/34 | — | 6/6 | 1 |
 
 ## Fila de IDs estruturados
 
-- **83** IDs distintos sem imagem: NPC/objeto: 78, Monstros: 2, Itens: 3.
+- **0** IDs distintos sem imagem: NPC/objeto: 0, Monstros: 0, Itens: 0.
 - Objetos regionais sem ID numérico: **3/3** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.
 - **0** mapas diretos sem imagem (códigos exatos); aparecem em mapPending e no recorte directPending. Referências sem ID estão na tabela por grupo.
 - Ocorrências com imagem por classe de NPC/objeto scriptado, sem ID LATAM de navegação: **66** (separadas da contagem de IDs).
@@ -54,12 +54,12 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 
 | Episódio | IDs com imagem / identificados | Ocorrências sem ID e sem imagem |
 |---|---:|---:|
-| 17-1 | 30/32 | 2 |
+| 17-1 | 32/32 | 2 |
 | 17-2 | 51/51 | 0 |
-| 16-1 | 100/107 | 4 |
-| 16-2 | 167/194 | 13 |
+| 16-1 | 107/107 | 4 |
+| 16-2 | 194/194 | 13 |
 | novo-mundo | 3/3 | 0 |
-| outra-dimensao | 9/17 | 0 |
+| outra-dimensao | 17/17 | 0 |
 
 ## Acervo pessoal conhecido (metadados)
 

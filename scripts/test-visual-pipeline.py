@@ -41,12 +41,12 @@ assert any(e["key"]=="npc:2117" and e["status"]=="image" for q in direct["missio
 # SJM and daily quest NPCs: every identity is based on its exact quest coordinate.
 sjm_npcs={e["key"]:e["status"] for q in plan["missionsByBoard"]["SJM"] for e in q["entities"] if e["kind"]=="npc" and (e["key"] or "").startswith("npc:")}
 assert len(sjm_npcs)==22
-assert sum(s=="image" for s in sjm_npcs.values())==11
+assert sum(s=="image" for s in sjm_npcs.values())==22  # fechado em 1.30.1
 daily_npcs={e["key"]:e["status"] for q in plan["missionsByBoard"]["Diárias"] for e in q["entities"] if e["kind"]=="npc" and (e["key"] or "").startswith("npc:")}
 assert len(daily_npcs)==8
 assert any(e["kind"]=="npc" and e["status"]=="identity" for q in plan["missionsByBoard"]["Diárias"] for e in q["entities"])
-assert sum(s=="image" for s in daily_npcs.values())==5
-assert daily_npcs["npc:2954"]!="image"
+assert sum(s=="image" for s in daily_npcs.values())==8  # fechado em 1.30.1
+assert daily_npcs["npc:2954"]=="image"  # Kenna #84, lote 1.30.1
 
 entities=[e for q in plan["missionsByBoard"]["40–69"] for e in q["entities"]]
 assert any(e["key"]=="npc:125" and e["status"]=="image" for e in entities)
@@ -119,7 +119,17 @@ unconfirmed=next(q for q in plan["missionsByBoard"]["130+"] if q["name"]=="Cidad
 assert any(e["kind"]=="access" and e["key"] is None for e in unconfirmed["entities"])
 
 if len(plan["pending"]) < 2:
-    raise AssertionError("Need two pending entities for offline fixture.")
+    # The real queue closed at 1.30.1 (every numeric ID has a raster).
+    # Exercise the build offline with two synthetic pending targets carrying
+    # real catalog identities and ficha URLs, like the map fixture below.
+    catalog_rows=[r for r in json.loads((root/"web/quests.json").read_text())["npcReferences"].values() if r.get("id") in (4559,5243)]
+    assert len(catalog_rows)==2
+    fixture_keys={"npc:4559","npc:5243"}
+    plan["identified"]=[r for r in plan["identified"] if r["key"] not in fixture_keys]+[
+        {"key":"npc:%d"%r["id"],"name":r["name"],"sources":[r["url"]],"historicalLocal":False,
+         "coveredByPack":False,"contexts":[]} for r in catalog_rows]
+    plan["pending"]=[r for r in plan["identified"] if r["key"] in fixture_keys]
+    assert plan["coverage"]["missingUnique"]==0, "a fila real deve permanecer vazia"
 target = plan["pending"][0]
 img = io.BytesIO()
 Image.new("RGBA",(8,8),(12,34,56,255)).save(img,format="PNG")

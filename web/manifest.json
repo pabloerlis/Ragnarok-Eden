@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.30.0",
+  "catalogVersion": "1.30.1",
   "files": [
     {
       "path": "app.js",
@@ -1200,8 +1200,8 @@
     },
     {
       "path": "episodes.json",
-      "size": 445285,
-      "sha256": "b3a68b002f475c3e877a53860e657e667f80ca838069382129a659293b4a9a92"
+      "size": 458641,
+      "sha256": "f1c29c9ee1369435638ce3d3439643364ac5820c3ea09baefa2eebbb306be381"
     },
     {
       "path": "filter-engine.js",
@@ -1235,23 +1235,23 @@
     },
     {
       "path": "packed-visuals-000.js",
-      "size": 1995762,
-      "sha256": "b7abdbecf83f26b1ae5619a5a53f6caeb25aacc3319cdb1d6f042a993752e177"
+      "size": 1997484,
+      "sha256": "5fabc401352b4cfa545636ec86710a07427b246df2ea4c55e05edb2302a61c2c"
     },
     {
       "path": "packed-visuals-001.js",
-      "size": 1997436,
-      "sha256": "6f62ab98174e6e2ec9c751f1417cf65d2b7ead6e0e8a2d517aaa255be46770e9"
+      "size": 1996383,
+      "sha256": "8cc60b2004092a5481b653bdbfd6bf5032b6cca5549354369aabdb42b9bfc324"
     },
     {
       "path": "packed-visuals-002.js",
-      "size": 1995320,
-      "sha256": "41a32a583ce355447dda24fe24ee228f82f52ed9ec03eb9cec286166319579d5"
+      "size": 1997774,
+      "sha256": "55af83fadecd8d66d803d21db8c0853e7722223c9f5c71e92ef6f62c4e89d464"
     },
     {
       "path": "packed-visuals-003.js",
-      "size": 402720,
-      "sha256": "2e1eecd16cf0e9e7a0b9b6755f18195e54174602005084f10a68e5359b05e628"
+      "size": 852040,
+      "sha256": "5c95fec4cd2200bd5817a39157d441feb7ff55e9bca454dcead4c2d38e2e3fd5"
     },
     {
       "path": "private-visuals.js",
@@ -1260,8 +1260,8 @@
     },
     {
       "path": "quests.json",
-      "size": 993820,
-      "sha256": "e3ea6c4552316239de9a9c48f187b0a06c96d548966a7ea415f2951892963c05"
+      "size": 1031830,
+      "sha256": "83681daf1a06cf74d80e9839e261db0b54cbf9f98f1ad6004708e44bd533bdb7"
     },
     {
       "path": "route-engine.js",

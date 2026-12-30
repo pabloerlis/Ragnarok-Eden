@@ -2,6 +2,16 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.1 — 31/12/2026
+
+- **Fila de classes fechada: todo ID numérico do catálogo agora tem imagem.** O proprietário confirmou a busca fixa do 1.30.0 no Android e pediu o avanço das pendências; a fila [fila-atual-npc-por-classe.json](fila-atual-npc-por-classe.json) (78 IDs NPC em 55 classes, todas com classe confirmada por ficha LATAM indexada e nenhuma com candidato local) foi renderizada inteira pelo gateway.
+- Como foi feito: 55 renders de classe (`job-<classe>`) + 2 monstros pelo próprio ID (Miguel 20347, Yakuza 1851) + 3 itens por coleção Divine Pride (25165/25166/25167) = **83 PNGs**. 64 NPCs com ponto ganharam `assets/npcs/<ID>.png` + registro `image` em npcReferences; 14 sem ponto (6 prisioneiros do 16-1 e 7 Pesquisadores Escondidos + Experimento Suspeito do Werner) foram registrados como visuais de episódio no padrão do Prisioneiro 6517, e as rotas de acesso geradas de episodes.json herdaram as imagens automaticamente.
+- Cobertura resultante: **pontos NPC/objeto 388/388 · monstros 365/365 · itens 77/77 · mapas 245/245 · placas 7/7**; 1.241 rasters (antes 1.158); manifesto 256/300 · 10.356.985 bytes (os PNGs novos foram absorvidos pelos bundles, sem estourar o limite de arquivos). `plan["pending"]` do pipeline agora é vazio e a fila de classes reprocessa como 0/0.
+- Restam como lacuna legítima: 3 fotos de objetos regionais (aguardando captura do proprietário; Poço sem raster inequívoco) e as ocorrências sem ID numérico (89 no inventário de texto livre, das quais 16 são pontos de interação sem sprite próprio).
+- Testes: contagem 388/388 no test-web.js; fixtures SJM/Diárias atualizadas (22/22 e 8/8 imagens; Kenna 2954 agora com imagem); o fixture offline do test-visual-pipeline passou a injetar dois alvos sintéticos com identidade real do catálogo (a fila real vazia não fornece mais pendências). Validador, 6 suítes Python e 16 JS aprovados, incluindo navegador (1241 imagens decodificadas offline) e verificação visual renderizada das diárias (prisioneiros com miniatura). Sem teste Android físico.
+- Versão 1.30.1; APK inalterado. Recibo: [visual-gateway-npcs-1.30.1.json](visual-gateway-npcs-1.30.1.json); evidências por entidade: [pendencias-npc-lote-1.30.1.json](pendencias-npc-lote-1.30.1.json).
+- Próxima ação registrada no RETOMADA.md: capturas dos 3 objetos regionais (proprietário), ocorrências sem ID e conferência Android do 1.30.0/1.30.1.
+
 ## Lote 1.30.0 — 31/12/2026
 
 - **Busca fixa no topo, como pedido pelo proprietário:** as buscas principais de **Placas do Éden**, **Minha rota** e **Acessos** ficam agora num cabeçalho fixo (`.search-dock`, `position:sticky` imediatamente abaixo do topbar), sempre visíveis enquanto a lista rola. IDs, handlers, botões de limpar e foco preservados (`#search`, `#route-search`, `#access-search`): sugestões, filtros salvos e teclado continuam idênticos.

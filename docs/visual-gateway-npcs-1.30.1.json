@@ -1,0 +1,828 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.30.1",
+  "origin": "render.ragnaplace.com gateway (action-0, frame-0) por classe confirmada; static.divine-pride.net coleção para itens",
+  "identity": "Lote que fecha a fila docs/fila-atual-npc-por-classe.json: 78 IDs NPC em 55 classes confirmadas por ficha LATAM indexada (evidências consolidadas nos arquivos citados por entidade), mais 2 monstros por ID próprio e 3 itens por coleção Divine Pride. 64 NPCs com ponto em npcReferences; 14 NPCs sem ponto registrados como visuais de episódio no padrão do Prisioneiro 6517.",
+  "images": [
+    {
+      "key": "npc:7237",
+      "name": "Fazendeiro",
+      "spriteId": 49,
+      "path": "assets/npcs/7237.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-49_action-0_enableShadow-false.png",
+      "sha256": "c6d54bd8cbcb1205d006223872e5ce5e53abfd3d7e4ba35170269253df703e26",
+      "bytes": 2844,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-49_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6099",
+      "name": "Mordomo",
+      "spriteId": 57,
+      "path": "assets/npcs/6099.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-57_action-0_enableShadow-false.png",
+      "sha256": "f57bac15eacdf0408c355b4af216ae8c432e5b1807a17cbbe57e34669f4646d3",
+      "bytes": 2210,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-57_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6001",
+      "name": "Empregada",
+      "spriteId": 69,
+      "path": "assets/npcs/6001.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-69_action-0_enableShadow-false.png",
+      "sha256": "3e7a4b2c30bb70815f48750c080fd338f97c4b6edbac73814e622305226ddae5",
+      "bytes": 2649,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-69_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6128",
+      "name": "Empregada",
+      "spriteId": 69,
+      "path": "assets/npcs/6128.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-69_action-0_enableShadow-false.png",
+      "sha256": "3e7a4b2c30bb70815f48750c080fd338f97c4b6edbac73814e622305226ddae5",
+      "bytes": 2649,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-69_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6460",
+      "name": "Irmã Magaleta",
+      "spriteId": 79,
+      "path": "assets/npcs/6460.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-79_action-0_enableShadow-false.png",
+      "sha256": "b5a2a68bbbd69175627b746b2c320c7e0dd8a24bf938f5655db764155c397613",
+      "bytes": 2359,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-79_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:2954",
+      "name": "Kenna",
+      "spriteId": 84,
+      "path": "assets/npcs/2954.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-84_action-0_enableShadow-false.png",
+      "sha256": "f6b5f8ab67b6d02108deef47fc26c0e7e850152521301cc391e33492bafe2a02",
+      "bytes": 2307,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-84_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6747",
+      "name": "Agente Ersia",
+      "spriteId": 93,
+      "path": "assets/npcs/6747.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-93_action-0_enableShadow-false.png",
+      "sha256": "cfe00fe387917224fa49587b199cee7940928833f1964a21735f345d1d074745",
+      "bytes": 2147,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-93_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7799",
+      "name": "Agente Suiron",
+      "spriteId": 95,
+      "path": "assets/npcs/7799.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-95_action-0_enableShadow-false.png",
+      "sha256": "2d94a72712e9e2b7d7887990a8512502b11e16b015ff32a8b772234359bc54ae",
+      "bytes": 2013,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-95_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:1481",
+      "name": "Steven",
+      "spriteId": 98,
+      "path": "assets/npcs/1481.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-98_action-0_enableShadow-false.png",
+      "sha256": "81bd2754492d05e660de2a25b8718c460c51ec777fddab095cae8f76dfa1eac4",
+      "bytes": 2105,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-98_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:113",
+      "name": "Marinheiro",
+      "spriteId": 100,
+      "path": "assets/npcs/113.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-100_action-0_enableShadow-false.png",
+      "sha256": "946be310700bf55d2951e43ba0c3557b80d320e95a874c370fc0dccfaacdcc3c",
+      "bytes": 2086,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-100_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:287",
+      "name": "Equipe de Promoções",
+      "spriteId": 100,
+      "path": "assets/npcs/287.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-100_action-0_enableShadow-false.png",
+      "sha256": "946be310700bf55d2951e43ba0c3557b80d320e95a874c370fc0dccfaacdcc3c",
+      "bytes": 2086,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-100_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:1935",
+      "name": "Equipe de Promoções",
+      "spriteId": 100,
+      "path": "assets/npcs/1935.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-100_action-0_enableShadow-false.png",
+      "sha256": "946be310700bf55d2951e43ba0c3557b80d320e95a874c370fc0dccfaacdcc3c",
+      "bytes": 2086,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-100_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:2975",
+      "name": "Equipe de Promoções",
+      "spriteId": 100,
+      "path": "assets/npcs/2975.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-100_action-0_enableShadow-false.png",
+      "sha256": "946be310700bf55d2951e43ba0c3557b80d320e95a874c370fc0dccfaacdcc3c",
+      "bytes": 2086,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-100_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:3610",
+      "name": "Primeiro Oficial",
+      "spriteId": 109,
+      "path": "assets/npcs/3610.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-109_action-0_enableShadow-false.png",
+      "sha256": "ce39b528786fae610fc98fb0761aa225d7f284b3cfd550bf4ede49aad618e574",
+      "bytes": 2340,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-109_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:5953",
+      "name": "Recrutador",
+      "spriteId": 109,
+      "path": "assets/npcs/5953.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-109_action-0_enableShadow-false.png",
+      "sha256": "ce39b528786fae610fc98fb0761aa225d7f284b3cfd550bf4ede49aad618e574",
+      "bytes": 2340,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-109_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:152",
+      "name": "Vovô Tartaruga",
+      "spriteId": 120,
+      "path": "assets/npcs/152.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-120_action-0_enableShadow-false.png",
+      "sha256": "295cafa743cfd27f59af5368643526b56ba3ca0a878156a5c67e5fcb50a1f378",
+      "bytes": 2635,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-120_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:84",
+      "name": "Pesquisador",
+      "spriteId": 121,
+      "path": "assets/npcs/84.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-121_action-0_enableShadow-false.png",
+      "sha256": "5dbfb240ea6978700886d545da3b0d6f555bdb85efde58a502a9f84f98059261",
+      "bytes": 2534,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-121_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7813",
+      "name": "Agente Chaveco",
+      "spriteId": 122,
+      "path": "assets/npcs/7813.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-122_action-0_enableShadow-false.png",
+      "sha256": "6fda185ba3195d5f45c27fd53021a4c5af06033962e959a1cf9b02327689fbe6",
+      "bytes": 3572,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-122_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7596",
+      "name": "Agente Terel",
+      "spriteId": 476,
+      "path": "assets/npcs/7596.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-476_action-0_enableShadow-false.png",
+      "sha256": "fc468eb5eeac1777c74215808cfd46d9df7b3f19d886985cd924365cbf4f65ad",
+      "bytes": 2354,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-476_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:1733",
+      "name": "Pequeno Buraco",
+      "spriteId": 550,
+      "path": "assets/npcs/1733.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-550_action-0_enableShadow-false.png",
+      "sha256": "66aa568a7c35db7b3c190c66ec3ec37fe2834c6634765ce73cb1ba8826734c11",
+      "bytes": 911,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-550_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7606",
+      "name": "Agente Tsen",
+      "spriteId": 567,
+      "path": "assets/npcs/7606.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-567_action-0_enableShadow-false.png",
+      "sha256": "dee2f841079a7d54bdf9300c27572394e1f246fd4ac71a80744dfeb4aec8dc1a",
+      "bytes": 2429,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-567_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6591",
+      "name": "Cientista Doyeon",
+      "spriteId": 573,
+      "path": "assets/npcs/6591.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-573_action-0_enableShadow-false.png",
+      "sha256": "2a6159854f82b51298b2872d04f48017b0be2008c3482c9727e0807f8b02c34f",
+      "bytes": 2337,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-573_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:1665",
+      "name": "Idosa Sonolenta",
+      "spriteId": 575,
+      "path": "assets/npcs/1665.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-575_action-0_enableShadow-false.png",
+      "sha256": "83c070e7ef96ba3fd4fa4bebdc73fe4b76e6d94081a56294420d281cc6046fa9",
+      "bytes": 2063,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-575_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7598",
+      "name": "Agente Tydon",
+      "spriteId": 637,
+      "path": "assets/npcs/7598.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-637_action-0_enableShadow-false.png",
+      "sha256": "28aa2e864ca54cb225f7f856712cd1431b166c1123dfcefa5154455d18d735ba",
+      "bytes": 2628,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-637_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:4090",
+      "name": "Agente Madewon",
+      "spriteId": 644,
+      "path": "assets/npcs/4090.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-644_action-0_enableShadow-false.png",
+      "sha256": "d5a2b306874accad2676f0d022d818dd03227de3c7534bbe00919ac1de575884",
+      "bytes": 2551,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-644_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:2716",
+      "name": "Agente Dora",
+      "spriteId": 700,
+      "path": "assets/npcs/2716.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-700_action-0_enableShadow-false.png",
+      "sha256": "02e1a448c9505fa020fff08f3d106047d19ad8e76e49554a54dce0ef8d892756",
+      "bytes": 2392,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-700_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6756",
+      "name": "Agente Karina",
+      "spriteId": 725,
+      "path": "assets/npcs/6756.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-725_action-0_enableShadow-false.png",
+      "sha256": "9ff7bf1bf503750eb6da21e10999d0371bf0686f6b40c0e356bfb422ebd66019",
+      "bytes": 5184,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-725_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:5778",
+      "name": "Caçadora Sherine",
+      "spriteId": 727,
+      "path": "assets/npcs/5778.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-727_action-0_enableShadow-false.png",
+      "sha256": "7ea1b6c13db6b7666c8579b81b275ff94ad0febf7c296f5b41cb0fd5ce34f5cc",
+      "bytes": 5301,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-727_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:3590",
+      "name": "Agente Madaka",
+      "spriteId": 728,
+      "path": "assets/npcs/3590.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-728_action-0_enableShadow-false.png",
+      "sha256": "9d64ba94213b6c04077718addb4caaf461994927ec81159a0c6dab9989dcfacf",
+      "bytes": 2162,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-728_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6104",
+      "name": "Mago Nillem",
+      "spriteId": 735,
+      "path": "assets/npcs/6104.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-735_action-0_enableShadow-false.png",
+      "sha256": "0536ccd9f14e9a1000c8399929f0f897e161b858d16e618fde4c4547f078995a",
+      "bytes": 5026,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-735_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6516",
+      "name": "Prisioneiro 95EB72",
+      "spriteId": 736,
+      "path": "assets/episode-visuals/npc-6516.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-736_action-0_enableShadow-false.png",
+      "sha256": "ff6b09381e120da9b1579fab200956768bb1e85f531a429089e509784d40352d",
+      "bytes": 8096,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-736_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6518",
+      "name": "Prisioneiro 103GD214",
+      "spriteId": 737,
+      "path": "assets/episode-visuals/npc-6518.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-737_action-0_enableShadow-false.png",
+      "sha256": "09e34250faa82dda27629f3cfb600c53d4658dca78fbf8cc25a00978e3d5caf4",
+      "bytes": 13711,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-737_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7213",
+      "name": "Pesquisador Escondido",
+      "spriteId": 748,
+      "path": "assets/episode-visuals/npc-7213.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png",
+      "sha256": "8455a6b79d98e8ec4fdd522c97ef21294255ce30cc3873e55d723efc8874bbc6",
+      "bytes": 4198,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7215",
+      "name": "Pesquisador Escondido",
+      "spriteId": 748,
+      "path": "assets/episode-visuals/npc-7215.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png",
+      "sha256": "8455a6b79d98e8ec4fdd522c97ef21294255ce30cc3873e55d723efc8874bbc6",
+      "bytes": 4198,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7217",
+      "name": "Pesquisador Escondido",
+      "spriteId": 748,
+      "path": "assets/episode-visuals/npc-7217.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png",
+      "sha256": "8455a6b79d98e8ec4fdd522c97ef21294255ce30cc3873e55d723efc8874bbc6",
+      "bytes": 4198,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7219",
+      "name": "Pesquisador Escondido",
+      "spriteId": 748,
+      "path": "assets/episode-visuals/npc-7219.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png",
+      "sha256": "8455a6b79d98e8ec4fdd522c97ef21294255ce30cc3873e55d723efc8874bbc6",
+      "bytes": 4198,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7221",
+      "name": "Pesquisador Escondido",
+      "spriteId": 748,
+      "path": "assets/episode-visuals/npc-7221.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png",
+      "sha256": "8455a6b79d98e8ec4fdd522c97ef21294255ce30cc3873e55d723efc8874bbc6",
+      "bytes": 4198,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7223",
+      "name": "Tubo Suspeito",
+      "spriteId": 748,
+      "path": "assets/npcs/7223.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png",
+      "sha256": "8455a6b79d98e8ec4fdd522c97ef21294255ce30cc3873e55d723efc8874bbc6",
+      "bytes": 4198,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7225",
+      "name": "Pesquisador Escondido",
+      "spriteId": 748,
+      "path": "assets/episode-visuals/npc-7225.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png",
+      "sha256": "8455a6b79d98e8ec4fdd522c97ef21294255ce30cc3873e55d723efc8874bbc6",
+      "bytes": 4198,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7227",
+      "name": "Pesquisador Escondido",
+      "spriteId": 748,
+      "path": "assets/episode-visuals/npc-7227.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png",
+      "sha256": "8455a6b79d98e8ec4fdd522c97ef21294255ce30cc3873e55d723efc8874bbc6",
+      "bytes": 4198,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-748_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:428",
+      "name": "Vovó",
+      "spriteId": 761,
+      "path": "assets/npcs/428.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-761_action-0_enableShadow-false.png",
+      "sha256": "376ae0a889171f65244bea4ac675563e9978b77c5b3eeb301a40b927e9cbbe54",
+      "bytes": 3909,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-761_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:430",
+      "name": "Máscara de Kitsune",
+      "spriteId": 762,
+      "path": "assets/npcs/430.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-762_action-0_enableShadow-false.png",
+      "sha256": "dde3bef0db32f9f822c86e45d6a0ff85721ae03fa2d4a769d1121cca93da476b",
+      "bytes": 5080,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-762_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:464",
+      "name": "Kouji",
+      "spriteId": 764,
+      "path": "assets/npcs/464.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-764_action-0_enableShadow-false.png",
+      "sha256": "5547cdfeaab66c34dce43ceabb854b6fb279f4de00cb996d2d44530df65fd266",
+      "bytes": 3884,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-764_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:452",
+      "name": "Soldado",
+      "spriteId": 767,
+      "path": "assets/npcs/452.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-767_action-0_enableShadow-false.png",
+      "sha256": "b4201eca669185101e0609321d1311fdb800cd1a2af419b1fe27f352dbdb25b3",
+      "bytes": 2532,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-767_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:462",
+      "name": "Soldado do Portão",
+      "spriteId": 767,
+      "path": "assets/npcs/462.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-767_action-0_enableShadow-false.png",
+      "sha256": "b4201eca669185101e0609321d1311fdb800cd1a2af419b1fe27f352dbdb25b3",
+      "bytes": 2532,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-767_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:463",
+      "name": "Soldado do Portão",
+      "spriteId": 767,
+      "path": "assets/npcs/463.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-767_action-0_enableShadow-false.png",
+      "sha256": "b4201eca669185101e0609321d1311fdb800cd1a2af419b1fe27f352dbdb25b3",
+      "bytes": 2532,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-767_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:454",
+      "name": "Lorde do Palácio",
+      "spriteId": 768,
+      "path": "assets/npcs/454.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-768_action-0_enableShadow-false.png",
+      "sha256": "8f857084c93f3747a99ea47299f6b0423f981abe98490b26b0bfc1e517adb97a",
+      "bytes": 3516,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-768_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:110",
+      "name": "Barqueiro de Kunlun",
+      "spriteId": 776,
+      "path": "assets/npcs/110.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-776_action-0_enableShadow-false.png",
+      "sha256": "cfedf0c6559d9a2f72e008e20fa94c3bb9d6f2dce9c34298297490119caa25c8",
+      "bytes": 4815,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-776_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:111",
+      "name": "Kunyang",
+      "spriteId": 815,
+      "path": "assets/npcs/111.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-815_action-0_enableShadow-false.png",
+      "sha256": "aef3087f22685e27bd6ba8984806d763979a00508a3552014634d9865d908f95",
+      "bytes": 3264,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-815_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:1538",
+      "name": "Agente Infinity",
+      "spriteId": 815,
+      "path": "assets/npcs/1538.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-815_action-0_enableShadow-false.png",
+      "sha256": "aef3087f22685e27bd6ba8984806d763979a00508a3552014634d9865d908f95",
+      "bytes": 3264,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-815_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:540",
+      "name": "Xamã",
+      "spriteId": 840,
+      "path": "assets/npcs/540.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-840_action-0_enableShadow-false.png",
+      "sha256": "365f2498e083a08df1863181a38f64fcc30f68552e11d135e098958cce03dec6",
+      "bytes": 5377,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-840_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7024",
+      "name": "Hogar",
+      "spriteId": 880,
+      "path": "assets/npcs/7024.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-880_action-0_enableShadow-false.png",
+      "sha256": "60a47cb54556392591ca51c89ed7d165feef78a554a931069716d8da6d06a9d1",
+      "bytes": 2348,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-880_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:3597",
+      "name": "Guarda",
+      "spriteId": 899,
+      "path": "assets/npcs/3597.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-899_action-0_enableShadow-false.png",
+      "sha256": "47833f0811bce94b94c99176dbc348f0987ac2d5ad6ed948295c898311745fba",
+      "bytes": 2145,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-899_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:3601",
+      "name": "Guarda",
+      "spriteId": 899,
+      "path": "assets/npcs/3601.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-899_action-0_enableShadow-false.png",
+      "sha256": "47833f0811bce94b94c99176dbc348f0987ac2d5ad6ed948295c898311745fba",
+      "bytes": 2145,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-899_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6515",
+      "name": "Prisioneiro 243DV17",
+      "spriteId": 909,
+      "path": "assets/episode-visuals/npc-6515.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-909_action-0_enableShadow-false.png",
+      "sha256": "9b2f0149ec4b4c955e7a74c801a4305c06cb6e0d238a04a9c29b1f62a3058331",
+      "bytes": 1793,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-909_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:5230",
+      "name": "Senhor Estranho",
+      "spriteId": 963,
+      "path": "assets/npcs/5230.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-963_action-0_enableShadow-false.png",
+      "sha256": "d51dbaa5319583da62709caceca3bf9becca091112e07ebaa72c3f8180e05aa5",
+      "bytes": 2812,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-963_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:5242",
+      "name": "Czar Alexei III",
+      "spriteId": 965,
+      "path": "assets/npcs/5242.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-965_action-0_enableShadow-false.png",
+      "sha256": "583fe6b5354811375c62334de3701275e6273a2b1061a5caa2f8de87fa804b10",
+      "bytes": 4260,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-965_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6100",
+      "name": "Po Richard",
+      "spriteId": 993,
+      "path": "assets/npcs/6100.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-993_action-0_enableShadow-false.png",
+      "sha256": "9c5c5c957051d2840df8b84ce533a463560e4cd3db406c5f9334c76627499358",
+      "bytes": 2575,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-993_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7212",
+      "name": "Armário Suspeito",
+      "spriteId": 10046,
+      "path": "assets/npcs/7212.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png",
+      "sha256": "e62e3a0c85cb5979dd9a65ea87e9c12c3c223103baec765c9ce5559d910429a1",
+      "bytes": 8772,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7214",
+      "name": "Armário Suspeito",
+      "spriteId": 10046,
+      "path": "assets/npcs/7214.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png",
+      "sha256": "e62e3a0c85cb5979dd9a65ea87e9c12c3c223103baec765c9ce5559d910429a1",
+      "bytes": 8772,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7216",
+      "name": "Vão Suspeito",
+      "spriteId": 10046,
+      "path": "assets/npcs/7216.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png",
+      "sha256": "e62e3a0c85cb5979dd9a65ea87e9c12c3c223103baec765c9ce5559d910429a1",
+      "bytes": 8772,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7218",
+      "name": "Vão Suspeito",
+      "spriteId": 10046,
+      "path": "assets/npcs/7218.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png",
+      "sha256": "e62e3a0c85cb5979dd9a65ea87e9c12c3c223103baec765c9ce5559d910429a1",
+      "bytes": 8772,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7220",
+      "name": "Mesa Suspeita",
+      "spriteId": 10046,
+      "path": "assets/npcs/7220.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png",
+      "sha256": "e62e3a0c85cb5979dd9a65ea87e9c12c3c223103baec765c9ce5559d910429a1",
+      "bytes": 8772,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7222",
+      "name": "Experimento Suspeito",
+      "spriteId": 10046,
+      "path": "assets/episode-visuals/npc-7222.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png",
+      "sha256": "e62e3a0c85cb5979dd9a65ea87e9c12c3c223103baec765c9ce5559d910429a1",
+      "bytes": 8772,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7224",
+      "name": "Estante Suspeita",
+      "spriteId": 10046,
+      "path": "assets/npcs/7224.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png",
+      "sha256": "e62e3a0c85cb5979dd9a65ea87e9c12c3c223103baec765c9ce5559d910429a1",
+      "bytes": 8772,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7226",
+      "name": "Lixeira Suspeita",
+      "spriteId": 10046,
+      "path": "assets/npcs/7226.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png",
+      "sha256": "e62e3a0c85cb5979dd9a65ea87e9c12c3c223103baec765c9ce5559d910429a1",
+      "bytes": 8772,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10046_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6108",
+      "name": "Friedrich S. Heine",
+      "spriteId": 10120,
+      "path": "assets/npcs/6108.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10120_action-0_enableShadow-false.png",
+      "sha256": "4b25a35be8fc447ec0f07c4c4e0e1781b2802d25728adaeb6bdfe545eec3b069",
+      "bytes": 2588,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10120_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6126",
+      "name": "Katrin Wigner",
+      "spriteId": 10125,
+      "path": "assets/npcs/6126.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10125_action-0_enableShadow-false.png",
+      "sha256": "b45891c5d9bfef89e8a3893e9fa2e5609da1f404c6322df83f47cdca97cdee6d",
+      "bytes": 2506,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10125_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6521",
+      "name": "Guarda",
+      "spriteId": 10134,
+      "path": "assets/npcs/6521.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10134_action-0_enableShadow-false.png",
+      "sha256": "8e9d6984de12cd64ae0ac01ddc6c776b9ae49c29560e364e94d1967e4b0076c9",
+      "bytes": 3130,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10134_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6484",
+      "name": "Prisioneiro 265CM154",
+      "spriteId": 10135,
+      "path": "assets/episode-visuals/npc-6484.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10135_action-0_enableShadow-false.png",
+      "sha256": "45b6317b9c67d50133904502ffc806215111a64cba09d822730120496ff6741d",
+      "bytes": 5099,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10135_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6483",
+      "name": "Prisioneiro 267BD184",
+      "spriteId": 10137,
+      "path": "assets/episode-visuals/npc-6483.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10137_action-0_enableShadow-false.png",
+      "sha256": "bf74f5e21703bcedcaabb8b9e436a4dc52185ff71f6b37ee01c6af0a461869de",
+      "bytes": 8167,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10137_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:6519",
+      "name": "Prisioneiro 55HK115",
+      "spriteId": 10138,
+      "path": "assets/episode-visuals/npc-6519.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10138_action-0_enableShadow-false.png",
+      "sha256": "a7b4ea205dfbd64cb9fbf70b93d6aa7532da801c68feb30c0130d6dbb6b4e3fb",
+      "bytes": 12739,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10138_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7029",
+      "name": "Ridsh",
+      "spriteId": 10184,
+      "path": "assets/npcs/7029.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10184_action-0_enableShadow-false.png",
+      "sha256": "8ce4ce74f43c475317244fe4b2f72289d78825febd64c440e4fb3f3a9e52835e",
+      "bytes": 2870,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10184_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7030",
+      "name": "Cotnes",
+      "spriteId": 10186,
+      "path": "assets/npcs/7030.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10186_action-0_enableShadow-false.png",
+      "sha256": "149b01b38ba346d985d4364927a9758af76ef8433a1efa1d0e09716be322ced2",
+      "bytes": 2467,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10186_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:1669",
+      "name": "Pessoa Desmaiada",
+      "spriteId": 10188,
+      "path": "assets/npcs/1669.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10188_action-0_enableShadow-false.png",
+      "sha256": "af0b757c9fcbb9e0a8c32d5bb231015227e02353d741d27eac05a492069da401",
+      "bytes": 2521,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10188_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7264",
+      "name": "Oficial de Operações",
+      "spriteId": 10203,
+      "path": "assets/npcs/7264.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10203_action-0_enableShadow-false.png",
+      "sha256": "73576fca9d62397196ac26fcc03cb313ffbc1afe07864d871e3fae31d0663508",
+      "bytes": 2561,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10203_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:1506",
+      "name": "Ursinho Triste",
+      "spriteId": 10294,
+      "path": "assets/npcs/1506.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10294_action-0_enableShadow-false.png",
+      "sha256": "380e06613bf67b0c25e8b8579e4f489ff56ea9a816b06ec22618869aa66853c2",
+      "bytes": 1174,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10294_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:85",
+      "name": "Diário de Bordo",
+      "spriteId": 10391,
+      "path": "assets/npcs/85.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10391_action-0_enableShadow-false.png",
+      "sha256": "3942d3b415fd9833cfab334ba41bc7c312337a3b852cc0cab2299281d877f1c9",
+      "bytes": 1592,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10391_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "mob:20347",
+      "name": "Miguel (história)",
+      "path": "assets/episode-visuals/mob-20347.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-20347_action-0_enableShadow-false.png",
+      "sha256": "d44e7ccf074c4adc1f5ab6253269be34af4e5cd3deaab548c54a685513519592",
+      "bytes": 7849
+    },
+    {
+      "key": "mob:1851",
+      "name": "Yakuza (Soldado da Aliança — prova)",
+      "path": "assets/episode-visuals/mob-1851.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-1851_action-0_enableShadow-false.png",
+      "sha256": "b6eec32414a64c3c86bc491325bbb761a1afbabb5dc0a1cddfb6797b9fba100e",
+      "bytes": 6266
+    },
+    {
+      "key": "item:25165",
+      "name": "Chá Sofisticado",
+      "path": "assets/episode-visuals/item-25165.png",
+      "source": "https://static.divine-pride.net/images/items/collection/25165.png",
+      "sha256": "f3c7f0bc9f63648f23ad88338b12802b4638609880047abba26fed4951699f47",
+      "bytes": 5222
+    },
+    {
+      "key": "item:25167",
+      "name": "Carta Antiga",
+      "path": "assets/episode-visuals/item-25167.png",
+      "source": "https://static.divine-pride.net/images/items/collection/25167.png",
+      "sha256": "e0a335a584d0fddf4b72343d3985775a10f30c44595c701fa2e0ed931b901b3b",
+      "bytes": 3966
+    },
+    {
+      "key": "item:25166",
+      "name": "Anéis Brilhantes",
+      "path": "assets/episode-visuals/item-25166.png",
+      "source": "https://static.divine-pride.net/images/items/collection/25166.png",
+      "sha256": "5282defbc97cf97e8d219e5fc8bfa6aaca9a385ccd8109464efe3af0b51290ff",
+      "bytes": 3536
+    }
+  ]
+}
