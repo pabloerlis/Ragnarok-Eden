@@ -2,6 +2,11 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.27.31 — 30/12/2026
+
+- Puraim 538 passou a usar a imagem local do mesmo sprite de Aldeão 5643. Cobertura 281/321; 55 IDs estruturados pendentes. Novas identificações sem raster e fontes registradas em pendencias-npc-lote-1.27.31.json.
+- Próximo passo: localizar imagens correspondentes para Fazendeiro 7237, Oficial de Operações 7264 e outros NPCs identificados; completar também os três objetos diretos pendentes.
+
 ## Lote 1.27.30 — 30/12/2026
 
 - Reuso de sete miniaturas existentes com identidade/classe confirmada: Guarda da República (3904, #852; agora em lighthalzen 56/270), Mason Bender (7023, #904), Magenta (7060, #10195), Dusit (561, #843), Nobre Mascate (5955, #745), Barqueiro (83, #709) e Paul (79, #86). Cobertura de pontos NPC 273/320 → 280/321; fila estruturada 62 → 56 IDs. A adição do Guarda eleva o denominador em um. Nenhum novo raster ou APK; manifesto 256 arquivos, 9.737.473 bytes.

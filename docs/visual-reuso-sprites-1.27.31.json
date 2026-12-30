@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.31",
+  "aliases": [
+    {
+      "id": 538,
+      "donor": 5643,
+      "map": "ayo_fild01",
+      "x": 129,
+      "y": 197,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/5643/aldeao",
+      "verifiedAt": "https://ragnaplace.com/pt/ro/latam/npc/5643/aldeao",
+      "verifiedSpriteId": 842,
+      "verification": "Ficha LATAM lista Puraim 538 em ayo_fild01 129/197 na seção Mesmo sprite do Aldeão 5643, classe JT_4_M_THAIOLD #842.",
+      "name": "Puraim",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/538/puraim",
+      "path": "assets/npcs/5643.png",
+      "sha256": "b6aefd5c5bc30cb0d96120a959a73391ce936542f8575cb569cbb1a641efdca2"
+    }
+  ]
+}

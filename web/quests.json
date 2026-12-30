@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.30",
+  "version": "1.27.31",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -22631,7 +22631,14 @@
       "id": 538,
       "name": "Puraim",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/538/puraim",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ayo_fild01"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ayo_fild01",
+      "image": {
+        "path": "assets/npcs/5643.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-842_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por ficha LATAM (docs/pendencias-npc-placas-1-2.json, 1.27.8); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5643/aldeao",
+        "sharedSpriteFromNpc": 5643
+      }
     },
     "ayo_fild02 25/154": {
       "id": 539,

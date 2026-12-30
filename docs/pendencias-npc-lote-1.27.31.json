@@ -1,0 +1,37 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.31",
+  "note": "Classes identificadas; raster ainda não localizado. Fichas não contam como imagem.",
+  "entries": [
+    {
+      "id": 7237,
+      "name": "Fazendeiro",
+      "spriteId": 49,
+      "evidence": "https://ragnaplace.com/de/ro/latam/npc/7237/farm-worker"
+    },
+    {
+      "id": 6104,
+      "name": "Mago Nillem",
+      "spriteId": 735,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/4393/mago-de-rune-midgard"
+    },
+    {
+      "id": 84,
+      "name": "Pesquisador",
+      "spriteId": 121,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/84/pesquisador"
+    },
+    {
+      "id": 7212,
+      "name": "Armário Suspeito",
+      "spriteId": 10046,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante"
+    },
+    {
+      "id": 7214,
+      "name": "Armário Suspeito",
+      "spriteId": 10046,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante"
+    }
+  ]
+}
