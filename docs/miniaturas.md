@@ -417,3 +417,7 @@ Constantes JT conferidas no ai4rei NPC list para todos os 57; cinco NPCs têm co
 ## NPCs lote 4 da colheita autônoma — v1.27.28
 
 4 PNGs em `visuals/packed/assets/npcs/<ID>.png` (Ilustre Mascate #851, Ferreiro Jack #928, Entregador de Móveis #52, Homem Cansado #709), todos por doador de ficha LATAM indexado no Google (seção Mesmo sprite com o ID listado; coordenadas conferidas quando expostas). Constantes JT conferidas no ai4rei. Crédito Gravity / RagnaPlace; licença de redistribuição não verificada; uso pessoal do proprietário. Recibo: [visual-gateway-npcs-1.27.28.json](visual-gateway-npcs-1.27.28.json). Pontos NPC: 269→273/320.
+
+## NPCs do Ilusion (visuais de episódio) — v1.27.29
+
+2 PNGs em `visuals/packed/assets/episode-visuals/npc-<ID>.png`: **Oscar 3910 = JT_4_M_LGTGUARD #868** (ficha LATAM "Rekenber Guard Oscar" em lighthalzen 55/278, coordenada exata do passo; classe pelo doador Rekenber Guard 7947, mesma classe de Sikaiz 3592) e **Dien 7342 = JT_4_F_DIENE #10185** (listado pela ficha da Dien 758 como "Dien7342 / ep171. Distrito OS"; corroborado pelo kRO Dien 53939, sp_os 252/359). Registro como visual de episódio nos 4 passos que os citam (padrão do Prisioneiro 6517), sem ponto em npcReferences — contagem de pontos NPC inalterada (273/320). Crédito Gravity / RagnaPlace; licença de redistribuição não verificada; uso pessoal do proprietário. Recibo: [visual-gateway-npcs-1.27.29.json](visual-gateway-npcs-1.27.29.json).

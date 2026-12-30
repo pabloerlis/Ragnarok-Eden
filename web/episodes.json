@@ -184,6 +184,19 @@
               "navi": [
                 "lighthalzen 56/270",
                 "lighthalzen 55/278"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Oscar (Guarda Rekenber)",
+                  "id": 3910,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3910",
+                  "image": {
+                    "path": "assets/episode-visuals/npc-3910.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-868_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por doador LATAM (Rekenber Guard 7947, JT_4_M_LGTGUARD #868, seção Mesmo sprite lista Oscar 3910; docs/pendencias-npc-lote-1.27.29.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
+                }
               ]
             },
             {
@@ -212,6 +225,17 @@
                     "path": "assets/episode-visuals/mob-20352.png",
                     "source": "https://render.ragnaplace.com/c/gateway-laro_job-20352_action-0_enableShadow-false.png",
                     "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
+                },
+                {
+                  "kind": "npc",
+                  "name": "Oscar (Guarda Rekenber)",
+                  "id": 3910,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/3910",
+                  "image": {
+                    "path": "assets/episode-visuals/npc-3910.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-868_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por doador LATAM (Rekenber Guard 7947, JT_4_M_LGTGUARD #868, seção Mesmo sprite lista Oscar 3910; docs/pendencias-npc-lote-1.27.29.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
                   }
                 }
               ]
@@ -385,7 +409,20 @@
               "id": "dien",
               "title": "Concluir a instância",
               "text": "Encontre Ridsh próximo de Dien, fale com Est e prossiga pelos trilhos até Dien no final, derrotando os monstros que surgirem.",
-              "navi": []
+              "navi": [],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Dien (Distrito OS)",
+                  "id": 7342,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7342",
+                  "image": {
+                    "path": "assets/episode-visuals/npc-7342.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-10185_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por doador LATAM (Dien 758, JT_4_F_DIENE #10185, seção Mesmo sprite lista Dien 7342 em ep171; docs/pendencias-npc-lote-1.27.29.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
+                }
+              ]
             },
             {
               "id": "envelope",
@@ -402,6 +439,19 @@
               "text": "Entregue a Dien no Distrito OS para ser levado ao Distrito COR. Converse com Est; a Ocupação OS é opcional para a rota de equipamento.",
               "navi": [
                 "sp_os 252/358"
+              ],
+              "visuals": [
+                {
+                  "kind": "npc",
+                  "name": "Dien (Distrito OS)",
+                  "id": 7342,
+                  "url": "https://ragnaplace.com/pt/ro/latam/npc/7342",
+                  "image": {
+                    "path": "assets/episode-visuals/npc-7342.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-10185_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por doador LATAM (Dien 758, JT_4_F_DIENE #10185, seção Mesmo sprite lista Dien 7342 em ep171; docs/pendencias-npc-lote-1.27.29.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
+                }
               ]
             }
           ],

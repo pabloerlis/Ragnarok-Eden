@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.29",
+  "origin": "render.ragnaplace.com gateway (action-0, frame-0)",
+  "identity": "NPCs do Ilusion (17.1) sem ponto em npcReferences, registrados como visuais de episodio (padrao do Prisioneiro 6517): classe de sprite confirmada por doador LATAM — Oscar 3910 via Rekenber Guard 7947 (JT_4_M_LGTGUARD #868) e Dien 7342 via Dien 758 (JT_4_F_DIENE #10185, corroboração Divine Pride sp_os 252/359)",
+  "images": [
+    {
+      "key": "npc:3910",
+      "name": "Oscar (Guarda Rekenber)",
+      "spriteId": 868,
+      "spriteName": "JT_4_M_LGTGUARD",
+      "path": "assets/episode-visuals/npc-3910.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-868_action-0_enableShadow-false.png",
+      "sha256": "dde105e4954404a6f367879a2c9b81087fc676eeef629bf1b6e9fb32da13bba1",
+      "bytes": 2655,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-868_action-0_enableShadow-false.png"
+    },
+    {
+      "key": "npc:7342",
+      "name": "Dien (Distrito OS)",
+      "spriteId": 10185,
+      "spriteName": "JT_4_F_DIENE",
+      "path": "assets/episode-visuals/npc-7342.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10185_action-0_enableShadow-false.png",
+      "sha256": "864943b5359aa7ccfa3cd798859766918f8084e79bd170846273e9b0b2f37a0d",
+      "bytes": 2634,
+      "gatewayImage": "https://render.ragnaplace.com/c/gateway-laro_job-10185_action-0_enableShadow-false.png"
+    }
+  ]
+}

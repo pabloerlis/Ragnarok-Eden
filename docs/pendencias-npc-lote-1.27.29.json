@@ -1,0 +1,29 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.29",
+  "method": "Identidade LATAM por ficha indexada pelo Google (Oscar 3910 “Rekenber Guard Oscar” em lighthalzen 55/278; Dien 7342 listado pela ficha da Dien 758 como “Dien7342 / ep171. Distrito OS”) + classe de sprite pelo doador da seção Mesmo sprite (7947 e 758); renders do gateway com URL job-<sprite>; NPCs sem ponto em npcReferences, registrados como visuais de episodio em todos os passos que os citam.",
+  "entries": [
+    {
+      "id": 3910,
+      "name": "Oscar (Guarda Rekenber)",
+      "coords": [
+        "lighthalzen 55/278"
+      ],
+      "spriteId": 868,
+      "spriteName": "JT_4_M_LGTGUARD",
+      "evidence": "https://ragnaplace.com/en/ro/latam/npc/3910/rekenber-guard (ficha LATAM “Rekenber Guard Oscar”, /navi lighthalzen 55/278 — coordenada exata do passo) e doador https://ragnaplace.com/en/ro/latam/npc/7947/rekenber-guard (ficha LATAM do Rekenber Guard 7947: Sprites: JT_4_M_LGTGUARD #868; mesma ficha lista “Rekenber Guard Oscar3910 / ep171_01” na seção Mesmo sprite)",
+      "evidenceType": "alias-donor"
+    },
+    {
+      "id": 7342,
+      "name": "Dien (Distrito OS)",
+      "coords": [
+        "sp_os 252/358"
+      ],
+      "spriteId": 10185,
+      "spriteName": "JT_4_F_DIENE",
+      "evidence": "https://ragnaplace.com/pt/laro-pt/npc/758/eszkbw (ficha LATAM da Dien 758: Sprites: JT_4_F_DIENE #10185; mesma ficha lista “Dien7342 / ep171. Distrito OS” na seção Mesmo sprite) e corroboração kRO: Dien 53939 em sp_os 252/359, sprite 10185 (Divine Pride)",
+      "evidenceType": "alias-donor"
+    }
+  ]
+}
