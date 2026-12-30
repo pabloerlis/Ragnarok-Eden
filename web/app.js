@@ -464,15 +464,18 @@ function accessRoutes(a){
 function accessRouteSteps(a){
   return accessRoutes(a).flatMap(r=>r.phases.flatMap(p=>p.steps));
 }
-// The appearance of an instanced NPC may be known even if its LATAM
+// Instanced or scripted NPC appearances may be known even when a LATAM
 // navigation ID is not indexed. Never treat the donor as the target NPC.
 function instanceSpriteDonor(v){
   const r=v?.instanceSprite;
   if(v?.kind!=='npc'||v.id!==undefined||v.url!==undefined||v.image!==undefined||!r||
-    !Number.isInteger(r.donorNpc)||r.donorNpc<1||!/^JT_[A-Z0-9_]+$/.test(r.class)||
-    !/^\d+@[a-z0-9_]+$/.test(r.map)||
-    !/^https:\/\/github\.com\/rathena\/rathena\/blob\/[0-9a-f]{40}\/npc\/re\/instances\/[A-Za-z0-9]+\.txt$/.test(r.scriptEvidence))return null;
-  return Object.values(db?.npcReferences||{}).find(n=>n.id===r.donorNpc&&n.url===r.classEvidence&&n.image?.path==='assets/npcs/'+n.id+'.png')||null;
+    !Number.isInteger(r.donorNpc)||r.donorNpc<1||!Number.isInteger(r.classId)||r.classId<1||
+    typeof r.class!=='string'||!/^JT_[A-Z0-9_]+$/.test(r.class)||typeof r.map!=='string'||typeof r.scriptEvidence!=='string')return null;
+  const instance=/^\d+@[a-z0-9_]+$/.test(r.map)&&/^https:\/\/github\.com\/rathena\/rathena\/blob\/[0-9a-f]{40}\/npc\/re\/instances\/[A-Za-z0-9]+\.txt$/.test(r.scriptEvidence);
+  const scripted=/^[a-z0-9_]+$/.test(r.map)&&/^https:\/\/github\.com\/rathena\/rathena\/blob\/[0-9a-f]{40}\/npc\/re\/quests\/quests_[0-9_]+\.txt$/.test(r.scriptEvidence);
+  if(!instance&&!scripted)return null;
+  const source='https://render.ragnaplace.com/c/gateway-laro_job-'+r.classId+'_action-0_enableShadow-false.png';
+  return Object.values(db?.npcReferences||{}).find(n=>n.id===r.donorNpc&&n.url===r.classEvidence&&n.image?.path==='assets/npcs/'+n.id+'.png'&&n.image?.source===source)||null;
 }
 function instanceSpriteThumbnail(v){
   const donor=instanceSpriteDonor(v);

@@ -642,12 +642,41 @@
             {
               "id": "entrada",
               "title": "Defender o ponto inicial",
-              "text": "Dentro da instância, aguarde os diálogos e elimine as ondas de inimigos. Não confunda com a missão repetível.",
+              "text": "Dentro da instância, aguarde os diálogos e elimine as ondas de mutantes incompletos: A013-Caput, A013-Dolor e A013-Bellare. A história é independente da missão repetível.",
               "navi": [],
               "visuals": [
                 {
                   "kind": "mob",
-                  "name": "Mutantes (história)"
+                  "name": "A013-Caput (história)",
+                  "id": 20348,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20348",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-20348.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-20348_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
+                },
+                {
+                  "kind": "mob",
+                  "name": "A013-Dolor (história)",
+                  "id": 20349,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20349",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-20349.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-20349_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
+                },
+                {
+                  "kind": "mob",
+                  "name": "A013-Bellare (história)",
+                  "id": 20350,
+                  "url": "https://ragnaplace.com/pt/ro/latam/mob/20350",
+                  "image": {
+                    "path": "assets/episode-visuals/mob-20350.png",
+                    "source": "https://render.ragnaplace.com/c/gateway-laro_job-20350_action-0_enableShadow-false.png",
+                    "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+                  }
                 }
               ]
             },
@@ -672,6 +701,18 @@
                 {
                   "kind": "npc",
                   "name": "Robô guia"
+                },
+                {
+                  "kind": "npc",
+                  "name": "Luz azul (passagem)",
+                  "instanceSprite": {
+                    "donorNpc": 575,
+                    "class": "JT_4_ENERGY_BLUE",
+                    "classId": 10043,
+                    "map": "1@os_a",
+                    "scriptEvidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/OsOccupation.txt",
+                    "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/575/portao"
+                  }
                 }
               ]
             },
@@ -3212,7 +3253,8 @@
                     "class": "JT_4_EP16_SKIA",
                     "map": "2@mir",
                     "scriptEvidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/RitualOfBlessing.txt",
-                    "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6147"
+                    "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6147",
+                    "classId": 10116
                   }
                 },
                 {
@@ -6042,7 +6084,15 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Pilha de Pólvora"
+                  "name": "Pilha de Pólvora",
+                  "instanceSprite": {
+                    "donorNpc": 576,
+                    "class": "JT_4_ENERGY_YELLOW",
+                    "classId": 10044,
+                    "map": "1@swat",
+                    "scriptEvidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/HeartHunterWarBase.txt",
+                    "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/576/chave-de-emergencia"
+                  }
                 },
                 {
                   "kind": "item",
@@ -6082,7 +6132,15 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Objeto Suspeito"
+                  "name": "Objeto Suspeito",
+                  "instanceSprite": {
+                    "donorNpc": 576,
+                    "class": "JT_4_ENERGY_YELLOW",
+                    "classId": 10044,
+                    "map": "1@swat",
+                    "scriptEvidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/HeartHunterWarBase.txt",
+                    "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/576/chave-de-emergencia"
+                  }
                 },
                 {
                   "kind": "mob",
@@ -6122,7 +6180,15 @@
                 },
                 {
                   "kind": "npc",
-                  "name": "Pilha de Pólvora"
+                  "name": "Pilha de Pólvora",
+                  "instanceSprite": {
+                    "donorNpc": 576,
+                    "class": "JT_4_ENERGY_YELLOW",
+                    "classId": 10044,
+                    "map": "1@swat",
+                    "scriptEvidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/HeartHunterWarBase.txt",
+                    "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/576/chave-de-emergencia"
+                  }
                 },
                 {
                   "kind": "item",
@@ -6582,7 +6648,15 @@
                 },
                 {
                   "kind": "npc",
-                  "name": "Arivero Yuhrik"
+                  "name": "Arivero Yuhrik",
+                  "instanceSprite": {
+                    "donorNpc": 8617,
+                    "class": "JT_4_M_GUNSLINGER",
+                    "classId": 632,
+                    "map": "rebel_in",
+                    "scriptEvidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/quests_16_2.txt",
+                    "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/8617/diligente-do-museu"
+                  }
                 }
               ]
             },
@@ -6596,7 +6670,15 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Arivero Yuhrik"
+                  "name": "Arivero Yuhrik",
+                  "instanceSprite": {
+                    "donorNpc": 8617,
+                    "class": "JT_4_M_GUNSLINGER",
+                    "classId": 632,
+                    "map": "einbech",
+                    "scriptEvidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/quests_16_2.txt",
+                    "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/8617/diligente-do-museu"
+                  }
                 },
                 {
                   "kind": "item",
@@ -6637,7 +6719,15 @@
                 },
                 {
                   "kind": "npc",
-                  "name": "Arivero Yuhrik"
+                  "name": "Arivero Yuhrik",
+                  "instanceSprite": {
+                    "donorNpc": 8617,
+                    "class": "JT_4_M_GUNSLINGER",
+                    "classId": 632,
+                    "map": "lighthalzen",
+                    "scriptEvidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/quests_16_2.txt",
+                    "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/8617/diligente-do-museu"
+                  }
                 },
                 {
                   "kind": "item",
@@ -6677,7 +6767,15 @@
                 },
                 {
                   "kind": "npc",
-                  "name": "Arivero Yuhrik"
+                  "name": "Arivero Yuhrik",
+                  "instanceSprite": {
+                    "donorNpc": 8617,
+                    "class": "JT_4_M_GUNSLINGER",
+                    "classId": 632,
+                    "map": "rebel_in",
+                    "scriptEvidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/quests_16_2.txt",
+                    "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/8617/diligente-do-museu"
+                  }
                 },
                 {
                   "kind": "item",
@@ -6702,7 +6800,15 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Arivero Yuhrik"
+                  "name": "Arivero Yuhrik",
+                  "instanceSprite": {
+                    "donorNpc": 8617,
+                    "class": "JT_4_M_GUNSLINGER",
+                    "classId": 632,
+                    "map": "yuno",
+                    "scriptEvidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/quests_16_2.txt",
+                    "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/8617/diligente-do-museu"
+                  }
                 },
                 {
                   "kind": "item",
@@ -6727,7 +6833,15 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Arivero Yuhrik"
+                  "name": "Arivero Yuhrik",
+                  "instanceSprite": {
+                    "donorNpc": 8617,
+                    "class": "JT_4_M_GUNSLINGER",
+                    "classId": 632,
+                    "map": "einbroch",
+                    "scriptEvidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/quests_16_2.txt",
+                    "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/8617/diligente-do-museu"
+                  }
                 },
                 {
                   "kind": "item",
@@ -7831,7 +7945,15 @@
             },
             {
               "kind": "npc",
-              "name": "Pilha de Pólvora"
+              "name": "Pilha de Pólvora",
+              "instanceSprite": {
+                "donorNpc": 576,
+                "class": "JT_4_ENERGY_YELLOW",
+                "classId": 10044,
+                "map": "1@swat",
+                "scriptEvidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/HeartHunterWarBase.txt",
+                "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/576/chave-de-emergencia"
+              }
             },
             {
               "kind": "npc",

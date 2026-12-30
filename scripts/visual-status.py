@@ -76,7 +76,7 @@ def render(repo):
         ", ".join(f"{name}: {pending.get(kind, 0)}" for kind, name in zip(KINDS[1:4], LABELS[1:4])) + ".",
         f"- Objetos regionais sem ID numérico: **{len(plan['objectPending'])}/{len(plan['objectTargets'])}** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.",
         f"- **{len(plan['mapPending'])}** mapas diretos sem imagem (códigos exatos); aparecem em mapPending e no recorte directPending. Referências sem ID estão na tabela por grupo.",
-        f"- Ocorrências com imagem por classe de instância, sem ID LATAM de navegação: **{c.get('instanceVisualOccurrences',0)}** (separadas da contagem de IDs).",
+        f"- Ocorrências com imagem por classe de NPC/objeto scriptado, sem ID LATAM de navegação: **{c.get('instanceVisualOccurrences',0)}** (separadas da contagem de IDs).",
         f"- Itens Éden sem identidade: {c['unresolvedQuestItemNames']}; ocorrências ainda sem ID e sem imagem (episódios e rotas): {c['unresolved']}.",
         "", "## Episódios e acessos", "", "| Episódio | IDs com imagem / identificados | Ocorrências sem ID e sem imagem |",
         "|---|---:|---:|",

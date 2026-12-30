@@ -1,0 +1,163 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.41",
+  "note": "Código de referência confirma classe visual e IDs de mobs; fichas LATAM e guias corroboram os nomes. Não são novos IDs de navegação. Nenhum PNG novo; não confundir entidade regional homônima com Base Militar.",
+  "applied": [
+    {
+      "name": "Pilha de Pólvora",
+      "class": "JT_4_ENERGY_YELLOW",
+      "classId": 10044,
+      "donorNpc": 576,
+      "map": "1@swat",
+      "occurrences": 29,
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/HeartHunterWarBase.txt",
+      "internal": [
+        "Pile of gunpowder#1",
+        "Pile of gunpowder#2",
+        "Pile of gunpowder#4"
+      ],
+      "latamEvidence": "https://ragnaplace.com/pt/ro/latam/npc/576/chave-de-emergencia"
+    },
+    {
+      "name": "Objeto Suspeito (Base Militar)",
+      "class": "JT_4_ENERGY_YELLOW",
+      "classId": 10044,
+      "donorNpc": 576,
+      "map": "1@swat",
+      "occurrences": 14,
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/HeartHunterWarBase.txt",
+      "internal": "Suspicious instrument#1",
+      "latamEvidence": "https://ragnaplace.com/pt/ro/latam/npc/576/chave-de-emergencia",
+      "guide": "https://ragnaplace.com/pt/guides/terra-gloria-a-historia-as-diarias-e-o-que-comprar-com-os-brasoes-c8f7553d"
+    },
+    {
+      "name": "Arivero Yuhrik",
+      "class": "JT_4_M_GUNSLINGER",
+      "classId": 632,
+      "donorNpc": 8617,
+      "occurrences": 6,
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/quests_16_2.txt",
+      "internal": "Arivero Yurhik",
+      "positions": [
+        "rebel_in 78/66",
+        "einbech 212/212",
+        "lighthalzen 135/233",
+        "yuno 204/226",
+        "einbroch 262/42"
+      ],
+      "latamEvidence": "https://ragnaplace.com/pt/ro/latam/npc/8617/diligente-do-museu",
+      "note": "Comandos de aproximação LATAM do guia preservados; classe não é ID do NPC."
+    },
+    {
+      "name": "Luz azul (passagem)",
+      "class": "JT_4_ENERGY_BLUE",
+      "classId": 10043,
+      "donorNpc": 575,
+      "map": "1@os_a",
+      "occurrences": 1,
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/OsOccupation.txt",
+      "internal": "#171_ocp_wrp_0/1/2",
+      "latamEvidence": "https://ragnaplace.com/es/ro/latam/npc/575/candado"
+    },
+    {
+      "name": "Mutantes incompletos da história OS",
+      "ids": [
+        20348,
+        20349,
+        20350
+      ],
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/OsOccupation.txt",
+      "internal": "OnSummonStory01",
+      "guide": "https://freyawiki.ragnarevival.com/os_occupation_operation_guide",
+      "latamNames": "https://ragnaplace.com/es/ro/wiki/browiki/Miss%C3%A3o_OS",
+      "note": "O script de referência seleciona os três IDs em OnSummonStory01; os mesmos IDs já cadastrados no catálogo da diária. Miguel de história continua distinto de 20346."
+    }
+  ],
+  "researchOnly": [
+    {
+      "name": "Robôs/SWT_8309",
+      "class": "JT_4_SCR_MT_ROBOTS",
+      "classId": 10080,
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/HeartHunterWarBase.txt",
+      "rasterLocal": false
+    },
+    {
+      "name": "Robôs de rádio OS",
+      "class": "JT_4_SCR_MT_ROBOTS",
+      "classId": 10080,
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/OsOccupation.txt",
+      "rasterLocal": false
+    },
+    {
+      "name": "Arinoa Yurhik",
+      "class": "JT_4_F_GUNSLINGER",
+      "classId": 633,
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/quests_16_2.txt",
+      "rasterLocal": false
+    },
+    {
+      "name": "Pilha de areia",
+      "class": "JT_4_SOIL",
+      "classId": 557,
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/quests_16_2.txt",
+      "rasterLocal": false
+    },
+    {
+      "name": "Po Richard",
+      "class": "JT_4_M_6THPRIN1",
+      "classId": 993,
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/RitualOfBlessing.txt",
+      "rasterLocal": false
+    },
+    {
+      "name": "Fenrir",
+      "class": "JT_4_F_FENRIR",
+      "classId": 664,
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/RoomOfConsciousness.txt",
+      "rasterLocal": false
+    },
+    {
+      "name": "Iris",
+      "class": "JT_4_F_IRIS",
+      "classId": 666,
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/RoomOfConsciousness.txt",
+      "rasterLocal": false
+    },
+    {
+      "name": "Sarah Irine",
+      "class": "JT_4_F_SARAH",
+      "classId": 10066,
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/RoomOfConsciousness.txt",
+      "rasterLocal": false
+    },
+    {
+      "name": "Eisen Werner",
+      "class": "JT_4_M_EISEN",
+      "classId": 10189,
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/WernerLaboratoryCentralRoom.txt",
+      "rasterLocal": false
+    }
+  ],
+  "invisible": [
+    {
+      "name": "Banco Vazio",
+      "class": "HIDDEN_NPC",
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/quests/quests_16_2.txt"
+    },
+    {
+      "name": "Aparato de Segurança",
+      "class": "CLEAR_NPC",
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/WernerLaboratoryCentralRoom.txt"
+    }
+  ],
+  "classIdSource": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/src/map/npc.hpp",
+  "coverage": {
+    "newVisualEntities": 7,
+    "classOccurrencesBefore": 16,
+    "classOccurrencesAfter": 66,
+    "unresolvedBefore": 139,
+    "unresolvedAfter": 89,
+    "missingNumericIds": 69,
+    "regionalPending": 3
+  }
+}

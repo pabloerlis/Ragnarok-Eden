@@ -19,8 +19,12 @@ assert len({r["key"] for r in plan["pending"]}) == len(plan["pending"])
 assert all(not r["historicalLocal"] for r in plan["pending"])
 assert len(plan["identified"]) == plan["coverage"]["unique"]
 assert plan["coverage"]["unresolvedQuestItemNames"]==0
-assert plan["coverage"]["instanceVisualOccurrences"]==16
-assert all(r["name"]=="Skia Nerius" and r["instanceSprite"]["donorNpc"]==6147 for r in plan["instanceVisuals"])
+assert plan["coverage"]["instanceVisualOccurrences"]==66
+from collections import Counter
+assert Counter(r["name"] for r in plan["instanceVisuals"])=={
+    "Skia Nerius":16,"Pilha de Pólvora":29,"Objeto Suspeito":14,"Arivero Yuhrik":6,"Luz azul (passagem)":1}
+assert not any(r["name"] in ("Mutantes (história)","Pilha de Pólvora","Objeto Suspeito","Arivero Yuhrik") for r in plan["unresolved"])
+assert all(any(r["id"]==ident and r["historicalLocal"] for r in plan["identified"] if r["kind"]=="mob") for ident in (20348,20349,20350))
 assert not any(r["name"]=="Skia Nerius" and r["context"].get("step")=="skia" for r in plan["unresolved"])
 assert not any(r["key"]=="map:iz_dun02" for r in plan["mapPending"]), "mapa iz_dun02 já tem imagem local"
 assert m["source_matches"]("map:iz_dun02","https://latamro.com/mapa/iz_dun02/")

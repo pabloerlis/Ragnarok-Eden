@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.27.40",
+  "catalogVersion": "1.27.41",
   "files": [
     {
       "path": "app.js",
-      "size": 166688,
-      "sha256": "63da78b3070fc01495f009bad2d46a4c859714eb0f24ab4db601f7d10e83a417"
+      "size": 167181,
+      "sha256": "a47dc6c9794a6046f1de84cafe39a5b913500ea5f40daf9152a0e0bd85a16f56"
     },
     {
       "path": "assets/boards/4507.png",
@@ -1200,8 +1200,8 @@
     },
     {
       "path": "episodes.json",
-      "size": 437177,
-      "sha256": "549080a450225cfe980e06ba4b6fb5a2ed701f063bbda5cc70b3f48c44cde67e"
+      "size": 444534,
+      "sha256": "a4563b8c92edd4f6c177e70056742d1eb318105775f38a6d7af7ec0ea9eea8b4"
     },
     {
       "path": "filter-engine.js",
@@ -1260,8 +1260,8 @@
     },
     {
       "path": "quests.json",
-      "size": 977223,
-      "sha256": "695b920459407837f75c6369bf1e6f198527a0dd53966a9faac4a2585928b63b"
+      "size": 978719,
+      "sha256": "06b8579ea33dca8f76fa7aa4dd24b48623ba232c2fc37f64b79c04503b9a1321"
     },
     {
       "path": "route-engine.js",

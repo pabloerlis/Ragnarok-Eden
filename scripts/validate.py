@@ -323,6 +323,7 @@ print(f"Somente ficha online: {len(named_targets)-mob_local} monstros; "
       f"{len(npc_refs)-npc_local} pontos de NPC/objeto; {len(board_refs)-board_local} placas.")
 
 # Validate structured episode visual entities and report independent coverage.
+instance_sprite_donor=runpy.run_path(str(root.parent/"scripts/audit-visual-inventory.py"))["instance_sprite_donor"]
 episode_catalog = read_json(root / "episodes.json")
 episode_images = set()
 known_bundle_keys = {"object:"+ident for ident in object_refs} | {f"npc:{ref['id']}" for ref in [*npc_refs.values(), *board_refs.values()]} | {f"mob:{ref['id']}" for ref in monster_refs.values()}
@@ -341,8 +342,7 @@ for ep in episode_catalog["episodes"]:
             if "instanceSprite" in v:
                 r=v["instanceSprite"]
                 require(v["kind"]=="npc" and not any(k in v for k in ("id","url","image")) and isinstance(r,dict), f"Sprite de instância inválido: {v['name']}")
-                donor=next((n for n in npc_refs.values() if n["id"]==r.get("donorNpc") and n["url"]==r.get("classEvidence") and n.get("image",{}).get("path")==f"assets/npcs/{n['id']}.png"),None)
-                require(donor and bool(re.fullmatch(r"JT_[A-Z0-9_]+",r.get("class",""))) and bool(re.fullmatch(r"\d+@[a-z0-9_]+",r.get("map",""))) and bool(re.fullmatch(r"https://github\.com/rathena/rathena/blob/[0-9a-f]{40}/npc/re/instances/[A-Za-z0-9]+\.txt",r.get("scriptEvidence",""))),f"Doador de instância inválido: {v['name']}")
+                require(instance_sprite_donor(npc_refs,r), f"Doador de classe visual inválido: {v['name']}")
             if "id" not in v:
                 require("url" not in v and "image" not in v, f"Entidade sem ID com recurso: {v['name']}")
             else:

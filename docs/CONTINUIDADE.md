@@ -2,6 +2,14 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.27.41 — 30/12/2026
+
+- 7 entidades visualmente integradas com PNGs existentes: Pilha de Pólvora (29 ocorrências), Objeto Suspeito da Base (14), Arivero (6), luz azul de passagem (1) e os três mutantes incompletos da Ocupação OS (20348–20350), substituindo a entidade genérica. Nenhum raster novo.
+- Validação de `instanceSprite` agora exige correspondência do ID da classe com a URL de origem do PNG; suporta também NPCs scriptados fora de instância. Sem ID fictício; comandos de aproximação e progresso preservados.
+- 66 ocorrências por classe visual (antes 16), 89 sem ID e sem imagem (antes 139). Continuam 69 IDs sem raster e 3 objetos regionais diretos. [Recibo de classe/identidade e pendências](identidades-scriptadas-1.27.41.json).
+- Validador, seis suítes Python, dez JS unitárias e status passaram. Cinco suítes de navegador indisponíveis por falta do Chromium executável; Java interop e Android físico não testados.
+- Próximo passo: os três objetos regionais; os demais robôs e NPCs com classe comprovada sem PNG correspondente, procurando fontes/acervo exatos. Não substituir variante por imagem semelhante.
+
 ## Lote 1.27.40 — 30/12/2026
 
 - Implementado `instanceSprite` para NPCs de instância: a classe comprovada pode reutilizar um PNG existente sem simular o ID de navegação LATAM. Skia #10116 (2@mir) exibe o PNG existente de Skia 6147 no guia e nas rotas; nenhum byte raster novo.

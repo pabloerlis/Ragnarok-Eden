@@ -19,6 +19,15 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.equal(run("episodeVisualValid({..."+skia+",id:6147})"),false);
   assert.equal(run("episodeVisualValid({..."+skia+",instanceSprite:{..."+skia+".instanceSprite,donorNpc:0}})"),false);
   assert.equal(run("episodeVisualValid({..."+skia+",instanceSprite:{..."+skia+".instanceSprite,classEvidence:'https://example.com/a'}})"),false);
+  assert.equal(run("episodeVisualValid({..."+skia+",instanceSprite:{..."+skia+".instanceSprite,classId:10044}})"),false);
+  const powder="episodeData.episodes.find(e=>e.id==='16-2').main.find(p=>p.id==='base-historia').steps.find(s=>s.id==='polvora').visuals[0]";
+  assert.match(run("accessRouteImage("+powder+")"),/assets\/npcs\/576\.png/);
+  const arivero="episodeData.episodes.find(e=>e.id==='16-2').side.flatMap(p=>p.steps).flatMap(s=>s.visuals||[]).find(v=>v.name==='Arivero Yuhrik')";
+  assert.match(run("episodeVisuals({visuals:["+arivero+"]})"),/assets\/npcs\/8617\.png.*Arivero Yuhrik/);
+  assert.equal(run("episodeVisualValid({..."+arivero+",instanceSprite:{..."+arivero+".instanceSprite,map:'1@swat'}})"),false);
+  const storyVisual="episodeData.episodes.find(e=>e.id==='17-1').side.find(p=>p.id==='ocupacao-os').steps.find(s=>s.id==='entrada')";
+  assert.deepEqual(plain(storyVisual+".visuals.map(v=>v.id)"),[20348,20349,20350]);
+  for(const id of [20348,20349,20350])assert.ok(run("episodeVisuals("+storyVisual+")").includes("assets/episode-visuals/mob-"+id+".png"));
   assert.equal(run('episodeCurrent().minLevel'),110);
   assert.equal(run('episodeCurrent().equipmentLevel'),130);
   assert.deepEqual(plain('episodeProgress(episodeCurrent())'),{done:0,total:40,complete:false});

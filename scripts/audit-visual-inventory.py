@@ -12,6 +12,22 @@ from collections import Counter
 KEY = re.compile(r"^(npc|mob|item):[1-9][0-9]{0,8}$")
 PRIORITIES = ("NPC/objeto", "Episódio 17.1", "Episódio 17.2", "Éden", "Episódio 16.1", "Outros episódios")
 
+def instance_sprite_donor(npc_refs, r):
+    """Resolve a verified scripted appearance without inventing a target ID."""
+    if not isinstance(r,dict) or type(r.get("classId")) is not int or r["classId"]<1 or type(r.get("donorNpc")) is not int or r["donorNpc"]<1:
+        return None
+    if not isinstance(r.get("class"),str) or not re.fullmatch(r"JT_[A-Z0-9_]+",r["class"]):
+        return None
+    if not isinstance(r.get("map"),str) or not isinstance(r.get("scriptEvidence"),str):
+        return None
+    path=r"https://github\.com/rathena/rathena/blob/[0-9a-f]{40}/npc/re/"
+    instance=re.fullmatch(r"\d+@[a-z0-9_]+",r["map"]) and re.fullmatch(path+r"instances/[A-Za-z0-9]+\.txt",r["scriptEvidence"])
+    scripted=re.fullmatch(r"[a-z0-9_]+",r["map"]) and re.fullmatch(path+r"quests/quests_[0-9_]+\.txt",r["scriptEvidence"])
+    if not (instance or scripted):
+        return None
+    source=f"https://render.ragnaplace.com/c/gateway-laro_job-{r['classId']}_action-0_enableShadow-false.png"
+    return next((n for n in npc_refs.values() if n["id"]==r["donorNpc"] and n.get("url")==r.get("classEvidence") and n.get("image",{}).get("path")==f"assets/npcs/{n['id']}.png" and n.get("image",{}).get("source")==source),None)
+
 def read_packs(paths):
     keys, metadata = set(), []
     for path in paths:
@@ -32,7 +48,7 @@ def read_packs(paths):
 def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=False):
     all_rows, unresolved, visual_only = {}, [], []
     def add(kind, ident, name, url, context, local=False, instance=None):
-        if instance and any(n["id"]==instance.get("donorNpc") and n.get("url")==instance.get("classEvidence") and n.get("image",{}).get("path")==f"assets/npcs/{n['id']}.png" for n in q["npcReferences"].values()):
+        if kind=="npc" and ident is None and url is None and instance_sprite_donor(q["npcReferences"],instance):
             visual_only.append({"kind":kind,"name":name,"context":context,"instanceSprite":instance})
             return
         if not isinstance(ident, int) or isinstance(ident, bool) or ident <= 0:
