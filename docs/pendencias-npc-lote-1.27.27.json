@@ -1,0 +1,31 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.27",
+  "method": "Identidade por trechos de fichas LATAM indexados pelo Google: linha Sprites: JT_X #N direta ou doador listado em Mesmo sprite; constantes JT conferidas no ai4rei NPC list.",
+  "entries": [
+    {
+      "id": 5199,
+      "name": "Berbayeff",
+      "spriteId": 968,
+      "spriteName": "JT_4_M_RUSMAN2",
+      "evidence": "https://ragnaplace.com/en/ro/latam/npc/5210/a-young-man (ficha LATAM de A young man 5210 / mos8, Moscovia: Sprites: JT_4_M_RUSMAN2 #968) lista Berbayeff5199 no mesmo sprite; /navi moscovia 171/71 confere",
+      "evidenceType": "alias-donor"
+    },
+    {
+      "id": 6098,
+      "name": "Agnes Lugenburg",
+      "spriteId": 10130,
+      "spriteName": "JT_4_EP16_AGNES",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6098/agnes-lugenburg (trecho indexado: Agnes Lugenburg 6098 / ep16lug. Aposentos dos Nobres. Sprites: JT_4_EP16_AGNES #10130)",
+      "evidenceType": "direct"
+    },
+    {
+      "id": 6413,
+      "name": "Andrea",
+      "spriteId": 10310,
+      "spriteName": "JT_4_M_ANDREA",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6413/andrea (trecho indexado: Andrea 6413 / 1. Labirinto da Floresta (1). Sprites: JT_4_M_ANDREA #10310)",
+      "evidenceType": "direct"
+    }
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.27",
+  "origin": "render.ragnaplace.com gateway (action-0)",
+  "identity": "sprite ID por trecho de ficha LATAM indexado pelo Google; constantes conferidas no ai4rei",
+  "images": [
+    {
+      "key": "npc:5199",
+      "name": "Berbayeff",
+      "spriteId": 968,
+      "spriteName": "JT_4_M_RUSMAN2",
+      "path": "assets/npcs/5199.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-968_action-0_enableShadow-false.png",
+      "sha256": "88be54ad43689b65fdf3cb7c1af67048ed560b45ec0014d3d3751f4c15b77249",
+      "bytes": 2230
+    },
+    {
+      "key": "npc:6098",
+      "name": "Agnes Lugenburg",
+      "spriteId": 10130,
+      "spriteName": "JT_4_EP16_AGNES",
+      "path": "assets/npcs/6098.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10130_action-0_enableShadow-false.png",
+      "sha256": "e0f936308884e24cf2935a3cd6f320711de6890a516556a93c47fc271bed0d3b",
+      "bytes": 2985
+    },
+    {
+      "key": "npc:6413",
+      "name": "Andrea",
+      "spriteId": 10310,
+      "spriteName": "JT_4_M_ANDREA",
+      "path": "assets/npcs/6413.png",
+      "source": "https://render.ragnaplace.com/c/gateway-laro_job-10310_action-0_enableShadow-false.png",
+      "sha256": "59faa79bbca951e714ac9ac0a6264b7789afed71d01720d16e402e8f9bb7fa1b",
+      "bytes": 4843
+    }
+  ]
+}

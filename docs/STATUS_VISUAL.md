@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.27.26** · **343** missões.
-- Placas: **7/7**; pontos NPC/objeto cadastrados: **266/320**.
+- Catálogo: **1.27.27** · **343** missões.
+- Placas: **7/7**; pontos NPC/objeto cadastrados: **269/320**.
 - Monstros nomeados em missões e acessos: **364/365**; itens: **77/77**; mapas: **245/245**.
-- Arquivos raster locais/agrupados: **1149**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **9,686,172** bytes / 32 MiB.
+- Arquivos raster locais/agrupados: **1152**; imagens por índice Git: **0**; bundle público: **0**.
+- Manifesto: **256/300** arquivos · **9,701,089** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -32,18 +32,18 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 |---|---:|---:|---:|---:|---:|---:|---:|
 | 1–39 | 12 | 1/1 | 11/11 | 14/14 | 3/3 | 11/11 | 0 |
 | 40–69 | 34 | 1/1 | 49/53 | 53/53 | 15/15 | 31/31 | 3 |
-| 70–99 | 47 | 1/1 | 26/47 | 67/67 | 20/20 | 54/54 | 10 |
+| 70–99 | 47 | 1/1 | 27/47 | 67/67 | 20/20 | 54/54 | 10 |
 | 100–110 | 40 | 1/1 | 21/30 | 42/43 | 10/10 | 37/37 | 24 |
 | 120–140 | 44 | 1/1 | 17/26 | 53/54 | 3/3 | 44/44 | 32 |
 | 130+ | 33 | 1/1 | 110/149 | 31/32 | 17/17 | 78/78 | 113 |
 | Entrega | 20 | — | 1/1 | — | 20/20 | 1/1 | 0 |
-| Especiais | 74 | 1/1 | 8/18 | 74/75 | 3/3 | 89/89 | 31 |
+| Especiais | 74 | 1/1 | 9/18 | 74/75 | 3/3 | 89/89 | 31 |
 | SJM | 22 | — | 0/22 | — | — | 23/23 | 23 |
-| Diárias | 17 | — | 0/9 | 34/34 | — | 6/6 | 8 |
+| Diárias | 17 | — | 1/9 | 34/34 | — | 6/6 | 8 |
 
 ## Fila de IDs estruturados
 
-- **69** IDs distintos sem imagem: NPC/objeto: 69, Monstros: 0, Itens: 0.
+- **66** IDs distintos sem imagem: NPC/objeto: 66, Monstros: 0, Itens: 0.
 - Objetos regionais sem ID numérico: **3/3** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.
 - **0** mapas diretos sem imagem (códigos exatos); aparecem em mapPending e no recorte directPending. Referências sem ID estão na tabela por grupo.
 - Itens Éden sem identidade: 0; ocorrências sem identidade nos episódios: 772.

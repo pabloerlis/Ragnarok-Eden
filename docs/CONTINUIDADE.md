@@ -312,3 +312,13 @@ Execute [RETOMADA.md](RETOMADA.md), seção **Próxima ação**, usando os núme
 - Registro: PNGs em `visuals/packed/assets/npcs/<ID>.png`, registro `image` em npcReferences por ID; versão 1.27.26; manifesto 256/300 · 9.686.172 bytes/32 MiB. Recibo com SHA-256: [visual-gateway-npcs-1.27.26.json](visual-gateway-npcs-1.27.26.json); evidências por NPC: [pendencias-npc-lote-1.27.26.json](pendencias-npc-lote-1.27.26.json).
 - Testes: validador (343 missões, 256 arquivos), pacote, estáticos, pipeline, índice Git e incremental aprovados; 16 suítes JS + 6 Python passaram com fixtures ajustados (contagem 266/320; Seravi/Lúcifer/333/8364/2117/125 promovidos a imagem; fallback de ficha testado via backup/restauração da imagem; placa 1–39 agora sem NPCs pendentes). Regressão de navegador no CI. Sem teste em Android físico (a cargo do proprietário).
 - Próxima ação no RETOMADA.md: os 3 objetos regionais (Caixas Antigas e Objeto Suspeito com capturas de referência em wiki.rolatools.com; Poço sem raster inequívoco) e depois os 69 IDs de episódios/acessos pela colheita autônoma.
+
+## 30/12/2026 — 1.27.27, 3 NPCs por ficha LATAM indexada (Agnes, Andrea, Berbayeff)
+
+- Continuação da colheita autônoma nos 69 IDs de episódios/acessos (janela de busca reaberta). Pontos NPC: 266→**269/320**.
+- **Agnes Lugenburg 6098 = JT_4_EP16_AGNES #10130** — ficha LATAM direta ("Agnes Lugenburg 6098 / ep16lug. Aposentos dos Nobres. Sprites: JT_4_EP16_AGNES #10130"), confirmando o candidato GGH 4611 indicado em 1.27.21.
+- **Andrea 6413 = JT_4_M_ANDREA #10310** — ficha LATAM direta (Labirinto da Floresta); a constante tem o próprio nome do personagem.
+- **Berbayeff 5199 = JT_4_M_RUSMAN2 #968** — doador LATAM: a ficha de "A young man" 5210 (mos8, Moscovia) expõe `Sprites: JT_4_M_RUSMAN2 #968` e lista Berbayeff5199 no mesmo sprite; /navi moscovia 171/71 confirmado pela página do mapa.
+- Evidência adicional registrada para o futuro: Cientista Doyeon tem segunda instância LATAM 1168 (Espaço Dimensional, JT_4_M_MAYOR #573 por ficha indexada) sem ponto/entidade rastreada no catálogo — fica para o inventário de texto livre. Ficha do doador de Mason Bender (4511) ainda sem JT no trecho indexado; ficha bRO do Prisioneiro 103GD214 (4479) visível mas sem sprite no trecho.
+- Constantes JT conferidas no ai4rei (10130, 10310, 968 — todas idênticas). Recibo: [visual-gateway-npcs-1.27.27.json](visual-gateway-npcs-1.27.27.json); evidências: [pendencias-npc-lote-1.27.27.json](pendencias-npc-lote-1.27.27.json). Manifesto 256/300.
+- Testes: validador, pacote, estáticos, pipeline, índice Git, incremental e as 16 suítes JS aprovados (contagem 269/320). Regressão de navegador no CI. Sem teste Android físico.

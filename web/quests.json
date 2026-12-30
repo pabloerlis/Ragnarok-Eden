@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.27.26",
+  "version": "1.27.27",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-30",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -19798,7 +19798,12 @@
       "id": 5199,
       "name": "Berbayeff",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/5199",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/moscovia/moscovia"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/moscovia/moscovia",
+      "image": {
+        "path": "assets/npcs/5199.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-968_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.27.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "alberta 245/40": {
       "id": 111,
@@ -19871,7 +19876,12 @@
     "prt_maze01 97/21": {
       "id": 6413,
       "name": "Andrea",
-      "url": "https://ragnaplace.com/en/ro/latam/npc/6413/andrea"
+      "url": "https://ragnaplace.com/en/ro/latam/npc/6413/andrea",
+      "image": {
+        "path": "assets/npcs/6413.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10310_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.27.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "pub_cat 93/105": {
       "id": 6600,
@@ -20872,7 +20882,12 @@
     "prt_cas_q 96/184": {
       "name": "Agnes Lugenburg",
       "id": 6098,
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/6098/agnes-lugenburg"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6098/agnes-lugenburg",
+      "image": {
+        "path": "assets/npcs/6098.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10130_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.27.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      }
     },
     "prt_cas_q 85/127": {
       "name": "Guarda Jared",

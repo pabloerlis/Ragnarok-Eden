@@ -409,3 +409,7 @@ Constantes JT conferidas no ai4rei NPC list para todos os 57; cinco NPCs têm co
 ## NPCs das placas pelas classes confirmadas pelo proprietário — v1.27.26
 
 21 PNGs em `visuals/packed/assets/npcs/<ID>.png` (Seravi, Biólogo, Fantasma do Drake, Kysekili, Caetano, Guarda da Fronteira, Leno, Senhora de Idade, Amigo do Mago, Harim, Sarim, Minne, Lúcifer, Vigia de Veins, Lulu, Nahadan, Thelma, Vestígios, Cheda, Felícia, Diligente do Museu), renderizados pelo gateway de render do RagnaPlace (action-0, frame-0) pela classe de sprite que o proprietário confirmou por ficha LATAM e verificou no navegador; dimensões intrínsecas conferidas no arquivo instalado. Constantes JT conferidas no ai4rei. Crédito Gravity / RagnaPlace; licença de redistribuição não verificada; uso pessoal do proprietário. Recibo: [visual-gateway-npcs-1.27.26.json](visual-gateway-npcs-1.27.26.json). Pontos NPC: 250→266/320; placas 1–39, 70–99, 100–110 e 120–140 fechadas em NPCs.
+
+## NPCs lote 3 da colheita autônoma — v1.27.27
+
+3 PNGs em `visuals/packed/assets/npcs/<ID>.png` (Agnes Lugenburg #10130, Andrea #10310 — ambos com linha Sprites direta da ficha LATAM indexada no Google — e Berbayeff #968 por doador LATAM "A young man" 5210 em Mesmo sprite). Constantes JT conferidas no ai4rei. Crédito Gravity / RagnaPlace; licença de redistribuição não verificada; uso pessoal do proprietário. Recibo: [visual-gateway-npcs-1.27.27.json](visual-gateway-npcs-1.27.27.json). Pontos NPC: 266→269/320.
