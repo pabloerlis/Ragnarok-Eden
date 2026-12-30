@@ -16,6 +16,7 @@ const episodeValidCoord=c=>typeof c==='string'&&/^[a-z0-9_]+(?: \d{1,3}\/\d{1,3}
 // A verified link is not counted as an embedded thumbnail.
 function episodeVisualValid(v){
   if(!v||!['mob','item','npc'].includes(v.kind)||typeof v.name!=='string'||!v.name.trim())return false;
+  if(v.instanceSprite!==undefined)return !!instanceSpriteDonor(v);
   if(v.id===undefined)return v.url===undefined&&v.image===undefined;
   if(!Number.isInteger(v.id)||v.id<1||typeof v.url!=='string'||(!new RegExp('^https://ragnaplace\\.com/(?:pt|en|es)/ro/latam/'+v.kind+'/'+v.id+'(?:/[a-z0-9-]+)?/?$').test(v.url)&&!(v.kind==='mob'&&(v.url==='https://latamro.com/monstro/'+v.id||v.url==='https://latamro.com/monstro/'+v.id+'/'))))return false;
   const img=v.image;
@@ -27,7 +28,7 @@ function episodeVisuals(entry){
     const valid=episodeVisualValid(v);
     const npc=valid&&v.kind==='npc'&&v.id?Object.values(db?.npcReferences||{}).find(r=>r.id===v.id&&r.image):null;
     const imported=valid&&v.id?privateVisualThumbnail(v.kind,v.id,v.name):'';
-    const local=imported||(valid&&v.image?'<img class="monster-thumbnail" src="'+esc(visualAssetSrc(v.image.path))+'" alt="" width="56" height="56" loading="lazy" decoding="async">':valid&&v.id&&v.kind==='mob'?monsterThumbnail({action:'caçar',target:v.name}):npc?referenceThumbnail(npc,'npcs'):'');
+    const local=imported||(valid?instanceSpriteThumbnail(v):'')||(valid&&v.image?'<img class="monster-thumbnail" src="'+esc(visualAssetSrc(v.image.path))+'" alt="" width="56" height="56" loading="lazy" decoding="async">':valid&&v.id&&v.kind==='mob'?monsterThumbnail({action:'caçar',target:v.name}):npc?referenceThumbnail(npc,'npcs'):'');
     const link=local||window.EdenGitVisuals?.supported()?esc(v.name):valid&&v.url?externalLink(v.url,v.name):esc(v.name);
     return '<span class="episode-visual">'+local+'<span>'+link+(!local?'<small>'+(window.EdenGitVisuals?.supported()?'Imagem ainda não cadastrada':(valid&&v.url)?'Imagem não instalada · ficha online':'Imagem e ficha pendentes')+'</small>':'')+'</span></span>';
   }).join('')+'</div>';

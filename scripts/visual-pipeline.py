@@ -166,7 +166,7 @@ def inventory(repo, include_access=True):
                 ident=v.get("id")
                 item=catalog.get("itemReferences",{}).get(v["name"],{})
                 npc=next((r for r in catalog["npcReferences"].values() if r["id"]==ident and r.get("image")),None) if v["kind"]=="npc" and ident else None
-                local=bool(v.get("image") or npc or (ident and v["kind"]=="mob" and v["name"] in sprites) or (ident and v["kind"]=="item" and item.get("id")==ident and item.get("image")))
+                local=bool(v.get("image") or npc or (v.get("instanceSprite") and any(n["id"]==v["instanceSprite"].get("donorNpc") and n.get("url")==v["instanceSprite"].get("classEvidence") and n.get("image",{}).get("path")==f"assets/npcs/{n['id']}.png" for n in catalog["npcReferences"].values())) or (ident and v["kind"]=="mob" and v["name"] in sprites) or (ident and v["kind"]=="item" and item.get("id")==ident and item.get("image")))
                 record(v["kind"],v["name"],f"{v['kind']}:{ident}" if ident else None,local)
         for step in access.get("steps",[])+shared_steps:
             for coord in step["navi"]:

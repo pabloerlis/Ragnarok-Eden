@@ -3206,7 +3206,14 @@
               "visuals": [
                 {
                   "kind": "npc",
-                  "name": "Skia Nerius"
+                  "name": "Skia Nerius",
+                  "instanceSprite": {
+                    "donorNpc": 6147,
+                    "class": "JT_4_EP16_SKIA",
+                    "map": "2@mir",
+                    "scriptEvidence": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/RitualOfBlessing.txt",
+                    "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6147"
+                  }
                 },
                 {
                   "kind": "npc",

@@ -11,6 +11,14 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   run("switchView('episodes')");
   await new Promise(r=>setImmediate(r));
   assert.equal(run('episodeValidate(episodeData)'),true);
+  const skia="episodeData.episodes.find(e=>e.id==='16-1').main.find(p=>p.id==='ymir-historia').steps.find(s=>s.id==='skia').visuals[0]";
+  assert.equal(run(skia+".id"),undefined);
+  assert.equal(run(skia+".url"),undefined);
+  assert.match(run("episodeVisuals({visuals:["+skia+"]})"),/assets\/npcs\/6147\.png.*Skia Nerius/);
+  assert.match(run("accessRouteImage("+skia+")"),/assets\/npcs\/6147\.png/);
+  assert.equal(run("episodeVisualValid({..."+skia+",id:6147})"),false);
+  assert.equal(run("episodeVisualValid({..."+skia+",instanceSprite:{..."+skia+".instanceSprite,donorNpc:0}})"),false);
+  assert.equal(run("episodeVisualValid({..."+skia+",instanceSprite:{..."+skia+".instanceSprite,classEvidence:'https://example.com/a'}})"),false);
   assert.equal(run('episodeCurrent().minLevel'),110);
   assert.equal(run('episodeCurrent().equipmentLevel'),130);
   assert.deepEqual(plain('episodeProgress(episodeCurrent())'),{done:0,total:40,complete:false});

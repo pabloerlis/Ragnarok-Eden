@@ -30,8 +30,11 @@ def read_packs(paths):
     return keys, metadata
 
 def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=False):
-    all_rows, unresolved = {}, []
-    def add(kind, ident, name, url, context, local=False):
+    all_rows, unresolved, visual_only = {}, [], []
+    def add(kind, ident, name, url, context, local=False, instance=None):
+        if instance and any(n["id"]==instance.get("donorNpc") and n.get("url")==instance.get("classEvidence") and n.get("image",{}).get("path")==f"assets/npcs/{n['id']}.png" for n in q["npcReferences"].values()):
+            visual_only.append({"kind":kind,"name":name,"context":context,"instanceSprite":instance})
+            return
         if not isinstance(ident, int) or isinstance(ident, bool) or ident <= 0:
             unresolved.append({"kind":kind,"name":name,"context":context})
             return
@@ -63,7 +66,7 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
                         ref=q.get("itemReferences",{}).get(v["name"],{})
                         ident=v.get("id")
                         local=bool(v.get("image") or (ident and v["kind"]=="mob" and v["name"] in sprite_names) or (ident and v["kind"]=="item" and ref.get("id")==ident and ref.get("image")))
-                        add(v["kind"],ident,v["name"],v.get("url"),{"type":"eden-access","board":quest["board"],"quest":quest["id"],"route":rid,"step":step["id"]},local)
+                        add(v["kind"],ident,v["name"],v.get("url"),{"type":"eden-access","board":quest["board"],"quest":quest["id"],"route":rid,"step":step["id"]},local,v.get("instanceSprite"))
         for obj in quest["objectives"]:
             if obj["action"] == "caçar": continue
             ref=q.get("itemReferences",{}).get(obj["target"],{})
@@ -77,7 +80,7 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
                 # Mirror episodeVisuals: reuse exact-name historical sprites only
                 # for entities with a confirmed ID; never infer a similar variant.
                 local = bool(v.get("image") or (v.get("kind") == "mob" and v.get("id") and v.get("name") in sprite_names))
-                add(v["kind"],v.get("id"),v["name"],v.get("url"),{"type":"episode","episode":ep["id"],"episodeTitle":ep["title"],"section":path[0] if path else "", "path":".".join(path),"card":value.get("id"),"title":value.get("title")},local)
+                add(v["kind"],v.get("id"),v["name"],v.get("url"),{"type":"episode","episode":ep["id"],"episodeTitle":ep["title"],"section":path[0] if path else "", "path":".".join(path),"card":value.get("id"),"title":value.get("title")},local,v.get("instanceSprite"))
             for k,v in value.items():
                 if k not in ("visuals","sources"): visit(v,ep,path+(k,))
     for ep in episodes["episodes"]: visit(ep,ep)
@@ -100,8 +103,8 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
     for ep in episodes["episodes"]:
         subset=[r for r in rows if any(x.get("episode")==ep["id"] for x in r["contexts"])]
         ep_stats.append({"id":ep["id"],"identified":len(subset),"covered":sum(map(covered,subset)),"unresolved":sum(x["context"].get("episode")==ep["id"] for x in unresolved),"historical":[r["key"] for r in subset if r["historicalLocal"]]})
-    stats={"npcPoints":len(q["npcReferences"]),"npcCovered":sum(("npc:"+str(v["id"])) in owned or bool(v.get("image")) for v in q["npcReferences"].values()),"boards":len(q["boardReferences"]),"boardCovered":sum(("npc:"+str(v["id"])) in owned or bool(v.get("image")) for v in q["boardReferences"].values()),"edenRefs":len(q["monsterReferences"]),"edenRefsCovered":sum(("mob:"+str(v["id"])) in owned or name in sprite_names for name,v in q["monsterReferences"].items()),"episodes":ep_stats,"unique":len(rows),"missingUnique":len(missing),"unresolved":len(unresolved)}
-    return {"schema":1,"type":"eden-visual-inventory","catalogVersion":q["version"],"catalogCommit":commit,"baseline":{"packs":packs,"keys":sorted(owned)},"coverage":stats,"pendingByPriority":dict(Counter(r["priority"] for r in missing)),"pending":missing,"unresolved":unresolved,**({"identified":rows} if include_rows else {})}
+    stats={"npcPoints":len(q["npcReferences"]),"npcCovered":sum(("npc:"+str(v["id"])) in owned or bool(v.get("image")) for v in q["npcReferences"].values()),"boards":len(q["boardReferences"]),"boardCovered":sum(("npc:"+str(v["id"])) in owned or bool(v.get("image")) for v in q["boardReferences"].values()),"edenRefs":len(q["monsterReferences"]),"edenRefsCovered":sum(("mob:"+str(v["id"])) in owned or name in sprite_names for name,v in q["monsterReferences"].items()),"episodes":ep_stats,"unique":len(rows),"missingUnique":len(missing),"unresolved":len(unresolved),"instanceVisualOccurrences":len(visual_only)}
+    return {"schema":1,"type":"eden-visual-inventory","catalogVersion":q["version"],"catalogCommit":commit,"baseline":{"packs":packs,"keys":sorted(owned)},"coverage":stats,"pendingByPriority":dict(Counter(r["priority"] for r in missing)),"pending":missing,"unresolved":unresolved,"instanceVisuals":visual_only,**({"identified":rows} if include_rows else {})}
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)

@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.27.40",
+  "note": "Classes do código aberto de referência; não são IDs de navegação LATAM. Sem correspondência local documentada, permanecer pendente. Não foram baixados novos PNGs.",
+  "applied": [
+    {
+      "name": "Skia Nerius",
+      "map": "2@mir",
+      "class": "JT_4_EP16_SKIA",
+      "classId": 10116,
+      "donorNpc": 6147,
+      "donorPath": "assets/npcs/6147.png",
+      "sources": [
+        "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/RitualOfBlessing.txt",
+        "https://ragnaplace.com/pt/ro/latam/npc/5992/skia-nerius",
+        "https://ragnaplace.com/pt/ro/latam/npc/6147"
+      ],
+      "positions": [
+        "100/17",
+        "92/83",
+        "97/77"
+      ],
+      "occurrences": 16,
+      "note": "Classe confirmada no script de referência e ficha LATAM de mesmo personagem; ID específico de instância não confirmado."
+    }
+  ],
+  "researchOnly": [
+    {
+      "name": "Po Richard",
+      "class": "4_M_6THPRIN1",
+      "map": "2@mir",
+      "positions": [
+        "109/84",
+        "103/77"
+      ],
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/RitualOfBlessing.txt"
+    },
+    {
+      "name": "Fenrir",
+      "class": "4_F_FENRIR",
+      "map": "1@mir",
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/RoomOfConsciousness.txt"
+    },
+    {
+      "name": "Iris",
+      "class": "4_F_IRIS",
+      "map": "1@mir",
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/RoomOfConsciousness.txt"
+    },
+    {
+      "name": "Sarah Irine",
+      "class": "4_F_SARAH",
+      "map": "1@mir",
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/RoomOfConsciousness.txt"
+    },
+    {
+      "name": "Eisen Werner",
+      "class": "4_M_EISEN",
+      "classId": 10189,
+      "map": "1@slw",
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/WernerLaboratoryCentralRoom.txt",
+      "latamClassEvidence": "https://ragnaplace.com/pt/ro/latam/npc/789/eisen-werner"
+    },
+    {
+      "name": "Aparato de Segurança",
+      "class": "CLEAR_NPC",
+      "map": "1@slw",
+      "source": "https://github.com/rathena/rathena/blob/1c3305835acb7387463b9e1395c2b58082bc8a1b/npc/re/instances/WernerLaboratoryCentralRoom.txt",
+      "note": "Classe invisível no script de referência; procurar imagem específica do objeto/cena, nunca usar sprite genérico."
+    }
+  ]
+}

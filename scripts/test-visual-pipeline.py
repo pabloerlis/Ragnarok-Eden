@@ -19,6 +19,9 @@ assert len({r["key"] for r in plan["pending"]}) == len(plan["pending"])
 assert all(not r["historicalLocal"] for r in plan["pending"])
 assert len(plan["identified"]) == plan["coverage"]["unique"]
 assert plan["coverage"]["unresolvedQuestItemNames"]==0
+assert plan["coverage"]["instanceVisualOccurrences"]==16
+assert all(r["name"]=="Skia Nerius" and r["instanceSprite"]["donorNpc"]==6147 for r in plan["instanceVisuals"])
+assert not any(r["name"]=="Skia Nerius" and r["context"].get("step")=="skia" for r in plan["unresolved"])
 assert not any(r["key"]=="map:iz_dun02" for r in plan["mapPending"]), "mapa iz_dun02 já tem imagem local"
 assert m["source_matches"]("map:iz_dun02","https://latamro.com/mapa/iz_dun02/")
 assert not m["source_matches"]("map:iz_dun02","https://latamro.com/mapa/pay_dun00/")

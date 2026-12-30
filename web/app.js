@@ -464,7 +464,22 @@ function accessRoutes(a){
 function accessRouteSteps(a){
   return accessRoutes(a).flatMap(r=>r.phases.flatMap(p=>p.steps));
 }
+// The appearance of an instanced NPC may be known even if its LATAM
+// navigation ID is not indexed. Never treat the donor as the target NPC.
+function instanceSpriteDonor(v){
+  const r=v?.instanceSprite;
+  if(v?.kind!=='npc'||v.id!==undefined||v.url!==undefined||v.image!==undefined||!r||
+    !Number.isInteger(r.donorNpc)||r.donorNpc<1||!/^JT_[A-Z0-9_]+$/.test(r.class)||
+    !/^\d+@[a-z0-9_]+$/.test(r.map)||
+    !/^https:\/\/github\.com\/rathena\/rathena\/blob\/[0-9a-f]{40}\/npc\/re\/instances\/[A-Za-z0-9]+\.txt$/.test(r.scriptEvidence))return null;
+  return Object.values(db?.npcReferences||{}).find(n=>n.id===r.donorNpc&&n.url===r.classEvidence&&n.image?.path==='assets/npcs/'+n.id+'.png')||null;
+}
+function instanceSpriteThumbnail(v){
+  const donor=instanceSpriteDonor(v);
+  return donor?referenceThumbnail({...donor,name:v.name},'npcs'):'';
+}
 function accessRouteImage(v){
+  if(v.instanceSprite)return instanceSpriteThumbnail(v);
   if(!v.id)return '';
   const imported=privateVisualThumbnail(v.kind,v.id,v.name);
   if(imported)return imported;

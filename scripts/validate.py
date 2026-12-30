@@ -338,6 +338,11 @@ for ep in episode_catalog["episodes"]:
             key = (v["kind"], v.get("id", v["name"]))
             require(key not in seen_visuals, f"Entidade duplicada em {ep['id']}/{entry['id']}: {key}")
             seen_visuals.add(key)
+            if "instanceSprite" in v:
+                r=v["instanceSprite"]
+                require(v["kind"]=="npc" and not any(k in v for k in ("id","url","image")) and isinstance(r,dict), f"Sprite de instância inválido: {v['name']}")
+                donor=next((n for n in npc_refs.values() if n["id"]==r.get("donorNpc") and n["url"]==r.get("classEvidence") and n.get("image",{}).get("path")==f"assets/npcs/{n['id']}.png"),None)
+                require(donor and bool(re.fullmatch(r"JT_[A-Z0-9_]+",r.get("class",""))) and bool(re.fullmatch(r"\d+@[a-z0-9_]+",r.get("map",""))) and bool(re.fullmatch(r"https://github\.com/rathena/rathena/blob/[0-9a-f]{40}/npc/re/instances/[A-Za-z0-9]+\.txt",r.get("scriptEvidence",""))),f"Doador de instância inválido: {v['name']}")
             if "id" not in v:
                 require("url" not in v and "image" not in v, f"Entidade sem ID com recurso: {v['name']}")
             else:
@@ -353,7 +358,7 @@ for ep in episode_catalog["episodes"]:
                 episode_images.add(img["path"])
             entities[key] = v
     def embedded(v):
-        return "image" in v or f"{v['kind']}:{v.get('id')}" in bundle_keys or ("id" in v and v["kind"]=="mob" and v["name"] in sprites) or (v["kind"]=="npc" and "id" in v and any(r["id"]==v["id"] and "image" in r for r in npc_refs.values()))
+        return "instanceSprite" in v or "image" in v or f"{v['kind']}:{v.get('id')}" in bundle_keys or ("id" in v and v["kind"]=="mob" and v["name"] in sprites) or (v["kind"]=="npc" and "id" in v and any(r["id"]==v["id"] and "image" in r for r in npc_refs.values()))
     local = sum(embedded(v) for v in entities.values())
     links = sum("url" in v and not embedded(v) for v in entities.values())
     print(f"Episódio {ep['id']} — inventário parcial: {local} imagens existentes, {links} fichas online, {len(entities)-local-links} identificações pendentes ({len(entities)} entidades estruturadas).")

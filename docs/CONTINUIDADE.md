@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.27.40 — 30/12/2026
+
+- Implementado `instanceSprite` para NPCs de instância: a classe comprovada pode reutilizar um PNG existente sem simular o ID de navegação LATAM. Skia #10116 (2@mir) exibe o PNG existente de Skia 6147 no guia e nas rotas; nenhum byte raster novo.
+- Auditoria distingue classe visual sem ID de identidade pendente: 16 ocorrências cobertas (1 etapa + 15 rotas), 155 → 139 ainda sem ID e sem imagem. 309/359 pontos e 69 IDs sem raster permanecem. As três imagens regionais diretas continuam pendentes.
+- Classes de Po, Fenrir, Iris, Sarah, Eisen e dispositivo de segurança localizadas no código de referência; não contabilizadas como imagens. [Evidências](identidades-instancias-1.27.40.json).
+- Testes de miniatura nas duas interfaces, rejeição de doador inválido e contagem independente adicionados. Validador, seis suítes Python e dez JS unitárias passaram; navegador indisponível (executável Chromium ausente); Java interop e Android físico não testados. Próximo passo: encontrar os três objetos regionais e doadores exatos das classes documentadas.
+
 ## Lote 1.27.39 — 30/12/2026
 
 - Executor recuperado. Aplicados os dois aliases confirmados no lote de pesquisa: Guarda da favela 3804 (#868, Sikaiz 3592), Homem/Bruno 3901 (#47, Lindt 6401). Comandos de aproximação e IDs de etapas preservados; nenhum raster novo.
