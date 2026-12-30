@@ -2,6 +2,11 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Pesquisa complementar — 30/12/2026
+
+- Confirmada a classe do Marinheiro 113 (alberta 245/82): JT_4W_SAILOR #100, ficha LATAM documentada em pendencias-npc-lote-1.27.31.json. Sem raster local correspondente identificado; nenhuma imagem instalada.
+- Próximo passo: buscar raster com origem e permissão verificadas para esta classe e os demais NPCs da fila, preservando prioridade dos três objetos regionais pendentes.
+
 ## Lote 1.27.31 — 30/12/2026
 
 - Puraim 538 passou a usar a imagem local do mesmo sprite de Aldeão 5643. Cobertura 281/321; 55 IDs estruturados pendentes. Novas identificações sem raster e fontes registradas em pendencias-npc-lote-1.27.31.json.

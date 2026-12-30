@@ -32,6 +32,14 @@
       "name": "Armário Suspeito",
       "spriteId": 10046,
       "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6031/planta-brilhante"
+    },
+    {
+      "id": 113,
+      "name": "Marinheiro",
+      "spriteId": 100,
+      "coord": "alberta 245/82",
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/113/marinheiro",
+      "status": "Identidade e classe confirmadas; não foi localizada imagem da classe entre as referências locais."
     }
   ]
 }
