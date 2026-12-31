@@ -133,3 +133,13 @@ assert.ok(!huntMatch(mixed,{monsters:['yeti'],races:['Dragão']},100));
 assert.ok(!huntMatch({...yeti,objectives:[{action:'caçar',target:'Monstros do mapa',anyMonster:true}]},{attackElements:['Vento']},100));
 assert.deepEqual(F.validForIndex({...F.empty(),attackElements:['Vento','fake']},idx).attackElements,['Vento']);
 console.log('OK: filtros de combate por objetivo exato, bônus, imunidade, raça, tamanho, genéricos e persistência.');
+
+// Behavior facet must match the named objective, never another target in the quest.
+assert.ok(idx.behaviors.some(x=>x.value==='Agressivo'));
+assert.ok(huntMatch(yeti,{behaviors:['Agressivo'],attackElements:['Vento']},100));
+assert.ok(!huntMatch(yeti,{behaviors:['Passivo']},100));
+const passive={action:'caçar',target:'Pirralho Alfa',element:'Neutro',elementLevel:1,elementSource:'source'};
+assert.ok(!huntMatch({...yeti,objectives:[...yeti.objectives,passive]},{monsters:['yeti'],behaviors:['Passivo']},100));
+assert.ok(huntMatch({...yeti,objectives:[...yeti.objectives,passive]},{monsters:['pirralho alfa'],behaviors:['Passivo']},100));
+assert.deepEqual(F.validForIndex({...F.empty(),behaviors:['Agressivo','fake']},idx).behaviors,['Agressivo']);
+console.log('OK: comportamento documentado no mesmo objetivo e faceta persistente.');

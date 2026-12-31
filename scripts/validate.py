@@ -182,6 +182,19 @@ for name, profile in profiles.items():
     require(integer(profile.get("hp"),1) and integer(profile.get("level"),1) and nonempty(profile.get("race")) and nonempty(profile.get("size")), f"Atributos básicos inválidos: {name}")
     for field in ("hp","def","mdef","hit","flee","expBase","expJob","res","mres"):
         require(field not in profile or integer(profile[field]), f"Atributo inválido {name}: {field}")
+    detail_source = rf"https://(?:latamro\.com/monstro/{ident}/|ragnaplace\.com/(?:pt|en|es)/ro/latam/mob/{ident}(?:/[a-z0-9-]+)?)"
+    require(bool(re.fullmatch(detail_source,profile.get("detailSource",""))), f"Fonte detalhada não corresponde ao ID: {name}")
+    require(all(integer(profile.get(f)) for f in ("str","agi","vit","int","dex","luk","range")), f"Atributos detalhados inválidos: {name}")
+    behavior = profile.get("behavior")
+    require(isinstance(behavior,list) and bool(behavior) and all(nonempty(v) for v in behavior) and len(behavior)==len(set(behavior)), f"Comportamento inválido: {name}")
+    if "skills" in profile:
+        skills = profile["skills"]
+        require(bool(re.fullmatch(rf"https://ragnaplace\.com/(?:pt|en|es)/ro/latam/mob/{ident}(?:/[a-z0-9-]+)?",profile.get("skillsSource",""))), f"Fonte de habilidade não corresponde ao ID: {name}")
+        require(isinstance(skills,list) and bool(skills) and all(isinstance(v,dict) and integer(v.get("id"),1) and nonempty(v.get("name")) and bool(re.fullmatch(r"[A-Z0-9_]+",v.get("code",""))) for v in skills), f"Habilidades inválidas: {name}")
+        require(len({v["id"] for v in skills})==len(skills), f"Habilidade duplicada: {name}")
+    else:
+        require("skillsSource" not in profile, f"Fonte de habilidades sem registros: {name}")
+print(f"Fichas detalhadas: {len(profiles)}/{len(named_targets)}, habilidades documentadas em {sum(bool(p.get('skills')) for p in profiles.values())} fichas.")
 
 # All individually named targets need a local image or a verified reference.
 sprites_match = re.fullmatch(r'window\.EdenMobSprites = Object\.freeze\((\{.*\})\);\s*', (root/"monster-sprites.js").read_text(), re.S)

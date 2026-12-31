@@ -1867,3 +1867,12 @@ html.sheet-open{overflow:hidden;overscroll-behavior:none}
 .combat-legend{font-size:.74rem;line-height:1.4;margin:9px 0}
 .combat-support{display:grid;gap:5px;min-width:0;flex:1 1 230px}
 @media(min-width:550px){.combat-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.combat-stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Detailed combat information is collapsed independently to reduce scrolling. */
+.combat-hint.behavior{background:#39526b;color:#f2f7ff}
+.combat-subsection{margin:8px 0;border:1px solid var(--line,#50637c);border-radius:9px;overflow:hidden}
+.combat-subsection>summary{cursor:pointer;font-size:.83rem;font-weight:650;padding:9px 10px}
+.combat-subsection-body{padding:8px 10px;border-top:1px solid var(--line,#50637c)}
+.combat-behavior{display:flex;flex-wrap:wrap;gap:5px}
+.combat-skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:0;padding:0;list-style:none}
+.combat-skills>li{padding:6px 8px;border:1px solid var(--line,#50637c);border-radius:7px;font-size:.78rem;overflow-wrap:anywhere}

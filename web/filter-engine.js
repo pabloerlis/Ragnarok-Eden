@@ -4,8 +4,8 @@
   'use strict';
   const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const collator=new Intl.Collator('pt-BR',{sensitivity:'base',numeric:true});
-  const keys=['levels','elements','attackElements','immuneElements','races','sizes','monsters','maps','groups','kinds','access','statuses','mapEvidence','mapHunts','boards'];
-  const labels={levels:'Níveis',elements:'Elemento do monstro',attackElements:'Ataque vantajoso (>100%)',immuneElements:'Imune ao ataque',races:'Raça do monstro',sizes:'Tamanho do monstro',monsters:'Monstros-alvo',maps:'Mapas',groups:'Regiões / grupos',kinds:'Tipo de missão',access:'Acesso',statuses:'Estado',mapEvidence:'Evidência do mapa',mapHunts:'Caçadas extras no mapa',boards:'Placas'};
+  const keys=['levels','elements','attackElements','immuneElements','races','sizes','behaviors','monsters','maps','groups','kinds','access','statuses','mapEvidence','mapHunts','boards'];
+  const labels={levels:'Níveis',elements:'Elemento do monstro',attackElements:'Ataque vantajoso (>100%)',immuneElements:'Imune ao ataque',races:'Raça do monstro',sizes:'Tamanho do monstro',behaviors:'Comportamento do monstro',monsters:'Monstros-alvo',maps:'Mapas',groups:'Regiões / grupos',kinds:'Tipo de missão',access:'Acesso',statuses:'Estado',mapEvidence:'Evidência do mapa',mapHunts:'Caçadas extras no mapa',boards:'Placas'};
   const elements=['Neutro','Água','Terra','Fogo','Vento','Veneno','Sagrado','Sombrio','Fantasma','Maldito'];
   const accessLabels={normal:'Sem quest documentada',npc:'Entrada por NPC',quest:'Quest indicada',item:'Item de acesso',unknown:'Acesso a confirmar',unconfirmed:'Sem confirmação completa'};
   const statusLabels={available:'Na placa',working:'Em andamento',ready:'Pronta',delivered:'Entregue'};
@@ -64,6 +64,7 @@
       immuneElements:elements.map(v=>option(v,v+' · 0% de dano')),
       races:sorted(unique(Object.values(db.monsterProfiles||{}).map(p=>raceGroup(p.race)).filter(Boolean)).map(v=>option(v,'Raça: '+v))),
       sizes:sorted(unique(Object.values(db.monsterProfiles||{}).map(p=>p.size).filter(Boolean)).map(v=>option(v,'Tamanho: '+v))),
+      behaviors:sorted(unique(Object.values(db.monsterProfiles||{}).flatMap(p=>p.behavior||[])).map(v=>option(v,v))),
       monsters:sorted([...monsterMap].map(([key,x])=>option(key,x.label,[...x.aliases].join(' ')))),
       maps:sorted([...maps].map(mapOption)),
       groups:sorted([...groups].filter(Boolean).map(v=>option(v,v))),
@@ -248,7 +249,7 @@
       if(!((s.mapHunts.has('has')&&related.length)||(s.mapHunts.has('eligible')&&related.some(h=>h.level<=c.level))||(s.mapHunts.has('none')&&!related.length)))return false;
     }
     // Property, attack modifiers, race, size and name must describe the SAME objective.
-    if(s.elements.size||s.monsters.size||s.attackElements.size||s.immuneElements.size||s.races.size||s.sizes.size){
+    if(s.elements.size||s.monsters.size||s.attackElements.size||s.immuneElements.size||s.races.size||s.sizes.size||s.behaviors.size){
       const matched=(q.objectives||[]).some(o=>{
         if(normalize(o.action)!=='cacar'||o.anyMonster)return false;
         const names=[normalize(o.target),...(Array.isArray(o.aliases)?o.aliases.map(normalize):[])];
@@ -260,6 +261,7 @@
         const p=profileFor(c.db,o);
         if(s.races.size&&(!p||!s.races.has(raceGroup(p.race))))return false;
         if(s.sizes.size&&(!p||!s.sizes.has(p.size)))return false;
+        if(s.behaviors.size&&(!p||!p.behavior?.some(b=>s.behaviors.has(b))))return false;
         return true;
       });
       if(!matched)return false;

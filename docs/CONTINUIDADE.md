@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.7 — 31/12/2026
+
+- Todas as 345 fichas de placas ganharam seis atributos (FOR/AGI/VIT/INT/DES/SOR), alcance do ataque e comportamento de IA por ID LATAM. 341 fontes LATAMRO e 4 RagnaPlace (Antigo Livro Danificado, Carniçal Fedorento, Pirralho Alfa e Rochoso Ágil). Não equiparar “Comportamento normal” a “Passivo”. Filtro Comportamento combina com elemento, raça, tamanho e monstro no mesmo objetivo.
+- 1.226 registros de habilidades em 317 fichas, com ID da habilidade, nome conforme a fonte e código técnico. Pesquisa de ficha RagnaPlace LATAM por ID exato; listas não necessariamente exaustivas. As habilidades não confirmadas ficam sinalizadas, não confundidas com ausência de habilidades.
+- Atributos e comportamento, e habilidades, em subseções expansíveis independentes da ficha elemental, com chip de agressividade quando explícita e fontes. Dados locais. Próxima etapa: habilidades não confirmadas e enriquecimento dos 72 IDs exclusivos das campanhas, depois lacunas visuais.
+- 28 IDs sem habilidades confirmadas na pesquisa: Arenoso de Fogo #3021, Bafinho Caótico #20525, Carniçal Fedorento #3255, Condor de Fogo #3020, Cornus #1992, Estrela do Mar #1266, Fen Abismal #20809, Frilldora de Fogo #3022, Fumaça Verde #3247, Goblin Fugaz #2813, Golem Ancestral #20271, Golem de Fogo #3023, Grove #1687, Harpia #1376, Marinheiro Ágil #2676, Marse Abismal #20804, Peixe Abismal #20807, Rafflesia #1162, Rafflesia Ágil #2695, Robô Explorador #3156, Robô Explorador Turbo #3249, Robô Reparador Turbo #3248, Robô de Reconhecimento #3154, Sedora Abismal #20806, Sropho Abismal #20801, Strouf Abismal #20808, Ursinho Azul #20259, Vitata Diligente #21394.
+
 ## Lote 1.30.6 — 31/12/2026
 
 - 72 novos perfis de combate por ID exato, separados das 345 fichas de placas. Episódios 74/74, acessos 27/27, total global deduplicado 417. HP, nível, raça, tamanho e elemento em todos; defesa, precisão, atributos, alcance e EXP conforme fonte. Rancor de Arma #3629 tem ficha parcial (resumo LATAM PT/EN/ES, não usar dados iRO); Arqueiro Imortal #3445 tem MDEF não publicado. Não confundir Miguel de história #20347 (chefe, EXP zero) com Miguel #20346 (MVP da Missão OS, XP própria).
