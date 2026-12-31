@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.8",
+  "version": "1.30.9",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-31",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -24209,6 +24209,48 @@
         "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/539/aik",
         "sharedSpriteFromNpc": 539
       }
+    },
+    "alberta 211/28": {
+      "id": 129,
+      "name": "Soldado Elivar",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/129/soldado-elivar"
+    },
+    "tur_d03_i 139/186": {
+      "id": 7573,
+      "name": "Garota",
+      "url": "https://ragnaplace.com/en/ro/latam/npc/7573/girl"
+    },
+    "tur_d03_i 80/180": {
+      "id": 7575,
+      "name": "Homem Impaciente",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7575/homem-impaciente"
+    },
+    "tur_d03_i 235/187": {
+      "id": 7576,
+      "name": "Soldado Bravo",
+      "url": "https://ragnaplace.com/en/ro/latam/npc/7576/a-susceptible-soldier"
+    },
+    "tur_d04_i 96/112": {
+      "id": 7578,
+      "name": "Moça Debilitada",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7578/moca-debilitada"
+    },
+    "tur_d04_i 26/167": {
+      "id": 7579,
+      "name": "Arqueólogo Leiphen",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7579/arqueologo-leiphen"
+    },
+    "tur_d03_i 132/194": {
+      "id": 7574,
+      "name": "Luz Oscilante",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7574/luz-oscilante",
+      "image": {
+        "path": "assets/npcs/5478.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10042_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por ficha LATAM (docs/pendencias-npc-placas-1-2.json, 1.27.8); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "sharedSpriteFromNpc": 5478,
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5478/espirito-maligno"
+      }
     }
   },
   "boardReferences": {
@@ -28057,13 +28099,15 @@
     "alberta-caixas-antigas": {
       "name": "Caixas Antigas",
       "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta",
-      "map": "treasure01"
+      "map": "treasure01",
+      "referenceScreenshot": "https://media.browiki.org/f/fe/AlbertaRegional04.png"
     },
     "alberta-objeto-suspeito": {
       "name": "Objeto Suspeito",
       "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Miss%C3%A3o_Regional_de_Alberta",
       "coord": "treasure01 60/156",
-      "map": "treasure01"
+      "map": "treasure01",
+      "referenceScreenshot": "https://media.browiki.org/c/c1/AlbertaRegional06.png"
     },
     "payon-poco": {
       "name": "Poço",
@@ -28103,15 +28147,15 @@
           ]
         },
         {
-          "label": "4. Fale com o Soldado bravo.",
+          "label": "4. Fale com o Soldado bravo (a ficha LATAM marca 235/187; a wiki indica 234/187).",
           "navi": [
-            "tur_d03_i 234/187"
+            "tur_d03_i 235/187"
           ]
         },
         {
-          "label": "5. No segundo andar, procure a Moça debilitada.",
+          "label": "5. No segundo andar, procure a Moça debilitada (ficha LATAM: 96/112; wiki: 96/111).",
           "navi": [
-            "tur_d04_i 96/111"
+            "tur_d04_i 96/112"
           ]
         },
         {
@@ -28124,29 +28168,42 @@
           "label": "7. Derrote 10 Batedores Ominosos e 10 Solidificadores Ominosos; entregue 10 Carnes Estragadas a Leiphen.",
           "navi": [
             "tur_d04_i 26/167"
+          ],
+          "visualKeys": [
+            "mob:3800",
+            "mob:3802",
+            "item:7564"
           ]
         },
         {
           "label": "8. Derrote 10 Aquecedores Ominosos e 10 Congeladores Ominosos; volte a Leiphen. A wiki também menciona Agressor Ominoso, mas os registros LATAM 16101/16102 não o incluem: confira o contador no jogo.",
           "navi": [
             "tur_d04_i 26/167"
+          ],
+          "visualKeys": [
+            "mob:3803",
+            "mob:3801"
           ]
         },
         {
           "label": "9. Volte à Moça debilitada.",
           "navi": [
-            "tur_d04_i 96/111"
+            "tur_d04_i 96/112"
           ]
         },
         {
           "label": "10. Volte à Garota e converse até descobrir seu nome e receber a recompensa.",
           "navi": [
             "tur_d03_i 139/186"
+          ],
+          "visualKeys": [
+            "item:25271"
           ]
         },
         {
           "label": "11. Saia pela Luz Oscilante e volte a Elivar para encerrar o acesso.",
           "navi": [
+            "tur_d03_i 132/194",
             "alberta 211/28"
           ]
         }

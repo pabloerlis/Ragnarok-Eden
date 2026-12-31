@@ -1,11 +1,180 @@
 {
   "schema": 1,
-  "catalogVersion": "1.30.8",
+  "catalogVersion": "1.30.9",
   "note": "Classes confirmadas por evidências históricas; candidato local não é imagem instalada. Consultar as fontes antes de vincular.",
-  "pendingNpcIds": 0,
-  "identifiedNpcIds": 0,
-  "distinctClasses": 0,
-  "classes": [],
+  "pendingNpcIds": 6,
+  "identifiedNpcIds": 6,
+  "distinctClasses": 6,
+  "classes": [
+    {
+      "spriteId": 405,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 129,
+          "name": "Soldado Elivar",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/129/soldado-elivar"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "alberta 211/28"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-tartaruga",
+              "title": "Ilusão da Tartaruga",
+              "coord": "alberta 211/28"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-ilusao-tartaruga-1.30.9.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 740,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7579,
+          "name": "Arqueólogo Leiphen",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7579/arqueologo-leiphen"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "tur_d04_i 26/167"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-tartaruga",
+              "title": "Ilusão da Tartaruga",
+              "coord": "tur_d04_i 26/167"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-ilusao-tartaruga-1.30.9.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10238,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7573,
+          "name": "Garota",
+          "sources": [
+            "https://ragnaplace.com/en/ro/latam/npc/7573/girl"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "tur_d03_i 139/186"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-tartaruga",
+              "title": "Ilusão da Tartaruga",
+              "coord": "tur_d03_i 139/186"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-ilusao-tartaruga-1.30.9.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10239,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7575,
+          "name": "Homem Impaciente",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7575/homem-impaciente"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "tur_d03_i 80/180"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-tartaruga",
+              "title": "Ilusão da Tartaruga",
+              "coord": "tur_d03_i 80/180"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-ilusao-tartaruga-1.30.9.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10240,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7576,
+          "name": "Soldado Bravo",
+          "sources": [
+            "https://ragnaplace.com/en/ro/latam/npc/7576/a-susceptible-soldier"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "tur_d03_i 235/187"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-tartaruga",
+              "title": "Ilusão da Tartaruga",
+              "coord": "tur_d03_i 235/187"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-ilusao-tartaruga-1.30.9.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10241,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7578,
+          "name": "Moça Debilitada",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7578/moca-debilitada"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "tur_d04_i 96/112"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-tartaruga",
+              "title": "Ilusão da Tartaruga",
+              "coord": "tur_d04_i 96/112"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/identidades-ilusao-tartaruga-1.30.9.json"
+          ]
+        }
+      ]
+    }
+  ],
   "unknownClasses": [],
   "conflicts": []
 }

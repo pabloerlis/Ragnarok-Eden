@@ -175,13 +175,13 @@
     for(const [name,r] of Object.entries(catalog?.itemReferences||{}))add('item',r.id,name,r.url);
     // Map codes are exact identifiers too. Preserve the catalogue's existing
     // source when compatible, otherwise use a canonical database reference.
-    const mapCodes=new Set((catalog?.quests||[]).flatMap(q=>q.maps||[]));
+    const mapCodes=new Set([...(catalog?.quests||[]).flatMap(q=>q.maps||[]),...(catalog?.standaloneAccesses||[]).flatMap(a=>[...(a.maps||[]),a.navi?.split(' ')[0],...(a.steps||[]).flatMap(s=>(s.navi||[]).map(c=>c.split(' ')[0]))]).filter(Boolean)]);
     for(const code of mapCodes){
       if(!/^([a-z0-9_]{1,40})$/.test(code))continue;
       const key='map:'+code,source=catalog?.mapLinks?.[code];
       add('map',code,catalog?.mapLabels?.[code]||code,sourceMatches(key,source)?source:'https://latamro.com/mapa/'+code+'/');
     }
-    for(const q of catalog?.quests||[])for(const r of q.access?.visuals||[])add(r.kind,r.id,r.name,r.url);
+    for(const a of [...(catalog?.quests||[]).map(q=>q.access),...(catalog?.standaloneAccesses||[])])for(const r of a?.visuals||[])add(r.kind,r.id,r.name,r.url);
     for(const e of episodes?.episodes||[]){
       const entries=[...(e.main||[]).flatMap(p=>p.steps||[]),...(e.side||[]).flatMap(p=>p.steps||[]),...(e.daily||[]),...(e.equipment||[])];
       for(const entry of entries)for(const r of entry.visuals||[])add(r.kind,r.id,r.name,r.url);

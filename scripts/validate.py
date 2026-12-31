@@ -60,6 +60,7 @@ require(data.get("accessRoutes")==access_routes, "Roteiros de acesso desatualiza
 standalone_accesses = data.get("standaloneAccesses", [])
 require(isinstance(standalone_accesses, list), "Acessos independentes inválidos")
 standalone_ids = set()
+access_images = set()
 for a in standalone_accesses:
     aid = a.get("id")
     require(nonempty(aid) and aid not in standalone_ids and a.get("type") == "quest" and nonempty(a.get("title")) and nonempty(a.get("note")), f"Acesso independente inválido: {aid}")
@@ -69,8 +70,19 @@ for a in standalone_accesses:
     require(isinstance(a.get("sources"), list) and bool(a["sources"]) and all(k in sources for k in a["sources"]), f"Fontes de acesso inválidas: {aid}")
     require(isinstance(a.get("steps"), list) and bool(a["steps"]) and all(nonempty(step.get("label")) and isinstance(step.get("navi"), list) and all(coordinate(c) for c in step["navi"]) for step in a["steps"]), f"Etapas independentes inválidas: {aid}")
     require(all(v.get("kind") in ("mob", "item") and integer(v.get("id"), 1) and nonempty(v.get("name")) and nonempty(v.get("role")) and integer(v.get("count"), 1) and v.get("url") == f"https://ragnaplace.com/pt/ro/latam/{v['kind']}/{v['id']}" for v in a.get("visuals", [])), f"Entidades de acesso inválidas: {aid}")
+    keys=[f"{v['kind']}:{v['id']}" for v in a.get("visuals",[])]
+    require(len(keys)==len(set(keys)), f"Entidades independentes duplicadas: {aid}")
+    assigned=[]
+    for step in a["steps"]:
+        require(isinstance(step.get("visualKeys",[]),list) and all(k in keys for k in step.get("visualKeys",[])), f"Entidade de etapa não registrada: {aid}")
+        assigned.extend(step.get("visualKeys",[]))
+    require(len(assigned)==len(set(assigned)),f"Entidade independente duplicada entre etapas: {aid}")
+    for v in a.get("visuals",[]):
+        if "image" in v:
+            img=v["image"]
+            require(isinstance(img,dict) and img.get("path")==f"assets/episode-visuals/{v['kind']}-{v['id']}.png" and nonempty(img.get("source")) and nonempty(img.get("permission")),f"Imagem de acesso independente sem procedência: {aid}/{v['name']}")
+            access_images.add(img["path"])
 quests = data["quests"]
-access_images = set()
 require(isinstance(quests,list) and quests, "Catálogo vazio")
 seen = set()
 boards = {"1–39": (1,39), "40–69":(40,69), "70–99":(70,99), "100–110":(100,110), "120–140":(120,140), "130+":(130,190)}
@@ -298,6 +310,9 @@ for ident, ref in object_refs.items():
             and ("coord" not in ref or exact_coord(ref["coord"])) and "id" not in ref
             and ("map" not in ref or (ref["map"] in data.get("mapLabels", {}) and ("coord" not in ref or ref["coord"].split()[0]==ref["map"]))),
             f"Identidade de objeto regional inválida: {ident}")
+reference_screenshots={"alberta-caixas-antigas":"https://media.browiki.org/f/fe/AlbertaRegional04.png","alberta-objeto-suspeito":"https://media.browiki.org/c/c1/AlbertaRegional06.png"}
+for ident,ref in object_refs.items():
+    require("referenceScreenshot" not in ref or ref["referenceScreenshot"]==reference_screenshots.get(ident),f"Captura de referência inválida: {ident}")
 used_objects=set()
 for quest in quests:
     if "regionalNpcCoords" in quest:
@@ -335,6 +350,10 @@ bundle = read_json(bundle_file)
 require(bundle.get("schema") == 1 and isinstance(bundle.get("images"), list)
         and bundle_file.stat().st_size <= 8_000_000 and len(bundle["images"]) <= 1800, "Pacote visual incorporado inválido")
 bundle_keys = set()
+bundle_map_codes={m for q in data["quests"] for m in q["maps"]}
+for a in standalone_accesses:
+    bundle_map_codes.update(a["maps"])
+    bundle_map_codes.update(c.split()[0] for c in [a["navi"],*(c for step in a["steps"] for c in step["navi"])])
 source_matches=runpy.run_path(str(root.parent/"scripts/visual-pipeline.py"))["source_matches"]
 for rec in bundle["images"]:
     key = rec.get("key") if isinstance(rec, dict) else None
@@ -347,7 +366,7 @@ for rec in bundle["images"]:
     src = rec.get("source")
     require(source_matches(key,src), "Ficha visual não corresponde ao ID")
     if kind=="map":
-        require(ident in {m for q in data["quests"] for m in q["maps"]},"Mapa incorporado sem código no catálogo")
+        require(ident in bundle_map_codes,"Mapa incorporado sem código no catálogo")
     require(isinstance(rec.get("data"),str) and 20<=len(rec["data"])<=350000, "Imagem incorporada acima do limite")
     try:
         payload = base64.b64decode(rec["data"], validate=True)
@@ -420,6 +439,10 @@ for key, p in campaign_profiles.items():
 print(f"Fichas de combate dos episódios: {len(episode_ids)}/{len(episode_ids)} IDs; acessos: {len(access_ids)}/{len(access_ids)} IDs; {len(campaign_profiles)} fichas exclusivas.")
 episode_images = set()
 known_bundle_keys = {"object:"+ident for ident in object_refs} | {f"npc:{ref['id']}" for ref in [*npc_refs.values(), *board_refs.values()]} | {f"mob:{ref['id']}" for ref in monster_refs.values()}
+known_bundle_keys.update("map:"+m for m in bundle_map_codes)
+known_bundle_keys.update(f"item:{ref['id']}" for ref in item_refs.values())
+for a in [*(q["access"] for q in quests),*standalone_accesses]:
+    known_bundle_keys.update(f"{v['kind']}:{v['id']}" for v in a.get("visuals",[]))
 for ep in episode_catalog["episodes"]:
     entries = [x for ph in ep["main"] + ep["side"] for x in ph["steps"]] + ep["daily"] + ep["equipment"]
     entities = {}

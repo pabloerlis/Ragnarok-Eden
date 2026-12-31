@@ -457,7 +457,7 @@ function regionalObjectVisual(o){
   const thumbnail=regionalObjectThumbnail(o),ref=db?.regionalObjectReferences?.[o.objectKey],code=ref?.map;
   const position=o.coord||code;
   const location=position?'<div class="map-line">'+gitVisualThumbnail('map',code||position.split(' ')[0],db.mapLabels?.[code]||code)+'<span>Mapa de localização</span>'+mapButton(position.replace('/',' '))+'</div>':'';
-  return '<div class="map-section regional-object"><div class="map-line">'+thumbnail+'<strong>'+esc(o.name)+'</strong></div>'+location+'<p class="muted">'+esc(o.note)+(thumbnail?'':' · Foto do objeto pendente')+'</p></div>';
+  return '<div class="map-section regional-object"><div class="map-line">'+thumbnail+'<strong>'+esc(o.name)+'</strong></div>'+location+'<p class="muted">'+esc(o.note)+(thumbnail?'':' · Foto do objeto pendente')+'</p>'+(!thumbnail&&ref?.referenceScreenshot?externalLink(ref.referenceScreenshot,'Consultar captura de referência'):'')+'</div>';
 }
 function interactionPointValid(v){
   const r=v?.interactionPoint;
@@ -475,7 +475,7 @@ function accessVisualImage(v){
   if(direct)return direct;
   if(v.image&&v.image.path==='assets/episode-visuals/'+v.kind+'-'+v.id+'.png')
     return '<img class="monster-thumbnail" src="'+esc(visualAssetSrc(v.image.path))+'" alt="'+esc(v.name)+'" width="56" height="56" loading="lazy" decoding="async">';
-  if(v.kind==='mob')return monsterThumbnail({action:'caçar',target:v.name});
+  if(v.kind==='mob')return (db?.monsterProfiles?.[v.name]?.id??db?.monsterReferences?.[v.name]?.id)===v.id?monsterThumbnail({action:'caçar',target:v.name}):'';
   const ref=db?.itemReferences?.[v.name];
   return ref?.id===v.id?monsterThumbnail({action:'coletar',target:v.name}):'';
 }
@@ -483,7 +483,7 @@ function accessVisuals(a){
   const list=a.visuals||[];
   return list.length?'<div class="access-entities episode-visuals" aria-label="Itens e monstros do acesso">'+list.map(v=>{
     const img=accessVisualImage(v),name=(v.count?number(v.count)+' × ':'')+v.name;
-    return '<span class="episode-visual">'+img+'<span>'+esc(name)+'<small>'+esc(v.role)+(!img?' · Imagem pendente':'')+'</small></span></span>';
+    return '<span class="episode-visual">'+img+'<span>'+esc(name)+'<small>'+esc(v.role)+(!img?' · Imagem pendente':'')+'</small>'+(!img?externalLink(v.url,'Ver ficha online'):'')+'</span></span>';
   }).join('')+'</div>'+entityCombatCards(list):'';
 }
 // Shared campaign snapshots are generated from episodes.json. Keep every phase
@@ -554,7 +554,14 @@ function accessRoutePanels(a,lazy=false){
   return accessRoutes(a).length?accessDisclosure('access-prerequisites','Roteiros de acesso e pré-requisitos','routes','',lazy,()=>accessRoutesContent(a,false)):'';
 }
 function accessChainContent(a){
-  return (a.steps||[]).map(step=>'<div class="map-section"><strong>'+esc(step.label)+'</strong>'+step.navi.map(accessCoordinate).join('')+'</div>').join('')+accessVisuals(a);
+  const visuals=a.visuals||[],assigned=new Set();
+  const steps=(a.steps||[]).map(step=>{
+    const keys=new Set(step.visualKeys||[]);
+    const here=visuals.filter(v=>keys.has(v.kind+':'+v.id));
+    here.forEach(v=>assigned.add(v.kind+':'+v.id));
+    return '<div class="map-section"><strong>'+esc(step.label)+'</strong>'+step.navi.map(accessCoordinate).join('')+accessVisuals({visuals:here})+'</div>';
+  }).join('');
+  return steps+accessVisuals({visuals:visuals.filter(v=>!assigned.has(v.kind+':'+v.id))});
 }
 function accessReference(a,lazy=false){
   if(!a?.navi)return a?accessVisuals(a)+accessRoutePanels(a,lazy):'';
@@ -1360,7 +1367,7 @@ function accessEntries(){
 function accessCardContent(a){
   const maps=[...new Set([...(a.maps||[]),...a.qs.flatMap(q=>q.maps)])];
   const refs=(a.sources||[]).map(k=>externalLink(db.sources[k],db.sourceLabels?.[k]||k)).filter(Boolean);
-  return '<p>'+esc(a.note)+'</p>'+accessReference(a,true)+(a.qs.length?'<small>'+missionCount(a.qs.length)+' relacionadas</small>':'')+'<div class="map-line">'+maps.map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)).join('')+'</div>'+(refs.length?'<div class="map-section"><small>Fontes</small>'+refs.join(' ')+'</div>':'');
+  return '<p>'+esc(a.note)+'</p>'+accessReference(a,true)+(a.qs.length?'<small>'+missionCount(a.qs.length)+' relacionadas</small>':'')+'<div class="map-line">'+maps.map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)+(a.id?pendingMapLink(m):'')).join('')+'</div>'+(refs.length?'<div class="map-section"><small>Fontes</small>'+refs.join(' ')+'</div>':'');
 }
 function accessResults(){
   const entries=accessEntries();
@@ -1462,11 +1469,12 @@ function visualSettings(){
   const targets=new Set([...Object.keys(window.EdenMobSprites||{}),...Object.keys(db.monsterReferences||{})]);
   const totalMonsters=[...targets].filter(target=>Boolean(monsterThumbnail({action:'caçar',target}))).length;
   const items=Object.keys(db.itemReferences||{}),itemCount=items.filter(target=>Boolean(monsterThumbnail({action:'coletar',target}))).length;
-  const accessEntities=new Map(db.quests.flatMap(q=>(q.access?.visuals||[]).map(v=>[v.kind+':'+v.id,v])));
+  const accesses=[...db.quests.map(q=>q.access),...(db.standaloneAccesses||[])];
+  const accessEntities=new Map(accesses.flatMap(a=>(a?.visuals||[]).map(v=>[v.kind+':'+v.id,v])));
   const accessCount=[...accessEntities.values()].filter(v=>Boolean(accessVisualImage(v))).length;
   const prerequisites=new Map(db.quests.flatMap(q=>accessRouteSteps(q.access).flatMap(s=>(s.visuals||[]).map(v=>[v.kind+':'+(v.id??v.name),v]))));
   const prerequisiteCount=[...prerequisites.values()].filter(v=>Boolean(accessRouteImage(v))).length;
-  const maps=new Set(db.quests.flatMap(q=>[...(q.maps||[]),...(q.access?.navi?[q.access.navi.split(' ')[0]]:[]),...[...(q.access?.steps||[]),...accessRouteSteps(q.access)].flatMap(s=>s.navi.map(n=>n.split(' ')[0]))])),mapCount=[...maps].filter(code=>Boolean(gitVisualThumbnail('map',code,code))).length;
+  const maps=new Set([...db.quests.flatMap(q=>[...(q.maps||[]),...(q.access?.navi?[q.access.navi.split(' ')[0]]:[]),...[...(q.access?.steps||[]),...accessRouteSteps(q.access)].flatMap(s=>s.navi.map(n=>n.split(' ')[0]))]),...(db.standaloneAccesses||[]).flatMap(a=>[...a.maps,a.navi.split(' ')[0],...a.steps.flatMap(s=>s.navi.map(n=>n.split(' ')[0]))])]),mapCount=[...maps].filter(code=>Boolean(gitVisualThumbnail('map',code,code))).length;
   return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+boards.length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+npcs.length+'</b></span><span>Objetos regionais <b>'+objectCount+'/'+objects.length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+targets.size+'</b></span><span>Itens do Éden <b>'+itemCount+'/'+items.length+'</b></span><span>Mapas de missões <b>'+mapCount+'/'+maps.size+'</b></span><span>Itens/monstros de acesso <b>'+accessCount+'/'+accessEntities.size+'</b></span><span>Entidades dos pré-requisitos <b>'+prerequisiteCount+'/'+prerequisites.size+'</b></span><span>Itens adicionais <b>'+stats.availableCounts.item+'</b></span><span>Mapas adicionais <b>'+(stats.availableCounts.map||0)+'</b></span></div>'+
     (stats.problem?'<p class="error-text">'+esc(stats.problem)+'</p>':'')+(stats.bundleProblem?'<p class="error-text">'+esc(stats.bundleProblem)+'</p>':'')+
     (stats.local?'<small>'+stats.local+' imagem(ns) com procedência de arquivo local.</small>':'')+

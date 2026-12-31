@@ -95,16 +95,21 @@ def inventory(repo, include_access=True):
     # Exact map codes in the mission catalogue are also valid private/bundled
     # targets. Keep them separate from the historic numeric-ID inventory.
     map_targets={}
+    def add_map(code,context):
+        key="map:"+code
+        if not KEY.fullmatch(key):return
+        if key not in map_targets:
+            source=catalog.get("mapLinks",{}).get(code)
+            if not source_matches(key,source):source=f"https://latamro.com/mapa/{code}/"
+            local=any((base/(code+".webp")).is_file() for base in (web/"assets/maps",repo/"visuals/packed/assets/maps"))
+            map_targets[key]={"key":key,"kind":"map","name":catalog.get("mapLabels",{}).get(code,code),"sources":[source],"historicalLocal":local,"coveredByPack":key in known_public|git_map_keys,"contexts":[]}
+        if context not in map_targets[key]["contexts"]:map_targets[key]["contexts"].append(context)
     for quest in catalog["quests"]:
         for code in quest["maps"]:
-            key="map:"+code
-            if not KEY.fullmatch(key):continue
-            if key not in map_targets:
-                source=catalog.get("mapLinks",{}).get(code)
-                if not source_matches(key,source):source=f"https://latamro.com/mapa/{code}/"
-                local=any((base/(code+".webp")).is_file() for base in (web/"assets/maps",repo/"visuals/packed/assets/maps"))
-                map_targets[key]={"key":key,"kind":"map","name":catalog.get("mapLabels",{}).get(code,code),"sources":[source],"historicalLocal":local,"coveredByPack":key in known_public|git_map_keys,"contexts":[]}
-            map_targets[key]["contexts"].append({"type":"eden-map","board":quest["board"],"quest":quest["id"]})
+            add_map(code,{"type":"eden-map","board":quest["board"],"quest":quest["id"]})
+    for access in catalog.get("standaloneAccesses",[]):
+        for code in dict.fromkeys([*access["maps"],access["navi"].split()[0],*(c.split()[0] for step in access["steps"] for c in step["navi"])]):
+            add_map(code,{"type":"standalone-access","access":access["id"],"title":access["title"]})
     plan["mapTargets"]=[map_targets[key] for key in sorted(map_targets)]
     plan["mapPending"]=[r for r in plan["mapTargets"] if not (r["historicalLocal"] or r["coveredByPack"])]
 
@@ -193,6 +198,13 @@ def inventory(repo, include_access=True):
             record("map",code,"map:"+code,((web/"assets/maps"/(code+".webp")).is_file() or (repo/"visuals/packed/assets/maps"/(code+".webp")).is_file()))
         boards[board].append({"id":quest["id"],"name":quest["name"],"entities":entities})
     plan["missionsByBoard"]=dict(boards)
+    standalone=[]
+    for access in catalog.get("standaloneAccesses",[]):
+        def belongs(row):
+            return any(c.get("type")=="standalone-access" and c.get("access")==access["id"] for c in row["contexts"])
+        entities=[{"kind":r["kind"],"name":r["name"],"key":r["key"],"status":"image" if r["key"] in covered_keys else "pending"} for r in plan["identified"]+plan["mapTargets"] if belongs(r)]
+        standalone.append({"id":access["id"],"name":access["title"],"entities":entities})
+    plan["standaloneAccesses"]=standalone
     return plan, public
 
 
@@ -438,7 +450,7 @@ def main():
             p.error("--next deve estar entre 0 e 100")
         c=report["coverage"]
         print(f'Imagens históricas: {c["historicalNamedMonsters"]}; bundle público: {c["publicBundle"]}; Git por ID: {c["gitIndexed"]}; IDs pendentes: {c["missingUnique"]}; ocorrências sem ID em episódios: {c["unresolved"]}; itens Éden sem ID: {c["unresolvedQuestItemNames"]}; envelope: {c["encryptedEnvelope"]}.')
-        pending=report["pending"]+((report["mapPending"]+report["objectPending"]) if args.direct else [])
+        pending=report["pending"]+report["mapPending"]+report["objectPending"]
         if args.board or args.direct:
             missions=report["missionsByBoard"].get(args.board) if args.board else [m for board,ms in report["missionsByBoard"].items() if board not in ("SJM","Diárias") for m in ms]
             if missions is None: p.error("Placa não encontrada")

@@ -34,7 +34,7 @@ def render(repo):
     def cell(counter):
         return f"{counter['image']}/{sum(counter.values())}" if counter else "—"
     missions = [mission for board in plan["missionsByBoard"].values() for mission in board]
-    all_rows = entities(missions, by_name=True)
+    all_rows = entities(missions + plan["standaloneAccesses"], by_name=True)
     direct,_ = runpy.run_path(str(repo/"scripts/visual-pipeline.py"))["inventory"](repo,include_access=False)
 
     pending = Counter(row["kind"] for row in plan["pending"])
@@ -75,7 +75,7 @@ def render(repo):
         f"- **{len(plan['pending'])}** IDs distintos sem imagem: " +
         ", ".join(f"{name}: {pending.get(kind, 0)}" for kind, name in zip(KINDS[1:4], LABELS[1:4])) + ".",
         f"- Objetos regionais sem ID numérico: **{len(plan['objectPending'])}/{len(plan['objectTargets'])}** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.",
-        f"- **{len(plan['mapPending'])}** mapas diretos sem imagem (códigos exatos); aparecem em mapPending e no recorte directPending. Referências sem ID estão na tabela por grupo.",
+        f"- **{len(plan['mapPending'])}** mapas sem imagem (códigos exatos), incluindo acessos independentes. Aparecem em mapPending; o recorte directPending só contém mapas das placas.",
         f"- Ocorrências com imagem por classe de NPC/objeto scriptado, sem ID LATAM de navegação: **{c.get('instanceVisualOccurrences',0)}** (separadas da contagem de IDs).",
         f"- Destas ocorrências sem imagem, **{sum(bool(r.get('interactionPoint')) for r in plan['unresolved'])}** são pontos de interação sem sprite próprio documentados; continuam sem captura de cenário.",
         f"- Itens Éden sem identidade: {c['unresolvedQuestItemNames']}; ocorrências ainda sem ID e sem imagem (episódios e rotas): {c['unresolved']}.",
@@ -84,6 +84,9 @@ def render(repo):
     ])
     for episode in c["episodes"]:
         lines.append(f"| {episode['id']} | {episode['covered']}/{episode['identified']} | {episode['unresolved']} |")
+    lines.extend(["","## Acessos independentes","","| Acesso | NPC/objeto | Monstros | Itens | Mapas |","|---|---:|---:|---:|---:|"])
+    for a in plan["standaloneAccesses"]:
+        lines.append("| "+" | ".join([a["name"],*(cell(counts(a["entities"],kind)) for kind in KINDS[1:])])+" |")
     baseline = repo / "docs/inventario-visual-lote-02.json"
     if baseline.is_file():
         keys = set(json.loads(baseline.read_text())["baseline"]["keys"])

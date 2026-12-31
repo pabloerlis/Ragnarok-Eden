@@ -15,6 +15,7 @@ EVIDENCE = {
     "identidades-instancias-1.27.38.json": "identities",
     "identidades-sjm-diarias-1.27.42.json": "records",
     "identidades-regionais-1.29.2.json": "npcClasses",
+    "identidades-ilusao-tartaruga-1.30.9.json": "npcs",
 }
 def build(repo):
     plan, _ = runpy.run_path(str(repo/"scripts/visual-pipeline.py"))["inventory"](repo)

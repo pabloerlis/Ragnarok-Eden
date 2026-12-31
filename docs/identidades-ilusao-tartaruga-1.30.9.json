@@ -1,0 +1,77 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.30.9",
+  "note": "Sete NPCs de acesso por ID e coordenada LATAM. Luz Oscilante reutiliza classe #10042 do NPC 5478; os outros seis não têm raster local identificado. Coordenadas wiki divergentes em uma célula conservadas no texto.",
+  "npcs": [
+    {
+      "id": 129,
+      "name": "Soldado Elivar",
+      "coord": "alberta 211/28",
+      "spriteId": 405,
+      "spriteConstant": "JT_4_M_YOUNGKNIGHT",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/129/soldado-elivar",
+      "mapEvidence": "https://ragnaplace.com/pt/ro/latam/map/alberta",
+      "localRaster": false
+    },
+    {
+      "id": 7573,
+      "name": "Garota",
+      "coord": "tur_d03_i 139/186",
+      "spriteId": 10238,
+      "spriteConstant": "JT_4_F_NARIN",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/7573/girl",
+      "mapEvidence": "https://ragnaplace.com/pt/ro/latam/map/tur_d03_i",
+      "localRaster": false
+    },
+    {
+      "id": 7575,
+      "name": "Homem Impaciente",
+      "coord": "tur_d03_i 80/180",
+      "spriteId": 10239,
+      "spriteConstant": "JT_4_M_URGENT_MAN",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7575/homem-impaciente",
+      "mapEvidence": "https://ragnaplace.com/pt/ro/latam/map/tur_d03_i",
+      "localRaster": false
+    },
+    {
+      "id": 7576,
+      "name": "Soldado Bravo",
+      "coord": "tur_d03_i 235/187",
+      "spriteId": 10240,
+      "spriteConstant": "JT_4_M_KEEN_SOLDIER",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/npc/7576/a-susceptible-soldier",
+      "mapEvidence": "https://ragnaplace.com/pt/ro/latam/map/tur_d03_i",
+      "localRaster": false
+    },
+    {
+      "id": 7578,
+      "name": "Moça Debilitada",
+      "coord": "tur_d04_i 96/112",
+      "spriteId": 10241,
+      "spriteConstant": "JT_4_F_SLOPPY_WOMAN",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7578/moca-debilitada",
+      "mapEvidence": "https://ragnaplace.com/pt/ro/latam/map/tur_d04_i",
+      "localRaster": false
+    },
+    {
+      "id": 7579,
+      "name": "Arqueólogo Leiphen",
+      "coord": "tur_d04_i 26/167",
+      "spriteId": 740,
+      "spriteConstant": "JT_2_M_ALCHE",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7579/arqueologo-leiphen",
+      "mapEvidence": "https://ragnaplace.com/pt/ro/latam/map/tur_d04_i",
+      "localRaster": false
+    },
+    {
+      "id": 7574,
+      "name": "Luz Oscilante",
+      "coord": "tur_d03_i 132/194",
+      "spriteId": 10042,
+      "spriteConstant": "JT_4_ENERGY_RED",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/7574/luz-oscilante",
+      "mapEvidence": "https://ragnaplace.com/pt/ro/latam/map/tur_d03_i",
+      "localRaster": true
+    }
+  ]
+}

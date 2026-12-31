@@ -88,6 +88,19 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
             ref=q.get("itemReferences",{}).get(obj["target"],{})
             if ref:
                 add("item",ref["id"],obj["target"],ref["url"],{"type":"eden-item","board":quest["board"],"quest":quest["id"]},bool(ref.get("image")))
+    # Standalone access guides are not artificial Eden quests. Include exact
+    # entity IDs and every registered NPC encountered on their own route.
+    for access in q.get("standaloneAccesses", []):
+        context={"type":"standalone-access","access":access["id"],"title":access["title"]}
+        for v in access.get("visuals", []):
+            refs=q["monsterReferences"] if v["kind"]=="mob" else q.get("itemReferences",{})
+            ref=refs.get(v["name"],{})
+            local=bool(v.get("image") or (ref.get("id")==v["id"] and (v["name"] in sprite_names if v["kind"]=="mob" else ref.get("image"))))
+            add(v["kind"],v["id"],v["name"],v["url"],context,local)
+        coords=dict.fromkeys([access["navi"],*(c for step in access["steps"] for c in step["navi"])])
+        for coord in coords:
+            ref=q["npcReferences"].get(coord)
+            if ref: add("npc",ref["id"],ref["name"],ref["url"],{**context,"coord":coord},bool(ref.get("image")))
     def visit(value, ep, path=()):
         if isinstance(value,list):
             for i,v in enumerate(value): visit(v,ep,path+(str(i),))
@@ -105,7 +118,7 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
         if any(x["type"]=="npc-point" for x in c): return PRIORITIES[0]
         if any(x.get("episode")=="17-1" for x in c): return PRIORITIES[1]
         if any(x.get("episode")=="17-2" for x in c): return PRIORITIES[2]
-        if any(x["type"] in ("eden-monster","eden-item","eden-access") for x in c): return PRIORITIES[3]
+        if any(x["type"] in ("eden-monster","eden-item","eden-access","standalone-access") for x in c): return PRIORITIES[3]
         if any(x.get("episode")=="16-1" for x in c): return PRIORITIES[4]
         return PRIORITIES[5]
     rows=list(all_rows.values())

@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.9 — 31/12/2026
+
+- Ilusão da Tartaruga: 7 NPCs com ID e coordenadas LATAM, 1 imagem integrada por alias exato de classe #10042 (Luz Oscilante #7574 → Espírito Maligno #5478); nenhum raster novo. Ajustados Soldado Bravo (235/187) e Moça Debilitada (96/112), com valores da wiki documentados. Luz Oscilante localizada em 132/194. Ver [evidências](identidades-ilusao-tartaruga-1.30.9.json).
+- Corrigida lacuna de auditoria: `standaloneAccesses` agora entra no inventário, fila, relatório visual, importador e métricas de Ajustes. Cobertura da Tartaruga: 1/7 NPCs, 0/4 monstros, 0/2 itens, 1/3 mapas. As 14 pendências não eram contabilizadas no relatório anterior. A fila geral dos IDs volta a ter 12 pendências; dois mapas adicionais.
+- Entidades apresentadas nas etapas correspondentes, com contadores e fichas de combate; a miniatura de monstro existente só pode ser usada quando o ID da ficha corresponde. Links de referência dos objetos Caixas Antigas e Objeto Suspeito agora disponíveis dentro da missão, **não** contabilizados como imagens. Poço continua sem captura própria. As três fotos regionais seguem pendentes.
+- Próximo passo: imagens regionais, depois as 14 da Tartaruga e demais ocorrências sem identificação. Não alterar APK nem progresso.
+
 ## Lote 1.30.8 — 31/12/2026
 
 - Placas: 12 novas fichas de habilidades, total 329/345 e 1.275 registros. 14 fichas têm fonte LATAM que explicitamente não publica habilidades; 2 ainda inconclusivas (#3021, #2695). Sem inferir ausência de habilidades.
