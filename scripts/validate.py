@@ -173,6 +173,28 @@ for q in quests:
 profiles = data["monsterProfiles"]
 require(isinstance(profiles,dict) and set(profiles) == named_targets, "Fichas de monstros não cobrem exatamente o catálogo")
 require(len({p["id"] for p in profiles.values()}) == len(profiles), "IDs duplicados entre as fichas de combate")
+def validate_profile_details(profile, name, required=False):
+    ident = profile["id"]
+    ragna_source = rf"https://ragnaplace\.com/[a-z-]+/(?:ro/latam|laro-pt|laro-es)/mob/{ident}(?:/[a-z0-9-]+)?"
+    detail_source = rf"(?:https://latamro\.com/monstro/{ident}/|{ragna_source})"
+    if required or "detailSource" in profile or "behavior" in profile:
+        require(bool(re.fullmatch(detail_source, profile.get("detailSource",""))), f"Fonte detalhada não corresponde ao ID: {name}")
+    if required:
+        require(all(integer(profile.get(f)) for f in ("str","agi","vit","int","dex","luk","range")), f"Atributos detalhados inválidos: {name}")
+    if required or "behavior" in profile:
+        behavior = profile.get("behavior")
+        require(isinstance(behavior,list) and bool(behavior) and all(nonempty(v) for v in behavior) and len(behavior)==len(set(behavior)), f"Comportamento inválido: {name}")
+    if "skills" in profile:
+        skills = profile["skills"]
+        require(bool(re.fullmatch(ragna_source,profile.get("skillsSource",""))), f"Fonte de habilidade não corresponde ao ID: {name}")
+        require(isinstance(skills,list) and bool(skills) and all(isinstance(v,dict) and integer(v.get("id"),1) and nonempty(v.get("name")) and bool(re.fullmatch(r"[A-Z0-9_]+",v.get("code",""))) for v in skills), f"Habilidades inválidas: {name}")
+        require(len({v["id"] for v in skills})==len(skills), f"Habilidade duplicada: {name}")
+        require("skillsStatus" not in profile and "skillsEvidence" not in profile, f"Registro de habilidades contraditório: {name}")
+    else:
+        require("skillsSource" not in profile, f"Fonte de habilidades sem registros: {name}")
+        if "skillsStatus" in profile or "skillsEvidence" in profile:
+            require(profile.get("skillsStatus")=="unpublished" and bool(re.fullmatch(ragna_source,profile.get("skillsEvidence",""))), f"Evidência de habilidades não publicadas inválida: {name}")
+
 for name, profile in profiles.items():
     ident = profile.get("id")
     require(integer(ident,1) and (name not in monster_refs or ident == monster_refs[name]["id"]), f"Identidade de ficha incompatível: {name}")
@@ -182,18 +204,7 @@ for name, profile in profiles.items():
     require(integer(profile.get("hp"),1) and integer(profile.get("level"),1) and nonempty(profile.get("race")) and nonempty(profile.get("size")), f"Atributos básicos inválidos: {name}")
     for field in ("hp","def","mdef","hit","flee","expBase","expJob","res","mres"):
         require(field not in profile or integer(profile[field]), f"Atributo inválido {name}: {field}")
-    detail_source = rf"https://(?:latamro\.com/monstro/{ident}/|ragnaplace\.com/(?:pt|en|es)/ro/latam/mob/{ident}(?:/[a-z0-9-]+)?)"
-    require(bool(re.fullmatch(detail_source,profile.get("detailSource",""))), f"Fonte detalhada não corresponde ao ID: {name}")
-    require(all(integer(profile.get(f)) for f in ("str","agi","vit","int","dex","luk","range")), f"Atributos detalhados inválidos: {name}")
-    behavior = profile.get("behavior")
-    require(isinstance(behavior,list) and bool(behavior) and all(nonempty(v) for v in behavior) and len(behavior)==len(set(behavior)), f"Comportamento inválido: {name}")
-    if "skills" in profile:
-        skills = profile["skills"]
-        require(bool(re.fullmatch(rf"https://ragnaplace\.com/(?:pt|en|es)/ro/latam/mob/{ident}(?:/[a-z0-9-]+)?",profile.get("skillsSource",""))), f"Fonte de habilidade não corresponde ao ID: {name}")
-        require(isinstance(skills,list) and bool(skills) and all(isinstance(v,dict) and integer(v.get("id"),1) and nonempty(v.get("name")) and bool(re.fullmatch(r"[A-Z0-9_]+",v.get("code",""))) for v in skills), f"Habilidades inválidas: {name}")
-        require(len({v["id"] for v in skills})==len(skills), f"Habilidade duplicada: {name}")
-    else:
-        require("skillsSource" not in profile, f"Fonte de habilidades sem registros: {name}")
+    validate_profile_details(profile, name, required=True)
 print(f"Fichas detalhadas: {len(profiles)}/{len(named_targets)}, habilidades documentadas em {sum(bool(p.get('skills')) for p in profiles.values())} fichas.")
 
 # All individually named targets need a local image or a verified reference.
@@ -405,6 +416,7 @@ for key, p in campaign_profiles.items():
         require(field not in p or integer(p[field]), f"Atributo de campanha inválido {key}: {field}")
     require("classification" not in p or p["classification"] in ("Normal","Chefe","MVP"), f"Classe de campanha inválida: {key}")
     require("attackBasis" not in p or p["attackBasis"]=="base", f"Tipo de ATQ inválido: {key}")
+    validate_profile_details(p, key)
 print(f"Fichas de combate dos episódios: {len(episode_ids)}/{len(episode_ids)} IDs; acessos: {len(access_ids)}/{len(access_ids)} IDs; {len(campaign_profiles)} fichas exclusivas.")
 episode_images = set()
 known_bundle_keys = {"object:"+ident for ident in object_refs} | {f"npc:{ref['id']}" for ref in [*npc_refs.values(), *board_refs.values()]} | {f"mob:{ref['id']}" for ref in monster_refs.values()}
@@ -462,6 +474,14 @@ audit=data.get("routeDataAudit",{})
 if audit:
     require(sum("element" in o for q in quests for o in q["objectives"])==audit.get("elementsVerified"), "Contagem de elementos divergente")
     require(sum(map(len,adj.values()))==audit.get("portalEdges"), "Contagem de conexões divergente")
+    for prefix, records in (("monster",profiles),("campaignMonster",campaign_profiles)):
+        for suffix, count in (
+            ("SkillsVerified",sum(bool(p.get("skills")) for p in records.values())),
+            ("SkillRecords",sum(len(p.get("skills",[])) for p in records.values())),
+            ("SkillsUnpublished",sum(p.get("skillsStatus")=="unpublished" for p in records.values())),
+            ("BehaviorVerified",sum(bool(p.get("behavior")) for p in records.values())),
+            ("DetailedAttributesVerified",sum(all(integer(p.get(f)) for f in ("str","agi","vit","int","dex","luk","range")) for p in records.values()))):
+            require(audit.get(prefix+suffix)==count, f"Auditoria de combate divergente: {prefix+suffix}")
 
 manifest = read_json(root / "manifest.json")
 require(manifest.get("schema")==1 and manifest.get("minShell")==1, "Pacote incompatível com APK 1")

@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.8 — 31/12/2026
+
+- Placas: 12 novas fichas de habilidades, total 329/345 e 1.275 registros. 14 fichas têm fonte LATAM que explicitamente não publica habilidades; 2 ainda inconclusivas (#3021, #2695). Sem inferir ausência de habilidades.
+- Campanhas exclusivas: 70/72 comportamentos, 71/72 conjuntos dos seis atributos e alcance; 67/72 com listas (325 registros), 4 com ausência de publicação documentada (#1851, #3454, #3455, #20679), 1 inconclusiva (#3629). Y.S.F.01 #3826 continua sem comportamento confirmado; Rancor de Arma #3629 permanece parcial. ID exato, fontes RagnaPlace LATAM (incluindo URLs antigas laRO PT/ES) e LATAMRO; atributos das fichas anteriores preservados.
+- Subsequções de combate iguais para placas e campanhas. Fonte sem dados é exibida com link e distinção de pesquisa inconclusiva. Validador garante procedência por ID, consistência dos registros, contagens e não coexistência de habilidades com status de não publicação.
+- Próximo passo: imagens dos três objetos regionais e inventário visual da Ilusão da Tartaruga em standaloneAccesses. Sem mudança no APK ou no progresso; teste Android pelo proprietário.
+
 ## Lote 1.30.7 — 31/12/2026
 
 - Todas as 345 fichas de placas ganharam seis atributos (FOR/AGI/VIT/INT/DES/SOR), alcance do ataque e comportamento de IA por ID LATAM. 341 fontes LATAMRO e 4 RagnaPlace (Antigo Livro Danificado, Carniçal Fedorento, Pirralho Alfa e Rochoso Ágil). Não equiparar “Comportamento normal” a “Passivo”. Filtro Comportamento combina com elemento, raça, tamanho e monstro no mesmo objetivo.

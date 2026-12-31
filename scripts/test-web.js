@@ -121,7 +121,12 @@ setImmediate(()=>{
   assert.match(run("monsterCombatCard({action:'caçar',target:'Yeti'})"),/Agressivo/);
   assert.match(run("monsterCombatCard({action:'caçar',target:'Yeti'})"),/Martelo de Thor/);
   assert.match(run("monsterCombatCard({action:'caçar',target:'Yeti'})"),/Fonte das habilidades/);
-  assert.match(run("monsterCombatCard({action:'caçar',target:'Carniçal Fedorento'})"),/Habilidades individuais ainda não confirmadas/);
+  assert.match(run("monsterCombatCard({action:'caçar',target:'Carniçal Fedorento'})"),/A fonte LATAM não publica dados de habilidades/);
+  assert.match(run("monsterCombatCard({action:'caçar',target:'Arenoso de Fogo'})"),/Habilidades individuais ainda não confirmadas/);
+  assert.match(run("monsterCombatCard({action:'caçar',target:'Harpia'})"),/Habilidades registradas/);
+  assert.match(run("entityCombatCards([{kind:'mob',id:20347,name:'Miguel (história)'}])"),/Habilidades registradas/);
+  assert.match(run("entityCombatCards([{kind:'mob',id:20347,name:'Miguel (história)'}])"),/combat-behavior/);
+  assert.match(run("entityCombatCards([{kind:'mob',id:20679,name:'Parte de Guardião'}])"),/A fonte LATAM não publica dados de habilidades/);
   const oldLevel=run('profile().level');
   const relatedHtml=run("card(db.quests.find(q=>q.id==='"+qid+"'),true)");
   assert.match(relatedHtml,/Coração Glacial.*Titã de Gelo/);

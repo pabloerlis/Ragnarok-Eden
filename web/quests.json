@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.7",
+  "version": "1.30.8",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-31",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -19977,8 +19977,16 @@
     "campaignMonsterProfilesVerified": 72,
     "monsterDetailAuditDate": "2026-12-31",
     "monsterDetailedAttributesVerified": 345,
-    "monsterSkillsVerified": 317,
-    "monsterSkillRecords": 1226
+    "monsterSkillsVerified": 329,
+    "monsterSkillRecords": 1275,
+    "monsterSkillsUnpublished": 14,
+    "monsterBehaviorVerified": 345,
+    "campaignMonsterSkillsVerified": 67,
+    "campaignMonsterSkillRecords": 325,
+    "campaignMonsterSkillsUnpublished": 4,
+    "campaignMonsterBehaviorVerified": 70,
+    "campaignMonsterDetailedAttributesVerified": 71,
+    "campaignMonsterDetailAuditDate": "2026-12-31"
   },
   "npcReferences": {
     "alberta_in 23/104": {
@@ -30204,7 +30212,9 @@
       "behavior": [
         "Agressivo",
         "Troca de alvo"
-      ]
+      ],
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/pt/ro/latam/mob/20525/bafinho-caotico"
     },
     "Banshee": {
       "id": 1867,
@@ -31084,7 +31094,9 @@
         "Enfurecido",
         "Troca de alvo ao ser atacado (corpo a corpo)",
         "Troca de alvo ao ser atacado (perseguindo)"
-      ]
+      ],
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/en/laro-pt/mob/3255/carnical-fedorento"
     },
     "Cavaleiro do Abismo": {
       "id": 1219,
@@ -31705,7 +31717,9 @@
       "range": 1,
       "behavior": [
         "Comportamento normal"
-      ]
+      ],
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/en/ro/latam/mob/3020"
     },
     "Conforto": {
       "id": 1703,
@@ -31932,7 +31946,20 @@
       "behavior": [
         "Ajuda aliados",
         "Troca de alvo ao ser atacado"
-      ]
+      ],
+      "skills": [
+        {
+          "id": 26,
+          "name": "Teleport",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 6,
+          "name": "Provoke",
+          "code": "SM_PROVOKE"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/ro/latam/mob/1992/cornus"
     },
     "Crocodilo": {
       "id": 1271,
@@ -33554,7 +33581,9 @@
       "range": 1,
       "behavior": [
         "Percebe conjuração"
-      ]
+      ],
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/pt/ro/latam/mob/1266"
     },
     "Exterminador": {
       "id": 1384,
@@ -33643,7 +33672,25 @@
       "behavior": [
         "Agressivo",
         "Troca de alvo"
-      ]
+      ],
+      "skills": [
+        {
+          "id": 28,
+          "name": "Heal",
+          "code": "AL_HEAL"
+        },
+        {
+          "id": 26,
+          "name": "Teleport",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 184,
+          "name": "Water Attribute Attack",
+          "code": "NPC_WATERATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/ro/latam/mob/20809/abysmal-phen"
     },
     "Ferus Escarlate": {
       "id": 1714,
@@ -34162,7 +34209,9 @@
       "range": 1,
       "behavior": [
         "Comportamento normal"
-      ]
+      ],
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/pt/ro/latam/mob/3022/frilldora-de-fogo"
     },
     "Frus": {
       "id": 1753,
@@ -34321,7 +34370,9 @@
       "behavior": [
         "Agressivo",
         "Troca de alvo"
-      ]
+      ],
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/pt/ro/latam/mob/3247"
     },
     "Gazeti": {
       "id": 1778,
@@ -34505,7 +34556,30 @@
         "Agressivo",
         "Troca de alvo",
         "Troca de alvo ao ser atacado"
-      ]
+      ],
+      "skills": [
+        {
+          "id": 28,
+          "name": "Curar",
+          "code": "AL_HEAL"
+        },
+        {
+          "id": 187,
+          "name": "Wind Attribute Attack",
+          "code": "NPC_WINDATTACK"
+        },
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 197,
+          "name": "Emotion",
+          "code": "NPC_EMOTION"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/es/laro-pt/mob/2813/goblin-fugaz"
     },
     "Goblin de Adaga": {
       "id": 1122,
@@ -34826,7 +34900,45 @@
       "behavior": [
         "Agressivo",
         "Troca de alvo"
-      ]
+      ],
+      "skills": [
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 110,
+          "name": "Martelo de Thor",
+          "code": "BS_HAMMERFALL"
+        },
+        {
+          "id": 114,
+          "name": "Amplificar Poder",
+          "code": "BS_MAXIMIZE"
+        },
+        {
+          "id": 249,
+          "name": "Bloqueio",
+          "code": "CR_AUTOGUARD"
+        },
+        {
+          "id": 8,
+          "name": "Vigor",
+          "code": "SM_ENDURE"
+        },
+        {
+          "id": 179,
+          "name": "Stun Attack",
+          "code": "NPC_STUNATTACK"
+        },
+        {
+          "id": 185,
+          "name": "Earth Attribute Attack",
+          "code": "NPC_GROUNDATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20271/golem-estalactitico-ancestral"
     },
     "Golem Estalactítico": {
       "id": 1278,
@@ -34924,7 +35036,9 @@
       "behavior": [
         "Agressivo",
         "Troca de alvo"
-      ]
+      ],
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/en/ro/latam/mob/3023"
     },
     "Grand Peco": {
       "id": 1369,
@@ -35073,7 +35187,9 @@
       "range": 1,
       "behavior": [
         "Pega itens do chão"
-      ]
+      ],
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/en/ro/latam/mob/1687"
     },
     "Grove Fugaz": {
       "id": 2808,
@@ -35366,7 +35482,30 @@
       "behavior": [
         "Agressivo",
         "Troca de alvo"
-      ]
+      ],
+      "skills": [
+        {
+          "id": 171,
+          "name": "Multi-stage Attack",
+          "code": "NPC_COMBOATTACK"
+        },
+        {
+          "id": 178,
+          "name": "Silence Attack",
+          "code": "NPC_SILENCEATTACK"
+        },
+        {
+          "id": 187,
+          "name": "Wind Attribute Attack",
+          "code": "NPC_WINDATTACK"
+        },
+        {
+          "id": 199,
+          "name": "Sucking Blood",
+          "code": "NPC_BLOODDRAIN"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/laro-pt/mob/1376/harpia"
     },
     "Harword Alteisen": {
       "id": 1636,
@@ -37850,7 +37989,9 @@
       "range": 1,
       "behavior": [
         "Comportamento normal"
-      ]
+      ],
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/pt/ro/latam/mob/2676/marinheiro-agil"
     },
     "Marionete": {
       "id": 1143,
@@ -37984,7 +38125,25 @@
       "behavior": [
         "Agressivo",
         "Troca de alvo"
-      ]
+      ],
+      "skills": [
+        {
+          "id": 14,
+          "name": "Lanzas de Hielo",
+          "code": "MG_COLDBOLT"
+        },
+        {
+          "id": 88,
+          "name": "Congelar",
+          "code": "WZ_FROSTNOVA"
+        },
+        {
+          "id": 171,
+          "name": "Multi-stage Attack",
+          "code": "NPC_COMBOATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/laro-es/mob/20804/marse-abismal"
     },
     "Massacre": {
       "id": 1864,
@@ -40746,7 +40905,35 @@
       "behavior": [
         "Agressivo",
         "Troca de alvo"
-      ]
+      ],
+      "skills": [
+        {
+          "id": 174,
+          "name": "Splash attack",
+          "code": "NPC_SPLASHATTACK"
+        },
+        {
+          "id": 86,
+          "name": "Waterball",
+          "code": "WZ_WATERBALL"
+        },
+        {
+          "id": 184,
+          "name": "Water Attribute Attack",
+          "code": "NPC_WATERATTACK"
+        },
+        {
+          "id": 673,
+          "name": "Critical Wounds",
+          "code": "NPC_CRITICALWOUND"
+        },
+        {
+          "id": 740,
+          "name": "Ignition Break",
+          "code": "NPC_IGNITIONBREAK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/ro/latam/mob/20807/abysmal-swordfish"
     },
     "Peixe-Espada": {
       "id": 1069,
@@ -42073,7 +42260,9 @@
       "range": 3,
       "behavior": [
         "Agressivo"
-      ]
+      ],
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/en/ro/latam/mob/1162"
     },
     "Rafflesia Ágil": {
       "id": 2695,
@@ -42434,7 +42623,9 @@
       "behavior": [
         "Agressivo",
         "Troca de alvo"
-      ]
+      ],
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/en/ro/latam/mob/3156"
     },
     "Robô Explorador Turbo": {
       "id": 3249,
@@ -42467,7 +42658,9 @@
       "behavior": [
         "Agressivo",
         "Troca de alvo"
-      ]
+      ],
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/en/ro/latam/mob/3249/explorer-robot-turbo"
     },
     "Robô Reparador Turbo": {
       "id": 3248,
@@ -42501,7 +42694,9 @@
         "Ajuda aliados",
         "Pega itens do chão",
         "Troca de alvo ao ser atacado"
-      ]
+      ],
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/en/ro/latam/mob/3248/repair-robot-turbo"
     },
     "Robô de Reconhecimento": {
       "id": 3154,
@@ -42534,7 +42729,9 @@
       "behavior": [
         "Agressivo",
         "Troca de alvo"
-      ]
+      ],
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/en/ro/latam/mob/3154"
     },
     "Rochoso": {
       "id": 1386,
@@ -43491,7 +43688,20 @@
       "behavior": [
         "Agressivo",
         "Troca de alvo"
-      ]
+      ],
+      "skills": [
+        {
+          "id": 14,
+          "name": "Lanças de Gelo",
+          "code": "MG_COLDBOLT"
+        },
+        {
+          "id": 86,
+          "name": "Esfera d'Água",
+          "code": "WZ_WATERBALL"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/laro-pt/mob/20806/sedora-abismal"
     },
     "Senhora Orc": {
       "id": 1273,
@@ -44387,7 +44597,25 @@
       "behavior": [
         "Agressivo",
         "Troca de alvo"
-      ]
+      ],
+      "skills": [
+        {
+          "id": 84,
+          "name": "Trovão de Júpiter",
+          "code": "WZ_JUPITEL"
+        },
+        {
+          "id": 88,
+          "name": "Congelar",
+          "code": "WZ_FROSTNOVA"
+        },
+        {
+          "id": 171,
+          "name": "Multi-stage Attack",
+          "code": "NPC_COMBOATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/laro-pt/mob/20801/sropho-abismal"
     },
     "Stapo": {
       "id": 1784,
@@ -44616,7 +44844,40 @@
       "behavior": [
         "Agressivo",
         "Troca de alvo"
-      ]
+      ],
+      "skills": [
+        {
+          "id": 15,
+          "name": "Frost Driver",
+          "code": "MG_FROSTDIVER"
+        },
+        {
+          "id": 20,
+          "name": "Lightning Bolt",
+          "code": "MG_LIGHTNINGBOLT"
+        },
+        {
+          "id": 86,
+          "name": "Waterball",
+          "code": "WZ_WATERBALL"
+        },
+        {
+          "id": 172,
+          "name": "Guided Attack",
+          "code": "NPC_GUIDEDATTACK"
+        },
+        {
+          "id": 184,
+          "name": "Water Attribute Attack",
+          "code": "NPC_WATERATTACK"
+        },
+        {
+          "id": 197,
+          "name": "Emotion",
+          "code": "NPC_EMOTION"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/ro/latam/mob/20808/abysmal-strouf"
     },
     "Succubus": {
       "id": 1370,
@@ -45436,7 +45697,30 @@
       "behavior": [
         "Agressivo",
         "Troca de alvo"
-      ]
+      ],
+      "skills": [
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 184,
+          "name": "Water Attribute Attack",
+          "code": "NPC_WATERATTACK"
+        },
+        {
+          "id": 14,
+          "name": "Lanças de Gelo",
+          "code": "MG_COLDBOLT"
+        },
+        {
+          "id": 723,
+          "name": "Nevasca",
+          "code": "NPC_STORMGUST2"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/laro-pt/mob/20259"
     },
     "Ursinho Branco": {
       "id": 20258,
@@ -46476,7 +46760,40 @@
         "Agressivo",
         "Troca de alvo",
         "Troca de alvo ao ser atacado"
-      ]
+      ],
+      "skills": [
+        {
+          "id": 26,
+          "name": "Teletransportación",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 192,
+          "name": "Demon Shock Attack",
+          "code": "NPC_MAGICALATTACK"
+        },
+        {
+          "id": 183,
+          "name": "Random Attack",
+          "code": "NPC_RANDOMATTACK"
+        },
+        {
+          "id": 185,
+          "name": "Earth Attribute Attack",
+          "code": "NPC_GROUNDATTACK"
+        },
+        {
+          "id": 202,
+          "name": "Dark Breath",
+          "code": "NPC_DARKBREATH"
+        },
+        {
+          "id": 231,
+          "name": "Lanzar Poción",
+          "code": "AM_POTIONPITCHER"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/ro/latam/mob/21394/vitata-diligente"
     },
     "Wickebine Tres": {
       "id": 1653,
@@ -47161,7 +47478,31 @@
       "int": 79,
       "dex": 83,
       "luk": 15,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/1148/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 16,
+          "name": "Petrificar",
+          "code": "MG_STONECURSE"
+        },
+        {
+          "id": 180,
+          "name": "Petrify Attack",
+          "code": "NPC_PETRIFYATTACK"
+        },
+        {
+          "id": 197,
+          "name": "Emotion",
+          "code": "NPC_EMOTION"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/1148/medusa"
     },
     "1406": {
       "id": 1406,
@@ -47190,7 +47531,35 @@
       "int": 31,
       "dex": 73,
       "luk": 24,
-      "elementLevel": 1
+      "elementLevel": 1,
+      "detailSource": "https://latamro.com/monstro/1406/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 184,
+          "name": "Water Attribute Attack",
+          "code": "NPC_WATERATTACK"
+        },
+        {
+          "id": 86,
+          "name": "Waterball",
+          "code": "WZ_WATERBALL"
+        },
+        {
+          "id": 197,
+          "name": "Emotion",
+          "code": "NPC_EMOTION"
+        },
+        {
+          "id": 199,
+          "name": "Sucking Blood",
+          "code": "NPC_BLOODDRAIN"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/1406/kapha"
     },
     "1851": {
       "id": 1851,
@@ -47219,7 +47588,15 @@
       "int": 35,
       "dex": 76,
       "luk": 55,
-      "elementLevel": 1
+      "elementLevel": 1,
+      "detailSource": "https://latamro.com/monstro/1851/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/en/ro/latam/mob/1851/mobster"
     },
     "3442": {
       "id": 3442,
@@ -47245,7 +47622,23 @@
       "elementLevel": 1,
       "attackBasis": "base",
       "expBase": 5000,
-      "expJob": 5000
+      "expJob": 5000,
+      "detailSource": "https://latamro.com/monstro/3442/",
+      "range": 1,
+      "res": 0,
+      "mres": 0,
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 86,
+          "name": "Esfera d'Água",
+          "code": "WZ_WATERBALL"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/laro-pt/mob/3442"
     },
     "3443": {
       "id": 3443,
@@ -47272,7 +47665,26 @@
       "luk": 50,
       "range": 1,
       "expBase": 6000,
-      "expJob": 6000
+      "expJob": 6000,
+      "detailSource": "https://latamro.com/monstro/3443/",
+      "res": 0,
+      "mres": 0,
+      "behavior": [
+        "Comportamento normal"
+      ],
+      "skills": [
+        {
+          "id": 185,
+          "name": "Earth Attribute Attack",
+          "code": "NPC_GROUNDATTACK"
+        },
+        {
+          "id": 179,
+          "name": "Stun Attack",
+          "code": "NPC_STUNATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/es/laro-es/mob/3443/tappy"
     },
     "3444": {
       "id": 3444,
@@ -47298,7 +47710,28 @@
       "elementLevel": 1,
       "attackBasis": "base",
       "expBase": 7000,
-      "expJob": 7000
+      "expJob": 7000,
+      "detailSource": "https://latamro.com/monstro/3444/",
+      "range": 6,
+      "res": 0,
+      "mres": 0,
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 20,
+          "name": "Relámpago",
+          "code": "MG_LIGHTNINGBOLT"
+        },
+        {
+          "id": 180,
+          "name": "Petrify Attack",
+          "code": "NPC_PETRIFYATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/laro-es/mob/3444/observador"
     },
     "3445": {
       "id": 3445,
@@ -47323,7 +47756,39 @@
       "elementLevel": 3,
       "attackBasis": "base",
       "expBase": 0,
-      "expJob": 0
+      "expJob": 0,
+      "detailSource": "https://latamro.com/monstro/3445/",
+      "range": 14,
+      "mdef": 0,
+      "res": 0,
+      "mres": 0,
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 46,
+          "name": "Rajada de Flechas",
+          "code": "AC_DOUBLE"
+        },
+        {
+          "id": 47,
+          "name": "Chuva de Flechas",
+          "code": "AC_SHOWER"
+        },
+        {
+          "id": 148,
+          "name": "Disparo Violento",
+          "code": "AC_CHARGEARROW"
+        },
+        {
+          "id": 264,
+          "name": "Passo Etéreo",
+          "code": "MO_BODYRELOCATION"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3445/arqueiro-imortal"
     },
     "3446": {
       "id": 3446,
@@ -47349,7 +47814,38 @@
       "elementLevel": 3,
       "attackBasis": "base",
       "expBase": 0,
-      "expJob": 0
+      "expJob": 0,
+      "detailSource": "https://latamro.com/monstro/3446/",
+      "range": 1,
+      "res": 0,
+      "mres": 0,
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 5,
+          "name": "Golpe Fulminante",
+          "code": "SM_BASH"
+        },
+        {
+          "id": 340,
+          "name": "Soul Strike of Darkness",
+          "code": "NPC_DARKSTRIKE"
+        },
+        {
+          "id": 181,
+          "name": "Curse Attack",
+          "code": "NPC_CURSEATTACK"
+        },
+        {
+          "id": 152,
+          "name": "Arremessar Pedra",
+          "code": "TF_THROWSTONE"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/laro-pt/mob/3446/esqueleto-imortal"
     },
     "3447": {
       "id": 3447,
@@ -47375,7 +47871,32 @@
       "elementLevel": 3,
       "attackBasis": "base",
       "expBase": 0,
-      "expJob": 0
+      "expJob": 0,
+      "skills": [
+        {
+          "id": 136,
+          "name": "Lâminas Destruidoras",
+          "code": "AS_SONICBLOW"
+        },
+        {
+          "id": 170,
+          "name": "Ataque que Ignora a Defesa",
+          "code": "NPC_CRITICALSLASH"
+        },
+        {
+          "id": 264,
+          "name": "Passo Etéreo",
+          "code": "MO_BODYRELOCATION"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3447/soldado-imortal",
+      "behavior": [
+        "Enfurecido",
+        "Troca de alvo ao ser atacado (corpo a corpo)",
+        "Troca de alvo ao ser atacado (perseguindo)"
+      ],
+      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3447/soldado-imortal",
+      "range": 1
     },
     "3448": {
       "id": 3448,
@@ -47401,7 +47922,42 @@
       "elementLevel": 1,
       "attackBasis": "base",
       "expBase": 0,
-      "expJob": 0
+      "expJob": 0,
+      "skills": [
+        {
+          "id": 379,
+          "name": "Destructor de Almas",
+          "code": "ASC_BREAKER"
+        },
+        {
+          "id": 348,
+          "name": "Undead Attribute Change",
+          "code": "NPC_CHANGEUNDEAD"
+        },
+        {
+          "id": 675,
+          "name": "Piel de Piedra",
+          "code": "NPC_STONESKIN"
+        },
+        {
+          "id": 659,
+          "name": "Miedo Draconiano",
+          "code": "NPC_DRAGONFEAR"
+        },
+        {
+          "id": 679,
+          "name": "Regalo de Vampiro",
+          "code": "NPC_VAMPIRE_GIFT"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/laro-es/mob/3448/amdarais-inmortal",
+      "behavior": [
+        "Enfurecido",
+        "Troca de alvo ao ser atacado (corpo a corpo)",
+        "Troca de alvo ao ser atacado (perseguindo)"
+      ],
+      "detailSource": "https://ragnaplace.com/en/laro-es/mob/3448/amdarais-inmortal",
+      "range": 2
     },
     "3450": {
       "id": 3450,
@@ -47428,7 +47984,80 @@
       "elementLevel": 4,
       "attackBasis": "base",
       "expBase": 66666,
-      "expJob": 66666
+      "expJob": 66666,
+      "skills": [
+        {
+          "id": 14,
+          "name": "Cold Bolt",
+          "code": "MG_COLDBOLT"
+        },
+        {
+          "id": 15,
+          "name": "Frost Driver",
+          "code": "MG_FROSTDIVER"
+        },
+        {
+          "id": 88,
+          "name": "Frost Nova",
+          "code": "WZ_FROSTNOVA"
+        },
+        {
+          "id": 159,
+          "name": "Spirit Destruction",
+          "code": "NPC_MENTALBREAKER"
+        },
+        {
+          "id": 196,
+          "name": "Follower Summons",
+          "code": "NPC_SUMMONSLAVE"
+        },
+        {
+          "id": 264,
+          "name": "Snap",
+          "code": "MO_BODYRELOCATION"
+        },
+        {
+          "id": 340,
+          "name": "Soul Strike of Darkness",
+          "code": "NPC_DARKSTRIKE"
+        },
+        {
+          "id": 349,
+          "name": "Power Up",
+          "code": "NPC_POWERUP"
+        },
+        {
+          "id": 352,
+          "name": "Recall Slaves",
+          "code": "NPC_CALLSLAVE"
+        },
+        {
+          "id": 661,
+          "name": "Pulse Strike",
+          "code": "NPC_PULSESTRIKE"
+        },
+        {
+          "id": 664,
+          "name": "Frozen Heart",
+          "code": "NPC_WIDEFREEZE"
+        },
+        {
+          "id": 673,
+          "name": "Critical Wounds",
+          "code": "NPC_CRITICALWOUND"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/ro/latam/mob/3450/bijou",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo ao ser atacado (corpo a corpo)",
+        "Troca de alvo ao ser atacado (perseguindo)",
+        "Reage a conjuração (parado)",
+        "Reage a conjuração (perseguindo)",
+        "Troca de alvo ao perseguir"
+      ],
+      "detailSource": "https://ragnaplace.com/en/ro/latam/mob/3450",
+      "range": 3
     },
     "3454": {
       "id": 3454,
@@ -47454,7 +48083,16 @@
       "elementLevel": 2,
       "attackBasis": "base",
       "expBase": 1963,
-      "expJob": 2001
+      "expJob": 2001,
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/pt/ro/latam/mob/3454",
+      "behavior": [
+        "Enfurecido",
+        "Troca de alvo ao ser atacado (corpo a corpo)",
+        "Troca de alvo ao ser atacado (perseguindo)"
+      ],
+      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3454",
+      "range": 1
     },
     "3455": {
       "id": 3455,
@@ -47483,7 +48121,13 @@
       "int": 0,
       "dex": 0,
       "luk": 0,
-      "elementLevel": 1
+      "elementLevel": 1,
+      "detailSource": "https://latamro.com/monstro/3455/",
+      "behavior": [
+        "Imóvel"
+      ],
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/pt/ro/latam/mob/3455/prato-luxuoso"
     },
     "3473": {
       "id": 3473,
@@ -47510,7 +48154,34 @@
       "elementLevel": 1,
       "attackBasis": "base",
       "expBase": 96453,
-      "expJob": 109040
+      "expJob": 109040,
+      "detailSource": "https://latamro.com/monstro/3473/",
+      "range": 1,
+      "res": 0,
+      "mres": 0,
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 743,
+          "name": "Passos da Ilusão",
+          "code": "NPC_HALLUCINATIONWALK"
+        },
+        {
+          "id": 744,
+          "name": "Passos de Sílfide",
+          "code": "NPC_ELECTRICWALK"
+        },
+        {
+          "id": 745,
+          "name": "Passos de Salamandra",
+          "code": "NPC_FIREWALK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3473/jack-wolf"
     },
     "3474": {
       "id": 3474,
@@ -47537,7 +48208,29 @@
       "elementLevel": 2,
       "attackBasis": "base",
       "expBase": 47986,
-      "expJob": 46416
+      "expJob": 46416,
+      "detailSource": "https://latamro.com/monstro/3474/",
+      "range": 2,
+      "res": 0,
+      "mres": 0,
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 740,
+          "name": "Impacto Flamejante",
+          "code": "NPC_IGNITIONBREAK"
+        },
+        {
+          "id": 741,
+          "name": "Phantom Thrust",
+          "code": "NPC_PHANTOMTHRUST"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/laro-pt/mob/3474/cavaleiro-imortal"
     },
     "3475": {
       "id": 3475,
@@ -47564,7 +48257,29 @@
       "elementLevel": 2,
       "attackBasis": "base",
       "expBase": 47986,
-      "expJob": 46416
+      "expJob": 46416,
+      "detailSource": "https://latamro.com/monstro/3475/",
+      "range": 5,
+      "res": 0,
+      "mres": 0,
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 118,
+          "name": "Armadilha Extenuante",
+          "code": "HT_SHOCKWAVE"
+        },
+        {
+          "id": 197,
+          "name": "Emotion",
+          "code": "NPC_EMOTION"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/es/laro-pt/mob/3475/xama-imortal"
     },
     "3476": {
       "id": 3476,
@@ -47588,7 +48303,29 @@
       "attackBasis": "base",
       "hit": 450,
       "expBase": 0,
-      "expJob": 0
+      "expJob": 0,
+      "skills": [
+        {
+          "id": 176,
+          "name": "Poison Attack",
+          "code": "NPC_POISON"
+        },
+        {
+          "id": 347,
+          "name": "Undead Element Attack",
+          "code": "NPC_UNDEADATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/es/laro-pt/mob/3476/zumbi-imortal",
+      "behavior": [
+        "Enfurecido",
+        "Troca de alvo ao ser atacado (corpo a corpo)",
+        "Troca de alvo ao ser atacado (perseguindo)"
+      ],
+      "detailSource": "https://ragnaplace.com/es/laro-pt/mob/3476/zumbi-imortal",
+      "str": 141,
+      "luk": 0,
+      "range": 1
     },
     "3478": {
       "id": 3478,
@@ -47613,7 +48350,25 @@
       "attackBasis": "base",
       "hit": 448,
       "expBase": 15464,
-      "expJob": 12888
+      "expJob": 12888,
+      "detailSource": "https://latamro.com/monstro/3478/",
+      "str": 150,
+      "luk": 27,
+      "range": 1,
+      "res": 0,
+      "mres": 0,
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 136,
+          "name": "Lâminas Destruidoras",
+          "code": "AS_SONICBLOW"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/es/laro-pt/mob/3478/guardiao-da-chave"
     },
     "3621": {
       "id": 3621,
@@ -47642,7 +48397,51 @@
       "int": 40,
       "dex": 240,
       "luk": 50,
-      "elementLevel": 3
+      "elementLevel": 3,
+      "detailSource": "https://latamro.com/monstro/3621/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 159,
+          "name": "Spirit Destruction",
+          "code": "NPC_MENTALBREAKER"
+        },
+        {
+          "id": 199,
+          "name": "Sucking Blood",
+          "code": "NPC_BLOODDRAIN"
+        },
+        {
+          "id": 350,
+          "name": "Agility Up",
+          "code": "NPC_AGIUP"
+        },
+        {
+          "id": 658,
+          "name": "Darkness Breath",
+          "code": "NPC_DARKNESSBREATH"
+        },
+        {
+          "id": 660,
+          "name": "Bleeding",
+          "code": "NPC_BLEEDING"
+        },
+        {
+          "id": 669,
+          "name": "Wide sight",
+          "code": "NPC_WIDESIGHT"
+        },
+        {
+          "id": 679,
+          "name": "Vampire's Gift",
+          "code": "NPC_VAMPIRE_GIFT"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/ro/latam/mob/3621"
     },
     "3626": {
       "id": 3626,
@@ -47671,7 +48470,30 @@
       "int": 66,
       "dex": 190,
       "luk": 15,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/3626/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 8,
+          "name": "Vigor",
+          "code": "SM_ENDURE"
+        },
+        {
+          "id": 158,
+          "name": "Piercing Attack",
+          "code": "NPC_PIERCINGATT"
+        },
+        {
+          "id": 170,
+          "name": "Defense disregard attack",
+          "code": "NPC_CRITICALSLASH"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3626"
     },
     "3627": {
       "id": 3627,
@@ -47700,7 +48522,40 @@
       "int": 44,
       "dex": 145,
       "luk": 10,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/3627/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 62,
+          "name": "Impacto de Tyr",
+          "code": "KN_BOWLINGBASH"
+        },
+        {
+          "id": 264,
+          "name": "Passo Etéreo",
+          "code": "MO_BODYRELOCATION"
+        },
+        {
+          "id": 5,
+          "name": "Golpe Fulminante",
+          "code": "SM_BASH"
+        },
+        {
+          "id": 29,
+          "name": "Aumentar Agilidade",
+          "code": "AL_INCAGI"
+        },
+        {
+          "id": 349,
+          "name": "Power Up",
+          "code": "NPC_POWERUP"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3627/caca-coracao"
     },
     "3628": {
       "id": 3628,
@@ -47729,7 +48584,51 @@
       "int": 30,
       "dex": 240,
       "luk": 80,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/3628/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 669,
+          "name": "Visão",
+          "code": "NPC_WIDESIGHT"
+        },
+        {
+          "id": 202,
+          "name": "Dark Breath",
+          "code": "NPC_DARKBREATH"
+        },
+        {
+          "id": 264,
+          "name": "Passo Etéreo",
+          "code": "MO_BODYRELOCATION"
+        },
+        {
+          "id": 343,
+          "name": "Break weapon",
+          "code": "NPC_WEAPONBRAKER"
+        },
+        {
+          "id": 350,
+          "name": "Agility Up",
+          "code": "NPC_AGIUP"
+        },
+        {
+          "id": 660,
+          "name": "Bleeding",
+          "code": "NPC_BLEEDING"
+        },
+        {
+          "id": 673,
+          "name": "Ferimento Mortal",
+          "code": "NPC_CRITICALWOUND"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/laro-pt/mob/3628/malicia"
     },
     "3629": {
       "id": 3629,
@@ -47772,7 +48671,44 @@
       "int": 50,
       "dex": 250,
       "luk": 60,
-      "elementLevel": 3
+      "elementLevel": 3,
+      "detailSource": "https://latamro.com/monstro/3630/",
+      "behavior": [
+        "Agressivo"
+      ],
+      "skills": [
+        {
+          "id": 661,
+          "name": "Golpe Avassalador",
+          "code": "NPC_PULSESTRIKE"
+        },
+        {
+          "id": 671,
+          "name": "Reflexão Mágica",
+          "code": "NPC_MAGICMIRROR"
+        },
+        {
+          "id": 179,
+          "name": "Stun Attack",
+          "code": "NPC_STUNATTACK"
+        },
+        {
+          "id": 350,
+          "name": "Agility Up",
+          "code": "NPC_AGIUP"
+        },
+        {
+          "id": 669,
+          "name": "Visão",
+          "code": "NPC_WIDESIGHT"
+        },
+        {
+          "id": 673,
+          "name": "Ferimento Mortal",
+          "code": "NPC_CRITICALWOUND"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3630"
     },
     "3631": {
       "id": 3631,
@@ -47801,7 +48737,30 @@
       "int": 100,
       "dex": 140,
       "luk": 1,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/3631/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 183,
+          "name": "Random Attack",
+          "code": "NPC_RANDOMATTACK"
+        },
+        {
+          "id": 171,
+          "name": "Multi-stage Attack",
+          "code": "NPC_COMBOATTACK"
+        },
+        {
+          "id": 350,
+          "name": "Agility Up",
+          "code": "NPC_AGIUP"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3631/quimera-humana"
     },
     "3632": {
       "id": 3632,
@@ -47830,7 +48789,30 @@
       "int": 50,
       "dex": 140,
       "luk": 1,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/3632/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 171,
+          "name": "Ataque en varias fases",
+          "code": "NPC_COMBOATTACK"
+        },
+        {
+          "id": 186,
+          "name": "Ataque de elemento Fuego",
+          "code": "NPC_FIREATTACK"
+        },
+        {
+          "id": 349,
+          "name": "Aumento de poder",
+          "code": "NPC_POWERUP"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/es/ro/latam/mob/3632/quimera-disforme"
     },
     "3800": {
       "id": 3800,
@@ -47859,7 +48841,46 @@
       "int": 90,
       "dex": 120,
       "luk": 60,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/3800/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 231,
+          "name": "Arremessar Poção",
+          "code": "AM_POTIONPITCHER"
+        },
+        {
+          "id": 149,
+          "name": "Chutar Areia",
+          "code": "TF_SPRINKLESAND"
+        },
+        {
+          "id": 179,
+          "name": "Stun Attack",
+          "code": "NPC_STUNATTACK"
+        },
+        {
+          "id": 185,
+          "name": "Earth Attribute Attack",
+          "code": "NPC_GROUNDATTACK"
+        },
+        {
+          "id": 197,
+          "name": "Emotion",
+          "code": "NPC_EMOTION"
+        },
+        {
+          "id": 729,
+          "name": "NPC Coluceo Heal",
+          "code": "NPC_CHEAL"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3800"
     },
     "3801": {
       "id": 3801,
@@ -47888,7 +48909,41 @@
       "int": 100,
       "dex": 142,
       "luk": 60,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/3801/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 14,
+          "name": "Lanças de Gelo",
+          "code": "MG_COLDBOLT"
+        },
+        {
+          "id": 15,
+          "name": "Rajada Congelante",
+          "code": "MG_FROSTDIVER"
+        },
+        {
+          "id": 184,
+          "name": "Ataque de Elemento Água",
+          "code": "NPC_WATERATTACK"
+        },
+        {
+          "id": 197,
+          "name": "Emoção",
+          "code": "NPC_EMOTION"
+        },
+        {
+          "id": 723,
+          "name": "Nevasca",
+          "code": "NPC_STORMGUST2"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3801/congelador-ominoso"
     },
     "3802": {
       "id": 3802,
@@ -47917,7 +48972,46 @@
       "int": 42,
       "dex": 133,
       "luk": 50,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/3802/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 174,
+          "name": "Ataque em Área",
+          "code": "NPC_SPLASHATTACK"
+        },
+        {
+          "id": 179,
+          "name": "Ataque Atordoante",
+          "code": "NPC_STUNATTACK"
+        },
+        {
+          "id": 185,
+          "name": "Ataque de Elemento Terra",
+          "code": "NPC_GROUNDATTACK"
+        },
+        {
+          "id": 197,
+          "name": "Emoção",
+          "code": "NPC_EMOTION"
+        },
+        {
+          "id": 205,
+          "name": "Aura Sagrada",
+          "code": "NPC_DEFENDER"
+        },
+        {
+          "id": 249,
+          "name": "Bloqueio",
+          "code": "CR_AUTOGUARD"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3802"
     },
     "3803": {
       "id": 3803,
@@ -47946,7 +49040,51 @@
       "int": 100,
       "dex": 212,
       "luk": 89,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/3803/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 10,
+          "name": "Chama Reveladora",
+          "code": "MG_SIGHT"
+        },
+        {
+          "id": 17,
+          "name": "Bolas de Fogo",
+          "code": "MG_FIREBALL"
+        },
+        {
+          "id": 733,
+          "name": "Erupção de Magma",
+          "code": "NPC_MAGMA_ERUPTION"
+        },
+        {
+          "id": 19,
+          "name": "Lanças de Fogo",
+          "code": "MG_FIREBOLT"
+        },
+        {
+          "id": 80,
+          "name": "Coluna de Fogo",
+          "code": "WZ_FIREPILLAR"
+        },
+        {
+          "id": 186,
+          "name": "Fire Attribute Attack",
+          "code": "NPC_FIREATTACK"
+        },
+        {
+          "id": 197,
+          "name": "Emotion",
+          "code": "NPC_EMOTION"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3803/aquecedor-ominoso"
     },
     "3826": {
       "id": 3826,
@@ -47975,7 +49113,66 @@
       "int": 100,
       "dex": 400,
       "luk": 120,
-      "elementLevel": 4
+      "elementLevel": 4,
+      "detailSource": "https://latamro.com/monstro/3826/",
+      "skills": [
+        {
+          "id": 60,
+          "name": "Rapidez com Duas Mãos",
+          "code": "KN_TWOHANDQUICKEN"
+        },
+        {
+          "id": 397,
+          "name": "Perfurar em Espiral",
+          "code": "LK_SPIRALPIERCE"
+        },
+        {
+          "id": 687,
+          "name": "Corrente da Vida",
+          "code": "NPC_ALLHEAL"
+        },
+        {
+          "id": 5,
+          "name": "Golpe Fulminante",
+          "code": "SM_BASH"
+        },
+        {
+          "id": 6,
+          "name": "Provocar",
+          "code": "SM_PROVOKE"
+        },
+        {
+          "id": 7,
+          "name": "Impacto Explosivo",
+          "code": "SM_MAGNUM"
+        },
+        {
+          "id": 8,
+          "name": "Vigor",
+          "code": "SM_ENDURE"
+        },
+        {
+          "id": 59,
+          "name": "Lança Bumerangue",
+          "code": "KN_SPEARBOOMERANG"
+        },
+        {
+          "id": 86,
+          "name": "Esfera d'Água",
+          "code": "WZ_WATERBALL"
+        },
+        {
+          "id": 723,
+          "name": "Nevasca",
+          "code": "NPC_STORMGUST2"
+        },
+        {
+          "id": 740,
+          "name": "Impacto Flamejante",
+          "code": "NPC_IGNITIONBREAK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3826"
     },
     "20340": {
       "id": 20340,
@@ -48004,7 +49201,56 @@
       "int": 148,
       "dex": 202,
       "luk": 84,
-      "elementLevel": 3
+      "elementLevel": 3,
+      "detailSource": "https://latamro.com/monstro/20340/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 28,
+          "name": "Curar",
+          "code": "AL_HEAL"
+        },
+        {
+          "id": 30,
+          "name": "Diminuir Agilidade",
+          "code": "AL_DECAGI"
+        },
+        {
+          "id": 110,
+          "name": "Martelo de Thor",
+          "code": "BS_HAMMERFALL"
+        },
+        {
+          "id": 136,
+          "name": "Lâminas Destruidoras",
+          "code": "AS_SONICBLOW"
+        },
+        {
+          "id": 170,
+          "name": "Ataque que Ignora a Defesa",
+          "code": "NPC_CRITICALSLASH"
+        },
+        {
+          "id": 288,
+          "name": "Proteger Terreno",
+          "code": "SA_LANDPROTECTOR"
+        },
+        {
+          "id": 349,
+          "name": "Aumento de Poder",
+          "code": "NPC_POWERUP"
+        },
+        {
+          "id": 350,
+          "name": "Aumento de Agilidade",
+          "code": "NPC_AGIUP"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20340/el-a17t"
     },
     "20346": {
       "id": 20346,
@@ -48033,7 +49279,61 @@
       "int": 66,
       "dex": 179,
       "luk": 85,
-      "elementLevel": 4
+      "elementLevel": 4,
+      "detailSource": "https://latamro.com/monstro/20346/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 7,
+          "name": "Impacto Explosivo",
+          "code": "SM_MAGNUM"
+        },
+        {
+          "id": 8,
+          "name": "Vigor",
+          "code": "SM_ENDURE"
+        },
+        {
+          "id": 28,
+          "name": "Curar",
+          "code": "AL_HEAL"
+        },
+        {
+          "id": 170,
+          "name": "Ataque que Ignora a Defesa",
+          "code": "NPC_CRITICALSLASH"
+        },
+        {
+          "id": 187,
+          "name": "Ataque de Elemento Vento",
+          "code": "NPC_WINDATTACK"
+        },
+        {
+          "id": 229,
+          "name": "Fogo Grego",
+          "code": "AM_DEMONSTRATION"
+        },
+        {
+          "id": 687,
+          "name": "Corrente da Vida",
+          "code": "NPC_ALLHEAL"
+        },
+        {
+          "id": 740,
+          "name": "Impacto Flamejante",
+          "code": "NPC_IGNITIONBREAK"
+        },
+        {
+          "id": 2006,
+          "name": "Impacto Flamejante",
+          "code": "RK_IGNITIONBREAK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20346/miguel"
     },
     "20347": {
       "id": 20347,
@@ -48062,7 +49362,51 @@
       "int": 66,
       "dex": 179,
       "luk": 85,
-      "elementLevel": 4
+      "elementLevel": 4,
+      "detailSource": "https://latamro.com/monstro/20347/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 8,
+          "name": "Aguante",
+          "code": "SM_ENDURE"
+        },
+        {
+          "id": 7,
+          "name": "Impacto Explosivo",
+          "code": "SM_MAGNUM"
+        },
+        {
+          "id": 187,
+          "name": "Wind Attribute Attack",
+          "code": "NPC_WINDATTACK"
+        },
+        {
+          "id": 229,
+          "name": "Bomba",
+          "code": "AM_DEMONSTRATION"
+        },
+        {
+          "id": 740,
+          "name": "Ruptura Ígnea",
+          "code": "NPC_IGNITIONBREAK"
+        },
+        {
+          "id": 170,
+          "name": "Defense disregard attack",
+          "code": "NPC_CRITICALSLASH"
+        },
+        {
+          "id": 2006,
+          "name": "Explosión Ígnea",
+          "code": "RK_IGNITIONBREAK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/laro-es/mob/20347/miguelg"
     },
     "20348": {
       "id": 20348,
@@ -48091,7 +49435,30 @@
       "int": 92,
       "dex": 121,
       "luk": 47,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20348/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 170,
+          "name": "Defense disregard attack",
+          "code": "NPC_CRITICALSLASH"
+        },
+        {
+          "id": 176,
+          "name": "Poison Attack",
+          "code": "NPC_POISON"
+        },
+        {
+          "id": 190,
+          "name": "Shadow Attribute Attack",
+          "code": "NPC_DARKNESSATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/ro/latam/mob/20348/a013-capute"
     },
     "20349": {
       "id": 20349,
@@ -48120,7 +49487,34 @@
       "int": 88,
       "dex": 180,
       "luk": 65,
-      "elementLevel": 3
+      "elementLevel": 3,
+      "detailSource": "https://latamro.com/monstro/20349/",
+      "behavior": [
+        "Agressivo"
+      ],
+      "skills": [
+        {
+          "id": 170,
+          "name": "Defense disregard attack",
+          "code": "NPC_CRITICALSLASH"
+        },
+        {
+          "id": 5,
+          "name": "Bash",
+          "code": "SM_BASH"
+        },
+        {
+          "id": 174,
+          "name": "Splash attack",
+          "code": "NPC_SPLASHATTACK"
+        },
+        {
+          "id": 188,
+          "name": "Poison Attribute Attack",
+          "code": "NPC_POISONATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/en/ro/latam/mob/20349/a013-dolor"
     },
     "20350": {
       "id": 20350,
@@ -48149,7 +49543,29 @@
       "int": 29,
       "dex": 148,
       "luk": 62,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20350/",
+      "behavior": [
+        "Agressivo"
+      ],
+      "skills": [
+        {
+          "id": 114,
+          "name": "Amplificar Poder",
+          "code": "BS_MAXIMIZE"
+        },
+        {
+          "id": 122,
+          "name": "Instalar Mina",
+          "code": "HT_BLASTMINE"
+        },
+        {
+          "id": 170,
+          "name": "Defense disregard attack",
+          "code": "NPC_CRITICALSLASH"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/laro-pt/mob/20350/a013-bellare"
     },
     "20352": {
       "id": 20352,
@@ -48175,7 +49591,32 @@
       "elementLevel": 3,
       "attackBasis": "base",
       "expBase": 0,
-      "expJob": 0
+      "expJob": 0,
+      "skills": [
+        {
+          "id": 176,
+          "name": "Poison Attack",
+          "code": "NPC_POISON"
+        },
+        {
+          "id": 406,
+          "name": "Impacto Meteoro",
+          "code": "ASC_METEORASSAULT"
+        },
+        {
+          "id": 177,
+          "name": "Blind Attack",
+          "code": "NPC_BLINDATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20352",
+      "behavior": [
+        "Enfurecido",
+        "Troca de alvo ao ser atacado (corpo a corpo)",
+        "Troca de alvo ao ser atacado (perseguindo)"
+      ],
+      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/20352",
+      "range": 1
     },
     "20353": {
       "id": 20353,
@@ -48204,7 +49645,39 @@
       "int": 40,
       "dex": 235,
       "luk": 55,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20353/",
+      "behavior": [
+        "Agressivo"
+      ],
+      "skills": [
+        {
+          "id": 25,
+          "name": "Escudo Sagrado",
+          "code": "AL_PNEUMA"
+        },
+        {
+          "id": 761,
+          "name": "Espírito dos Amaldiçoados",
+          "code": "NPC_WIDECURSE2"
+        },
+        {
+          "id": 19,
+          "name": "Lanças de Fogo",
+          "code": "MG_FIREBOLT"
+        },
+        {
+          "id": 30,
+          "name": "Diminuir Agilidade",
+          "code": "AL_DECAGI"
+        },
+        {
+          "id": 669,
+          "name": "Visão",
+          "code": "NPC_WIDESIGHT"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20353"
     },
     "20355": {
       "id": 20355,
@@ -48233,7 +49706,29 @@
       "int": 53,
       "dex": 131,
       "luk": 67,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20355/",
+      "behavior": [
+        "Agressivo"
+      ],
+      "skills": [
+        {
+          "id": 122,
+          "name": "Instalar Mina",
+          "code": "HT_BLASTMINE"
+        },
+        {
+          "id": 114,
+          "name": "Amplificar Poder",
+          "code": "BS_MAXIMIZE"
+        },
+        {
+          "id": 170,
+          "name": "Defense disregard attack",
+          "code": "NPC_CRITICALSLASH"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20355"
     },
     "20357": {
       "id": 20357,
@@ -48262,7 +49757,45 @@
       "int": 63,
       "dex": 117,
       "luk": 77,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20357/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 11,
+          "name": "Ataque Espiritual",
+          "code": "MG_NAPALMBEAT"
+        },
+        {
+          "id": 28,
+          "name": "Curar",
+          "code": "AL_HEAL"
+        },
+        {
+          "id": 76,
+          "name": "Lex Divina",
+          "code": "PR_LEXDIVINA"
+        },
+        {
+          "id": 78,
+          "name": "Lex Aeterna",
+          "code": "PR_LEXAETERNA"
+        },
+        {
+          "id": 156,
+          "name": "Luz Divina",
+          "code": "AL_HOLYLIGHT"
+        },
+        {
+          "id": 189,
+          "name": "Holy Attribute Attack",
+          "code": "NPC_HOLYATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20357/sanare"
     },
     "20361": {
       "id": 20361,
@@ -48291,7 +49824,44 @@
       "int": 69,
       "dex": 111,
       "luk": 2,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20361/",
+      "behavior": [
+        "Agressivo"
+      ],
+      "skills": [
+        {
+          "id": 174,
+          "name": "Splash attack",
+          "code": "NPC_SPLASHATTACK"
+        },
+        {
+          "id": 5,
+          "name": "Golpe Fulminante",
+          "code": "SM_BASH"
+        },
+        {
+          "id": 170,
+          "name": "Defense disregard attack",
+          "code": "NPC_CRITICALSLASH"
+        },
+        {
+          "id": 188,
+          "name": "Poison Attribute Attack",
+          "code": "NPC_POISONATTACK"
+        },
+        {
+          "id": 673,
+          "name": "Ferimento Mortal",
+          "code": "NPC_CRITICALWOUND"
+        },
+        {
+          "id": 675,
+          "name": "Pele Rochosa",
+          "code": "NPC_STONESKIN"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20361"
     },
     "20363": {
       "id": 20363,
@@ -48320,7 +49890,35 @@
       "int": 39,
       "dex": 103,
       "luk": 3,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20363/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 140,
+          "name": "Névoa Tóxica",
+          "code": "AS_VENOMDUST"
+        },
+        {
+          "id": 56,
+          "name": "Perfurar",
+          "code": "KN_PIERCE"
+        },
+        {
+          "id": 160,
+          "name": "Stand off attack",
+          "code": "NPC_RANGEATTACK"
+        },
+        {
+          "id": 188,
+          "name": "Poison Attribute Attack",
+          "code": "NPC_POISONATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20363/venenum"
     },
     "20365": {
       "id": 20365,
@@ -48349,7 +49947,35 @@
       "int": 49,
       "dex": 90,
       "luk": 30,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20365/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 170,
+          "name": "Defense disregard attack",
+          "code": "NPC_CRITICALSLASH"
+        },
+        {
+          "id": 397,
+          "name": "Perfurar em Espiral",
+          "code": "LK_SPIRALPIERCE"
+        },
+        {
+          "id": 176,
+          "name": "Poison Attack",
+          "code": "NPC_POISON"
+        },
+        {
+          "id": 190,
+          "name": "Shadow Attribute Attack",
+          "code": "NPC_DARKNESSATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20365/caput"
     },
     "20620": {
       "id": 20620,
@@ -48378,7 +50004,45 @@
       "int": 78,
       "dex": 109,
       "luk": 41,
-      "elementLevel": 3
+      "elementLevel": 3,
+      "detailSource": "https://latamro.com/monstro/20620/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 7,
+          "name": "Impacto Explosivo",
+          "code": "SM_MAGNUM"
+        },
+        {
+          "id": 17,
+          "name": "Bolas de Fogo",
+          "code": "MG_FIREBALL"
+        },
+        {
+          "id": 19,
+          "name": "Lanças de Fogo",
+          "code": "MG_FIREBOLT"
+        },
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 170,
+          "name": "Ataque que Ignora a Defesa",
+          "code": "NPC_CRITICALSLASH"
+        },
+        {
+          "id": 249,
+          "name": "Bloqueio",
+          "code": "CR_AUTOGUARD"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20620/pimentinha"
     },
     "20621": {
       "id": 20621,
@@ -48407,7 +50071,50 @@
       "int": 167,
       "dex": 146,
       "luk": 57,
-      "elementLevel": 3
+      "elementLevel": 3,
+      "detailSource": "https://latamro.com/monstro/20621/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 7,
+          "name": "Impacto Explosivo",
+          "code": "SM_MAGNUM"
+        },
+        {
+          "id": 26,
+          "name": "Teletransportación",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 249,
+          "name": "Bloqueio",
+          "code": "CR_AUTOGUARD"
+        },
+        {
+          "id": 17,
+          "name": "Bola de Fuego",
+          "code": "MG_FIREBALL"
+        },
+        {
+          "id": 19,
+          "name": "Lanzas de Fuego",
+          "code": "MG_FIREBOLT"
+        },
+        {
+          "id": 170,
+          "name": "Defense disregard attack",
+          "code": "NPC_CRITICALSLASH"
+        },
+        {
+          "id": 171,
+          "name": "Multi-stage Attack",
+          "code": "NPC_COMBOATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/es/ro/latam/mob/20621/gran-pimiento-rojo"
     },
     "20630": {
       "id": 20630,
@@ -48436,7 +50143,35 @@
       "int": 67,
       "dex": 107,
       "luk": 48,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20630/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 171,
+          "name": "Ataque em Múltiplos Golpes",
+          "code": "NPC_COMBOATTACK"
+        },
+        {
+          "id": 172,
+          "name": "Ataque Guiado",
+          "code": "NPC_GUIDEDATTACK"
+        },
+        {
+          "id": 177,
+          "name": "Ataque Cegante",
+          "code": "NPC_BLINDATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20630/beta-quebrada"
     },
     "20633": {
       "id": 20633,
@@ -48465,7 +50200,40 @@
       "int": 87,
       "dex": 113,
       "luk": 76,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20633/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 5,
+          "name": "Golpe Fulminante",
+          "code": "SM_BASH"
+        },
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 20,
+          "name": "Relâmpago",
+          "code": "MG_LIGHTNINGBOLT"
+        },
+        {
+          "id": 28,
+          "name": "Curar",
+          "code": "AL_HEAL"
+        },
+        {
+          "id": 86,
+          "name": "Esfera d'Água",
+          "code": "WZ_WATERBALL"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20633/empregada-quebrada"
     },
     "20634": {
       "id": 20634,
@@ -48494,7 +50262,40 @@
       "int": 89,
       "dex": 109,
       "luk": 74,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20634/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 5,
+          "name": "Golpe Fulminante",
+          "code": "SM_BASH"
+        },
+        {
+          "id": 20,
+          "name": "Relâmpago",
+          "code": "MG_LIGHTNINGBOLT"
+        },
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 28,
+          "name": "Curar",
+          "code": "AL_HEAL"
+        },
+        {
+          "id": 86,
+          "name": "Esfera d'Água",
+          "code": "WZ_WATERBALL"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20634/auxiliar-quebrada"
     },
     "20637": {
       "id": 20637,
@@ -48523,7 +50324,40 @@
       "int": 138,
       "dex": 143,
       "luk": 91,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20637/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 110,
+          "name": "Martelo de Thor",
+          "code": "BS_HAMMERFALL"
+        },
+        {
+          "id": 249,
+          "name": "Bloqueio",
+          "code": "CR_AUTOGUARD"
+        },
+        {
+          "id": 171,
+          "name": "Multi-stage Attack",
+          "code": "NPC_COMBOATTACK"
+        },
+        {
+          "id": 379,
+          "name": "Destruidor de Almas",
+          "code": "ASC_BREAKER"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20637/almoxarife"
     },
     "20641": {
       "id": 20641,
@@ -48552,7 +50386,40 @@
       "int": 121,
       "dex": 130,
       "luk": 64,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20641/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 149,
+          "name": "Chutar Areia",
+          "code": "TF_SPRINKLESAND"
+        },
+        {
+          "id": 20,
+          "name": "Relâmpago",
+          "code": "MG_LIGHTNINGBOLT"
+        },
+        {
+          "id": 171,
+          "name": "Multi-stage Attack",
+          "code": "NPC_COMBOATTACK"
+        },
+        {
+          "id": 179,
+          "name": "Stun Attack",
+          "code": "NPC_STUNATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20641/omega-quebrada"
     },
     "20642": {
       "id": 20642,
@@ -48581,7 +50448,61 @@
       "int": 120,
       "dex": 170,
       "luk": 80,
-      "elementLevel": 3
+      "elementLevel": 3,
+      "detailSource": "https://latamro.com/monstro/20642/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 483,
+          "name": "Ganbantein",
+          "code": "HW_GANBANTEIN"
+        },
+        {
+          "id": 755,
+          "name": "Change Location",
+          "code": "NPC_MOVE_COORDINATE"
+        },
+        {
+          "id": 159,
+          "name": "Spirit Destruction",
+          "code": "NPC_MENTALBREAKER"
+        },
+        {
+          "id": 170,
+          "name": "Defense disregard attack",
+          "code": "NPC_CRITICALSLASH"
+        },
+        {
+          "id": 171,
+          "name": "Multi-stage Attack",
+          "code": "NPC_COMBOATTACK"
+        },
+        {
+          "id": 172,
+          "name": "Guided Attack",
+          "code": "NPC_GUIDEDATTACK"
+        },
+        {
+          "id": 179,
+          "name": "Stun Attack",
+          "code": "NPC_STUNATTACK"
+        },
+        {
+          "id": 181,
+          "name": "Curse Attack",
+          "code": "NPC_CURSEATTACK"
+        },
+        {
+          "id": 673,
+          "name": "Ferimento Mortal",
+          "code": "NPC_CRITICALWOUND"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20642/sweety"
     },
     "20644": {
       "id": 20644,
@@ -48610,7 +50531,34 @@
       "int": 97,
       "dex": 112,
       "luk": 67,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20644/",
+      "behavior": [
+        "Agressivo"
+      ],
+      "skills": [
+        {
+          "id": 15,
+          "name": "Rajada Congelante",
+          "code": "MG_FROSTDIVER"
+        },
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 179,
+          "name": "Stun Attack",
+          "code": "NPC_STUNATTACK"
+        },
+        {
+          "id": 184,
+          "name": "Water Attribute Attack",
+          "code": "NPC_WATERATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20644/marc-escaldado"
     },
     "20646": {
       "id": 20646,
@@ -48639,7 +50587,55 @@
       "int": 87,
       "dex": 106,
       "luk": 73,
-      "elementLevel": 3
+      "elementLevel": 3,
+      "detailSource": "https://latamro.com/monstro/20646/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 14,
+          "name": "Lanças de Gelo",
+          "code": "MG_COLDBOLT"
+        },
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 86,
+          "name": "Esfera d'Água",
+          "code": "WZ_WATERBALL"
+        },
+        {
+          "id": 170,
+          "name": "Ataque que Ignora a Defesa",
+          "code": "NPC_CRITICALSLASH"
+        },
+        {
+          "id": 184,
+          "name": "Ataque de Elemento Água",
+          "code": "NPC_WATERATTACK"
+        },
+        {
+          "id": 199,
+          "name": "Sugar Sangue",
+          "code": "NPC_BLOODDRAIN"
+        },
+        {
+          "id": 673,
+          "name": "Ferimento Mortal",
+          "code": "NPC_CRITICALWOUND"
+        },
+        {
+          "id": 764,
+          "name": "Bleeding",
+          "code": "NPC_BLEEDING2"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20646/carpa-escaldada"
     },
     "20649": {
       "id": 20649,
@@ -48665,7 +50661,43 @@
       "elementLevel": 1,
       "attackBasis": "base",
       "expBase": 54002,
-      "expJob": 37801
+      "expJob": 37801,
+      "detailSource": "https://latamro.com/monstro/20649/",
+      "range": 1,
+      "res": 0,
+      "mres": 0,
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 17,
+          "name": "Bolas de Fogo",
+          "code": "MG_FIREBALL"
+        },
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 80,
+          "name": "Coluna de Fogo",
+          "code": "WZ_FIREPILLAR"
+        },
+        {
+          "id": 181,
+          "name": "Curse Attack",
+          "code": "NPC_CURSEATTACK"
+        },
+        {
+          "id": 186,
+          "name": "Fire Attribute Attack",
+          "code": "NPC_FIREATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20649"
     },
     "20650": {
       "id": 20650,
@@ -48694,7 +50726,35 @@
       "int": 92,
       "dex": 154,
       "luk": 67,
-      "elementLevel": 1
+      "elementLevel": 1,
+      "detailSource": "https://latamro.com/monstro/20650/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 21,
+          "name": "Tempestade de Raios",
+          "code": "MG_THUNDERSTORM"
+        },
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 179,
+          "name": "Stun Attack",
+          "code": "NPC_STUNATTACK"
+        },
+        {
+          "id": 187,
+          "name": "Wind Attribute Attack",
+          "code": "NPC_WINDATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20650"
     },
     "20651": {
       "id": 20651,
@@ -48720,7 +50780,38 @@
       "elementLevel": 1,
       "attackBasis": "base",
       "expBase": 47351,
-      "expJob": 33146
+      "expJob": 33146,
+      "detailSource": "https://latamro.com/monstro/20651/",
+      "range": 1,
+      "res": 0,
+      "mres": 0,
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 15,
+          "name": "Rajada Congelante",
+          "code": "MG_FROSTDIVER"
+        },
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 159,
+          "name": "Spirit Destruction",
+          "code": "NPC_MENTALBREAKER"
+        },
+        {
+          "id": 184,
+          "name": "Water Attribute Attack",
+          "code": "NPC_WATERATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20651/pitaya-azul"
     },
     "20652": {
       "id": 20652,
@@ -48746,7 +50837,38 @@
       "elementLevel": 1,
       "attackBasis": "base",
       "expBase": 47536,
-      "expJob": 33276
+      "expJob": 33276,
+      "detailSource": "https://latamro.com/monstro/20652/",
+      "range": 1,
+      "res": 0,
+      "mres": 0,
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 140,
+          "name": "Névoa Tóxica",
+          "code": "AS_VENOMDUST"
+        },
+        {
+          "id": 188,
+          "name": "Ataque de Elemento Veneno",
+          "code": "NPC_POISONATTACK"
+        },
+        {
+          "id": 660,
+          "name": "Sangramento",
+          "code": "NPC_BLEEDING"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20652"
     },
     "20653": {
       "id": 20653,
@@ -48772,7 +50894,38 @@
       "elementLevel": 1,
       "attackBasis": "base",
       "expBase": 44559,
-      "expJob": 31191
+      "expJob": 31191,
+      "detailSource": "https://latamro.com/monstro/20653/",
+      "range": 1,
+      "res": 0,
+      "mres": 0,
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 91,
+          "name": "Fúria da Terra",
+          "code": "WZ_HEAVENDRIVE"
+        },
+        {
+          "id": 182,
+          "name": "Ataque Sonífero",
+          "code": "NPC_SLEEPATTACK"
+        },
+        {
+          "id": 185,
+          "name": "Ataque de Elemento Terra",
+          "code": "NPC_GROUNDATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20653"
     },
     "20659": {
       "id": 20659,
@@ -48801,7 +50954,61 @@
       "int": 90,
       "dex": 121,
       "luk": 60,
-      "elementLevel": 3
+      "elementLevel": 3,
+      "detailSource": "https://latamro.com/monstro/20659/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 18,
+          "name": "Barreira de Fogo",
+          "code": "MG_FIREWALL"
+        },
+        {
+          "id": 80,
+          "name": "Coluna de Fogo",
+          "code": "WZ_FIREPILLAR"
+        },
+        {
+          "id": 170,
+          "name": "Ataque que Ignora a Defesa",
+          "code": "NPC_CRITICALSLASH"
+        },
+        {
+          "id": 180,
+          "name": "Ataque Petrificante",
+          "code": "NPC_PETRIFYATTACK"
+        },
+        {
+          "id": 186,
+          "name": "Ataque de Elemento Fogo",
+          "code": "NPC_FIREATTACK"
+        },
+        {
+          "id": 196,
+          "name": "Invocar Lacaios",
+          "code": "NPC_SUMMONSLAVE"
+        },
+        {
+          "id": 352,
+          "name": "Reagrupar Lacaios",
+          "code": "NPC_CALLSLAVE"
+        },
+        {
+          "id": 654,
+          "name": "Sopro de Fogo",
+          "code": "NPC_FIREBREATH"
+        },
+        {
+          "id": 755,
+          "name": "Mudança de Posição",
+          "code": "NPC_MOVE_COORDINATE"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20659/arvore-de-pitaya"
     },
     "20667": {
       "id": 20667,
@@ -48830,7 +51037,21 @@
       "int": 138,
       "dex": 112,
       "luk": 79,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20667/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 199,
+          "name": "Sucking Blood",
+          "code": "NPC_BLOODDRAIN"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/laro-pt/mob/20667/papilia-violeta"
     },
     "20668": {
       "id": 20668,
@@ -48859,7 +51080,66 @@
       "int": 190,
       "dex": 181,
       "luk": 79,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20668/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo",
+        "Troca de alvo ao ser atacado"
+      ],
+      "skills": [
+        {
+          "id": 190,
+          "name": "Ataque de Elemento Sombrio",
+          "code": "NPC_DARKNESSATTACK"
+        },
+        {
+          "id": 199,
+          "name": "Sugar Sangue",
+          "code": "NPC_BLOODDRAIN"
+        },
+        {
+          "id": 340,
+          "name": "Ataque Espiritual das Trevas",
+          "code": "NPC_DARKSTRIKE"
+        },
+        {
+          "id": 349,
+          "name": "Aumento de Poder",
+          "code": "NPC_POWERUP"
+        },
+        {
+          "id": 653,
+          "name": "Terremoto",
+          "code": "NPC_EARTHQUAKE"
+        },
+        {
+          "id": 662,
+          "name": "Julgamento Infernal",
+          "code": "NPC_HELLJUDGEMENT"
+        },
+        {
+          "id": 666,
+          "name": "Olhar da Medusa",
+          "code": "NPC_WIDESTONE"
+        },
+        {
+          "id": 667,
+          "name": "Toque de Insanidade",
+          "code": "NPC_WIDECONFUSE"
+        },
+        {
+          "id": 677,
+          "name": "Espírito dos Amaldiçoados",
+          "code": "NPC_WIDECURSE"
+        },
+        {
+          "id": 768,
+          "name": "Julgamento Infernal",
+          "code": "NPC_HELLJUDGEMENT2"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20668/papilia-rubra"
     },
     "20679": {
       "id": 20679,
@@ -48882,7 +51162,14 @@
       "vit": 1,
       "luk": 1,
       "elementLevel": 3,
-      "attackBasis": "base"
+      "attackBasis": "base",
+      "behavior": [
+        "Passivo"
+      ],
+      "detailSource": "https://ragnaplace.com/zh-s/ro/latam/mob/20679/guardian-parts",
+      "range": 1,
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/zh-s/ro/latam/mob/20679/guardian-parts"
     },
     "20682": {
       "id": 20682,
@@ -48911,7 +51198,40 @@
       "int": 97,
       "dex": 153,
       "luk": 87,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20682/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 5,
+          "name": "Golpe Fulminante",
+          "code": "SM_BASH"
+        },
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 8,
+          "name": "Vigor",
+          "code": "SM_ENDURE"
+        },
+        {
+          "id": 56,
+          "name": "Perfurar",
+          "code": "KN_PIERCE"
+        },
+        {
+          "id": 152,
+          "name": "Arremessar Pedra",
+          "code": "TF_THROWSTONE"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20682/cacador-de-coracao"
     },
     "20683": {
       "id": 20683,
@@ -48940,7 +51260,40 @@
       "int": 91,
       "dex": 107,
       "luk": 7,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20683/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 159,
+          "name": "Destruição Espiritual",
+          "code": "NPC_MENTALBREAKER"
+        },
+        {
+          "id": 170,
+          "name": "Ataque que Ignora a Defesa",
+          "code": "NPC_CRITICALSLASH"
+        },
+        {
+          "id": 179,
+          "name": "Ataque Atordoante",
+          "code": "NPC_STUNATTACK"
+        },
+        {
+          "id": 672,
+          "name": "Conjuração Lenta",
+          "code": "NPC_SLOWCAST"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20683/traca-de-livro"
     },
     "20684": {
       "id": 20684,
@@ -48969,7 +51322,45 @@
       "int": 97,
       "dex": 153,
       "luk": 66,
-      "elementLevel": 3
+      "elementLevel": 3,
+      "detailSource": "https://latamro.com/monstro/20684/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 14,
+          "name": "Lanças de Gelo",
+          "code": "MG_COLDBOLT"
+        },
+        {
+          "id": 17,
+          "name": "Bolas de Fogo",
+          "code": "MG_FIREBALL"
+        },
+        {
+          "id": 20,
+          "name": "Relâmpago",
+          "code": "MG_LIGHTNINGBOLT"
+        },
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 159,
+          "name": "Spirit Destruction",
+          "code": "NPC_MENTALBREAKER"
+        },
+        {
+          "id": 672,
+          "name": "Conjuração Lenta",
+          "code": "NPC_SLOWCAST"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20684/grimorio-errante"
     },
     "20685": {
       "id": 20685,
@@ -48998,7 +51389,40 @@
       "int": 76,
       "dex": 96,
       "luk": 61,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20685/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 742,
+          "name": "Poison Buster",
+          "code": "NPC_POISON_BUSTER"
+        },
+        {
+          "id": 177,
+          "name": "Blind Attack",
+          "code": "NPC_BLINDATTACK"
+        },
+        {
+          "id": 188,
+          "name": "Poison Attribute Attack",
+          "code": "NPC_POISONATTACK"
+        },
+        {
+          "id": 197,
+          "name": "Emotion",
+          "code": "NPC_EMOTION"
+        },
+        {
+          "id": 739,
+          "name": "Maldição de Jormungand",
+          "code": "NPC_CLOUD_KILL"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20685/venenum-poluido"
     },
     "20686": {
       "id": 20686,
@@ -49027,7 +51451,35 @@
       "int": 56,
       "dex": 109,
       "luk": 66,
-      "elementLevel": 1
+      "elementLevel": 1,
+      "detailSource": "https://latamro.com/monstro/20686/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 92,
+          "name": "Pântano dos Mortos",
+          "code": "WZ_QUAGMIRE"
+        },
+        {
+          "id": 176,
+          "name": "Ataque Venenoso",
+          "code": "NPC_POISON"
+        },
+        {
+          "id": 188,
+          "name": "Ataque de Elemento Veneno",
+          "code": "NPC_POISONATTACK"
+        },
+        {
+          "id": 350,
+          "name": "Aumento de Agilidade",
+          "code": "NPC_AGIUP"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20686/caibra-poluido"
     },
     "20687": {
       "id": 20687,
@@ -49056,7 +51508,35 @@
       "int": 101,
       "dex": 96,
       "luk": 48,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20687/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 135,
+          "name": "Furtividade",
+          "code": "AS_CLOAKING"
+        },
+        {
+          "id": 149,
+          "name": "Chutar Areia",
+          "code": "TF_SPRINKLESAND"
+        },
+        {
+          "id": 185,
+          "name": "Earth Attribute Attack",
+          "code": "NPC_GROUNDATTACK"
+        },
+        {
+          "id": 188,
+          "name": "Poison Attribute Attack",
+          "code": "NPC_POISONATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20687/cachoeira-poluida"
     },
     "20689": {
       "id": 20689,
@@ -49085,7 +51565,20 @@
       "int": 80,
       "dex": 115,
       "luk": 67,
-      "elementLevel": 1
+      "elementLevel": 1,
+      "detailSource": "https://latamro.com/monstro/20689/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20689/dolor-viciada"
     },
     "20690": {
       "id": 20690,
@@ -49114,7 +51607,40 @@
       "int": 120,
       "dex": 90,
       "luk": 77,
-      "elementLevel": 2
+      "elementLevel": 2,
+      "detailSource": "https://latamro.com/monstro/20690/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 11,
+          "name": "Ataque Espiritual",
+          "code": "MG_NAPALMBEAT"
+        },
+        {
+          "id": 13,
+          "name": "Espíritos Anciões",
+          "code": "MG_SOULSTRIKE"
+        },
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 179,
+          "name": "Ataque Atordoante",
+          "code": "NPC_STUNATTACK"
+        },
+        {
+          "id": 191,
+          "name": "Ataque de Elemento Fantasma",
+          "code": "NPC_TELEKINESISATTACK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20690"
     },
     "20699": {
       "id": 20699,
@@ -49143,7 +51669,50 @@
       "int": 68,
       "dex": 113,
       "luk": 80,
-      "elementLevel": 1
+      "elementLevel": 1,
+      "detailSource": "https://latamro.com/monstro/20699/",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 122,
+          "name": "Instalar Mina",
+          "code": "HT_BLASTMINE"
+        },
+        {
+          "id": 149,
+          "name": "Chutar Areia",
+          "code": "TF_SPRINKLESAND"
+        },
+        {
+          "id": 171,
+          "name": "Ataque em Múltiplos Golpes",
+          "code": "NPC_COMBOATTACK"
+        },
+        {
+          "id": 172,
+          "name": "Ataque Guiado",
+          "code": "NPC_GUIDEDATTACK"
+        },
+        {
+          "id": 177,
+          "name": "Ataque Cegante",
+          "code": "NPC_BLINDATTACK"
+        },
+        {
+          "id": 197,
+          "name": "Emoção",
+          "code": "NPC_EMOTION"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20699/bellare-elite"
     }
   }
 }
