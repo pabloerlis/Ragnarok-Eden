@@ -69,7 +69,7 @@ for a in standalone_accesses:
     require(isinstance(a.get("maps"), list) and bool(a["maps"]) and all(map_code(m) and m in data["mapLabels"] for m in a["maps"]), f"Mapas de acesso inválidos: {aid}")
     require(isinstance(a.get("sources"), list) and bool(a["sources"]) and all(k in sources for k in a["sources"]), f"Fontes de acesso inválidas: {aid}")
     require(isinstance(a.get("steps"), list) and bool(a["steps"]) and all(nonempty(step.get("label")) and isinstance(step.get("navi"), list) and all(coordinate(c) for c in step["navi"]) for step in a["steps"]), f"Etapas independentes inválidas: {aid}")
-    require(all(v.get("kind") in ("mob", "item") and integer(v.get("id"), 1) and nonempty(v.get("name")) and nonempty(v.get("role")) and integer(v.get("count"), 1) and v.get("url") == f"https://ragnaplace.com/pt/ro/latam/{v['kind']}/{v['id']}" for v in a.get("visuals", [])), f"Entidades de acesso inválidas: {aid}")
+    require(all(v.get("kind") in ("mob", "item", "npc") and integer(v.get("id"), 1) and nonempty(v.get("name")) and nonempty(v.get("role")) and (coordinate(v.get("coord")) and nonempty(v.get("identitySource")) and "count" not in v if v["kind"]=="npc" else integer(v.get("count"), 1)) and v.get("url") == f"https://ragnaplace.com/pt/ro/latam/{v['kind']}/{v['id']}" for v in a.get("visuals", [])), f"Entidades de acesso inválidas: {aid}")
     if "agency" in a:
         r=a["agency"]
         require(integer(r.get("level"),a["level"]) and r["level"]<=300 and coordinate(r.get("coord")) and r.get("map") in a["maps"] and nonempty(r.get("npc")) and r.get("count")==100 and r.get("resetHour")==4 and integer(r.get("xpBase"),1) and integer(r.get("xpJob"),1), f"Agência inválida: {aid}")
@@ -82,7 +82,9 @@ for a in standalone_accesses:
     for step in a["steps"]:
         require(isinstance(step.get("visualKeys",[]),list) and all(k in keys for k in step.get("visualKeys",[])), f"Entidade de etapa não registrada: {aid}")
         assigned.extend(step.get("visualKeys",[]))
+        require(all(v["coord"] in step["navi"] for v in a.get("visuals",[]) if v["kind"]=="npc" and f"npc:{v['id']}" in step.get("visualKeys",[])), f"Variante NPC fora do ponto da etapa: {aid}")
     require(len(assigned)==len(set(assigned)),f"Entidade independente duplicada entre etapas: {aid}")
+    require(all(f"npc:{v['id']}" in assigned for v in a.get("visuals",[]) if v["kind"]=="npc"),f"Variante NPC sem etapa: {aid}")
     for v in a.get("visuals",[]):
         if "image" in v:
             img=v["image"]

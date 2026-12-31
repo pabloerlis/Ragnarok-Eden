@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.13 — 31/12/2026
+
+- 13 IDs novos: oito pontos de NPC e cinco variantes de script. Ursinho: aproximação, penúltimo, primeiro, Entrada; Vampiro: ambas as fichas de Bruxa (Bomi) no mesmo ponto; Gêmeas: três formas humanoides com alias exato de Kenna #2954 e três formas Vitata independentes. Guia de Gelo agora mostra a alternativa interior #2678 sem substituir o ponto do diário. Eliane é a única ocorrência restante sem ID nas Ilusões (90 geral). [Recibo](identidades-ilusoes-1.30.13.json).
+- Variantes com identificação, coordenada, ficha e suporte à importação; imagens pendentes não contam como incorporadas. Cobertura de NPCs por ponto 394/448, variantes 0/5; 77 IDs, oito mapas, três fotos regionais ainda pendentes. Nenhum raster novo. Catálogo 343 e progresso preservados.
+- Validador, status --check, seis suítes Python e 11 JavaScript sem navegador. Android físico, interop Java e Chromium local pendentes.
+- Próximo passo: agrupamento dos IDs por classe, reutilizar somente correspondências verificadas, resolver a localização exterior de Eliane em jogo.
+
 ## Lote 1.30.12 — 31/12/2026
 
 - Sete fichas de combate nas Ilusões enriquecidas por ID LATAM. Agora 78/79 com atributos e alcance, 77/79 com comportamento, 73/79 com habilidades (355 registros); cinco fontes sem publicação e uma inconclusiva. Mattiliar e Gazeti de Cristal atualizados com valores recentes; as fontes de habilidades são documentadas separadamente. [Recibo](combate-ilusoes-1.30.12.json).

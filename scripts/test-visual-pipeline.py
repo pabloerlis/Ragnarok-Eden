@@ -34,6 +34,21 @@ turtle=next(a for a in plan["standaloneAccesses"] if a["id"]=="ilusao-tartaruga"
 turtle_rows={r["key"]:r["status"] for r in turtle["entities"]}
 assert set(turtle_rows)=={"npc:129","npc:7572","npc:7573","npc:7574","npc:7575","npc:7576","npc:7578","npc:7579","mob:3800","mob:3801","mob:3802","mob:3803","item:7564","item:25271","map:alberta","map:tur_d03_i","map:tur_d04_i"}
 assert turtle_rows["npc:7574"]=="image" and turtle_rows["map:alberta"]=="image"
+bear=next(a for a in plan["standaloneAccesses"] if a["id"]=="ilusao-ursinho")
+assert {r["key"] for r in bear["entities"]} >= {"npc:1512","npc:1513","npc:1520","npc:1521"}
+assert not bear["unresolved"]
+twins=next(a for a in plan["standaloneAccesses"] if a["id"]=="ilusao-gemeas")
+twin_rows={r["key"]:r["status"] for r in twins["entities"]}
+assert all(twin_rows[f"npc:{i}"]=="image" for i in (497,499,501))
+assert all(twin_rows[f"npc:{i}"]=="pending" for i in (496,498,500))
+assert not twins["unresolved"]
+vamp=next(a for a in plan["standaloneAccesses"] if a["id"]=="ilusao-vampiro")
+assert {r["key"] for r in vamp["entities"]} >= {"npc:1770","npc:1771"}
+assert not vamp["unresolved"]
+ice=next(a for a in plan["standaloneAccesses"] if a["id"]=="ilusao-gelo")
+assert "npc:2678" in {r["key"] for r in ice["entities"]}
+assert [r["name"] for r in ice["unresolved"]]==["Eliane"]
+
 luanda=next(a for a in plan["standaloneAccesses"] if a["id"]=="ilusao-luanda")
 assert {r["key"] for r in luanda["entities"]} >= {f"npc:{i}" for i in range(987,997)}
 assert "npc:827" in {r["key"] for r in luanda["entities"]}

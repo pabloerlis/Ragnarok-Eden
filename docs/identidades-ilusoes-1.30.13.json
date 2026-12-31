@@ -1,0 +1,154 @@
+{
+  "version": "1.30.13",
+  "records": [
+    {
+      "coord": "ein_dun01 198/79",
+      "id": 1512,
+      "name": "Ursinho (início da aproximação)",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1512",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/map/ein_dun01"
+    },
+    {
+      "coord": "ein_dun01 196/80",
+      "id": 1520,
+      "name": "Ursinho (penúltimo da fila)",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1520",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/map/ein_dun01"
+    },
+    {
+      "coord": "ein_dun01 189/85",
+      "id": 1513,
+      "name": "Ursinho (primeiro da fila)",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1513",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/map/ein_dun01"
+    },
+    {
+      "coord": "ein_dun01 189/87",
+      "id": 1521,
+      "name": "Entrada",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1521",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/map/ein_dun01"
+    },
+    {
+      "coord": "ant_d02_i 86/189",
+      "id": 497,
+      "name": "Leila (Ruelle) — forma humanoide",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/497/ruelle",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i/jardim-da-percepo",
+      "image": {
+        "path": "assets/npcs/2954.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-84_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "sharedSpriteFromNpc": 2954,
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2954"
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 496,
+      "name": "Leila (Ruelle) — forma Vitata",
+      "role": "Variante da aparição no mesmo ponto",
+      "coord": "ant_d02_i 86/189",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/496",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i/jardim-da-percepo"
+    },
+    {
+      "coord": "ant_d02_i 259/147",
+      "id": 501,
+      "name": "Kharis (Kahris) — forma humanoide",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/501/kahris",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i/jardim-da-percepo",
+      "image": {
+        "path": "assets/npcs/2954.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-84_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "sharedSpriteFromNpc": 2954,
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2954"
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 500,
+      "name": "Kharis (Kahris) — forma Vitata",
+      "role": "Variante da aparição no mesmo ponto",
+      "coord": "ant_d02_i 259/147",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/500",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i/jardim-da-percepo"
+    },
+    {
+      "coord": "ant_d02_i 258/42",
+      "id": 499,
+      "name": "Kharis (Kahris) — forma humanoide",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/499/kahris",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i/jardim-da-percepo",
+      "image": {
+        "path": "assets/npcs/2954.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-84_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "sharedSpriteFromNpc": 2954,
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2954"
+      }
+    },
+    {
+      "kind": "npc",
+      "id": 498,
+      "name": "Kharis (Kahris) — forma Vitata",
+      "role": "Variante da aparição no mesmo ponto",
+      "coord": "ant_d02_i 258/42",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/498",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i/jardim-da-percepo"
+    },
+    {
+      "kind": "npc",
+      "id": 1770,
+      "name": "Bomi (Bruxa no banco LATAM)",
+      "role": "Registro de script ilgf01 — mesmo ponto",
+      "coord": "gef_d01_i 81/135",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1770",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i"
+    },
+    {
+      "kind": "npc",
+      "id": 1771,
+      "name": "Bomi (Bruxa no banco LATAM)",
+      "role": "Registro de script ilgf001 — mesmo ponto",
+      "coord": "gef_d01_i 81/135",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1771",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i"
+    },
+    {
+      "coord": "ice_d03_i 145/25",
+      "id": 2678,
+      "name": "Elysia (ponto interior na base LATAM)",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2678/elysia",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/2678/elysia"
+    }
+  ],
+  "evidence": {
+    "ursinhos": [
+      "https://ragnaplace.com/en/ro/latam/map/ein_dun01",
+      "https://browiki.org/wiki/Ilus%C3%A3o_do_Ursinho"
+    ],
+    "twins": [
+      "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i/jardim-da-percepo",
+      "https://ragnaplace.com/pt/ro/latam/npc/497/ruelle",
+      "https://ragnaplace.com/pt/ro/latam/npc/496/ruelle",
+      "https://ragnaplace.com/pt/ro/latam/npc/499/kahris",
+      "https://ragnaplace.com/pt/ro/latam/npc/501/kahris"
+    ],
+    "alias": "Ruelle #497 lista Kenna #2954 e Kahris #499/#501 em Mesmo sprite; #496/#498/#500 têm lista distinta com Vitata.",
+    "bomi": [
+      "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i",
+      "https://ragnaplace.com/pt/ro/latam/npc/1770/bruxa"
+    ],
+    "eliane": [
+      "https://ragnaplace.com/pt/ro/latam/quest/3450/procure-por-lessnavigreaterelianelessinfogreatericedun021421801010lessinfogreaterlessnavigreater-da-agencia-de-investigacao-ilusional",
+      "https://ragnaplace.com/pt/ro/latam/npc/2678/elysia"
+    ]
+  },
+  "exceptions": [
+    "Eliane permanece sem ID no ponto do diário.",
+    "Bomi: duas variantes registradas sem determinar ordem/arte.",
+    "Não foi criado raster novo."
+  ]
+}

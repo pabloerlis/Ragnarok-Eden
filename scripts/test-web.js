@@ -60,6 +60,7 @@ for(const q of data.quests)for(const m of q.maps)assert.ok(knownKeys.has("map:"+
 for(const [name,r] of Object.entries(data.monsterReferences))assert.ok(knownKeys.has('mob:'+r.id),name);
 for(const r of Object.values(data.itemReferences))assert.ok(knownKeys.has('item:'+r.id));
 for(const k of ['npc:5243','item:2707','item:7160','item:7027','mob:1406'])assert.ok(knownKeys.has(k),k);
+for(const k of ['npc:1512','npc:1520','npc:1513','npc:1521','npc:496','npc:497','npc:498','npc:499','npc:500','npc:501','npc:1770','npc:1771','npc:2678'])assert.ok(knownKeys.has(k),k);
 assert.ok(knownKeys.has('npc:4541'));assert.ok(knownKeys.has('item:6919'));
 for(const k of ['npc:129','npc:7573','npc:7574','npc:7575','npc:7576','npc:7578','npc:7579','mob:3800','mob:3801','mob:3802','mob:3803','item:7564','item:25271','map:tur_d03_i','map:tur_d04_i','map:alberta'])assert.ok(knownKeys.has(k),k);
 const audit=JSON.parse(fs.readFileSync('docs/inventario-visual-lote-02.json','utf8'));
@@ -358,6 +359,18 @@ setImmediate(()=>{
   assert.equal((turtleChain.match(/10 × Batedor Ominoso/g)||[]).length,1);
   assert.match(turtleChain,/Ver ficha online/);
   assert.equal(run("accessVisualImage({kind:'mob',id:999999,name:'Yeti'})"),'');
+  const twinChain=run("accessChainContent(db.standaloneAccesses.find(a=>a.id==='ilusao-gemeas'))");
+  assert.match(twinChain,/forma humanoide/);
+  assert.match(twinChain,/forma Vitata/);
+  assert.match(twinChain,/alt="Leila \(Ruelle\) — forma humanoide"/);
+  assert.equal(run("db.npcReferences['ant_d02_i 86/189'].image.sharedSpriteFromNpc"),2954);
+  assert.match(twinChain,/npc\/496/);
+  const bearChain=run("accessChainContent(db.standaloneAccesses.find(a=>a.id==='ilusao-ursinho'))");
+  assert.match(bearChain,/196\/80/); assert.match(bearChain,/189\/87/);
+  assert.doesNotMatch(bearChain,/Identidade visual pendente/);
+  const vampireChain=run("accessChainContent(db.standaloneAccesses.find(a=>a.id==='ilusao-vampiro'))");
+  assert.match(vampireChain,/npc\/1770/); assert.match(vampireChain,/npc\/1771/);
+
   run("accessQuery='tur_d03_i'");
   assert.equal(run("accessEntries().length"),1);
   run("accessQuery=''");
@@ -552,7 +565,7 @@ setImmediate(()=>{
   assert.match(run("visualSettings()"),/Mapas de missões <b>249\/257/);
   run("window.EdenVisuals.get=()=>''");
 
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>391/440','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>394/448','Variantes de NPC <b>0/5','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>43\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");

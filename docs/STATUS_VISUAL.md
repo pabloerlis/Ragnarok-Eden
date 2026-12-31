@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.30.12** · **343** missões.
-- Placas: **7/7**; pontos NPC/objeto cadastrados: **391/440**.
+- Catálogo: **1.30.13** · **343** missões.
+- Placas: **7/7**; pontos NPC/objeto cadastrados: **394/448**.
 - Monstros nomeados em missões e acessos: **365/376**; itens: **77/84**; mapas: **260/268**.
 - Arquivos raster locais/agrupados: **1241**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **10,981,108** bytes / 32 MiB.
+- Manifesto: **256/300** arquivos · **10,987,650** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -43,12 +43,12 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 
 ## Fila de IDs estruturados
 
-- **67** IDs distintos sem imagem: NPC/objeto: 49, Monstros: 11, Itens: 7.
+- **77** IDs distintos sem imagem: NPC/objeto: 59, Monstros: 11, Itens: 7.
 - Objetos regionais sem ID numérico: **3/3** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.
 - **8** mapas sem imagem (códigos exatos), incluindo acessos independentes. Aparecem em mapPending; o recorte directPending só contém mapas das placas.
 - Ocorrências com imagem por classe de NPC/objeto scriptado, sem ID LATAM de navegação: **66** (separadas da contagem de IDs).
 - Destas ocorrências sem imagem, **16** são pontos de interação sem sprite próprio documentados; continuam sem captura de cenário.
-- Itens Éden sem identidade: 0; ocorrências ainda sem ID e sem imagem (episódios e rotas): 95.
+- Itens Éden sem identidade: 0; ocorrências ainda sem ID e sem imagem (episódios e rotas): 90.
 
 ## Episódios e acessos
 
@@ -66,12 +66,12 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 | Acesso | NPC/objeto | Monstros | Itens | Mapas | Ocorrências sem ID |
 |---|---:|---:|---:|---:|---:|
 | Ilusão da Lua | 0/6 | 0/1 | 0/1 | 4/5 | 0 |
-| Ilusão do Gelo | 0/2 | 0/4 | 0/1 | 1/2 | 1 |
-| Ilusão do Vampiro | 0/7 | 0/2 | 0/3 | 1/2 | 1 |
+| Ilusão do Gelo | 0/3 | 0/4 | 0/1 | 1/2 | 1 |
+| Ilusão do Vampiro | 0/9 | 0/2 | 0/3 | 1/2 | 0 |
 | Ilusão do Mar | 1/6 | 3/3 | 0/3 | 3/4 | 0 |
 | Ilusão da Tartaruga | 1/8 | 0/4 | 0/2 | 1/3 | 0 |
-| Ilusão do Ursinho | 2/4 | 5/5 | 0/1 | 3/3 | 2 |
-| Ilusão das Gêmeas | 1/4 | — | 0/1 | 1/2 | 2 |
+| Ilusão do Ursinho | 2/8 | 5/5 | 0/1 | 3/3 | 0 |
+| Ilusão das Gêmeas | 4/10 | — | 0/1 | 1/2 | 0 |
 | Ilusão de Luanda | 1/11 | — | — | 2/2 | 0 |
 | Ilusão do Labirinto | 2/9 | — | — | 3/4 | 0 |
 
