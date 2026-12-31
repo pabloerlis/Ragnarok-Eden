@@ -544,7 +544,7 @@ function accessDisclosure(cls,title,part,attrs,lazy,content){
 }
 function accessCoordinate(coord){
   const code=coord.split(' ')[0];
-  return '<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(coord)+'</div>'+npcReferenceLink(coord);
+  return '<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(coord)+pendingMapLink(code)+'</div>'+npcReferenceLink(coord);
 }
 function accessPhaseContent(p){
   return p.steps.map(step=>'<div class="map-section"><strong>'+esc(step.title)+'</strong><p>'+esc(step.text)+'</p>'+step.navi.map(accessCoordinate).join('')+accessRouteVisuals(step)+'</div>').join('');

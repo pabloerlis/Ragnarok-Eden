@@ -370,6 +370,13 @@ setImmediate(()=>{
   assert.equal(run("db.npcReferences['prt_elib 57/18'].id"),6198);
   assert.equal(run("accessVisualImage({kind:'npc',id:496,name:'Leila',mobSprite:{id:1,name:'Vitata Diligente',evidence:'https://ragnaplace.com/pt/ro/latam/npc/496/ruelle'}})"),'');
   assert.equal(run("accessVisualImage({kind:'npc',id:496,name:'Leila',mobSprite:{id:21394,name:'Vitata Diligente',evidence:'https://ragnaplace.com/pt/ro/latam/npc/498/kahris'}})"),'');
+  assert.match(run("accessCoordinate('gef_dun01 132/223')"),/alt="Grimm"/);
+  for(const [code,source] of Object.entries({anthell02:'https://ragnaplace.com/pt/ro/latam/map/anthell02/formigueiro-infernal-2',prt_elib:'https://latamro.com/mapa/prt_elib/',prt_fild01:'https://ragnaplace.com/pt/ro/latam/map/prt_fild01/arredores-de-prontera-1'})){
+    assert.equal(data.mapLinks[code],source);
+    const html=run('accessCoordinate('+JSON.stringify(code+' 1/1')+')');
+    assert.ok(html.includes(source),code);
+    assert.match(html,/Ver mapa online/);
+  }
   const bearChain=run("accessChainContent(db.standaloneAccesses.find(a=>a.id==='ilusao-ursinho'))");
   assert.match(bearChain,/196\/80/); assert.match(bearChain,/189\/87/);
   assert.doesNotMatch(bearChain,/Identidade visual pendente/);
@@ -570,7 +577,7 @@ setImmediate(()=>{
   assert.match(run("visualSettings()"),/Mapas de missões <b>249\/257/);
   run("window.EdenVisuals.get=()=>''");
 
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>408/448','Variantes de NPC <b>3/5','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>409/448','Variantes de NPC <b>3/5','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>43\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");

@@ -14,7 +14,7 @@ for row in receipt["images"]:
 catalog=json.loads((ROOT/"web/quests.json").read_text())
 reuse=runpy.run_path(str(ROOT/"scripts/reuse-npc-sprites.py"))
 alias_count=0
-for receipt_path in sorted((ROOT/"docs").glob("visual-reuso-sprites-*.json"))+[ROOT/"docs/aliases-ilusoes-1.30.14.json"]:
+for receipt_path in sorted((ROOT/"docs").glob("visual-reuso-sprites-*.json"))+sorted((ROOT/"docs").glob("aliases-ilusoes-*.json")):
     alias_receipt=json.loads(receipt_path.read_text())
     assert reuse["apply"](catalog,alias_receipt["aliases"])==alias_receipt["aliases"]
     for row in alias_receipt["aliases"]:

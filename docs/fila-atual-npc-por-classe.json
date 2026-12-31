@@ -1,10 +1,10 @@
 {
   "schema": 1,
-  "catalogVersion": "1.30.14",
+  "catalogVersion": "1.30.15",
   "note": "Classes confirmadas por evidências históricas; candidato local não é imagem instalada. Consultar as fontes antes de vincular.",
-  "pendingNpcIds": 42,
-  "identifiedNpcIds": 37,
-  "distinctClasses": 30,
+  "pendingNpcIds": 41,
+  "identifiedNpcIds": 41,
+  "distinctClasses": 31,
   "classes": [
     {
       "spriteId": 78,
@@ -94,6 +94,28 @@
       "spriteId": 92,
       "localCandidates": [],
       "entities": [
+        {
+          "id": 5438,
+          "name": "Jovem",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/5438"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "pay_arche 48/137"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-lua",
+              "title": "Ilusão da Lua",
+              "coord": "pay_arche 48/137"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.15.json"
+          ]
+        },
         {
           "id": 5449,
           "name": "Arthur",
@@ -851,6 +873,78 @@
       ]
     },
     {
+      "spriteId": 10290,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 1512,
+          "name": "Ursinho (início da aproximação)",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/1512"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ein_dun01 198/79"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-ursinho",
+              "title": "Ilusão do Ursinho",
+              "coord": "ein_dun01 198/79"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.15.json"
+          ]
+        },
+        {
+          "id": 1513,
+          "name": "Ursinho (primeiro da fila)",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/1513"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ein_dun01 189/85"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-ursinho",
+              "title": "Ilusão do Ursinho",
+              "coord": "ein_dun01 189/85"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.15.json"
+          ]
+        },
+        {
+          "id": 1520,
+          "name": "Ursinho (penúltimo da fila)",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/1520"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ein_dun01 196/80"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-ursinho",
+              "title": "Ilusão do Ursinho",
+              "coord": "ein_dun01 196/80"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.15.json"
+          ]
+        }
+      ]
+    },
+    {
       "spriteId": 10311,
       "localCandidates": [],
       "entities": [
@@ -991,102 +1085,6 @@
       ]
     }
   ],
-  "unknownClasses": [
-    {
-      "id": 1512,
-      "name": "Ursinho (início da aproximação)",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/1512"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "ein_dun01 198/79"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-ursinho",
-          "title": "Ilusão do Ursinho",
-          "coord": "ein_dun01 198/79"
-        }
-      ]
-    },
-    {
-      "id": 1513,
-      "name": "Ursinho (primeiro da fila)",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/1513"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "ein_dun01 189/85"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-ursinho",
-          "title": "Ilusão do Ursinho",
-          "coord": "ein_dun01 189/85"
-        }
-      ]
-    },
-    {
-      "id": 1520,
-      "name": "Ursinho (penúltimo da fila)",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/1520"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "ein_dun01 196/80"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-ursinho",
-          "title": "Ilusão do Ursinho",
-          "coord": "ein_dun01 196/80"
-        }
-      ]
-    },
-    {
-      "id": 1823,
-      "name": "Grimm",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/1823"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "gef_dun01 132/223"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-vampiro",
-          "title": "Ilusão do Vampiro",
-          "coord": "gef_dun01 132/223"
-        }
-      ]
-    },
-    {
-      "id": 5438,
-      "name": "Jovem",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/5438"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "pay_arche 48/137"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-lua",
-          "title": "Ilusão da Lua",
-          "coord": "pay_arche 48/137"
-        }
-      ]
-    }
-  ],
+  "unknownClasses": [],
   "conflicts": []
 }

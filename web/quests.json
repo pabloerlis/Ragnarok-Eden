@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.14",
+  "version": "1.30.15",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-31",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -17783,7 +17783,10 @@
     "tur_d04_i": "Ilusão da Tartaruga (2)",
     "pay_d03_i": "Ilusão da Lua",
     "ice_d03_i": "Ilusão do Gelo",
-    "gef_d01_i": "Ilusão do Vampiro"
+    "gef_d01_i": "Ilusão do Vampiro",
+    "anthell02": "Formigueiro Infernal (2)",
+    "prt_elib": "Biblioteca Leste de Prontera",
+    "prt_fild01": "Arredores de Prontera (1)"
   },
   "sourceLabels": {
     "eden": "RagnaPlace · catálogo comunitário do Éden",
@@ -18699,7 +18702,10 @@
     "tur_d04_i": "https://ragnaplace.com/pt/ro/latam/map/tur_d04_i",
     "pay_d03_i": "https://ragnaplace.com/pt/ro/latam/map/pay_d03_i",
     "ice_d03_i": "https://ragnaplace.com/pt/ro/latam/map/ice_d03_i",
-    "gef_d01_i": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i"
+    "gef_d01_i": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i",
+    "anthell02": "https://ragnaplace.com/pt/ro/latam/map/anthell02/formigueiro-infernal-2",
+    "prt_elib": "https://latamro.com/mapa/prt_elib/",
+    "prt_fild01": "https://ragnaplace.com/pt/ro/latam/map/prt_fild01/arredores-de-prontera-1"
   },
   "audit": {
     "date": "2026-12-20",
@@ -24462,7 +24468,14 @@
       "id": 1823,
       "name": "Grimm",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/1823",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/1823/grimm"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/1823/grimm",
+      "image": {
+        "path": "assets/npcs/7604.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-110_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7604/capitao-expedito",
+        "sharedSpriteFromNpc": 7604
+      }
     },
     "gef_d01_i 122/237": {
       "id": 1755,

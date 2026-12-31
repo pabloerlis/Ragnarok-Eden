@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.30.15",
+  "aliases": [
+    {
+      "id": 1823,
+      "donor": 7604,
+      "map": "gef_dun01",
+      "x": 132,
+      "y": 223,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7604/capitao-expedito",
+      "spriteId": 110,
+      "classEvidence": "https://ragnaplace.com/pt/ro/sprite/110/jt4mminister",
+      "name": "Grimm",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1823",
+      "path": "assets/npcs/7604.png",
+      "sha256": "b89a82e9fca5a0d7a17651b8ca8eee069488af8438aad48f6593af7c9edcaa15"
+    }
+  ],
+  "npcClasses": [
+    {
+      "id": 1512,
+      "kind": "npc",
+      "spriteId": 10290,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1502/1502",
+      "classEvidence": "https://ragnaplace.com/pt/ro/sprite/10290",
+      "coord": "ein_dun01 198/79"
+    },
+    {
+      "id": 1513,
+      "kind": "npc",
+      "spriteId": 10290,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1502/1502",
+      "classEvidence": "https://ragnaplace.com/pt/ro/sprite/10290",
+      "coord": "ein_dun01 189/85"
+    },
+    {
+      "id": 1520,
+      "kind": "npc",
+      "spriteId": 10290,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1502/1502",
+      "classEvidence": "https://ragnaplace.com/pt/ro/sprite/10290",
+      "coord": "ein_dun01 196/80"
+    },
+    {
+      "id": 1823,
+      "kind": "npc",
+      "spriteId": 110,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1823/grimm",
+      "classEvidence": "https://ragnaplace.com/pt/ro/sprite/110/jt4mminister",
+      "coord": "gef_dun01 132/223"
+    },
+    {
+      "id": 5438,
+      "kind": "npc",
+      "spriteId": 92,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5438/jovem",
+      "classEvidence": "https://ragnaplace.com/pt/ro/sprite/92/jt4f03",
+      "coord": "pay_arche 48/137"
+    }
+  ],
+  "mapReferences": [
+    {
+      "code": "anthell02",
+      "name": "Formigueiro Infernal (2)",
+      "source": "https://ragnaplace.com/pt/ro/latam/map/anthell02/formigueiro-infernal-2"
+    },
+    {
+      "code": "prt_elib",
+      "name": "Biblioteca Leste de Prontera",
+      "source": "https://latamro.com/mapa/prt_elib/"
+    },
+    {
+      "code": "prt_fild01",
+      "name": "Arredores de Prontera (1)",
+      "source": "https://ragnaplace.com/pt/ro/latam/map/prt_fild01/arredores-de-prontera-1"
+    }
+  ],
+  "note": "Somente Grimm tem correspondência local. Os três Ursinhos e Jovem não têm PNG de classe comprovado. Os três mapas têm ficha, não imagem."
+}

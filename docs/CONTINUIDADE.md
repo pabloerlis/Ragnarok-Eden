@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.15 — 31/12/2026
+
+- Grimm #1823 no Vampiro reutiliza classe #110 do Capitão Expedito #7604. Classes dos três Ursinhos (#10290) e Jovem (#92) documentadas; nenhuma correspondência local para esses quatro. Todos os NPCs pendentes agora têm classe identificada (41 IDs, 31 grupos). [Recibo](aliases-ilusoes-1.30.15.json).
+- Formigueiro Infernal (2), Biblioteca Leste de Prontera e Arredores de Prontera (1) com rótulos e fichas LATAM por código exato. Etapas de acesso sem minimapa mostram a consulta online quando a fonte corresponde ao mapa. Links não contam como imagem. Cobertura 409/448 pontos NPC, 59 IDs pendentes, oito mapas e três objetos regionais. Sem raster novo, 343 missões preservadas.
+- Validador, fila e status, seis suítes Python e onze JavaScript sem navegador. Chromium, Android físico e interop Java pendentes.
+- Próximo passo: cruzar recursos de monstros/itens por ID exato; importar material efetivamente disponível e continuar enriquecimento verificável das Ilusões se faltarem recursos; ver RETOMADA.md.
+
 ## Lote 1.30.14 — 31/12/2026
 
 - 14 aliases de retratos de NPC por classe idêntica e três formas Vitata nas Gêmeas com sprite do monstro #21394 já existente. Jeremias exterior (prt_elib 57/18) corrigido de #3023 para #6198. [Recibo](aliases-ilusoes-1.30.14.json).
