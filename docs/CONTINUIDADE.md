@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.12 — 31/12/2026
+
+- Sete fichas de combate nas Ilusões enriquecidas por ID LATAM. Agora 78/79 com atributos e alcance, 77/79 com comportamento, 73/79 com habilidades (355 registros); cinco fontes sem publicação e uma inconclusiva. Mattiliar e Gazeti de Cristal atualizados com valores recentes; as fontes de habilidades são documentadas separadamente. [Recibo](combate-ilusoes-1.30.12.json).
+- Cinco NPCs/objetos identificados: Jovem #5438, Jeremias #3024, Guarda #2949, Rista #2945 e Totem #827. Seis ocorrências ilusionais ainda sem ID. Cobertura visual: 391/440 NPCs/objetos; 67 IDs, oito mapas e três fotos regionais pendentes. Nenhum raster novo; 343 missões e progresso preservados.
+- Validador, status --check, seis suítes Python e 11 suítes JavaScript sem navegador aprovados. Interoperabilidade Java, Chromium e Android físico não verificados localmente.
+- Próximo passo: resolver seis ocorrências restantes, avançar fila visual e revisar pendências de combate explícitas. Ver RETOMADA.md.
+
 ## Lote 1.30.11 — 31/12/2026
 
 - 21 pontos novos de NPC/objeto identificados nos acessos, incluindo sete vórtices de Luanda. Coordenadas de Vrid, Jojo, Qing e Steven conferidas; Steven 1481 corrigido para 133/233 e 1477 em 170/193. Agência: Zeroker tem dois pontos explicitamente diferenciados (lista LATAM versus guia/diário). Grimm e Kesis reconciliados com IDs atuais. [Recibo](identidades-ilusoes-1.30.11.json).

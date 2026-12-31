@@ -1,0 +1,213 @@
+{
+  "version": "1.30.12",
+  "combat": [
+    {
+      "id": 3750,
+      "source": "https://latamro.com/monstro/3750/",
+      "before": {
+        "level": 131,
+        "hp": 42246,
+        "hit": 460,
+        "flee": 444,
+        "attack": "992",
+        "magicAttack": "407",
+        "range": null,
+        "res": null,
+        "mres": null,
+        "classification": null
+      },
+      "after": {
+        "level": 137,
+        "hp": 242246,
+        "hit": 466,
+        "flee": 475,
+        "attack": "1.716 – 2.461",
+        "magicAttack": "407 – 560",
+        "range": 1,
+        "res": 0,
+        "mres": 0,
+        "classification": "Normal"
+      },
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ]
+    },
+    {
+      "id": 3755,
+      "source": "https://latamro.com/monstro/3755/",
+      "before": {
+        "attack": null,
+        "flee": 276,
+        "range": null,
+        "res": null,
+        "mres": null,
+        "classification": null
+      },
+      "after": {
+        "attack": "131",
+        "flee": 301,
+        "range": 0,
+        "res": 0,
+        "mres": 0,
+        "classification": "Normal"
+      },
+      "behavior": [
+        "Imóvel"
+      ]
+    },
+    {
+      "id": 3764,
+      "source": "https://latamro.com/monstro/3764/",
+      "before": {
+        "hit": null,
+        "flee": null,
+        "attack": null,
+        "magicAttack": null,
+        "mdef": null,
+        "res": null,
+        "mres": null,
+        "range": null,
+        "str": null,
+        "agi": null,
+        "vit": null,
+        "int": null,
+        "dex": null,
+        "luk": null,
+        "classification": null
+      },
+      "after": {
+        "hit": 407,
+        "flee": 543,
+        "attack": "1.800 – 2.591",
+        "magicAttack": "576 – 793",
+        "mdef": 90,
+        "res": 0,
+        "mres": 0,
+        "range": 1,
+        "str": 101,
+        "agi": 89,
+        "vit": 60,
+        "int": 205,
+        "dex": 255,
+        "luk": 124,
+        "classification": "Normal",
+        "def": 20
+      },
+      "behavior": [
+        "Normal"
+      ]
+    },
+    {
+      "id": 3792,
+      "source": "https://latamro.com/monstro/3792/",
+      "before": {
+        "hp": 117139,
+        "expBase": 6755,
+        "expJob": 6454,
+        "hit": 380,
+        "flee": 415,
+        "attack": "1832",
+        "magicAttack": "361",
+        "range": null,
+        "res": null,
+        "mres": null,
+        "classification": null
+      },
+      "after": {
+        "hp": 57541,
+        "expBase": 9652,
+        "expJob": 4103,
+        "hit": 380,
+        "flee": 440,
+        "attack": "1.533 – 2.174",
+        "magicAttack": "361 – 514",
+        "range": 10,
+        "res": 0,
+        "mres": 0,
+        "classification": "Normal"
+      },
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo ao atacar"
+      ]
+    },
+    {
+      "id": 3793,
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3793/yeti-de-cristal",
+      "before": {
+        "range": null
+      },
+      "after": {
+        "range": 2
+      },
+      "behavior": [
+        "Enfurecido",
+        "Troca de alvo ao ser atacado (corpo a corpo)",
+        "Troca de alvo ao ser atacado (perseguindo)"
+      ]
+    },
+    {
+      "id": 3794,
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3794/de-titan-de-hielo-furioso",
+      "before": {},
+      "after": {},
+      "behavior": [
+        "Enfurecido",
+        "Troca de alvo ao ser atacado (corpo a corpo)",
+        "Troca de alvo ao ser atacado (perseguindo)"
+      ]
+    },
+    {
+      "id": 3795,
+      "source": "https://ragnaplace.com/pt/laro-pt/mob/3795",
+      "before": {},
+      "after": {},
+      "behavior": [
+        "Agressivo"
+      ]
+    }
+  ],
+  "npc": [
+    {
+      "coord": "pay_arche 48/137",
+      "id": 5438,
+      "name": "Jovem",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5438",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_arche/vila-dos-arqueiros"
+    },
+    {
+      "coord": "izlude 132/54",
+      "id": 3024,
+      "name": "Jeremias",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3024",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/izlude/izlude"
+    },
+    {
+      "coord": "iz_d04_i 129/232",
+      "id": 2949,
+      "name": "Guarda",
+      "url": "https://ragnaplace.com/en/ro/latam/npc/2949/gatekeeper",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/map/iz_d04_i"
+    },
+    {
+      "coord": "iz_d04_i 127/224",
+      "id": 2945,
+      "name": "Rista",
+      "url": "https://ragnaplace.com/en/ro/latam/npc/2945/rista",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/map/iz_d04_i"
+    },
+    {
+      "coord": "beach_dun2 245/251",
+      "id": 827,
+      "name": "Totem (IL_Luanda)",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/827",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/beach_dun2/luanda-a-caverna-do-norte"
+    }
+  ],
+  "exceptions": [
+    "Bomi e as aparições Ruelle/Kahris continuam ambíguas (dois IDs por ponto).",
+    "Eliane e os ursinhos/entrada continuam sem identidade confirmada.",
+    "Não foi adicionado arquivo de imagem."
+  ]
+}

@@ -109,6 +109,15 @@ setImmediate(()=>{
   assert.match(run("entityCombatCards([{kind:'mob',id:1775,name:'Yeti'}])"),/Melhor dano: Vento · 175%/);
   assert.equal(run("entityCombatCards([{kind:'mob',id:999999,name:'Yeti'},{kind:'item',id:1775,name:'Yeti'}])"),'');
   assert.equal(Object.keys(data.campaignMonsterProfiles).length,79);
+  const illusionCombat=[3750,3755,3764,3792,3793,3794,3795].map(id=>data.campaignMonsterProfiles[id]);
+  assert.ok(illusionCombat.every(p=>['str','agi','vit','int','dex','luk','range'].every(k=>Number.isInteger(p[k]))&&p.behavior.length));
+  assert.equal(illusionCombat[0].hp,242246); assert.equal(illusionCombat[0].level,137);
+  assert.equal(illusionCombat[3].hp,57541); assert.equal(illusionCombat[3].expBase,9652); assert.equal(illusionCombat[3].expJob,4103);
+  assert.equal(illusionCombat.reduce((n,p)=>n+(p.skills||[]).length,0),30);
+  assert.equal(illusionCombat[6].skillsStatus,'unpublished');
+  assert.match(run("entityCombatCards([{kind:'mob',id:3750,name:'Mattiliar'}])"),/Habilidades registradas/);
+  assert.match(run("entityCombatCards([{kind:'mob',id:3795,name:'Cristal de Gelo'}])"),/A fonte LATAM não publica dados de habilidades/);
+
   assert.equal(data.campaignMonsterProfiles[20347].expBase,0); assert.equal(data.campaignMonsterProfiles[20346].expBase,1200000);
   assert.match(run("entityCombatCards([{kind:'mob',id:20347,name:'Miguel (história)'}])"),/8\.600\.000/);
   assert.match(run("entityCombatCards([{kind:'mob',id:20347,name:'Miguel (história)'}])"),/Melhor dano: Terra · 200%/);
@@ -543,7 +552,7 @@ setImmediate(()=>{
   assert.match(run("visualSettings()"),/Mapas de missões <b>249\/257/);
   run("window.EdenVisuals.get=()=>''");
 
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>391/435','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>391/440','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>43\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");

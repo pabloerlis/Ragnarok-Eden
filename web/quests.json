@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.11",
+  "version": "1.30.12",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-31",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -20009,11 +20009,11 @@
     "monsterSkillRecords": 1275,
     "monsterSkillsUnpublished": 14,
     "monsterBehaviorVerified": 345,
-    "campaignMonsterSkillsVerified": 67,
-    "campaignMonsterSkillRecords": 325,
-    "campaignMonsterSkillsUnpublished": 4,
-    "campaignMonsterBehaviorVerified": 71,
-    "campaignMonsterDetailedAttributesVerified": 73,
+    "campaignMonsterSkillsVerified": 73,
+    "campaignMonsterSkillRecords": 355,
+    "campaignMonsterSkillsUnpublished": 5,
+    "campaignMonsterBehaviorVerified": 77,
+    "campaignMonsterDetailedAttributesVerified": 78,
     "campaignMonsterDetailAuditDate": "2026-12-31"
   },
   "npcReferences": {
@@ -24534,6 +24534,36 @@
       "name": "Vórtex",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/996",
       "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    "pay_arche 48/137": {
+      "id": 5438,
+      "name": "Jovem",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5438",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_arche/vila-dos-arqueiros"
+    },
+    "izlude 132/54": {
+      "id": 3024,
+      "name": "Jeremias",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3024",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/izlude/izlude"
+    },
+    "iz_d04_i 129/232": {
+      "id": 2949,
+      "name": "Guarda",
+      "url": "https://ragnaplace.com/en/ro/latam/npc/2949/gatekeeper",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/map/iz_d04_i"
+    },
+    "iz_d04_i 127/224": {
+      "id": 2945,
+      "name": "Rista",
+      "url": "https://ragnaplace.com/en/ro/latam/npc/2945/rista",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/map/iz_d04_i"
+    },
+    "beach_dun2 245/251": {
+      "id": 827,
+      "name": "Totem (IL_Luanda)",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/827",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/beach_dun2/luanda-a-caverna-do-norte"
     }
   },
   "boardReferences": {
@@ -28420,9 +28450,6 @@
           "label": "Procure o Jovem na Vila dos Arqueiros.",
           "navi": [
             "pay_arche 48/137"
-          ],
-          "pendingNpcs": [
-            "Jovem"
           ]
         },
         {
@@ -28756,13 +28783,10 @@
           ]
         },
         {
-          "label": "Aproxime-se de Gael no ponto de entrada e depois fale com Jeremias dentro do Túnel Abismal.",
+          "label": "Aproxime-se de Gael para que Jeremias apareça no ponto 132/54; fale com Jeremias dentro do Túnel Abismal.",
           "navi": [
             "izlude 132/54",
             "iz_d04_i 127/228"
-          ],
-          "pendingNpcs": [
-            "Gael (entrada)"
           ]
         },
         {
@@ -28790,9 +28814,6 @@
           "label": "A partir do nível 180, fale com o Guarda para entrar no Templo Abismal.",
           "navi": [
             "iz_d04_i 129/232"
-          ],
-          "pendingNpcs": [
-            "Guarda"
           ]
         }
       ],
@@ -29238,19 +29259,16 @@
       "type": "quest",
       "title": "Ilusão de Luanda",
       "level": 160,
-      "navi": "beach_dun2 244/251",
+      "navi": "beach_dun2 245/251",
       "note": "Nível base 160. A entrada pelo totem permite acessar o mapa e as diárias; a história dos vórtices é opcional e depende de eventos em dias e horários específicos.",
       "maps": [
         "com_d02_i"
       ],
       "steps": [
         {
-          "label": "Examine o totem no segundo piso da Caverna de Comodo para entrar.",
+          "label": "Examine o totem na Caverna Norte de Comodo. A lista LATAM marca 245/251 (guia: 244/251).",
           "navi": [
-            "beach_dun2 244/251"
-          ],
-          "pendingNpcs": [
-            "Totem"
+            "beach_dun2 245/251"
           ]
         },
         {
@@ -52872,8 +52890,8 @@
     "3764": {
       "id": 3764,
       "name": "Veritas",
-      "source": "https://ragnaplace.com/pt/ro/latam/mob/3764",
-      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3764",
+      "source": "https://latamro.com/monstro/3764/",
+      "detailSource": "https://latamro.com/monstro/3764/",
       "level": 118,
       "hp": 121847,
       "race": "Morto-vivo",
@@ -52883,27 +52901,87 @@
       "expBase": 8599,
       "expJob": 7695,
       "behavior": [
-        "Passivo"
-      ]
+        "Normal"
+      ],
+      "hit": 407,
+      "flee": 543,
+      "attack": "1.800 – 2.591",
+      "magicAttack": "576 – 793",
+      "mdef": 90,
+      "res": 0,
+      "mres": 0,
+      "range": 1,
+      "str": 101,
+      "agi": 89,
+      "vit": 60,
+      "int": 205,
+      "dex": 255,
+      "luk": 124,
+      "classification": "Normal",
+      "sourceNote": "A fonte LATAMRO usa Wizard of Truth para o mesmo ID 3764; Veritas é o nome na missão. Comportamento Normal na fonte de atributos; RagnaPlace o classifica como Passivo. Não implica ausência de ataques.",
+      "def": 20,
+      "skills": [
+        {
+          "id": 18,
+          "name": "Barreira de Fogo",
+          "code": "MG_FIREWALL"
+        },
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 83,
+          "name": "Chuva de Meteoros",
+          "code": "WZ_METEOR"
+        },
+        {
+          "id": 85,
+          "name": "Ira de Thor",
+          "code": "WZ_VERMILION"
+        },
+        {
+          "id": 86,
+          "name": "Esfera d’Água",
+          "code": "WZ_WATERBALL"
+        },
+        {
+          "id": 89,
+          "name": "Nevasca",
+          "code": "WZ_STORMGUST"
+        },
+        {
+          "id": 91,
+          "name": "Fúria da Terra",
+          "code": "WZ_HEAVENDRIVE"
+        },
+        {
+          "id": 682,
+          "name": "Fala",
+          "code": "NPC_TALK"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3764/veritas"
     },
     "3792": {
       "id": 3792,
       "name": "Gazeti de Cristal",
-      "source": "https://ragnaplace.com/pt/ro/latam/mob/3792",
-      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3792",
+      "source": "https://latamro.com/monstro/3792/",
+      "detailSource": "https://latamro.com/monstro/3792/",
       "level": 126,
-      "hp": 117139,
+      "hp": 57541,
       "race": "Demônio",
       "size": "Médio",
       "element": "Água",
       "elementLevel": 1,
-      "expBase": 6755,
-      "expJob": 6454,
-      "attack": "1832",
-      "magicAttack": "361",
+      "expBase": 9652,
+      "expJob": 4103,
+      "attack": "1.533 – 2.174",
+      "magicAttack": "361 – 514",
       "mdef": 42,
       "hit": 380,
-      "flee": 415,
+      "flee": 440,
       "str": 125,
       "int": 56,
       "agi": 54,
@@ -52911,13 +52989,44 @@
       "vit": 64,
       "luk": 62,
       "def": 141,
-      "attackBasis": "base"
+      "range": 10,
+      "res": 0,
+      "mres": 0,
+      "classification": "Normal",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo ao atacar"
+      ],
+      "sourceNote": "Atributos do patch LATAM de 22/12/2026. RagnaPlace ainda lista HP 117.139 e EXP 6.755/6.454. Habilidades registradas separadamente; o comportamento adicional de detecção consta somente na ficha RagnaPlace.",
+      "skills": [
+        {
+          "id": 14,
+          "name": "Lanças de Gelo",
+          "code": "MG_COLDBOLT"
+        },
+        {
+          "id": 172,
+          "name": "Ataque Guiado",
+          "code": "NPC_GUIDEDATTACK"
+        },
+        {
+          "id": 184,
+          "name": "Ataque de Elemento Água",
+          "code": "NPC_WATERATTACK"
+        },
+        {
+          "id": 249,
+          "name": "Bloqueio",
+          "code": "CR_AUTOGUARD"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3792/gazeti-de-cristal"
     },
     "3793": {
       "id": 3793,
       "name": "Yeti de Cristal",
       "source": "https://ragnaplace.com/pt/ro/latam/mob/3793",
-      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3793",
+      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3793/yeti-de-cristal",
       "level": 129,
       "hp": 105290,
       "race": "Amorfo",
@@ -52938,13 +53047,57 @@
       "vit": 97,
       "luk": 71,
       "def": 195,
-      "attackBasis": "base"
+      "attackBasis": "base",
+      "range": 2,
+      "behavior": [
+        "Enfurecido",
+        "Troca de alvo ao ser atacado (corpo a corpo)",
+        "Troca de alvo ao ser atacado (perseguindo)"
+      ],
+      "skills": [
+        {
+          "id": 5,
+          "name": "Golpe Fulminante",
+          "code": "SM_BASH"
+        },
+        {
+          "id": 8,
+          "name": "Vigor",
+          "code": "SM_ENDURE"
+        },
+        {
+          "id": 88,
+          "name": "Congelar",
+          "code": "WZ_FROSTNOVA"
+        },
+        {
+          "id": 110,
+          "name": "Martelo de Thor",
+          "code": "BS_HAMMERFALL"
+        },
+        {
+          "id": 170,
+          "name": "Ataque que Ignora a Defesa",
+          "code": "NPC_CRITICALSLASH"
+        },
+        {
+          "id": 184,
+          "name": "Ataque de Elemento Água",
+          "code": "NPC_WATERATTACK"
+        },
+        {
+          "id": 249,
+          "name": "Bloqueio",
+          "code": "CR_AUTOGUARD"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3793/yeti-de-cristal"
     },
     "3794": {
       "id": 3794,
       "name": "Titã de Cristal",
       "source": "https://ragnaplace.com/pt/ro/latam/mob/3794",
-      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3794",
+      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3794/de-titan-de-hielo-furioso",
       "level": 133,
       "hp": 137656,
       "race": "Amorfo",
@@ -52966,13 +53119,46 @@
       "luk": 56,
       "range": 1,
       "def": 644,
-      "attackBasis": "base"
+      "attackBasis": "base",
+      "behavior": [
+        "Enfurecido",
+        "Troca de alvo ao ser atacado (corpo a corpo)",
+        "Troca de alvo ao ser atacado (perseguindo)"
+      ],
+      "skills": [
+        {
+          "id": 15,
+          "name": "Rajada Congelante",
+          "code": "MG_FROSTDIVER"
+        },
+        {
+          "id": 110,
+          "name": "Martelo de Thor",
+          "code": "BS_HAMMERFALL"
+        },
+        {
+          "id": 171,
+          "name": "Ataque em múltiplas etapas",
+          "code": "NPC_COMBOATTACK"
+        },
+        {
+          "id": 184,
+          "name": "Ataque de Elemento Água",
+          "code": "NPC_WATERATTACK"
+        },
+        {
+          "id": 671,
+          "name": "Espelho Mágico",
+          "code": "NPC_MAGICMIRROR"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3794/de-titan-de-hielo-furioso"
     },
     "3795": {
       "id": 3795,
       "name": "Cristal de Gelo",
       "source": "https://ragnaplace.com/pt/ro/latam/mob/3795",
-      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3795",
+      "detailSource": "https://ragnaplace.com/pt/laro-pt/mob/3795",
       "level": 135,
       "hp": 1012,
       "race": "Amorfo",
@@ -52994,26 +53180,32 @@
       "luk": 1,
       "range": 3,
       "def": 50,
-      "attackBasis": "base"
+      "attackBasis": "base",
+      "behavior": [
+        "Agressivo"
+      ],
+      "sourceNote": "Ficha LATAM histórica (laRO PT) declara ausência de dados publicados de habilidades, não ausência de habilidades no jogo.",
+      "skillsStatus": "unpublished",
+      "skillsEvidence": "https://ragnaplace.com/pt/laro-pt/mob/3795"
     },
     "3750": {
       "id": 3750,
       "name": "Mattiliar",
-      "source": "https://ragnaplace.com/pt/ro/latam/mob/3750",
-      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3750",
-      "level": 131,
-      "hp": 42246,
+      "source": "https://latamro.com/monstro/3750/",
+      "detailSource": "https://latamro.com/monstro/3750/",
+      "level": 137,
+      "hp": 242246,
       "race": "Bruto",
       "size": "Pequeno",
       "element": "Sombrio",
       "elementLevel": 2,
       "expBase": 13928,
       "expJob": 13769,
-      "attack": "992",
-      "magicAttack": "407",
+      "attack": "1.716 – 2.461",
+      "magicAttack": "407 – 560",
       "mdef": 45,
-      "hit": 460,
-      "flee": 444,
+      "hit": 466,
+      "flee": 475,
       "str": 91,
       "int": 92,
       "agi": 129,
@@ -53021,13 +53213,49 @@
       "vit": 96,
       "luk": 90,
       "def": 150,
-      "attackBasis": "base"
+      "range": 1,
+      "res": 0,
+      "mres": 0,
+      "classification": "Normal",
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "sourceNote": "Atributos do patch LATAM de 22/12/2026. A ficha de habilidades RagnaPlace ainda apresenta nível 131 e HP 42.246; usamos os dados mais recentes para o combate e mantemos a lista de habilidades documentada separadamente.",
+      "skills": [
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 28,
+          "name": "Curar",
+          "code": "AL_HEAL"
+        },
+        {
+          "id": 177,
+          "name": "Ataque de Cegueira",
+          "code": "NPC_BLINDATTACK"
+        },
+        {
+          "id": 190,
+          "name": "Ataque de Elemento Sombrio",
+          "code": "NPC_DARKNESSATTACK"
+        },
+        {
+          "id": 199,
+          "name": "Sugar Sangue",
+          "code": "NPC_BLOODDRAIN"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3750/mattiliar"
     },
     "3755": {
       "id": 3755,
       "name": "Cogumelo Brilhante",
-      "source": "https://ragnaplace.com/pt/ro/latam/mob/3755",
-      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3755",
+      "source": "https://latamro.com/monstro/3755/",
+      "detailSource": "https://latamro.com/monstro/3755/",
       "level": 130,
       "hp": 150000,
       "race": "Planta",
@@ -53039,14 +53267,30 @@
       "magicAttack": "233",
       "mdef": 76,
       "hit": 331,
-      "flee": 276,
+      "flee": 301,
       "str": 1,
       "int": 103,
       "agi": 1,
       "dex": 1,
       "vit": 150,
       "luk": 88,
-      "def": 418
+      "def": 418,
+      "attack": "131",
+      "range": 0,
+      "res": 0,
+      "mres": 0,
+      "classification": "Normal",
+      "behavior": [
+        "Imóvel"
+      ],
+      "skills": [
+        {
+          "id": 173,
+          "name": "Autodestruição",
+          "code": "NPC_SELFDESTRUCTION"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3755/cogumelo-brilhante"
     }
   }
 }
