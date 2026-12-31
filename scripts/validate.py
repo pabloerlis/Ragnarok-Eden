@@ -59,6 +59,14 @@ access_routes=runpy.run_path(str(root.parent/"scripts/access-routes.py"))["route
 require(data.get("accessRoutes")==access_routes, "Roteiros de acesso desatualizados")
 standalone_accesses = data.get("standaloneAccesses", [])
 require(isinstance(standalone_accesses, list), "Acessos independentes inválidos")
+populations=data.get("illusionMapPopulations",{})
+require(isinstance(populations,dict),"Populações de mapas inválidas")
+access_maps={m for a in standalone_accesses for m in a["maps"]}
+for code,pop in populations.items():
+    require(code in access_maps and pop.get("source")==f"https://latamro.com/mapa/{code}/","Fonte/código da população inválidos")
+    rows=pop.get("entries")
+    require(isinstance(rows,list) and rows and all(isinstance(v,dict) and integer(v.get("id"),1) and nonempty(v.get("name")) and integer(v.get("count"),1) and integer(v.get("level"),1) and v["level"]<=300 and v.get("element") in data["elementalDamage"]["rows"] and integer(v.get("elementLevel"),1) and v["elementLevel"]<=4 for v in rows),f"Entradas inválidas: {code}")
+    require(len({v["id"] for v in rows})==len(rows),f"ID de população duplicado: {code}")
 standalone_ids = set()
 access_images = set()
 for a in standalone_accesses:

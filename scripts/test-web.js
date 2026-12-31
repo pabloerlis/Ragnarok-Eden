@@ -377,6 +377,13 @@ setImmediate(()=>{
     assert.ok(html.includes(source),code);
     assert.match(html,/Ver mapa online/);
   }
+  const population=run("accessPopulationContent(db.standaloneAccesses.find(a=>a.id==='ilusao-tartaruga'))");
+  assert.match(population,/90 unidades/);assert.match(population,/140 unidades/);
+  assert.match(population,/Agressor Ominoso/);
+  assert.match(population,/não é contagem ao vivo/);
+  assert.ok(knownKeys.has('mob:3799'));
+  assert.match(run("accessDeferredContent(db.standaloneAccesses.find(a=>a.id==='ilusao-lua'),'population')"),/95 unidades/);
+  assert.match(run("accessPopulationPanel(db.standaloneAccesses.find(a=>a.id==='ilusao-lua'),true)"),/data-access-part="population"/);
   const bearChain=run("accessChainContent(db.standaloneAccesses.find(a=>a.id==='ilusao-ursinho'))");
   assert.match(bearChain,/196\/80/); assert.match(bearChain,/189\/87/);
   assert.doesNotMatch(bearChain,/Identidade visual pendente/);
@@ -577,7 +584,7 @@ setImmediate(()=>{
   assert.match(run("visualSettings()"),/Mapas de missões <b>249\/257/);
   run("window.EdenVisuals.get=()=>''");
 
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>409/448','Variantes de NPC <b>3/5','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>409/448','Variantes de NPC <b>3/5','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52','Monstros dos mapas ilusionais <b>25/58'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>43\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");

@@ -2,6 +2,14 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.16 — 31/12/2026
+
+- Nove mapas de sete Ilusões com seção expansível de população: 62 registros, 58 IDs distintos. Fonte por mapa em illusionMapPopulations (LATAMRO, 31/12/2026); IDs por links das fichas ou referência exata já existente. Quantidade de unidades cadastradas, não população em tempo real nem meta de missão. Morto-vivo como propriedade convertido para Maldito conforme tabela já instalada. Fraquezas derivadas da tabela e fichas individuais reutilizadas somente por ID e elemento compatíveis. Busca e importação conhecem os IDs; imagens existentes reutilizadas por ID.
+- Gelo e Labirinto aguardam conferência dos totais de grupos; RagnaPlace mostra quantidades diferentes das fichas individuais LATAMRO. Não inferir totais ou misturar servidores. Os guias de acesso continuam disponíveis.
+- 25/58 IDs de população já têm imagem; novos 27 IDs pendentes, fila geral 86, 409/448 pontos NPC, oito mapas e três objetos regionais pendentes. Nenhum raster novo. 343 missões preservadas.
+- Validador, status, fila, seis suítes Python e onze JavaScript sem navegador aprovados. Android físico, Chromium e interop Java não verificados localmente.
+- Próximo passo: Gelo e Labirinto, depois fichas de combate dos novos IDs, conforme RETOMADA.md.
+
 ## Lote 1.30.15 — 31/12/2026
 
 - Grimm #1823 no Vampiro reutiliza classe #110 do Capitão Expedito #7604. Classes dos três Ursinhos (#10290) e Jovem (#92) documentadas; nenhuma correspondência local para esses quatro. Todos os NPCs pendentes agora têm classe identificada (41 IDs, 31 grupos). [Recibo](aliases-ilusoes-1.30.15.json).

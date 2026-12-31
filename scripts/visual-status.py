@@ -87,6 +87,12 @@ def render(repo):
     lines.extend(["","## Acessos independentes","","| Acesso | NPC/objeto | Monstros | Itens | Mapas | Ocorrências sem ID |","|---|---:|---:|---:|---:|---:|"])
     for a in plan["standaloneAccesses"]:
         lines.append("| "+" | ".join([a["name"],*(cell(counts(a["entities"],kind)) for kind in KINDS[1:]),str(len(a["unresolved"]))])+" |")
+    populations=q.get("illusionMapPopulations",{})
+    if populations:
+        population_rows=[r for r in plan["identified"] if any(x.get("role")=="population" for x in r["contexts"])]
+        covered=sum(r["historicalLocal"] or r["coveredByPack"] for r in population_rows)
+        lines.extend(["", "## População documentada das Ilusões", "",
+                      f"- {len(populations)} mapas; {sum(len(p['entries']) for p in populations.values())} registros de população; {covered}/{len(population_rows)} IDs distintos com imagem. A fila inclui os novos IDs sem imagem. Quantidades cadastradas, não população em tempo real ou meta de caçada."])
     baseline = repo / "docs/inventario-visual-lote-02.json"
     if baseline.is_file():
         keys = set(json.loads(baseline.read_text())["baseline"]["keys"])

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.15",
+  "version": "1.30.16",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-31",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -53534,6 +53534,549 @@
         }
       ],
       "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3755/cogumelo-brilhante"
+    }
+  },
+  "illusionMapPopulations": {
+    "pay_d03_i": {
+      "source": "https://latamro.com/mapa/pay_d03_i/",
+      "entries": [
+        {
+          "id": 3763,
+          "name": "Arqueiro Cruel",
+          "level": 115,
+          "element": "Maldito",
+          "elementLevel": 1,
+          "count": 17
+        },
+        {
+          "id": 3761,
+          "name": "Bongun Ressentido",
+          "level": 112,
+          "element": "Maldito",
+          "elementLevel": 1,
+          "count": 17
+        },
+        {
+          "id": 3760,
+          "name": "Munak Ressentida",
+          "level": 110,
+          "element": "Maldito",
+          "elementLevel": 1,
+          "count": 17
+        },
+        {
+          "id": 3762,
+          "name": "Sohee Ressentida",
+          "level": 114,
+          "element": "Água",
+          "elementLevel": 2,
+          "count": 17
+        },
+        {
+          "id": 3759,
+          "name": "Raposa Raivosa",
+          "level": 116,
+          "element": "Fogo",
+          "elementLevel": 3,
+          "count": 10
+        },
+        {
+          "id": 3765,
+          "name": "Aventureiro",
+          "level": 117,
+          "element": "Maldito",
+          "elementLevel": 3,
+          "count": 5
+        },
+        {
+          "id": 1082,
+          "name": "Planta Branca",
+          "level": 1,
+          "element": "Terra",
+          "elementLevel": 1,
+          "count": 5
+        },
+        {
+          "id": 1185,
+          "name": "Sussurro",
+          "level": 34,
+          "element": "Fantasma",
+          "elementLevel": 1,
+          "count": 4
+        },
+        {
+          "id": 1081,
+          "name": "Planta Amarela",
+          "level": 1,
+          "element": "Terra",
+          "elementLevel": 1,
+          "count": 1
+        },
+        {
+          "id": 1079,
+          "name": "Planta Azul",
+          "level": 1,
+          "element": "Terra",
+          "elementLevel": 1,
+          "count": 1
+        },
+        {
+          "id": 1080,
+          "name": "Planta Verde",
+          "level": 1,
+          "element": "Terra",
+          "elementLevel": 1,
+          "count": 1
+        }
+      ]
+    },
+    "gef_d01_i": {
+      "source": "https://latamro.com/mapa/gef_d01_i/",
+      "entries": [
+        {
+          "id": 3753,
+          "name": "Carniçal Inquieto",
+          "level": 142,
+          "element": "Maldito",
+          "elementLevel": 2,
+          "count": 30
+        },
+        {
+          "id": 3754,
+          "name": "Doce Pesadelo",
+          "level": 141,
+          "element": "Fantasma",
+          "elementLevel": 2,
+          "count": 25
+        },
+        {
+          "id": 3750,
+          "name": "Mattiliar",
+          "level": 137,
+          "element": "Sombrio",
+          "elementLevel": 2,
+          "count": 25
+        },
+        {
+          "id": 3752,
+          "name": "Zumbi Inquieto",
+          "level": 139,
+          "element": "Maldito",
+          "elementLevel": 1,
+          "count": 20
+        },
+        {
+          "id": 3755,
+          "name": "Cogumelo Brilhante",
+          "level": 130,
+          "element": "Terra",
+          "elementLevel": 1,
+          "count": 15
+        },
+        {
+          "id": 1082,
+          "name": "Planta Branca",
+          "level": 1,
+          "element": "Terra",
+          "elementLevel": 1,
+          "count": 12
+        },
+        {
+          "id": 3751,
+          "name": "Morto-Vivo",
+          "level": 139,
+          "element": "Maldito",
+          "elementLevel": 1,
+          "count": 10
+        },
+        {
+          "id": 1079,
+          "name": "Planta Azul",
+          "level": 1,
+          "element": "Terra",
+          "elementLevel": 1,
+          "count": 2
+        }
+      ]
+    },
+    "iz_d04_i": {
+      "source": "https://latamro.com/mapa/iz_d04_i/",
+      "entries": [
+        {
+          "id": 20803,
+          "name": "Deviace Abismal",
+          "level": 150,
+          "element": "Água",
+          "elementLevel": 4,
+          "count": 45
+        },
+        {
+          "id": 20804,
+          "name": "Marse Abismal",
+          "level": 149,
+          "element": "Água",
+          "elementLevel": 2,
+          "count": 45
+        },
+        {
+          "id": 20802,
+          "name": "Obeaune Abismal",
+          "level": 149,
+          "element": "Água",
+          "elementLevel": 2,
+          "count": 45
+        },
+        {
+          "id": 20801,
+          "name": "Sropho Abismal",
+          "level": 147,
+          "element": "Água",
+          "elementLevel": 3,
+          "count": 45
+        },
+        {
+          "id": 20805,
+          "name": "Tritão Abismal",
+          "level": 148,
+          "element": "Água",
+          "elementLevel": 3,
+          "count": 45
+        }
+      ]
+    },
+    "iz_d05_i": {
+      "source": "https://latamro.com/mapa/iz_d05_i/",
+      "entries": [
+        {
+          "id": 20810,
+          "name": "Dramoh Abismal",
+          "level": 205,
+          "element": "Água",
+          "elementLevel": 3,
+          "count": 45
+        },
+        {
+          "id": 20809,
+          "name": "Fen Abismal",
+          "level": 199,
+          "element": "Água",
+          "elementLevel": 2,
+          "count": 45
+        },
+        {
+          "id": 20807,
+          "name": "Peixe Abismal",
+          "level": 199,
+          "element": "Água",
+          "elementLevel": 3,
+          "count": 45
+        },
+        {
+          "id": 20806,
+          "name": "Sedora Abismal",
+          "level": 199,
+          "element": "Vento",
+          "elementLevel": 3,
+          "count": 45
+        },
+        {
+          "id": 20808,
+          "name": "Strouf Abismal",
+          "level": 201,
+          "element": "Água",
+          "elementLevel": 3,
+          "count": 45
+        }
+      ]
+    },
+    "tur_d03_i": {
+      "source": "https://latamro.com/mapa/tur_d03_i/",
+      "entries": [
+        {
+          "id": 3800,
+          "name": "Batedor Ominoso",
+          "level": 157,
+          "element": "Neutro",
+          "elementLevel": 2,
+          "count": 50
+        },
+        {
+          "id": 3802,
+          "name": "Solidificador Ominoso",
+          "level": 161,
+          "element": "Terra",
+          "elementLevel": 2,
+          "count": 40
+        }
+      ]
+    },
+    "tur_d04_i": {
+      "source": "https://latamro.com/mapa/tur_d04_i/",
+      "entries": [
+        {
+          "id": 3803,
+          "name": "Aquecedor Ominoso",
+          "level": 162,
+          "element": "Fogo",
+          "elementLevel": 2,
+          "count": 40
+        },
+        {
+          "id": 3801,
+          "name": "Congelador Ominoso",
+          "level": 159,
+          "element": "Água",
+          "elementLevel": 2,
+          "count": 40
+        },
+        {
+          "id": 3799,
+          "name": "Agressor Ominoso",
+          "level": 160,
+          "element": "Vento",
+          "elementLevel": 2,
+          "count": 20
+        },
+        {
+          "id": 3800,
+          "name": "Batedor Ominoso",
+          "level": 157,
+          "element": "Neutro",
+          "elementLevel": 2,
+          "count": 20
+        },
+        {
+          "id": 3802,
+          "name": "Solidificador Ominoso",
+          "level": 161,
+          "element": "Terra",
+          "elementLevel": 2,
+          "count": 20
+        }
+      ]
+    },
+    "ein_d02_i": {
+      "source": "https://latamro.com/mapa/ein_d02_i/",
+      "entries": [
+        {
+          "id": 20256,
+          "name": "Ursinho Amarelo",
+          "level": 160,
+          "element": "Vento",
+          "elementLevel": 1,
+          "count": 50
+        },
+        {
+          "id": 20257,
+          "name": "Ursinho Verde",
+          "level": 162,
+          "element": "Veneno",
+          "elementLevel": 1,
+          "count": 50
+        },
+        {
+          "id": 20255,
+          "name": "Ursinho Vermelho",
+          "level": 160,
+          "element": "Fogo",
+          "elementLevel": 1,
+          "count": 50
+        },
+        {
+          "id": 20261,
+          "name": "Mineradores",
+          "level": 159,
+          "element": "Terra",
+          "elementLevel": 2,
+          "count": 30
+        },
+        {
+          "id": 20258,
+          "name": "Ursinho Branco",
+          "level": 160,
+          "element": "Neutro",
+          "elementLevel": 1,
+          "count": 25
+        },
+        {
+          "id": 20259,
+          "name": "Urzinho Azul",
+          "level": 157,
+          "element": "Água",
+          "elementLevel": 1,
+          "count": 25
+        },
+        {
+          "id": 20262,
+          "name": "Fragmento de Alma",
+          "level": 158,
+          "element": "Neutro",
+          "elementLevel": 2,
+          "count": 20
+        },
+        {
+          "id": 20263,
+          "name": "Obsidiana Sinistra",
+          "level": 161,
+          "element": "Terra",
+          "elementLevel": 2,
+          "count": 20
+        }
+      ]
+    },
+    "com_d02_i": {
+      "source": "https://latamro.com/mapa/com_d02_i/",
+      "entries": [
+        {
+          "id": 20275,
+          "name": "Arqueiro Wootan",
+          "level": 164,
+          "element": "Terra",
+          "elementLevel": 2,
+          "count": 50
+        },
+        {
+          "id": 20274,
+          "name": "Disparador de Pedras",
+          "level": 166,
+          "element": "Fogo",
+          "elementLevel": 3,
+          "count": 50
+        },
+        {
+          "id": 20271,
+          "name": "Golem Estalactítico Ancestral",
+          "level": 167,
+          "element": "Neutro",
+          "elementLevel": 4,
+          "count": 50
+        },
+        {
+          "id": 20276,
+          "name": "Lutador Wootan",
+          "level": 167,
+          "element": "Fogo",
+          "elementLevel": 2,
+          "count": 50
+        },
+        {
+          "id": 20272,
+          "name": "Megalith Ancestral",
+          "level": 166,
+          "element": "Neutro",
+          "elementLevel": 4,
+          "count": 50
+        },
+        {
+          "id": 20270,
+          "name": "Trilobita Ancestral",
+          "level": 164,
+          "element": "Terra",
+          "elementLevel": 1,
+          "count": 50
+        },
+        {
+          "id": 20277,
+          "name": "Defensor Wootan",
+          "level": 169,
+          "element": "Fogo",
+          "elementLevel": 4,
+          "count": 1
+        },
+        {
+          "id": 20273,
+          "name": "Tao Gunka Ancestral",
+          "level": 169,
+          "element": "Neutro",
+          "elementLevel": 3,
+          "count": 1
+        }
+      ]
+    },
+    "ant_d02_i": {
+      "source": "https://latamro.com/mapa/ant_d02_i/",
+      "entries": [
+        {
+          "id": 21386,
+          "name": "Andre Diligente",
+          "level": 167,
+          "element": "Terra",
+          "elementLevel": 3,
+          "count": 30
+        },
+        {
+          "id": 21389,
+          "name": "Deniro Diligente",
+          "level": 167,
+          "element": "Terra",
+          "elementLevel": 3,
+          "count": 30
+        },
+        {
+          "id": 21390,
+          "name": "Piere Diligente",
+          "level": 167,
+          "element": "Terra",
+          "elementLevel": 3,
+          "count": 30
+        },
+        {
+          "id": 21393,
+          "name": "Farmiliar Intrépido",
+          "level": 166,
+          "element": "Sombrio",
+          "elementLevel": 2,
+          "count": 25
+        },
+        {
+          "id": 21388,
+          "name": "Larva de Formiga",
+          "level": 164,
+          "element": "Terra",
+          "elementLevel": 2,
+          "count": 20
+        },
+        {
+          "id": 21391,
+          "name": "Ovo de Formiga",
+          "level": 164,
+          "element": "Neutro",
+          "elementLevel": 2,
+          "count": 20
+        },
+        {
+          "id": 21392,
+          "name": "Giearth Intrépido",
+          "level": 168,
+          "element": "Sombrio",
+          "elementLevel": 3,
+          "count": 15
+        },
+        {
+          "id": 21387,
+          "name": "Guerreiro Andre",
+          "level": 169,
+          "element": "Terra",
+          "elementLevel": 4,
+          "count": 15
+        },
+        {
+          "id": 21394,
+          "name": "Vitata Diligente",
+          "level": 169,
+          "element": "Veneno",
+          "elementLevel": 4,
+          "count": 15
+        },
+        {
+          "id": 21395,
+          "name": "Maya Silente",
+          "level": 175,
+          "element": "Neutro",
+          "elementLevel": 4,
+          "count": 1
+        }
+      ]
     }
   }
 }

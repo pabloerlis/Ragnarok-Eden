@@ -578,6 +578,28 @@ function illusionAgency(a){
   const r=a.agency;if(!r)return '';
   return '<details class="map-section"><summary>Agência Ilusional · nível '+r.level+'</summary><p>Cadastre-se com Joel em Prontera. Derrote '+r.count+' monstros quaisquer do mapa indicado; reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (servidor).</p>'+mapButton('prontera 47/228')+'<p><strong>'+esc(r.npc)+'</strong></p>'+accessCoordinate(r.coord)+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.alternateCoord?accessCoordinate(r.alternateCoord):'')+mapButton(r.map)+'<p>XP base: '+r.xpBase.toLocaleString('pt-BR')+' · XP classe: '+r.xpJob.toLocaleString('pt-BR')+'</p></details>';
 }
+// Population is a separate database snapshot, not a quest objective or a live count.
+function populationImage(v){
+  const direct=privateVisualThumbnail('mob',v.id,v.name);
+  if(direct)return direct;
+  const name=Object.keys(db?.monsterReferences||{}).find(n=>db.monsterReferences[n].id===v.id&&window.EdenMobSprites?.[n]);
+  return name?monsterThumbnail({action:'caçar',target:name}):'';
+}
+function accessPopulationContent(a){
+  const maps=(a.maps||[]).filter(code=>db?.illusionMapPopulations?.[code]);
+  return '<p class="muted">Unidades cadastradas na base LATAM; não é contagem ao vivo nem meta da missão. Grupos, chefes e regras de surgimento podem variar.</p>'+maps.map(code=>{
+    const p=db.illusionMapPopulations[code],rows=p.entries;
+    return '<div class="map-section"><strong>'+esc(db.mapLabels?.[code]||code)+' · '+number(rows.reduce((n,v)=>n+v.count,0))+' unidades</strong>'+rows.map(v=>{
+      const img=populationImage(v),profile=db?.campaignMonsterProfiles?.[v.id]||Object.values(db?.monsterProfiles||{}).find(x=>x.id===v.id);
+      const stats=profile?.id===v.id&&profile.element===v.element&&profile.elementLevel===v.elementLevel?profile:null;
+      return '<div class="combat-support"><span class="compact-objective">'+img+'<span>'+esc(v.name)+' · '+number(v.count)+' unid.<small> Nível '+v.level+' · '+esc(v.element)+' '+v.elementLevel+(!img?' · Imagem pendente':'')+'</small></span></span>'+renderCombatCard(combatInfo(v.name,v.element,v.elementLevel,stats,p.source))+externalLink('https://latamro.com/monstro/'+v.id+'/','Ficha do monstro')+'</div>';
+    }).join('')+externalLink(p.source,'Fonte das quantidades')+'</div>';
+  }).join('');
+}
+function accessPopulationPanel(a,lazy=false){
+  if(!(a.maps||[]).some(code=>db?.illusionMapPopulations?.[code]))return '';
+  return accessDisclosure('access-population','Monstros e população dos mapas','population','',lazy,()=>accessPopulationContent(a));
+}
 function accessReference(a,lazy=false){
   a=resolveAccessGuide(a);
   if(!a?.navi)return a?accessVisuals(a)+accessRoutePanels(a,lazy):'';
@@ -585,12 +607,13 @@ function accessReference(a,lazy=false){
   const steps=Array.isArray(a.steps)?a.steps:[];
   const code=a.navi.split(' ')[0];
   const chain=steps.length?accessDisclosure('access-chain','Etapas de acesso · '+steps.length,'chain','',lazy,()=>accessChainContent(a)):'';
-  return '<div class="access-point">'+portrait+'<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(a.navi)+'</div>'+chain+(!steps.length?accessVisuals(a):'')+accessRoutePanels(a,lazy)+illusionAgency(a)+'</div>';
+  return '<div class="access-point">'+portrait+'<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(a.navi)+'</div>'+chain+(!steps.length?accessVisuals(a):'')+accessRoutePanels(a,lazy)+illusionAgency(a)+accessPopulationPanel(a,lazy)+'</div>';
 }
 function accessDeferredContent(a,part,routeIndex,phaseIndex){
   a=resolveAccessGuide(a);
   if(!a)return '';
   if(part==='chain')return accessChainContent(a);
+  if(part==='population')return accessPopulationContent(a);
   if(part==='routes')return accessRoutesContent(a,true);
   const r=accessRoutes(a)[Number(routeIndex)];
   if(!r)return '';
@@ -1376,7 +1399,7 @@ function accessEntries(){
   const d=accessEntryIndex(),terms=norm(accessQuery).trim().split(/\s+/).filter(Boolean);
   if(!terms.length)return [...d.entries()];
   if(!accessSearchIndex)accessSearchIndex=new Map([...d].map(([key,a])=>{
-    const hay=norm([a.title,a.type,accessLabels[a.type],a.note,a.navi,a.level,...(a.aliases||[]),a.agency?.npc,a.agency?.coord,a.agency?.map,a.agency?.level,...(a.maps||[]).flatMap(m=>[m,db.mapLabels?.[m]]),...(a.steps||[]).flatMap(s=>[s.label,...s.navi]),...(a.visuals||[]).map(v=>v.name),...accessRoutes(a).map(r=>r.title),...accessRouteSteps(a).flatMap(s=>[s.title,...s.navi,...(s.visuals||[]).map(v=>v.name)]),...a.qs.flatMap(q=>[q.name,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),...q.objectives.map(o=>o.target)])].join(' '));
+    const hay=norm([a.title,a.type,accessLabels[a.type],a.note,a.navi,a.level,...(a.aliases||[]),a.agency?.npc,a.agency?.coord,a.agency?.map,a.agency?.level,...(a.maps||[]).flatMap(m=>[m,db.mapLabels?.[m],...(db.illusionMapPopulations?.[m]?.entries||[]).map(v=>v.name)]),...(a.steps||[]).flatMap(s=>[s.label,...s.navi]),...(a.visuals||[]).map(v=>v.name),...accessRoutes(a).map(r=>r.title),...accessRouteSteps(a).flatMap(s=>[s.title,...s.navi,...(s.visuals||[]).map(v=>v.name)]),...a.qs.flatMap(q=>[q.name,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),...q.objectives.map(o=>o.target)])].join(' '));
     return [key,hay];
   }));
   return [...d].filter(([key])=>terms.every(t=>accessSearchIndex.get(key).includes(t)));
@@ -1489,12 +1512,14 @@ function visualSettings(){
   const accesses=[...db.quests.map(q=>q.access),...(db.standaloneAccesses||[])];
   const accessEntities=new Map(accesses.flatMap(a=>(a?.visuals||[]).filter(v=>v.kind!=='npc').map(v=>[v.kind+':'+v.id,v])));
   const accessCount=[...accessEntities.values()].filter(v=>Boolean(accessVisualImage(v))).length;
+  const populationEntities=new Map(Object.values(db.illusionMapPopulations||{}).flatMap(p=>p.entries.map(v=>[v.id,v])));
+  const populationCount=[...populationEntities.values()].filter(v=>Boolean(populationImage(v))).length;
   const variants=new Map(accesses.flatMap(a=>(a?.visuals||[]).filter(v=>v.kind==='npc').map(v=>[v.id,v])));
   const variantsCovered=[...variants.values()].filter(v=>Boolean(accessVisualImage(v))).length;
   const prerequisites=new Map(db.quests.flatMap(q=>accessRouteSteps(q.access).flatMap(s=>(s.visuals||[]).map(v=>[v.kind+':'+(v.id??v.name),v]))));
   const prerequisiteCount=[...prerequisites.values()].filter(v=>Boolean(accessRouteImage(v))).length;
   const maps=new Set([...db.quests.flatMap(q=>[...(q.maps||[]),...(q.access?.navi?[q.access.navi.split(' ')[0]]:[]),...[...(q.access?.steps||[]),...accessRouteSteps(q.access)].flatMap(s=>s.navi.map(n=>n.split(' ')[0]))]),...(db.standaloneAccesses||[]).flatMap(a=>[...a.maps,a.navi.split(' ')[0],...a.steps.flatMap(s=>s.navi.map(n=>n.split(' ')[0]))])]),mapCount=[...maps].filter(code=>Boolean(gitVisualThumbnail('map',code,code))).length;
-  return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+boards.length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+npcs.length+'</b></span>'+(variants.size?'<span>Variantes de NPC <b>'+variantsCovered+'/'+variants.size+'</b></span>':'')+'<span>Objetos regionais <b>'+objectCount+'/'+objects.length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+targets.size+'</b></span><span>Itens do Éden <b>'+itemCount+'/'+items.length+'</b></span><span>Mapas de missões <b>'+mapCount+'/'+maps.size+'</b></span><span>Itens/monstros de acesso <b>'+accessCount+'/'+accessEntities.size+'</b></span><span>Entidades dos pré-requisitos <b>'+prerequisiteCount+'/'+prerequisites.size+'</b></span><span>Itens adicionais <b>'+stats.availableCounts.item+'</b></span><span>Mapas adicionais <b>'+(stats.availableCounts.map||0)+'</b></span></div>'+
+  return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+boards.length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+npcs.length+'</b></span>'+(variants.size?'<span>Variantes de NPC <b>'+variantsCovered+'/'+variants.size+'</b></span>':'')+'<span>Objetos regionais <b>'+objectCount+'/'+objects.length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+targets.size+'</b></span><span>Itens do Éden <b>'+itemCount+'/'+items.length+'</b></span><span>Mapas de missões <b>'+mapCount+'/'+maps.size+'</b></span><span>Itens/monstros de acesso <b>'+accessCount+'/'+accessEntities.size+'</b></span>'+(populationEntities.size?'<span>Monstros dos mapas ilusionais <b>'+populationCount+'/'+populationEntities.size+'</b></span>':'')+'<span>Entidades dos pré-requisitos <b>'+prerequisiteCount+'/'+prerequisites.size+'</b></span><span>Itens adicionais <b>'+stats.availableCounts.item+'</b></span><span>Mapas adicionais <b>'+(stats.availableCounts.map||0)+'</b></span></div>'+
     (stats.problem?'<p class="error-text">'+esc(stats.problem)+'</p>':'')+(stats.bundleProblem?'<p class="error-text">'+esc(stats.bundleProblem)+'</p>':'')+
     (stats.local?'<small>'+stats.local+' imagem(ns) com procedência de arquivo local.</small>':'')+
     '<button data-action="visual-import" class="primary" '+(!stats.ready||stats.problem?'disabled':'')+'>Importar pacote de imagens</button><button data-action="visual-clear" class="secondary danger" '+(!stats.total?'disabled':'')+'>Remover imagens importadas</button><small>As imagens importadas ficam separadas do backup dos personagens. Mantenha uma cópia dos pacotes.</small>';

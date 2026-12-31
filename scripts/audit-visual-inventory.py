@@ -100,6 +100,10 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
                 donor=v["mobSprite"]
                 local=local or (q["monsterReferences"].get(donor.get("name"),{}).get("id")==donor.get("id") and q.get("monsterProfiles",{}).get(donor.get("name"),{}).get("id")==donor.get("id") and donor.get("name") in sprite_names)
             add(v["kind"],v["id"],v["name"],v["url"],context,local)
+        for code in access["maps"]:
+            for v in q.get("illusionMapPopulations",{}).get(code,{}).get("entries",[]):
+                local=any(ref["id"]==v["id"] and name in sprite_names for name,ref in q["monsterReferences"].items())
+                add("mob",v["id"],v["name"],f"https://latamro.com/monstro/{v['id']}/",{**context,"map":code,"role":"population"},local)
         coords=dict.fromkeys([access["navi"],*(c for step in access["steps"] for c in step["navi"])])
         if access.get("agency"):
             agency=access["agency"]
