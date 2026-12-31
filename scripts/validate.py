@@ -157,6 +157,30 @@ for target, ref in monster_refs.items():
     require(bool(re.fullmatch(pattern, ref["url"])), f"Referência de monstro inválida: {target}")
 
 
+# LATAM Renewal combat table: one defensive row per property/level; attack columns fixed.
+chart = data["elementalDamage"]
+attack_order = ["Neutro","Água","Terra","Fogo","Vento","Veneno","Sagrado","Sombrio","Fantasma","Maldito"]
+require(chart["attackOrder"] == attack_order and set(chart["rows"]) == set(attack_order), "Tabela elemental incompleta")
+for element, levels in chart["rows"].items():
+    require(set(levels) == {"1","2","3","4"}, f"Níveis de elemento incompletos: {element}")
+    for level, row in levels.items():
+        require(len(row["values"]) == 10 and all(type(v) is int and 0 <= v <= 200 for v in row["values"]), f"Multiplicadores inválidos: {element} {level}")
+        require(bool(re.fullmatch(r"https://ragnaplace\.com/pt/ro/latam/(?:element-table|mob/\d+(?:/[a-z0-9-]+)?)", row["source"])), "Fonte da tabela inválida")
+for q in quests:
+    for o in q["objectives"]:
+        if o["action"] == "caçar" and not o.get("anyMonster") and o["target"] != "Monstros do mapa":
+            require(o.get("element") in chart["rows"] and str(o.get("elementLevel")) in chart["rows"][o["element"]], f"Alvo nomeado sem afinidade: {o['target']}")
+profiles = data["monsterProfiles"]
+require(isinstance(profiles,dict) and set(profiles) <= named_targets, "Ficha de monstro fora do catálogo")
+for name, profile in profiles.items():
+    ident = profile.get("id")
+    require(integer(ident,1) and (name not in monster_refs or ident == monster_refs[name]["id"]), f"Identidade de ficha incompatível: {name}")
+    require(bool(re.fullmatch(rf"https://(?:latamro\.com/monstro/{ident}/|ragnaplace\.com/pt/ro/latam/mob/{ident}(?:/[a-z0-9-]+)?)", profile["source"])), f"Fonte da ficha inválida: {name}")
+    require(profile.get("element") in chart["rows"] and integer(profile.get("elementLevel"),1) and profile["elementLevel"] <= 4, f"Elemento de ficha inválido: {name}")
+    require(integer(profile.get("level"),1) and nonempty(profile.get("race")) and nonempty(profile.get("size")), f"Atributos básicos inválidos: {name}")
+    for field in ("hp","def","mdef","hit","flee","expBase","expJob","res","mres"):
+        require(field not in profile or integer(profile[field]), f"Atributo inválido {name}: {field}")
+
 # All individually named targets need a local image or a verified reference.
 sprites_match = re.fullmatch(r'window\.EdenMobSprites = Object\.freeze\((\{.*\})\);\s*', (root/"monster-sprites.js").read_text(), re.S)
 require(sprites_match is not None, "Índice de miniaturas inválido")

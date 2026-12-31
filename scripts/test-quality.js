@@ -970,6 +970,15 @@ async function testSheetNavigation(browser, viewport, mobile=false) {
     assert.equal(await modal.locator('[data-sheet-quest="'+id+'"]').count(),1);
     assert.equal(await modal.locator('[data-opportunity-map="ice_dun02"]').isVisible(),true);
     assert.match(await modal.locator('#sheet-title').textContent(),/Monstro das Neves/);
+    const combat=modal.locator('.combat-panel .combat-card').first();
+    assert.match(await combat.locator('summary').textContent(),/Melhor dano: Vento · 175%/);
+    assert.match(await combat.locator('summary').textContent(),/Imune: Água/);
+    await combat.locator('summary').click();
+    assert.equal(await combat.locator('.combat-cell').count(),10);
+    assert.match(await combat.locator('.combat-content').textContent(),/HP/);
+    await noOverflow(page,'ficha de combate');
+    await combat.locator('summary').click();
+
     await body.locator('[data-related-quest="'+related+'"] [data-action="sheet-mission"]').click();
     await page.waitForFunction(()=>sheetStack.length===2);
     assert.equal(await modal.locator('[data-sheet-quest="'+related+'"]').count(),1);

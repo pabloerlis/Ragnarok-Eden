@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.4 — 30/12/2026
+
+- Ficha de combate nas missões: melhor ataque, imunidades e resistências visíveis na abertura, tabela de dez elementos expandível com multiplicador absoluto e variação percentual. Também aparece nos monstros de drops/mapas já identificados. A tabela Renewal LATAM cobre 40 combinações de defesa (10 propriedades × 4 níveis), verificada na [tabela](https://ragnaplace.com/pt/ro/latam/element-table) e nas fichas LATAM de cada combinação. Fontes por linha em `elementalDamage`; não confundir elemento de ataque com o nível do personagem ou imunidades especiais.
+- 52 objetivos adicionais receberam propriedade confirmada por ficha/ID ou mapa. 346/346 objetivos nomeados (345 alvos únicos) com afinidades; 46 objetivos genéricos ficam sem propriedade única. 129 fichas individuais com raça, tamanho, nível e outros atributos quando registrados. As 216 fichas restantes continuam sem atributos individuais; não inventar valores. Dados locais, sem requisição online ao abrir a missão.
+- Preserva as buscas fixas publicadas em 1.30.0, a cobertura visual de 1.30.1, o APK-base 6 de 1.30.2 e o acesso à Ilusão da Tartaruga de 1.30.3. Validador, seis suítes Python e onze JS unitárias passaram; cenários de navegador acrescentados, mas não executados localmente por ausência do Chromium funcional. Interop Java e Android físico pendentes. APK mantido.
+- Próximo passo: ampliar 216 fichas de atributos, integrar fichas às entidades de episódios pelo ID exato e às ferramentas de filtro por ataque/raça/tamanho. Depois retomar pendências visuais conforme prioridade em RETOMADA. Teste Android a cargo do proprietário.
+
 ## Lote 1.30.3 — 30/12/2026
 
 - Acesso à Ilusão da Tartaruga adicionado independentemente das placas: nível 150, 11 etapas, NPCs, dois mapas e referências LATAM. A abertura é direta pelo Soldado Elivar em Alberta; a ilha comum permanece separada. A divergência da wiki sobre Agressor Ominoso está sinalizada. Nenhuma missão ou progresso existente alterado.

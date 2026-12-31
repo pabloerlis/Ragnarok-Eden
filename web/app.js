@@ -673,13 +673,69 @@ function monsterThumbnail(o) {
   if(typeof file!=='string'||!/^assets\/mobs\/[a-z0-9-]+\.png$/.test(file))return '';
   return '<img class="monster-thumbnail" src="'+esc(visualAssetSrc(file))+'" alt="" width="56" height="56" loading="lazy" decoding="async">';
 }
+// LATAM elemental multipliers are keyed by the DEFENDING property and level.
+let monsterObjectiveCatalog=null, monsterObjectiveIndex=null;
+function catalogMonster(name){
+  if(monsterObjectiveCatalog!==db){
+    monsterObjectiveCatalog=db;monsterObjectiveIndex=new Map();
+    for(const q of db?.quests||[])for(const o of q.objectives||[]){
+      if(o.action!=='caçar'||o.anyMonster||!o.element)continue;
+      const previous=monsterObjectiveIndex.get(o.target);
+      if(previous===null)continue;
+      if(previous&&(previous.element!==o.element||previous.elementLevel!==o.elementLevel))monsterObjectiveIndex.set(o.target,null);
+      else monsterObjectiveIndex.set(o.target,o);
+    }
+  }
+  return monsterObjectiveIndex?.get(name)||null;
+}
+function monsterCombatInfo(o){
+  if(o.action!=='caçar'||o.anyMonster||o.target==='Monstros do mapa'||o.target==='Monstros elegíveis do mapa')return null;
+  const name=o.target, profile=Object.prototype.hasOwnProperty.call(db?.monsterProfiles||{},name)?db.monsterProfiles[name]:null;
+  const known=o.element?o:catalogMonster(name);
+  const element=known?.element||profile?.element, level=known?.elementLevel||profile?.elementLevel;
+  // A profile is only shown when its defensive property agrees with the specific objective.
+  const stats=profile&&profile.element===element&&profile.elementLevel===level?profile:null;
+  const chart=db?.elementalDamage, row=chart?.rows?.[element]?.[level];
+  const values=row?.values;
+  const attacks=Array.isArray(values)&&values.length===chart.attackOrder?.length?chart.attackOrder.map((attack,i)=>({attack,value:values[i]})):[];
+  const max=attacks.length?Math.max(...attacks.map(x=>x.value)):null;
+  return {name,element,level,stats,row,elementSource:known?.elementSource||profile?.source,attacks,best:attacks.filter(x=>x.value===max),immune:attacks.filter(x=>x.value===0),max};
+}
+function combatEffect(value){
+  return value<0?'Absorção':value===0?'Imune':value<100?'Resistente':value===100?'Normal':'Fraco';
+}
+function monsterCombatHint(info){
+  if(!info?.attacks.length)return '<small class="combat-pending">Afinidade a confirmar</small>';
+  const best=info.best.map(x=>x.attack).join(' / ');
+  const resisted=info.attacks.filter(x=>x.value>0&&x.value<100).sort((a,b)=>a.value-b.value);
+  return '<span class="combat-hint '+(info.max>100?'weak':'normal')+'">'+(info.max>100?'Melhor dano: ':'Maior dano: ')+esc(info.max===100&&info.best.length===10?'todos os elementos':info.max===100&&info.best.length>=7?'elementos não resistidos':best)+' · '+info.max+'%</span>'+
+    (info.immune.length?'<span class="combat-hint immune">Imune: '+esc(info.immune.map(x=>x.attack).join(' / '))+'</span>':'')+
+    (resisted.length?'<span class="combat-hint resisted">Resiste: '+esc(resisted.map(x=>x.attack+' '+x.value+'%').join(' · '))+'</span>':'');
+}
+function monsterCombatCard(o){
+  const info=monsterCombatInfo(o);
+  if(!info)return '';
+  const {stats,attacks,row}=info;
+  const fields=stats?[[ 'Nível',stats.level ],['HP',stats.hp],['Raça',stats.race],['Tamanho',stats.size],['DEF',stats.def],['MDEF',stats.mdef],['Precisão necessária (100% acerto)',stats.hit],['Esquiva necessária (95%)',stats.flee],['Classe',stats.classification],['ATQ',stats.attack],['ATQM',stats.magicAttack],['RES',stats.res],['MRES',stats.mres],['EXP base do monstro',stats.expBase],['EXP classe do monstro',stats.expJob]].filter(([,v])=>v!=null&&v!==''):[];
+  return '<details class="combat-card"><summary><span class="combat-title">'+esc(info.name)+(info.element?' <span class="objective-element" data-element="'+esc(norm(info.element))+'">'+esc(info.element)+' '+esc(info.level||'')+'</span>':'')+'</span><span class="combat-hints">'+monsterCombatHint(info)+'</span></summary>'+
+    '<div class="combat-content">'+(fields.length?'<dl class="combat-stats">'+fields.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(typeof value==='number'?number(value):value)+'</dd></div>').join('')+'</dl>':'<p class="combat-legend">Atributos individuais (HP, raça, tamanho e defesas) ainda não registrados.</p>')+
+    (attacks.length?'<div class="combat-grid" aria-label="Dano recebido por elemento de ataque">'+attacks.map(({attack,value})=>'<div class="combat-cell" data-effect="'+esc(norm(combatEffect(value)))+'"><span>'+esc(attack)+'</span><b>'+value+'%</b><small>'+combatEffect(value)+(value>0&&value!==100?' · '+(value>100?'+':'')+(value-100)+'%':'')+'</small></div>').join('')+'</div><p class="combat-legend">100% = dano normal; 0% = imunidade elemental. Valores antes dos demais modificadores de dano. Não incluem imunidades específicas de habilidades ou estados.</p>':'<p class="combat-legend">Não há dados elementais suficientes confirmados para este alvo. Nenhum multiplicador presumido.</p>')+
+    '<div class="source-list">'+[stats?externalLink(stats.source,'Ficha LATAM'):info.elementSource?externalLink(info.elementSource,'Propriedade do alvo'):null,row?externalLink(row.source,'Multiplicadores LATAM'):null].filter(Boolean).join(' · ')+'</div></div></details>';
+}
+function monsterCombatPanel(quest){
+  const targets=new Map();
+  for(const o of quest.objectives||[])if(monsterCombatInfo(o))targets.set(o.target,o);
+  if(!targets.size)return '';
+  return '<section class="combat-panel" aria-label="Fraquezas e resistências"><h3>Fraquezas e resistências</h3><p class="muted">Escolha o elemento de ataque. Abra o monstro para ver os dez multiplicadores e os atributos disponíveis.</p>'+[...targets.values()].map(monsterCombatCard).join('')+'</section>';
+}
 // The same verified objective images are also used in compact related-hunt
 // and Booster rows. Keep text even when the individual image is missing.
 // Direct board references, independent of the access campaign.
 function boardSupportMonsters(names){
   return '<div class="compact-objectives">'+[...new Set(names)].map(name=>{
     const img=monsterThumbnail({action:'caçar',target:name});
-    return '<span class="compact-objective">'+img+'<span>'+esc(name)+(!img?' <small class="muted">· imagem pendente</small>':'')+'</span></span>';
+    const o={action:'caçar',target:name};const info=monsterCombatInfo(o);
+    return '<div class="combat-support"><span class="compact-objective">'+img+'<span>'+esc(name)+(!img?' <small class="muted">· imagem pendente</small>':'')+'</span></span>'+(info?.attacks.length?monsterCombatCard(o):'')+'</div>';
   }).join('')+'</div>';
 }
 function boardDropVisuals(q){
@@ -800,7 +856,7 @@ function card(q,forceOpen=false,rewardKind='base',sheet=false) {
 
   return start+'<div class="quest-body" id="'+(sheet?'sheet-':'')+'quest-body-'+id+'">'+
     '<div class="quest-context"><span>'+esc(title)+'</span></div>'+
-    '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+nums+monsterReferenceLinks(q)+pendingItemLinks(q)+'</div>'+
+    '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+nums+monsterReferenceLinks(q)+pendingItemLinks(q)+'</div>'+monsterCombatPanel(q)+
     '<div class="map-section"><div class="map-section-heading"><span>'+(q.kind==='delivery'?'Local da entrega':'Mapa'+(q.maps.length>1?'s':''))+'</span><span class="evidence '+(mapSourced?'sourced':'suggested')+'">'+esc(mapBadge)+'</span></div><div class="map-line">'+(q.maps.length?q.maps.map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)+(sheet?'<button class="sheet-map-open" data-action="sheet-map" data-id="'+id+'" data-map="'+esc(m)+'">Ver mapa ›</button>':'')+pendingMapLink(m)).join(''):'<span class="muted">Mapa a confirmar</span>')+'</div></div>'+
     '<div class="access-row"><span class="access-tag '+esc(access.type)+'">'+(access.type==='quest'?'⚿':access.type==='npc'?'⌖':access.type==='item'?'◈':'?')+' '+esc(accessible)+(access.title?' · '+esc(access.title):'')+'</span></div>'+
     (review?'<p class="review-note">'+esc(review)+'</p>':'')+
