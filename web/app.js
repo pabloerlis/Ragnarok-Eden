@@ -559,19 +559,30 @@ function accessChainContent(a){
     const keys=new Set(step.visualKeys||[]);
     const here=visuals.filter(v=>keys.has(v.kind+':'+v.id));
     here.forEach(v=>assigned.add(v.kind+':'+v.id));
-    return '<div class="map-section"><strong>'+esc(step.label)+'</strong>'+step.navi.map(accessCoordinate).join('')+accessVisuals({visuals:here})+'</div>';
+    return '<div class="map-section"><strong>'+esc(step.label)+'</strong>'+step.navi.map(accessCoordinate).join('')+(step.pendingNpcs?.length?'<p class="muted">Identidade visual pendente: '+esc(step.pendingNpcs.join(', '))+'</p>':'')+accessVisuals({visuals:here})+'</div>';
   }).join('');
   return steps+accessVisuals({visuals:visuals.filter(v=>!assigned.has(v.kind+':'+v.id))});
 }
+function resolveAccessGuide(a){
+  if(!a||a.id)return a;
+  const guide=(db?.standaloneAccesses||[]).find(g=>g.type===a.type&&g.title===a.title);
+  return guide?{...a,...guide}:a;
+}
+function illusionAgency(a){
+  const r=a.agency;if(!r)return '';
+  return '<details class="map-section"><summary>Agência Ilusional · nível '+r.level+'</summary><p>Cadastre-se com Joel em Prontera. Derrote '+r.count+' monstros quaisquer do mapa indicado; reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (servidor).</p>'+mapButton('prontera 47/228')+'<p><strong>'+esc(r.npc)+'</strong></p>'+accessCoordinate(r.coord)+mapButton(r.map)+'<p>XP base: '+r.xpBase.toLocaleString('pt-BR')+' · XP classe: '+r.xpJob.toLocaleString('pt-BR')+'</p></details>';
+}
 function accessReference(a,lazy=false){
+  a=resolveAccessGuide(a);
   if(!a?.navi)return a?accessVisuals(a)+accessRoutePanels(a,lazy):'';
   const portrait=['npc','quest'].includes(a.type)?npcReferenceLink(a.navi):'';
   const steps=Array.isArray(a.steps)?a.steps:[];
   const code=a.navi.split(' ')[0];
   const chain=steps.length?accessDisclosure('access-chain','Etapas de acesso · '+steps.length,'chain','',lazy,()=>accessChainContent(a)):'';
-  return '<div class="access-point">'+portrait+'<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(a.navi)+'</div>'+chain+(!steps.length?accessVisuals(a):'')+accessRoutePanels(a,lazy)+'</div>';
+  return '<div class="access-point">'+portrait+'<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(a.navi)+'</div>'+chain+(!steps.length?accessVisuals(a):'')+accessRoutePanels(a,lazy)+illusionAgency(a)+'</div>';
 }
 function accessDeferredContent(a,part,routeIndex,phaseIndex){
+  a=resolveAccessGuide(a);
   if(!a)return '';
   if(part==='chain')return accessChainContent(a);
   if(part==='routes')return accessRoutesContent(a,true);
@@ -1359,7 +1370,7 @@ function accessEntries(){
   const d=accessEntryIndex(),terms=norm(accessQuery).trim().split(/\s+/).filter(Boolean);
   if(!terms.length)return [...d.entries()];
   if(!accessSearchIndex)accessSearchIndex=new Map([...d].map(([key,a])=>{
-    const hay=norm([a.title,a.type,accessLabels[a.type],a.note,a.navi,a.level,...(a.maps||[]).flatMap(m=>[m,db.mapLabels?.[m]]),...(a.steps||[]).flatMap(s=>[s.label,...s.navi]),...(a.visuals||[]).map(v=>v.name),...accessRoutes(a).map(r=>r.title),...accessRouteSteps(a).flatMap(s=>[s.title,...s.navi,...(s.visuals||[]).map(v=>v.name)]),...a.qs.flatMap(q=>[q.name,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),...q.objectives.map(o=>o.target)])].join(' '));
+    const hay=norm([a.title,a.type,accessLabels[a.type],a.note,a.navi,a.level,...(a.aliases||[]),a.agency?.npc,a.agency?.coord,a.agency?.map,a.agency?.level,...(a.maps||[]).flatMap(m=>[m,db.mapLabels?.[m]]),...(a.steps||[]).flatMap(s=>[s.label,...s.navi]),...(a.visuals||[]).map(v=>v.name),...accessRoutes(a).map(r=>r.title),...accessRouteSteps(a).flatMap(s=>[s.title,...s.navi,...(s.visuals||[]).map(v=>v.name)]),...a.qs.flatMap(q=>[q.name,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),...q.objectives.map(o=>o.target)])].join(' '));
     return [key,hay];
   }));
   return [...d].filter(([key])=>terms.every(t=>accessSearchIndex.get(key).includes(t)));
@@ -1374,7 +1385,7 @@ function accessResults(){
   return '<p class="access-count" role="status">'+entries.length+' '+(entries.length===1?'acesso encontrado':'acessos encontrados')+'</p>'+
     (entries.length?'<div class="access-list">'+entries.map(([key,a])=>{
       const open=accessOpen===key;
-      return '<details name="access-sections" class="access-card disclosure-section" data-access-key="'+esc(key)+'" '+(open?'open':'')+'><summary><span>'+esc(a.title||'Requisito registrado')+'</span><small>'+esc(accessLabels[a.type])+'</small></summary><div class="access-content" data-access-content'+(open?' data-loaded="1"':'')+'>'+(open?accessCardContent(a):'')+'</div></details>';
+      return '<details name="access-sections" class="access-card disclosure-section" data-access-key="'+esc(key)+'" '+(open?'open':'')+'><summary><span>'+esc(a.title||'Requisito registrado')+'</span><small>'+esc(a.level?'Nível '+a.level:accessLabels[a.type])+'</small></summary><div class="access-content" data-access-content'+(open?' data-loaded="1"':'')+'>'+(open?accessCardContent(a):'')+'</div></details>';
     }).join('')+'</div>':'<div class="empty"><h3>Nenhum acesso encontrado</h3><p>Tente o nome do mapa, missão ou monstro.</p><button class="secondary" data-action="clear-access-search">Limpar busca</button></div>');
 }
 function mountAccessBody(body,open,renderContent){

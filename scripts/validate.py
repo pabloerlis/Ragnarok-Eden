@@ -70,6 +70,10 @@ for a in standalone_accesses:
     require(isinstance(a.get("sources"), list) and bool(a["sources"]) and all(k in sources for k in a["sources"]), f"Fontes de acesso inválidas: {aid}")
     require(isinstance(a.get("steps"), list) and bool(a["steps"]) and all(nonempty(step.get("label")) and isinstance(step.get("navi"), list) and all(coordinate(c) for c in step["navi"]) for step in a["steps"]), f"Etapas independentes inválidas: {aid}")
     require(all(v.get("kind") in ("mob", "item") and integer(v.get("id"), 1) and nonempty(v.get("name")) and nonempty(v.get("role")) and integer(v.get("count"), 1) and v.get("url") == f"https://ragnaplace.com/pt/ro/latam/{v['kind']}/{v['id']}" for v in a.get("visuals", [])), f"Entidades de acesso inválidas: {aid}")
+    if "agency" in a:
+        r=a["agency"]
+        require(integer(r.get("level"),a["level"]) and r["level"]<=300 and coordinate(r.get("coord")) and r.get("map") in a["maps"] and nonempty(r.get("npc")) and r.get("count")==100 and r.get("resetHour")==4 and integer(r.get("xpBase"),1) and integer(r.get("xpJob"),1), f"Agência inválida: {aid}")
+    require(all(nonempty(n) for step in a["steps"] for n in step.get("pendingNpcs",[])), f"NPC pendente inválido: {aid}")
     keys=[f"{v['kind']}:{v['id']}" for v in a.get("visuals",[])]
     require(len(keys)==len(set(keys)), f"Entidades independentes duplicadas: {aid}")
     assigned=[]

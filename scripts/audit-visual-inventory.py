@@ -93,11 +93,19 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
     for access in q.get("standaloneAccesses", []):
         context={"type":"standalone-access","access":access["id"],"title":access["title"]}
         for v in access.get("visuals", []):
-            refs=q["monsterReferences"] if v["kind"]=="mob" else q.get("itemReferences",{})
+            refs={**q["monsterReferences"],**q.get("monsterProfiles",{})} if v["kind"]=="mob" else q.get("itemReferences",{})
             ref=refs.get(v["name"],{})
             local=bool(v.get("image") or (ref.get("id")==v["id"] and (v["name"] in sprite_names if v["kind"]=="mob" else ref.get("image"))))
             add(v["kind"],v["id"],v["name"],v["url"],context,local)
         coords=dict.fromkeys([access["navi"],*(c for step in access["steps"] for c in step["navi"])])
+        if access.get("agency"):
+            agency=access["agency"]
+            coords[agency["coord"]]=None
+            if agency["coord"] not in q["npcReferences"]:
+                add("npc",None,agency["npc"],None,{**context,"coord":agency["coord"],"role":"agency"})
+        for step in access["steps"]:
+            for name in step.get("pendingNpcs",[]):
+                add("npc",None,name,None,{**context,"step":step["label"],"coords":step["navi"]})
         for coord in coords:
             ref=q["npcReferences"].get(coord)
             if ref: add("npc",ref["id"],ref["name"],ref["url"],{**context,"coord":coord},bool(ref.get("image")))

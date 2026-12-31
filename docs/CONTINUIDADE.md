@@ -2,6 +2,12 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.10 — 31/12/2026
+
+- Nove Cavernas Ilusionais em Acessos (Lua, Gelo, Vampiro, Mar, Ursinho, Tartaruga, Gêmeas, Luanda, Labirinto), oito novas; níveis, coordenadas, etapas, fontes LATAM e Agência Ilusional (100 monstros). Mar: acesso 140 e segundo piso 180; alias Submarina, não duplicado. As missões diárias existentes abrem o guia correspondente sem alteração de IDs.
+- Sete fichas de combate exclusivas novas por ID (79 total); atributos e fraquezas onde confirmados, habilidades e detalhes inconclusivos mantidos como tal. Imagens existentes reutilizadas por ID; nenhum arquivo raster novo. IDs e nomes ainda não verificados de NPC/objeto entram na fila. Não confundir ficha online com imagem.
+- Próximo passo: concluir a cobertura visual dos objetos regionais e das nove Ilusões, resolver identidades pendentes e detalhes de combate. Android permanece a cargo do proprietário.
+
 ## Lote 1.30.9 — 31/12/2026
 
 - Ilusão da Tartaruga: 7 NPCs com ID e coordenadas LATAM, 1 imagem integrada por alias exato de classe #10042 (Luz Oscilante #7574 → Espírito Maligno #5478); nenhum raster novo. Ajustados Soldado Bravo (235/187) e Moça Debilitada (96/112), com valores da wiki documentados. Luz Oscilante localizada em 132/194. Ver [evidências](identidades-ilusao-tartaruga-1.30.9.json).

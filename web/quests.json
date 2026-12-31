@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.9",
+  "version": "1.30.10",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-31",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -1268,7 +1268,18 @@
     "regionalPayonSpirits": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03/caverna-de-payon-3",
     "turtleIllusionGuide": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_da_Tartaruga",
     "turtleIllusion16101": "https://ragnaplace.com/pt/ro/latam/quest/16101/ilusao-da-tartaruga",
-    "turtleIllusion16102": "https://ragnaplace.com/pt/ro/latam/quest/16102/ilusao-da-tartaruga"
+    "turtleIllusion16102": "https://ragnaplace.com/pt/ro/latam/quest/16102/ilusao-da-tartaruga",
+    "illus-catalog": "https://wiki.latamro.com/wiki/Quests",
+    "illus-agency": "https://ragnaplace.com/pt/ro/wiki/browiki/Cavernas_Ilusionais",
+    "illus-mar-official": "https://ro.gnjoyamericas.com/pt/news/update/10",
+    "illus-lua": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_da_Lua",
+    "illus-gelo": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Gelo",
+    "illus-vampiro": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Vampiro",
+    "illus-mar": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Mar",
+    "illus-ursinho": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Ursinho",
+    "illus-gemeas": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_das_G%C3%AAmeas",
+    "illus-luanda": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_de_Luanda",
+    "illus-labirinto": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Labirinto"
   },
   "quests": [
     {
@@ -17769,7 +17780,10 @@
     "thana_step": "Escadaria de Thanatos",
     "payon": "Payon",
     "tur_d03_i": "Ilusão da Tartaruga (1)",
-    "tur_d04_i": "Ilusão da Tartaruga (2)"
+    "tur_d04_i": "Ilusão da Tartaruga (2)",
+    "pay_d03_i": "Ilusão da Lua",
+    "ice_d03_i": "Ilusão do Gelo",
+    "gef_d01_i": "Ilusão do Vampiro"
   },
   "sourceLabels": {
     "eden": "RagnaPlace · catálogo comunitário do Éden",
@@ -18289,7 +18303,18 @@
     "regionalPayonSpirits": "Identidade e localização · LATAM",
     "turtleIllusionGuide": "bROWiki LATAM · Ilusão da Tartaruga",
     "turtleIllusion16101": "RagnaPlace LATAM · Quest 16101",
-    "turtleIllusion16102": "RagnaPlace LATAM · Quest 16102"
+    "turtleIllusion16102": "RagnaPlace LATAM · Quest 16102",
+    "illus-catalog": "Lista de quests LATAM",
+    "illus-agency": "Agência Ilusional — guia",
+    "illus-mar-official": "Atualização oficial LATAM — Ilusão do Mar",
+    "illus-lua": "Ilusão da Lua — roteiro",
+    "illus-gelo": "Ilusão do Gelo — roteiro",
+    "illus-vampiro": "Ilusão do Vampiro — roteiro",
+    "illus-mar": "Ilusão do Mar — roteiro",
+    "illus-ursinho": "Ilusão do Ursinho — roteiro",
+    "illus-gemeas": "Ilusão das Gêmeas — roteiro",
+    "illus-luanda": "Ilusão de Luanda — roteiro",
+    "illus-labirinto": "Ilusão do Labirinto — roteiro"
   },
   "mapMonsters": {
     "ecl_fild01": [
@@ -18671,7 +18696,10 @@
     "mosk_fild02": "https://latamro.com/mapa/mosk_fild02/",
     "ama_fild01": "https://latamro.com/mapa/ama_fild01/",
     "tur_d03_i": "https://ragnaplace.com/pt/ro/latam/map/tur_d03_i",
-    "tur_d04_i": "https://ragnaplace.com/pt/ro/latam/map/tur_d04_i"
+    "tur_d04_i": "https://ragnaplace.com/pt/ro/latam/map/tur_d04_i",
+    "pay_d03_i": "https://ragnaplace.com/pt/ro/latam/map/pay_d03_i",
+    "ice_d03_i": "https://ragnaplace.com/pt/ro/latam/map/ice_d03_i",
+    "gef_d01_i": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i"
   },
   "audit": {
     "date": "2026-12-20",
@@ -19974,7 +20002,7 @@
     "monsterProfilesVerified": 345,
     "monsterProfileAuditDate": "2026-12-31",
     "campaignMonsterProfileAuditDate": "2026-12-31",
-    "campaignMonsterProfilesVerified": 72,
+    "campaignMonsterProfilesVerified": 79,
     "monsterDetailAuditDate": "2026-12-31",
     "monsterDetailedAttributesVerified": 345,
     "monsterSkillsVerified": 329,
@@ -19984,8 +20012,8 @@
     "campaignMonsterSkillsVerified": 67,
     "campaignMonsterSkillRecords": 325,
     "campaignMonsterSkillsUnpublished": 4,
-    "campaignMonsterBehaviorVerified": 70,
-    "campaignMonsterDetailedAttributesVerified": 71,
+    "campaignMonsterBehaviorVerified": 71,
+    "campaignMonsterDetailedAttributesVerified": 73,
     "campaignMonsterDetailAuditDate": "2026-12-31"
   },
   "npcReferences": {
@@ -24251,6 +24279,120 @@
         "sharedSpriteFromNpc": 5478,
         "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5478/espirito-maligno"
       }
+    },
+    "payon_in03 33/95": {
+      "id": 5770,
+      "name": "Muyeon",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5770",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/payon_in03"
+    },
+    "pay_dun03 140/46": {
+      "id": 5494,
+      "name": "Energia Oscilante",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5494",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03"
+    },
+    "pay_d03_i 149/45": {
+      "id": 5449,
+      "name": "Arthur",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5449",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_d03_i"
+    },
+    "ice_d03_i 155/43": {
+      "id": 2681,
+      "name": "Zeith",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2681",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ice_d03_i"
+    },
+    "gef_d01_i 113/230": {
+      "id": 1756,
+      "name": "Gemma",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1756",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i"
+    },
+    "gef_d01_i 189/98": {
+      "id": 1774,
+      "name": "Drácula",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1774",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i"
+    },
+    "einbroch 149/242": {
+      "id": 1728,
+      "name": "Jovem Doente",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1728",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/einbroch"
+    },
+    "prt_elib 57/18": {
+      "id": 3023,
+      "name": "Jeremias",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3023",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/prt_elib"
+    },
+    "ant_d02_i 44/258": {
+      "id": 491,
+      "name": "Briashen",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/491",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i"
+    },
+    "ant_d02_i 130/73": {
+      "id": 495,
+      "name": "Briashen",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/495",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i"
+    },
+    "prt_maze01 97/26": {
+      "id": 6410,
+      "name": "Irene",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6410",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/prt_maze01"
+    },
+    "prontera 212/320": {
+      "id": 5873,
+      "name": "Esmeralda",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5873",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/prontera"
+    },
+    "prt_maze01 101/26": {
+      "id": 6411,
+      "name": "Esmeralda",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6411",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/prt_maze01"
+    },
+    "prt_mz03_i 107/104": {
+      "id": 6465,
+      "name": "Restos de Andrea",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6465",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/prt_mz03_i"
+    },
+    "prt_mz03_i 10/18": {
+      "id": 6466,
+      "name": "Restos de Agnes",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6466",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/prt_mz03_i"
+    },
+    "prt_mz03_i 135/68": {
+      "id": 6467,
+      "name": "Restos de Silvano",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6467",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/prt_mz03_i"
+    },
+    "prt_mz03_i 183/26": {
+      "id": 6468,
+      "name": "Restos de Cecília",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6468",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/prt_mz03_i"
+    },
+    "prt_mz03_i 97/31": {
+      "id": 6464,
+      "name": "Terrian",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6464",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/prt_mz03_i"
+    },
+    "tur_d03_i 125/186": {
+      "id": 7572,
+      "name": "Orian",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/7572",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/tur_d03_i"
     }
   },
   "boardReferences": {
@@ -28117,6 +28259,485 @@
   },
   "standaloneAccesses": [
     {
+      "id": "ilusao-lua",
+      "type": "quest",
+      "title": "Ilusão da Lua",
+      "level": 100,
+      "navi": "payon 164/229",
+      "note": "Nível base 100. A entrada fica na Caverna de Payon; conclua a investigação para liberar as diárias.",
+      "maps": [
+        "pay_d03_i"
+      ],
+      "steps": [
+        {
+          "label": "Fale com Sanyul em Payon.",
+          "navi": [
+            "payon 164/229"
+          ],
+          "pendingNpcs": [
+            "Sanyul"
+          ]
+        },
+        {
+          "label": "Procure o Jovem na Vila dos Arqueiros.",
+          "navi": [
+            "pay_arche 48/137"
+          ],
+          "pendingNpcs": [
+            "Jovem"
+          ]
+        },
+        {
+          "label": "Converse três vezes com Muyeon, incluindo os balões de diálogo, e aceite o transporte.",
+          "navi": [
+            "payon_in03 33/95"
+          ]
+        },
+        {
+          "label": "Investigue a Energia Oscilante e entre na ilusão.",
+          "navi": [
+            "pay_dun03 140/46"
+          ]
+        },
+        {
+          "label": "Fale com Arthur e derrote 1 Veritas; obtenha a Pedra Ilusional da missão.",
+          "navi": [
+            "pay_d03_i 149/45"
+          ],
+          "visualKeys": [
+            "mob:3764"
+          ]
+        },
+        {
+          "label": "Retorne a Muyeon para receber 5 Pedras Ilusionais e 500.000 XP base/classe.",
+          "navi": [
+            "payon_in03 33/95"
+          ],
+          "visualKeys": [
+            "item:25271"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "mob",
+          "id": 3764,
+          "name": "Veritas",
+          "role": "Caçada",
+          "count": 1,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/3764"
+        },
+        {
+          "kind": "item",
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "role": "Recompensa",
+          "count": 5,
+          "url": "https://ragnaplace.com/pt/ro/latam/item/25271"
+        }
+      ],
+      "sources": [
+        "illus-lua",
+        "illus-catalog",
+        "illus-agency"
+      ],
+      "agency": {
+        "level": 100,
+        "npc": "Zeroker",
+        "coord": "pay_dun03 143/46",
+        "map": "pay_d03_i",
+        "count": 100,
+        "xpBase": 2500000,
+        "xpJob": 2500000,
+        "resetHour": 4
+      }
+    },
+    {
+      "id": "ilusao-gelo",
+      "type": "quest",
+      "title": "Ilusão do Gelo",
+      "level": 120,
+      "navi": "ice_dun02 150/11",
+      "note": "Nível base 120. A investigação e a coleta liberam a rotina diária. A caçada é sorteada, não quatro metas cumulativas.",
+      "maps": [
+        "ice_d03_i"
+      ],
+      "steps": [
+        {
+          "label": "Entre pelo portal da ilusão no segundo piso da Caverna de Gelo.",
+          "navi": [
+            "ice_dun02 150/11"
+          ]
+        },
+        {
+          "label": "Converse com Vrid e Zeith.",
+          "navi": [
+            "ice_d03_i 155/43"
+          ],
+          "pendingNpcs": [
+            "Vrid"
+          ]
+        },
+        {
+          "label": "Colete 10 Galhos Mortos nos pontos Terra Seca; receber dano interrompe a coleta.",
+          "navi": [],
+          "visualKeys": [
+            "item:25309"
+          ]
+        },
+        {
+          "label": "Entregue os galhos a Zeith e cumpra uma das quatro caçadas sorteadas: 10 do monstro indicado no diário.",
+          "navi": [
+            "ice_d03_i 155/43"
+          ],
+          "visualKeys": [
+            "mob:3792",
+            "mob:3793",
+            "mob:3794",
+            "mob:3795"
+          ]
+        },
+        {
+          "label": "Volte a Zeith; se for atacado pelo gelo, destrua-o e converse novamente.",
+          "navi": [
+            "ice_d03_i 155/43"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "item",
+          "id": 25309,
+          "name": "Galho Morto",
+          "role": "Coleta",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/item/25309"
+        },
+        {
+          "kind": "mob",
+          "id": 3792,
+          "name": "Gazeti de Cristal",
+          "role": "Caçada sorteada — apenas uma alternativa",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/3792"
+        },
+        {
+          "kind": "mob",
+          "id": 3793,
+          "name": "Yeti de Cristal",
+          "role": "Caçada sorteada — apenas uma alternativa",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/3793"
+        },
+        {
+          "kind": "mob",
+          "id": 3794,
+          "name": "Titã de Cristal",
+          "role": "Caçada sorteada — apenas uma alternativa",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/3794"
+        },
+        {
+          "kind": "mob",
+          "id": 3795,
+          "name": "Cristal de Gelo",
+          "role": "Caçada sorteada — apenas uma alternativa",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/3795"
+        }
+      ],
+      "sources": [
+        "illus-gelo",
+        "illus-catalog",
+        "illus-agency"
+      ],
+      "agency": {
+        "level": 120,
+        "npc": "Eliane",
+        "coord": "ice_dun02 142/18",
+        "map": "ice_d03_i",
+        "count": 100,
+        "xpBase": 6000000,
+        "xpJob": 6000000,
+        "resetHour": 4
+      }
+    },
+    {
+      "id": "ilusao-vampiro",
+      "type": "quest",
+      "title": "Ilusão do Vampiro",
+      "level": 130,
+      "navi": "gef_dun01 132/223",
+      "note": "Nível base 130. Inicie com Grimm; os itens da investigação vão diretamente ao inventário.",
+      "maps": [
+        "gef_d01_i"
+      ],
+      "steps": [
+        {
+          "label": "Converse repetidamente com Grimm até ser transportado.",
+          "navi": [
+            "gef_dun01 132/223"
+          ],
+          "pendingNpcs": [
+            "Grimm"
+          ]
+        },
+        {
+          "label": "Fale com Gemma, Jubilee e Bomi, nessa ordem.",
+          "navi": [
+            "gef_d01_i 113/230",
+            "gef_d01_i 250/164",
+            "gef_d01_i 81/135"
+          ],
+          "pendingNpcs": [
+            "Jubilee",
+            "Bomi"
+          ]
+        },
+        {
+          "label": "Derrote 5 Mattiliar e 5 Cogumelos Brilhantes e reúna 10 Seivas de Cogumelo e 10 Sangues Coagulados.",
+          "navi": [],
+          "visualKeys": [
+            "mob:3750",
+            "mob:3755",
+            "item:25269",
+            "item:25268"
+          ]
+        },
+        {
+          "label": "Procure Jojo e Drácula; fale com Drácula e, depois, Qing ao lado dele.",
+          "navi": [
+            "gef_d01_i 189/98"
+          ],
+          "pendingNpcs": [
+            "Jojo",
+            "Qing"
+          ]
+        },
+        {
+          "label": "Converse duas vezes com Bomi e retorne a Gemma para sair.",
+          "navi": [
+            "gef_d01_i 81/135",
+            "gef_d01_i 113/230"
+          ]
+        },
+        {
+          "label": "Volte a Grimm: 5 Pedras Ilusionais e 2.000.000 XP base/classe.",
+          "navi": [
+            "gef_dun01 132/223"
+          ],
+          "visualKeys": [
+            "item:25271"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "mob",
+          "id": 3750,
+          "name": "Mattiliar",
+          "role": "Caçada",
+          "count": 5,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/3750"
+        },
+        {
+          "kind": "mob",
+          "id": 3755,
+          "name": "Cogumelo Brilhante",
+          "role": "Caçada",
+          "count": 5,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/3755"
+        },
+        {
+          "kind": "item",
+          "id": 25269,
+          "name": "Seiva de Cogumelo",
+          "role": "Coleta",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/item/25269"
+        },
+        {
+          "kind": "item",
+          "id": 25268,
+          "name": "Sangue Coagulado",
+          "role": "Coleta",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/item/25268"
+        },
+        {
+          "kind": "item",
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "role": "Recompensa",
+          "count": 5,
+          "url": "https://ragnaplace.com/pt/ro/latam/item/25271"
+        }
+      ],
+      "sources": [
+        "illus-vampiro",
+        "illus-catalog",
+        "illus-agency"
+      ],
+      "agency": {
+        "level": 130,
+        "npc": "Radmir",
+        "coord": "gef_d01_i 122/237",
+        "map": "gef_d01_i",
+        "count": 100,
+        "xpBase": 10000000,
+        "xpJob": 10000000,
+        "resetHour": 4
+      }
+    },
+    {
+      "id": "ilusao-mar",
+      "type": "quest",
+      "title": "Ilusão do Mar",
+      "level": 140,
+      "navi": "izlude 132/49",
+      "note": "Nível base 140 para Túnel Abismal; nível 180 para Templo Abismal (segundo piso) e a Agência. O acesso também é conhecido como Ilusão Submarina.",
+      "maps": [
+        "iz_d04_i",
+        "iz_d05_i"
+      ],
+      "steps": [
+        {
+          "label": "Fale com Gael em Izlude para receber a Vara de Pescaria.",
+          "navi": [
+            "izlude 132/49"
+          ],
+          "visualKeys": [
+            "item:25898"
+          ],
+          "pendingNpcs": [
+            "Gael"
+          ]
+        },
+        {
+          "label": "Procure Jeremias na biblioteca de Prontera.",
+          "navi": [
+            "prt_elib 57/18"
+          ]
+        },
+        {
+          "label": "Retorne a Gael para receber a Essência Abismal e volte a Jeremias.",
+          "navi": [
+            "izlude 132/49",
+            "prt_elib 57/18"
+          ]
+        },
+        {
+          "label": "Aproxime-se de Gael no ponto de entrada e depois fale com Jeremias dentro do Túnel Abismal.",
+          "navi": [
+            "izlude 132/54",
+            "iz_d04_i 127/228"
+          ],
+          "pendingNpcs": [
+            "Gael (entrada)"
+          ]
+        },
+        {
+          "label": "Derrote 10 de cada uma das três criaturas abismais e reporte a Jeremias.",
+          "navi": [
+            "iz_d04_i 127/228"
+          ],
+          "visualKeys": [
+            "mob:20801",
+            "mob:20803",
+            "mob:20804"
+          ]
+        },
+        {
+          "label": "Colete 10 Essências Abismais e entregue a Jeremias. Recompensa total das duas etapas: 4 Pedras Ilusionais (2+2).",
+          "navi": [
+            "iz_d04_i 127/228"
+          ],
+          "visualKeys": [
+            "item:25899",
+            "item:25271"
+          ]
+        },
+        {
+          "label": "A partir do nível 180, fale com o Guarda para entrar no Templo Abismal.",
+          "navi": [
+            "iz_d04_i 129/232"
+          ],
+          "pendingNpcs": [
+            "Guarda"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "item",
+          "id": 25898,
+          "name": "Vara de Pescaria",
+          "role": "Recebido no acesso",
+          "count": 1,
+          "url": "https://ragnaplace.com/pt/ro/latam/item/25898"
+        },
+        {
+          "kind": "mob",
+          "id": 20801,
+          "name": "Sropho Abismal",
+          "role": "Caçada",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/20801"
+        },
+        {
+          "kind": "mob",
+          "id": 20803,
+          "name": "Deviace Abismal",
+          "role": "Caçada",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/20803"
+        },
+        {
+          "kind": "mob",
+          "id": 20804,
+          "name": "Marse Abismal",
+          "role": "Caçada",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/20804"
+        },
+        {
+          "kind": "item",
+          "id": 25899,
+          "name": "Essência Abismal",
+          "role": "Coleta",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/item/25899"
+        },
+        {
+          "kind": "item",
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "role": "Recompensa",
+          "count": 4,
+          "url": "https://ragnaplace.com/pt/ro/latam/item/25271"
+        }
+      ],
+      "sources": [
+        "illus-mar",
+        "illus-catalog",
+        "illus-agency",
+        "illus-mar-official"
+      ],
+      "agency": {
+        "level": 180,
+        "npc": "Rista",
+        "coord": "iz_d04_i 127/224",
+        "map": "iz_d05_i",
+        "count": 100,
+        "xpBase": 65000000,
+        "xpJob": 45000000,
+        "resetHour": 4
+      },
+      "aliases": [
+        "Ilusão Submarina"
+      ]
+    },
+    {
       "id": "ilusao-tartaruga",
       "type": "quest",
       "title": "Ilusão da Tartaruga",
@@ -28261,8 +28882,359 @@
       "sources": [
         "turtleIllusionGuide",
         "turtleIllusion16101",
-        "turtleIllusion16102"
-      ]
+        "turtleIllusion16102",
+        "illus-catalog",
+        "illus-agency"
+      ],
+      "agency": {
+        "level": 150,
+        "npc": "Orian",
+        "coord": "tur_d03_i 125/186",
+        "map": "tur_d04_i",
+        "count": 100,
+        "xpBase": 22500000,
+        "xpJob": 16000000,
+        "resetHour": 4
+      }
+    },
+    {
+      "id": "ilusao-ursinho",
+      "type": "quest",
+      "title": "Ilusão do Ursinho",
+      "level": 150,
+      "navi": "einbroch 149/242",
+      "note": "Nível base 150. Investigue os ursinhos na mina de Einbech; a missão inicial rende 5 Pedras Ilusionais, 3.500.000 XP base e 2.500.000 XP classe.",
+      "maps": [
+        "ein_d02_i"
+      ],
+      "steps": [
+        {
+          "label": "Fale com o Jovem Doente em Einbroch.",
+          "navi": [
+            "einbroch 149/242"
+          ]
+        },
+        {
+          "label": "Na mina, fale com o penúltimo ursinho da fila, depois com o primeiro; clique na Entrada.",
+          "navi": [
+            "ein_dun01 198/79"
+          ],
+          "pendingNpcs": [
+            "Ursinhos da fila",
+            "Entrada"
+          ]
+        },
+        {
+          "label": "Fale com Steven; volte ao Jovem Doente e depois a Steven.",
+          "navi": [
+            "ein_d02_i 170/193",
+            "einbroch 149/242",
+            "ein_d02_i 170/193"
+          ]
+        },
+        {
+          "label": "Aproxime-se do ponto para ativar a cena.",
+          "navi": [
+            "ein_d02_i 132/233"
+          ]
+        },
+        {
+          "label": "Derrote 10 ursinhos de cada uma das cinco cores.",
+          "navi": [],
+          "visualKeys": [
+            "mob:20258",
+            "mob:20257",
+            "mob:20255",
+            "mob:20256",
+            "mob:20259"
+          ]
+        },
+        {
+          "label": "Reporte a Steven para receber a recompensa.",
+          "navi": [
+            "ein_d02_i 170/193"
+          ],
+          "visualKeys": [
+            "item:25271"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "mob",
+          "id": 20258,
+          "name": "Ursinho Branco",
+          "role": "Caçada",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/20258"
+        },
+        {
+          "kind": "mob",
+          "id": 20257,
+          "name": "Ursinho Verde",
+          "role": "Caçada",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/20257"
+        },
+        {
+          "kind": "mob",
+          "id": 20255,
+          "name": "Ursinho Vermelho",
+          "role": "Caçada",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/20255"
+        },
+        {
+          "kind": "mob",
+          "id": 20256,
+          "name": "Ursinho Amarelo",
+          "role": "Caçada",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/20256"
+        },
+        {
+          "kind": "mob",
+          "id": 20259,
+          "name": "Ursinho Azul",
+          "role": "Caçada",
+          "count": 10,
+          "url": "https://ragnaplace.com/pt/ro/latam/mob/20259"
+        },
+        {
+          "kind": "item",
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "role": "Recompensa",
+          "count": 5,
+          "url": "https://ragnaplace.com/pt/ro/latam/item/25271"
+        }
+      ],
+      "sources": [
+        "illus-ursinho",
+        "illus-catalog",
+        "illus-agency"
+      ],
+      "agency": {
+        "level": 150,
+        "npc": "Mahoco",
+        "coord": "ein_d02_i 161/180",
+        "map": "ein_d02_i",
+        "count": 100,
+        "xpBase": 17500000,
+        "xpJob": 12500000,
+        "resetHour": 4
+      }
+    },
+    {
+      "id": "ilusao-gemeas",
+      "type": "quest",
+      "title": "Ilusão das Gêmeas",
+      "level": 160,
+      "navi": "anthell02 177/190",
+      "note": "Nível base 160. A investigação envolve as três aparições; elas podem ser visitadas em qualquer ordem.",
+      "maps": [
+        "ant_d02_i"
+      ],
+      "steps": [
+        {
+          "label": "Converse repetidamente com Mirko e aceite entrar.",
+          "navi": [
+            "anthell02 177/190"
+          ]
+        },
+        {
+          "label": "Fale com Briashen, volte a Mirko e retorne a Briashen.",
+          "navi": [
+            "ant_d02_i 44/258",
+            "anthell02 177/190",
+            "ant_d02_i 44/258"
+          ]
+        },
+        {
+          "label": "Procure Leila e as duas aparições de Kharis; a última visita transporta você até Mirko.",
+          "navi": [
+            "ant_d02_i 86/189",
+            "ant_d02_i 259/147",
+            "ant_d02_i 258/42"
+          ],
+          "pendingNpcs": [
+            "Leila",
+            "Kharis"
+          ]
+        },
+        {
+          "label": "Retorne a Briashen no novo ponto.",
+          "navi": [
+            "ant_d02_i 130/73"
+          ]
+        },
+        {
+          "label": "Conclua com Mirko: 5 Pedras Ilusionais, 5% de XP base e 2.000.000 XP classe.",
+          "navi": [
+            "anthell02 177/190"
+          ],
+          "visualKeys": [
+            "item:25271"
+          ]
+        }
+      ],
+      "visuals": [
+        {
+          "kind": "item",
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "role": "Recompensa",
+          "count": 5,
+          "url": "https://ragnaplace.com/pt/ro/latam/item/25271"
+        }
+      ],
+      "sources": [
+        "illus-gemeas",
+        "illus-catalog",
+        "illus-agency"
+      ],
+      "agency": {
+        "level": 160,
+        "npc": "Seshin",
+        "coord": "ant_d02_i 167/184",
+        "map": "ant_d02_i",
+        "count": 100,
+        "xpBase": 27000000,
+        "xpJob": 18000000,
+        "resetHour": 4
+      }
+    },
+    {
+      "id": "ilusao-luanda",
+      "type": "quest",
+      "title": "Ilusão de Luanda",
+      "level": 160,
+      "navi": "beach_dun2 244/251",
+      "note": "Nível base 160. A entrada pelo totem permite acessar o mapa e as diárias; a história dos vórtices é opcional e depende de eventos em dias e horários específicos.",
+      "maps": [
+        "com_d02_i"
+      ],
+      "steps": [
+        {
+          "label": "Examine o totem no segundo piso da Caverna de Comodo para entrar.",
+          "navi": [
+            "beach_dun2 244/251"
+          ],
+          "pendingNpcs": [
+            "Totem"
+          ]
+        },
+        {
+          "label": "Fale com o Oficial Luanda e confira o quadro de missões diárias.",
+          "navi": [
+            "com_d02_i 241/255",
+            "com_d02_i 238/266"
+          ],
+          "pendingNpcs": [
+            "Quadro de missões"
+          ]
+        },
+        {
+          "label": "História opcional: encontre um vórtice ativo e reporte ao Oficial Luanda.",
+          "navi": [
+            "com_d02_i 241/255"
+          ]
+        },
+        {
+          "label": "Visite 10 eventos nos pontos de vórtice; ocorrem em intervalos de três horas conforme o calendário do servidor. Confira a programação no jogo.",
+          "navi": [
+            "com_d02_i 153/33",
+            "com_d02_i 118/100",
+            "com_d02_i 193/267",
+            "com_d02_i 228/91",
+            "com_d02_i 208/130",
+            "com_d02_i 42/215",
+            "com_d02_i 263/72"
+          ]
+        },
+        {
+          "label": "Reporte ao Oficial Luanda conforme a investigação avança.",
+          "navi": [
+            "com_d02_i 241/255"
+          ]
+        }
+      ],
+      "visuals": [],
+      "sources": [
+        "illus-luanda",
+        "illus-catalog",
+        "illus-agency"
+      ],
+      "agency": {
+        "level": 160,
+        "npc": "Kesis",
+        "coord": "com_d02_i 253/232",
+        "map": "com_d02_i",
+        "count": 100,
+        "xpBase": 29000000,
+        "xpJob": 19600000,
+        "resetHour": 4
+      }
+    },
+    {
+      "id": "ilusao-labirinto",
+      "type": "quest",
+      "title": "Ilusão do Labirinto",
+      "level": 170,
+      "navi": "prt_maze01 97/26",
+      "note": "Nível base 170. A investigação dos quatro remanescentes libera as missões de vingança. O acesso ao primeiro Labirinto pode ser feito a partir de prt_fild01.",
+      "maps": [
+        "prt_mz03_i"
+      ],
+      "steps": [
+        {
+          "label": "Entre no Labirinto pelo acesso ao norte e encontre Irene dentro do primeiro piso.",
+          "navi": [
+            "prt_fild01 136/370",
+            "prt_maze01 97/26"
+          ]
+        },
+        {
+          "label": "Procure Esmeralda em Prontera; volte ao Labirinto, fale com Esmeralda e use a fenda.",
+          "navi": [
+            "prontera 212/320",
+            "prt_maze01 101/26",
+            "prt_maze01 99/23"
+          ]
+        },
+        {
+          "label": "Recupere os restos de Andrea, Agnes, Silvano e Cecília nos quatro pontos. Receber dano interrompe a coleta.",
+          "navi": [
+            "prt_mz03_i 107/104",
+            "prt_mz03_i 10/18",
+            "prt_mz03_i 135/68",
+            "prt_mz03_i 183/26"
+          ]
+        },
+        {
+          "label": "Após o transporte de retorno, fale com Esmeralda, com o grupo da entrada e com Andrea.",
+          "navi": [
+            "prt_maze01 101/26",
+            "prt_maze01 97/21"
+          ]
+        }
+      ],
+      "visuals": [],
+      "sources": [
+        "illus-labirinto",
+        "illus-catalog",
+        "illus-agency"
+      ],
+      "agency": {
+        "level": 170,
+        "npc": "Terrian",
+        "coord": "prt_mz03_i 97/31",
+        "map": "prt_mz03_i",
+        "count": 100,
+        "xpBase": 35000000,
+        "xpJob": 22750000,
+        "resetHour": 4
+      }
     }
   ],
   "elementalDamage": {
@@ -51770,6 +52742,185 @@
         }
       ],
       "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20699/bellare-elite"
+    },
+    "3764": {
+      "id": 3764,
+      "name": "Veritas",
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3764",
+      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3764",
+      "level": 118,
+      "hp": 121847,
+      "race": "Morto-vivo",
+      "size": "Médio",
+      "element": "Sombrio",
+      "elementLevel": 1,
+      "expBase": 8599,
+      "expJob": 7695,
+      "behavior": [
+        "Passivo"
+      ]
+    },
+    "3792": {
+      "id": 3792,
+      "name": "Gazeti de Cristal",
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3792",
+      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3792",
+      "level": 126,
+      "hp": 117139,
+      "race": "Demônio",
+      "size": "Médio",
+      "element": "Água",
+      "elementLevel": 1,
+      "expBase": 6755,
+      "expJob": 6454,
+      "attack": "1832",
+      "magicAttack": "361",
+      "mdef": 42,
+      "hit": 380,
+      "flee": 415,
+      "str": 125,
+      "int": 56,
+      "agi": 54,
+      "dex": 144,
+      "vit": 64,
+      "luk": 62,
+      "def": 141,
+      "attackBasis": "base"
+    },
+    "3793": {
+      "id": 3793,
+      "name": "Yeti de Cristal",
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3793",
+      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3793",
+      "level": 129,
+      "hp": 105290,
+      "race": "Amorfo",
+      "size": "Grande",
+      "element": "Água",
+      "elementLevel": 2,
+      "expBase": 7106,
+      "expJob": 6711,
+      "attack": "1400",
+      "magicAttack": "368",
+      "mdef": 78,
+      "hit": 417,
+      "flee": 377,
+      "str": 136,
+      "int": 78,
+      "agi": 88,
+      "dex": 103,
+      "vit": 97,
+      "luk": 71,
+      "def": 195,
+      "attackBasis": "base"
+    },
+    "3794": {
+      "id": 3794,
+      "name": "Titã de Cristal",
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3794",
+      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3794",
+      "level": 133,
+      "hp": 137656,
+      "race": "Amorfo",
+      "size": "Grande",
+      "element": "Água",
+      "elementLevel": 3,
+      "expBase": 7519,
+      "expJob": 7132,
+      "attack": "1590",
+      "magicAttack": "339",
+      "mdef": 44,
+      "hit": 403,
+      "flee": 427,
+      "str": 181,
+      "int": 61,
+      "agi": 70,
+      "dex": 124,
+      "vit": 119,
+      "luk": 56,
+      "range": 1,
+      "def": 644,
+      "attackBasis": "base"
+    },
+    "3795": {
+      "id": 3795,
+      "name": "Cristal de Gelo",
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3795",
+      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3795",
+      "level": 135,
+      "hp": 1012,
+      "race": "Amorfo",
+      "size": "Pequeno",
+      "element": "Água",
+      "elementLevel": 2,
+      "expBase": 200,
+      "expJob": 200,
+      "attack": "1242",
+      "magicAttack": "136",
+      "mdef": 35,
+      "hit": 336,
+      "flee": 524,
+      "str": 199,
+      "int": 1,
+      "agi": 1,
+      "dex": 244,
+      "vit": 1,
+      "luk": 1,
+      "range": 3,
+      "def": 50,
+      "attackBasis": "base"
+    },
+    "3750": {
+      "id": 3750,
+      "name": "Mattiliar",
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3750",
+      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3750",
+      "level": 131,
+      "hp": 42246,
+      "race": "Bruto",
+      "size": "Pequeno",
+      "element": "Sombrio",
+      "elementLevel": 2,
+      "expBase": 13928,
+      "expJob": 13769,
+      "attack": "992",
+      "magicAttack": "407",
+      "mdef": 45,
+      "hit": 460,
+      "flee": 444,
+      "str": 91,
+      "int": 92,
+      "agi": 129,
+      "dex": 168,
+      "vit": 96,
+      "luk": 90,
+      "def": 150,
+      "attackBasis": "base"
+    },
+    "3755": {
+      "id": 3755,
+      "name": "Cogumelo Brilhante",
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3755",
+      "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3755",
+      "level": 130,
+      "hp": 150000,
+      "race": "Planta",
+      "size": "Pequeno",
+      "element": "Terra",
+      "elementLevel": 1,
+      "expBase": 2437,
+      "expJob": 2284,
+      "magicAttack": "233",
+      "mdef": 76,
+      "hit": 331,
+      "flee": 276,
+      "str": 1,
+      "int": 103,
+      "agi": 1,
+      "dex": 1,
+      "vit": 150,
+      "luk": 88,
+      "def": 418
     }
   }
 }

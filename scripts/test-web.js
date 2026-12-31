@@ -108,7 +108,7 @@ setImmediate(()=>{
   assert.equal(data.monsterProfiles['Chifres Duplos'].id,2084);
   assert.match(run("entityCombatCards([{kind:'mob',id:1775,name:'Yeti'}])"),/Melhor dano: Vento · 175%/);
   assert.equal(run("entityCombatCards([{kind:'mob',id:999999,name:'Yeti'},{kind:'item',id:1775,name:'Yeti'}])"),'');
-  assert.equal(Object.keys(data.campaignMonsterProfiles).length,72);
+  assert.equal(Object.keys(data.campaignMonsterProfiles).length,79);
   assert.equal(data.campaignMonsterProfiles[20347].expBase,0); assert.equal(data.campaignMonsterProfiles[20346].expBase,1200000);
   assert.match(run("entityCombatCards([{kind:'mob',id:20347,name:'Miguel (história)'}])"),/8\.600\.000/);
   assert.match(run("entityCombatCards([{kind:'mob',id:20347,name:'Miguel (história)'}])"),/Melhor dano: Terra · 200%/);
@@ -317,6 +317,13 @@ setImmediate(()=>{
     assert.equal((html.match(/data-action="copy"/g)||[]).length,1);
   }
   assert.match(run("card(db.quests.find(q=>q.name==='Sauna Meditatio'),true)"),/<div class="access-point">.*alt="Esfriga"/);
+  assert.equal(data.standaloneAccesses.filter(a=>a.id.startsWith('ilusao-')).length,9);
+  assert.equal(data.standaloneAccesses.filter(a=>a.agency).length,9);
+  run("accessQuery='Ilusão Submarina'");
+  assert.equal(run("accessEntries().length"),1);
+  assert.equal(run("accessEntries()[0][1].agency.level"),180);
+  assert.match(run("accessCardContent(accessEntries()[0][1])"),/Agência Ilusional/);
+  assert.match(run("accessReference(db.quests.find(q=>q.name==='Controle de Criaturas').access)"),/Etapas de acesso/);
   // Independent accesses are searchable without inserting artificial Eden quests.
   run("accessQuery='Ilusão da Tartaruga'");
   assert.equal(run("accessEntries().length"),1);
@@ -524,10 +531,10 @@ setImmediate(()=>{
   const coverage=run("visualSettings()");
   run("window.EdenVisuals.get=(kind,id)=>kind==='map'&&id==='iz_dun02'?'data:image/png;base64,AAAA':''");
   assert.match(run("gitVisualThumbnail('map','iz_dun02','Navio')"),/private-visual[^>]+data:image\/png;base64,AAAA/);
-  assert.match(run("visualSettings()"),/Mapas de missões <b>245\/247/);
+  assert.match(run("visualSettings()"),/Mapas de missões <b>249\/257/);
   run("window.EdenVisuals.get=()=>''");
 
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>389/395','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>245/247','Itens/monstros de acesso <b>26/32'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>389/414','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>43\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");
