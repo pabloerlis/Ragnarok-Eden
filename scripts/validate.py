@@ -238,6 +238,15 @@ pack_helper["sync"](root.parent,check=True)
 def asset_file(path):return pack_helper["asset_file"](root.parent,path)
 def asset_paths(kind):return set(pack_helper["asset_paths"](root.parent,kind))
 require(all(asset_file(file).is_file() for file in sprites.values()), "Arquivo de miniatura ausente")
+# NPC variants may reference an existing mob sprite only by exact class/ID.
+for a in standalone_accesses:
+    for v in a.get("visuals",[]):
+        if "mobSprite" not in v: continue
+        r=v["mobSprite"]
+        require(v["kind"]=="npc" and "image" not in v and isinstance(r,dict) and integer(r.get("id"),1) and nonempty(r.get("name")),f"Alias de monstro inválido: {v['id']}")
+        require(monster_refs.get(r["name"],{}).get("id")==r["id"] and data.get("monsterProfiles",{}).get(r["name"],{}).get("id")==r["id"] and r["name"] in sprites and asset_file(sprites[r["name"]]).is_file(),f"Classe do monstro doador inválida: {v['id']}")
+        require(isinstance(r.get("evidence"),str) and bool(re.fullmatch(rf"https://ragnaplace\.com/(?:pt|en|es)/ro/latam/npc/{v['id']}(?:/[a-z0-9-]+)?/?",r["evidence"])),f"Evidência de classe NPC inválida: {v['id']}")
+
 map_index_match = re.fullmatch(r'window\.EdenMapSprites = Object\.freeze\((\{.*\})\);\s*', (root/"map-sprites.js").read_text(),re.S)
 require(map_index_match is not None,"Índice de mapas inválido")
 map_index=json.loads(map_index_match[1])

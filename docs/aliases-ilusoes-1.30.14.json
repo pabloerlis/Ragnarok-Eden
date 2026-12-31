@@ -1,0 +1,402 @@
+{
+  "schema": 1,
+  "catalogVersion": "1.30.14",
+  "aliases": [
+    {
+      "id": 491,
+      "donor": 2954,
+      "map": "ant_d02_i",
+      "x": 44,
+      "y": 258,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/2954",
+      "spriteId": 84,
+      "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/491/briashen",
+      "name": "Briashen",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/491",
+      "path": "assets/npcs/2954.png",
+      "sha256": "f6b5f8ab67b6d02108deef47fc26c0e7e850152521301cc391e33492bafe2a02"
+    },
+    {
+      "id": 495,
+      "donor": 2954,
+      "map": "ant_d02_i",
+      "x": 130,
+      "y": 73,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/2954",
+      "spriteId": 84,
+      "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/495/briashen",
+      "name": "Briashen",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/495",
+      "path": "assets/npcs/2954.png",
+      "sha256": "f6b5f8ab67b6d02108deef47fc26c0e7e850152521301cc391e33492bafe2a02"
+    },
+    {
+      "id": 989,
+      "donor": 4507,
+      "map": "com_d02_i",
+      "x": 238,
+      "y": 266,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/4507/missoes-especiais",
+      "spriteId": 857,
+      "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/989/quadro-de-tarefas",
+      "name": "Quadro de Tarefas",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/989",
+      "path": "assets/npcs/4507.png",
+      "sha256": "928271920562ef8952bc15b11d38d0b7d95d4a1e9fad967cce6ff8cbc1ec882e"
+    },
+    {
+      "id": 1475,
+      "donor": 2716,
+      "map": "ein_d02_i",
+      "x": 161,
+      "y": 180,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/2716",
+      "spriteId": 700,
+      "classEvidence": "https://ragnaplace.com/en/ro/latam/npc/1475/machoko",
+      "name": "Mahoco",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1475",
+      "path": "assets/npcs/2716.png",
+      "sha256": "02e1a448c9505fa020fff08f3d106047d19ad8e76e49554a54dce0ef8d892756"
+    },
+    {
+      "id": 1521,
+      "donor": 796,
+      "map": "ein_dun01",
+      "x": 189,
+      "y": 87,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/796/fonte",
+      "spriteId": 10043,
+      "classEvidence": "https://ragnaplace.com/es/ro/latam/npc/1521/entrada",
+      "name": "Entrada",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1521",
+      "path": "assets/npcs/796.png",
+      "sha256": "b286f98aa1661538a85a12486060735e877bad787270ceff11c348233e1d3b07"
+    },
+    {
+      "id": 1728,
+      "donor": 2973,
+      "map": "einbroch",
+      "x": 149,
+      "y": 242,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/2973",
+      "spriteId": 798,
+      "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1728/jovem-doente",
+      "name": "Jovem Doente",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1728",
+      "path": "assets/npcs/2973.png",
+      "sha256": "4d20ce74595e2b069d7d90207ca3899515756f3849f1cd8d53a0e74aec87edd6"
+    },
+    {
+      "id": 1766,
+      "donor": 7604,
+      "map": "gef_d01_i",
+      "x": 250,
+      "y": 164,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/7604/capitao-expedito",
+      "spriteId": 110,
+      "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1766/monge",
+      "name": "Monge (Jubilee no guia)",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1766",
+      "path": "assets/npcs/7604.png",
+      "sha256": "b89a82e9fca5a0d7a17651b8ca8eee069488af8438aad48f6593af7c9edcaa15"
+    },
+    {
+      "id": 1782,
+      "donor": 6104,
+      "map": "gef_d01_i",
+      "x": 80,
+      "y": 132,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6104/mago-nillem",
+      "spriteId": 735,
+      "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1782/jojo",
+      "name": "Jojo",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1782",
+      "path": "assets/npcs/6104.png",
+      "sha256": "0536ccd9f14e9a1000c8399929f0f897e161b858d16e618fde4c4547f078995a"
+    },
+    {
+      "id": 3024,
+      "donor": 6401,
+      "map": "izlude",
+      "x": 132,
+      "y": 54,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6401",
+      "spriteId": 47,
+      "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/3024/jeremias",
+      "name": "Jeremias",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/3024",
+      "path": "assets/npcs/6401.png",
+      "sha256": "d0ee0e734edab289f8942f684f62ba223f35ee6c2993aaac77239d31a6d3e35c"
+    },
+    {
+      "id": 6198,
+      "donor": 6401,
+      "map": "prt_elib",
+      "x": 57,
+      "y": 18,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6401",
+      "spriteId": 47,
+      "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2951/jeremias",
+      "name": "Jeremias",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/6198",
+      "path": "assets/npcs/6401.png",
+      "sha256": "d0ee0e734edab289f8942f684f62ba223f35ee6c2993aaac77239d31a6d3e35c"
+    },
+    {
+      "id": 5494,
+      "donor": 796,
+      "map": "pay_dun03",
+      "x": 140,
+      "y": 46,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/796/fonte",
+      "spriteId": 10043,
+      "classEvidence": "https://ragnaplace.com/es/ro/latam/npc/5494/portal-resplandeciente",
+      "name": "Energia Oscilante",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5494",
+      "path": "assets/npcs/796.png",
+      "sha256": "b286f98aa1661538a85a12486060735e877bad787270ceff11c348233e1d3b07"
+    },
+    {
+      "id": 1756,
+      "donor": 6460,
+      "map": "gef_d01_i",
+      "x": 113,
+      "y": 230,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/6460",
+      "spriteId": 79,
+      "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1777/gemma",
+      "name": "Gemma",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1756",
+      "path": "assets/npcs/6460.png",
+      "sha256": "b5a2a68bbbd69175627b746b2c320c7e0dd8a24bf938f5655db764155c397613"
+    },
+    {
+      "id": 5770,
+      "donor": 4090,
+      "map": "payon_in03",
+      "x": 33,
+      "y": 95,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/4090",
+      "spriteId": 644,
+      "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/5634/ari",
+      "name": "Muyeon",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5770",
+      "path": "assets/npcs/4090.png",
+      "sha256": "d5a2b306874accad2676f0d022d818dd03227de3c7534bbe00919ac1de575884"
+    },
+    {
+      "id": 827,
+      "donor": 796,
+      "map": "beach_dun2",
+      "x": 245,
+      "y": 251,
+      "evidence": "https://ragnaplace.com/pt/ro/latam/npc/796/fonte",
+      "spriteId": 10043,
+      "classEvidence": "https://ragnaplace.com/es/ro/sprite/10043/jt4energyblue",
+      "name": "Totem (IL_Luanda)",
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/827",
+      "path": "assets/npcs/796.png",
+      "sha256": "b286f98aa1661538a85a12486060735e877bad787270ceff11c348233e1d3b07"
+    }
+  ],
+  "mobSpriteAliases": [
+    {
+      "id": 496,
+      "spriteId": 21394,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/496/ruelle",
+      "donorName": "Vitata Diligente",
+      "path": "assets/mobs/vitata-diligente.png"
+    },
+    {
+      "id": 500,
+      "spriteId": 21394,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/500/kahris",
+      "donorName": "Vitata Diligente",
+      "path": "assets/mobs/vitata-diligente.png"
+    },
+    {
+      "id": 498,
+      "spriteId": 21394,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/498/kahris",
+      "donorName": "Vitata Diligente",
+      "path": "assets/mobs/vitata-diligente.png"
+    }
+  ],
+  "corrections": [
+    {
+      "coord": "prt_elib 57/18",
+      "before": {
+        "id": 3023,
+        "name": "Jeremias",
+        "url": "https://ragnaplace.com/pt/ro/latam/npc/3023",
+        "identitySource": "https://ragnaplace.com/pt/ro/latam/map/prt_elib"
+      },
+      "afterId": 6198,
+      "source": "https://ragnaplace.com/en/ro/latam/map/prt_elib",
+      "classEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2951/jeremias",
+      "reason": "O mapa confirma 6198/jerry; ID 3023 atualmente Canjica em Izlude."
+    }
+  ],
+  "npcClasses": [
+    {
+      "id": 5653,
+      "spriteId": 78,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5653/ancia-sanyul"
+    },
+    {
+      "id": 5449,
+      "spriteId": 92,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5449/arthur"
+    },
+    {
+      "id": 1774,
+      "spriteId": 10137,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1774/dracula"
+    },
+    {
+      "id": 2678,
+      "spriteId": 959,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/2678/elysia"
+    },
+    {
+      "id": 5873,
+      "spriteId": 677,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5873/esmeralda"
+    },
+    {
+      "id": 6411,
+      "spriteId": 677,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/6411/esmeralda"
+    },
+    {
+      "id": 3021,
+      "spriteId": 97,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/3021/gael"
+    },
+    {
+      "id": 2949,
+      "spriteId": 417,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/2949/guarda"
+    },
+    {
+      "id": 6410,
+      "spriteId": 10337,
+      "source": "https://ragnaplace.com/en/ro/latam/npc/6410/irene"
+    },
+    {
+      "id": 987,
+      "spriteId": 907,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/987/kesis"
+    },
+    {
+      "id": 1775,
+      "spriteId": 799,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1781/qing"
+    },
+    {
+      "id": 1755,
+      "spriteId": 102,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1755/radmir"
+    },
+    {
+      "id": 6465,
+      "spriteId": 10311,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/6465/restos-de-andrea"
+    },
+    {
+      "id": 6466,
+      "spriteId": 10313,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/6466/restos-de-agnes"
+    },
+    {
+      "id": 6467,
+      "spriteId": 10315,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/6467/restos-de-silvano"
+    },
+    {
+      "id": 6468,
+      "spriteId": 10317,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/6468/restos-de-cecilia"
+    },
+    {
+      "id": 2945,
+      "spriteId": 90,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/2945/rista"
+    },
+    {
+      "id": 490,
+      "spriteId": 106,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/490/seshin"
+    },
+    {
+      "id": 7572,
+      "spriteId": 870,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/7572/orian"
+    },
+    {
+      "id": 2679,
+      "spriteId": 10036,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/2679/vrid"
+    },
+    {
+      "id": 2681,
+      "spriteId": 10035,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/2681/zeith"
+    },
+    {
+      "id": 5448,
+      "spriteId": 89,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/5448/zeroker"
+    },
+    {
+      "id": 1770,
+      "spriteId": 10224,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1770/bruxa"
+    },
+    {
+      "id": 1771,
+      "spriteId": 801,
+      "source": "https://ragnaplace.com/pt/ro/latam/npc/1771/bruxa"
+    },
+    {
+      "id": 990,
+      "spriteId": 723,
+      "source": "https://ragnaplace.com/en/ro/latam/npc/990/vortex"
+    },
+    {
+      "id": 991,
+      "spriteId": 723,
+      "source": "https://ragnaplace.com/en/ro/latam/npc/990/vortex"
+    },
+    {
+      "id": 992,
+      "spriteId": 723,
+      "source": "https://ragnaplace.com/en/ro/latam/npc/990/vortex"
+    },
+    {
+      "id": 993,
+      "spriteId": 723,
+      "source": "https://ragnaplace.com/en/ro/latam/npc/990/vortex"
+    },
+    {
+      "id": 994,
+      "spriteId": 723,
+      "source": "https://ragnaplace.com/en/ro/latam/npc/990/vortex"
+    },
+    {
+      "id": 995,
+      "spriteId": 723,
+      "source": "https://ragnaplace.com/en/ro/latam/npc/990/vortex"
+    },
+    {
+      "id": 996,
+      "spriteId": 723,
+      "source": "https://ragnaplace.com/en/ro/latam/npc/990/vortex"
+    }
+  ],
+  "exceptions": [
+    "Ursinhos da fila: mesma classe entre si, mas número não confirmado (ficha 1502); não usar retrato do Ursinho Triste por semelhança.",
+    "Eliane exterior permanece sem ID; não substituir por Elysia interior.",
+    "Sem novo raster."
+  ]
+}

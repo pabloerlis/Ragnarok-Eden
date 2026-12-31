@@ -475,7 +475,12 @@ function accessVisualImage(v){
   if(direct)return direct;
   if(v.image&&v.image.path==='assets/episode-visuals/'+v.kind+'-'+v.id+'.png')
     return '<img class="monster-thumbnail" src="'+esc(visualAssetSrc(v.image.path))+'" alt="'+esc(v.name)+'" width="56" height="56" loading="lazy" decoding="async">';
-  if(v.kind==='npc')return '';
+  if(v.kind==='npc'){
+    const r=v.mobSprite;
+    const file=r&&window.EdenMobSprites?.[r.name];
+    if(!r||!Number.isInteger(r.id)||r.id<1||db?.monsterReferences?.[r.name]?.id!==r.id||db?.monsterProfiles?.[r.name]?.id!==r.id||typeof file!=='string'||!/^assets\/mobs\/[a-z0-9-]+\.png$/.test(file)||typeof r.evidence!=='string'||!new RegExp('^https://ragnaplace\\.com/(?:pt|en|es)/ro/latam/npc/'+v.id+'(?:/[a-z0-9-]+)?/?$').test(r.evidence))return '';
+    return '<img class="monster-thumbnail" src="'+esc(visualAssetSrc(file))+'" alt="'+esc(v.name)+'" width="56" height="56" loading="lazy" decoding="async">';
+  }
   if(v.kind==='mob')return (db?.monsterProfiles?.[v.name]?.id??db?.monsterReferences?.[v.name]?.id)===v.id?monsterThumbnail({action:'caçar',target:v.name}):'';
   const ref=db?.itemReferences?.[v.name];
   return ref?.id===v.id?monsterThumbnail({action:'coletar',target:v.name}):'';

@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.14 — 31/12/2026
+
+- 14 aliases de retratos de NPC por classe idêntica e três formas Vitata nas Gêmeas com sprite do monstro #21394 já existente. Jeremias exterior (prt_elib 57/18) corrigido de #3023 para #6198. [Recibo](aliases-ilusoes-1.30.14.json).
+- Cobertura de pontos NPC 408/448 e variantes 3/5. Restam 60 IDs (42 NPC/objeto, 11 monstros e 7 itens), oito mapas e três objetos regionais. Nenhum raster novo; 17 vínculos exatos, 343 missões preservadas. Fila NPC atualizada: 37 IDs em 30 classes, cinco sem classe.
+- Validador, status visual, fila por classe, seis suítes Python e onze JavaScript sem navegador. Android físico, Chromium e interop Java não verificados localmente.
+- Próximo passo: verificar correspondências exatas dos demais tipos, resolver Eliane exterior em jogo e manter pendências sem correspondência explícitas. Ver RETOMADA.md.
+
 ## Lote 1.30.13 — 31/12/2026
 
 - 13 IDs novos: oito pontos de NPC e cinco variantes de script. Ursinho: aproximação, penúltimo, primeiro, Entrada; Vampiro: ambas as fichas de Bruxa (Bomi) no mesmo ponto; Gêmeas: três formas humanoides com alias exato de Kenna #2954 e três formas Vitata independentes. Guia de Gelo agora mostra a alternativa interior #2678 sem substituir o ponto do diário. Eliane é a única ocorrência restante sem ID nas Ilusões (90 geral). [Recibo](identidades-ilusoes-1.30.13.json).

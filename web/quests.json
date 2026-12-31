@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.13",
+  "version": "1.30.14",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-31",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -24274,13 +24274,27 @@
       "id": 5770,
       "name": "Muyeon",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/5770",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/payon_in03"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/payon_in03",
+      "image": {
+        "path": "assets/npcs/4090.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-644_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4090",
+        "sharedSpriteFromNpc": 4090
+      }
     },
     "pay_dun03 140/46": {
       "id": 5494,
       "name": "Energia Oscilante",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/5494",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_dun03",
+      "image": {
+        "path": "assets/npcs/796.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10043_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/796/fonte",
+        "sharedSpriteFromNpc": 796
+      }
     },
     "pay_d03_i 149/45": {
       "id": 5449,
@@ -24298,7 +24312,14 @@
       "id": 1756,
       "name": "Gemma",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/1756",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i",
+      "image": {
+        "path": "assets/npcs/6460.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-79_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6460",
+        "sharedSpriteFromNpc": 6460
+      }
     },
     "gef_d01_i 189/98": {
       "id": 1774,
@@ -24310,25 +24331,53 @@
       "id": 1728,
       "name": "Jovem Doente",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/1728",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/einbroch"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/einbroch",
+      "image": {
+        "path": "assets/npcs/2973.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-798_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada pelo proprietário por ficha LATAM (docs/pendencias-visuais-placas-1.27.25.json, lotes 1.27.22–1.27.25); render verificado no navegador pelo proprietário, dimensões conferidas no arquivo instalado; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2973",
+        "sharedSpriteFromNpc": 2973
+      }
     },
     "prt_elib 57/18": {
-      "id": 3023,
+      "id": 6198,
       "name": "Jeremias",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/3023",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/prt_elib"
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6198",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/map/prt_elib",
+      "image": {
+        "path": "assets/npcs/6401.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-47_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6401",
+        "sharedSpriteFromNpc": 6401
+      }
     },
     "ant_d02_i 44/258": {
       "id": 491,
       "name": "Briashen",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/491",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i",
+      "image": {
+        "path": "assets/npcs/2954.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-84_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2954",
+        "sharedSpriteFromNpc": 2954
+      }
     },
     "ant_d02_i 130/73": {
       "id": 495,
       "name": "Briashen",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/495",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i",
+      "image": {
+        "path": "assets/npcs/2954.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-84_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2954",
+        "sharedSpriteFromNpc": 2954
+      }
     },
     "prt_maze01 97/26": {
       "id": 6410,
@@ -24425,13 +24474,27 @@
       "id": 1766,
       "name": "Monge (Jubilee no guia)",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/1766",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i/ilusao-do-vampiro"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i/ilusao-do-vampiro",
+      "image": {
+        "path": "assets/npcs/7604.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-110_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por coordenada exata e nome compatível no banco kRO (Divine Pride), com paridade LATAM↔kRO verificada (docs/pendencias-npc-lote-1.27.21.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/7604/capitao-expedito",
+        "sharedSpriteFromNpc": 7604
+      }
     },
     "gef_d01_i 80/132": {
       "id": 1782,
       "name": "Jojo",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/1782",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i/ilusao-do-vampiro"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i/ilusao-do-vampiro",
+      "image": {
+        "path": "assets/npcs/6104.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-735_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6104/mago-nillem",
+        "sharedSpriteFromNpc": 6104
+      }
     },
     "gef_d01_i 185/97": {
       "id": 1775,
@@ -24449,7 +24512,14 @@
       "id": 1475,
       "name": "Mahoco",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/1475",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ein_d02_i"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ein_d02_i",
+      "image": {
+        "path": "assets/npcs/2716.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-700_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/2716",
+        "sharedSpriteFromNpc": 2716
+      }
     },
     "ein_d02_i 133/233": {
       "id": 1481,
@@ -24491,7 +24561,14 @@
       "id": 989,
       "name": "Quadro de Tarefas",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/989",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i",
+      "image": {
+        "path": "assets/npcs/4507.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-857_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/4507/missoes-especiais",
+        "sharedSpriteFromNpc": 4507
+      }
     },
     "com_d02_i 153/33": {
       "id": 990,
@@ -24545,7 +24622,14 @@
       "id": 3024,
       "name": "Jeremias",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/3024",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/izlude/izlude"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/izlude/izlude",
+      "image": {
+        "path": "assets/npcs/6401.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-47_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo sprite ID verificado por trecho da ficha LATAM indexado pelo Google (docs/pendencias-npc-lote-1.27.20.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/6401",
+        "sharedSpriteFromNpc": 6401
+      }
     },
     "iz_d04_i 129/232": {
       "id": 2949,
@@ -24563,7 +24647,14 @@
       "id": 827,
       "name": "Totem (IL_Luanda)",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/827",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/beach_dun2/luanda-a-caverna-do-norte"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/beach_dun2/luanda-a-caverna-do-norte",
+      "image": {
+        "path": "assets/npcs/796.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10043_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/796/fonte",
+        "sharedSpriteFromNpc": 796
+      }
     },
     "ein_dun01 198/79": {
       "id": 1512,
@@ -24587,7 +24678,14 @@
       "id": 1521,
       "name": "Entrada",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/1521",
-      "identitySource": "https://ragnaplace.com/en/ro/latam/map/ein_dun01"
+      "identitySource": "https://ragnaplace.com/en/ro/latam/map/ein_dun01",
+      "image": {
+        "path": "assets/npcs/796.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-10043_action-0_enableShadow-false.png",
+        "permission": "Material do lote pessoal 01, solicitado pelo proprietário para o guia pessoal; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada.",
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/796/fonte",
+        "sharedSpriteFromNpc": 796
+      }
     },
     "ant_d02_i 86/189": {
       "id": 497,
@@ -29334,7 +29432,12 @@
           "role": "Variante da aparição no mesmo ponto",
           "coord": "ant_d02_i 86/189",
           "url": "https://ragnaplace.com/pt/ro/latam/npc/496",
-          "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i/jardim-da-percepo"
+          "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i/jardim-da-percepo",
+          "mobSprite": {
+            "id": 21394,
+            "name": "Vitata Diligente",
+            "evidence": "https://ragnaplace.com/pt/ro/latam/npc/496/ruelle"
+          }
         },
         {
           "kind": "npc",
@@ -29343,7 +29446,12 @@
           "role": "Variante da aparição no mesmo ponto",
           "coord": "ant_d02_i 259/147",
           "url": "https://ragnaplace.com/pt/ro/latam/npc/500",
-          "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i/jardim-da-percepo"
+          "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i/jardim-da-percepo",
+          "mobSprite": {
+            "id": 21394,
+            "name": "Vitata Diligente",
+            "evidence": "https://ragnaplace.com/pt/ro/latam/npc/500/kahris"
+          }
         },
         {
           "kind": "npc",
@@ -29352,7 +29460,12 @@
           "role": "Variante da aparição no mesmo ponto",
           "coord": "ant_d02_i 258/42",
           "url": "https://ragnaplace.com/pt/ro/latam/npc/498",
-          "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i/jardim-da-percepo"
+          "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i/jardim-da-percepo",
+          "mobSprite": {
+            "id": 21394,
+            "name": "Vitata Diligente",
+            "evidence": "https://ragnaplace.com/pt/ro/latam/npc/498/kahris"
+          }
         }
       ],
       "sources": [

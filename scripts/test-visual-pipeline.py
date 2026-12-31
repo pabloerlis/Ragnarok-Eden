@@ -40,8 +40,13 @@ assert not bear["unresolved"]
 twins=next(a for a in plan["standaloneAccesses"] if a["id"]=="ilusao-gemeas")
 twin_rows={r["key"]:r["status"] for r in twins["entities"]}
 assert all(twin_rows[f"npc:{i}"]=="image" for i in (497,499,501))
-assert all(twin_rows[f"npc:{i}"]=="pending" for i in (496,498,500))
+assert all(twin_rows[f"npc:{i}"]=="image" for i in (496,498,500))
 assert not twins["unresolved"]
+assert all(twin_rows[f"npc:{i}"]=="image" for i in (491,495))
+alias_keys={r["key"]:r["historicalLocal"] for r in plan["identified"]}
+assert all(alias_keys[f"npc:{i}"] for i in (827,989,1475,1521,1728,1756,1766,1782,3024,5494,5770,6198))
+assert "npc:3023" not in alias_keys
+
 vamp=next(a for a in plan["standaloneAccesses"] if a["id"]=="ilusao-vampiro")
 assert {r["key"] for r in vamp["entities"]} >= {"npc:1770","npc:1771"}
 assert not vamp["unresolved"]

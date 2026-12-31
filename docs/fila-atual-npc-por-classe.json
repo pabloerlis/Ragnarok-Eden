@@ -1,11 +1,207 @@
 {
   "schema": 1,
-  "catalogVersion": "1.30.10",
+  "catalogVersion": "1.30.14",
   "note": "Classes confirmadas por evidências históricas; candidato local não é imagem instalada. Consultar as fontes antes de vincular.",
-  "pendingNpcIds": 25,
-  "identifiedNpcIds": 6,
-  "distinctClasses": 6,
+  "pendingNpcIds": 42,
+  "identifiedNpcIds": 37,
+  "distinctClasses": 30,
   "classes": [
+    {
+      "spriteId": 78,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 5653,
+          "name": "Anciã Sanyul",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/5653"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "payon 164/229"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-lua",
+              "title": "Ilusão da Lua",
+              "coord": "payon 164/229"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 89,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 5448,
+          "name": "Zeroker",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/5448"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "pay_d03_i 149/34"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-lua",
+              "title": "Ilusão da Lua",
+              "coord": "pay_d03_i 149/34"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 90,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 2945,
+          "name": "Rista",
+          "sources": [
+            "https://ragnaplace.com/en/ro/latam/npc/2945/rista"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "iz_d04_i 127/224"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-mar",
+              "title": "Ilusão do Mar",
+              "coord": "iz_d04_i 127/224"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 92,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 5449,
+          "name": "Arthur",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/5449"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "pay_d03_i 149/45"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-lua",
+              "title": "Ilusão da Lua",
+              "coord": "pay_d03_i 149/45"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 97,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 3021,
+          "name": "Gael",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/3021"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "izlude 132/49"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-mar",
+              "title": "Ilusão do Mar",
+              "coord": "izlude 132/49"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 102,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 1755,
+          "name": "Radmir",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/1755"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "gef_d01_i 122/237"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-vampiro",
+              "title": "Ilusão do Vampiro",
+              "coord": "gef_d01_i 122/237"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 106,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 490,
+          "name": "Seshin",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/490"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ant_d02_i 167/184"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-gemeas",
+              "title": "Ilusão das Gêmeas",
+              "coord": "ant_d02_i 167/184"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
     {
       "spriteId": 405,
       "localCandidates": [],
@@ -35,6 +231,244 @@
       ]
     },
     {
+      "spriteId": 417,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 2949,
+          "name": "Guarda",
+          "sources": [
+            "https://ragnaplace.com/en/ro/latam/npc/2949/gatekeeper"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "iz_d04_i 129/232"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-mar",
+              "title": "Ilusão do Mar",
+              "coord": "iz_d04_i 129/232"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 677,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 5873,
+          "name": "Esmeralda",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/5873"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prontera 212/320"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-labirinto",
+              "title": "Ilusão do Labirinto",
+              "coord": "prontera 212/320"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        },
+        {
+          "id": 6411,
+          "name": "Esmeralda",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6411"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_maze01 101/26"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-labirinto",
+              "title": "Ilusão do Labirinto",
+              "coord": "prt_maze01 101/26"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 723,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 990,
+          "name": "Vórtex",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/990"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "com_d02_i 153/33"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-luanda",
+              "title": "Ilusão de Luanda",
+              "coord": "com_d02_i 153/33"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        },
+        {
+          "id": 991,
+          "name": "Vórtex",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/991"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "com_d02_i 118/100"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-luanda",
+              "title": "Ilusão de Luanda",
+              "coord": "com_d02_i 118/100"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        },
+        {
+          "id": 992,
+          "name": "Vórtex",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/992"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "com_d02_i 193/267"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-luanda",
+              "title": "Ilusão de Luanda",
+              "coord": "com_d02_i 193/267"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        },
+        {
+          "id": 993,
+          "name": "Vórtex",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/993"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "com_d02_i 228/91"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-luanda",
+              "title": "Ilusão de Luanda",
+              "coord": "com_d02_i 228/91"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        },
+        {
+          "id": 994,
+          "name": "Vórtex",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/994"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "com_d02_i 208/130"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-luanda",
+              "title": "Ilusão de Luanda",
+              "coord": "com_d02_i 208/130"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        },
+        {
+          "id": 995,
+          "name": "Vórtex",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/995"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "com_d02_i 42/215"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-luanda",
+              "title": "Ilusão de Luanda",
+              "coord": "com_d02_i 42/215"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        },
+        {
+          "id": 996,
+          "name": "Vórtex",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/996"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "com_d02_i 263/72"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-luanda",
+              "title": "Ilusão de Luanda",
+              "coord": "com_d02_i 263/72"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
       "spriteId": 740,
       "localCandidates": [],
       "entities": [
@@ -58,6 +492,248 @@
           ],
           "evidenceFiles": [
             "docs/identidades-ilusao-tartaruga-1.30.9.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 799,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 1775,
+          "name": "Qing",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/1775"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "gef_d01_i 185/97"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-vampiro",
+              "title": "Ilusão do Vampiro",
+              "coord": "gef_d01_i 185/97"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 801,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 1771,
+          "name": "Bomi (Bruxa no banco LATAM)",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/1771"
+          ],
+          "contexts": [
+            {
+              "type": "standalone-access",
+              "access": "ilusao-vampiro",
+              "title": "Ilusão do Vampiro"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 870,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 7572,
+          "name": "Orian",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/7572"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "tur_d03_i 125/186"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-tartaruga",
+              "title": "Ilusão da Tartaruga",
+              "coord": "tur_d03_i 125/186"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 907,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 987,
+          "name": "Kesis",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/987"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "com_d02_i 253/232"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-luanda",
+              "title": "Ilusão de Luanda",
+              "coord": "com_d02_i 253/232"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 959,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 2678,
+          "name": "Elysia (ponto interior na base LATAM)",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/2678/elysia"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ice_d03_i 145/25"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-gelo",
+              "title": "Ilusão do Gelo",
+              "coord": "ice_d03_i 145/25"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10035,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 2681,
+          "name": "Zeith",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/2681"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ice_d03_i 155/43"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-gelo",
+              "title": "Ilusão do Gelo",
+              "coord": "ice_d03_i 155/43"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10036,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 2679,
+          "name": "Vrid",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/2679"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "ice_d03_i 150/43"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-gelo",
+              "title": "Ilusão do Gelo",
+              "coord": "ice_d03_i 150/43"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10137,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 1774,
+          "name": "Drácula",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/1774"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "gef_d01_i 189/98"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-vampiro",
+              "title": "Ilusão do Vampiro",
+              "coord": "gef_d01_i 189/98"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10224,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 1770,
+          "name": "Bomi (Bruxa no banco LATAM)",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/1770"
+          ],
+          "contexts": [
+            {
+              "type": "standalone-access",
+              "access": "ilusao-vampiro",
+              "title": "Ilusão do Vampiro"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
           ]
         }
       ]
@@ -173,367 +849,241 @@
           ]
         }
       ]
+    },
+    {
+      "spriteId": 10311,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6465,
+          "name": "Restos de Andrea",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6465"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_mz03_i 107/104"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-labirinto",
+              "title": "Ilusão do Labirinto",
+              "coord": "prt_mz03_i 107/104"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10313,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6466,
+          "name": "Restos de Agnes",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6466"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_mz03_i 10/18"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-labirinto",
+              "title": "Ilusão do Labirinto",
+              "coord": "prt_mz03_i 10/18"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10315,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6467,
+          "name": "Restos de Silvano",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6467"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_mz03_i 135/68"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-labirinto",
+              "title": "Ilusão do Labirinto",
+              "coord": "prt_mz03_i 135/68"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10317,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6468,
+          "name": "Restos de Cecília",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6468"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_mz03_i 183/26"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-labirinto",
+              "title": "Ilusão do Labirinto",
+              "coord": "prt_mz03_i 183/26"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
+    },
+    {
+      "spriteId": 10337,
+      "localCandidates": [],
+      "entities": [
+        {
+          "id": 6410,
+          "name": "Irene",
+          "sources": [
+            "https://ragnaplace.com/pt/ro/latam/npc/6410"
+          ],
+          "contexts": [
+            {
+              "type": "npc-point",
+              "coord": "prt_maze01 97/26"
+            },
+            {
+              "type": "standalone-access",
+              "access": "ilusao-labirinto",
+              "title": "Ilusão do Labirinto",
+              "coord": "prt_maze01 97/26"
+            }
+          ],
+          "evidenceFiles": [
+            "docs/aliases-ilusoes-1.30.14.json"
+          ]
+        }
+      ]
     }
   ],
   "unknownClasses": [
     {
-      "id": 491,
-      "name": "Briashen",
+      "id": 1512,
+      "name": "Ursinho (início da aproximação)",
       "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/491"
+        "https://ragnaplace.com/pt/ro/latam/npc/1512"
       ],
       "contexts": [
         {
           "type": "npc-point",
-          "coord": "ant_d02_i 44/258"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-gemeas",
-          "title": "Ilusão das Gêmeas",
-          "coord": "ant_d02_i 44/258"
-        }
-      ]
-    },
-    {
-      "id": 495,
-      "name": "Briashen",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/495"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "ant_d02_i 130/73"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-gemeas",
-          "title": "Ilusão das Gêmeas",
-          "coord": "ant_d02_i 130/73"
-        }
-      ]
-    },
-    {
-      "id": 1728,
-      "name": "Jovem Doente",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/1728"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "einbroch 149/242"
+          "coord": "ein_dun01 198/79"
         },
         {
           "type": "standalone-access",
           "access": "ilusao-ursinho",
           "title": "Ilusão do Ursinho",
-          "coord": "einbroch 149/242"
+          "coord": "ein_dun01 198/79"
         }
       ]
     },
     {
-      "id": 1756,
-      "name": "Gemma",
+      "id": 1513,
+      "name": "Ursinho (primeiro da fila)",
       "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/1756"
+        "https://ragnaplace.com/pt/ro/latam/npc/1513"
       ],
       "contexts": [
         {
           "type": "npc-point",
-          "coord": "gef_d01_i 113/230"
+          "coord": "ein_dun01 189/85"
+        },
+        {
+          "type": "standalone-access",
+          "access": "ilusao-ursinho",
+          "title": "Ilusão do Ursinho",
+          "coord": "ein_dun01 189/85"
+        }
+      ]
+    },
+    {
+      "id": 1520,
+      "name": "Ursinho (penúltimo da fila)",
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/1520"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "ein_dun01 196/80"
+        },
+        {
+          "type": "standalone-access",
+          "access": "ilusao-ursinho",
+          "title": "Ilusão do Ursinho",
+          "coord": "ein_dun01 196/80"
+        }
+      ]
+    },
+    {
+      "id": 1823,
+      "name": "Grimm",
+      "sources": [
+        "https://ragnaplace.com/pt/ro/latam/npc/1823"
+      ],
+      "contexts": [
+        {
+          "type": "npc-point",
+          "coord": "gef_dun01 132/223"
         },
         {
           "type": "standalone-access",
           "access": "ilusao-vampiro",
           "title": "Ilusão do Vampiro",
-          "coord": "gef_d01_i 113/230"
+          "coord": "gef_dun01 132/223"
         }
       ]
     },
     {
-      "id": 1774,
-      "name": "Drácula",
+      "id": 5438,
+      "name": "Jovem",
       "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/1774"
+        "https://ragnaplace.com/pt/ro/latam/npc/5438"
       ],
       "contexts": [
         {
           "type": "npc-point",
-          "coord": "gef_d01_i 189/98"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-vampiro",
-          "title": "Ilusão do Vampiro",
-          "coord": "gef_d01_i 189/98"
-        }
-      ]
-    },
-    {
-      "id": 2681,
-      "name": "Zeith",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/2681"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "ice_d03_i 155/43"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-gelo",
-          "title": "Ilusão do Gelo",
-          "coord": "ice_d03_i 155/43"
-        }
-      ]
-    },
-    {
-      "id": 3023,
-      "name": "Jeremias",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/3023"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "prt_elib 57/18"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-mar",
-          "title": "Ilusão do Mar",
-          "coord": "prt_elib 57/18"
-        }
-      ]
-    },
-    {
-      "id": 5449,
-      "name": "Arthur",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/5449"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "pay_d03_i 149/45"
+          "coord": "pay_arche 48/137"
         },
         {
           "type": "standalone-access",
           "access": "ilusao-lua",
           "title": "Ilusão da Lua",
-          "coord": "pay_d03_i 149/45"
-        }
-      ]
-    },
-    {
-      "id": 5494,
-      "name": "Energia Oscilante",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/5494"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "pay_dun03 140/46"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-lua",
-          "title": "Ilusão da Lua",
-          "coord": "pay_dun03 140/46"
-        }
-      ]
-    },
-    {
-      "id": 5770,
-      "name": "Muyeon",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/5770"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "payon_in03 33/95"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-lua",
-          "title": "Ilusão da Lua",
-          "coord": "payon_in03 33/95"
-        }
-      ]
-    },
-    {
-      "id": 5873,
-      "name": "Esmeralda",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/5873"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "prontera 212/320"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-labirinto",
-          "title": "Ilusão do Labirinto",
-          "coord": "prontera 212/320"
-        }
-      ]
-    },
-    {
-      "id": 6410,
-      "name": "Irene",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/6410"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "prt_maze01 97/26"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-labirinto",
-          "title": "Ilusão do Labirinto",
-          "coord": "prt_maze01 97/26"
-        }
-      ]
-    },
-    {
-      "id": 6411,
-      "name": "Esmeralda",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/6411"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "prt_maze01 101/26"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-labirinto",
-          "title": "Ilusão do Labirinto",
-          "coord": "prt_maze01 101/26"
-        }
-      ]
-    },
-    {
-      "id": 6464,
-      "name": "Terrian",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/6464"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "prt_mz03_i 97/31"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-labirinto",
-          "title": "Ilusão do Labirinto",
-          "coord": "prt_mz03_i 97/31"
-        }
-      ]
-    },
-    {
-      "id": 6465,
-      "name": "Restos de Andrea",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/6465"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "prt_mz03_i 107/104"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-labirinto",
-          "title": "Ilusão do Labirinto",
-          "coord": "prt_mz03_i 107/104"
-        }
-      ]
-    },
-    {
-      "id": 6466,
-      "name": "Restos de Agnes",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/6466"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "prt_mz03_i 10/18"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-labirinto",
-          "title": "Ilusão do Labirinto",
-          "coord": "prt_mz03_i 10/18"
-        }
-      ]
-    },
-    {
-      "id": 6467,
-      "name": "Restos de Silvano",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/6467"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "prt_mz03_i 135/68"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-labirinto",
-          "title": "Ilusão do Labirinto",
-          "coord": "prt_mz03_i 135/68"
-        }
-      ]
-    },
-    {
-      "id": 6468,
-      "name": "Restos de Cecília",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/6468"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "prt_mz03_i 183/26"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-labirinto",
-          "title": "Ilusão do Labirinto",
-          "coord": "prt_mz03_i 183/26"
-        }
-      ]
-    },
-    {
-      "id": 7572,
-      "name": "Orian",
-      "sources": [
-        "https://ragnaplace.com/pt/ro/latam/npc/7572"
-      ],
-      "contexts": [
-        {
-          "type": "npc-point",
-          "coord": "tur_d03_i 125/186"
-        },
-        {
-          "type": "standalone-access",
-          "access": "ilusao-tartaruga",
-          "title": "Ilusão da Tartaruga",
-          "coord": "tur_d03_i 125/186"
+          "coord": "pay_arche 48/137"
         }
       ]
     }

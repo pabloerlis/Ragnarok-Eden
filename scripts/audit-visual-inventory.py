@@ -96,6 +96,9 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
             refs={**q["monsterReferences"],**q.get("monsterProfiles",{})} if v["kind"]=="mob" else q.get("itemReferences",{})
             ref=refs.get(v["name"],{}) if v["kind"] in ("mob","item") else {}
             local=bool(v.get("image") or (ref.get("id")==v["id"] and (v["name"] in sprite_names if v["kind"]=="mob" else ref.get("image"))))
+            if v["kind"]=="npc" and isinstance(v.get("mobSprite"),dict):
+                donor=v["mobSprite"]
+                local=local or (q["monsterReferences"].get(donor.get("name"),{}).get("id")==donor.get("id") and q.get("monsterProfiles",{}).get(donor.get("name"),{}).get("id")==donor.get("id") and donor.get("name") in sprite_names)
             add(v["kind"],v["id"],v["name"],v["url"],context,local)
         coords=dict.fromkeys([access["navi"],*(c for step in access["steps"] for c in step["navi"])])
         if access.get("agency"):
