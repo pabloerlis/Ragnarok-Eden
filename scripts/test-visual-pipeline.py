@@ -34,6 +34,13 @@ turtle=next(a for a in plan["standaloneAccesses"] if a["id"]=="ilusao-tartaruga"
 turtle_rows={r["key"]:r["status"] for r in turtle["entities"]}
 assert set(turtle_rows)=={"npc:129","npc:7572","npc:7573","npc:7574","npc:7575","npc:7576","npc:7578","npc:7579","mob:3800","mob:3801","mob:3802","mob:3803","item:7564","item:25271","map:alberta","map:tur_d03_i","map:tur_d04_i"}
 assert turtle_rows["npc:7574"]=="image" and turtle_rows["map:alberta"]=="image"
+luanda=next(a for a in plan["standaloneAccesses"] if a["id"]=="ilusao-luanda")
+assert {r["key"] for r in luanda["entities"]} >= {f"npc:{i}" for i in range(987,997)}
+assert any(r["name"]=="Totem" for r in luanda["unresolved"])
+moon=next(a for a in plan["standaloneAccesses"] if a["id"]=="ilusao-lua")
+assert {r["key"] for r in moon["entities"]} >= {"npc:5653","npc:5448"}
+assert not any(r["name"]=="Sanyul" for r in moon["unresolved"])
+
 assert {r["key"] for r in plan["pending"]} >= {k for k,v in turtle_rows.items() if v=="pending" and not k.startswith("map:")}
 assert {r["key"] for r in plan["mapPending"]} >= {k for k,v in turtle_rows.items() if v=="pending" and k.startswith("map:")}
 assert len(plan["missionsByBoard"]["40–69"])==34

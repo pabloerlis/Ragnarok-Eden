@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.11 — 31/12/2026
+
+- 21 pontos novos de NPC/objeto identificados nos acessos, incluindo sete vórtices de Luanda. Coordenadas de Vrid, Jojo, Qing e Steven conferidas; Steven 1481 corrigido para 133/233 e 1477 em 170/193. Agência: Zeroker tem dois pontos explicitamente diferenciados (lista LATAM versus guia/diário). Grimm e Kesis reconciliados com IDs atuais. [Recibo](identidades-ilusoes-1.30.11.json).
+- Dois vínculos novos de retrato pela classe #98 já instalada; nenhum arquivo raster novo. A fila aumentou para 62 IDs conhecidos sem imagem, oito mapas e três objetos regionais aguardando captura. Ocorrências sem ID passaram de 113 a 100; tabela das Ilusões mostra a pendência por guia. Catálogo de 343 missões e progresso preservados.
+- Testes: validador, status --check, seis suítes Python e 11 testes JS sem navegador aprovados; Chromium local indisponível (binário ausente). Teste renderizado depende do CI.
+- Próximo passo: resolver os 11 rótulos restantes nos acessos e enriquecer as sete novas fichas de combate por ID LATAM. Android físico pendente.
+
 ## Lote 1.30.10 — 31/12/2026
 
 - Nove Cavernas Ilusionais em Acessos (Lua, Gelo, Vampiro, Mar, Ursinho, Tartaruga, Gêmeas, Luanda, Labirinto), oito novas; níveis, coordenadas, etapas, fontes LATAM e Agência Ilusional (100 monstros). Mar: acesso 140 e segundo piso 180; alias Submarina, não duplicado. As missões diárias existentes abrem o guia correspondente sem alteração de IDs.

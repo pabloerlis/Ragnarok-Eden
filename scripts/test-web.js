@@ -319,6 +319,15 @@ setImmediate(()=>{
   assert.match(run("card(db.quests.find(q=>q.name==='Sauna Meditatio'),true)"),/<div class="access-point">.*alt="Esfriga"/);
   assert.equal(data.standaloneAccesses.filter(a=>a.id.startsWith('ilusao-')).length,9);
   assert.equal(data.standaloneAccesses.filter(a=>a.agency).length,9);
+  const moonAgency=run("illusionAgency(db.standaloneAccesses.find(a=>a.id==='ilusao-lua'))");
+  assert.match(moonAgency,/pay_d03_i 149\/34/);
+  assert.match(moonAgency,/pay_dun03 143\/46/);
+  assert.equal(data.npcReferences['ein_d02_i 170/193'].id,1477);
+  assert.equal(data.npcReferences['ein_d02_i 133/233'].id,1481);
+  assert.equal(data.npcReferences['com_d02_i 253/232'].id,987);
+  assert.equal(data.npcReferences['gef_dun01 132/223'].id,1823);
+  assert.match(run("accessChainContent(db.standaloneAccesses.find(a=>a.id==='ilusao-luanda'))"),/Quadro de Tarefas/);
+
   run("accessQuery='Ilusão Submarina'");
   assert.equal(run("accessEntries().length"),1);
   assert.equal(run("accessEntries()[0][1].agency.level"),180);
@@ -534,7 +543,7 @@ setImmediate(()=>{
   assert.match(run("visualSettings()"),/Mapas de missões <b>249\/257/);
   run("window.EdenVisuals.get=()=>''");
 
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>389/414','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>391/435','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>43\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");

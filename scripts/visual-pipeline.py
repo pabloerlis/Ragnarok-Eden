@@ -203,7 +203,8 @@ def inventory(repo, include_access=True):
         def belongs(row):
             return any(c.get("type")=="standalone-access" and c.get("access")==access["id"] for c in row["contexts"])
         entities=[{"kind":r["kind"],"name":r["name"],"key":r["key"],"status":"image" if r["key"] in covered_keys else "pending"} for r in plan["identified"]+plan["mapTargets"] if belongs(r)]
-        standalone.append({"id":access["id"],"name":access["title"],"entities":entities})
+        unresolved=[r for r in plan["unresolved"] if r.get("context",{}).get("type")=="standalone-access" and r["context"].get("access")==access["id"]]
+        standalone.append({"id":access["id"],"name":access["title"],"entities":entities,"unresolved":unresolved})
     plan["standaloneAccesses"]=standalone
     return plan, public
 

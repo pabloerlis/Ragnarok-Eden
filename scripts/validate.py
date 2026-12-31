@@ -73,6 +73,8 @@ for a in standalone_accesses:
     if "agency" in a:
         r=a["agency"]
         require(integer(r.get("level"),a["level"]) and r["level"]<=300 and coordinate(r.get("coord")) and r.get("map") in a["maps"] and nonempty(r.get("npc")) and r.get("count")==100 and r.get("resetHour")==4 and integer(r.get("xpBase"),1) and integer(r.get("xpJob"),1), f"Agência inválida: {aid}")
+        require("note" not in r or nonempty(r["note"]), f"Nota de Agência inválida: {aid}")
+        require("alternateCoord" not in r or coordinate(r["alternateCoord"]), f"Alternativa de Agência inválida: {aid}")
     require(all(nonempty(n) for step in a["steps"] for n in step.get("pendingNpcs",[])), f"NPC pendente inválido: {aid}")
     keys=[f"{v['kind']}:{v['id']}" for v in a.get("visuals",[])]
     require(len(keys)==len(set(keys)), f"Entidades independentes duplicadas: {aid}")

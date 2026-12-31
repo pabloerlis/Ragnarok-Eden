@@ -84,9 +84,9 @@ def render(repo):
     ])
     for episode in c["episodes"]:
         lines.append(f"| {episode['id']} | {episode['covered']}/{episode['identified']} | {episode['unresolved']} |")
-    lines.extend(["","## Acessos independentes","","| Acesso | NPC/objeto | Monstros | Itens | Mapas |","|---|---:|---:|---:|---:|"])
+    lines.extend(["","## Acessos independentes","","| Acesso | NPC/objeto | Monstros | Itens | Mapas | Ocorrências sem ID |","|---|---:|---:|---:|---:|---:|"])
     for a in plan["standaloneAccesses"]:
-        lines.append("| "+" | ".join([a["name"],*(cell(counts(a["entities"],kind)) for kind in KINDS[1:])])+" |")
+        lines.append("| "+" | ".join([a["name"],*(cell(counts(a["entities"],kind)) for kind in KINDS[1:]),str(len(a["unresolved"]))])+" |")
     baseline = repo / "docs/inventario-visual-lote-02.json"
     if baseline.is_file():
         keys = set(json.loads(baseline.read_text())["baseline"]["keys"])

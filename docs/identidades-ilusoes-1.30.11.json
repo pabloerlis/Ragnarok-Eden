@@ -1,0 +1,171 @@
+{
+  "version": "1.30.11",
+  "date": "2026-12-31",
+  "records": [
+    {
+      "coord": "payon 164/229",
+      "id": 5653,
+      "name": "Anciã Sanyul",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5653",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5653/ancia-sanyul"
+    },
+    {
+      "coord": "pay_d03_i 149/34",
+      "id": 5448,
+      "name": "Zeroker",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5448",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_d03_i"
+    },
+    {
+      "coord": "ice_d03_i 150/43",
+      "id": 2679,
+      "name": "Vrid",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2679",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/2679/vrid"
+    },
+    {
+      "coord": "gef_dun01 132/223",
+      "id": 1823,
+      "name": "Grimm",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1823",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/1823/grimm"
+    },
+    {
+      "coord": "gef_d01_i 122/237",
+      "id": 1755,
+      "name": "Radmir",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1755",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i/ilusao-do-vampiro"
+    },
+    {
+      "coord": "gef_d01_i 250/164",
+      "id": 1766,
+      "name": "Monge (Jubilee no guia)",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1766",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i/ilusao-do-vampiro"
+    },
+    {
+      "coord": "gef_d01_i 80/132",
+      "id": 1782,
+      "name": "Jojo",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1782",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i/ilusao-do-vampiro"
+    },
+    {
+      "coord": "gef_d01_i 185/97",
+      "id": 1775,
+      "name": "Qing",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1775",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i/ilusao-do-vampiro"
+    },
+    {
+      "coord": "izlude 132/49",
+      "id": 3021,
+      "name": "Gael",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3021",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/3021/gael"
+    },
+    {
+      "coord": "ein_d02_i 161/180",
+      "id": 1475,
+      "name": "Mahoco",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1475",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ein_d02_i"
+    },
+    {
+      "coord": "ein_d02_i 170/193",
+      "id": 1477,
+      "name": "Steven",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1477",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ein_d02_i"
+    },
+    {
+      "coord": "ein_d02_i 133/233",
+      "id": 1481,
+      "change": "Correção da coordenada da ficha existente; ambas as fichas são classe #98."
+    },
+    {
+      "coord": "ant_d02_i 167/184",
+      "id": 490,
+      "name": "Seshin",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/490",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i"
+    },
+    {
+      "coord": "com_d02_i 253/232",
+      "id": 987,
+      "name": "Kesis",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/987",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    {
+      "coord": "com_d02_i 238/266",
+      "id": 989,
+      "name": "Quadro de Tarefas",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/989",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    {
+      "coord": "com_d02_i 153/33",
+      "id": 990,
+      "name": "Vórtex",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/990",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    {
+      "coord": "com_d02_i 118/100",
+      "id": 991,
+      "name": "Vórtex",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/991",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    {
+      "coord": "com_d02_i 193/267",
+      "id": 992,
+      "name": "Vórtex",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/992",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    {
+      "coord": "com_d02_i 228/91",
+      "id": 993,
+      "name": "Vórtex",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/993",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    {
+      "coord": "com_d02_i 208/130",
+      "id": 994,
+      "name": "Vórtex",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/994",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    {
+      "coord": "com_d02_i 42/215",
+      "id": 995,
+      "name": "Vórtex",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/995",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    {
+      "coord": "com_d02_i 263/72",
+      "id": 996,
+      "name": "Vórtex",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/996",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    {
+      "coord": "prt_mz03_i 97/31",
+      "id": 6464,
+      "change": "Classe #98 igual a Steven; ficha https://ragnaplace.com/pt/ro/latam/npc/6464/terrian"
+    }
+  ],
+  "exceptions": [
+    "Kesis #986 redireciona a Investigador; mapa atual confirma #987.",
+    "Grimm #1822 antigo; ficha atual #1823.",
+    "Bomi: 1770/1771 na mesma coordenada; não escolher um ID arbitrariamente.",
+    "Leila/Ruelle #496/497; Kahris #498/499 e #500/501: dois IDs por ponto.",
+    "Eliane: diário confirma ice_dun02 142/18; Elysia interior em 145/25 não foi equiparada.",
+    "Nenhuma imagem nova incorporada; dois aliases usam o raster de classe #98 já instalado."
+  ]
+}

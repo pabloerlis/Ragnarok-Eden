@@ -570,7 +570,7 @@ function resolveAccessGuide(a){
 }
 function illusionAgency(a){
   const r=a.agency;if(!r)return '';
-  return '<details class="map-section"><summary>Agência Ilusional · nível '+r.level+'</summary><p>Cadastre-se com Joel em Prontera. Derrote '+r.count+' monstros quaisquer do mapa indicado; reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (servidor).</p>'+mapButton('prontera 47/228')+'<p><strong>'+esc(r.npc)+'</strong></p>'+accessCoordinate(r.coord)+mapButton(r.map)+'<p>XP base: '+r.xpBase.toLocaleString('pt-BR')+' · XP classe: '+r.xpJob.toLocaleString('pt-BR')+'</p></details>';
+  return '<details class="map-section"><summary>Agência Ilusional · nível '+r.level+'</summary><p>Cadastre-se com Joel em Prontera. Derrote '+r.count+' monstros quaisquer do mapa indicado; reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (servidor).</p>'+mapButton('prontera 47/228')+'<p><strong>'+esc(r.npc)+'</strong></p>'+accessCoordinate(r.coord)+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.alternateCoord?mapButton(r.alternateCoord):'')+mapButton(r.map)+'<p>XP base: '+r.xpBase.toLocaleString('pt-BR')+' · XP classe: '+r.xpJob.toLocaleString('pt-BR')+'</p></details>';
 }
 function accessReference(a,lazy=false){
   a=resolveAccessGuide(a);

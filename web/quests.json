@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.10",
+  "version": "1.30.11",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-31",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -24160,16 +24160,6 @@
         "sharedSpriteFromNpc": 4482
       }
     },
-    "ein_d02_i 170/193": {
-      "id": 1481,
-      "name": "Steven",
-      "url": "https://ragnaplace.com/pt/ro/latam/npc/1481",
-      "image": {
-        "path": "assets/npcs/1481.png",
-        "source": "https://render.ragnaplace.com/c/gateway-laro_job-98_action-0_enableShadow-false.png",
-        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
-      }
-    },
     "ein_d02_i 168/206": {
       "id": 1506,
       "name": "Ursinho Triste",
@@ -24386,13 +24376,164 @@
       "id": 6464,
       "name": "Terrian",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/6464",
-      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/prt_mz03_i"
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/prt_mz03_i",
+      "image": {
+        "path": "assets/npcs/1481.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-98_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "sharedSpriteFromNpc": 1481,
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1481"
+      }
     },
     "tur_d03_i 125/186": {
       "id": 7572,
       "name": "Orian",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/7572",
       "identitySource": "https://ragnaplace.com/pt/ro/latam/map/tur_d03_i"
+    },
+    "payon 164/229": {
+      "id": 5653,
+      "name": "Anciã Sanyul",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5653",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/5653/ancia-sanyul"
+    },
+    "pay_d03_i 149/34": {
+      "id": 5448,
+      "name": "Zeroker",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5448",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_d03_i"
+    },
+    "ice_d03_i 150/43": {
+      "id": 2679,
+      "name": "Vrid",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/2679",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/2679/vrid"
+    },
+    "gef_dun01 132/223": {
+      "id": 1823,
+      "name": "Grimm",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1823",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/1823/grimm"
+    },
+    "gef_d01_i 122/237": {
+      "id": 1755,
+      "name": "Radmir",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1755",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i/ilusao-do-vampiro"
+    },
+    "gef_d01_i 250/164": {
+      "id": 1766,
+      "name": "Monge (Jubilee no guia)",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1766",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i/ilusao-do-vampiro"
+    },
+    "gef_d01_i 80/132": {
+      "id": 1782,
+      "name": "Jojo",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1782",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i/ilusao-do-vampiro"
+    },
+    "gef_d01_i 185/97": {
+      "id": 1775,
+      "name": "Qing",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1775",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i/ilusao-do-vampiro"
+    },
+    "izlude 132/49": {
+      "id": 3021,
+      "name": "Gael",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/3021",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/3021/gael"
+    },
+    "ein_d02_i 161/180": {
+      "id": 1475,
+      "name": "Mahoco",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1475",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ein_d02_i"
+    },
+    "ein_d02_i 133/233": {
+      "id": 1481,
+      "name": "Steven",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1481",
+      "image": {
+        "path": "assets/npcs/1481.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-98_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      },
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ein_d02_i"
+    },
+    "ein_d02_i 170/193": {
+      "id": 1477,
+      "name": "Steven",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1477",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ein_d02_i",
+      "image": {
+        "path": "assets/npcs/1481.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-98_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pela classe de sprite confirmada por ficha LATAM indexada, consolidada em docs/fila-atual-npc-por-classe.json (evidências por entidade em docs/pendencias-npc-lote-1.30.1.json); crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário.",
+        "sharedSpriteFromNpc": 1481,
+        "spriteEvidence": "https://ragnaplace.com/pt/ro/latam/npc/1481"
+      }
+    },
+    "ant_d02_i 167/184": {
+      "id": 490,
+      "name": "Seshin",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/490",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/ant_d02_i"
+    },
+    "com_d02_i 253/232": {
+      "id": 987,
+      "name": "Kesis",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/987",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    "com_d02_i 238/266": {
+      "id": 989,
+      "name": "Quadro de Tarefas",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/989",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    "com_d02_i 153/33": {
+      "id": 990,
+      "name": "Vórtex",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/990",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    "com_d02_i 118/100": {
+      "id": 991,
+      "name": "Vórtex",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/991",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    "com_d02_i 193/267": {
+      "id": 992,
+      "name": "Vórtex",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/992",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    "com_d02_i 228/91": {
+      "id": 993,
+      "name": "Vórtex",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/993",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    "com_d02_i 208/130": {
+      "id": 994,
+      "name": "Vórtex",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/994",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    "com_d02_i 42/215": {
+      "id": 995,
+      "name": "Vórtex",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/995",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
+    },
+    "com_d02_i 263/72": {
+      "id": 996,
+      "name": "Vórtex",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/996",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/com_d02_i"
     }
   },
   "boardReferences": {
@@ -28273,9 +28414,6 @@
           "label": "Fale com Sanyul em Payon.",
           "navi": [
             "payon 164/229"
-          ],
-          "pendingNpcs": [
-            "Sanyul"
           ]
         },
         {
@@ -28344,12 +28482,14 @@
       "agency": {
         "level": 100,
         "npc": "Zeroker",
-        "coord": "pay_dun03 143/46",
+        "coord": "pay_d03_i 149/34",
         "map": "pay_d03_i",
         "count": 100,
         "xpBase": 2500000,
         "xpJob": 2500000,
-        "resetHour": 4
+        "resetHour": 4,
+        "note": "A lista de NPCs LATAM situa Zeroker dentro da Ilusão, em 149/34. O guia da Agência e o diário de missão indicam pay_dun03 143/46; confira os dois pontos se necessário.",
+        "alternateCoord": "pay_dun03 143/46"
       }
     },
     {
@@ -28372,10 +28512,8 @@
         {
           "label": "Converse com Vrid e Zeith.",
           "navi": [
+            "ice_d03_i 150/43",
             "ice_d03_i 155/43"
-          ],
-          "pendingNpcs": [
-            "Vrid"
           ]
         },
         {
@@ -28477,9 +28615,6 @@
           "label": "Converse repetidamente com Grimm até ser transportado.",
           "navi": [
             "gef_dun01 132/223"
-          ],
-          "pendingNpcs": [
-            "Grimm"
           ]
         },
         {
@@ -28490,7 +28625,6 @@
             "gef_d01_i 81/135"
           ],
           "pendingNpcs": [
-            "Jubilee",
             "Bomi"
           ]
         },
@@ -28507,11 +28641,9 @@
         {
           "label": "Procure Jojo e Drácula; fale com Drácula e, depois, Qing ao lado dele.",
           "navi": [
-            "gef_d01_i 189/98"
-          ],
-          "pendingNpcs": [
-            "Jojo",
-            "Qing"
+            "gef_d01_i 80/132",
+            "gef_d01_i 189/98",
+            "gef_d01_i 185/97"
           ]
         },
         {
@@ -28608,9 +28740,6 @@
           ],
           "visualKeys": [
             "item:25898"
-          ],
-          "pendingNpcs": [
-            "Gael"
           ]
         },
         {
@@ -28935,7 +29064,7 @@
         {
           "label": "Aproxime-se do ponto para ativar a cena.",
           "navi": [
-            "ein_d02_i 132/233"
+            "ein_d02_i 133/233"
           ]
         },
         {
@@ -29051,7 +29180,7 @@
           ]
         },
         {
-          "label": "Procure Leila e as duas aparições de Kharis; a última visita transporta você até Mirko.",
+          "label": "Procure Leila (Ruelle no banco LATAM) e as duas aparições de Kharis (Kahris no banco LATAM); a última visita transporta você até Mirko. Há duas fichas scriptadas por ponto; a identidade visual individual segue pendente.",
           "navi": [
             "ant_d02_i 86/189",
             "ant_d02_i 259/147",
@@ -29129,9 +29258,6 @@
           "navi": [
             "com_d02_i 241/255",
             "com_d02_i 238/266"
-          ],
-          "pendingNpcs": [
-            "Quadro de missões"
           ]
         },
         {
