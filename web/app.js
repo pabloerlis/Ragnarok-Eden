@@ -695,11 +695,14 @@ function monsterCombatInfo(o){
   const element=known?.element||profile?.element, level=known?.elementLevel||profile?.elementLevel;
   // A profile is only shown when its defensive property agrees with the specific objective.
   const stats=profile&&profile.element===element&&profile.elementLevel===level?profile:null;
+  return combatInfo(name,element,level,stats,known?.elementSource||profile?.source);
+}
+function combatInfo(name,element,level,stats,elementSource){
   const chart=db?.elementalDamage, row=chart?.rows?.[element]?.[level];
   const values=row?.values;
   const attacks=Array.isArray(values)&&values.length===chart.attackOrder?.length?chart.attackOrder.map((attack,i)=>({attack,value:values[i]})):[];
   const max=attacks.length?Math.max(...attacks.map(x=>x.value)):null;
-  return {name,element,level,stats,row,elementSource:known?.elementSource||profile?.source,attacks,best:attacks.filter(x=>x.value===max),immune:attacks.filter(x=>x.value===0),max};
+  return {name,element,level,stats,row,elementSource,attacks,best:attacks.filter(x=>x.value===max),immune:attacks.filter(x=>x.value===0),max};
 }
 function combatEffect(value){
   return value<0?'Absorção':value===0?'Imune':value<100?'Resistente':value===100?'Normal':'Fraco';
@@ -714,20 +717,28 @@ function monsterCombatHint(info){
 }
 function monsterCombatCard(o){
   const info=monsterCombatInfo(o);
+  return renderCombatCard(info);
+}
+function renderCombatCard(info){
   if(!info)return '';
   const {stats,attacks,row}=info;
-  const fields=stats?[[ 'Nível',stats.level ],['HP',stats.hp],['Raça',stats.race],['Tamanho',stats.size],['DEF',stats.def],['MDEF',stats.mdef],['Precisão necessária (100% acerto)',stats.hit],['Esquiva necessária (95%)',stats.flee],['Classe',stats.classification],['ATQ',stats.attack],['ATQM',stats.magicAttack],['RES',stats.res],['MRES',stats.mres],['EXP base do monstro',stats.expBase],['EXP classe do monstro',stats.expJob]].filter(([,v])=>v!=null&&v!==''):[];
+  const fields=stats?[[ 'Nível',stats.level ],['HP',stats.hp],['Raça',stats.race],['Tamanho',stats.size],['DEF',stats.def],['MDEF',stats.mdef],['Precisão necessária (100% acerto)',stats.hit],['Esquiva necessária (95%)',stats.flee],['Classe',stats.classification],[stats.attackBasis==='base'?'ATQ base':'ATQ',stats.attack],[stats.attackBasis==='base'?'ATQM base':'ATQM',stats.magicAttack],['RES',stats.res],['MRES',stats.mres],['EXP base do monstro',stats.expBase],['EXP classe do monstro',stats.expJob],['Alcance (células)',stats.range],['FOR',stats.str],['AGI',stats.agi],['VIT',stats.vit],['INT',stats.int],['DES',stats.dex],['SOR',stats.luk],['ID LATAM',stats.id]].filter(([,v])=>v!=null&&v!==''):[];
   return '<details class="combat-card"><summary><span class="combat-title">'+esc(info.name)+(info.element?' <span class="objective-element" data-element="'+esc(norm(info.element))+'">'+esc(info.element)+' '+esc(info.level||'')+'</span>':'')+'</span><span class="combat-hints">'+monsterCombatHint(info)+'</span></summary>'+
     '<div class="combat-content">'+(fields.length?'<dl class="combat-stats">'+fields.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(typeof value==='number'?number(value):value)+'</dd></div>').join('')+'</dl>':'<p class="combat-legend">Atributos individuais (HP, raça, tamanho e defesas) ainda não registrados.</p>')+
     (attacks.length?'<div class="combat-grid" aria-label="Dano recebido por elemento de ataque">'+attacks.map(({attack,value})=>'<div class="combat-cell" data-effect="'+esc(norm(combatEffect(value)))+'"><span>'+esc(attack)+'</span><b>'+value+'%</b><small>'+combatEffect(value)+(value>0&&value!==100?' · '+(value>100?'+':'')+(value-100)+'%':'')+'</small></div>').join('')+'</div><p class="combat-legend">100% = dano normal; 0% = imunidade elemental. Valores antes dos demais modificadores de dano. Não incluem imunidades específicas de habilidades ou estados.</p>':'<p class="combat-legend">Não há dados elementais suficientes confirmados para este alvo. Nenhum multiplicador presumido.</p>')+
-    '<div class="source-list">'+[stats?externalLink(stats.source,'Ficha LATAM'):info.elementSource?externalLink(info.elementSource,'Propriedade do alvo'):null,row?externalLink(row.source,'Multiplicadores LATAM'):null].filter(Boolean).join(' · ')+'</div></div></details>';
+    (stats?.sourceNote?'<p class="combat-legend">'+esc(stats.sourceNote)+'</p>':'')+'<div class="source-list">'+[stats?externalLink(stats.source,'Ficha LATAM'):info.elementSource?externalLink(info.elementSource,'Propriedade do alvo'):null,row?externalLink(row.source,'Multiplicadores LATAM'):null].filter(Boolean).join(' · ')+'</div></div></details>';
 }
 // A campaign can contain an event variant with the same name as an Eden mob.
 // Only exact LATAM numeric identities may share the combat profile.
 function entityCombatCards(entities){
-  const ids=new Set((entities||[]).filter(v=>v.kind==='mob'&&Number.isInteger(v.id)&&v.id>0).map(v=>v.id));
-  if(!ids.size)return '';
-  const cards=Object.entries(db?.monsterProfiles||{}).filter(([,p])=>ids.has(p.id)).map(([name,p])=>monsterCombatCard({action:'caçar',target:name,element:p.element,elementLevel:p.elementLevel,elementSource:p.source}));
+  const targets=new Map((entities||[]).filter(v=>v.kind==='mob'&&Number.isInteger(v.id)&&v.id>0).map(v=>[v.id,v]));
+  if(!targets.size)return '';
+  const known=new Map(Object.values(db?.monsterProfiles||{}).map(p=>[p.id,p]));
+  const cards=[];
+  for(const [id,v] of targets){
+    const p=db?.campaignMonsterProfiles?.[id]||known.get(id);
+    if(p&&p.id===id)cards.push(renderCombatCard(combatInfo(v.name,p.element,p.elementLevel,p,p.source)));
+  }
   return cards.length?'<div class="combat-panel" aria-label="Ficha de combate dos monstros da etapa">'+cards.join('')+'</div>':'';
 }
 function monsterCombatPanel(quest){

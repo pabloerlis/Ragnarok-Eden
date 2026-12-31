@@ -364,6 +364,35 @@ print(f"Somente ficha online: {len(named_targets)-mob_local} monstros; "
 # Validate structured episode visual entities and report independent coverage.
 instance_sprite_donor=runpy.run_path(str(root.parent/"scripts/audit-visual-inventory.py"))["instance_sprite_donor"]
 episode_catalog = read_json(root / "episodes.json")
+# Campaign IDs are independent of names (some are instance variants).
+def campaign_mob_ids(obj):
+    if isinstance(obj, dict):
+        if obj.get("kind") == "mob" and integer(obj.get("id"),1):
+            yield obj["id"]
+        for v in obj.values():
+            yield from campaign_mob_ids(v)
+    elif isinstance(obj, list):
+        for v in obj:
+            yield from campaign_mob_ids(v)
+eden_ids = {p["id"] for p in profiles.values()}
+episode_ids = set(campaign_mob_ids(episode_catalog))
+access_ids = set(campaign_mob_ids([data["accessRoutes"],standalone_accesses,[q.get("access") for q in quests]]))
+campaign_profiles = data["campaignMonsterProfiles"]
+require(isinstance(campaign_profiles,dict) and set(campaign_profiles) == {str(i) for i in (episode_ids | access_ids) - eden_ids}, "Fichas de campanha não cobrem exatamente os IDs exclusivos")
+for key, p in campaign_profiles.items():
+    ident = p.get("id")
+    require(integer(ident,1) and str(ident)==key and nonempty(p.get("name")), "Identidade de ficha de campanha inválida")
+    direct = rf"https://(?:latamro\.com/monstro/{ident}/|ragnaplace\.com/(?:pt|en|es|fr|zh-s)/ro/latam/mob/{ident}(?:/[a-z0-9-]+)?)"
+    # Only this explicit cross-server summary has confirmed LATAM rows, not data from iRO.
+    summary = ident == 3629 and p["source"] == "https://ragnaplace.com/tr/ro/international/mob/3629/3629" and nonempty(p.get("sourceNote"))
+    require(bool(re.fullmatch(direct,p["source"])) or summary, f"Fonte de campanha inválida: {key}")
+    require(p.get("element") in chart["rows"] and integer(p.get("elementLevel"),1) and p["elementLevel"]<=4, f"Propriedade de campanha inválida: {key}")
+    require(integer(p.get("hp"),1) and integer(p.get("level"),1) and nonempty(p.get("race")) and nonempty(p.get("size")), f"Atributos básicos de campanha inválidos: {key}")
+    for field in ("def","mdef","hit","flee","expBase","expJob","res","mres","range","str","agi","vit","int","dex","luk"):
+        require(field not in p or integer(p[field]), f"Atributo de campanha inválido {key}: {field}")
+    require("classification" not in p or p["classification"] in ("Normal","Chefe","MVP"), f"Classe de campanha inválida: {key}")
+    require("attackBasis" not in p or p["attackBasis"]=="base", f"Tipo de ATQ inválido: {key}")
+print(f"Fichas de combate dos episódios: {len(episode_ids)}/{len(episode_ids)} IDs; acessos: {len(access_ids)}/{len(access_ids)} IDs; {len(campaign_profiles)} fichas exclusivas.")
 episode_images = set()
 known_bundle_keys = {"object:"+ident for ident in object_refs} | {f"npc:{ref['id']}" for ref in [*npc_refs.values(), *board_refs.values()]} | {f"mob:{ref['id']}" for ref in monster_refs.values()}
 for ep in episode_catalog["episodes"]:

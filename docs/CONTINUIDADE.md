@@ -2,6 +2,12 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.6 — 31/12/2026
+
+- 72 novos perfis de combate por ID exato, separados das 345 fichas de placas. Episódios 74/74, acessos 27/27, total global deduplicado 417. HP, nível, raça, tamanho e elemento em todos; defesa, precisão, atributos, alcance e EXP conforme fonte. Rancor de Arma #3629 tem ficha parcial (resumo LATAM PT/EN/ES, não usar dados iRO); Arqueiro Imortal #3445 tem MDEF não publicado. Não confundir Miguel de história #20347 (chefe, EXP zero) com Miguel #20346 (MVP da Missão OS, XP própria).
+- Render de combate compartilhado; nome da etapa preservado, ID e fonte visíveis, ATQ base identificado quando a fonte não fornece intervalo. Não há busca online ao abrir. Validador exige igualdade dos IDs exclusivos das campanhas com o índice novo, rejeita duplicatas de placas e valida a procedência.
+- Sem alterações de imagens, missões, progresso ou APK. Próximo passo: ampliar as fichas de placas com atributos detalhados e comportamento de combate por ID exato; retomar lacunas visuais pela ordem vigente.
+
 ## Lote 1.30.5 — 31/12/2026
 
 - 216 novas fichas de atributos, total 345/345 nomes das placas; 321 fontes LATAMRO e 24 RagnaPlace LATAM. Atributos básicos, HP, DEF/MDEF e precisão necessária em todas; campos adicionais apenas quando disponíveis. 14 identidades corrigidas após cruzar nome, ID, nível e mapa da missão: PecoPeco, Strouf, Marina, Jakk, Bongun, Metaling, Stapo, Khalitzburg, Magmaring, Hydrolancer, Scaraba Ancinho, Agav, Eremes Guile e Chifres Duplos. Nenhuma imagem ou missão alterada.

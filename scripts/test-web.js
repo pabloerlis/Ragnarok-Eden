@@ -107,6 +107,14 @@ setImmediate(()=>{
   assert.equal(data.monsterProfiles['Chifres Duplos'].id,2084);
   assert.match(run("entityCombatCards([{kind:'mob',id:1775,name:'Yeti'}])"),/Melhor dano: Vento · 175%/);
   assert.equal(run("entityCombatCards([{kind:'mob',id:999999,name:'Yeti'},{kind:'item',id:1775,name:'Yeti'}])"),'');
+  assert.equal(Object.keys(data.campaignMonsterProfiles).length,72);
+  assert.equal(data.campaignMonsterProfiles[20347].expBase,0); assert.equal(data.campaignMonsterProfiles[20346].expBase,1200000);
+  assert.match(run("entityCombatCards([{kind:'mob',id:20347,name:'Miguel (história)'}])"),/8\.600\.000/);
+  assert.match(run("entityCombatCards([{kind:'mob',id:20347,name:'Miguel (história)'}])"),/Melhor dano: Terra · 200%/);
+  assert.match(run("entityCombatCards([{kind:'mob',id:20347,name:'Miguel (história)'}])"),/Miguel \(história\)/);
+  assert.match(run("entityCombatCards([{kind:'mob',id:3629,name:'Rancor de Arma'}])"),/defesas e precisão não disponíveis/);
+  assert.equal(run("entityCombatCards([{kind:'mob',id:999999,name:'Miguel (história)'}])"),'');
+  assert.equal((run("entityCombatCards([{kind:'mob',id:20347,name:'Miguel'},{kind:'mob',id:20347,name:'Miguel'}])").match(/class="combat-card"/g)||[]).length,1);
   const oldLevel=run('profile().level');
   const relatedHtml=run("card(db.quests.find(q=>q.id==='"+qid+"'),true)");
   assert.match(relatedHtml,/Coração Glacial.*Titã de Gelo/);
