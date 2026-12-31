@@ -171,13 +171,15 @@ for q in quests:
         if o["action"] == "caçar" and not o.get("anyMonster") and o["target"] != "Monstros do mapa":
             require(o.get("element") in chart["rows"] and str(o.get("elementLevel")) in chart["rows"][o["element"]], f"Alvo nomeado sem afinidade: {o['target']}")
 profiles = data["monsterProfiles"]
-require(isinstance(profiles,dict) and set(profiles) <= named_targets, "Ficha de monstro fora do catálogo")
+require(isinstance(profiles,dict) and set(profiles) == named_targets, "Fichas de monstros não cobrem exatamente o catálogo")
+require(len({p["id"] for p in profiles.values()}) == len(profiles), "IDs duplicados entre as fichas de combate")
 for name, profile in profiles.items():
     ident = profile.get("id")
     require(integer(ident,1) and (name not in monster_refs or ident == monster_refs[name]["id"]), f"Identidade de ficha incompatível: {name}")
-    require(bool(re.fullmatch(rf"https://(?:latamro\.com/monstro/{ident}/|ragnaplace\.com/pt/ro/latam/mob/{ident}(?:/[a-z0-9-]+)?)", profile["source"])), f"Fonte da ficha inválida: {name}")
+    require(bool(re.fullmatch(rf"https://(?:latamro\.com/monstro/{ident}/|ragnaplace\.com/(?:pt|en|es)/ro/latam/mob/{ident}(?:/[a-z0-9-]+)?)", profile["source"])), f"Fonte da ficha inválida: {name}")
     require(profile.get("element") in chart["rows"] and integer(profile.get("elementLevel"),1) and profile["elementLevel"] <= 4, f"Elemento de ficha inválido: {name}")
-    require(integer(profile.get("level"),1) and nonempty(profile.get("race")) and nonempty(profile.get("size")), f"Atributos básicos inválidos: {name}")
+    require(all((o.get("element"),o.get("elementLevel")) == (profile["element"],profile["elementLevel"]) for q in quests for o in q["objectives"] if o["action"]=="caçar" and not o.get("anyMonster") and o["target"]==name), f"Ficha diverge do objetivo: {name}")
+    require(integer(profile.get("hp"),1) and integer(profile.get("level"),1) and nonempty(profile.get("race")) and nonempty(profile.get("size")), f"Atributos básicos inválidos: {name}")
     for field in ("hp","def","mdef","hit","flee","expBase","expJob","res","mres"):
         require(field not in profile or integer(profile[field]), f"Atributo inválido {name}: {field}")
 

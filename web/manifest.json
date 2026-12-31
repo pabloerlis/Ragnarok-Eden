@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.30.4",
+  "catalogVersion": "1.30.5",
   "files": [
     {
       "path": "app.js",
-      "size": 198389,
-      "sha256": "1f7ff546895019a077eec95e22194c275ae312bdac346461f1f8d55c70d5e554"
+      "size": 199250,
+      "sha256": "ef1131c482f2e5ed263b4d27e63532214df79b7e632a790d0fc8ea2f15658848"
     },
     {
       "path": "assets/boards/4507.png",
@@ -1195,8 +1195,8 @@
     },
     {
       "path": "episode-ui.js",
-      "size": 16124,
-      "sha256": "236f27b579a3ad129d5f134bcb002071bff5b8c6e3beb2436b02f8d91ea1b49c"
+      "size": 16184,
+      "sha256": "f7194a209df525b1595a01466da75f60eb5aaf22e87ef7eb374af98ffef1f472"
     },
     {
       "path": "episodes.json",
@@ -1205,8 +1205,8 @@
     },
     {
       "path": "filter-engine.js",
-      "size": 15717,
-      "sha256": "1127eae1e5c92c31bfce6fe5edb50be99982eaf817f36fdf8e784aa6a70c9567"
+      "size": 17371,
+      "sha256": "96bb543aac1408c6dbdc7ab3a7dc6f09a0e516c5bb3d8da681b7f1ab52862f0f"
     },
     {
       "path": "git-visuals.js",
@@ -1260,8 +1260,8 @@
     },
     {
       "path": "quests.json",
-      "size": 1115766,
-      "sha256": "a61f95eaaabf4916942793f589352ea452bf0949bad9bd202f6912a364a177de"
+      "size": 1221072,
+      "sha256": "1e7818618772a330558ac1b83254bd03d99adce7cb084b22c2a0bfa9d65924ae"
     },
     {
       "path": "route-engine.js",

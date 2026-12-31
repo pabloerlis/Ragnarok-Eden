@@ -116,3 +116,20 @@ assert.equal(ids.length,new Set(ids).size);
 assert.ok(ids.includes('o')&&ids.includes('z'));
 assert.ok(!ids.includes('delivery')&&!ids.includes('suggested')&&!ids.includes('reverse'));
 console.log('OK: contexto de mapa, sequência dirigida, escadaria Thanatos, alternativas e deduplicação.');
+
+// Combat facets are tied to a single verified named target, not just the quest.
+assert.ok(idx.attackElements.some(x=>x.value==='Vento'));
+assert.ok(idx.immuneElements.some(x=>x.value==='Água'));
+assert.ok(idx.races.some(x=>x.value==='Amorfo'));
+assert.ok(idx.sizes.some(x=>x.value==='Grande'));
+assert.ok(huntMatch(yeti,{attackElements:['Vento'],immuneElements:['Água'],races:['Amorfo'],sizes:['Grande']},100));
+assert.ok(huntMatch(yeti,{attackElements:['Fogo','Vento']},100));
+assert.ok(!huntMatch(yeti,{attackElements:['Fogo']},100));
+assert.ok(!huntMatch(yeti,{immuneElements:['Vento']},100));
+assert.ok(!huntMatch(yeti,{races:['Dragão']},100));
+const other={action:'caçar',target:'Petite Verde',element:'Terra',elementLevel:1,elementSource:'source'};
+const mixed={...yeti,objectives:[...yeti.objectives,other]};
+assert.ok(!huntMatch(mixed,{monsters:['yeti'],races:['Dragão']},100));
+assert.ok(!huntMatch({...yeti,objectives:[{action:'caçar',target:'Monstros do mapa',anyMonster:true}]},{attackElements:['Vento']},100));
+assert.deepEqual(F.validForIndex({...F.empty(),attackElements:['Vento','fake']},idx).attackElements,['Vento']);
+console.log('OK: filtros de combate por objetivo exato, bônus, imunidade, raça, tamanho, genéricos e persistência.');

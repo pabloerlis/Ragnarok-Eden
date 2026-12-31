@@ -484,7 +484,7 @@ function accessVisuals(a){
   return list.length?'<div class="access-entities episode-visuals" aria-label="Itens e monstros do acesso">'+list.map(v=>{
     const img=accessVisualImage(v),name=(v.count?number(v.count)+' × ':'')+v.name;
     return '<span class="episode-visual">'+img+'<span>'+esc(name)+'<small>'+esc(v.role)+(!img?' · Imagem pendente':'')+'</small></span></span>';
-  }).join('')+'</div>':'';
+  }).join('')+'</div>'+entityCombatCards(list):'';
 }
 // Shared campaign snapshots are generated from episodes.json. Keep every phase
 // collapsed, and clearly separate the alternative route from mandatory history.
@@ -530,7 +530,7 @@ function accessRouteVisuals(step){
   return entities.length?'<div class="episode-visuals" aria-label="Entidades da etapa">'+entities.map(v=>{
     const img=accessRouteImage(v);
     return '<span class="episode-visual">'+img+'<span>'+esc(v.name)+(!img?'<small>'+esc(interactionPointLabel(v)||'Imagem pendente')+'</small>':'')+'</span></span>';
-  }).join('')+'</div>':'';
+  }).join('')+'</div>'+entityCombatCards(entities):'';
 }
 function accessDisclosure(cls,title,part,attrs,lazy,content){
   return '<details class="map-section '+cls+'"'+(lazy?' data-access-part="'+part+'" '+attrs:'')+'><summary>'+esc(title)+'</summary>'+
@@ -721,6 +721,14 @@ function monsterCombatCard(o){
     '<div class="combat-content">'+(fields.length?'<dl class="combat-stats">'+fields.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(typeof value==='number'?number(value):value)+'</dd></div>').join('')+'</dl>':'<p class="combat-legend">Atributos individuais (HP, raça, tamanho e defesas) ainda não registrados.</p>')+
     (attacks.length?'<div class="combat-grid" aria-label="Dano recebido por elemento de ataque">'+attacks.map(({attack,value})=>'<div class="combat-cell" data-effect="'+esc(norm(combatEffect(value)))+'"><span>'+esc(attack)+'</span><b>'+value+'%</b><small>'+combatEffect(value)+(value>0&&value!==100?' · '+(value>100?'+':'')+(value-100)+'%':'')+'</small></div>').join('')+'</div><p class="combat-legend">100% = dano normal; 0% = imunidade elemental. Valores antes dos demais modificadores de dano. Não incluem imunidades específicas de habilidades ou estados.</p>':'<p class="combat-legend">Não há dados elementais suficientes confirmados para este alvo. Nenhum multiplicador presumido.</p>')+
     '<div class="source-list">'+[stats?externalLink(stats.source,'Ficha LATAM'):info.elementSource?externalLink(info.elementSource,'Propriedade do alvo'):null,row?externalLink(row.source,'Multiplicadores LATAM'):null].filter(Boolean).join(' · ')+'</div></div></details>';
+}
+// A campaign can contain an event variant with the same name as an Eden mob.
+// Only exact LATAM numeric identities may share the combat profile.
+function entityCombatCards(entities){
+  const ids=new Set((entities||[]).filter(v=>v.kind==='mob'&&Number.isInteger(v.id)&&v.id>0).map(v=>v.id));
+  if(!ids.size)return '';
+  const cards=Object.entries(db?.monsterProfiles||{}).filter(([,p])=>ids.has(p.id)).map(([name,p])=>monsterCombatCard({action:'caçar',target:name,element:p.element,elementLevel:p.elementLevel,elementSource:p.source}));
+  return cards.length?'<div class="combat-panel" aria-label="Ficha de combate dos monstros da etapa">'+cards.join('')+'</div>':'';
 }
 function monsterCombatPanel(quest){
   const targets=new Map();
@@ -985,9 +993,9 @@ function xpFilterSummary(f){const n=Number(f.minBase!=='')+Number(f.minJob!=='')
 function advancedFilters(){
   const p=getPrefs(),f=p.facets;
   return '<details class="filter-advanced" '+(advancedOpen?'open':'')+'><summary>Mais filtros <span id="advanced-count">'+activeAdvanced(p)+'</span></summary>'+
-    '<div class="facet-panel"><p class="facet-rule">Combine categorias; dentro de cada categoria, selecione uma ou várias opções.</p>'+
+    '<div class="facet-panel"><p class="facet-rule">Combine categorias; dentro de cada categoria, selecione uma ou várias opções. Ataque vantajoso encontra alvos que recebem mais de 100% de dano; imunidade indica 0%.</p>'+
     '<div class="filter-row facet-top"><label class="filter-label">Ordem geral<select id="sort" aria-label="Ordenar">'+options([['region','Região'],['map','Mapa'],['xp','Maior XP base'],['job','Maior XP classe'],['level','Menor nível'],['proximity','Proximidade de mapas'],['efficiency','XP base por abate']],p.sort)+'</select></label><label class="filter-label">Ir para uma placa<select id="board-filter" aria-label="Filtrar placa">'+options(boards.map(b=>[b,boardName(b)]),p.board)+'</select></label></div>'+
-    '<div class="facet-grid">'+['levels','elements','monsters','maps','nearMap','groups','kinds','access','statuses','mapHunts','mapEvidence'].map(facetPicker).join('')+
+    '<div class="facet-grid">'+['levels','elements','attackElements','immuneElements','races','sizes','monsters','maps','nearMap','groups','kinds','access','statuses','mapHunts','mapEvidence'].map(facetPicker).join('')+
     '<details class="facet-picker" data-facet="xp" '+(openFacets.has('xp')?'open':'')+'><summary><span>XP mínimo</span><span id="xp-filter-summary" class="facet-summary-value">'+xpFilterSummary(f)+'</span></summary><div class="facet-body"><div class="filter-row"><label class="filter-label">XP base<input id="min-base" type="number" inputmode="numeric" min="0" max="999999999999" value="'+esc(f.minBase)+'" placeholder="Qualquer"></label><label class="filter-label">XP de classe<input id="min-job" type="number" inputmode="numeric" min="0" max="999999999999" value="'+esc(f.minJob)+'" placeholder="Qualquer"></label></div></div></details></div>'+
     '<div class="facet-footer"><button class="secondary" data-action="clear-filters">Limpar filtros</button><button class="primary" data-action="show-filter-results" id="facet-result-button">Ver '+missionCount(filtered().length)+'</button></div></div></details>';
 }

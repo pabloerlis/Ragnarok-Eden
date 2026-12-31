@@ -102,6 +102,11 @@ setImmediate(()=>{
   assert.match(run("monsterCombatCard({action:'caçar',target:'Yeti'})"),/Resiste: Fogo 80%/);
   assert.match(run("monsterCombatCard({action:'caçar',target:'Yeti'})"),/Fraco · \+75%/);
   assert.match(run("monsterCombatCard({action:'caçar',target:'Yeti'})"),/Resistente · -20%/);
+  assert.equal(Object.keys(data.monsterProfiles).length,345);
+  assert.equal(data.monsterProfiles['Magmaring'].id,1836);
+  assert.equal(data.monsterProfiles['Chifres Duplos'].id,2084);
+  assert.match(run("entityCombatCards([{kind:'mob',id:1775,name:'Yeti'}])"),/Melhor dano: Vento · 175%/);
+  assert.equal(run("entityCombatCards([{kind:'mob',id:999999,name:'Yeti'},{kind:'item',id:1775,name:'Yeti'}])"),'');
   const oldLevel=run('profile().level');
   const relatedHtml=run("card(db.quests.find(q=>q.id==='"+qid+"'),true)");
   assert.match(relatedHtml,/Coração Glacial.*Titã de Gelo/);

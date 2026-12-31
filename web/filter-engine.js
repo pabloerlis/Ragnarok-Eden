@@ -4,8 +4,8 @@
   'use strict';
   const normalize=s=>String(s??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const collator=new Intl.Collator('pt-BR',{sensitivity:'base',numeric:true});
-  const keys=['levels','elements','monsters','maps','groups','kinds','access','statuses','mapEvidence','mapHunts','boards'];
-  const labels={levels:'Níveis',elements:'Elementos',monsters:'Monstros-alvo',maps:'Mapas',groups:'Regiões / grupos',kinds:'Tipo de missão',access:'Acesso',statuses:'Estado',mapEvidence:'Evidência do mapa',mapHunts:'Caçadas extras no mapa',boards:'Placas'};
+  const keys=['levels','elements','attackElements','immuneElements','races','sizes','monsters','maps','groups','kinds','access','statuses','mapEvidence','mapHunts','boards'];
+  const labels={levels:'Níveis',elements:'Elemento do monstro',attackElements:'Ataque vantajoso (>100%)',immuneElements:'Imune ao ataque',races:'Raça do monstro',sizes:'Tamanho do monstro',monsters:'Monstros-alvo',maps:'Mapas',groups:'Regiões / grupos',kinds:'Tipo de missão',access:'Acesso',statuses:'Estado',mapEvidence:'Evidência do mapa',mapHunts:'Caçadas extras no mapa',boards:'Placas'};
   const elements=['Neutro','Água','Terra','Fogo','Vento','Veneno','Sagrado','Sombrio','Fantasma','Maldito'];
   const accessLabels={normal:'Sem quest documentada',npc:'Entrada por NPC',quest:'Quest indicada',item:'Item de acesso',unknown:'Acesso a confirmar',unconfirmed:'Sem confirmação completa'};
   const statusLabels={available:'Na placa',working:'Em andamento',ready:'Pronta',delivered:'Entregue'};
@@ -14,6 +14,14 @@
   const evidenceLabels={source:'Mapa citado em fonte',suggested:'Mapa sugerido',unknown:'Sem mapa conhecido'};
   const option=(value,label,search='')=>({value:String(value),label:String(label),search:normalize(label+' '+search+' '+value)});
   const unique=a=>[...new Set(a)];
+  // Group explicit race subtypes by base race, but preserve full value on the combat card.
+  const raceGroup=value=>String(value||'').replace(/\s*\([^)]*\)\s*$/,'').trim();
+  const profileFor=(db,o)=>{const p=db?.monsterProfiles?.[o.target];return p&&p.element===o.element&&p.elementLevel===o.elementLevel?p:null;};
+  const affinityFor=(db,o,attack)=>{
+    const table=db?.elementalDamage,idx=table?.attackOrder?.indexOf(attack);
+    return o.elementSource&&idx>=0?table.rows?.[o.element]?.[o.elementLevel]?.values?.[idx]:undefined;
+  };
+
   function empty(){return {...Object.fromEntries(keys.map(k=>[k,[]])),nearMap:'',hops:2,minBase:'',minJob:''};}
   function sanitize(value,legacy={}){
     const f=empty(), raw=value&&typeof value==='object'&&!Array.isArray(value)?value:null;
@@ -52,6 +60,10 @@
       boards:Object.entries(boardNames).filter(([b])=>quests.some(q=>q.board===b)).map(([b,label])=>option(b,label)),
       levels:[...levels].sort((a,b)=>Number(a)-Number(b)).map(v=>option(v,'Nível '+v)),
       elements:[...elements.map(v=>option(v,v)),option('unknown','Sem elemento confirmado')],
+      attackElements:elements.map(v=>option(v,v+' · dano bônus')),
+      immuneElements:elements.map(v=>option(v,v+' · 0% de dano')),
+      races:sorted(unique(Object.values(db.monsterProfiles||{}).map(p=>raceGroup(p.race)).filter(Boolean)).map(v=>option(v,'Raça: '+v))),
+      sizes:sorted(unique(Object.values(db.monsterProfiles||{}).map(p=>p.size).filter(Boolean)).map(v=>option(v,'Tamanho: '+v))),
       monsters:sorted([...monsterMap].map(([key,x])=>option(key,x.label,[...x.aliases].join(' ')))),
       maps:sorted([...maps].map(mapOption)),
       groups:sorted([...groups].filter(Boolean).map(v=>option(v,v))),
@@ -209,7 +221,7 @@
   function prepare(f,db,level=Infinity){
     const sets=Object.fromEntries(keys.map(k=>[k,new Set(f[k]||[])]));
     const distances=f.nearMap?knownDistances(db.mapAdjacency,f.nearMap,f.hops):new Map();
-    return {f,sets,distances,hunts:huntIndex(db),level};
+    return {f,sets,distances,hunts:huntIndex(db),level,db};
   }
   function matchingMaps(q,c){
     return (q.maps||[]).filter(m=>!c.sets.maps.size||c.sets.maps.has(m));
@@ -235,14 +247,20 @@
       const related=relatedHunts(q,c.hunts,maps);
       if(!((s.mapHunts.has('has')&&related.length)||(s.mapHunts.has('eligible')&&related.some(h=>h.level<=c.level))||(s.mapHunts.has('none')&&!related.length)))return false;
     }
-    // Element + monster must describe the SAME hunting objective.
-    if(s.elements.size||s.monsters.size){
+    // Property, attack modifiers, race, size and name must describe the SAME objective.
+    if(s.elements.size||s.monsters.size||s.attackElements.size||s.immuneElements.size||s.races.size||s.sizes.size){
       const matched=(q.objectives||[]).some(o=>{
         if(normalize(o.action)!=='cacar'||o.anyMonster)return false;
         const names=[normalize(o.target),...(Array.isArray(o.aliases)?o.aliases.map(normalize):[])];
         if(s.monsters.size&&!names.some(n=>s.monsters.has(n)))return false;
         const element=o.elementSource&&elements.includes(o.element)?o.element:'unknown';
-        return any('elements',element);
+        if(!any('elements',element))return false;
+        if(s.attackElements.size&&![...s.attackElements].some(a=>affinityFor(c.db,o,a)>100))return false;
+        if(s.immuneElements.size&&![...s.immuneElements].some(a=>affinityFor(c.db,o,a)===0))return false;
+        const p=profileFor(c.db,o);
+        if(s.races.size&&(!p||!s.races.has(raceGroup(p.race))))return false;
+        if(s.sizes.size&&(!p||!s.sizes.has(p.size)))return false;
+        return true;
       });
       if(!matched)return false;
     }

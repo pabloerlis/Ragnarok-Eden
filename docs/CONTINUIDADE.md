@@ -2,6 +2,12 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.5 — 31/12/2026
+
+- 216 novas fichas de atributos, total 345/345 nomes das placas; 321 fontes LATAMRO e 24 RagnaPlace LATAM. Atributos básicos, HP, DEF/MDEF e precisão necessária em todas; campos adicionais apenas quando disponíveis. 14 identidades corrigidas após cruzar nome, ID, nível e mapa da missão: PecoPeco, Strouf, Marina, Jakk, Bongun, Metaling, Stapo, Khalitzburg, Magmaring, Hydrolancer, Scaraba Ancinho, Agav, Eremes Guile e Chifres Duplos. Nenhuma imagem ou missão alterada.
+- Quatro facetas (ataque vantajoso, imunidade, raça, tamanho); AND no mesmo objetivo, OR dentro de cada faceta, sem propriedades atribuídas a caçadas genéricas. Fichas existentes aparecem nas campanhas por ID exato, sem fallback por nome; 7/74 IDs de episódios e 4/27 de acessos cobertos.
+- Próximo passo: fichas dos IDs restantes dos episódios/acessos, em índice separado por ID. Não misturar variantes. Atualização incremental no app, APK mantido; teste Android a cargo do proprietário.
+
 ## Lote 1.30.4 — 30/12/2026
 
 - Ficha de combate nas missões: melhor ataque, imunidades e resistências visíveis na abertura, tabela de dez elementos expandível com multiplicador absoluto e variação percentual. Também aparece nos monstros de drops/mapas já identificados. A tabela Renewal LATAM cobre 40 combinações de defesa (10 propriedades × 4 níveis), verificada na [tabela](https://ragnaplace.com/pt/ro/latam/element-table) e nas fichas LATAM de cada combinação. Fontes por linha em `elementalDamage`; não confundir elemento de ataque com o nível do personagem ou imunidades especiais.
