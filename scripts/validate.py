@@ -223,6 +223,13 @@ def validate_profile_details(profile, name, required=False):
     ident = profile["id"]
     ragna_source = rf"https://ragnaplace\.com/[a-z-]+/(?:ro/latam|laro-pt|laro-es)/mob/{ident}(?:/[a-z0-9-]+)?"
     detail_source = rf"(?:https://latamro\.com/monstro/{ident}/|{ragna_source})"
+    for field in ("classificationSource", "expSource"):
+        if field in profile:
+            require(bool(re.fullmatch(detail_source,profile[field])), f"Fonte de EXP/classe não corresponde ao ID: {name}")
+    if "classificationSource" in profile:
+        require(profile.get("classification") in ("Normal","Chefe","MVP"), f"Fonte sem classe válida: {name}")
+    if "expSource" in profile:
+        require(all(integer(profile.get(f)) for f in ("expBase","expJob")), f"Fonte sem EXP válida: {name}")
     if required or "detailSource" in profile or "behavior" in profile:
         require(bool(re.fullmatch(detail_source, profile.get("detailSource",""))), f"Fonte detalhada não corresponde ao ID: {name}")
     if required:
@@ -485,6 +492,7 @@ for code, pop in populations.items():
     for v in pop["entries"]:
         p = all_profiles[v["id"]]
         require((p["element"], p["elementLevel"]) == (v["element"], v["elementLevel"]), f"Ficha de população diverge da propriedade: {code} #{v['id']}")
+        require(all(integer(p.get(f)) for f in ("expBase","expJob")) and p.get("classification") in ("Normal","Chefe","MVP"), f"EXP/classe da população incompletas: {code} #{v['id']}")
         require(bool(p.get("skills")) or p.get("skillsStatus")=="unpublished", f"Pesquisa de habilidades da população sem conclusão: {code} #{v['id']}")
         if p["id"] not in eden_ids and p["id"] not in episode_ids | access_ids:
             validate_profile_details(p, str(v["id"]), required=True)

@@ -97,8 +97,9 @@ def render(repo):
         combat_covered=len(population_ids & profile_ids)
         skill_covered=sum(bool(combat_profiles[i].get("skills")) for i in population_ids & profile_ids)
         skills_unpublished=sum(combat_profiles[i].get("skillsStatus")=="unpublished" for i in population_ids & profile_ids)
+        reward_covered=sum(all(isinstance(combat_profiles[i].get(f),int) for f in ("expBase","expJob")) and bool(combat_profiles[i].get("classification")) for i in population_ids & profile_ids)
         lines.extend(["", "## População documentada das Ilusões", "",
-                      f"- {len(populations)} mapas; {sum(len(p['entries']) for p in populations.values())} registros de população; {covered}/{len(population_rows)} IDs distintos com imagem. {combat_covered}/{len(population_ids)} IDs com ficha de combate; {skill_covered} com habilidades registradas e {skills_unpublished} sem publicação de habilidades. A fila inclui os novos IDs sem imagem. Quantidades cadastradas, não população em tempo real ou meta de caçada."])
+                      f"- {len(populations)} mapas; {sum(len(p['entries']) for p in populations.values())} registros de população; {covered}/{len(population_rows)} IDs distintos com imagem. {combat_covered}/{len(population_ids)} IDs com ficha de combate; {reward_covered}/{len(population_ids)} com EXP base, EXP classe e classificação; {skill_covered} com habilidades registradas e {skills_unpublished} sem publicação de habilidades. A fila inclui os novos IDs sem imagem. Quantidades cadastradas, não população em tempo real ou meta de caçada."])
     baseline = repo / "docs/inventario-visual-lote-02.json"
     if baseline.is_file():
         keys = set(json.loads(baseline.read_text())["baseline"]["keys"])

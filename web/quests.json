@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.20",
+  "version": "1.30.21",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-01",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -35888,7 +35888,12 @@
           "code": "AL_HEAL"
         }
       ],
-      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20529"
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20529",
+      "classification": "Normal",
+      "classificationSource": "https://latamro.com/monstro/20529/",
+      "expBase": 169110,
+      "expJob": 118377,
+      "expSource": "https://latamro.com/monstro/20529/"
     },
     "Goblin Arqueiro": {
       "id": 1258,
@@ -38771,7 +38776,12 @@
           "code": "SM_MAGNUM"
         }
       ],
-      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20276/lutador-wootan"
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20276/lutador-wootan",
+      "classification": "Normal",
+      "classificationSource": "https://latamro.com/monstro/20276/",
+      "expBase": 79225,
+      "expJob": 59418,
+      "expSource": "https://latamro.com/monstro/20276/"
     },
     "Magmaring": {
       "id": 1836,
@@ -39781,7 +39791,12 @@
           "code": "NPC_STUNATTACK"
         }
       ],
-      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20272/megalith-ancestral"
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20272/megalith-ancestral",
+      "classification": "Normal",
+      "classificationSource": "https://latamro.com/monstro/20272/",
+      "expBase": 77368,
+      "expJob": 58026,
+      "expSource": "https://latamro.com/monstro/20272/"
     },
     "Megalodon": {
       "id": 1064,
@@ -43493,7 +43508,12 @@
           "code": "AL_TELEPORT"
         }
       ],
-      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20531"
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20531",
+      "classification": "Normal",
+      "classificationSource": "https://latamro.com/monstro/20531/",
+      "expBase": 168976,
+      "expJob": 118283,
+      "expSource": "https://latamro.com/monstro/20531/"
     },
     "Punk": {
       "id": 1199,
@@ -45980,7 +46000,12 @@
           "code": "KN_PIERCE"
         }
       ],
-      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20526/sorrateiro-caotico"
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20526/sorrateiro-caotico",
+      "classification": "Normal",
+      "classificationSource": "https://latamro.com/monstro/20526/",
+      "expBase": 172143,
+      "expJob": 120499,
+      "expSource": "https://latamro.com/monstro/20526/"
     },
     "Sropho Abismal": {
       "id": 20801,
@@ -46454,7 +46479,12 @@
           "code": "AS_SONICBLOW"
         }
       ],
-      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20532"
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20532",
+      "classification": "Normal",
+      "classificationSource": "https://latamro.com/monstro/20532/",
+      "expBase": 168066,
+      "expJob": 117646,
+      "expSource": "https://latamro.com/monstro/20532/"
     },
     "Talo de Verme": {
       "id": 1215,
@@ -46893,7 +46923,12 @@
           "code": "NPC_GROUNDATTACK"
         }
       ],
-      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20270"
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20270",
+      "classification": "Normal",
+      "classificationSource": "https://latamro.com/monstro/20270/",
+      "expBase": 75839,
+      "expJob": 56880,
+      "expSource": "https://latamro.com/monstro/20270/"
     },
     "Tritão": {
       "id": 1264,
@@ -47080,7 +47115,12 @@
           "code": "NPC_WIDECURSE"
         }
       ],
-      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20256/ursinho-amarelo"
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20256/ursinho-amarelo",
+      "classification": "Normal",
+      "classificationSource": "https://latamro.com/monstro/20256/",
+      "expBase": 56384,
+      "expJob": 48165,
+      "expSource": "https://latamro.com/monstro/20256/"
     },
     "Ursinho Azul": {
       "id": 20259,
@@ -47373,7 +47413,12 @@
           "code": "NPC_VENOMFOG"
         }
       ],
-      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20257/ursinho-verde"
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20257/ursinho-verde",
+      "classification": "Normal",
+      "classificationSource": "https://latamro.com/monstro/20257/",
+      "expBase": 58646,
+      "expJob": 45117,
+      "expSource": "https://latamro.com/monstro/20257/"
     },
     "Ursinho Vermelho": {
       "id": 20255,
@@ -47427,7 +47472,12 @@
           "code": "NPC_FIREATTACK"
         }
       ],
-      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20255/ursinho-vermelho"
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20255/ursinho-vermelho",
+      "classification": "Normal",
+      "classificationSource": "https://latamro.com/monstro/20255/",
+      "expBase": 56972,
+      "expJob": 48503,
+      "expSource": "https://latamro.com/monstro/20255/"
     },
     "Vadon": {
       "id": 1066,
@@ -53334,7 +53384,10 @@
           "code": "CR_AUTOGUARD"
         }
       ],
-      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3793/yeti-de-cristal"
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3793/yeti-de-cristal",
+      "classification": "Normal",
+      "classificationSource": "https://latamro.com/monstro/3793/",
+      "sourceNote": "HP e EXP principais preservados da ficha RagnaPlace LATAM. LATAMRO informa HP 66540, EXP base 9486 e EXP de classe 4098; divergência não verificada no servidor."
     },
     "3794": {
       "id": 3794,
@@ -53395,7 +53448,10 @@
           "code": "NPC_MAGICMIRROR"
         }
       ],
-      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3794/de-titan-de-hielo-furioso"
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3794/de-titan-de-hielo-furioso",
+      "classification": "Normal",
+      "classificationSource": "https://latamro.com/monstro/3794/",
+      "sourceNote": "HP e EXP principais preservados da ficha RagnaPlace LATAM. LATAMRO informa HP 72045, EXP base 9785 e EXP de classe 4235; divergência não verificada no servidor."
     },
     "3795": {
       "id": 3795,
@@ -53429,7 +53485,9 @@
       ],
       "sourceNote": "Ficha LATAM histórica (laRO PT) declara ausência de dados publicados de habilidades, não ausência de habilidades no jogo.",
       "skillsStatus": "unpublished",
-      "skillsEvidence": "https://ragnaplace.com/pt/laro-pt/mob/3795"
+      "skillsEvidence": "https://ragnaplace.com/pt/laro-pt/mob/3795",
+      "classification": "Normal",
+      "classificationSource": "https://latamro.com/monstro/3795/"
     },
     "3750": {
       "id": 3750,

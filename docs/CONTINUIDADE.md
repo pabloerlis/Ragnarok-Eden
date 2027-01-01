@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.21 — 01/01/2027
+
+- EXP base/job completada em dez IDs; classificação Normal confirmada em 13 fichas exatas LATAMRO. Cobertura 70/70 para cada métrica; médias ponderadas completas para a população selecionada. Cada ficha nova cita a fonte dos campos. Sem arte nova.
+- Gelo #3793/#3794: fonte LATAMRO diverge da ficha RagnaPlace nos valores HP/EXP; preservados dados principais anteriores e alternativas documentadas no card. Contagens de spawn não alteradas.
+- Validação do catálogo, seis suítes Python e onze JavaScript sem navegador aprovadas. Chromium e compilador Java ausentes; interop nativo e Android físico não testados.
+- Próxima etapa: grupos e tempos de respawn dos demais mapas das Ilusões.
+
 ## Lote 1.30.20 — 01/01/2027
 
 - Comparador na aba Acessos, inicialmente recolhido e montado/desmontado ao abrir/fechar. Filtra por nível ativo, todos os níveis ou limite escolhido; elementos ofensivos e limiares de dano >0, >=100 ou >100. Segundo piso do Mar exige nível 180, separado do primeiro (140); campos accessLevel validados contra o guia.

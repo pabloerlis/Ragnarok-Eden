@@ -390,7 +390,9 @@ setImmediate(()=>{
   const all=cmp({level:'all'}), luanda=all.find(r=>r.code==='com_d02_i');
   assert.ok(luanda.bosses>0&&luanda.selected.every(v=>!v.boss));
   assert.ok(cmp({level:'all',bosses:true}).find(r=>r.code==='com_d02_i').selected.some(v=>v.boss));
-  assert.ok(luanda.base.units<luanda.eligible,'missing XP is not treated as zero');
+  for(const r of all){assert.equal(r.base.units,r.eligible,r.code);assert.equal(r.job.units,r.eligible,r.code);}
+  const missingXp=run("(()=>{const copy=JSON.parse(JSON.stringify(db));const p=[...Object.values(copy.monsterProfiles),...Object.values(copy.campaignMonsterProfiles)].find(v=>v.id===20270);delete p.expBase;return illusionComparisonRows(copy,{level:'all',attack:'',effect:'damage',sort:'population',bosses:false},100).find(r=>r.code==='com_d02_i')})()");
+  assert.ok(missingXp.base.units<missingXp.eligible,'missing XP is not treated as zero');
   assert.equal(luanda.base.value,Math.round(luanda.selected.filter(v=>Number.isFinite(v.stats?.expBase)).reduce((n,v)=>n+v.stats.expBase*v.count,0)/luanda.base.units));
   for(const sort of ['base','job','hp']){const rows=cmp({level:'all',sort});assert.ok(rows.every((r,i)=>i===0||r[sort].value==null||(rows[i-1][sort].value!=null&&(sort==='hp'?rows[i-1][sort].value<=r[sort].value:rows[i-1][sort].value>=r[sort].value))));}
   assert.doesNotMatch(run('illusionComparisonPanel()'),/data-illusion-map=/);
@@ -405,6 +407,12 @@ setImmediate(()=>{
   const allProfiles=new Map([...Object.values(data.monsterProfiles),...Object.values(data.campaignMonsterProfiles)].map(p=>[p.id,p]));
   for(const map of Object.values(data.illusionMapPopulations))for(const v of map.entries){const p=allProfiles.get(v.id);assert.ok(p&&p.hp>0);assert.equal(p.element,v.element);assert.equal(p.elementLevel,v.elementLevel);}
   const popIds=new Set(Object.values(data.illusionMapPopulations).flatMap(p=>p.entries.map(v=>v.id)));
+  assert.equal([...popIds].filter(id=>Number.isInteger(allProfiles.get(id).expBase)&&Number.isInteger(allProfiles.get(id).expJob)&&allProfiles.get(id).classification).length,70);
+  for(const [id,base,job] of [[20255,56972,48503],[20256,56384,48165],[20257,58646,45117],[20270,75839,56880],[20272,77368,58026],[20276,79225,59418],[20526,172143,120499],[20529,169110,118377],[20531,168976,118283],[20532,168066,117646]]){
+    const p=allProfiles.get(id);assert.equal(p.expBase,base);assert.equal(p.expJob,job);assert.equal(p.classification,'Normal');assert.equal(p.expSource,'https://latamro.com/monstro/'+id+'/');
+  }
+  for(const id of [3793,3794,3795])assert.equal(allProfiles.get(id).classification,'Normal');
+  assert.match(icePop,/Fonte da classificação/);assert.match(icePop,/divergência não verificada no servidor/);
   assert.equal([...popIds].filter(id=>allProfiles.get(id).skills?.length).length,63);
   assert.equal([...popIds].filter(id=>allProfiles.get(id).skillsStatus==='unpublished').length,7);
   assert.equal([...popIds].reduce((n,id)=>n+(allProfiles.get(id).skills?.length||0),0),332);
