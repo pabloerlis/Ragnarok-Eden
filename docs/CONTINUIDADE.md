@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.17 — 31/12/2026
+
+- Concluída população documentada das nove Ilusões: 11 mapas, 74 registros, 70 IDs distintos. Gelo: 140 unidades da tabela RagnaPlace LATAM; Gazeti #3792 consta 40 nessa fonte e 30 na ficha LATAMRO, divergência visível. Labirinto: 219 unidades mediante soma de todos os grupos das oito fichas individuais LATAMRO #20525–20532, não se presume população simultaneamente acessível. Fonte e respawn registrado por grupo no app; comparação RagnaPlace separada.
+- Validador confere o código da fonte, ID dos links individuais, ausência de IDs duplicados e soma de grupos. Testes verificam totais, fontes, divergência, grupos e painel. 33/70 IDs com raster; 86 IDs pendentes (41 NPC, 38 monstros, 7 itens), oito mapas e três objetos regionais; nenhum raster novo. 343 missões preservadas.
+- Validador, status, fila, seis suítes Python e onze JavaScript sem navegador aprovados. Android físico, Chromium e interop Java não verificados localmente.
+- Próximo passo: enriquecer fichas de combate dos IDs de população sem perfil aprofundado, conforme RETOMADA.md.
+
 ## Lote 1.30.16 — 31/12/2026
 
 - Nove mapas de sete Ilusões com seção expansível de população: 62 registros, 58 IDs distintos. Fonte por mapa em illusionMapPopulations (LATAMRO, 31/12/2026); IDs por links das fichas ou referência exata já existente. Quantidade de unidades cadastradas, não população em tempo real nem meta de missão. Morto-vivo como propriedade convertido para Maldito conforme tabela já instalada. Fraquezas derivadas da tabela e fichas individuais reutilizadas somente por ID e elemento compatíveis. Busca e importação conhecem os IDs; imagens existentes reutilizadas por ID.

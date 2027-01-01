@@ -589,11 +589,13 @@ function accessPopulationContent(a){
   const maps=(a.maps||[]).filter(code=>db?.illusionMapPopulations?.[code]);
   return '<p class="muted">Unidades cadastradas na base LATAM; não é contagem ao vivo nem meta da missão. Grupos, chefes e regras de surgimento podem variar.</p>'+maps.map(code=>{
     const p=db.illusionMapPopulations[code],rows=p.entries;
-    return '<div class="map-section"><strong>'+esc(db.mapLabels?.[code]||code)+' · '+number(rows.reduce((n,v)=>n+v.count,0))+' unidades</strong>'+rows.map(v=>{
+    return '<div class="map-section"><strong>'+esc(db.mapLabels?.[code]||code)+' · '+number(rows.reduce((n,v)=>n+v.count,0))+' unidades</strong>'+(p.note?'<p class="muted">'+esc(p.note)+'</p>':'')+rows.map(v=>{
       const img=populationImage(v),profile=db?.campaignMonsterProfiles?.[v.id]||Object.values(db?.monsterProfiles||{}).find(x=>x.id===v.id);
       const stats=profile?.id===v.id&&profile.element===v.element&&profile.elementLevel===v.elementLevel?profile:null;
-      return '<div class="combat-support"><span class="compact-objective">'+img+'<span>'+esc(v.name)+' · '+number(v.count)+' unid.<small> Nível '+v.level+' · '+esc(v.element)+' '+v.elementLevel+(!img?' · Imagem pendente':'')+'</small></span></span>'+renderCombatCard(combatInfo(v.name,v.element,v.elementLevel,stats,p.source))+externalLink('https://latamro.com/monstro/'+v.id+'/','Ficha do monstro')+'</div>';
-    }).join('')+externalLink(p.source,'Fonte das quantidades')+'</div>';
+      const groups=Array.isArray(v.groups)?'<small>Respawn registrado: '+v.groups.map(g=>number(g.count)+' × '+g.seconds+'s').join(' + ')+'</small>':'';
+      const alternative=v.alternateCount?'<small>Outra fonte: '+number(v.alternateCount.count)+' unid. · '+externalLink(v.alternateCount.source,'Conferir divergência')+'</small>':'';
+      return '<div class="combat-support"><span class="compact-objective">'+img+'<span>'+esc(v.name)+' · '+number(v.count)+' unid.<small> Nível '+v.level+' · '+esc(v.element)+' '+v.elementLevel+(!img?' · Imagem pendente':'')+'</small>'+groups+alternative+'</span></span>'+renderCombatCard(combatInfo(v.name,v.element,v.elementLevel,stats,v.source||p.source))+externalLink(v.source||'https://latamro.com/monstro/'+v.id+'/',v.source?'Ficha e grupos de spawn':'Ficha do monstro')+'</div>';
+    }).join('')+(p.source?externalLink(p.source,'Fonte das quantidades'):'')+(p.comparisonSource?externalLink(p.comparisonSource,'Tabela de mapa para comparação'):'')+'</div>';
   }).join('');
 }
 function accessPopulationPanel(a,lazy=false){

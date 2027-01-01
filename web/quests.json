@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.16",
+  "version": "1.30.17",
   "server": "LATAM / Nidhogg",
   "updated": "2026-12-31",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -54075,6 +54075,227 @@
           "element": "Neutro",
           "elementLevel": 4,
           "count": 1
+        }
+      ]
+    },
+    "ice_d03_i": {
+      "source": "https://ragnaplace.com/pt/ro/latam/map/ice_d03_i/ilusao-do-gelo",
+      "note": "Total de referência da tabela de mapa do RagnaPlace LATAM (140). Para Gazeti, o LATAMRO registra 30 em vez de 40; a quantidade em jogo ainda precisa de confirmação. Ktullanux não integra esta tabela de spawn regular.",
+      "entries": [
+        {
+          "id": 3792,
+          "name": "Gazeti de Cristal",
+          "level": 126,
+          "element": "Água",
+          "elementLevel": 1,
+          "count": 40,
+          "groups": [
+            {
+              "count": 40,
+              "seconds": 5
+            }
+          ],
+          "alternateCount": {
+            "count": 30,
+            "source": "https://latamro.com/monstro/3792/"
+          }
+        },
+        {
+          "id": 3793,
+          "name": "Yeti de Cristal",
+          "level": 129,
+          "element": "Água",
+          "elementLevel": 2,
+          "count": 40,
+          "groups": [
+            {
+              "count": 40,
+              "seconds": 5
+            }
+          ]
+        },
+        {
+          "id": 3794,
+          "name": "Titã de Cristal",
+          "level": 133,
+          "element": "Água",
+          "elementLevel": 3,
+          "count": 30,
+          "groups": [
+            {
+              "count": 30,
+              "seconds": 5
+            }
+          ]
+        },
+        {
+          "id": 3795,
+          "name": "Cristal de Gelo",
+          "level": 135,
+          "element": "Água",
+          "elementLevel": 2,
+          "count": 30,
+          "groups": [
+            {
+              "count": 30,
+              "seconds": 5
+            }
+          ]
+        }
+      ]
+    },
+    "prt_mz03_i": {
+      "mode": "individual",
+      "note": "Soma dos grupos registrados nas oito fichas individuais LATAMRO (mesmo código de mapa; há grupos associados a nomes de origem diferentes). A tabela RagnaPlace lista quantidades menores; não misturamos os dois recortes. O total não representa necessariamente monstros simultaneamente acessíveis em cada área.",
+      "comparisonSource": "https://ragnaplace.com/pt/ro/latam/map/prt_mz03_i",
+      "entries": [
+        {
+          "id": 20525,
+          "name": "Bafinho Caótico",
+          "level": 177,
+          "element": "Sombrio",
+          "elementLevel": 1,
+          "count": 35,
+          "groups": [
+            {
+              "count": 20,
+              "seconds": 5
+            },
+            {
+              "count": 15,
+              "seconds": 5
+            }
+          ],
+          "source": "https://latamro.com/monstro/20525/"
+        },
+        {
+          "id": 20526,
+          "name": "Sorrateiro Caótico",
+          "level": 176,
+          "element": "Veneno",
+          "elementLevel": 1,
+          "count": 32,
+          "groups": [
+            {
+              "count": 20,
+              "seconds": 5
+            },
+            {
+              "count": 12,
+              "seconds": 15
+            }
+          ],
+          "source": "https://latamro.com/monstro/20526/"
+        },
+        {
+          "id": 20527,
+          "name": "Mosca Caótica",
+          "level": 175,
+          "element": "Vento",
+          "elementLevel": 2,
+          "count": 32,
+          "groups": [
+            {
+              "count": 20,
+              "seconds": 5
+            },
+            {
+              "count": 12,
+              "seconds": 15
+            }
+          ],
+          "source": "https://latamro.com/monstro/20527/"
+        },
+        {
+          "id": 20528,
+          "name": "Louva-Caos",
+          "level": 174,
+          "element": "Terra",
+          "elementLevel": 1,
+          "count": 32,
+          "groups": [
+            {
+              "count": 20,
+              "seconds": 5
+            },
+            {
+              "count": 12,
+              "seconds": 15
+            }
+          ],
+          "source": "https://latamro.com/monstro/20528/"
+        },
+        {
+          "id": 20529,
+          "name": "Ghostring Caótico",
+          "level": 173,
+          "element": "Fantasma",
+          "elementLevel": 2,
+          "count": 12,
+          "groups": [
+            {
+              "count": 7,
+              "seconds": 5
+            },
+            {
+              "count": 5,
+              "seconds": 5
+            }
+          ],
+          "source": "https://latamro.com/monstro/20529/"
+        },
+        {
+          "id": 20530,
+          "name": "Mantis Caótico",
+          "level": 177,
+          "element": "Terra",
+          "elementLevel": 1,
+          "count": 32,
+          "groups": [
+            {
+              "count": 20,
+              "seconds": 5
+            },
+            {
+              "count": 12,
+              "seconds": 15
+            }
+          ],
+          "source": "https://latamro.com/monstro/20530/"
+        },
+        {
+          "id": 20531,
+          "name": "Poporing Caótico",
+          "level": 173,
+          "element": "Veneno",
+          "elementLevel": 3,
+          "count": 32,
+          "groups": [
+            {
+              "count": 20,
+              "seconds": 5
+            },
+            {
+              "count": 12,
+              "seconds": 15
+            }
+          ],
+          "source": "https://latamro.com/monstro/20531/"
+        },
+        {
+          "id": 20532,
+          "name": "Talo Caótico",
+          "level": 172,
+          "element": "Vento",
+          "elementLevel": 1,
+          "count": 12,
+          "groups": [
+            {
+              "count": 12,
+              "seconds": 15
+            }
+          ],
+          "source": "https://latamro.com/monstro/20532/"
         }
       ]
     }

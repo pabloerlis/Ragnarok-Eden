@@ -63,10 +63,25 @@ populations=data.get("illusionMapPopulations",{})
 require(isinstance(populations,dict),"Populações de mapas inválidas")
 access_maps={m for a in standalone_accesses for m in a["maps"]}
 for code,pop in populations.items():
-    require(code in access_maps and pop.get("source")==f"https://latamro.com/mapa/{code}/","Fonte/código da população inválidos")
+    require(code in access_maps and isinstance(pop,dict),"Código da população inválido")
+    individual=pop.get("mode")=="individual"
+    map_source=pop.get("source","")
+    ragnaplace=rf"https://ragnaplace\.com/pt/ro/latam/map/{re.escape(code)}(?:/[a-z0-9-]+)?/?"
+    require((individual and not map_source) or (not individual and (map_source==f"https://latamro.com/mapa/{code}/" or re.fullmatch(ragnaplace,map_source))),"Fonte da população inválida")
+    require("comparisonSource" not in pop or re.fullmatch(ragnaplace,pop["comparisonSource"]),"Comparação de população inválida")
+    require("note" not in pop or nonempty(pop["note"]),"Nota de população inválida")
     rows=pop.get("entries")
     require(isinstance(rows,list) and rows and all(isinstance(v,dict) and integer(v.get("id"),1) and nonempty(v.get("name")) and integer(v.get("count"),1) and integer(v.get("level"),1) and v["level"]<=300 and v.get("element") in data["elementalDamage"]["rows"] and integer(v.get("elementLevel"),1) and v["elementLevel"]<=4 for v in rows),f"Entradas inválidas: {code}")
     require(len({v["id"] for v in rows})==len(rows),f"ID de população duplicado: {code}")
+    for v in rows:
+        exact=f"https://latamro.com/monstro/{v['id']}/"
+        require(not individual or v.get("source")==exact,f"Fonte individual inválida: {v['id']}")
+        if "groups" in v:
+            groups=v["groups"]
+            require(isinstance(groups,list) and groups and all(integer(g.get("count"),1) and integer(g.get("seconds"),0) for g in groups) and sum(g["count"] for g in groups)==v["count"],f"Grupos divergentes: {v['id']}")
+        if "alternateCount" in v:
+            alt=v["alternateCount"]
+            require(integer(alt.get("count"),1) and alt["count"]!=v["count"] and alt.get("source")==exact,f"Alternativa de população inválida: {v['id']}")
 standalone_ids = set()
 access_images = set()
 for a in standalone_accesses:
