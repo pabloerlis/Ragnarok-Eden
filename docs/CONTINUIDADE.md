@@ -2,6 +2,10 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Pesquisa de continuidade — 01/01/2027
+
+- Conferidas as notas GNJoy para oito Ilusões (dez mapas) que explicitam isenção de penalidade de EXP por nível. A Lua e os bônus positivos permanecem inconclusivos. A matriz de fontes e critérios de implementação foi acrescentada à próxima ação em [RETOMADA.md](RETOMADA.md), para evitar aplicar a tabela geral a mapas isentos. Alteração documental: catálogo 1.30.23, manifesto, status visual e APK inalterados; nenhuma implementação ou teste de jogabilidade alegado.
+
 ## Lote 1.30.23 — 01/01/2027
 
 - 62 novas entradas de grupos e respawn, por ID e código do mapa nas fichas LATAMRO. Cobertura 74/74 em 11 mapas; as quantidades primárias permanecem inalteradas. Sussurro na Lua: quatro grupos individuais de 30 minutos; Urzinho Azul 35s; Tartaruga 2: múltiplos grupos de 5, 8 e 15s. Tempo cadastral de chefe/MVP não é confirmação do intervalo real.
