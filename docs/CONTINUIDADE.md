@@ -2,6 +2,12 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.29 — 01/01/2027
+
+- Pesquisa dos 15 pares restantes concluída pela ficha LATAM exata: 74/74 pares dos onze mapas (65 com entradas, nove sem publicação), 215 combinações, 412 taxas/ausências e 76 IDs distintos. Recuperação por link do mapa seguido de abertura da ficha na seção Drops; total publicado igual à soma das linhas extraídas. Nenhuma taxa ativa presumida.
+- Dez fichas normais corroboradas; três plantas com taxas divergentes, preservadas como alternativas, e Amoena #7937 na Planta Amarela somente pela segunda fonte, taxa principal desconhecida. 504 slots normais + 9 MVP, 318 IDs base/MVP, 32 com raster. As 18 linhas conflitantes de Tartaruga 1 permanecem fora da busca.
+- Nenhum raster ou APK novo; fila 445 IDs. Validador exige cobertura completa dos pares; regressões verificam itens do Mar, plantas e taxas alternativas. 17 suítes Python/JS, validador e status aprovados. Chromium, Android físico e interop Java pendentes. Próxima etapa: chefes invocados fora da população regular.
+
 ## Lote 1.30.28 — 01/01/2027
 
 - Drops adicionais: 43 novos pares monstro/mapa com fichas RagnaPlace LATAM cujo total publicado coincide com a soma das linhas normais, MVP e adicionais; 4 sem publicação de adicionais. Total 59/74 pares, 11/11 mapas com pesquisa parcial, 187 combinações de item e 70 IDs distintos. Não representa taxa vigente; alternativas e ausências preservadas. Excluída da importação a ficha #20271 Landverse (servidor diferente). Nome inglês preservado quando localização PT não confirmada (#28023).

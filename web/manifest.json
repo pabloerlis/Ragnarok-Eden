@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.30.28",
+  "catalogVersion": "1.30.29",
   "files": [
     {
       "path": "app.js",
@@ -1260,8 +1260,8 @@
     },
     {
       "path": "quests.json",
-      "size": 1851279,
-      "sha256": "276191673abf1826788269e2838987bf9fadebd1bcedfed963ff77e5f5239b64"
+      "size": 1859152,
+      "sha256": "81e4b056b17d2c74e569ee7f5ea68407532faaa55da58a42841d8f5e1e30d2af"
     },
     {
       "path": "route-engine.js",

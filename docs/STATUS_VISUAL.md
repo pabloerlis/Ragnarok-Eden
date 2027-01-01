@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.30.28** · **343** missões.
+- Catálogo: **1.30.29** · **343** missões.
 - Placas: **7/7**; pontos NPC/objeto cadastrados: **409/448**.
 - Monstros nomeados em missões e acessos: **365/402**; itens: **77/84**; mapas: **260/268**.
 - Arquivos raster locais/agrupados: **1241**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **11,232,371** bytes / 32 MiB.
+- Manifesto: **256/300** arquivos · **11,240,244** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -43,7 +43,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 
 ## Fila de IDs estruturados
 
-- **439** IDs distintos sem imagem: NPC/objeto: 41, Monstros: 38, Itens: 360.
+- **445** IDs distintos sem imagem: NPC/objeto: 41, Monstros: 38, Itens: 366.
 - Objetos regionais sem ID numérico: **3/3** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.
 - **8** mapas sem imagem (códigos exatos), incluindo acessos independentes. Aparecem em mapPending; o recorte directPending só contém mapas das placas.
 - Ocorrências com imagem por classe de NPC/objeto scriptado, sem ID LATAM de navegação: **66** (separadas da contagem de IDs).
@@ -81,11 +81,11 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 
 ## Drops individuais das Ilusões
 
-- 70/70 monstros pesquisados; 503 registros normais, 9 MVP; 32/318 IDs distintos de item com imagem. Os itens faltantes entram na fila de IDs estruturados, sem alterar o recorte direto das placas. Drops específicos de mapa são contabilizados separadamente.
+- 70/70 monstros pesquisados; 504 registros normais, 9 MVP; 32/318 IDs distintos de item com imagem. Os itens faltantes entram na fila de IDs estruturados, sem alterar o recorte direto das placas. Drops específicos de mapa são contabilizados separadamente.
 
 ## Drops adicionais de mapa
 
-- 11/11 mapas, 59/74 pares monstro/mapa pesquisados (4 sem publicação); 187 combinações de item; 0/70 IDs distintos com raster. Taxas alternativas não somadas. 18 linhas de divergência com a população excluídas da busca.
+- 11/11 mapas, 74/74 pares monstro/mapa pesquisados (9 sem publicação); 215 combinações de item; 0/76 IDs distintos com raster. Taxas alternativas não somadas. 18 linhas de divergência com a população excluídas da busca.
 
 ## Acervo pessoal conhecido (metadados)
 

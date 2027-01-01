@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.28",
+  "version": "1.30.29",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-01",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -57433,51 +57433,59 @@
     },
     "1079": {
       "source": "https://latamro.com/monstro/1079/",
-      "idSource": "https://latamro.com/monstro/1079/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/1079/planta-azul",
       "entries": [
         {
           "id": 510,
           "name": "Erva Azul",
-          "percent": 27.5
+          "percent": 27.5,
+          "alternatePercent": 55
         },
         {
           "id": 712,
           "name": "Flor",
-          "percent": 5
+          "percent": 5,
+          "alternatePercent": 10
         },
         {
           "id": 711,
           "name": "Broto",
-          "percent": 5
+          "percent": 5,
+          "alternatePercent": 10
         },
         {
           "id": 905,
           "name": "Caule",
-          "percent": 2.5
+          "percent": 2.5,
+          "alternatePercent": 5
         },
         {
           "id": 7932,
           "name": "Nerium",
-          "percent": 1.5
+          "percent": 1.5,
+          "alternatePercent": 3
         },
         {
           "id": 522,
           "name": "Mastela",
-          "percent": 0.25
+          "percent": 0.25,
+          "alternatePercent": 0.51
         },
         {
           "id": 514,
           "name": "Uvas",
-          "percent": 5
+          "percent": 5,
+          "alternatePercent": 10
         },
         {
           "id": 2270,
           "name": "Folha Romântica",
-          "percent": 0.01
+          "percent": 0.01,
+          "alternatePercent": 0.03
         }
       ],
       "mvp": [],
-      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+      "sourceNote": "Fontes divergem nas chances; taxa LATAMRO primeiro e alternativa RagnaPlace ao lado. Item sem registro LATAMRO tem taxa principal desconhecida."
     },
     "1080": {
       "source": "https://latamro.com/monstro/1080/",
@@ -57537,27 +57545,31 @@
     },
     "1081": {
       "source": "https://latamro.com/monstro/1081/",
-      "idSource": "https://latamro.com/monstro/1081/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/1081/planta-amarela",
       "entries": [
         {
           "id": 508,
           "name": "Erva Amarela",
-          "percent": 27.5
+          "percent": 27.5,
+          "alternatePercent": 55
         },
         {
           "id": 712,
           "name": "Flor",
-          "percent": 5
+          "percent": 5,
+          "alternatePercent": 10
         },
         {
           "id": 711,
           "name": "Broto",
-          "percent": 5
+          "percent": 5,
+          "alternatePercent": 10
         },
         {
           "id": 905,
           "name": "Caule",
-          "percent": 2.5
+          "percent": 2.5,
+          "alternatePercent": 5
         },
         {
           "id": 7935,
@@ -57567,69 +57579,86 @@
         {
           "id": 707,
           "name": "Planta da Melodia",
-          "percent": 0.03
+          "percent": 0.03,
+          "alternatePercent": 0.06
         },
         {
           "id": 914,
           "name": "Felpa",
-          "percent": 2.5
+          "percent": 2.5,
+          "alternatePercent": 5
         },
         {
           "id": 2269,
           "name": "Flor Romântica",
-          "percent": 0.01
+          "percent": 0.01,
+          "alternatePercent": 0.03
+        },
+        {
+          "id": 7937,
+          "name": "Amoena",
+          "percent": null,
+          "alternatePercent": 3
         }
       ],
       "mvp": [],
-      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+      "sourceNote": "Fontes divergem nas chances; taxa LATAMRO primeiro e alternativa RagnaPlace ao lado. Item sem registro LATAMRO tem taxa principal desconhecida."
     },
     "1082": {
       "source": "https://latamro.com/monstro/1082/",
-      "idSource": "https://latamro.com/monstro/1082/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/1082/planta-branca",
       "entries": [
         {
           "id": 509,
           "name": "Erva Branca",
-          "percent": 27.5
+          "percent": 27.5,
+          "alternatePercent": 55
         },
         {
           "id": 712,
           "name": "Flor",
-          "percent": 5
+          "percent": 5,
+          "alternatePercent": 10
         },
         {
           "id": 631,
           "name": "Erva Letal",
-          "percent": 0.1
+          "percent": 0.1,
+          "alternatePercent": 0.21
         },
         {
           "id": 905,
           "name": "Caule",
-          "percent": 15
+          "percent": 15,
+          "alternatePercent": 30
         },
         {
           "id": 7935,
           "name": "Celatom",
-          "percent": 1.5
+          "percent": 1.5,
+          "alternatePercent": 3
         },
         {
           "id": 521,
           "name": "Folha de Aloe",
-          "percent": 0.25
+          "percent": 0.25,
+          "alternatePercent": 0.51
         },
         {
           "id": 703,
           "name": "Hinalle",
-          "percent": 0.25
+          "percent": 0.25,
+          "alternatePercent": 0.51
         },
         {
           "id": 2269,
           "name": "Flor Romântica",
-          "percent": 0.01
+          "percent": 0.01,
+          "alternatePercent": 0.03
         }
       ],
       "mvp": [],
-      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+      "sourceNote": "Fontes divergem nas chances; taxa LATAMRO primeiro e alternativa RagnaPlace ao lado. Item sem registro LATAMRO tem taxa principal desconhecida."
     },
     "1185": {
       "source": "https://latamro.com/monstro/1185/",
@@ -58186,7 +58215,7 @@
     },
     "3792": {
       "source": "https://latamro.com/monstro/3792/",
-      "idSource": "https://latamro.com/monstro/3792/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3792/gazeti-de-cristal",
       "entries": [
         {
           "id": 25297,
@@ -58219,8 +58248,7 @@
           "percent": 0.01
         }
       ],
-      "mvp": [],
-      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+      "mvp": []
     },
     "3793": {
       "source": "https://ragnaplace.com/pt/ro/latam/mob/3793/yeti-de-cristal",
@@ -58630,7 +58658,7 @@
     },
     "20271": {
       "source": "https://latamro.com/monstro/20271/",
-      "idSource": "https://latamro.com/monstro/20271/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20271/golem-estalactitico-ancestral",
       "entries": [
         {
           "id": 25641,
@@ -58673,8 +58701,7 @@
           "percent": 0.01
         }
       ],
-      "mvp": [],
-      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+      "mvp": []
     },
     "20272": {
       "source": "https://latamro.com/monstro/20272/",
@@ -58987,7 +59014,7 @@
     },
     "20801": {
       "source": "https://latamro.com/monstro/20801/",
-      "idSource": "https://latamro.com/monstro/20801/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20801/sropho-abismal",
       "entries": [
         {
           "id": 951,
@@ -59025,12 +59052,11 @@
           "percent": 0.01
         }
       ],
-      "mvp": [],
-      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+      "mvp": []
     },
     "20802": {
       "source": "https://latamro.com/monstro/20802/",
-      "idSource": "https://latamro.com/monstro/20802/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20802/obeaune-abismal",
       "entries": [
         {
           "id": 950,
@@ -59068,8 +59094,7 @@
           "percent": 0.01
         }
       ],
-      "mvp": [],
-      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+      "mvp": []
     },
     "20803": {
       "source": "https://latamro.com/monstro/20803/",
@@ -59115,7 +59140,7 @@
     },
     "20804": {
       "source": "https://latamro.com/monstro/20804/",
-      "idSource": "https://latamro.com/monstro/20804/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20804/marse-abismal",
       "entries": [
         {
           "id": 1024,
@@ -59158,8 +59183,7 @@
           "percent": 0.01
         }
       ],
-      "mvp": [],
-      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+      "mvp": []
     },
     "20805": {
       "source": "https://latamro.com/monstro/20805/",
@@ -59205,7 +59229,7 @@
     },
     "20806": {
       "source": "https://latamro.com/monstro/20806/",
-      "idSource": "https://latamro.com/monstro/20806/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20806/sedora-abismal",
       "entries": [
         {
           "id": 962,
@@ -59248,12 +59272,11 @@
           "percent": 0.01
         }
       ],
-      "mvp": [],
-      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+      "mvp": []
     },
     "20807": {
       "source": "https://latamro.com/monstro/20807/",
-      "idSource": "https://latamro.com/monstro/20807/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20807/peixe-abismal",
       "entries": [
         {
           "id": 963,
@@ -59296,8 +59319,7 @@
           "percent": 0.01
         }
       ],
-      "mvp": [],
-      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+      "mvp": []
     },
     "20808": {
       "source": "https://latamro.com/monstro/20808/",
@@ -59348,7 +59370,7 @@
     },
     "20809": {
       "source": "https://latamro.com/monstro/20809/",
-      "idSource": "https://latamro.com/monstro/20809/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20809/fen-abismal",
       "entries": [
         {
           "id": 963,
@@ -59391,8 +59413,7 @@
           "percent": 0.01
         }
       ],
-      "mvp": [],
-      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+      "mvp": []
     },
     "20810": {
       "source": "https://latamro.com/monstro/20810/",
@@ -59752,7 +59773,7 @@
     },
     "21393": {
       "source": "https://latamro.com/monstro/21393/",
-      "idSource": "https://latamro.com/monstro/21393/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/21393/farmiliar-intrepido",
       "entries": [
         {
           "id": 13062,
@@ -59790,12 +59811,11 @@
           "percent": 0.01
         }
       ],
-      "mvp": [],
-      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+      "mvp": []
     },
     "21394": {
       "source": "https://latamro.com/monstro/21394/",
-      "idSource": "https://latamro.com/monstro/21394/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/21394/vitata-diligente",
       "entries": [
         {
           "id": 2744,
@@ -59838,8 +59858,7 @@
           "percent": 0.01
         }
       ],
-      "mvp": [],
-      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+      "mvp": []
     },
     "21395": {
       "source": "https://latamro.com/monstro/21395/",
@@ -60542,6 +60561,21 @@
         "source": "https://ragnaplace.com/pt/ro/latam/mob/3765",
         "entries": [],
         "status": "notPublished"
+      },
+      "1079": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/1079/planta-azul",
+        "entries": [],
+        "status": "notPublished"
+      },
+      "1081": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/1081/planta-amarela",
+        "entries": [],
+        "status": "notPublished"
+      },
+      "1082": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/1082/planta-branca",
+        "entries": [],
+        "status": "notPublished"
       }
     },
     "gef_d01_i": {
@@ -60718,6 +60752,16 @@
         "source": "https://ragnaplace.com/pt/ro/latam/mob/3755/cogumelo-brilhante",
         "entries": [],
         "status": "notPublished"
+      },
+      "1079": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/1079/planta-azul",
+        "entries": [],
+        "status": "notPublished"
+      },
+      "1082": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/1082/planta-branca",
+        "entries": [],
+        "status": "notPublished"
       }
     },
     "ice_d03_i": {
@@ -60812,6 +60856,35 @@
             "reportedPercents": [
               0.1,
               0.01
+            ]
+          }
+        ]
+      },
+      "3792": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3792/gazeti-de-cristal",
+        "entries": [
+          {
+            "id": 20847,
+            "name": "Sobrevivente Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 9785,
+            "name": "Cubo de Refino do Gelo",
+            "reportedPercents": [
+              0.05,
+              null
             ]
           }
         ]
@@ -61279,6 +61352,35 @@
             ]
           }
         ]
+      },
+      "20271": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20271/golem-estalactitico-ancestral",
+        "entries": [
+          {
+            "id": 18174,
+            "name": "Arco de Caça Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100421,
+            "name": "Cubo de Luanda",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
       }
     },
     "iz_d04_i": {
@@ -61339,6 +61441,93 @@
             ]
           }
         ]
+      },
+      "20801": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20801/sropho-abismal",
+        "entries": [
+          {
+            "id": 580008,
+            "name": "Enguia Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100425,
+            "name": "Cubo do Mar",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "20802": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20802/obeaune-abismal",
+        "entries": [
+          {
+            "id": 450144,
+            "name": "Manto Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100425,
+            "name": "Cubo do Mar",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "20804": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20804/marse-abismal",
+        "entries": [
+          {
+            "id": 450145,
+            "name": "Oceânica Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100425,
+            "name": "Cubo do Mar",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
       }
     },
     "iz_d05_i": {
@@ -61396,6 +61585,85 @@
             "reportedPercents": [
               0.25,
               0.02
+            ]
+          }
+        ]
+      },
+      "20806": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20806/sedora-abismal",
+        "entries": [
+          {
+            "id": 570008,
+            "name": "Guitarra Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100425,
+            "name": "Cubo do Mar",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "20807": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20807/peixe-abismal",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100425,
+            "name": "Cubo do Mar",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "20809": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20809/fen-abismal",
+        "entries": [
+          {
+            "id": 450146,
+            "name": "Cota Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100425,
+            "name": "Cubo do Mar",
+            "reportedPercents": [
+              0.05,
+              null
             ]
           }
         ]
@@ -61696,6 +61964,56 @@
             "reportedPercents": [
               12.5,
               1.25
+            ]
+          }
+        ]
+      },
+      "21393": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/21393/farmiliar-intrepido",
+        "entries": [
+          {
+            "id": 510034,
+            "name": "Ritualística Ilusional [2]",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          }
+        ]
+      },
+      "21394": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/21394/vitata-diligente",
+        "entries": [
+          {
+            "id": 490120,
+            "name": "Anel Corredor Ilusional [1]",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100699,
+            "name": "Cubo das Gêmeas",
+            "reportedPercents": [
+              0.05,
+              null
             ]
           }
         ]

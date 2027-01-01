@@ -521,8 +521,9 @@ for key, record in drops.items():
             require("alternatePercent" not in item or nonempty(record.get("sourceNote")),f"Divergência sem nota: {key}")
 print(f"Drops individuais das Ilusões: {len(drops)}/{len(population_ids)} IDs, {sum(len(r['entries']) for r in drops.values())} registros normais.")
 map_drops=data.get("illusionMapDrops",{})
+require(set(map_drops)==set(populations), "Cobertura de mapas de drops adicionais incompleta")
 for code, records in map_drops.items():
-    require(code in populations and set(records)<={str(v["id"]) for v in populations[code]["entries"]},f"Mapa/monstro de drop adicional inválido: {code}")
+    require(code in populations and set(records)=={str(v["id"]) for v in populations[code]["entries"]},f"Mapa/monstro de drop adicional inválido: {code}")
     for key, record in records.items():
         require(bool(re.fullmatch(r"https://ragnaplace\.com/(?:pt|en)/(?:ro/latam|laro-pt)/mob/"+key+r"(?:/[a-z0-9-]+)?",record.get("source",""))),f"Fonte de drop adicional inválida: {code}/{key}")
         require(isinstance(record.get("entries"),list) and (bool(record["entries"]) or record.get("status")=="notPublished"),f"Lista de drop adicional vazia sem evidência: {code}/{key}")
