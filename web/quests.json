@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.25",
+  "version": "1.30.26",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-01",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -57430,6 +57430,2468 @@
         }
       ],
       "mvp": []
+    },
+    "1079": {
+      "source": "https://latamro.com/monstro/1079/",
+      "idSource": "https://latamro.com/monstro/1079/",
+      "entries": [
+        {
+          "id": 510,
+          "name": "Erva Azul",
+          "percent": 27.5
+        },
+        {
+          "id": 712,
+          "name": "Flor",
+          "percent": 5
+        },
+        {
+          "id": 711,
+          "name": "Broto",
+          "percent": 5
+        },
+        {
+          "id": 905,
+          "name": "Caule",
+          "percent": 2.5
+        },
+        {
+          "id": 7932,
+          "name": "Nerium",
+          "percent": 1.5
+        },
+        {
+          "id": 522,
+          "name": "Mastela",
+          "percent": 0.25
+        },
+        {
+          "id": 514,
+          "name": "Uvas",
+          "percent": 5
+        },
+        {
+          "id": 2270,
+          "name": "Folha Romântica",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+    },
+    "1080": {
+      "source": "https://latamro.com/monstro/1080/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/1080/planta-verde",
+      "entries": [
+        {
+          "id": 511,
+          "name": "Erva Verde",
+          "percent": 35,
+          "alternatePercent": 70
+        },
+        {
+          "id": 905,
+          "name": "Caule",
+          "percent": 15,
+          "alternatePercent": 30
+        },
+        {
+          "id": 906,
+          "name": "Escama Afiada",
+          "percent": 7.5,
+          "alternatePercent": 15
+        },
+        {
+          "id": 7934,
+          "name": "Makulrata",
+          "percent": 1.5,
+          "alternatePercent": 3
+        },
+        {
+          "id": 521,
+          "name": "Folha de Aloe",
+          "percent": 0.25,
+          "alternatePercent": 0.51
+        },
+        {
+          "id": 704,
+          "name": "Aloés",
+          "percent": 0.25,
+          "alternatePercent": 0.51
+        },
+        {
+          "id": 621,
+          "name": "Erva Amarga",
+          "percent": 0.1,
+          "alternatePercent": 0.21
+        },
+        {
+          "id": 2270,
+          "name": "Folha Romântica",
+          "percent": 0.01,
+          "alternatePercent": 0.03
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fontes divergem nas chances; taxa LATAMRO primeiro e alternativa RagnaPlace ao lado. 0% exibido pela LATAMRO sem chance confirmada é tratado como desconhecido."
+    },
+    "1081": {
+      "source": "https://latamro.com/monstro/1081/",
+      "idSource": "https://latamro.com/monstro/1081/",
+      "entries": [
+        {
+          "id": 508,
+          "name": "Erva Amarela",
+          "percent": 27.5
+        },
+        {
+          "id": 712,
+          "name": "Flor",
+          "percent": 5
+        },
+        {
+          "id": 711,
+          "name": "Broto",
+          "percent": 5
+        },
+        {
+          "id": 905,
+          "name": "Caule",
+          "percent": 2.5
+        },
+        {
+          "id": 7935,
+          "name": "Celatom",
+          "percent": 1.5
+        },
+        {
+          "id": 707,
+          "name": "Planta da Melodia",
+          "percent": 0.03
+        },
+        {
+          "id": 914,
+          "name": "Felpa",
+          "percent": 2.5
+        },
+        {
+          "id": 2269,
+          "name": "Flor Romântica",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+    },
+    "1082": {
+      "source": "https://latamro.com/monstro/1082/",
+      "idSource": "https://latamro.com/monstro/1082/",
+      "entries": [
+        {
+          "id": 509,
+          "name": "Erva Branca",
+          "percent": 27.5
+        },
+        {
+          "id": 712,
+          "name": "Flor",
+          "percent": 5
+        },
+        {
+          "id": 631,
+          "name": "Erva Letal",
+          "percent": 0.1
+        },
+        {
+          "id": 905,
+          "name": "Caule",
+          "percent": 15
+        },
+        {
+          "id": 7935,
+          "name": "Celatom",
+          "percent": 1.5
+        },
+        {
+          "id": 521,
+          "name": "Folha de Aloe",
+          "percent": 0.25
+        },
+        {
+          "id": 703,
+          "name": "Hinalle",
+          "percent": 0.25
+        },
+        {
+          "id": 2269,
+          "name": "Flor Romântica",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+    },
+    "1185": {
+      "source": "https://latamro.com/monstro/1185/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/1185/sussurro",
+      "entries": [
+        {
+          "id": 1059,
+          "name": "Tecido",
+          "percent": 0.5,
+          "alternatePercent": 1
+        },
+        {
+          "id": 1001,
+          "name": "Poeira Estelar",
+          "percent": 0.05,
+          "alternatePercent": 0.11
+        },
+        {
+          "id": 2333,
+          "name": "Manto Prateado [1]",
+          "percent": 0.01,
+          "alternatePercent": 0.02
+        },
+        {
+          "id": 2282,
+          "name": "Auréola",
+          "percent": null,
+          "alternatePercent": null
+        },
+        {
+          "id": 4102,
+          "name": "Carta Sussurro",
+          "percent": null,
+          "alternatePercent": null
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fontes divergem nas chances; taxa LATAMRO primeiro e alternativa RagnaPlace ao lado. 0% exibido pela LATAMRO sem chance confirmada é tratado como desconhecido."
+    },
+    "3750": {
+      "source": "https://latamro.com/monstro/3750/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3750/mattiliar",
+      "entries": [
+        {
+          "id": 913,
+          "name": "Dente de Morcego",
+          "percent": 50
+        },
+        {
+          "id": 6223,
+          "name": "Carnium",
+          "percent": 50
+        },
+        {
+          "id": 7006,
+          "name": "Asa de Morcego Vermelho",
+          "percent": 50
+        },
+        {
+          "id": 25263,
+          "name": "Cabelo de Morcego",
+          "percent": 15
+        },
+        {
+          "id": 725,
+          "name": "Peridoto",
+          "percent": 0.5
+        },
+        {
+          "id": 27102,
+          "name": "Carta Mattiliar",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "3751": {
+      "source": "https://latamro.com/monstro/3751/",
+      "idSource": "https://ragnaplace.com/en/ro/latam/mob/3751",
+      "entries": [
+        {
+          "id": 25266,
+          "name": "Folha Seca de Yggdrasil",
+          "percent": 20
+        },
+        {
+          "id": 724,
+          "name": "Rubi Amaldiçoado",
+          "percent": 0.5
+        },
+        {
+          "id": 25267,
+          "name": "Pentáculo Suspeito",
+          "percent": 20
+        },
+        {
+          "id": 2715,
+          "name": "Anel de Caveira [1]",
+          "percent": 0.05
+        },
+        {
+          "id": 7933,
+          "name": "Lantana",
+          "percent": 0.6
+        },
+        {
+          "id": 7934,
+          "name": "Makulrata",
+          "percent": 0.6
+        },
+        {
+          "id": 27103,
+          "name": "Carta Mortos-Vivos",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "3752": {
+      "source": "https://latamro.com/monstro/3752/",
+      "idSource": "https://ragnaplace.com/en/ro/latam/mob/3752",
+      "entries": [
+        {
+          "id": 25266,
+          "name": "Folha Seca de Yggdrasil",
+          "percent": 15
+        },
+        {
+          "id": 724,
+          "name": "Rubi Amaldiçoado",
+          "percent": 0.5
+        },
+        {
+          "id": 25267,
+          "name": "Pentáculo Suspeito",
+          "percent": 3
+        },
+        {
+          "id": 2609,
+          "name": "Anel de Caveira",
+          "percent": 0.05
+        },
+        {
+          "id": 27103,
+          "name": "Carta Mortos-Vivos",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "3753": {
+      "source": "https://latamro.com/monstro/3753/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3753/carnical-inquieto",
+      "entries": [
+        {
+          "id": 25266,
+          "name": "Folha Seca de Yggdrasil",
+          "percent": 20
+        },
+        {
+          "id": 25267,
+          "name": "Pentáculo Suspeito",
+          "percent": 4
+        },
+        {
+          "id": 6224,
+          "name": "Bradium",
+          "percent": 1
+        },
+        {
+          "id": 7936,
+          "name": "Scoforia",
+          "percent": 0.3
+        },
+        {
+          "id": 1260,
+          "name": "Osso Afiado de Carniçal",
+          "percent": 0.1
+        },
+        {
+          "id": 2609,
+          "name": "Anel de Caveira",
+          "percent": 0.05
+        },
+        {
+          "id": 2715,
+          "name": "Anel de Caveira [1]",
+          "percent": 0.01
+        },
+        {
+          "id": 27103,
+          "name": "Carta Mortos-Vivos",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "3754": {
+      "source": "https://latamro.com/monstro/3754/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3754/doce-pesadelo",
+      "entries": [
+        {
+          "id": 944,
+          "name": "Ferradura",
+          "percent": 50
+        },
+        {
+          "id": 25264,
+          "name": "Coágulo de Pesadelo",
+          "percent": 15
+        },
+        {
+          "id": 6223,
+          "name": "Carnium",
+          "percent": 2
+        },
+        {
+          "id": 505,
+          "name": "Poção Azul",
+          "percent": 0.3
+        },
+        {
+          "id": 1261,
+          "name": "Infiltrador",
+          "percent": 0.1
+        },
+        {
+          "id": 1266,
+          "name": "Infiltrador [1]",
+          "percent": 0.02
+        },
+        {
+          "id": 27101,
+          "name": "Carta Doce Pesadelo",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "3755": {
+      "source": "https://latamro.com/monstro/3755/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3755/cogumelo-brilhante",
+      "entries": [
+        {
+          "id": 921,
+          "name": "Esporo de Cogumelo",
+          "percent": 50
+        },
+        {
+          "id": 25265,
+          "name": "Esporo Brilhante",
+          "percent": 10
+        },
+        {
+          "id": 7033,
+          "name": "Esporo Venenoso",
+          "percent": 5
+        },
+        {
+          "id": 25272,
+          "name": "Minério Ilusional",
+          "percent": 5
+        },
+        {
+          "id": 970,
+          "name": "Álcool",
+          "percent": 0.5
+        },
+        {
+          "id": 971,
+          "name": "Detrimindexta",
+          "percent": 0.5
+        },
+        {
+          "id": 630,
+          "name": "Musgo Encharcado",
+          "percent": 0.2
+        }
+      ],
+      "mvp": []
+    },
+    "3759": {
+      "source": "https://latamro.com/monstro/3759/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3759/raposa-raivosa",
+      "entries": [
+        {
+          "id": 1022,
+          "name": "Nove-Caudas",
+          "percent": 30
+        },
+        {
+          "id": 25256,
+          "name": "Pedaço de Sonho",
+          "percent": 5
+        },
+        {
+          "id": 746,
+          "name": "Bolinha de Gude",
+          "percent": 2
+        },
+        {
+          "id": 25272,
+          "name": "Minério Ilusional",
+          "percent": 2
+        },
+        {
+          "id": 604,
+          "name": "Galho Seco",
+          "percent": 1
+        },
+        {
+          "id": 6223,
+          "name": "Carnium",
+          "percent": 1
+        },
+        {
+          "id": 27082,
+          "name": "Carta Raposa Raivosa",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "3760": {
+      "source": "https://latamro.com/monstro/3760/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3760/munak-ressentida",
+      "entries": [
+        {
+          "id": 23228,
+          "name": "Bolinho de Lua",
+          "percent": 10
+        },
+        {
+          "id": 23228,
+          "name": "Bolinho de Lua",
+          "percent": 10
+        },
+        {
+          "id": 7935,
+          "name": "Celatom",
+          "percent": 1.5
+        },
+        {
+          "id": 12197,
+          "name": "Espetinhos de Arroz",
+          "percent": 1.5
+        },
+        {
+          "id": 609,
+          "name": "Amuleto",
+          "percent": 0.2
+        },
+        {
+          "id": 2264,
+          "name": "Chapéu de Munak",
+          "percent": 0.1
+        },
+        {
+          "id": 27085,
+          "name": "Carta Munak Ressentida",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "3761": {
+      "source": "https://latamro.com/monstro/3761/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3761/bongun-ressentido",
+      "entries": [
+        {
+          "id": 23228,
+          "name": "Bolinho de Lua",
+          "percent": 17.5
+        },
+        {
+          "id": 7938,
+          "name": "Partículas de Luz",
+          "percent": 2
+        },
+        {
+          "id": 7014,
+          "name": "Retrato Velho",
+          "percent": 0.6
+        },
+        {
+          "id": 7277,
+          "name": "Boneco de Munak",
+          "percent": 0.2
+        },
+        {
+          "id": 609,
+          "name": "Amuleto",
+          "percent": 0.1
+        },
+        {
+          "id": 5046,
+          "name": "Chapéu de Bongun",
+          "percent": 0.03
+        },
+        {
+          "id": 27083,
+          "name": "Carta Bongun Ressentido",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "3762": {
+      "source": "https://latamro.com/monstro/3762/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3762/sohee-ressentida",
+      "entries": [
+        {
+          "id": 25257,
+          "name": "Mensagem Sangrenta",
+          "percent": 20
+        },
+        {
+          "id": 1049,
+          "name": "Saia Virginal",
+          "percent": 3
+        },
+        {
+          "id": 6144,
+          "name": "Lágrimas de Arrependimento",
+          "percent": 2
+        },
+        {
+          "id": 7932,
+          "name": "Nerium",
+          "percent": 2
+        },
+        {
+          "id": 12196,
+          "name": "Bolo Gigante de Arroz",
+          "percent": 2
+        },
+        {
+          "id": 2277,
+          "name": "Chapéu de Enfermeira",
+          "percent": 0.1
+        },
+        {
+          "id": 15012,
+          "name": "Robe Puente [1]",
+          "percent": 0.1
+        },
+        {
+          "id": 27084,
+          "name": "Carta Sohee Maldita",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "3763": {
+      "source": "https://latamro.com/monstro/3763/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3763/arqueiro-cruel",
+      "entries": [
+        {
+          "id": 25258,
+          "name": "Flecha Quebrada",
+          "percent": 20
+        },
+        {
+          "id": 7937,
+          "name": "Amoena",
+          "percent": 2
+        },
+        {
+          "id": 12008,
+          "name": "Aljava de Fogo",
+          "percent": 0.4
+        },
+        {
+          "id": 12008,
+          "name": "Aljava de Fogo",
+          "percent": 0.2
+        },
+        {
+          "id": 6223,
+          "name": "Carnium",
+          "percent": 0.1
+        },
+        {
+          "id": 2285,
+          "name": "Maçã de Guilherme Tell",
+          "percent": 0.06
+        },
+        {
+          "id": 12008,
+          "name": "Aljava de Fogo",
+          "percent": 0.05
+        },
+        {
+          "id": 27086,
+          "name": "Carta Arqueiro Cruel",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "3765": {
+      "source": "https://latamro.com/monstro/3765/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3765",
+      "entries": [
+        {
+          "id": 25259,
+          "name": "Recruta-se",
+          "percent": 20
+        },
+        {
+          "id": 12734,
+          "name": "Runa Bruta Forte",
+          "percent": 10
+        },
+        {
+          "id": 930,
+          "name": "Bandagem Estragada",
+          "percent": 5
+        },
+        {
+          "id": 1093,
+          "name": "Garrafa de Poção",
+          "percent": 5
+        },
+        {
+          "id": 7938,
+          "name": "Partículas de Luz",
+          "percent": 2
+        },
+        {
+          "id": 12738,
+          "name": "Runa Bruta Rara",
+          "percent": 2
+        },
+        {
+          "id": 27088,
+          "name": "Carta Aventureiro",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "3792": {
+      "source": "https://latamro.com/monstro/3792/",
+      "idSource": "https://latamro.com/monstro/3792/",
+      "entries": [
+        {
+          "id": 25297,
+          "name": "Pedra Congelada",
+          "percent": 10
+        },
+        {
+          "id": 6224,
+          "name": "Bradium",
+          "percent": 2
+        },
+        {
+          "id": 6253,
+          "name": "Gelo",
+          "percent": 1
+        },
+        {
+          "id": 2227,
+          "name": "Barrete [1]",
+          "percent": 0.5
+        },
+        {
+          "id": 22746,
+          "name": "Cartucho Glacial",
+          "percent": 1
+        },
+        {
+          "id": 27110,
+          "name": "Carta Gazeti de Cristal",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+    },
+    "3793": {
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3793/yeti-de-cristal",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3793/yeti-de-cristal",
+      "entries": [
+        {
+          "id": 25299,
+          "name": "Bola de Neve",
+          "percent": 10
+        },
+        {
+          "id": 7561,
+          "name": "Coração Glacial",
+          "percent": 7
+        },
+        {
+          "id": 7938,
+          "name": "Partículas de Luz",
+          "percent": 3
+        },
+        {
+          "id": 995,
+          "name": "Gelo Místico",
+          "percent": 1
+        },
+        {
+          "id": 1822,
+          "name": "Luva de Combo [4]",
+          "percent": 0.5
+        },
+        {
+          "id": 27111,
+          "name": "Carta Yeti de Cristal",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fonte única RagnaPlace LATAM; confronto com a segunda base indisponível."
+    },
+    "3794": {
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3794/de-titan-de-hielo-furioso",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3794/de-titan-de-hielo-furioso",
+      "entries": [
+        {
+          "id": 25298,
+          "name": "Gema Congelada",
+          "percent": 10
+        },
+        {
+          "id": 7066,
+          "name": "Cubo de Gelo",
+          "percent": 7
+        },
+        {
+          "id": 7939,
+          "name": "Galho Antigo",
+          "percent": 3
+        },
+        {
+          "id": 749,
+          "name": "Rosa de Gelo",
+          "percent": 2
+        },
+        {
+          "id": 13314,
+          "name": "Shuriken da Nevasca",
+          "percent": 0.5
+        },
+        {
+          "id": 27112,
+          "name": "Carta Titã de Cristal",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fonte única RagnaPlace LATAM; confronto com a segunda base indisponível."
+    },
+    "3795": {
+      "source": "https://ragnaplace.com/pt/laro-pt/mob/3795",
+      "idSource": "https://ragnaplace.com/pt/laro-pt/mob/3795",
+      "entries": [
+        {
+          "id": 25297,
+          "name": "Pedra Congelada",
+          "percent": 2
+        },
+        {
+          "id": 25297,
+          "name": "Pedra Congelada",
+          "percent": 2
+        },
+        {
+          "id": 25297,
+          "name": "Pedra Congelada",
+          "percent": 2
+        },
+        {
+          "id": 25297,
+          "name": "Pedra Congelada",
+          "percent": 2
+        },
+        {
+          "id": 25297,
+          "name": "Pedra Congelada",
+          "percent": 2
+        },
+        {
+          "id": 25297,
+          "name": "Pedra Congelada",
+          "percent": 2
+        },
+        {
+          "id": 25297,
+          "name": "Pedra Congelada",
+          "percent": 2
+        },
+        {
+          "id": 25297,
+          "name": "Pedra Congelada",
+          "percent": 2
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fonte única RagnaPlace LATAM; confronto com a segunda base indisponível. Oito registros de 2% do mesmo item, mantidos como slots individuais; não somados."
+    },
+    "3799": {
+      "source": "https://latamro.com/monstro/3799/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3799/agressor-ominoso",
+      "entries": [
+        {
+          "id": 25313,
+          "name": "Carapaça de Tartaruga",
+          "percent": 10
+        },
+        {
+          "id": 25311,
+          "name": "Fragmento de Alma",
+          "percent": 6
+        },
+        {
+          "id": 25312,
+          "name": "Bonequinha Velha",
+          "percent": 3
+        },
+        {
+          "id": 603,
+          "name": "Velha Caixa Azul",
+          "percent": 0.5
+        },
+        {
+          "id": 996,
+          "name": "Vento Bruto",
+          "percent": 0.5
+        },
+        {
+          "id": 13300,
+          "name": "Shuriken Alado Huuma",
+          "percent": 0.5
+        },
+        {
+          "id": 20789,
+          "name": "Manto Elegante de Doram [1]",
+          "percent": 0.2
+        },
+        {
+          "id": 27117,
+          "name": "Carta Agressor Ominoso",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "3800": {
+      "source": "https://latamro.com/monstro/3800/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3800",
+      "entries": [
+        {
+          "id": 7564,
+          "name": "Carne Estragada",
+          "percent": 28
+        },
+        {
+          "id": 25313,
+          "name": "Carapaça de Tartaruga",
+          "percent": 10
+        },
+        {
+          "id": 25311,
+          "name": "Fragmento de Alma",
+          "percent": 6
+        },
+        {
+          "id": 25312,
+          "name": "Bonequinha Velha",
+          "percent": 3
+        },
+        {
+          "id": 576,
+          "name": "Fruta Espinhosa",
+          "percent": 2
+        },
+        {
+          "id": 7939,
+          "name": "Galho Antigo",
+          "percent": 1
+        },
+        {
+          "id": 12736,
+          "name": "Runa Bruta Mística",
+          "percent": 1
+        },
+        {
+          "id": 27115,
+          "name": "Carta Batedor Ominoso",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "3801": {
+      "source": "https://latamro.com/monstro/3801/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3801/congelador-ominoso",
+      "entries": [
+        {
+          "id": 7564,
+          "name": "Carne Estragada",
+          "percent": 28
+        },
+        {
+          "id": 25313,
+          "name": "Carapaça de Tartaruga",
+          "percent": 10
+        },
+        {
+          "id": 25311,
+          "name": "Fragmento de Alma",
+          "percent": 6
+        },
+        {
+          "id": 25312,
+          "name": "Bonequinha Velha",
+          "percent": 3
+        },
+        {
+          "id": 6253,
+          "name": "Gelo",
+          "percent": 2
+        },
+        {
+          "id": 25272,
+          "name": "Minério Ilusional",
+          "percent": 1
+        },
+        {
+          "id": 22084,
+          "name": "Sapato Elegante de Doram [1]",
+          "percent": 0.2
+        },
+        {
+          "id": 27118,
+          "name": "Carta Congelador Ominoso",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "3802": {
+      "source": "https://latamro.com/monstro/3802/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3802",
+      "entries": [
+        {
+          "id": 7564,
+          "name": "Carne Estragada",
+          "percent": 28
+        },
+        {
+          "id": 25313,
+          "name": "Carapaça de Tartaruga",
+          "percent": 10
+        },
+        {
+          "id": 25311,
+          "name": "Fragmento de Alma",
+          "percent": 6
+        },
+        {
+          "id": 518,
+          "name": "Mel",
+          "percent": 4
+        },
+        {
+          "id": 25312,
+          "name": "Bonequinha Velha",
+          "percent": 3
+        },
+        {
+          "id": 997,
+          "name": "Natureza Grandiosa",
+          "percent": 0.5
+        },
+        {
+          "id": 15129,
+          "name": "Veste Elegante de Doram [1]",
+          "percent": 0.2
+        },
+        {
+          "id": 27114,
+          "name": "Carta Solidificador Ominoso",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "3803": {
+      "source": "https://latamro.com/monstro/3803/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3803",
+      "entries": [
+        {
+          "id": 7564,
+          "name": "Carne Estragada",
+          "percent": 28
+        },
+        {
+          "id": 25313,
+          "name": "Carapaça de Tartaruga",
+          "percent": 10
+        },
+        {
+          "id": 25311,
+          "name": "Fragmento de Alma",
+          "percent": 6
+        },
+        {
+          "id": 1003,
+          "name": "Carvão",
+          "percent": 5
+        },
+        {
+          "id": 25312,
+          "name": "Bonequinha Velha",
+          "percent": 3
+        },
+        {
+          "id": 526,
+          "name": "Geleia Real",
+          "percent": 0.5
+        },
+        {
+          "id": 994,
+          "name": "Coração Flamejante",
+          "percent": 0.5
+        },
+        {
+          "id": 27116,
+          "name": "Carta Aquecedor Ominoso",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20270": {
+      "source": "https://latamro.com/monstro/20270/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20270",
+      "entries": [
+        {
+          "id": 7053,
+          "name": "Cyfar",
+          "percent": 15
+        },
+        {
+          "id": 25642,
+          "name": "Verme Frágil",
+          "percent": 10
+        },
+        {
+          "id": 943,
+          "name": "Casca Rija",
+          "percent": 5.5
+        },
+        {
+          "id": 25638,
+          "name": "Símbolo de Megalito",
+          "percent": 2.5
+        },
+        {
+          "id": 606,
+          "name": "Aloe Vera",
+          "percent": 1
+        },
+        {
+          "id": 993,
+          "name": "Vida Verdejante",
+          "percent": 0.8
+        },
+        {
+          "id": 1001,
+          "name": "Poeira Estelar",
+          "percent": 0.7
+        },
+        {
+          "id": 27291,
+          "name": "Carta Trilobita Ancestral",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20271": {
+      "source": "https://latamro.com/monstro/20271/",
+      "idSource": "https://latamro.com/monstro/20271/",
+      "entries": [
+        {
+          "id": 25641,
+          "name": "Lama Endurecida",
+          "percent": 10
+        },
+        {
+          "id": 7054,
+          "name": "Brigan",
+          "percent": 24.25
+        },
+        {
+          "id": 1000,
+          "name": "Fragmento Estelar",
+          "percent": 1.25
+        },
+        {
+          "id": 997,
+          "name": "Natureza Grandiosa",
+          "percent": 0.15
+        },
+        {
+          "id": 757,
+          "name": "Minério de Elunium",
+          "percent": 1.25
+        },
+        {
+          "id": 1552,
+          "name": "Tábula [1]",
+          "percent": 0.1
+        },
+        {
+          "id": 25638,
+          "name": "Símbolo de Megalito",
+          "percent": 2.5
+        },
+        {
+          "id": 27292,
+          "name": "Carta Golem Ancestral",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+    },
+    "20272": {
+      "source": "https://latamro.com/monstro/20272/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20272/megalith-ancestral",
+      "entries": [
+        {
+          "id": 912,
+          "name": "Zargônio",
+          "percent": 15
+        },
+        {
+          "id": 25640,
+          "name": "Pote de Pedra",
+          "percent": 10
+        },
+        {
+          "id": 7049,
+          "name": "Pedra",
+          "percent": 7
+        },
+        {
+          "id": 25638,
+          "name": "Símbolo de Megalito",
+          "percent": 2.5
+        },
+        {
+          "id": 757,
+          "name": "Minério de Elunium",
+          "percent": 1.04
+        },
+        {
+          "id": 985,
+          "name": "Elunium",
+          "percent": 0.31
+        },
+        {
+          "id": 27293,
+          "name": "Carta Megalith Ancestral",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20273": {
+      "source": "https://latamro.com/monstro/20273/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20273/tao-gunka-ancestral",
+      "entries": [
+        {
+          "id": 7300,
+          "name": "Pedras Preciosas",
+          "percent": 24.25
+        },
+        {
+          "id": 25639,
+          "name": "Pedra Eletrizada",
+          "percent": 24.25
+        },
+        {
+          "id": 25638,
+          "name": "Símbolo de Megalito",
+          "percent": 12.5
+        },
+        {
+          "id": 728,
+          "name": "Topázio",
+          "percent": 5
+        },
+        {
+          "id": 2354,
+          "name": "Armadura de Goibne",
+          "percent": 1
+        },
+        {
+          "id": 2520,
+          "name": "Ombreiras de Goibne",
+          "percent": 1
+        },
+        {
+          "id": 12738,
+          "name": "Runa Bruta Rara",
+          "percent": 1
+        },
+        {
+          "id": 27294,
+          "name": "Carta Tao Gunka Ancestral",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [
+        {
+          "id": 984,
+          "name": "Oridecon",
+          "percent": 60
+        },
+        {
+          "id": 985,
+          "name": "Elunium",
+          "percent": 60
+        },
+        {
+          "id": 617,
+          "name": "Velha Caixa Roxa",
+          "percent": 30
+        }
+      ]
+    },
+    "20274": {
+      "source": "https://latamro.com/monstro/20274/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20274/disparador-de-pedras",
+      "entries": [
+        {
+          "id": 7201,
+          "name": "Tora",
+          "percent": 25
+        },
+        {
+          "id": 7203,
+          "name": "Galho Resistente",
+          "percent": 25
+        },
+        {
+          "id": 1019,
+          "name": "Tronco",
+          "percent": 10
+        },
+        {
+          "id": 25637,
+          "name": "Cabelo de Folhas",
+          "percent": 10
+        },
+        {
+          "id": 7188,
+          "name": "Raiz Marrom",
+          "percent": 5
+        },
+        {
+          "id": 25633,
+          "name": "Símbolo de Wootan",
+          "percent": 2.5
+        },
+        {
+          "id": 756,
+          "name": "Minério de Oridecon",
+          "percent": 0.5
+        },
+        {
+          "id": 27295,
+          "name": "Carta Disparador de Pedras",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20275": {
+      "source": "https://latamro.com/monstro/20275/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20275/arqueiro-wootan",
+      "entries": [
+        {
+          "id": 7195,
+          "name": "Estilingue",
+          "percent": 22.5
+        },
+        {
+          "id": 7200,
+          "name": "Elástico",
+          "percent": 17.5
+        },
+        {
+          "id": 25636,
+          "name": "Pedregulhos",
+          "percent": 10
+        },
+        {
+          "id": 7182,
+          "name": "Cacau",
+          "percent": 7.5
+        },
+        {
+          "id": 25633,
+          "name": "Símbolo de Wootan",
+          "percent": 2.5
+        },
+        {
+          "id": 7939,
+          "name": "Galho Antigo",
+          "percent": 0.5
+        },
+        {
+          "id": 1718,
+          "name": "Arco de Caça",
+          "percent": 0.1
+        },
+        {
+          "id": 27296,
+          "name": "Carta Arqueiro Wootan",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20276": {
+      "source": "https://latamro.com/monstro/20276/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20276/lutador-wootan",
+      "entries": [
+        {
+          "id": 7196,
+          "name": "Ombreira",
+          "percent": 20
+        },
+        {
+          "id": 25635,
+          "name": "Cabelo de Wootan",
+          "percent": 10
+        },
+        {
+          "id": 513,
+          "name": "Banana",
+          "percent": 5
+        },
+        {
+          "id": 7198,
+          "name": "Folha Gigante",
+          "percent": 5
+        },
+        {
+          "id": 25633,
+          "name": "Símbolo de Wootan",
+          "percent": 2.5
+        },
+        {
+          "id": 7939,
+          "name": "Galho Antigo",
+          "percent": 0.5
+        },
+        {
+          "id": 25272,
+          "name": "Minério Ilusional",
+          "percent": 0.1
+        },
+        {
+          "id": 27297,
+          "name": "Carta Lutador Wootan",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20277": {
+      "source": "https://latamro.com/monstro/20277/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20277/defensor-wootan",
+      "entries": [
+        {
+          "id": 7196,
+          "name": "Ombreira",
+          "percent": 22.5
+        },
+        {
+          "id": 25634,
+          "name": "Pedaço de Escudo Wootan",
+          "percent": 22.5
+        },
+        {
+          "id": 25633,
+          "name": "Símbolo de Wootan",
+          "percent": 12.5
+        },
+        {
+          "id": 7198,
+          "name": "Folha Gigante",
+          "percent": 5
+        },
+        {
+          "id": 2419,
+          "name": "Grevas de Goibne",
+          "percent": 1
+        },
+        {
+          "id": 5128,
+          "name": "Elmo de Goibne",
+          "percent": 1
+        },
+        {
+          "id": 7939,
+          "name": "Galho Antigo",
+          "percent": 0.5
+        },
+        {
+          "id": 27298,
+          "name": "Carta Defensor Wootan",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [
+        {
+          "id": 984,
+          "name": "Oridecon",
+          "percent": 60
+        },
+        {
+          "id": 985,
+          "name": "Elunium",
+          "percent": 60
+        },
+        {
+          "id": 617,
+          "name": "Velha Caixa Roxa",
+          "percent": 30
+        }
+      ]
+    },
+    "20801": {
+      "source": "https://latamro.com/monstro/20801/",
+      "idSource": "https://latamro.com/monstro/20801/",
+      "entries": [
+        {
+          "id": 951,
+          "name": "Nadadeira",
+          "percent": 25
+        },
+        {
+          "id": 510,
+          "name": "Erva Azul",
+          "percent": 0.5
+        },
+        {
+          "id": 12012,
+          "name": "Aljava de Cristal",
+          "percent": 0.5
+        },
+        {
+          "id": 25899,
+          "name": "Essência Abismal",
+          "percent": 2.5
+        },
+        {
+          "id": 1972,
+          "name": "Enguia Elétrica [2]",
+          "percent": 0.25
+        },
+        {
+          "id": 25893,
+          "name": "Restos de Peixe",
+          "percent": 10
+        },
+        {
+          "id": 300140,
+          "name": "Carta Sropho Abismal",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+    },
+    "20802": {
+      "source": "https://latamro.com/monstro/20802/",
+      "idSource": "https://latamro.com/monstro/20802/",
+      "entries": [
+        {
+          "id": 950,
+          "name": "Coração de Sereia",
+          "percent": 25
+        },
+        {
+          "id": 951,
+          "name": "Nadadeira",
+          "percent": 1.5
+        },
+        {
+          "id": 720,
+          "name": "Aquamarina",
+          "percent": 0.05
+        },
+        {
+          "id": 2325,
+          "name": "Manto Sagrado",
+          "percent": 0.1
+        },
+        {
+          "id": 25899,
+          "name": "Essência Abismal",
+          "percent": 2.5
+        },
+        {
+          "id": 25894,
+          "name": "Carcaça de Peixe",
+          "percent": 10
+        },
+        {
+          "id": 300141,
+          "name": "Carta Obeaune Abismal",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+    },
+    "20803": {
+      "source": "https://latamro.com/monstro/20803/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20803/deviace-abismal",
+      "entries": [
+        {
+          "id": 1053,
+          "name": "Dente Fossilizado",
+          "percent": 25
+        },
+        {
+          "id": 25892,
+          "name": "Concha Abissal",
+          "percent": 10
+        },
+        {
+          "id": 1054,
+          "name": "Lábios Fossilizados",
+          "percent": 3
+        },
+        {
+          "id": 25899,
+          "name": "Essência Abismal",
+          "percent": 2.5
+        },
+        {
+          "id": 995,
+          "name": "Gelo Místico",
+          "percent": 0.1
+        },
+        {
+          "id": 1256,
+          "name": "Katar Gélida",
+          "percent": 0.05
+        },
+        {
+          "id": 300142,
+          "name": "Carta Deviace Abismal",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20804": {
+      "source": "https://latamro.com/monstro/20804/",
+      "idSource": "https://latamro.com/monstro/20804/",
+      "entries": [
+        {
+          "id": 1024,
+          "name": "Tinta de Polvo",
+          "percent": 25
+        },
+        {
+          "id": 962,
+          "name": "Tentáculo",
+          "percent": 10
+        },
+        {
+          "id": 2346,
+          "name": "Couraça da Submissão Oceânica",
+          "percent": 0.1
+        },
+        {
+          "id": 720,
+          "name": "Aquamarina",
+          "percent": 0.05
+        },
+        {
+          "id": 995,
+          "name": "Gelo Místico",
+          "percent": 0.06
+        },
+        {
+          "id": 25895,
+          "name": "Estrela-Abissal",
+          "percent": 10
+        },
+        {
+          "id": 25899,
+          "name": "Essência Abismal",
+          "percent": 2.5
+        },
+        {
+          "id": 300143,
+          "name": "Carta Marse Abismal",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+    },
+    "20805": {
+      "source": "https://latamro.com/monstro/20805/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20805/tritao-abismal",
+      "entries": [
+        {
+          "id": 1054,
+          "name": "Lábios Fossilizados",
+          "percent": 10
+        },
+        {
+          "id": 25896,
+          "name": "Siri",
+          "percent": 10
+        },
+        {
+          "id": 25899,
+          "name": "Essência Abismal",
+          "percent": 2.5
+        },
+        {
+          "id": 995,
+          "name": "Gelo Místico",
+          "percent": 1
+        },
+        {
+          "id": 607,
+          "name": "Fruto de Yggdrasil",
+          "percent": 0.8
+        },
+        {
+          "id": 1468,
+          "name": "Zéfiro",
+          "percent": 0.05
+        },
+        {
+          "id": 300144,
+          "name": "Carta Tritão Abismal",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20806": {
+      "source": "https://latamro.com/monstro/20806/",
+      "idSource": "https://latamro.com/monstro/20806/",
+      "entries": [
+        {
+          "id": 962,
+          "name": "Tentáculo",
+          "percent": 20
+        },
+        {
+          "id": 1024,
+          "name": "Tinta de Polvo",
+          "percent": 10
+        },
+        {
+          "id": 603,
+          "name": "Velha Caixa Azul",
+          "percent": 0.05
+        },
+        {
+          "id": 991,
+          "name": "Cristal Azul",
+          "percent": 0.2
+        },
+        {
+          "id": 25892,
+          "name": "Concha Abissal",
+          "percent": 25
+        },
+        {
+          "id": 1913,
+          "name": "Guitarra Elétrica",
+          "percent": 0.05
+        },
+        {
+          "id": 25899,
+          "name": "Essência Abismal",
+          "percent": 2.5
+        },
+        {
+          "id": 300146,
+          "name": "Carta Sedora Abismal",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+    },
+    "20807": {
+      "source": "https://latamro.com/monstro/20807/",
+      "idSource": "https://latamro.com/monstro/20807/",
+      "entries": [
+        {
+          "id": 963,
+          "name": "Escama Aquática",
+          "percent": 20
+        },
+        {
+          "id": 956,
+          "name": "Guelra",
+          "percent": 3
+        },
+        {
+          "id": 25893,
+          "name": "Restos de Peixe",
+          "percent": 25
+        },
+        {
+          "id": 995,
+          "name": "Gelo Místico",
+          "percent": 0.5
+        },
+        {
+          "id": 2651,
+          "name": "Pingente de Morrigane",
+          "percent": 0.1
+        },
+        {
+          "id": 757,
+          "name": "Minério de Elunium",
+          "percent": 0.25
+        },
+        {
+          "id": 25899,
+          "name": "Essência Abismal",
+          "percent": 2.5
+        },
+        {
+          "id": 300147,
+          "name": "Carta Peixe Abismal",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+    },
+    "20808": {
+      "source": "https://latamro.com/monstro/20808/",
+      "idSource": "https://ragnaplace.com/en/ro/latam/mob/20808/abysmal-strouf",
+      "entries": [
+        {
+          "id": 951,
+          "name": "Nadadeira",
+          "percent": 20
+        },
+        {
+          "id": 720,
+          "name": "Aquamarina",
+          "percent": 0.1
+        },
+        {
+          "id": 756,
+          "name": "Minério de Oridecon",
+          "percent": 0.1
+        },
+        {
+          "id": 995,
+          "name": "Gelo Místico",
+          "percent": 0.2
+        },
+        {
+          "id": 25895,
+          "name": "Estrela-Abissal",
+          "percent": 25
+        },
+        {
+          "id": 1470,
+          "name": "Brionac",
+          "percent": 0.5
+        },
+        {
+          "id": 25899,
+          "name": "Essência Abismal",
+          "percent": 2.5
+        },
+        {
+          "id": 300148,
+          "name": "Carta Strouf Abismal",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20809": {
+      "source": "https://latamro.com/monstro/20809/",
+      "idSource": "https://latamro.com/monstro/20809/",
+      "entries": [
+        {
+          "id": 963,
+          "name": "Escama Aquática",
+          "percent": 20
+        },
+        {
+          "id": 951,
+          "name": "Nadadeira",
+          "percent": 10
+        },
+        {
+          "id": 517,
+          "name": "Carne",
+          "percent": 3
+        },
+        {
+          "id": 995,
+          "name": "Gelo Místico",
+          "percent": 0.5
+        },
+        {
+          "id": 25894,
+          "name": "Carcaça de Peixe",
+          "percent": 25
+        },
+        {
+          "id": 5127,
+          "name": "Elmo de Morrigane",
+          "percent": 0.1
+        },
+        {
+          "id": 25899,
+          "name": "Essência Abismal",
+          "percent": 2.5
+        },
+        {
+          "id": 300149,
+          "name": "Carta Fen Abismal",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+    },
+    "20810": {
+      "source": "https://latamro.com/monstro/20810/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20810/dramoh-abismal",
+      "entries": [
+        {
+          "id": 25896,
+          "name": "Siri",
+          "percent": 25
+        },
+        {
+          "id": 943,
+          "name": "Casca Rija",
+          "percent": 15
+        },
+        {
+          "id": 960,
+          "name": "Garra de Crustáceo",
+          "percent": 15
+        },
+        {
+          "id": 25899,
+          "name": "Essência Abismal",
+          "percent": 2.5
+        },
+        {
+          "id": 1186,
+          "name": "Guia da Morte [2]",
+          "percent": 0.5
+        },
+        {
+          "id": 2650,
+          "name": "Cinto de Morrigane",
+          "percent": 0.5
+        },
+        {
+          "id": 300150,
+          "name": "Carta Dramoh Abismal",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "21386": {
+      "source": "https://latamro.com/monstro/21386/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/21386/andre-diligente",
+      "entries": [
+        {
+          "id": 955,
+          "name": "Pele de Verme",
+          "percent": 45
+        },
+        {
+          "id": 1000505,
+          "name": "Líquido Opaco",
+          "percent": 20
+        },
+        {
+          "id": 1000506,
+          "name": "Pele de Formiga",
+          "percent": 20
+        },
+        {
+          "id": 938,
+          "name": "Muco Pegajoso",
+          "percent": 10
+        },
+        {
+          "id": 1000510,
+          "name": "Antenas de Formiga",
+          "percent": 9.5
+        },
+        {
+          "id": 1000511,
+          "name": "Perna de Formiga",
+          "percent": 8.5
+        },
+        {
+          "id": 1137,
+          "name": "Excalibur",
+          "percent": 0.05
+        },
+        {
+          "id": 300230,
+          "name": "Carta Andre Diligente",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "21387": {
+      "source": "https://latamro.com/monstro/21387/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/21387/guerreiro-andre",
+      "entries": [
+        {
+          "id": 955,
+          "name": "Pele de Verme",
+          "percent": 45
+        },
+        {
+          "id": 1000506,
+          "name": "Pele de Formiga",
+          "percent": 20
+        },
+        {
+          "id": 938,
+          "name": "Muco Pegajoso",
+          "percent": 10
+        },
+        {
+          "id": 1000512,
+          "name": "Presas de Formiga",
+          "percent": 8.5
+        },
+        {
+          "id": 1000511,
+          "name": "Perna de Formiga",
+          "percent": 7.5
+        },
+        {
+          "id": 1000510,
+          "name": "Antenas de Formiga",
+          "percent": 6.5
+        },
+        {
+          "id": 1370,
+          "name": "Machado do Apocalipse",
+          "percent": 0.05
+        },
+        {
+          "id": 300231,
+          "name": "Carta Guerreiro Andre",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "21388": {
+      "source": "https://latamro.com/monstro/21388/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/21388/larva-de-formiga",
+      "entries": [
+        {
+          "id": 955,
+          "name": "Pele de Verme",
+          "percent": 45
+        },
+        {
+          "id": 1000506,
+          "name": "Pele de Formiga",
+          "percent": 20
+        },
+        {
+          "id": 938,
+          "name": "Muco Pegajoso",
+          "percent": 10
+        },
+        {
+          "id": 2101,
+          "name": "Vembrassa",
+          "percent": 0.07
+        },
+        {
+          "id": 2935,
+          "name": "Luva de Corrida [1]",
+          "percent": 0.05
+        },
+        {
+          "id": 300232,
+          "name": "Carta Larva de Formiga",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "21389": {
+      "source": "https://latamro.com/monstro/21389/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/21389/deniro-diligente",
+      "entries": [
+        {
+          "id": 955,
+          "name": "Pele de Verme",
+          "percent": 45
+        },
+        {
+          "id": 1000505,
+          "name": "Líquido Opaco",
+          "percent": 20
+        },
+        {
+          "id": 1000506,
+          "name": "Pele de Formiga",
+          "percent": 20
+        },
+        {
+          "id": 938,
+          "name": "Muco Pegajoso",
+          "percent": 10
+        },
+        {
+          "id": 1000510,
+          "name": "Antenas de Formiga",
+          "percent": 8.5
+        },
+        {
+          "id": 1000512,
+          "name": "Presas de Formiga",
+          "percent": 7.5
+        },
+        {
+          "id": 2387,
+          "name": "Armadura de Corrida [1]",
+          "percent": 0.05
+        },
+        {
+          "id": 300233,
+          "name": "Carta Deniro Diligente",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "21390": {
+      "source": "https://latamro.com/monstro/21390/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/21390/piere-diligente",
+      "entries": [
+        {
+          "id": 955,
+          "name": "Pele de Verme",
+          "percent": 45
+        },
+        {
+          "id": 1000506,
+          "name": "Pele de Formiga",
+          "percent": 20
+        },
+        {
+          "id": 938,
+          "name": "Muco Pegajoso",
+          "percent": 10
+        },
+        {
+          "id": 1000512,
+          "name": "Presas de Formiga",
+          "percent": 8.5
+        },
+        {
+          "id": 1000511,
+          "name": "Perna de Formiga",
+          "percent": 7.5
+        },
+        {
+          "id": 1414,
+          "name": "Gelerdria",
+          "percent": 0.05
+        },
+        {
+          "id": 300234,
+          "name": "Carta Piere Diligente",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "21391": {
+      "source": "https://latamro.com/monstro/21391/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/21391/ovo-de-formiga",
+      "entries": [
+        {
+          "id": 909,
+          "name": "Jellopy",
+          "percent": 25
+        },
+        {
+          "id": 935,
+          "name": "Casca",
+          "percent": 20
+        },
+        {
+          "id": 1000506,
+          "name": "Pele de Formiga",
+          "percent": 20
+        },
+        {
+          "id": 938,
+          "name": "Muco Pegajoso",
+          "percent": 10
+        },
+        {
+          "id": 1010,
+          "name": "Fracon",
+          "percent": 5
+        },
+        {
+          "id": 2146,
+          "name": "Vembrassa Prateada [1]",
+          "percent": 0.05
+        },
+        {
+          "id": 2440,
+          "name": "Sapatos de Corrida [1]",
+          "percent": 0.05
+        },
+        {
+          "id": 300235,
+          "name": "Carta Ovo de Formiga",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "21392": {
+      "source": "https://latamro.com/monstro/21392/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/21392/giearth-intrepido",
+      "entries": [
+        {
+          "id": 1040,
+          "name": "Bigode de Anão Ancião",
+          "percent": 40
+        },
+        {
+          "id": 1000504,
+          "name": "Areia Ressecada",
+          "percent": 20
+        },
+        {
+          "id": 1000506,
+          "name": "Pele de Formiga",
+          "percent": 20
+        },
+        {
+          "id": 1000515,
+          "name": "Pá de Mineiro",
+          "percent": 8.5
+        },
+        {
+          "id": 1000514,
+          "name": "Chapéu de Giearth",
+          "percent": 7.5
+        },
+        {
+          "id": 1003,
+          "name": "Carvão",
+          "percent": 2
+        },
+        {
+          "id": 1636,
+          "name": "Cajado de Espinhos da Escuridão",
+          "percent": 0.05
+        },
+        {
+          "id": 300236,
+          "name": "Carta Giearth Intrépido",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "21393": {
+      "source": "https://latamro.com/monstro/21393/",
+      "idSource": "https://latamro.com/monstro/21393/",
+      "entries": [
+        {
+          "id": 13062,
+          "name": "Adaga Ritualística",
+          "percent": 0.05
+        },
+        {
+          "id": 1000516,
+          "name": "Mandíbula de Morcego",
+          "percent": 7.5
+        },
+        {
+          "id": 1000517,
+          "name": "Pelo de Morcego",
+          "percent": 8.5
+        },
+        {
+          "id": 913,
+          "name": "Dente de Morcego",
+          "percent": 55
+        },
+        {
+          "id": 507,
+          "name": "Erva Vermelha",
+          "percent": 7
+        },
+        {
+          "id": 1000506,
+          "name": "Pele de Formiga",
+          "percent": 20
+        },
+        {
+          "id": 300237,
+          "name": "Carta Familiar Intrépido",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+    },
+    "21394": {
+      "source": "https://latamro.com/monstro/21394/",
+      "idSource": "https://latamro.com/monstro/21394/",
+      "entries": [
+        {
+          "id": 2744,
+          "name": "Anel de Corrida",
+          "percent": 0.05
+        },
+        {
+          "id": 1000513,
+          "name": "Ácido Perigoso",
+          "percent": 7.5
+        },
+        {
+          "id": 1000512,
+          "name": "Presas de Formiga",
+          "percent": 8.5
+        },
+        {
+          "id": 955,
+          "name": "Pele de Verme",
+          "percent": 45
+        },
+        {
+          "id": 938,
+          "name": "Muco Pegajoso",
+          "percent": 10
+        },
+        {
+          "id": 911,
+          "name": "Scell",
+          "percent": 3
+        },
+        {
+          "id": 1000506,
+          "name": "Pele de Formiga",
+          "percent": 20
+        },
+        {
+          "id": 300238,
+          "name": "Carta Vitata Diligente",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [],
+      "sourceNote": "Fonte única LATAMRO; IDs pelos links individuais de item."
+    },
+    "21395": {
+      "source": "https://latamro.com/monstro/21395/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/21395/maya-silente",
+      "entries": [
+        {
+          "id": 1000511,
+          "name": "Perna de Formiga",
+          "percent": 100
+        },
+        {
+          "id": 1000513,
+          "name": "Ácido Perigoso",
+          "percent": 100
+        },
+        {
+          "id": 1000518,
+          "name": "Coroa da Rainha Formiga",
+          "percent": 30
+        },
+        {
+          "id": 1000506,
+          "name": "Pele de Formiga",
+          "percent": 20
+        },
+        {
+          "id": 2005,
+          "name": "Cajado Dea [1]",
+          "percent": 3
+        },
+        {
+          "id": 25729,
+          "name": "Sombridecon",
+          "percent": 1
+        },
+        {
+          "id": 7020,
+          "name": "Pesadelo Maternal",
+          "percent": 0.1
+        },
+        {
+          "id": 300239,
+          "name": "Carta Maya Silente",
+          "percent": 0.01
+        }
+      ],
+      "mvp": [
+        {
+          "id": 12246,
+          "name": "Álbum Mágico de Cartas",
+          "percent": 50
+        },
+        {
+          "id": 616,
+          "name": "Velho Álbum de Cartas",
+          "percent": 40
+        },
+        {
+          "id": 617,
+          "name": "Velha Caixa Roxa",
+          "percent": 30
+        }
+      ]
     }
   }
 }

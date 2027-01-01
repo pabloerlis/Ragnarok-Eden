@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.30.25** · **343** missões.
+- Catálogo: **1.30.26** · **343** missões.
 - Placas: **7/7**; pontos NPC/objeto cadastrados: **409/448**.
 - Monstros nomeados em missões e acessos: **365/402**; itens: **77/84**; mapas: **260/268**.
 - Arquivos raster locais/agrupados: **1241**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **11,119,756** bytes / 32 MiB.
+- Manifesto: **256/300** arquivos · **11,181,352** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -43,7 +43,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 
 ## Fila de IDs estruturados
 
-- **144** IDs distintos sem imagem: NPC/objeto: 41, Monstros: 38, Itens: 65.
+- **369** IDs distintos sem imagem: NPC/objeto: 41, Monstros: 38, Itens: 290.
 - Objetos regionais sem ID numérico: **3/3** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.
 - **8** mapas sem imagem (códigos exatos), incluindo acessos independentes. Aparecem em mapPending; o recorte directPending só contém mapas das placas.
 - Ocorrências com imagem por classe de NPC/objeto scriptado, sem ID LATAM de navegação: **66** (separadas da contagem de IDs).
@@ -81,7 +81,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 
 ## Drops individuais das Ilusões
 
-- 16/70 monstros pesquisados; 100 registros normais, 0 MVP; 16/74 IDs distintos de item com imagem. Os itens faltantes entram na fila de IDs estruturados, sem alterar o recorte direto das placas. Drops específicos de mapa ainda não incluídos.
+- 70/70 monstros pesquisados; 501 registros normais, 9 MVP; 32/317 IDs distintos de item com imagem. Os itens faltantes entram na fila de IDs estruturados, sem alterar o recorte direto das placas. Drops específicos de mapa ainda não incluídos.
 
 ## Acervo pessoal conhecido (metadados)
 

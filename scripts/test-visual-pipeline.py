@@ -35,8 +35,8 @@ assert {m:sum(v["count"] for v in p["entries"]) for m,p in pops.items()}=={"pay_
 poprows=[r for r in plan["identified"] if any(c.get("role")=="population" for c in r["contexts"])]
 assert len(poprows)==70
 drop_rows=[r for r in plan["identified"] if any(c.get("role")=="drop" for c in r["contexts"])]
-assert len(drop_rows)==74
-assert sum(r["historicalLocal"] or r["coveredByPack"] for r in drop_rows)==16
+assert len(drop_rows)==317
+assert sum(r["historicalLocal"] or r["coveredByPack"] for r in drop_rows)==32
 assert any(r["key"]=="item:27286" for r in plan["pending"])
 
 assert all(sum(g["count"] for g in v["groups"])==v["count"] for m in ("ice_d03_i","prt_mz03_i") for v in pops[m]["entries"])

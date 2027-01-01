@@ -501,18 +501,24 @@ for key, p in campaign_profiles.items():
     validate_profile_details(p, key)
 all_profiles = {p["id"]:p for p in [*profiles.values(), *campaign_profiles.values()]}
 drops=data.get("illusionMonsterDrops",{})
-initial_drop_ids={v["id"] for code in ("prt_mz03_i","ein_d02_i") for v in populations[code]["entries"]}
-require(initial_drop_ids <= {int(key) for key in drops}, "Drops dos dois mapas iniciais incompletos")
+require({int(key) for key in drops} == population_ids, "Cobertura de drops das Ilusões incompleta")
 for key, record in drops.items():
     require(key.isdigit() and int(key) in population_ids, f"ID de monstro de drop inválido: {key}")
-    require(record.get("source")==f"https://latamro.com/monstro/{key}/", f"Fonte LATAMRO de drop incorreta: {key}")
-    require(bool(re.fullmatch(r"https://ragnaplace\.com/(?:pt|en)/(?:ro/latam|laro-pt)/mob/"+key+r"(?:/[a-z0-9-]+)?",record.get("idSource",""))), f"Fonte de IDs de drop incorreta: {key}")
+    def drop_source(url):
+        return url==f"https://latamro.com/monstro/{key}/" or bool(re.fullmatch(r"https://ragnaplace\.com/(?:pt|en)/(?:ro/latam|laro-pt)/mob/"+key+r"(?:/[a-z0-9-]+)?",url or ""))
+    require(drop_source(record.get("source")) and drop_source(record.get("idSource")),f"Fonte de drops não corresponde ao ID: {key}")
+    require(record["source"]!=record["idSource"] or nonempty(record.get("sourceNote")),f"Fonte única não sinalizada: {key}")
     require(isinstance(record.get("entries"),list) and bool(record["entries"]) and isinstance(record.get("mvp"),list),f"Lista de drop inválida: {key}")
     require(not record["mvp"] or all_profiles[int(key)].get("classification")=="MVP",f"Recompensa MVP em monstro normal: {key}")
     for group in ("entries","mvp"):
         for item in record[group]:
             require(integer(item.get("id"),1) and nonempty(item.get("name")),f"Item de drop inválido: {key}")
-            require(type(item.get("percent")) in (int,float) and 0<item["percent"]<=100,f"Chance de drop inválida: {key}")
+            for field in ("percent","alternatePercent"):
+                if field not in item: continue
+                value=item[field]
+                require((value is None and nonempty(record.get("sourceNote"))) or (type(value) in (int,float) and 0<value<=100),f"Chance de drop inválida: {key}")
+            require("percent" in item,f"Chance ausente: {key}")
+            require("alternatePercent" not in item or nonempty(record.get("sourceNote")),f"Divergência sem nota: {key}")
 print(f"Drops individuais das Ilusões: {len(drops)}/{len(population_ids)} IDs, {sum(len(r['entries']) for r in drops.values())} registros normais.")
 for code, pop in populations.items():
     for v in pop["entries"]:

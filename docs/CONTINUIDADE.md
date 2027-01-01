@@ -2,6 +2,14 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.26 — 01/01/2027
+
+- Cobertura de drops individuais nas 11 Ilusões: 54 novos monstros, 70/70 IDs, 501 registros normais + 9 recompensas de MVP (Tao Gunka Ancestral, Defensor Wootan, Maya Silente). 52 com confirmação cruzada, 16 fonte única (LATAMRO com IDs por links individuais ou RagnaPlace), dois com divergências explícitas (Planta Verde e Sussurro). Os dois itens de Sussurro com 0,00% arredondado/ausente ficam como taxa desconhecida; Cristal de Gelo preserva oito slots de 2%, não somados. Drops adicionais de mapa continuam separados e não incluídos neste lote.
+- Busca fixa em Acessos pelo nome/ID do item, monstro ou mapa; correspondência exata primeiro, taxas decrescentes, distinção MVP, slots agrupados sem somar, paginação de 60, fontes e acesso interno. A pesquisa mantém estado separado da busca de acessos e não altera progresso. As fichas montam listas de drops somente quando expandidas.
+- 317 IDs de item, 32 rasters existentes, 285 itens sem raster (369 IDs pendentes na fila geral). Nenhuma imagem nova ou APK novo.
+- Validador, 17 suítes Python/JavaScript, manifesto e status visual aprovados; Chromium, Android físico e interop Java não testados localmente.
+- Próxima etapa: pesquisar drops adicionais por mapa, separar séries de taxas/variantes, começar pelo Labirinto e Ursinho.
+
 ## Lote 1.30.25 — 01/01/2027
 
 - Drops individuais: 16/70 IDs (8 do Labirinto, 8 do Ursinho), 100 registros normais, 74 itens distintos. Nomes/taxas idênticos nas fichas LATAMRO e RagnaPlace LATAM; IDs conferidos nesta última. Fonte por monstro; seção expansível na ficha e comparador, chance 1×, cobertura pendente explícita. Excluídos drops adicionais do mapa (no Ursinho há taxas duplicadas sem contexto confirmado); recompensas MVP separadas no modelo.

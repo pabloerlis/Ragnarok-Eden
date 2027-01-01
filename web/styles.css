@@ -1916,5 +1916,14 @@ html.sheet-open{overflow:hidden;overscroll-behavior:none}
 .monster-drop-list>li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line,#50637c);font-size:.83rem}
 .monster-drop-list>li>span{flex:1;min-width:0;overflow-wrap:anywhere}
 .monster-drop-list>li small{display:block;font-size:.72rem;color:var(--muted)}
-.monster-drop-list>li strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.monster-drop-list>li strong{flex:0 1 auto;max-width:42%;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
 .monster-drop-list .monster-thumbnail{width:32px;height:32px;object-fit:contain}
+
+.drop-search-mode{justify-self:start;min-height:40px}
+.drop-search-results{display:grid;gap:8px;margin-bottom:10px}
+.drop-result-head{display:flex;align-items:center;gap:8px;min-width:0}
+.drop-result-head>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.drop-result-head>b{max-width:42%;text-align:right;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.drop-result-head .monster-thumbnail{width:32px;height:32px;object-fit:contain;flex:none}
+.drop-result small{display:block;color:var(--muted);overflow-wrap:anywhere}
+@media(min-width:900px){.drop-search-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
