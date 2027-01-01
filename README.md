@@ -16,9 +16,11 @@ A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidad
 
 Toque em **Quest indicada**, **Entrada por NPC** ou **Item de acesso** na ficha ou no mapa. O guia de desbloqueio documentado abre uma janela interna da mesma pilha, incluindo o roteiro/NPC e comandos de navegação disponíveis. Confirme o mapa depois de liberá-lo no jogo; o registro fica no personagem atual e não conclui a caçada. **Voltar** restaura a caçada ou mapa anterior. O comparador também abre o guia sem modificar seus filtros.
 
-## Comparador das Ilusões (v1.30.24)
+## Comparador das Ilusões (v1.30.25)
 
 Em **Acessos → Comparar mapas das Ilusões**, escolha o nível de acesso, elemento ofensivo e faixa de dano. Ordene os onze mapas pela população elegível, EXP base/classe média ponderada por abate, HP médio ou nível de entrada. Chefes/MVPs são excluídos por padrão; EXP não publicada é sinalizada e não entra na média. Os totais são dados documentados, não uma leitura ao vivo; não representam EXP/hora. Abra cada mapa para conferir a composição, EXP individual, grupos de respawn, fonte, acesso e comando /navi. Todos os 74 registros têm grupos documentados; divergências são mantidas separadamente. O tempo cadastral de MVP não confirma o intervalo real de surgimento. As preferências do comparador não alteram o progresso. Em **Experiência**, alterne EXP bruta ou ajustada ao nível do personagem ativo. Dez mapas têm isenção de penalidade pelas notas oficiais; a tabela geral LATAM não é aplicada indiscriminadamente. Faixas de bônus positivo, Lua e chefes/MVPs não têm ajuste confirmado e ficam fora da média ajustada; EXP bruta e cobertura permanecem visíveis. Não considera bônus externos nem EXP/h.
+
+Nos detalhes de cada monstro do Labirinto e do Ursinho, expanda **Drops base** para consultar o item, ID LATAM e chance por abate em 1×, com fontes cruzadas. A seção aparece também no guia de acesso; outras Ilusões ainda aguardam pesquisa. Taxas com bônus, recompensas exclusivas do mapa e preços não são estimados. Imagens existentes são reutilizadas por ID; as demais ficam sinalizadas.
 
 ## Imagens offline (v1.22.1)
 

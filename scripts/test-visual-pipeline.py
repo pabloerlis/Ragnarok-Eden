@@ -34,6 +34,11 @@ pops=json.loads((root/"web/quests.json").read_text())["illusionMapPopulations"]
 assert {m:sum(v["count"] for v in p["entries"]) for m,p in pops.items()}=={"pay_d03_i":95,"gef_d01_i":139,"iz_d04_i":225,"iz_d05_i":225,"tur_d03_i":90,"tur_d04_i":140,"ein_d02_i":270,"com_d02_i":302,"ant_d02_i":201,"ice_d03_i":140,"prt_mz03_i":219}
 poprows=[r for r in plan["identified"] if any(c.get("role")=="population" for c in r["contexts"])]
 assert len(poprows)==70
+drop_rows=[r for r in plan["identified"] if any(c.get("role")=="drop" for c in r["contexts"])]
+assert len(drop_rows)==74
+assert sum(r["historicalLocal"] or r["coveredByPack"] for r in drop_rows)==16
+assert any(r["key"]=="item:27286" for r in plan["pending"])
+
 assert all(sum(g["count"] for g in v["groups"])==v["count"] for m in ("ice_d03_i","prt_mz03_i") for v in pops[m]["entries"])
 assert {r["key"] for r in poprows} >= {"mob:3753","mob:21395","mob:3799"}
 assert all(r["historicalLocal"] for r in poprows if r["id"] in (20261,20259,20271,21394))

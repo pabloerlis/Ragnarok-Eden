@@ -491,8 +491,18 @@ setImmediate(()=>{
   for(const sort of ['base','job','hp']){const rows=cmp({level:'all',sort});assert.ok(rows.every((r,i)=>i===0||r[sort].value==null||(rows[i-1][sort].value!=null&&(sort==='hp'?rows[i-1][sort].value<=r[sort].value:rows[i-1][sort].value>=r[sort].value))));}
   assert.doesNotMatch(run('illusionComparisonPanel()'),/data-illusion-map=/);
   assert.match(run('illusionComparisonContent()'),/EXP bruta/);
+  assert.equal(Object.keys(data.illusionMonsterDrops).length,16);
+  assert.equal(Object.values(data.illusionMonsterDrops).reduce((n,r)=>n+r.entries.length,0),100);
+  assert.deepEqual(data.illusionMonsterDrops['20526'].entries.find(i=>i.id===926),{id:926,name:'Escamas de Cobra',percent:25});
+  assert.match(run('renderMonsterDrops(20526)'),/Karvodailnirol/);
+  assert.match(run('renderMonsterDrops(20526)'),/0,05%/);
+  assert.match(run('renderMonsterDrops(20261)'),/Carta Mineradores/);
+  assert.doesNotMatch(run('renderMonsterDrops(20261)'),/Cubo do Ursinho/);
+  assert.equal(run('renderMonsterDrops(20270)'),'');
+  assert.match(run('renderMonsterDrops(20270,true)'),/ainda não pesquisados/);
+  assert.match(adjHtml,/Escamas de Cobra/);
   const labPop=run("accessPopulationContent(db.standaloneAccesses.find(a=>a.id==='ilusao-labirinto'))");
-  assert.match(labPop,/219 unidades/);assert.match(labPop,/20 × 5s \+ 12 × 15s/);assert.match(labPop,/Ficha e grupos de spawn/);
+  assert.match(labPop,/219 unidades/);assert.match(labPop,/Drops base/);assert.match(labPop,/Carta Bafinho Caótico/);assert.match(labPop,/20 × 5s \+ 12 × 15s/);assert.match(labPop,/Ficha e grupos de spawn/);
   const population=run("accessPopulationContent(db.standaloneAccesses.find(a=>a.id==='ilusao-tartaruga'))");
   assert.match(population,/90 unidades/);assert.match(population,/140 unidades/);
   assert.match(population,/Agressor Ominoso/);

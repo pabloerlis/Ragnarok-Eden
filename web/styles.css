@@ -1911,3 +1911,10 @@ html.sheet-open{overflow:hidden;overscroll-behavior:none}
 .access-link:hover,.access-link:focus-visible{border-color:var(--tone-access);box-shadow:0 0 0 2px var(--tone-access)}
 .access-confirmation{display:grid;gap:8px;min-width:0}
 .access-confirmation .map-manager-row{flex-wrap:wrap}
+
+.monster-drop-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.monster-drop-list>li{display:flex;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line,#50637c);font-size:.83rem}
+.monster-drop-list>li>span{flex:1;min-width:0;overflow-wrap:anywhere}
+.monster-drop-list>li small{display:block;font-size:.72rem;color:var(--muted)}
+.monster-drop-list>li strong{white-space:nowrap;font-variant-numeric:tabular-nums}
+.monster-drop-list .monster-thumbnail{width:32px;height:32px;object-fit:contain}

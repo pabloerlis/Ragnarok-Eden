@@ -117,6 +117,12 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
         for coord in coords:
             ref=q["npcReferences"].get(coord)
             if ref: add("npc",ref["id"],ref["name"],ref["url"],{**context,"coord":coord},bool(ref.get("image")))
+    for monster_id, record in q.get("illusionMonsterDrops",{}).items():
+        for group in ("entries","mvp"):
+            for item in record[group]:
+                ident=item["id"]
+                local=any(ref["id"]==ident and bool(ref.get("image")) for ref in q.get("itemReferences",{}).values())
+                add("item",ident,item["name"],f"https://ragnaplace.com/pt/ro/latam/item/{ident}",{"type":"illusion-drop","monster":int(monster_id),"role":"drop","group":group},local)
     def visit(value, ep, path=()):
         if isinstance(value,list):
             for i,v in enumerate(value): visit(v,ep,path+(str(i),))

@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.25 — 01/01/2027
+
+- Drops individuais: 16/70 IDs (8 do Labirinto, 8 do Ursinho), 100 registros normais, 74 itens distintos. Nomes/taxas idênticos nas fichas LATAMRO e RagnaPlace LATAM; IDs conferidos nesta última. Fonte por monstro; seção expansível na ficha e comparador, chance 1×, cobertura pendente explícita. Excluídos drops adicionais do mapa (no Ursinho há taxas duplicadas sem contexto confirmado); recompensas MVP separadas no modelo.
+- Imagens: 16 itens com raster existente por ID, 58 pendentes novos. Fila total 144 IDs; importação local e auditoria incluem os itens, sem alterar recorte direto das placas. Nenhuma arte ou APK novo.
+- Validador, 17 suítes Python/JavaScript, manifesto e status visual aprovados; Chromium, Android físico e interop Java não testados localmente.
+- Próxima etapa: Tartaruga e Gelo, depois os demais IDs (54 ainda pendentes no total), busca por item/mapa e investigação separada dos drops adicionais.
+
 ## Lote 1.30.24 — 01/01/2027
 
 - Tabela geral oficial [GNJOY LATAM](https://ro.gnjoyamericas.com/pt/intro/guide?cate=1-33), corroborada por [wiki LATAM](https://wiki.latamro.com/wiki/EXP) e [Sorrateiro Caótico #20526](https://latamro.com/monstro/20526/). Não aplicada indiscriminadamente: as notas oficiais específicas (pesquisa documental preservada abaixo e em RETOMADA) estabelecem isenção em dez mapas, Lua inconclusiva. Bônus positivos não confirmados.

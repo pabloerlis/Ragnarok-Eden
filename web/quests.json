@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.24",
+  "version": "1.30.25",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-01",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -56817,5 +56817,619 @@
         "percent": 40
       }
     ]
+  },
+  "illusionMonsterDrops": {
+    "20255": {
+      "source": "https://latamro.com/monstro/20255/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20255/ursinho-vermelho",
+      "entries": [
+        {
+          "id": 1002,
+          "name": "Minério de Ferro",
+          "percent": 20
+        },
+        {
+          "id": 11620,
+          "name": "Ursinhos de Jububa",
+          "percent": 15
+        },
+        {
+          "id": 25615,
+          "name": "Alma de Nazarian",
+          "percent": 10
+        },
+        {
+          "id": 984,
+          "name": "Oridecon",
+          "percent": 5
+        },
+        {
+          "id": 2406,
+          "name": "Botas [1]",
+          "percent": 0.5
+        },
+        {
+          "id": 27286,
+          "name": "Carta Ursinhos Coloridos",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20256": {
+      "source": "https://latamro.com/monstro/20256/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20256/ursinho-amarelo",
+      "entries": [
+        {
+          "id": 7317,
+          "name": "Parafuso Enferrujado",
+          "percent": 25
+        },
+        {
+          "id": 11620,
+          "name": "Ursinhos de Jububa",
+          "percent": 15
+        },
+        {
+          "id": 25615,
+          "name": "Alma de Nazarian",
+          "percent": 10
+        },
+        {
+          "id": 985,
+          "name": "Elunium",
+          "percent": 5
+        },
+        {
+          "id": 1618,
+          "name": "Bastão do Sobrevivente I [1]",
+          "percent": 0.5
+        },
+        {
+          "id": 27286,
+          "name": "Carta Ursinhos Coloridos",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20257": {
+      "source": "https://latamro.com/monstro/20257/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20257/ursinho-verde",
+      "entries": [
+        {
+          "id": 511,
+          "name": "Erva Verde",
+          "percent": 25
+        },
+        {
+          "id": 11620,
+          "name": "Ursinhos de Jububa",
+          "percent": 15
+        },
+        {
+          "id": 25615,
+          "name": "Alma de Nazarian",
+          "percent": 10
+        },
+        {
+          "id": 25616,
+          "name": "Ursinho de Goma",
+          "percent": 5
+        },
+        {
+          "id": 27286,
+          "name": "Carta Ursinhos Coloridos",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20258": {
+      "source": "https://latamro.com/monstro/20258/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20258/ursinho-branco",
+      "entries": [
+        {
+          "id": 11620,
+          "name": "Ursinhos de Jububa",
+          "percent": 25
+        },
+        {
+          "id": 25615,
+          "name": "Alma de Nazarian",
+          "percent": 15
+        },
+        {
+          "id": 615,
+          "name": "Martelo de Oridecon",
+          "percent": 5
+        },
+        {
+          "id": 999,
+          "name": "Aço",
+          "percent": 2.5
+        },
+        {
+          "id": 1620,
+          "name": "Bastão do Sobrevivente II [1]",
+          "percent": 0.5
+        },
+        {
+          "id": 27286,
+          "name": "Carta Ursinhos Coloridos",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20259": {
+      "source": "https://latamro.com/monstro/20259/",
+      "idSource": "https://ragnaplace.com/pt/laro-pt/mob/20259",
+      "entries": [
+        {
+          "id": 7317,
+          "name": "Parafuso Enferrujado",
+          "percent": 25
+        },
+        {
+          "id": 11620,
+          "name": "Ursinhos de Jububa",
+          "percent": 15
+        },
+        {
+          "id": 998,
+          "name": "Ferro",
+          "percent": 10
+        },
+        {
+          "id": 25617,
+          "name": "ChonChon de Pelúcia",
+          "percent": 10
+        },
+        {
+          "id": 510,
+          "name": "Erva Azul",
+          "percent": 5
+        },
+        {
+          "id": 27286,
+          "name": "Carta Ursinhos Coloridos",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20261": {
+      "source": "https://latamro.com/monstro/20261/",
+      "idSource": "https://ragnaplace.com/en/ro/latam/mob/20261",
+      "entries": [
+        {
+          "id": 1041,
+          "name": "Lampião",
+          "percent": 25
+        },
+        {
+          "id": 7318,
+          "name": "Picareta Velha",
+          "percent": 15
+        },
+        {
+          "id": 6244,
+          "name": "Mistura de Pólvora",
+          "percent": 10
+        },
+        {
+          "id": 7319,
+          "name": "Placa de Ferro Usada",
+          "percent": 2.5
+        },
+        {
+          "id": 13167,
+          "name": "Leão-de-Chácara",
+          "percent": 0.5
+        },
+        {
+          "id": 27288,
+          "name": "Carta Mineradores",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20262": {
+      "source": "https://latamro.com/monstro/20262/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20262/fragmento-de-alma",
+      "entries": [
+        {
+          "id": 7321,
+          "name": "Fragmento de Cristal",
+          "percent": 25
+        },
+        {
+          "id": 25618,
+          "name": "Boneca de Porcelana",
+          "percent": 10
+        },
+        {
+          "id": 715,
+          "name": "Gema Amarela",
+          "percent": 3
+        },
+        {
+          "id": 728,
+          "name": "Topázio",
+          "percent": 2.5
+        },
+        {
+          "id": 27289,
+          "name": "Carta Fragmento de Alma",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20263": {
+      "source": "https://latamro.com/monstro/20263/",
+      "idSource": "https://ragnaplace.com/en/ro/latam/mob/20263",
+      "entries": [
+        {
+          "id": 7315,
+          "name": "Fragmento de Cristal Negro",
+          "percent": 15
+        },
+        {
+          "id": 730,
+          "name": "Diamante de 1 quilate",
+          "percent": 2.5
+        },
+        {
+          "id": 1003,
+          "name": "Carvão",
+          "percent": 2.5
+        },
+        {
+          "id": 985,
+          "name": "Elunium",
+          "percent": 0.4
+        },
+        {
+          "id": 27290,
+          "name": "Carta Obsidiana Sinistra",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20525": {
+      "source": "https://latamro.com/monstro/20525/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20525",
+      "entries": [
+        {
+          "id": 7054,
+          "name": "Brigan",
+          "percent": 25
+        },
+        {
+          "id": 508,
+          "name": "Erva Amarela",
+          "percent": 17.5
+        },
+        {
+          "id": 923,
+          "name": "Chifre Diabólico",
+          "percent": 17.5
+        },
+        {
+          "id": 25779,
+          "name": "Corda Curta",
+          "percent": 12.5
+        },
+        {
+          "id": 984,
+          "name": "Oridecon",
+          "percent": 1
+        },
+        {
+          "id": 13106,
+          "name": "Brilho Dourado",
+          "percent": 0.25
+        },
+        {
+          "id": 27335,
+          "name": "Carta Bafinho Caótico",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20526": {
+      "source": "https://latamro.com/monstro/20526/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20526",
+      "entries": [
+        {
+          "id": 926,
+          "name": "Escamas de Cobra",
+          "percent": 25
+        },
+        {
+          "id": 937,
+          "name": "Canino Venenoso",
+          "percent": 17.5
+        },
+        {
+          "id": 25773,
+          "name": "Veneno de Cobra",
+          "percent": 12.5
+        },
+        {
+          "id": 509,
+          "name": "Erva Branca",
+          "percent": 7
+        },
+        {
+          "id": 1119,
+          "name": "Tsurugi [1]",
+          "percent": 0.25
+        },
+        {
+          "id": 972,
+          "name": "Karvodailnirol",
+          "percent": 0.05
+        },
+        {
+          "id": 27336,
+          "name": "Carta Sorrateiro Caótico",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20527": {
+      "source": "https://latamro.com/monstro/20527/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20527",
+      "entries": [
+        {
+          "id": 943,
+          "name": "Casca Rija",
+          "percent": 25
+        },
+        {
+          "id": 912,
+          "name": "Zargônio",
+          "percent": 17.5
+        },
+        {
+          "id": 25772,
+          "name": "Barril de Suco",
+          "percent": 12.5
+        },
+        {
+          "id": 756,
+          "name": "Minério de Oridecon",
+          "percent": 0.7
+        },
+        {
+          "id": 999,
+          "name": "Aço",
+          "percent": 0.5
+        },
+        {
+          "id": 996,
+          "name": "Vento Bruto",
+          "percent": 0.2
+        },
+        {
+          "id": 27337,
+          "name": "Carta Mosca Caótica",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20528": {
+      "source": "https://latamro.com/monstro/20528/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20528",
+      "entries": [
+        {
+          "id": 1031,
+          "name": "Foice de Louva-a-Deus",
+          "percent": 22.5
+        },
+        {
+          "id": 25774,
+          "name": "Alamanda Amarela",
+          "percent": 12.5
+        },
+        {
+          "id": 943,
+          "name": "Casca Rija",
+          "percent": 10
+        },
+        {
+          "id": 507,
+          "name": "Erva Vermelha",
+          "percent": 5
+        },
+        {
+          "id": 993,
+          "name": "Vida Verdejante",
+          "percent": 0.6
+        },
+        {
+          "id": 721,
+          "name": "Esmeralda",
+          "percent": 0.1
+        },
+        {
+          "id": 27338,
+          "name": "Carta Louva-Caos",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20529": {
+      "source": "https://latamro.com/monstro/20529/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20529",
+      "entries": [
+        {
+          "id": 1059,
+          "name": "Tecido",
+          "percent": 25
+        },
+        {
+          "id": 7166,
+          "name": "Seda Macia",
+          "percent": 17.5
+        },
+        {
+          "id": 7321,
+          "name": "Fragmento de Cristal",
+          "percent": 17.5
+        },
+        {
+          "id": 25775,
+          "name": "Tecido Macio",
+          "percent": 12.5
+        },
+        {
+          "id": 911,
+          "name": "Scell",
+          "percent": 10
+        },
+        {
+          "id": 27339,
+          "name": "Carta Ghostring Caótico",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20530": {
+      "source": "https://latamro.com/monstro/20530/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20530",
+      "entries": [
+        {
+          "id": 1031,
+          "name": "Foice de Louva-a-Deus",
+          "percent": 25
+        },
+        {
+          "id": 943,
+          "name": "Casca Rija",
+          "percent": 12.5
+        },
+        {
+          "id": 25776,
+          "name": "Casca Roxa",
+          "percent": 12.5
+        },
+        {
+          "id": 993,
+          "name": "Vida Verdejante",
+          "percent": 0.7
+        },
+        {
+          "id": 13158,
+          "name": "Retalhadora",
+          "percent": 0.25
+        },
+        {
+          "id": 607,
+          "name": "Fruto de Yggdrasil",
+          "percent": 0.15
+        },
+        {
+          "id": 27340,
+          "name": "Carta Mantis Caótico",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20531": {
+      "source": "https://latamro.com/monstro/20531/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20531",
+      "entries": [
+        {
+          "id": 938,
+          "name": "Muco Pegajoso",
+          "percent": 25
+        },
+        {
+          "id": 7321,
+          "name": "Fragmento de Cristal",
+          "percent": 17.5
+        },
+        {
+          "id": 25778,
+          "name": "Geleia Brilhante",
+          "percent": 12.5
+        },
+        {
+          "id": 511,
+          "name": "Erva Verde",
+          "percent": 10
+        },
+        {
+          "id": 985,
+          "name": "Elunium",
+          "percent": 0.5
+        },
+        {
+          "id": 608,
+          "name": "Semente de Yggdrasil",
+          "percent": 0.2
+        },
+        {
+          "id": 27341,
+          "name": "Carta Poporing Caótico",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    },
+    "20532": {
+      "source": "https://latamro.com/monstro/20532/",
+      "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20532",
+      "entries": [
+        {
+          "id": 7012,
+          "name": "Pedaço de Escama Dura",
+          "percent": 25
+        },
+        {
+          "id": 25777,
+          "name": "Garrafa de Seiva",
+          "percent": 12.5
+        },
+        {
+          "id": 509,
+          "name": "Erva Branca",
+          "percent": 10
+        },
+        {
+          "id": 984,
+          "name": "Oridecon",
+          "percent": 1
+        },
+        {
+          "id": 608,
+          "name": "Semente de Yggdrasil",
+          "percent": 0.2
+        },
+        {
+          "id": 997,
+          "name": "Natureza Grandiosa",
+          "percent": 0.2
+        },
+        {
+          "id": 27342,
+          "name": "Carta Talo Caótico",
+          "percent": 0.01
+        }
+      ],
+      "mvp": []
+    }
   }
 }

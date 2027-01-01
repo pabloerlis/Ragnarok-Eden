@@ -101,6 +101,12 @@ def render(repo):
         spawn_rows=sum(bool(v.get("groups")) for p in populations.values() for v in p["entries"])
         lines.extend(["", "## População documentada das Ilusões", "",
                       f"- {len(populations)} mapas; {sum(len(p['entries']) for p in populations.values())} registros de população, {spawn_rows} com grupos de respawn; {covered}/{len(population_rows)} IDs distintos com imagem. {combat_covered}/{len(population_ids)} IDs com ficha de combate; {reward_covered}/{len(population_ids)} com EXP base, EXP classe e classificação; {skill_covered} com habilidades registradas e {skills_unpublished} sem publicação de habilidades. A fila inclui os novos IDs sem imagem. Quantidades cadastradas, não população em tempo real ou meta de caçada."])
+    drops=q.get("illusionMonsterDrops",{})
+    if drops:
+        drop_rows=[r for r in plan["identified"] if any(x.get("role")=="drop" for x in r["contexts"])]
+        drop_covered=sum(r["historicalLocal"] or r["coveredByPack"] for r in drop_rows)
+        lines.extend(["","## Drops individuais das Ilusões","",
+                      f"- {len(drops)}/{len(population_ids)} monstros pesquisados; {sum(len(r['entries']) for r in drops.values())} registros normais, {sum(len(r['mvp']) for r in drops.values())} MVP; {drop_covered}/{len(drop_rows)} IDs distintos de item com imagem. Os itens faltantes entram na fila de IDs estruturados, sem alterar o recorte direto das placas. Drops específicos de mapa ainda não incluídos."])
     baseline = repo / "docs/inventario-visual-lote-02.json"
     if baseline.is_file():
         keys = set(json.loads(baseline.read_text())["baseline"]["keys"])

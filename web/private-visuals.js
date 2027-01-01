@@ -182,6 +182,7 @@
       add('map',code,catalog?.mapLabels?.[code]||code,sourceMatches(key,source)?source:'https://latamro.com/mapa/'+code+'/');
     }
     for(const a of [...(catalog?.quests||[]).map(q=>q.access),...(catalog?.standaloneAccesses||[])])for(const r of a?.visuals||[])add(r.kind,r.id,r.name,r.url);
+    for(const r of Object.values(catalog?.illusionMonsterDrops||{}))for(const v of [...r.entries,...r.mvp])add('item',v.id,v.name,'https://ragnaplace.com/pt/ro/latam/item/'+v.id);
     for(const p of Object.values(catalog?.illusionMapPopulations||{}))for(const v of p.entries||[])add('mob',v.id,v.name,'https://latamro.com/monstro/'+v.id+'/');
     for(const e of episodes?.episodes||[]){
       const entries=[...(e.main||[]).flatMap(p=>p.steps||[]),...(e.side||[]).flatMap(p=>p.steps||[]),...(e.daily||[]),...(e.equipment||[])];
