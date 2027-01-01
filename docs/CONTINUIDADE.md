@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.24 — 01/01/2027
+
+- Tabela geral oficial [GNJOY LATAM](https://ro.gnjoyamericas.com/pt/intro/guide?cate=1-33), corroborada por [wiki LATAM](https://wiki.latamro.com/wiki/EXP) e [Sorrateiro Caótico #20526](https://latamro.com/monstro/20526/). Não aplicada indiscriminadamente: as notas oficiais específicas (pesquisa documental preservada abaixo e em RETOMADA) estabelecem isenção em dez mapas, Lua inconclusiva. Bônus positivos não confirmados.
+- Comparador: EXP bruta (padrão) ou ajustada ao nível do personagem ativo, com 100% em faixas sem bônus da tabela geral nos mapas isentos, inclusive diferenças normalmente penalizadas. Faixas de bônus, Lua e MVP/chefes ficam sem estimativa ajustada e fora da média, com cobertura explícita. EXP bruta sempre visível, filtro de acesso independente, fontes de mapa e regra geral. MVP: wiki contradiz calculadora da [ficha Tao Gunka Ancestral #20273](https://latamro.com/monstro/20273/). Não estima EXP/h. Testes de fronteiras, isenção e lacunas.
+- Validador e 17 suítes Python/JavaScript sem navegador aprovados. Testes de interface preparados; Chromium local ausente, Android físico e interop Java pendentes.
+- Próxima etapa: drops por ID e chance base das Ilusões, a começar Labirinto e Ursinho. Nenhuma imagem ou APK novo.
+
 ## Pesquisa de continuidade — 01/01/2027
 
 - Conferidas as notas GNJoy para oito Ilusões (dez mapas) que explicitam isenção de penalidade de EXP por nível. A Lua e os bônus positivos permanecem inconclusivos. A matriz de fontes e critérios de implementação foi acrescentada à próxima ação em [RETOMADA.md](RETOMADA.md), para evitar aplicar a tabela geral a mapas isentos. Alteração documental: catálogo 1.30.23, manifesto, status visual e APK inalterados; nenhuma implementação ou teste de jogabilidade alegado.

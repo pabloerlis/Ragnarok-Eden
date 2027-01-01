@@ -1448,10 +1448,32 @@ function route() {
 }
 // Compare documented populations, not kills/hour or live spawn density.
 let illusionCompareOpen=false;
-const illusionCompare={level:'profile',attack:'',effect:'damage',sort:'population',bosses:false};
+const illusionCompare={level:'profile',attack:'',effect:'damage',sort:'population',bosses:false,xpMode:'raw'};
 const illusionSorts=[['population','Mais unidades elegíveis'],['base','Maior EXP base / abate'],['job','Maior EXP classe / abate'],['hp','Menor HP médio'],['level','Menor nível de acesso']];
+// Official LATAM general rule, normal monsters only. Boss exception differs
+// between the community wiki and the individual database calculator.
+function levelExperiencePercent(rule,monsterLevel,characterLevel,classification){
+  if(rule?.delta!=='monsterMinusPlayer'||!Array.isArray(rule.bands)||classification!=='Normal'||
+     !Number.isInteger(monsterLevel)||monsterLevel<1||!Number.isInteger(characterLevel)||characterLevel<1)return null;
+  const delta=monsterLevel-characterLevel;
+  const band=rule.bands.slice().reverse().find(b=>b.minDelta===null||delta>=b.minDelta);
+  return Number.isFinite(band?.percent)?band.percent:null;
+}
+// Map-specific official notices override the generic table. On exempt
+// maps, only non-bonus ranges have a known multiplier: no penalty = 100%.
+function illusionLevelExp(rule,policy,monsterLevel,characterLevel,classification){
+  const general=levelExperiencePercent(rule,monsterLevel,characterLevel,classification);
+  if(general===null)return {percent:null,reason:'Classe ou regra de EXP não confirmada'};
+  if(policy?.penalty!=='exempt')return {percent:null,reason:'Regra de nível deste mapa não confirmada'};
+  if(general>100)return {percent:null,reason:'Bônus positivo não confirmado nesta Ilusão'};
+  return {percent:100,reason:general<100?'Isento de penalidade de nível':'Sem ajuste de nível'};
+}
+function adjustedMonsterExp(value,percent){
+  return Number.isFinite(value)&&value>=0&&Number.isFinite(percent)?Math.floor(value*percent/100):null;
+}
 function illusionComparisonRows(catalog, filters, characterLevel){
   const maxLevel=filters.level==='all'?Infinity:filters.level==='profile'?characterLevel:Number(filters.level);
+  const adjusted=filters.xpMode==='adjusted';
   const profiles=new Map([...Object.values(catalog.monsterProfiles||{}),...Object.values(catalog.campaignMonsterProfiles||{})].map(p=>[p.id,p]));
   const attackIndex=catalog.elementalDamage?.attackOrder?.indexOf(filters.attack)??-1;
   const rows=[];
@@ -1464,18 +1486,21 @@ function illusionComparisonRows(catalog, filters, characterLevel){
       const noXp=stats?.expBase===0&&stats?.expJob===0;
       const multiplier=attackIndex>=0?catalog.elementalDamage?.rows?.[v.element]?.[v.elementLevel]?.values?.[attackIndex]:null;
       const elementOK=attackIndex<0||(Number.isFinite(multiplier)&&(filters.effect==='weak'?multiplier>100:filters.effect==='normal'?multiplier>=100:multiplier>0));
-      return {...v,stats,boss,noXp,multiplier,eligible:!noXp&&(!boss||filters.bosses)&&elementOK};
+      const levelAdjustment=illusionLevelExp(catalog.levelExperience,pop.levelExpPolicy,stats?.level===v.level?v.level:null,characterLevel,stats?.classification),levelPercent=levelAdjustment.percent;
+      const expBaseAdjusted=adjustedMonsterExp(stats?.expBase,levelPercent),expJobAdjusted=adjustedMonsterExp(stats?.expJob,levelPercent);
+      return {...v,stats,boss,noXp,multiplier,levelPercent,expBaseAdjusted,expJobAdjusted,levelReason:levelAdjustment.reason,eligible:!noXp&&(!boss||filters.bosses)&&elementOK};
     });
     const count=items=>items.reduce((n,v)=>n+v.count,0);
     const selected=entries.filter(v=>v.eligible);
-    const average=key=>{
-      const known=selected.filter(v=>Number.isFinite(v.stats?.[key])&&v.stats[key]>=0);
+    const average=(key,apply=false)=>{
+      const value=v=>apply?v[key+'Adjusted']:v.stats?.[key];
+      const known=selected.filter(v=>Number.isFinite(value(v))&&value(v)>=0);
       const units=count(known);
-      return {value:units?Math.round(known.reduce((n,v)=>n+v.count*v.stats[key],0)/units):null,units};
+      return {value:units?Math.round(known.reduce((n,v)=>n+v.count*value(v),0)/units):null,units};
     };
     rows.push({code,name:catalog.mapLabels?.[code]||code,guide,level:pop.accessLevel,pop,entries,selected,total:count(entries),eligible:count(selected),
       bosses:count(entries.filter(v=>v.boss)),noXp:count(entries.filter(v=>v.noXp)),unknownClass:count(selected.filter(v=>!v.stats?.classification)),
-      base:average('expBase'),job:average('expJob'),hp:average('hp')});
+      base:average('expBase',adjusted),job:average('expJob',adjusted),hp:average('hp'),rawBase:average('expBase'),rawJob:average('expJob')});
   }
   const score=r=>filters.sort==='base'?r.base.value:filters.sort==='job'?r.job.value:filters.sort==='hp'?r.hp.value:filters.sort==='level'?r.level:r.eligible;
   return rows.sort((a,b)=>{
@@ -1485,16 +1510,19 @@ function illusionComparisonRows(catalog, filters, characterLevel){
   });
 }
 function illusionComparisonResults(){
-  const rows=illusionComparisonRows(db,illusionCompare,profile().level);
+  const rows=illusionComparisonRows(db,illusionCompare,profile().level),adjusted=illusionCompare.xpMode==='adjusted';
+  const rule=db.levelExperience;
   const metric=(label,m,r)=>'<div><dt>'+label+'</dt><dd>'+number(m.value)+'</dd>'+(m.units<r.eligible?'<small>'+number(m.units)+'/'+number(r.eligible)+' unidades com dados</small>':'')+'</div>';
-  return '<p class="muted" role="status">'+rows.length+' de '+Object.keys(db.illusionMapPopulations||{}).length+' mapas pelo nível selecionado</p>'+
+  const modeNote=adjusted?'<p class="muted illusion-source-note">EXP pelo nível '+profile().level+' do personagem atual, sem bônus externos. Dez mapas têm isenção de penalidade oficial; bônus positivos, Lua e chefes/MVPs permanecem inconclusivos. Só valores com ajuste conhecido entram nas médias; EXP bruta sempre visível. '+externalLink(rule?.source,'Regra oficial')+' · '+externalLink(rule?.wikiSource,'Wiki LATAM')+' · '+externalLink(rule?.bossConflictSource,'Divergência MVP')+'</p>':'';
+  return modeNote+'<p class="muted" role="status">'+rows.length+' de '+Object.keys(db.illusionMapPopulations||{}).length+' mapas pelo nível selecionado</p>'+
     (rows.length?rows.map(r=>{
       const detail=r.entries.map(v=>{
         const status=v.boss?(v.stats.classification):v.noXp?'Sem EXP':!v.stats?.classification?'Classe não informada':v.stats.classification;
-        return '<div class="illusion-monster '+(!v.eligible?'illusion-excluded':'')+'"><div><strong>'+esc(v.name)+'</strong><small>'+number(v.count)+' unid. · Nv. '+v.level+' · '+esc(v.element)+' '+v.elementLevel+' · '+esc(v.stats?.race||'Raça a confirmar')+' · '+esc(status)+(v.eligible?'':' · Fora do filtro')+'</small></div><div class="illusion-monster-stats"><span>HP <b>'+number(v.stats?.hp)+'</b></span><span>Base <b>'+number(v.stats?.expBase)+'</b></span><span>Classe <b>'+number(v.stats?.expJob)+'</b></span>'+(illusionCompare.attack?'<span>Dano <b>'+ (v.multiplier==null?'—':number(v.multiplier)+'%')+'</b></span>':'')+'</div>'+spawnDetails(v,r.pop,v.boss)+'</div>';
+        return '<div class="illusion-monster '+(!v.eligible?'illusion-excluded':'')+'"><div><strong>'+esc(v.name)+'</strong><small>'+number(v.count)+' unid. · Nv. '+v.level+' · '+esc(v.element)+' '+v.elementLevel+' · '+esc(v.stats?.race||'Raça a confirmar')+' · '+esc(status)+(v.eligible?'':' · Fora do filtro')+'</small></div><div class="illusion-monster-stats"><span>HP <b>'+number(v.stats?.hp)+'</b></span><span>Base '+(adjusted?'bruta ':'')+'<b>'+number(v.stats?.expBase)+'</b></span><span>Classe '+(adjusted?'bruta ':'')+'<b>'+number(v.stats?.expJob)+'</b></span>'+(illusionCompare.attack?'<span>Dano <b>'+ (v.multiplier==null?'—':number(v.multiplier)+'%')+'</b></span>':'')+'</div>'+(adjusted?'<small>'+(v.levelPercent===null?('EXP ajustada não confirmada · '+esc(v.levelReason)):('Diferença de nível: '+(v.level-profile().level>0?'+':'')+(v.level-profile().level)+' · '+v.levelPercent+'% · '+esc(v.levelReason)+' · Base estimada '+number(v.expBaseAdjusted)+' · Classe estimada '+number(v.expJobAdjusted)))+'</small>':'')+spawnDetails(v,r.pop,v.boss)+'</div>';
       }).join('');
       return '<article class="illusion-map-card" data-illusion-map="'+esc(r.code)+'"><div class="illusion-map-head"><div><h3>'+esc(r.name)+'</h3><small>Nível mínimo '+r.level+' · '+esc(r.code)+'</small></div><strong class="illusion-map-count">'+number(r.eligible)+'<small> / '+number(r.total)+' unid.</small></strong></div>'+
-        '<dl class="illusion-metrics">'+metric('EXP base / abate',r.base,r)+metric('EXP classe / abate',r.job,r)+metric('HP médio',r.hp,r)+'</dl>'+
+        '<dl class="illusion-metrics">'+metric(adjusted?'EXP base ajustada / abate':'EXP base / abate',r.base,r)+metric(adjusted?'EXP classe ajustada / abate':'EXP classe / abate',r.job,r)+metric('HP médio',r.hp,r)+'</dl>'+
+        (adjusted?'<small>EXP bruta média: base '+number(r.rawBase.value)+' · classe '+number(r.rawJob.value)+'</small>':'')+(r.pop.levelExpPolicy?'<small>'+(r.pop.levelExpPolicy.penalty==='exempt'?'Sem penalidade de nível':'Regra de penalidade não confirmada')+' · '+externalLink(r.pop.levelExpPolicy.source,'Nota oficial do mapa')+'</small>':'')+
         '<p class="muted illusion-count-note">'+(r.bosses?number(r.bosses)+' chefe(s)/MVP · ':'')+(r.noXp?number(r.noXp)+' sem EXP · ':'')+(r.unknownClass?number(r.unknownClass)+' elegíveis sem classe confirmada · ':'')+number(r.eligible)+' unidades no filtro.</p>'+
         (r.pop.note?'<p class="muted illusion-source-note">'+esc(r.pop.note)+'</p>':'')+(r.pop.source?'<small>'+externalLink(r.pop.source,'Fonte da população')+'</small>':'')+
         '<details class="illusion-monsters"><summary>Monstros e dados por abate · '+r.entries.length+'</summary>'+detail+'</details><div class="illusion-map-actions"><button class="secondary" data-action="illusion-guide" data-id="'+esc(r.guide.id)+'" data-map="'+esc(r.code)+'" aria-haspopup="dialog">Ver acesso</button>'+mapButton(r.code)+'</div></article>';
@@ -1506,8 +1534,9 @@ function illusionComparisonContent(){
     '<label class="filter-label">Elemento de ataque<select id="illusion-attack">'+options([['','Qualquer'],...(db.elementalDamage?.attackOrder||[]).map(e=>[e,e])],illusionCompare.attack)+'</select></label>'+
     '<label class="filter-label">Dano recebido<select id="illusion-effect" '+(!illusionCompare.attack?'disabled':'')+'>'+options([['damage','Acima de 0%'],['normal','100% ou mais'],['weak','Fraqueza (>100%)']],illusionCompare.effect)+'</select></label>'+
     '<label class="filter-label">Ordenar por<select id="illusion-sort">'+options(illusionSorts,illusionCompare.sort)+'</select></label>'+
-    '<label class="illusion-boss-toggle"><input type="checkbox" id="illusion-bosses" '+(illusionCompare.bosses?'checked':'')+'> Incluir chefes/MVPs nas médias</label></div>'+
-    '<p class="muted illusion-compare-note">Nível mínimo não garante acesso liberado. Médias ponderadas pela quantidade cadastrada, apenas entre unidades elegíveis com dado publicado; não são EXP/hora nem população ao vivo. EXP bruta, sem bônus ou penalidade de nível. Monstros com zero EXP base e classe são excluídos; classe ou EXP desconhecida é indicada.</p>'+
+    '<label class="filter-label">Experiência<select id="illusion-xp-mode">'+options([['raw','EXP bruta'],['adjusted','Ajustada ao meu nível ('+profile().level+')']],illusionCompare.xpMode)+'</select></label>'+
+    '<label class="illusion-boss-toggle"><input type="checkbox" id="illusion-bosses" '+(illusionCompare.bosses?'checked':'')+'> Incluir chefes/MVPs (EXP bruta e população)</label></div>'+
+    '<p class="muted illusion-compare-note">Nível mínimo não garante acesso liberado. Médias ponderadas pela quantidade cadastrada, apenas entre unidades elegíveis com dado publicado; não são EXP/hora nem população ao vivo. EXP bruta sem ajuste; modo ajustado considera apenas regras de nível confirmadas no mapa, sem eventos, manuais, equipamentos ou grupo. Bônus positivos ainda não confirmados. Filtro de nível de acesso não muda o nível do personagem usado na EXP. Monstros com zero EXP base e classe são excluídos; classe ou EXP desconhecida é indicada.</p>'+
     '<div id="illusion-compare-results" class="illusion-compare-results">'+illusionComparisonResults()+'</div>';
 }
 function illusionComparisonPanel(){
@@ -1520,6 +1549,7 @@ function changeIllusionComparison(t){
   else if(t.id==='illusion-effect')illusionCompare.effect=t.value;
   else if(t.id==='illusion-sort')illusionCompare.sort=t.value;
   else if(t.id==='illusion-bosses')illusionCompare.bosses=t.checked;
+  else if(t.id==='illusion-xp-mode'&&['raw','adjusted'].includes(t.value))illusionCompare.xpMode=t.value;
   else return false;
   const list=$('#illusion-compare-results');if(list)list.innerHTML=illusionComparisonResults();
   return true;

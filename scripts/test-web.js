@@ -449,6 +449,42 @@ setImmediate(()=>{
   assert.ok(luanda.bosses>0&&luanda.selected.every(v=>!v.boss));
   assert.ok(cmp({level:'all',bosses:true}).find(r=>r.code==='com_d02_i').selected.some(v=>v.boss));
   for(const r of all){assert.equal(r.base.units,r.eligible,r.code);assert.equal(r.job.units,r.eligible,r.code);}
+  // Independently assert every inclusive boundary, the +16 cliff and both XP metrics.
+  const expectedRate=d=>d>=16?40:d>=3?140-5*Math.abs(d-10):d>=-5?100:d>=-10?95:d>=-15?90:d>=-20?85:d>=-25?60:d>=-30?35:10;
+  for(let d=-60;d<=60;d++)assert.equal(run('levelExperiencePercent(db.levelExperience,'+(100+d)+',100,"Normal")'),expectedRate(d),'delta '+d);
+  assert.equal(run('levelExperiencePercent(db.levelExperience,169,159,"MVP")'),null);
+  assert.equal(run('levelExperiencePercent(db.levelExperience,169,159,"Chefe")'),null);
+  assert.equal(run('levelExperiencePercent(db.levelExperience,169,159,null)'),null);
+  assert.equal(run('adjustedMonsterExp(null,140)'),null);
+  assert.equal(run('adjustedMonsterExp(100,null)'),null);
+  assert.equal(run('adjustedMonsterExp(0,40)'),0);
+  // Generic formula corroborates the sample, but it must NOT be applied
+  // indiscriminately to Illusions with map-specific exceptions.
+  assert.equal(run('adjustedMonsterExp(172143,140)'),241000);
+  assert.equal(run('adjustedMonsterExp(120499,140)'),168698);
+  const adjLab=cmp({level:'all',xpMode:'adjusted'},166).find(r=>r.code==='prt_mz03_i');
+  const snake=adjLab.entries.find(v=>v.id===20526);
+  assert.equal(snake.levelPercent,null);assert.equal(snake.expBaseAdjusted,null);
+  assert.match(snake.levelReason,/Bônus positivo/);
+  const highLab=cmp({level:'all',xpMode:'adjusted'},210).find(r=>r.code==='prt_mz03_i');
+  assert.equal(highLab.entries.find(v=>v.id===20526).levelPercent,100);
+  assert.equal(highLab.entries.find(v=>v.id===20526).expBaseAdjusted,172143);
+  assert.equal(highLab.base.value,highLab.rawBase.value);
+  const lowSea=cmp({level:'all',xpMode:'adjusted'},100).find(r=>r.code==='iz_d05_i');
+  assert.ok(lowSea.selected.every(v=>v.levelPercent===100));
+  const luaUnknown=cmp({level:'all',xpMode:'adjusted'},150).find(r=>r.code==='pay_d03_i');
+  assert.equal(luaUnknown.base.value,null);assert.equal(luaUnknown.base.units,0);assert.ok(luaUnknown.rawBase.value>0);
+  const adjBoss=cmp({level:'all',xpMode:'adjusted',bosses:true},180).find(r=>r.code==='com_d02_i');
+  assert.equal(adjBoss.eligible,302);assert.equal(adjBoss.base.units,300);assert.equal(adjBoss.job.units,300);
+  assert.ok(adjBoss.selected.filter(v=>v.boss).every(v=>v.levelPercent===null&&v.expBaseAdjusted===null));
+  assert.equal(adjBoss.base.value,cmp({level:'all',xpMode:'adjusted'},180).find(r=>r.code==='com_d02_i').base.value);
+  assert.equal(adjBoss.rawBase.units,302);
+  const adjustedSort=cmp({level:'all',xpMode:'adjusted',sort:'base'},180);
+  assert.ok(adjustedSort.every((r,i)=>!i||r.base.value===null||(adjustedSort[i-1].base.value!==null&&r.base.value<=adjustedSort[i-1].base.value)));
+  run("illusionCompare.xpMode='adjusted';illusionCompare.level='all'");
+  const adjHtml=run('illusionComparisonContent()');
+  assert.match(adjHtml,/EXP base ajustada/);assert.match(adjHtml,/Base bruta/);assert.match(adjHtml,/EXP ajustada não confirmada/);assert.match(adjHtml,/Regra oficial/);
+  run("illusionCompare.xpMode='raw';illusionCompare.level='profile'");
   const missingXp=run("(()=>{const copy=JSON.parse(JSON.stringify(db));const p=[...Object.values(copy.monsterProfiles),...Object.values(copy.campaignMonsterProfiles)].find(v=>v.id===20270);delete p.expBase;return illusionComparisonRows(copy,{level:'all',attack:'',effect:'damage',sort:'population',bosses:false},100).find(r=>r.code==='com_d02_i')})()");
   assert.ok(missingXp.base.units<missingXp.eligible,'missing XP is not treated as zero');
   assert.equal(luanda.base.value,Math.round(luanda.selected.filter(v=>Number.isFinite(v.stats?.expBase)).reduce((n,v)=>n+v.stats.expBase*v.count,0)/luanda.base.units));

@@ -59,6 +59,10 @@ access_routes=runpy.run_path(str(root.parent/"scripts/access-routes.py"))["route
 require(data.get("accessRoutes")==access_routes, "Roteiros de acesso desatualizados")
 standalone_accesses = data.get("standaloneAccesses", [])
 require(isinstance(standalone_accesses, list), "Acessos independentes inválidos")
+level_exp=data["levelExperience"]
+require(level_exp.get("delta")=="monsterMinusPlayer" and level_exp.get("bossPolicy")=="unknown","Regra de EXP por nível inválida")
+require(level_exp.get("source")=="https://ro.gnjoyamericas.com/pt/intro/guide?cate=1-33" and level_exp.get("wikiSource")=="https://wiki.latamro.com/wiki/EXP" and level_exp.get("sampleSource")=="https://latamro.com/monstro/20526/" and level_exp.get("bossConflictSource")=="https://latamro.com/monstro/20273/","Fontes da regra de EXP inválidas")
+require(level_exp.get("bands")==[{"minDelta":a,"percent":b} for a,b in [(None,10),(-30,35),(-25,60),(-20,85),(-15,90),(-10,95),(-5,100),(3,105),(4,110),(5,115),(6,120),(7,125),(8,130),(9,135),(10,140),(11,135),(12,130),(13,125),(14,120),(15,115),(16,40)]],"Faixas de EXP não correspondem à tabela LATAM")
 populations=data.get("illusionMapPopulations",{})
 require(isinstance(populations,dict),"Populações de mapas inválidas")
 access_maps={m for a in standalone_accesses for m in a["maps"]}
@@ -67,6 +71,9 @@ for code,pop in populations.items():
     owner=next(a for a in standalone_accesses if code in a["maps"])
     expected_level=owner["agency"]["level"] if code=="iz_d05_i" else owner["level"]
     require(pop.get("accessLevel")==expected_level,f"Nível de acesso da população inválido: {code}")
+    notices={"pay_d03_i":131,"gef_d01_i":138,"ice_d03_i":138,"iz_d04_i":259,"iz_d05_i":259,"tur_d03_i":148,"tur_d04_i":148,"ein_d02_i":161,"com_d02_i":188,"ant_d02_i":232,"prt_mz03_i":228}
+    require(pop.get("levelExpPolicy")=={"penalty":"unknown" if code=="pay_d03_i" else "exempt","bonus":"unknown","source":f"https://ro.gnjoyamericas.com/pt/news/notice/{notices[code]}"},"Política de EXP da Ilusão inválida")
+
     individual=pop.get("mode")=="individual"
     map_source=pop.get("source","")
     ragnaplace=rf"https://ragnaplace\.com/pt/ro/latam/map/{re.escape(code)}(?:/[a-z0-9-]+)?/?"

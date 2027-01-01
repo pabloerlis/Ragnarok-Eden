@@ -347,6 +347,9 @@ async function illusionComparison(browser,mobile){
   await page.locator('#illusion-effect').selectOption('weak');
   await page.locator('#illusion-sort').selectOption('base');
   await page.locator('#illusion-bosses').check();
+  await page.locator('#illusion-xp-mode').selectOption('adjusted');
+  assert.ok(await page.locator('.illusion-metrics').first().getByText('EXP base ajustada / abate',{exact:true}).isVisible());
+  assert.ok(await page.getByText('Regra oficial',{exact:true}).isVisible());
   const luanda=page.locator('[data-illusion-map="com_d02_i"]');
   await luanda.locator('.illusion-monsters > summary').click();
   assert.ok(await luanda.getByText('Defensor Wootan',{exact:true}).isVisible());
@@ -358,6 +361,7 @@ async function illusionComparison(browser,mobile){
   await page.locator('#mission-sheet [data-action="sheet-back"]').click();
   await page.waitForFunction(()=>!document.querySelector('#mission-sheet[open]'));
   assert.equal(await page.locator('#illusion-attack').inputValue(),'Fogo');
+  assert.equal(await page.locator('#illusion-xp-mode').inputValue(),'adjusted');
   assert.ok(await luanda.locator('.illusion-monsters').evaluate(e=>e.open));
   await panel.locator(':scope > summary').click();
   await cards.first().waitFor({state:'detached'});
