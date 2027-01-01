@@ -428,6 +428,15 @@ setImmediate(()=>{
   }
   const icePop=run("accessPopulationContent(db.standaloneAccesses.find(a=>a.id==='ilusao-gelo'))");
   assert.match(icePop,/140 unidades/);assert.match(icePop,/Outra fonte: 30 unid./);assert.match(icePop,/40 × 5s/);
+  assert.match(icePop,/100 \(30 Gazeti/);assert.match(icePop,/Outra fonte: 20 unid./);
+  const pops=data.illusionMapPopulations,spawnRows=Object.values(pops).flatMap(p=>p.entries);
+  assert.equal(spawnRows.length,74);
+  for(const v of spawnRows){assert.ok(v.groups.length);assert.equal(v.groups.reduce((n,g)=>n+g.count,0),v.count);if(v.alternateCount)assert.equal(v.alternateCount.groups.reduce((n,g)=>n+g.count,0),v.alternateCount.count);}
+  assert.deepEqual(pops.pay_d03_i.entries.find(v=>v.id===1185).groups,Array.from({length:4},()=>({count:1,seconds:1800})));
+  assert.deepEqual(pops.ein_d02_i.entries.find(v=>v.id===20259).groups,[{count:25,seconds:35}]);
+  const heat=pops.tur_d04_i.entries.find(v=>v.id===3803);assert.equal(heat.groups.length,7);assert.deepEqual([...new Set(heat.groups.map(g=>g.seconds))].sort((a,b)=>a-b),[5,8,15]);
+  assert.equal(run("spawnGroupText(db.illusionMapPopulations.pay_d03_i.entries.find(v=>v.id===1185).groups)"),"4 grupos de 1 × 30 min");
+  assert.match(run("accessPopulationContent(db.standaloneAccesses.find(a=>a.id==='ilusao-luanda'))"),/não é confirmação do intervalo real/);
   // Comparison is pure, based on exact IDs, recorded counts and known metrics.
   const cmp=(settings,level=100)=>run('illusionComparisonRows(db,'+JSON.stringify({level:'profile',attack:'',effect:'damage',sort:'population',bosses:false,...settings})+','+level+')');
   assert.equal(cmp({}).length,1);

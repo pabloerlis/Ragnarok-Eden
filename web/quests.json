@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.22",
+  "version": "1.30.23",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-01",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -55302,7 +55302,14 @@
           "level": 115,
           "element": "Maldito",
           "elementLevel": 1,
-          "count": 17
+          "count": 17,
+          "groups": [
+            {
+              "count": 17,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3763/"
         },
         {
           "id": 3761,
@@ -55310,7 +55317,14 @@
           "level": 112,
           "element": "Maldito",
           "elementLevel": 1,
-          "count": 17
+          "count": 17,
+          "groups": [
+            {
+              "count": 17,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3761/"
         },
         {
           "id": 3760,
@@ -55318,7 +55332,14 @@
           "level": 110,
           "element": "Maldito",
           "elementLevel": 1,
-          "count": 17
+          "count": 17,
+          "groups": [
+            {
+              "count": 17,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3760/"
         },
         {
           "id": 3762,
@@ -55326,7 +55347,14 @@
           "level": 114,
           "element": "Água",
           "elementLevel": 2,
-          "count": 17
+          "count": 17,
+          "groups": [
+            {
+              "count": 17,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3762/"
         },
         {
           "id": 3759,
@@ -55334,7 +55362,14 @@
           "level": 116,
           "element": "Fogo",
           "elementLevel": 3,
-          "count": 10
+          "count": 10,
+          "groups": [
+            {
+              "count": 10,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3759/"
         },
         {
           "id": 3765,
@@ -55342,7 +55377,14 @@
           "level": 117,
           "element": "Maldito",
           "elementLevel": 3,
-          "count": 5
+          "count": 5,
+          "groups": [
+            {
+              "count": 5,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3765/"
         },
         {
           "id": 1082,
@@ -55350,7 +55392,14 @@
           "level": 1,
           "element": "Terra",
           "elementLevel": 1,
-          "count": 5
+          "count": 5,
+          "groups": [
+            {
+              "count": 5,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/1082/"
         },
         {
           "id": 1185,
@@ -55358,7 +55407,26 @@
           "level": 34,
           "element": "Fantasma",
           "elementLevel": 1,
-          "count": 4
+          "count": 4,
+          "groups": [
+            {
+              "count": 1,
+              "seconds": 1800
+            },
+            {
+              "count": 1,
+              "seconds": 1800
+            },
+            {
+              "count": 1,
+              "seconds": 1800
+            },
+            {
+              "count": 1,
+              "seconds": 1800
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/1185/"
         },
         {
           "id": 1081,
@@ -55366,7 +55434,14 @@
           "level": 1,
           "element": "Terra",
           "elementLevel": 1,
-          "count": 1
+          "count": 1,
+          "groups": [
+            {
+              "count": 1,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/1081/"
         },
         {
           "id": 1079,
@@ -55374,7 +55449,14 @@
           "level": 1,
           "element": "Terra",
           "elementLevel": 1,
-          "count": 1
+          "count": 1,
+          "groups": [
+            {
+              "count": 1,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/1079/"
         },
         {
           "id": 1080,
@@ -55382,7 +55464,14 @@
           "level": 1,
           "element": "Terra",
           "elementLevel": 1,
-          "count": 1
+          "count": 1,
+          "groups": [
+            {
+              "count": 1,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/1080/"
         }
       ],
       "accessLevel": 100
@@ -55396,7 +55485,14 @@
           "level": 142,
           "element": "Maldito",
           "elementLevel": 2,
-          "count": 30
+          "count": 30,
+          "groups": [
+            {
+              "count": 30,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3753/"
         },
         {
           "id": 3754,
@@ -55404,7 +55500,14 @@
           "level": 141,
           "element": "Fantasma",
           "elementLevel": 2,
-          "count": 25
+          "count": 25,
+          "groups": [
+            {
+              "count": 25,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3754/"
         },
         {
           "id": 3750,
@@ -55412,7 +55515,14 @@
           "level": 137,
           "element": "Sombrio",
           "elementLevel": 2,
-          "count": 25
+          "count": 25,
+          "groups": [
+            {
+              "count": 25,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3750/"
         },
         {
           "id": 3752,
@@ -55420,7 +55530,14 @@
           "level": 139,
           "element": "Maldito",
           "elementLevel": 1,
-          "count": 20
+          "count": 20,
+          "groups": [
+            {
+              "count": 20,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3752/"
         },
         {
           "id": 3755,
@@ -55428,7 +55545,14 @@
           "level": 130,
           "element": "Terra",
           "elementLevel": 1,
-          "count": 15
+          "count": 15,
+          "groups": [
+            {
+              "count": 15,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3755/"
         },
         {
           "id": 1082,
@@ -55436,7 +55560,14 @@
           "level": 1,
           "element": "Terra",
           "elementLevel": 1,
-          "count": 12
+          "count": 12,
+          "groups": [
+            {
+              "count": 12,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/1082/"
         },
         {
           "id": 3751,
@@ -55444,7 +55575,14 @@
           "level": 139,
           "element": "Maldito",
           "elementLevel": 1,
-          "count": 10
+          "count": 10,
+          "groups": [
+            {
+              "count": 10,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3751/"
         },
         {
           "id": 1079,
@@ -55452,7 +55590,14 @@
           "level": 1,
           "element": "Terra",
           "elementLevel": 1,
-          "count": 2
+          "count": 2,
+          "groups": [
+            {
+              "count": 2,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/1079/"
         }
       ],
       "accessLevel": 130
@@ -55466,7 +55611,14 @@
           "level": 150,
           "element": "Água",
           "elementLevel": 4,
-          "count": 45
+          "count": 45,
+          "groups": [
+            {
+              "count": 45,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20803/"
         },
         {
           "id": 20804,
@@ -55474,7 +55626,14 @@
           "level": 149,
           "element": "Água",
           "elementLevel": 2,
-          "count": 45
+          "count": 45,
+          "groups": [
+            {
+              "count": 45,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20804/"
         },
         {
           "id": 20802,
@@ -55482,7 +55641,14 @@
           "level": 149,
           "element": "Água",
           "elementLevel": 2,
-          "count": 45
+          "count": 45,
+          "groups": [
+            {
+              "count": 45,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20802/"
         },
         {
           "id": 20801,
@@ -55490,7 +55656,14 @@
           "level": 147,
           "element": "Água",
           "elementLevel": 3,
-          "count": 45
+          "count": 45,
+          "groups": [
+            {
+              "count": 45,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20801/"
         },
         {
           "id": 20805,
@@ -55498,7 +55671,14 @@
           "level": 148,
           "element": "Água",
           "elementLevel": 3,
-          "count": 45
+          "count": 45,
+          "groups": [
+            {
+              "count": 45,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20805/"
         }
       ],
       "accessLevel": 140
@@ -55512,7 +55692,14 @@
           "level": 205,
           "element": "Água",
           "elementLevel": 3,
-          "count": 45
+          "count": 45,
+          "groups": [
+            {
+              "count": 45,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20810/"
         },
         {
           "id": 20809,
@@ -55520,7 +55707,14 @@
           "level": 199,
           "element": "Água",
           "elementLevel": 2,
-          "count": 45
+          "count": 45,
+          "groups": [
+            {
+              "count": 45,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20809/"
         },
         {
           "id": 20807,
@@ -55528,7 +55722,14 @@
           "level": 199,
           "element": "Água",
           "elementLevel": 3,
-          "count": 45
+          "count": 45,
+          "groups": [
+            {
+              "count": 45,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20807/"
         },
         {
           "id": 20806,
@@ -55536,7 +55737,14 @@
           "level": 199,
           "element": "Vento",
           "elementLevel": 3,
-          "count": 45
+          "count": 45,
+          "groups": [
+            {
+              "count": 45,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20806/"
         },
         {
           "id": 20808,
@@ -55544,7 +55752,14 @@
           "level": 201,
           "element": "Água",
           "elementLevel": 3,
-          "count": 45
+          "count": 45,
+          "groups": [
+            {
+              "count": 45,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20808/"
         }
       ],
       "accessLevel": 180
@@ -55558,7 +55773,14 @@
           "level": 157,
           "element": "Neutro",
           "elementLevel": 2,
-          "count": 50
+          "count": 50,
+          "groups": [
+            {
+              "count": 50,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3800/"
         },
         {
           "id": 3802,
@@ -55566,7 +55788,14 @@
           "level": 161,
           "element": "Terra",
           "elementLevel": 2,
-          "count": 40
+          "count": 40,
+          "groups": [
+            {
+              "count": 40,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3802/"
         }
       ],
       "accessLevel": 150
@@ -55580,7 +55809,38 @@
           "level": 162,
           "element": "Fogo",
           "elementLevel": 2,
-          "count": 40
+          "count": 40,
+          "groups": [
+            {
+              "count": 2,
+              "seconds": 8
+            },
+            {
+              "count": 2,
+              "seconds": 8
+            },
+            {
+              "count": 5,
+              "seconds": 15
+            },
+            {
+              "count": 5,
+              "seconds": 15
+            },
+            {
+              "count": 2,
+              "seconds": 8
+            },
+            {
+              "count": 2,
+              "seconds": 8
+            },
+            {
+              "count": 22,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3803/"
         },
         {
           "id": 3801,
@@ -55588,7 +55848,38 @@
           "level": 159,
           "element": "Água",
           "elementLevel": 2,
-          "count": 40
+          "count": 40,
+          "groups": [
+            {
+              "count": 5,
+              "seconds": 15
+            },
+            {
+              "count": 5,
+              "seconds": 15
+            },
+            {
+              "count": 2,
+              "seconds": 8
+            },
+            {
+              "count": 2,
+              "seconds": 8
+            },
+            {
+              "count": 2,
+              "seconds": 8
+            },
+            {
+              "count": 2,
+              "seconds": 8
+            },
+            {
+              "count": 22,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3801/"
         },
         {
           "id": 3799,
@@ -55596,7 +55887,38 @@
           "level": 160,
           "element": "Vento",
           "elementLevel": 2,
-          "count": 20
+          "count": 20,
+          "groups": [
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 14,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3799/"
         },
         {
           "id": 3800,
@@ -55604,7 +55926,38 @@
           "level": 157,
           "element": "Neutro",
           "elementLevel": 2,
-          "count": 20
+          "count": 20,
+          "groups": [
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 14,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3800/"
         },
         {
           "id": 3802,
@@ -55612,7 +55965,38 @@
           "level": 161,
           "element": "Terra",
           "elementLevel": 2,
-          "count": 20
+          "count": 20,
+          "groups": [
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 1,
+              "seconds": 5
+            },
+            {
+              "count": 14,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/3802/"
         }
       ],
       "accessLevel": 150
@@ -55626,7 +56010,14 @@
           "level": 160,
           "element": "Vento",
           "elementLevel": 1,
-          "count": 50
+          "count": 50,
+          "groups": [
+            {
+              "count": 50,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20256/"
         },
         {
           "id": 20257,
@@ -55634,7 +56025,14 @@
           "level": 162,
           "element": "Veneno",
           "elementLevel": 1,
-          "count": 50
+          "count": 50,
+          "groups": [
+            {
+              "count": 50,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20257/"
         },
         {
           "id": 20255,
@@ -55642,7 +56040,14 @@
           "level": 160,
           "element": "Fogo",
           "elementLevel": 1,
-          "count": 50
+          "count": 50,
+          "groups": [
+            {
+              "count": 50,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20255/"
         },
         {
           "id": 20261,
@@ -55650,7 +56055,14 @@
           "level": 159,
           "element": "Terra",
           "elementLevel": 2,
-          "count": 30
+          "count": 30,
+          "groups": [
+            {
+              "count": 30,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20261/"
         },
         {
           "id": 20258,
@@ -55658,7 +56070,14 @@
           "level": 160,
           "element": "Neutro",
           "elementLevel": 1,
-          "count": 25
+          "count": 25,
+          "groups": [
+            {
+              "count": 25,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20258/"
         },
         {
           "id": 20259,
@@ -55666,7 +56085,14 @@
           "level": 157,
           "element": "Água",
           "elementLevel": 1,
-          "count": 25
+          "count": 25,
+          "groups": [
+            {
+              "count": 25,
+              "seconds": 35
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20259/"
         },
         {
           "id": 20262,
@@ -55674,7 +56100,14 @@
           "level": 158,
           "element": "Neutro",
           "elementLevel": 2,
-          "count": 20
+          "count": 20,
+          "groups": [
+            {
+              "count": 20,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20262/"
         },
         {
           "id": 20263,
@@ -55682,7 +56115,14 @@
           "level": 161,
           "element": "Terra",
           "elementLevel": 2,
-          "count": 20
+          "count": 20,
+          "groups": [
+            {
+              "count": 20,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20263/"
         }
       ],
       "accessLevel": 150
@@ -55696,7 +56136,14 @@
           "level": 164,
           "element": "Terra",
           "elementLevel": 2,
-          "count": 50
+          "count": 50,
+          "groups": [
+            {
+              "count": 50,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20275/"
         },
         {
           "id": 20274,
@@ -55704,7 +56151,14 @@
           "level": 166,
           "element": "Fogo",
           "elementLevel": 3,
-          "count": 50
+          "count": 50,
+          "groups": [
+            {
+              "count": 50,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20274/"
         },
         {
           "id": 20271,
@@ -55712,7 +56166,14 @@
           "level": 167,
           "element": "Neutro",
           "elementLevel": 4,
-          "count": 50
+          "count": 50,
+          "groups": [
+            {
+              "count": 50,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20271/"
         },
         {
           "id": 20276,
@@ -55720,7 +56181,14 @@
           "level": 167,
           "element": "Fogo",
           "elementLevel": 2,
-          "count": 50
+          "count": 50,
+          "groups": [
+            {
+              "count": 50,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20276/"
         },
         {
           "id": 20272,
@@ -55728,7 +56196,14 @@
           "level": 166,
           "element": "Neutro",
           "elementLevel": 4,
-          "count": 50
+          "count": 50,
+          "groups": [
+            {
+              "count": 50,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20272/"
         },
         {
           "id": 20270,
@@ -55736,7 +56211,14 @@
           "level": 164,
           "element": "Terra",
           "elementLevel": 1,
-          "count": 50
+          "count": 50,
+          "groups": [
+            {
+              "count": 50,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20270/"
         },
         {
           "id": 20277,
@@ -55744,7 +56226,14 @@
           "level": 169,
           "element": "Fogo",
           "elementLevel": 4,
-          "count": 1
+          "count": 1,
+          "groups": [
+            {
+              "count": 1,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20277/"
         },
         {
           "id": 20273,
@@ -55752,7 +56241,14 @@
           "level": 169,
           "element": "Neutro",
           "elementLevel": 3,
-          "count": 1
+          "count": 1,
+          "groups": [
+            {
+              "count": 1,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/20273/"
         }
       ],
       "accessLevel": 160
@@ -55766,7 +56262,14 @@
           "level": 167,
           "element": "Terra",
           "elementLevel": 3,
-          "count": 30
+          "count": 30,
+          "groups": [
+            {
+              "count": 30,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/21386/"
         },
         {
           "id": 21389,
@@ -55774,7 +56277,14 @@
           "level": 167,
           "element": "Terra",
           "elementLevel": 3,
-          "count": 30
+          "count": 30,
+          "groups": [
+            {
+              "count": 30,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/21389/"
         },
         {
           "id": 21390,
@@ -55782,7 +56292,14 @@
           "level": 167,
           "element": "Terra",
           "elementLevel": 3,
-          "count": 30
+          "count": 30,
+          "groups": [
+            {
+              "count": 30,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/21390/"
         },
         {
           "id": 21393,
@@ -55790,7 +56307,14 @@
           "level": 166,
           "element": "Sombrio",
           "elementLevel": 2,
-          "count": 25
+          "count": 25,
+          "groups": [
+            {
+              "count": 25,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/21393/"
         },
         {
           "id": 21388,
@@ -55798,7 +56322,14 @@
           "level": 164,
           "element": "Terra",
           "elementLevel": 2,
-          "count": 20
+          "count": 20,
+          "groups": [
+            {
+              "count": 20,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/21388/"
         },
         {
           "id": 21391,
@@ -55806,7 +56337,14 @@
           "level": 164,
           "element": "Neutro",
           "elementLevel": 2,
-          "count": 20
+          "count": 20,
+          "groups": [
+            {
+              "count": 20,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/21391/"
         },
         {
           "id": 21392,
@@ -55814,7 +56352,14 @@
           "level": 168,
           "element": "Sombrio",
           "elementLevel": 3,
-          "count": 15
+          "count": 15,
+          "groups": [
+            {
+              "count": 15,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/21392/"
         },
         {
           "id": 21387,
@@ -55822,7 +56367,14 @@
           "level": 169,
           "element": "Terra",
           "elementLevel": 4,
-          "count": 15
+          "count": 15,
+          "groups": [
+            {
+              "count": 15,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/21387/"
         },
         {
           "id": 21394,
@@ -55830,7 +56382,14 @@
           "level": 169,
           "element": "Veneno",
           "elementLevel": 4,
-          "count": 15
+          "count": 15,
+          "groups": [
+            {
+              "count": 15,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/21394/"
         },
         {
           "id": 21395,
@@ -55838,14 +56397,21 @@
           "level": 175,
           "element": "Neutro",
           "elementLevel": 4,
-          "count": 1
+          "count": 1,
+          "groups": [
+            {
+              "count": 1,
+              "seconds": 5
+            }
+          ],
+          "spawnSource": "https://latamro.com/monstro/21395/"
         }
       ],
       "accessLevel": 160
     },
     "ice_d03_i": {
       "source": "https://ragnaplace.com/pt/ro/latam/map/ice_d03_i/ilusao-do-gelo",
-      "note": "Total de referência da tabela de mapa do RagnaPlace LATAM (140). Para Gazeti, o LATAMRO registra 30 em vez de 40; a quantidade em jogo ainda precisa de confirmação. Ktullanux não integra esta tabela de spawn regular.",
+      "note": "Total de referência da tabela RagnaPlace LATAM: 140 unidades. As quatro fichas LATAMRO somam 100 (30 Gazeti, 30 Yeti, 20 Titã, 20 Cristal); ambas registram 5s. As quantidades em jogo precisam de confirmação. Ktullanux não integra a tabela de spawn regular.",
       "entries": [
         {
           "id": 3792,
@@ -55862,7 +56428,13 @@
           ],
           "alternateCount": {
             "count": 30,
-            "source": "https://latamro.com/monstro/3792/"
+            "source": "https://latamro.com/monstro/3792/",
+            "groups": [
+              {
+                "count": 30,
+                "seconds": 5
+              }
+            ]
           }
         },
         {
@@ -55877,7 +56449,17 @@
               "count": 40,
               "seconds": 5
             }
-          ]
+          ],
+          "alternateCount": {
+            "count": 30,
+            "source": "https://latamro.com/monstro/3793/",
+            "groups": [
+              {
+                "count": 30,
+                "seconds": 5
+              }
+            ]
+          }
         },
         {
           "id": 3794,
@@ -55891,7 +56473,17 @@
               "count": 30,
               "seconds": 5
             }
-          ]
+          ],
+          "alternateCount": {
+            "count": 20,
+            "source": "https://latamro.com/monstro/3794/",
+            "groups": [
+              {
+                "count": 20,
+                "seconds": 5
+              }
+            ]
+          }
         },
         {
           "id": 3795,
@@ -55905,7 +56497,17 @@
               "count": 30,
               "seconds": 5
             }
-          ]
+          ],
+          "alternateCount": {
+            "count": 20,
+            "source": "https://latamro.com/monstro/3795/",
+            "groups": [
+              {
+                "count": 20,
+                "seconds": 5
+              }
+            ]
+          }
         }
       ],
       "accessLevel": 120

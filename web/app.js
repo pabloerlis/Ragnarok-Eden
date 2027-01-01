@@ -585,6 +585,24 @@ function populationImage(v){
   const name=Object.keys(db?.monsterReferences||{}).find(n=>db.monsterReferences[n].id===v.id&&window.EdenMobSprites?.[n]);
   return name?monsterThumbnail({action:'caçar',target:name}):'';
 }
+// Format identical groups compactly without merging or losing their counts.
+function spawnTime(seconds){
+  if(seconds>=3600&&seconds%3600===0)return number(seconds/3600)+'h';
+  if(seconds>=60&&seconds%60===0)return number(seconds/60)+' min';
+  return number(seconds)+'s';
+}
+function spawnGroupText(groups){
+  const compact=new Map();
+  for(const g of groups||[]){const key=number(g.count)+' × '+spawnTime(g.seconds);compact.set(key,(compact.get(key)||0)+1);}
+  return [...compact].map(([label,n])=>(n>1?n+' grupos de ':'')+label).join(' + ');
+}
+function spawnDetails(v,p,boss=false){
+  const source=v.spawnSource||v.source||p.source;
+  const groups=Array.isArray(v.groups)?'<small>Respawn registrado: '+esc(spawnGroupText(v.groups))+(source?' · '+externalLink(source,'Fonte dos grupos'):'')+'</small>':'<small>Tempo de respawn não confirmado.</small>';
+  const alt=v.alternateCount;
+  const alternative=alt?'<small>Outra fonte: '+number(alt.count)+' unid.'+(alt.groups?.length?' · '+esc(spawnGroupText(alt.groups)):'')+' · '+externalLink(alt.source,'Conferir divergência')+'</small>':'';
+  return groups+alternative+(boss?'<small>Chefe/MVP: registro cadastral, não é confirmação do intervalo real de surgimento.</small>':'');
+}
 function accessPopulationContent(a){
   const maps=(a.maps||[]).filter(code=>db?.illusionMapPopulations?.[code]);
   return '<p class="muted">Unidades cadastradas na base LATAM; não é contagem ao vivo nem meta da missão. Grupos, chefes e regras de surgimento podem variar.</p>'+maps.map(code=>{
@@ -592,9 +610,8 @@ function accessPopulationContent(a){
     return '<div class="map-section"><strong>'+esc(db.mapLabels?.[code]||code)+' · '+number(rows.reduce((n,v)=>n+v.count,0))+' unidades</strong>'+(p.note?'<p class="muted">'+esc(p.note)+'</p>':'')+rows.map(v=>{
       const img=populationImage(v),profile=db?.campaignMonsterProfiles?.[v.id]||Object.values(db?.monsterProfiles||{}).find(x=>x.id===v.id);
       const stats=profile?.id===v.id&&profile.element===v.element&&profile.elementLevel===v.elementLevel?profile:null;
-      const groups=Array.isArray(v.groups)?'<small>Respawn registrado: '+v.groups.map(g=>number(g.count)+' × '+g.seconds+'s').join(' + ')+'</small>':'';
-      const alternative=v.alternateCount?'<small>Outra fonte: '+number(v.alternateCount.count)+' unid. · '+externalLink(v.alternateCount.source,'Conferir divergência')+'</small>':'';
-      return '<div class="combat-support"><span class="compact-objective">'+img+'<span>'+esc(v.name)+' · '+number(v.count)+' unid.<small> Nível '+v.level+' · '+esc(v.element)+' '+v.elementLevel+(!img?' · Imagem pendente':'')+'</small>'+groups+alternative+'</span></span>'+renderCombatCard(combatInfo(v.name,v.element,v.elementLevel,stats,v.source||p.source))+externalLink(v.source||'https://latamro.com/monstro/'+v.id+'/',v.source?'Ficha e grupos de spawn':'Ficha do monstro')+'</div>';
+      const spawn=spawnDetails(v,p,['Chefe','MVP'].includes(stats?.classification));
+      return '<div class="combat-support"><span class="compact-objective">'+img+'<span>'+esc(v.name)+' · '+number(v.count)+' unid.<small> Nível '+v.level+' · '+esc(v.element)+' '+v.elementLevel+(!img?' · Imagem pendente':'')+'</small>'+spawn+'</span></span>'+renderCombatCard(combatInfo(v.name,v.element,v.elementLevel,stats,v.source||p.source))+externalLink(v.spawnSource||v.source||'https://latamro.com/monstro/'+v.id+'/',v.source||v.spawnSource?'Ficha e grupos de spawn':'Ficha do monstro')+'</div>';
     }).join('')+(p.source?externalLink(p.source,'Fonte das quantidades'):'')+(p.comparisonSource?externalLink(p.comparisonSource,'Tabela de mapa para comparação'):'')+'</div>';
   }).join('');
 }
@@ -1474,7 +1491,7 @@ function illusionComparisonResults(){
     (rows.length?rows.map(r=>{
       const detail=r.entries.map(v=>{
         const status=v.boss?(v.stats.classification):v.noXp?'Sem EXP':!v.stats?.classification?'Classe não informada':v.stats.classification;
-        return '<div class="illusion-monster '+(!v.eligible?'illusion-excluded':'')+'"><div><strong>'+esc(v.name)+'</strong><small>'+number(v.count)+' unid. · Nv. '+v.level+' · '+esc(v.element)+' '+v.elementLevel+' · '+esc(v.stats?.race||'Raça a confirmar')+' · '+esc(status)+(v.eligible?'':' · Fora do filtro')+'</small></div><div class="illusion-monster-stats"><span>HP <b>'+number(v.stats?.hp)+'</b></span><span>Base <b>'+number(v.stats?.expBase)+'</b></span><span>Classe <b>'+number(v.stats?.expJob)+'</b></span>'+(illusionCompare.attack?'<span>Dano <b>'+ (v.multiplier==null?'—':number(v.multiplier)+'%')+'</b></span>':'')+'</div>'+(v.alternateCount?'<small>Outra fonte: '+number(v.alternateCount.count)+' unid. · '+externalLink(v.alternateCount.source,'Conferir')+'</small>':'')+'</div>';
+        return '<div class="illusion-monster '+(!v.eligible?'illusion-excluded':'')+'"><div><strong>'+esc(v.name)+'</strong><small>'+number(v.count)+' unid. · Nv. '+v.level+' · '+esc(v.element)+' '+v.elementLevel+' · '+esc(v.stats?.race||'Raça a confirmar')+' · '+esc(status)+(v.eligible?'':' · Fora do filtro')+'</small></div><div class="illusion-monster-stats"><span>HP <b>'+number(v.stats?.hp)+'</b></span><span>Base <b>'+number(v.stats?.expBase)+'</b></span><span>Classe <b>'+number(v.stats?.expJob)+'</b></span>'+(illusionCompare.attack?'<span>Dano <b>'+ (v.multiplier==null?'—':number(v.multiplier)+'%')+'</b></span>':'')+'</div>'+spawnDetails(v,r.pop,v.boss)+'</div>';
       }).join('');
       return '<article class="illusion-map-card" data-illusion-map="'+esc(r.code)+'"><div class="illusion-map-head"><div><h3>'+esc(r.name)+'</h3><small>Nível mínimo '+r.level+' · '+esc(r.code)+'</small></div><strong class="illusion-map-count">'+number(r.eligible)+'<small> / '+number(r.total)+' unid.</small></strong></div>'+
         '<dl class="illusion-metrics">'+metric('EXP base / abate',r.base,r)+metric('EXP classe / abate',r.job,r)+metric('HP médio',r.hp,r)+'</dl>'+

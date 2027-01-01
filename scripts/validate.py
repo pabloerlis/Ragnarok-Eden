@@ -79,12 +79,17 @@ for code,pop in populations.items():
     for v in rows:
         exact=f"https://latamro.com/monstro/{v['id']}/"
         require(not individual or v.get("source")==exact,f"Fonte individual inválida: {v['id']}")
+        require("groups" in v, f"Grupo de respawn não pesquisado: {code} #{v['id']}")
+        require("spawnSource" not in v or v["spawnSource"]==exact,f"Fonte de respawn inválida: {v['id']}")
+        require(individual or map_source!=f"https://latamro.com/mapa/{code}/" or v.get("spawnSource")==exact, f"Fonte dos grupos não individualizada: {code} #{v['id']}")
         if "groups" in v:
             groups=v["groups"]
             require(isinstance(groups,list) and groups and all(integer(g.get("count"),1) and integer(g.get("seconds"),0) for g in groups) and sum(g["count"] for g in groups)==v["count"],f"Grupos divergentes: {v['id']}")
         if "alternateCount" in v:
             alt=v["alternateCount"]
             require(integer(alt.get("count"),1) and alt["count"]!=v["count"] and alt.get("source")==exact,f"Alternativa de população inválida: {v['id']}")
+            g=alt.get("groups")
+            require(isinstance(g,list) and g and all(integer(x.get("count"),1) and integer(x.get("seconds"),0) for x in g) and sum(x["count"] for x in g)==alt["count"],f"Grupos alternativos inválidos: {v['id']}")
 standalone_ids = set()
 access_images = set()
 for a in standalone_accesses:

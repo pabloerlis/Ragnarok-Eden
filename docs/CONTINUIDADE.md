@@ -2,6 +2,14 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.23 — 01/01/2027
+
+- 62 novas entradas de grupos e respawn, por ID e código do mapa nas fichas LATAMRO. Cobertura 74/74 em 11 mapas; as quantidades primárias permanecem inalteradas. Sussurro na Lua: quatro grupos individuais de 30 minutos; Urzinho Azul 35s; Tartaruga 2: múltiplos grupos de 5, 8 e 15s. Tempo cadastral de chefe/MVP não é confirmação do intervalo real.
+- Gelo: quatro fichas alternativas LATAMRO somam 100 (30/30/20/20); RagnaPlace permanece referência de 140 (40/40/30/30). Ambos têm 5s. As alternativas têm grupo e fonte próprios. Nenhuma estimativa de EXP/h.
+- Comparador e fichas de população exibem grupos completos e fontes, compactando grupos idênticos apenas na apresentação. Sem arte nova ou APK.
+- Validador e 17 suítes Python/JavaScript sem navegador aprovados. Chromium local ausente; Android físico e interop Java pendentes.
+- Próxima etapa: pesquisar regra LATAM de EXP ajustada por nível antes de aplicar ao comparador.
+
 ## Lote 1.30.22 — 01/01/2027
 
 - A pedido do proprietário, a etiqueta de requisito (quest, NPC ou item) abre o guia interno exato na mesma pilha de janelas. Caçada, detalhes, caçadas relacionadas e ficha de mapa usam os guias existentes; o comparador das Ilusões não altera a busca ao abrir o guia. Mapas sem requisito documentado não recebem um link indevido. Roteiros ausentes são sinalizados.
