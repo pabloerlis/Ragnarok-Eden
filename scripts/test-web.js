@@ -110,7 +110,7 @@ setImmediate(()=>{
   assert.equal(data.monsterProfiles['Chifres Duplos'].id,2084);
   assert.match(run("entityCombatCards([{kind:'mob',id:1775,name:'Yeti'}])"),/Melhor dano: Vento · 175%/);
   assert.equal(run("entityCombatCards([{kind:'mob',id:999999,name:'Yeti'},{kind:'item',id:1775,name:'Yeti'}])"),'');
-  assert.equal(Object.keys(data.campaignMonsterProfiles).length,79);
+  assert.equal(Object.keys(data.campaignMonsterProfiles).length,106);
   const illusionCombat=[3750,3755,3764,3792,3793,3794,3795].map(id=>data.campaignMonsterProfiles[id]);
   assert.ok(illusionCombat.every(p=>['str','agi','vit','int','dex','luk','range'].every(k=>Number.isInteger(p[k]))&&p.behavior.length));
   assert.equal(illusionCombat[0].hp,242246); assert.equal(illusionCombat[0].level,137);
@@ -384,6 +384,13 @@ setImmediate(()=>{
   const population=run("accessPopulationContent(db.standaloneAccesses.find(a=>a.id==='ilusao-tartaruga'))");
   assert.match(population,/90 unidades/);assert.match(population,/140 unidades/);
   assert.match(population,/Agressor Ominoso/);
+  assert.match(population,/592\.508/);
+  assert.match(population,/ID LATAM/);
+  const allProfiles=new Map([...Object.values(data.monsterProfiles),...Object.values(data.campaignMonsterProfiles)].map(p=>[p.id,p]));
+  for(const map of Object.values(data.illusionMapPopulations))for(const v of map.entries){const p=allProfiles.get(v.id);assert.ok(p&&p.hp>0);assert.equal(p.element,v.element);assert.equal(p.elementLevel,v.elementLevel);}
+  assert.equal(data.campaignMonsterProfiles[21391].range,0);
+  assert.equal(data.campaignMonsterProfiles[20277].classification,"MVP");
+  assert.equal(data.campaignMonsterProfiles[1082].expBase,0);
   assert.match(population,/não é contagem ao vivo/);
   assert.ok(knownKeys.has('mob:3799'));
   assert.match(run("accessDeferredContent(db.standaloneAccesses.find(a=>a.id==='ilusao-lua'),'population')"),/95 unidades/);

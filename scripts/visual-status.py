@@ -91,8 +91,11 @@ def render(repo):
     if populations:
         population_rows=[r for r in plan["identified"] if any(x.get("role")=="population" for x in r["contexts"])]
         covered=sum(r["historicalLocal"] or r["coveredByPack"] for r in population_rows)
+        profile_ids={p["id"] for p in [*q["monsterProfiles"].values(),*q["campaignMonsterProfiles"].values()]}
+        population_ids={v["id"] for pop in populations.values() for v in pop["entries"]}
+        combat_covered=len(population_ids & profile_ids)
         lines.extend(["", "## População documentada das Ilusões", "",
-                      f"- {len(populations)} mapas; {sum(len(p['entries']) for p in populations.values())} registros de população; {covered}/{len(population_rows)} IDs distintos com imagem. A fila inclui os novos IDs sem imagem. Quantidades cadastradas, não população em tempo real ou meta de caçada."])
+                      f"- {len(populations)} mapas; {sum(len(p['entries']) for p in populations.values())} registros de população; {covered}/{len(population_rows)} IDs distintos com imagem. {combat_covered}/{len(population_ids)} IDs com ficha de combate. A fila inclui os novos IDs sem imagem. Quantidades cadastradas, não população em tempo real ou meta de caçada."])
     baseline = repo / "docs/inventario-visual-lote-02.json"
     if baseline.is_file():
         keys = set(json.loads(baseline.read_text())["baseline"]["keys"])

@@ -460,8 +460,9 @@ def campaign_mob_ids(obj):
 eden_ids = {p["id"] for p in profiles.values()}
 episode_ids = set(campaign_mob_ids(episode_catalog))
 access_ids = set(campaign_mob_ids([data["accessRoutes"],standalone_accesses,[q.get("access") for q in quests]]))
+population_ids = {v["id"] for pop in populations.values() for v in pop["entries"]}
 campaign_profiles = data["campaignMonsterProfiles"]
-require(isinstance(campaign_profiles,dict) and set(campaign_profiles) == {str(i) for i in (episode_ids | access_ids) - eden_ids}, "Fichas de campanha não cobrem exatamente os IDs exclusivos")
+require(isinstance(campaign_profiles,dict) and set(campaign_profiles) == {str(i) for i in (episode_ids | access_ids | population_ids) - eden_ids}, "Fichas de campanha não cobrem exatamente os IDs exclusivos")
 for key, p in campaign_profiles.items():
     ident = p.get("id")
     require(integer(ident,1) and str(ident)==key and nonempty(p.get("name")), "Identidade de ficha de campanha inválida")
@@ -476,11 +477,20 @@ for key, p in campaign_profiles.items():
     require("classification" not in p or p["classification"] in ("Normal","Chefe","MVP"), f"Classe de campanha inválida: {key}")
     require("attackBasis" not in p or p["attackBasis"]=="base", f"Tipo de ATQ inválido: {key}")
     validate_profile_details(p, key)
+all_profiles = {p["id"]:p for p in [*profiles.values(), *campaign_profiles.values()]}
+for code, pop in populations.items():
+    for v in pop["entries"]:
+        p = all_profiles[v["id"]]
+        require((p["element"], p["elementLevel"]) == (v["element"], v["elementLevel"]), f"Ficha de população diverge da propriedade: {code} #{v['id']}")
+        if p["id"] not in eden_ids and p["id"] not in episode_ids | access_ids:
+            validate_profile_details(p, str(v["id"]), required=True)
+print(f"Fichas de combate da população: {len(population_ids)}/{len(population_ids)} IDs.")
 print(f"Fichas de combate dos episódios: {len(episode_ids)}/{len(episode_ids)} IDs; acessos: {len(access_ids)}/{len(access_ids)} IDs; {len(campaign_profiles)} fichas exclusivas.")
 episode_images = set()
 known_bundle_keys = {"object:"+ident for ident in object_refs} | {f"npc:{ref['id']}" for ref in [*npc_refs.values(), *board_refs.values()]} | {f"mob:{ref['id']}" for ref in monster_refs.values()}
 known_bundle_keys.update("map:"+m for m in bundle_map_codes)
 known_bundle_keys.update(f"item:{ref['id']}" for ref in item_refs.values())
+known_bundle_keys.update(f"mob:{i}" for i in population_ids)
 for a in [*(q["access"] for q in quests),*standalone_accesses]:
     known_bundle_keys.update(f"{v['kind']}:{v['id']}" for v in a.get("visuals",[]))
 for ep in episode_catalog["episodes"]:

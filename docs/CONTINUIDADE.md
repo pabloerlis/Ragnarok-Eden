@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.18 — 01/01/2027
+
+- 27 fichas de combate novas dos IDs exclusivos de população: Lua, Vampiro, Mar, Tartaruga, Luanda e Gêmeas. Fontes LATAMRO individuais, atributos, HP, EXP, ATQ/ATQM, defesas, alcance, precisão e comportamento; propriedade e nível conferidos contra a população. 70/70 IDs dos 11 mapas com ficha, 106 fichas exclusivas de campanha, 451 no total. Habilidades individuais das 27 fichas ainda não confirmadas.
+- Validador exige cobertura dos IDs de população e coerência elemental, reconhece imagens incorporadas por ID de população. Teste de renderização confirma HP do Agressor Ominoso, MVP, EXP zero e alcance zero. Cobertura visual inalterada: 33/70 IDs de população com raster, fila 86; nenhum APK ou raster novo.
+- Validador, status, fila, seis suítes Python e onze JavaScript sem navegador aprovados. Chromium, Android físico e interop Java não verificados localmente.
+- Próximo passo: habilidades dos 27 novos IDs por fonte LATAM exata, conforme RETOMADA.md.
+
 ## Lote 1.30.17 — 31/12/2026
 
 - Concluída população documentada das nove Ilusões: 11 mapas, 74 registros, 70 IDs distintos. Gelo: 140 unidades da tabela RagnaPlace LATAM; Gazeti #3792 consta 40 nessa fonte e 30 na ficha LATAMRO, divergência visível. Labirinto: 219 unidades mediante soma de todos os grupos das oito fichas individuais LATAMRO #20525–20532, não se presume população simultaneamente acessível. Fonte e respawn registrado por grupo no app; comparação RagnaPlace separada.
