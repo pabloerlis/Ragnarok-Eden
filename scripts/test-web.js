@@ -512,6 +512,17 @@ setImmediate(()=>{
   assert.equal(run("illusionDropSearch(db,'carta maya silente')[0].group"),'entries');
   assert.equal(run("illusionDropSearch(db,'velha caixa roxa maya')[0].group"),'mvp');
   assert.equal(run("illusionDropSearch(db,'item nao existente')").length,0);
+  assert.deepEqual(data.illusionMapDrops.ein_d02_i['20255'].entries.find(i=>i.id===19344).reportedPercents,[0.25,0.02]);
+  assert.deepEqual(data.illusionMapDrops.prt_mz03_i['20525'].entries.find(i=>i.id===100423).reportedPercents,[null]);
+  assert.match(run("mapDropBody(20255,'ein_d02_i')"),/0,25% \/ 0,02%/);
+  assert.match(run("mapDropBody(20255,'ein_d02_i')"),/isenção de penalidade/);
+  assert.equal(run("mapDropBody(20255,'prt_mz03_i')"),'');
+  assert.equal(run("illusionDropSearch(db,'pedra ilusional ursinho').filter(r=>r.group==='map').length"),8);
+  assert.equal(run("illusionDropSearch(db,'cubo do labirinto').filter(r=>r.group==='map').length"),8);
+  assert.equal(run("illusionDropSearch(db,'cubo do labirinto')[0].item.reportedPercents[0]"),null);
+  assert.match(run("renderMapDrops(20525,'prt_mz03_i')"),/data-map-drop-code="prt_mz03_i"/);
+  assert.doesNotMatch(run("renderMapDrops(20525,'prt_mz03_i')"),/Cubo do Labirinto/);
+
   run("dropSearchMode=true;dropQuery='carapaca de tartaruga'");
   assert.match(run('accessPage()'),/Voltar aos acessos/);
   assert.match(run('accessResults()'),/Carapaça de Tartaruga/);

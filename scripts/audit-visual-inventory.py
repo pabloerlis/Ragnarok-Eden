@@ -123,6 +123,12 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
                 ident=item["id"]
                 local=any(ref["id"]==ident and bool(ref.get("image")) for ref in q.get("itemReferences",{}).values())
                 add("item",ident,item["name"],f"https://ragnaplace.com/pt/ro/latam/item/{ident}",{"type":"illusion-drop","monster":int(monster_id),"role":"drop","group":group},local)
+    for code, records in q.get("illusionMapDrops",{}).items():
+        for monster_id, record in records.items():
+            for item in record["entries"]:
+                ident=item["id"]
+                local=any(ref["id"]==ident and bool(ref.get("image")) for ref in q.get("itemReferences",{}).values())
+                add("item",ident,item["name"],f"https://ragnaplace.com/pt/ro/latam/item/{ident}",{"type":"illusion-map-drop","monster":int(monster_id),"map":code,"role":"map-drop"},local)
     def visit(value, ep, path=()):
         if isinstance(value,list):
             for i,v in enumerate(value): visit(v,ep,path+(str(i),))

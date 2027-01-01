@@ -106,7 +106,13 @@ def render(repo):
         drop_rows=[r for r in plan["identified"] if any(x.get("role")=="drop" for x in r["contexts"])]
         drop_covered=sum(r["historicalLocal"] or r["coveredByPack"] for r in drop_rows)
         lines.extend(["","## Drops individuais das Ilusões","",
-                      f"- {len(drops)}/{len(population_ids)} monstros pesquisados; {sum(len(r['entries']) for r in drops.values())} registros normais, {sum(len(r['mvp']) for r in drops.values())} MVP; {drop_covered}/{len(drop_rows)} IDs distintos de item com imagem. Os itens faltantes entram na fila de IDs estruturados, sem alterar o recorte direto das placas. Drops específicos de mapa ainda não incluídos."])
+                      f"- {len(drops)}/{len(population_ids)} monstros pesquisados; {sum(len(r['entries']) for r in drops.values())} registros normais, {sum(len(r['mvp']) for r in drops.values())} MVP; {drop_covered}/{len(drop_rows)} IDs distintos de item com imagem. Os itens faltantes entram na fila de IDs estruturados, sem alterar o recorte direto das placas. Drops específicos de mapa são contabilizados separadamente."])
+    map_drops=q.get("illusionMapDrops",{})
+    if map_drops:
+        map_drop_rows=[r for r in plan["identified"] if any(x.get("role")=="map-drop" for x in r["contexts"])]
+        map_drop_covered=sum(r["historicalLocal"] or r["coveredByPack"] for r in map_drop_rows)
+        lines.extend(["","## Drops adicionais de mapa","",
+                      f"- {len(map_drops)}/{len(populations)} mapas, {sum(len(r) for r in map_drops.values())} pares monstro/mapa; {sum(len(r['entries']) for rs in map_drops.values() for r in rs.values())} combinações de item; {map_drop_covered}/{len(map_drop_rows)} IDs distintos com raster. Taxas alternativas não somadas."])
     baseline = repo / "docs/inventario-visual-lote-02.json"
     if baseline.is_file():
         keys = set(json.loads(baseline.read_text())["baseline"]["keys"])

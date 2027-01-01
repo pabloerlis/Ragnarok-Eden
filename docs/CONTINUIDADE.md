@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.27 — 01/01/2027
+
+- Drops adicionais por par monstro/mapa: Labirinto e Ursinho, 16 pares, 48 combinações de item, 72 registros de taxa/ausência, 12 IDs distintos. RagnaPlace LATAM informa equipamento 0,02%, pedra 0,01%, cubo desconhecido no Labirinto; no Ursinho há duas séries por item (equipamento 0,25%/0,02%, pedra 0,1%/0,01%, cubo 0,05%/desconhecida). Não confirmado se são versões/eventos/slots; não soma nem presume qual vigora. [GNJOY #161](https://ro.gnjoyamericas.com/pt/news/notice/161) explicita isenção de penalidade de drop/EXP no Ursinho; [#228](https://ro.gnjoyamericas.com/pt/news/notice/228) menciona ausência de penalidade de nível sem especificar drop; [RagNews #407](https://ro.gnjoyamericas.com/pt/news/notice/407) não esclarece séries de taxas.
+- Subgrupo independente nas fichas, comparador e busca já existente. Taxas alternativas não são usadas para ranking por chance; fonte e contexto visíveis. Auditoria/importação incluem 12 itens, zero raster no lote; 11 pendências novas (Pedra Ilusional já estava na fila). 380 IDs pendentes no total. APK preservado.
+- Validador, 17 suítes Python/JavaScript, manifesto e status visual aprovados; Chromium, Android físico e interop Java não testados localmente.
+- Próxima etapa: demais nove entradas de mapa; depois chefes invocados fora da população regular (ex. Ursinho Brilhante, confirmado na nota #161), sem inferir respawn ou taxa.
+
 ## Lote 1.30.26 — 01/01/2027
 
 - Cobertura de drops individuais nas 11 Ilusões: 54 novos monstros, 70/70 IDs, 501 registros normais + 9 recompensas de MVP (Tao Gunka Ancestral, Defensor Wootan, Maya Silente). 52 com confirmação cruzada, 16 fonte única (LATAMRO com IDs por links individuais ou RagnaPlace), dois com divergências explícitas (Planta Verde e Sussurro). Os dois itens de Sussurro com 0,00% arredondado/ausente ficam como taxa desconhecida; Cristal de Gelo preserva oito slots de 2%, não somados. Drops adicionais de mapa continuam separados e não incluídos neste lote.

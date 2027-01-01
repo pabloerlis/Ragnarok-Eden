@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.26",
+  "version": "1.30.27",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-01",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -59892,6 +59892,464 @@
           "percent": 30
         }
       ]
+    }
+  },
+  "illusionMapDrops": {
+    "ein_d02_i": {
+      "20255": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20255/ursinho-vermelho",
+        "entries": [
+          {
+            "id": 19344,
+            "name": "Faixa Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100419,
+            "name": "Cubo do Ursinho",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "20256": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20256/ursinho-amarelo",
+        "entries": [
+          {
+            "id": 22190,
+            "name": "Bota Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100419,
+            "name": "Cubo do Ursinho",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "20257": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20257/ursinho-verde",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 28244,
+            "name": "Leão-de-Chácara Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 100419,
+            "name": "Cubo do Ursinho",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "20258": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20258/ursinho-branco",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 28745,
+            "name": "Certeira Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 100419,
+            "name": "Cubo do Ursinho",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "20259": {
+        "source": "https://ragnaplace.com/pt/laro-pt/mob/20259",
+        "entries": [
+          {
+            "id": 2051,
+            "name": "Bastão Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100419,
+            "name": "Cubo do Ursinho",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "20261": {
+        "source": "https://ragnaplace.com/en/ro/latam/mob/20261",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 28244,
+            "name": "Leão-de-Chácara Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 100419,
+            "name": "Cubo do Ursinho",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "20262": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20262/fragmento-de-alma",
+        "entries": [
+          {
+            "id": 2051,
+            "name": "Bastão Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100419,
+            "name": "Cubo do Ursinho",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "20263": {
+        "source": "https://ragnaplace.com/en/ro/latam/mob/20263",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 28745,
+            "name": "Certeira Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 100419,
+            "name": "Cubo do Ursinho",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "prt_mz03_i": {
+      "20525": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20525",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.01
+            ]
+          },
+          {
+            "id": 32301,
+            "name": "Brilho Ilusional [2]",
+            "reportedPercents": [
+              0.02
+            ]
+          },
+          {
+            "id": 100423,
+            "name": "Cubo do Labirinto",
+            "reportedPercents": [
+              null
+            ]
+          }
+        ]
+      },
+      "20526": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20526",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.01
+            ]
+          },
+          {
+            "id": 28762,
+            "name": "Bazerald Ilusional [2]",
+            "reportedPercents": [
+              0.02
+            ]
+          },
+          {
+            "id": 100423,
+            "name": "Cubo do Labirinto",
+            "reportedPercents": [
+              null
+            ]
+          }
+        ]
+      },
+      "20527": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20527",
+        "entries": [
+          {
+            "id": 21050,
+            "name": "Tae Goo Lyeon Ilusional [2]",
+            "reportedPercents": [
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.01
+            ]
+          },
+          {
+            "id": 100423,
+            "name": "Cubo do Labirinto",
+            "reportedPercents": [
+              null
+            ]
+          }
+        ]
+      },
+      "20528": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20528",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.01
+            ]
+          },
+          {
+            "id": 28254,
+            "name": "Retalhadora Ilusional [2]",
+            "reportedPercents": [
+              0.02
+            ]
+          },
+          {
+            "id": 100423,
+            "name": "Cubo do Labirinto",
+            "reportedPercents": [
+              null
+            ]
+          }
+        ]
+      },
+      "20529": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20529",
+        "entries": [
+          {
+            "id": 21050,
+            "name": "Tae Goo Lyeon Ilusional [2]",
+            "reportedPercents": [
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.01
+            ]
+          },
+          {
+            "id": 100423,
+            "name": "Cubo do Labirinto",
+            "reportedPercents": [
+              null
+            ]
+          }
+        ]
+      },
+      "20530": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20530",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.01
+            ]
+          },
+          {
+            "id": 28254,
+            "name": "Retalhadora Ilusional [2]",
+            "reportedPercents": [
+              0.02
+            ]
+          },
+          {
+            "id": 100423,
+            "name": "Cubo do Labirinto",
+            "reportedPercents": [
+              null
+            ]
+          }
+        ]
+      },
+      "20531": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20531",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.01
+            ]
+          },
+          {
+            "id": 28762,
+            "name": "Bazerald Ilusional [2]",
+            "reportedPercents": [
+              0.02
+            ]
+          },
+          {
+            "id": 100423,
+            "name": "Cubo do Labirinto",
+            "reportedPercents": [
+              null
+            ]
+          }
+        ]
+      },
+      "20532": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20532",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.01
+            ]
+          },
+          {
+            "id": 32301,
+            "name": "Brilho Ilusional [2]",
+            "reportedPercents": [
+              0.02
+            ]
+          },
+          {
+            "id": 100423,
+            "name": "Cubo do Labirinto",
+            "reportedPercents": [
+              null
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "illusionMapDropPolicies": {
+    "ein_d02_i": {
+      "levelPenalty": "exempt",
+      "source": "https://ro.gnjoyamericas.com/pt/news/notice/161",
+      "note": "A nota oficial confirma isenção de penalidade de nível para drop e EXP, sem esclarecer as séries de chances adicionais."
+    },
+    "prt_mz03_i": {
+      "levelPenalty": "unknown",
+      "source": "https://ro.gnjoyamericas.com/pt/news/notice/228",
+      "note": "A nota oficial menciona ausência de penalidade de nível, sem explicitar a regra específica de drop."
     }
   }
 }

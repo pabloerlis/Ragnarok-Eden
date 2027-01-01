@@ -520,6 +520,18 @@ for key, record in drops.items():
             require("percent" in item,f"Chance ausente: {key}")
             require("alternatePercent" not in item or nonempty(record.get("sourceNote")),f"Divergência sem nota: {key}")
 print(f"Drops individuais das Ilusões: {len(drops)}/{len(population_ids)} IDs, {sum(len(r['entries']) for r in drops.values())} registros normais.")
+map_drops=data.get("illusionMapDrops",{})
+for code, records in map_drops.items():
+    require(code in populations and set(records)<={str(v["id"]) for v in populations[code]["entries"]},f"Mapa/monstro de drop adicional inválido: {code}")
+    for key, record in records.items():
+        require(bool(re.fullmatch(r"https://ragnaplace\.com/(?:pt|en)/(?:ro/latam|laro-pt)/mob/"+key+r"(?:/[a-z0-9-]+)?",record.get("source",""))),f"Fonte de drop adicional inválida: {code}/{key}")
+        require(isinstance(record.get("entries"),list) and record["entries"],f"Lista de drop adicional vazia: {code}/{key}")
+        require(len({x["id"] for x in record["entries"]})==len(record["entries"]),f"Item adicional duplicado: {code}/{key}")
+        for item in record["entries"]:
+            require(integer(item.get("id"),1) and nonempty(item.get("name")),f"Item adicional inválido: {code}/{key}")
+            require(isinstance(item.get("reportedPercents"),list) and bool(item["reportedPercents"]) and all(p is None or type(p) in (int,float) and 0<p<=100 for p in item["reportedPercents"]),f"Taxa adicional inválida: {code}/{key}")
+for code, policy in data.get("illusionMapDropPolicies",{}).items():
+    require(code in populations and policy.get("levelPenalty") in ("exempt","unknown") and nonempty(policy.get("note")) and bool(re.fullmatch(r"https://ro\.gnjoyamericas\.com/pt/news/notice/\d+",policy.get("source",""))),f"Política de drop inválida: {code}")
 for code, pop in populations.items():
     for v in pop["entries"]:
         p = all_profiles[v["id"]]
@@ -536,6 +548,7 @@ known_bundle_keys.update("map:"+m for m in bundle_map_codes)
 known_bundle_keys.update(f"item:{ref['id']}" for ref in item_refs.values())
 known_bundle_keys.update(f"mob:{i}" for i in population_ids)
 known_bundle_keys.update(f"item:{item['id']}" for record in drops.values() for group in ("entries","mvp") for item in record[group])
+known_bundle_keys.update(f"item:{item['id']}" for records in map_drops.values() for record in records.values() for item in record["entries"])
 for a in [*(q["access"] for q in quests),*standalone_accesses]:
     known_bundle_keys.update(f"{v['kind']}:{v['id']}" for v in a.get("visuals",[]))
 for ep in episode_catalog["episodes"]:

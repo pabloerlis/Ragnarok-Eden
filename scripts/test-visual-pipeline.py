@@ -38,6 +38,10 @@ drop_rows=[r for r in plan["identified"] if any(c.get("role")=="drop" for c in r
 assert len(drop_rows)==317
 assert sum(r["historicalLocal"] or r["coveredByPack"] for r in drop_rows)==32
 assert any(r["key"]=="item:27286" for r in plan["pending"])
+map_drop_rows=[r for r in plan["identified"] if any(c.get("role")=="map-drop" for c in r["contexts"])]
+assert len(map_drop_rows)==12
+assert any(r["key"]=="item:100423" for r in plan["pending"])
+
 
 assert all(sum(g["count"] for g in v["groups"])==v["count"] for m in ("ice_d03_i","prt_mz03_i") for v in pops[m]["entries"])
 assert {r["key"] for r in poprows} >= {"mob:3753","mob:21395","mob:3799"}
