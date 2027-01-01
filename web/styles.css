@@ -1876,3 +1876,30 @@ html.sheet-open{overflow:hidden;overscroll-behavior:none}
 .combat-behavior{display:flex;flex-wrap:wrap;gap:5px}
 .combat-skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:6px;margin:0;padding:0;list-style:none}
 .combat-skills>li{padding:6px 8px;border:1px solid var(--line,#50637c);border-radius:7px;font-size:.78rem;overflow-wrap:anywhere}
+
+/* Compact, independent and on-demand comparison of documented illusion maps. */
+.illusion-compare{margin-bottom:12px}
+.illusion-compare-controls{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.illusion-compare-controls select{width:100%;min-width:0;min-height:44px}
+.illusion-boss-toggle{grid-column:1/-1;display:flex;align-items:center;gap:9px;min-height:40px;font-size:.85rem}
+.illusion-boss-toggle input{width:20px;height:20px;margin:0;flex:0 0 auto}
+.illusion-compare-note,.illusion-count-note,.illusion-source-note{font-size:.78rem;line-height:1.45;margin:0}
+.illusion-compare-results{display:grid;gap:9px;min-width:0}
+.illusion-map-card{padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:var(--ui-radius,8px);min-width:0;display:grid;gap:9px}
+.illusion-map-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.illusion-map-head h3{font-size:1rem;margin:0;overflow-wrap:anywhere}
+.illusion-map-head small{display:block;font-size:.75rem;color:var(--muted)}
+.illusion-map-count{flex:0 0 auto;font-size:1.35rem;font-variant-numeric:tabular-nums;text-align:right;color:var(--text)}
+.illusion-metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin:0}
+.illusion-metrics>div{border:1px solid var(--line);border-radius:7px;padding:7px;min-width:0}
+.illusion-metrics dt,.illusion-metrics small{font-size:.69rem;color:var(--muted);line-height:1.3}
+.illusion-metrics dd{font-size:.95rem;font-weight:700;margin:3px 0;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.illusion-monsters{border-top:1px solid var(--line);padding-top:6px}
+.illusion-monsters>summary{cursor:pointer;font-size:.83rem;padding:8px 0}
+.illusion-monster{border-top:1px solid var(--line);padding:8px 0;display:grid;gap:5px}
+.illusion-monster small{display:block;font-size:.72rem;color:var(--muted)}
+.illusion-monster-stats{display:flex;gap:6px 12px;flex-wrap:wrap;font-size:.73rem}
+.illusion-excluded{background:var(--surface-inset);padding-inline:6px;border-radius:6px}
+.illusion-map-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.illusion-map-actions .map-code{min-width:0;flex:1 1 120px}
+@media(min-width:900px){.illusion-compare-controls{grid-template-columns:repeat(4,minmax(0,1fr))}.illusion-compare-results{grid-template-columns:repeat(2,minmax(0,1fr))}.illusion-compare-results>p,.illusion-compare-results>.empty{grid-column:1/-1}}

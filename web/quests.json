@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.19",
+  "version": "1.30.20",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-01",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -55326,7 +55326,8 @@
           "elementLevel": 1,
           "count": 1
         }
-      ]
+      ],
+      "accessLevel": 100
     },
     "gef_d01_i": {
       "source": "https://latamro.com/mapa/gef_d01_i/",
@@ -55395,7 +55396,8 @@
           "elementLevel": 1,
           "count": 2
         }
-      ]
+      ],
+      "accessLevel": 130
     },
     "iz_d04_i": {
       "source": "https://latamro.com/mapa/iz_d04_i/",
@@ -55440,7 +55442,8 @@
           "elementLevel": 3,
           "count": 45
         }
-      ]
+      ],
+      "accessLevel": 140
     },
     "iz_d05_i": {
       "source": "https://latamro.com/mapa/iz_d05_i/",
@@ -55485,7 +55488,8 @@
           "elementLevel": 3,
           "count": 45
         }
-      ]
+      ],
+      "accessLevel": 180
     },
     "tur_d03_i": {
       "source": "https://latamro.com/mapa/tur_d03_i/",
@@ -55506,7 +55510,8 @@
           "elementLevel": 2,
           "count": 40
         }
-      ]
+      ],
+      "accessLevel": 150
     },
     "tur_d04_i": {
       "source": "https://latamro.com/mapa/tur_d04_i/",
@@ -55551,7 +55556,8 @@
           "elementLevel": 2,
           "count": 20
         }
-      ]
+      ],
+      "accessLevel": 150
     },
     "ein_d02_i": {
       "source": "https://latamro.com/mapa/ein_d02_i/",
@@ -55620,7 +55626,8 @@
           "elementLevel": 2,
           "count": 20
         }
-      ]
+      ],
+      "accessLevel": 150
     },
     "com_d02_i": {
       "source": "https://latamro.com/mapa/com_d02_i/",
@@ -55689,7 +55696,8 @@
           "elementLevel": 3,
           "count": 1
         }
-      ]
+      ],
+      "accessLevel": 160
     },
     "ant_d02_i": {
       "source": "https://latamro.com/mapa/ant_d02_i/",
@@ -55774,7 +55782,8 @@
           "elementLevel": 4,
           "count": 1
         }
-      ]
+      ],
+      "accessLevel": 160
     },
     "ice_d03_i": {
       "source": "https://ragnaplace.com/pt/ro/latam/map/ice_d03_i/ilusao-do-gelo",
@@ -55840,7 +55849,8 @@
             }
           ]
         }
-      ]
+      ],
+      "accessLevel": 120
     },
     "prt_mz03_i": {
       "mode": "individual",
@@ -55995,7 +56005,8 @@
           ],
           "source": "https://latamro.com/monstro/20532/"
         }
-      ]
+      ],
+      "accessLevel": 170
     }
   }
 }

@@ -64,6 +64,9 @@ require(isinstance(populations,dict),"Populações de mapas inválidas")
 access_maps={m for a in standalone_accesses for m in a["maps"]}
 for code,pop in populations.items():
     require(code in access_maps and isinstance(pop,dict),"Código da população inválido")
+    owner=next(a for a in standalone_accesses if code in a["maps"])
+    expected_level=owner["agency"]["level"] if code=="iz_d05_i" else owner["level"]
+    require(pop.get("accessLevel")==expected_level,f"Nível de acesso da população inválido: {code}")
     individual=pop.get("mode")=="individual"
     map_source=pop.get("source","")
     ragnaplace=rf"https://ragnaplace\.com/pt/ro/latam/map/{re.escape(code)}(?:/[a-z0-9-]+)?/?"

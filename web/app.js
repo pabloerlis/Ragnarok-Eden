@@ -1378,6 +1378,85 @@ function route() {
     (selected.length?'<div class="search-dock" role="search" aria-label="Busca fixa da rota">'+routeSearchField(selected.length)+'</div>'+routeSettings(working)+'<div class="route-tabs" role="group" aria-label="Modo da rota">'+[['checklist','Checklist'],['journey','Expedição'],['guided','Guiada']].map(([key,label])=>'<button data-action="route-mode" data-key="'+key+'" aria-pressed="'+(routeMode===key)+'">'+label+'</button>').join('')+'</div><div id="route-results">'+routeResults()+'</div>'
     :'<div class="empty"><h2>Monte sua rota</h2><p>Adicione uma missão no catálogo ou marque um objetivo para começar.</p><button class="primary" data-view="catalog">Explorar missões</button></div>');
 }
+// Compare documented populations, not kills/hour or live spawn density.
+let illusionCompareOpen=false;
+const illusionCompare={level:'profile',attack:'',effect:'damage',sort:'population',bosses:false};
+const illusionSorts=[['population','Mais unidades elegíveis'],['base','Maior EXP base / abate'],['job','Maior EXP classe / abate'],['hp','Menor HP médio'],['level','Menor nível de acesso']];
+function illusionComparisonRows(catalog, filters, characterLevel){
+  const maxLevel=filters.level==='all'?Infinity:filters.level==='profile'?characterLevel:Number(filters.level);
+  const profiles=new Map([...Object.values(catalog.monsterProfiles||{}),...Object.values(catalog.campaignMonsterProfiles||{})].map(p=>[p.id,p]));
+  const attackIndex=catalog.elementalDamage?.attackOrder?.indexOf(filters.attack)??-1;
+  const rows=[];
+  for(const [code,pop] of Object.entries(catalog.illusionMapPopulations||{})){
+    const guide=(catalog.standaloneAccesses||[]).find(a=>a.maps.includes(code));
+    if(!guide||!Number.isInteger(pop.accessLevel)||pop.accessLevel>maxLevel)continue;
+    const entries=pop.entries.map(v=>{
+      const p=profiles.get(v.id),stats=p?.element===v.element&&p.elementLevel===v.elementLevel?p:null;
+      const boss=['MVP','Chefe'].includes(stats?.classification);
+      const noXp=stats?.expBase===0&&stats?.expJob===0;
+      const multiplier=attackIndex>=0?catalog.elementalDamage?.rows?.[v.element]?.[v.elementLevel]?.values?.[attackIndex]:null;
+      const elementOK=attackIndex<0||(Number.isFinite(multiplier)&&(filters.effect==='weak'?multiplier>100:filters.effect==='normal'?multiplier>=100:multiplier>0));
+      return {...v,stats,boss,noXp,multiplier,eligible:!noXp&&(!boss||filters.bosses)&&elementOK};
+    });
+    const count=items=>items.reduce((n,v)=>n+v.count,0);
+    const selected=entries.filter(v=>v.eligible);
+    const average=key=>{
+      const known=selected.filter(v=>Number.isFinite(v.stats?.[key])&&v.stats[key]>=0);
+      const units=count(known);
+      return {value:units?Math.round(known.reduce((n,v)=>n+v.count*v.stats[key],0)/units):null,units};
+    };
+    rows.push({code,name:catalog.mapLabels?.[code]||code,guide,level:pop.accessLevel,pop,entries,selected,total:count(entries),eligible:count(selected),
+      bosses:count(entries.filter(v=>v.boss)),noXp:count(entries.filter(v=>v.noXp)),unknownClass:count(selected.filter(v=>!v.stats?.classification)),
+      base:average('expBase'),job:average('expJob'),hp:average('hp')});
+  }
+  const score=r=>filters.sort==='base'?r.base.value:filters.sort==='job'?r.job.value:filters.sort==='hp'?r.hp.value:filters.sort==='level'?r.level:r.eligible;
+  return rows.sort((a,b)=>{
+    const x=score(a),y=score(b);
+    if(x==null||y==null){if(x==null&&y!=null)return 1;if(y==null&&x!=null)return -1;}
+    return ((filters.sort==='hp'||filters.sort==='level')?(x??0)-(y??0):(y??0)-(x??0))||a.level-b.level||a.name.localeCompare(b.name,'pt-BR');
+  });
+}
+function illusionComparisonResults(){
+  const rows=illusionComparisonRows(db,illusionCompare,profile().level);
+  const metric=(label,m,r)=>'<div><dt>'+label+'</dt><dd>'+number(m.value)+'</dd>'+(m.units<r.eligible?'<small>'+number(m.units)+'/'+number(r.eligible)+' unidades com dados</small>':'')+'</div>';
+  return '<p class="muted" role="status">'+rows.length+' de '+Object.keys(db.illusionMapPopulations||{}).length+' mapas pelo nível selecionado</p>'+
+    (rows.length?rows.map(r=>{
+      const detail=r.entries.map(v=>{
+        const status=v.boss?(v.stats.classification):v.noXp?'Sem EXP':!v.stats?.classification?'Classe não informada':v.stats.classification;
+        return '<div class="illusion-monster '+(!v.eligible?'illusion-excluded':'')+'"><div><strong>'+esc(v.name)+'</strong><small>'+number(v.count)+' unid. · Nv. '+v.level+' · '+esc(v.element)+' '+v.elementLevel+' · '+esc(v.stats?.race||'Raça a confirmar')+' · '+esc(status)+(v.eligible?'':' · Fora do filtro')+'</small></div><div class="illusion-monster-stats"><span>HP <b>'+number(v.stats?.hp)+'</b></span><span>Base <b>'+number(v.stats?.expBase)+'</b></span><span>Classe <b>'+number(v.stats?.expJob)+'</b></span>'+(illusionCompare.attack?'<span>Dano <b>'+ (v.multiplier==null?'—':number(v.multiplier)+'%')+'</b></span>':'')+'</div>'+(v.alternateCount?'<small>Outra fonte: '+number(v.alternateCount.count)+' unid. · '+externalLink(v.alternateCount.source,'Conferir')+'</small>':'')+'</div>';
+      }).join('');
+      return '<article class="illusion-map-card" data-illusion-map="'+esc(r.code)+'"><div class="illusion-map-head"><div><h3>'+esc(r.name)+'</h3><small>Nível mínimo '+r.level+' · '+esc(r.code)+'</small></div><strong class="illusion-map-count">'+number(r.eligible)+'<small> / '+number(r.total)+' unid.</small></strong></div>'+
+        '<dl class="illusion-metrics">'+metric('EXP base / abate',r.base,r)+metric('EXP classe / abate',r.job,r)+metric('HP médio',r.hp,r)+'</dl>'+
+        '<p class="muted illusion-count-note">'+(r.bosses?number(r.bosses)+' chefe(s)/MVP · ':'')+(r.noXp?number(r.noXp)+' sem EXP · ':'')+(r.unknownClass?number(r.unknownClass)+' elegíveis sem classe confirmada · ':'')+number(r.eligible)+' unidades no filtro.</p>'+
+        (r.pop.note?'<p class="muted illusion-source-note">'+esc(r.pop.note)+'</p>':'')+(r.pop.source?'<small>'+externalLink(r.pop.source,'Fonte da população')+'</small>':'')+
+        '<details class="illusion-monsters"><summary>Monstros e dados por abate · '+r.entries.length+'</summary>'+detail+'</details><div class="illusion-map-actions"><button class="secondary" data-action="illusion-guide" data-id="'+esc(r.guide.id)+'">Ver acesso</button>'+mapButton(r.code)+'</div></article>';
+    }).join(''):'<div class="empty"><h3>Nenhum mapa neste nível</h3><p>Selecione outro nível para comparar.</p></div>');
+}
+function illusionComparisonContent(){
+  const levels=[...new Set(Object.values(db.illusionMapPopulations||{}).map(p=>p.accessLevel))].sort((a,b)=>a-b);
+  return '<div class="illusion-compare-controls"><label class="filter-label">Nível de acesso<select id="illusion-level">'+options([['profile','Meu nível ('+profile().level+')'],['all','Todos os níveis'],...levels.map(n=>[String(n),'Até nível '+n])],illusionCompare.level)+'</select></label>'+
+    '<label class="filter-label">Elemento de ataque<select id="illusion-attack">'+options([['','Qualquer'],...(db.elementalDamage?.attackOrder||[]).map(e=>[e,e])],illusionCompare.attack)+'</select></label>'+
+    '<label class="filter-label">Dano recebido<select id="illusion-effect" '+(!illusionCompare.attack?'disabled':'')+'>'+options([['damage','Acima de 0%'],['normal','100% ou mais'],['weak','Fraqueza (>100%)']],illusionCompare.effect)+'</select></label>'+
+    '<label class="filter-label">Ordenar por<select id="illusion-sort">'+options(illusionSorts,illusionCompare.sort)+'</select></label>'+
+    '<label class="illusion-boss-toggle"><input type="checkbox" id="illusion-bosses" '+(illusionCompare.bosses?'checked':'')+'> Incluir chefes/MVPs nas médias</label></div>'+
+    '<p class="muted illusion-compare-note">Nível mínimo não garante acesso liberado. Médias ponderadas pela quantidade cadastrada, apenas entre unidades elegíveis com dado publicado; não são EXP/hora nem população ao vivo. EXP bruta, sem bônus ou penalidade de nível. Monstros com zero EXP base e classe são excluídos; classe ou EXP desconhecida é indicada.</p>'+
+    '<div id="illusion-compare-results" class="illusion-compare-results">'+illusionComparisonResults()+'</div>';
+}
+function illusionComparisonPanel(){
+  const n=Object.keys(db.illusionMapPopulations||{}).length;
+  return n?'<details class="illusion-compare disclosure-section" '+(illusionCompareOpen?'open':'')+'><summary>Comparar mapas das Ilusões <small>'+n+' mapas</small></summary><div class="access-content" id="illusion-compare-body" '+(illusionCompareOpen?'data-loaded="1"':'')+'>'+(illusionCompareOpen?illusionComparisonContent():'')+'</div></details>':'';
+}
+function changeIllusionComparison(t){
+  if(t.id==='illusion-level')illusionCompare.level=t.value;
+  else if(t.id==='illusion-attack'){illusionCompare.attack=t.value;const effect=$('#illusion-effect');if(effect)effect.disabled=!t.value;}
+  else if(t.id==='illusion-effect')illusionCompare.effect=t.value;
+  else if(t.id==='illusion-sort')illusionCompare.sort=t.value;
+  else if(t.id==='illusion-bosses')illusionCompare.bosses=t.checked;
+  else return false;
+  const list=$('#illusion-compare-results');if(list)list.innerHTML=illusionComparisonResults();
+  return true;
+}
+
 let accessQuery='',accessOpen='';
 let accessIndexDb=null,accessIndex=new Map(),accessSearchIndex=null;
 function accessEntryIndex(){
@@ -1443,7 +1522,7 @@ function toggleAccessPart(target){
 function accessPage(){
   const unknown=db.quests.filter(q=>q.access.type==='unknown'||q.access.type==='normal').length;
   return '<div class="heading"><div><h1 class="access-title">Acessos</h1></div></div>'+
-    '<div class="search-dock" role="search" aria-label="Busca fixa de acessos"><div class="field search access-search"><label class="visually-hidden" for="access-search">Buscar mapa, missão ou monstro</label><input type="search" id="access-search" placeholder="Buscar mapa, missão ou monstro" autocomplete="off" value="'+esc(accessQuery)+'"><button class="search-clear" data-action="clear-access-search" aria-label="Limpar busca de acessos" '+(!accessQuery?'hidden':'')+'>×</button></div></div>'+mapManager()+
+    '<div class="search-dock" role="search" aria-label="Busca fixa de acessos"><div class="field search access-search"><label class="visually-hidden" for="access-search">Buscar mapa, missão ou monstro</label><input type="search" id="access-search" placeholder="Buscar mapa, missão ou monstro" autocomplete="off" value="'+esc(accessQuery)+'"><button class="search-clear" data-action="clear-access-search" aria-label="Limpar busca de acessos" '+(!accessQuery?'hidden':'')+'>×</button></div></div>'+mapManager()+illusionComparisonPanel()+
     '<details class="disclosure-section access-notice"><summary>Acessos a confirmar <small>'+unknown+' fichas</small></summary><div class="access-content"><p>A ausência de requisito na fonte não significa entrada livre. Verifique a ficha da missão e confirme no servidor.</p><button class="secondary" data-action="access-unknown">Ver fichas a confirmar</button></div></details>'+
     '<div id="access-results">'+accessResults()+'</div>'+
     '<details class="disclosure-section access-notice"><summary>Referência oficial</summary><div class="access-content"><p>A atualização oficial de fevereiro de 2026 documenta entradas facilitadas em cinco áreas: '+externalLink(db.sources.official,'ler patch oficial')+'.</p></div></details>';
@@ -2075,12 +2154,14 @@ document.addEventListener('click',ev=>{
     case 'copy-backup':copy(JSON.stringify(state),'Backup JSON copiado. Guarde-o em um local seguro.');break;
     case 'import-backup':$('#backup-text').value='';$('#backup-error').hidden=true;$('#backup-dialog').showModal();break;
     case 'close-backup':$('#backup-dialog').close();break;
+    case 'illusion-guide':{const guide=(db.standaloneAccesses||[]).find(x=>x.id===id);if(!guide)break;accessQuery=guide.title;$('#access-search').value=accessQuery;updateAccessSearch();accessOpen=guide.type+'|'+guide.title;$('#access-results').innerHTML=accessResults();const card=$$('.access-card').find(x=>x.dataset.accessKey===accessOpen);card?.scrollIntoView?.({block:'start'});card?.querySelector('summary')?.focus?.({preventScroll:true});break;}
     case 'clear-access-search':accessQuery='';$('#access-search').value='';updateAccessSearch();$('#access-search').focus?.();break;
     case 'access-unknown':state.prefs={...getPrefs(),...cleanFilterSet({facets:{...F.empty(),access:['unconfirmed']}})};visibleLimit=48;persist();switchView('catalog');break;
   }
 });
 document.addEventListener('change',ev=>{
   const t=ev.target,id=t.id,p=getPrefs();
+  if(id?.startsWith('illusion-')&&changeIllusionComparison(t))return;
   if(id==='episode-select'||t.dataset.action==='episode-check'){episodeChange(t);return;}
   if(id==='booster-stage-select'){boosterSelectStage(t.value);return;}
   if(id==='booster-equipment-path'){boosterSetPath(t.value);return;}
@@ -2144,7 +2225,7 @@ document.addEventListener('change',ev=>{
   else if(id==='sort'){if(t.value==='proximity'&&!p.facets.nearMap){toast('Escolha um mapa de referência para ordenar por proximidade.');t.value=p.sort;return;}p.sort=t.value;persist();renderResults();}
 });
 document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='search'){getPrefs().query=t.value;renderResults();}else if(t.id==='route-search'){updateRouteSearch(t.value);}else if(t.id==='access-search'){accessQuery=t.value;updateAccessSearch();}else if(t.id==='access-map-query'){accessMapQuery=t.value;$('#access-map-results').innerHTML=mapManagerResults();}else if(t.dataset.facetSearch){const key=t.dataset.facetSearch;facetSearches[key]=t.value;const term=F.normalize(t.value);t.closest('.facet-picker')?.querySelectorAll('[data-choice-search]').forEach(node=>node.hidden=!node.dataset.choiceSearch.includes(term));}});
-document.addEventListener('toggle',ev=>{if(ev.target.isConnected===false)return;if(ev.target.classList?.contains('saved-disclosure'))savedFiltersOpen=ev.target.open;else if(ev.target.classList?.contains('optimizer-config'))optimizerOpen=ev.target.open;else if(ev.target.classList?.contains('route-library'))routeLibraryOpen=ev.target.open;else if(ev.target.classList?.contains('route-summary'))routeSummaryOpen=ev.target.open;else if(ev.target.classList?.contains('route-more'))routeMoreOpen=ev.target.open;else if(ev.target.classList?.contains('guide-settings'))guideSettingsOpen=ev.target.open;else if(ev.target.classList?.contains('map-manager'))accessMapManagerOpen=ev.target.open;else if(ev.target.classList?.contains('catalog-tools'))toolsOpen=ev.target.open;else if(ev.target.classList?.contains('facet-picker')){const key=ev.target.dataset.facet;if(ev.target.open)openFacets.add(key);else openFacets.delete(key);}else if(ev.target.classList?.contains('filter-advanced'))advancedOpen=ev.target.open;else if(ev.target.classList?.contains('display-options'))displayOpen=ev.target.open;else if(ev.target.classList?.contains('bulk-disclosure'))bulkOpen=ev.target.open;else if(ev.target.classList?.contains('profile-mobile'))profileOpen=ev.target.open;else if(ev.target.classList?.contains('applied-filters'))appliedOpen=ev.target.open;else if(ev.target.classList?.contains('journey-config'))journeyControlsOpen=ev.target.open;else if(ev.target.dataset?.accessKey)toggleAccessCard(ev.target);else if(ev.target.dataset?.accessPart)toggleAccessPart(ev.target);else if(ev.target.dataset?.settings){const key=ev.target.dataset.settings;if(ev.target.open){settingsOpen=key;$$('.settings-panel[open]').filter(d=>d!==ev.target).forEach(d=>d.open=false);}else if(settingsOpen===key)settingsOpen='';}},true);
+document.addEventListener('toggle',ev=>{if(ev.target.isConnected===false)return;if(ev.target.classList?.contains('saved-disclosure'))savedFiltersOpen=ev.target.open;else if(ev.target.classList?.contains('optimizer-config'))optimizerOpen=ev.target.open;else if(ev.target.classList?.contains('route-library'))routeLibraryOpen=ev.target.open;else if(ev.target.classList?.contains('route-summary'))routeSummaryOpen=ev.target.open;else if(ev.target.classList?.contains('route-more'))routeMoreOpen=ev.target.open;else if(ev.target.classList?.contains('guide-settings'))guideSettingsOpen=ev.target.open;else if(ev.target.classList?.contains('illusion-compare')){illusionCompareOpen=ev.target.open;mountAccessBody(ev.target.querySelector('#illusion-compare-body'),ev.target.open,illusionComparisonContent);}else if(ev.target.classList?.contains('map-manager'))accessMapManagerOpen=ev.target.open;else if(ev.target.classList?.contains('catalog-tools'))toolsOpen=ev.target.open;else if(ev.target.classList?.contains('facet-picker')){const key=ev.target.dataset.facet;if(ev.target.open)openFacets.add(key);else openFacets.delete(key);}else if(ev.target.classList?.contains('filter-advanced'))advancedOpen=ev.target.open;else if(ev.target.classList?.contains('display-options'))displayOpen=ev.target.open;else if(ev.target.classList?.contains('bulk-disclosure'))bulkOpen=ev.target.open;else if(ev.target.classList?.contains('profile-mobile'))profileOpen=ev.target.open;else if(ev.target.classList?.contains('applied-filters'))appliedOpen=ev.target.open;else if(ev.target.classList?.contains('journey-config'))journeyControlsOpen=ev.target.open;else if(ev.target.dataset?.accessKey)toggleAccessCard(ev.target);else if(ev.target.dataset?.accessPart)toggleAccessPart(ev.target);else if(ev.target.dataset?.settings){const key=ev.target.dataset.settings;if(ev.target.open){settingsOpen=key;$$('.settings-panel[open]').filter(d=>d!==ev.target).forEach(d=>d.open=false);}else if(settingsOpen===key)settingsOpen='';}},true);
 $('#clear-route-dialog').addEventListener('cancel',()=>{clearRouteProfile=null;});
 $('#new-profile').addEventListener('click',newProfile);
 $('#sync').addEventListener('click',sync);

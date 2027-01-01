@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.20 — 01/01/2027
+
+- Comparador na aba Acessos, inicialmente recolhido e montado/desmontado ao abrir/fechar. Filtra por nível ativo, todos os níveis ou limite escolhido; elementos ofensivos e limiares de dano >0, >=100 ou >100. Segundo piso do Mar exige nível 180, separado do primeiro (140); campos accessLevel validados contra o guia.
+- 11 mapas: ordenação por quantidade elegível, EXP base/job média ponderada por unidade, HP médio ou nível. Chefes/MVPs são excluídos por padrão; plantas e demais monstros com EXP base e classe zero ficam fora; registros com classe/EXP desconhecida são sinalizados e a média exclui somente valores desconhecidos. Quantidades documentadas, não ao vivo; EXP bruta sem bônus/penalidades nem estimativa por hora. Detalhes expansíveis, divergência de Gazeti, fontes, acesso e /navi. Busca fixa e progresso preservados.
+- Validador, seis suítes Python e onze JavaScript sem navegador aprovados; testes novos verificam níveis, filtro elemental, médias com dados faltantes e classificação. Testes Chromium mobile/desktop preparados, execução bloqueada por ausência do binário (/usr/lib/chromium/chromium). Android físico e interop Java pendentes. Sem novas imagens ou APK.
+- Próximo passo: 10 IDs sem EXP, 13 sem classificação, conforme RETOMADA.md.
+
 ## Lote 1.30.19 — 01/01/2027
 
 - 27 IDs de população pesquisados: 22 fichas com 139 registros de habilidades e cinco sem publicação (Plantas Azul, Verde, Amarela, Branca e Sussurro). As listas foram extraídas das seções de habilidades RagnaPlace LATAM por ID exato, sem misturar servidores; links de mapas e cartas localizaram fichas não indexadas diretamente. 63/70 IDs da população com 332 registros de habilidades, sete sem dados publicados, nenhum inconclusivo. Fichas exclusivas de campanha: 95/106 com 494 registros, dez sem publicação, uma inconclusiva.

@@ -331,6 +331,38 @@ async function stickySearch(browser){
   console.log('OK: busca fixa no topo em Placas, Minha rota e Acessos; busca interna acima da própria lista.');
  }finally{await ctx.close();}
 }
+async function illusionComparison(browser,mobile){
+ const {ctx,page,badRequests,errors}=await launchPage(browser,mobile);
+ try{
+  await navigation(page,'access').click();
+  const panel=page.locator('.illusion-compare'),cards=page.locator('[data-illusion-map]');
+  assert.equal(await cards.count(),0,'comparison lazily mounted');
+  await panel.locator(':scope > summary').click();
+  await cards.first().waitFor();
+  assert.equal(await cards.count(),1);
+  const before=await state(page);
+  await page.locator('#illusion-level').selectOption('all');
+  assert.equal(await cards.count(),11);
+  await page.locator('#illusion-attack').selectOption('Fogo');
+  await page.locator('#illusion-effect').selectOption('weak');
+  await page.locator('#illusion-sort').selectOption('base');
+  await page.locator('#illusion-bosses').check();
+  const luanda=page.locator('[data-illusion-map="com_d02_i"]');
+  await luanda.locator('.illusion-monsters > summary').click();
+  assert.ok(await luanda.getByText('Defensor Wootan',{exact:true}).isVisible());
+  await noOverflow(page,'comparison '+(mobile?'mobile':'desktop'));
+  if(process.env.QUALITY_ARTIFACTS)await page.screenshot({path:path.join(process.env.QUALITY_ARTIFACTS,mobile?'illusion-mobile.png':'illusion-desktop.png')});
+  await luanda.getByRole('button',{name:'Ver acesso'}).click();
+  assert.equal(await page.locator('#access-search').inputValue(),'Ilusão de Luanda');
+  assert.equal(await page.locator('.access-card[open]').count(),1);
+  await panel.locator(':scope > summary').click();
+  await cards.first().waitFor({state:'detached'});
+  assert.equal(await cards.count(),0,'comparison unmounted on close');
+  assert.deepEqual(await state(page),before,'comparison does not change character progress or preferences');
+  assert.deepEqual(errors,[]);assert.deepEqual(badRequests,[]);
+  console.log('OK: comparação das Ilusões, filtros, ordenação, dados individuais, acesso e layout '+(mobile?'mobile':'desktop'));
+ }finally{await ctx.close();}
+}
 async function androidBack(browser){
  const {ctx,page,badRequests,errors}=await launchPage(browser);
  try{
@@ -361,5 +393,5 @@ async function androidBack(browser){
 }
 (async()=>{
  const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader']});
- try{await desktop(browser);await mobile(browser);await facets(browser);await stickySearch(browser);await androidBack(browser);}finally{await browser.close();}
+ try{if(!process.env.ILLUSION_ONLY){await desktop(browser);await mobile(browser);await facets(browser);await stickySearch(browser);await androidBack(browser);}await illusionComparison(browser,true);await illusionComparison(browser,false);}finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

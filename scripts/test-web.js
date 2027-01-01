@@ -379,6 +379,22 @@ setImmediate(()=>{
   }
   const icePop=run("accessPopulationContent(db.standaloneAccesses.find(a=>a.id==='ilusao-gelo'))");
   assert.match(icePop,/140 unidades/);assert.match(icePop,/Outra fonte: 30 unid./);assert.match(icePop,/40 × 5s/);
+  // Comparison is pure, based on exact IDs, recorded counts and known metrics.
+  const cmp=(settings,level=100)=>run('illusionComparisonRows(db,'+JSON.stringify({level:'profile',attack:'',effect:'damage',sort:'population',bosses:false,...settings})+','+level+')');
+  assert.equal(cmp({}).length,1);
+  assert.equal(cmp({})[0].code,'pay_d03_i');assert.equal(cmp({})[0].total,95);assert.equal(cmp({})[0].noXp,8);
+  assert.equal(cmp({level:'all'}).length,11);
+  assert.ok(!cmp({},179).some(r=>r.code==='iz_d05_i'));assert.ok(cmp({},180).some(r=>r.code==='iz_d05_i'));
+  const lua=cmp({attack:'Fogo',effect:'weak'})[0];
+  assert.ok(lua.selected.length>0&&lua.selected.every(v=>v.multiplier>100&&!v.noXp&&!v.boss));
+  const all=cmp({level:'all'}), luanda=all.find(r=>r.code==='com_d02_i');
+  assert.ok(luanda.bosses>0&&luanda.selected.every(v=>!v.boss));
+  assert.ok(cmp({level:'all',bosses:true}).find(r=>r.code==='com_d02_i').selected.some(v=>v.boss));
+  assert.ok(luanda.base.units<luanda.eligible,'missing XP is not treated as zero');
+  assert.equal(luanda.base.value,Math.round(luanda.selected.filter(v=>Number.isFinite(v.stats?.expBase)).reduce((n,v)=>n+v.stats.expBase*v.count,0)/luanda.base.units));
+  for(const sort of ['base','job','hp']){const rows=cmp({level:'all',sort});assert.ok(rows.every((r,i)=>i===0||r[sort].value==null||(rows[i-1][sort].value!=null&&(sort==='hp'?rows[i-1][sort].value<=r[sort].value:rows[i-1][sort].value>=r[sort].value))));}
+  assert.doesNotMatch(run('illusionComparisonPanel()'),/data-illusion-map=/);
+  assert.match(run('illusionComparisonContent()'),/EXP bruta/);
   const labPop=run("accessPopulationContent(db.standaloneAccesses.find(a=>a.id==='ilusao-labirinto'))");
   assert.match(labPop,/219 unidades/);assert.match(labPop,/20 × 5s \+ 12 × 15s/);assert.match(labPop,/Ficha e grupos de spawn/);
   const population=run("accessPopulationContent(db.standaloneAccesses.find(a=>a.id==='ilusao-tartaruga'))");
