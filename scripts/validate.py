@@ -525,11 +525,18 @@ for code, records in map_drops.items():
     require(code in populations and set(records)<={str(v["id"]) for v in populations[code]["entries"]},f"Mapa/monstro de drop adicional inválido: {code}")
     for key, record in records.items():
         require(bool(re.fullmatch(r"https://ragnaplace\.com/(?:pt|en)/(?:ro/latam|laro-pt)/mob/"+key+r"(?:/[a-z0-9-]+)?",record.get("source",""))),f"Fonte de drop adicional inválida: {code}/{key}")
-        require(isinstance(record.get("entries"),list) and record["entries"],f"Lista de drop adicional vazia: {code}/{key}")
+        require(isinstance(record.get("entries"),list) and (bool(record["entries"]) or record.get("status")=="notPublished"),f"Lista de drop adicional vazia sem evidência: {code}/{key}")
+        require(record.get("status")!="notPublished" or not record["entries"],f"Estado de drop adicional contraditório: {code}/{key}")
         require(len({x["id"] for x in record["entries"]})==len(record["entries"]),f"Item adicional duplicado: {code}/{key}")
         for item in record["entries"]:
             require(integer(item.get("id"),1) and nonempty(item.get("name")),f"Item adicional inválido: {code}/{key}")
             require(isinstance(item.get("reportedPercents"),list) and bool(item["reportedPercents"]) and all(p is None or type(p) in (int,float) and 0<p<=100 for p in item["reportedPercents"]),f"Taxa adicional inválida: {code}/{key}")
+for row in data.get("illusionMapDropUnmatched",[]):
+    code,key=row["code"],str(row["monsterId"])
+    require(code in populations and int(key) in population_ids and int(key) not in {v["id"] for v in populations[code]["entries"]},f"Divergência de população inválida: {code}/{key}")
+    require(bool(re.fullmatch(r"https://ragnaplace\.com/(?:pt|en)/(?:ro/latam|laro-pt)/mob/"+key+r"(?:/[a-z0-9-]+)?",row.get("source",""))),f"Fonte de divergência inválida: {code}/{key}")
+    item=row["item"]
+    require(integer(item.get("id"),1) and nonempty(item.get("name")) and (item["percent"] is None or type(item["percent"]) in (int,float) and 0<item["percent"]<=100),f"Item de divergência inválido: {code}/{key}")
 for code, policy in data.get("illusionMapDropPolicies",{}).items():
     require(code in populations and policy.get("levelPenalty") in ("exempt","unknown") and nonempty(policy.get("note")) and bool(re.fullmatch(r"https://ro\.gnjoyamericas\.com/pt/news/notice/\d+",policy.get("source",""))),f"Política de drop inválida: {code}")
 for code, pop in populations.items():

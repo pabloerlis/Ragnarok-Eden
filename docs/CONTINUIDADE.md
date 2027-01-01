@@ -2,6 +2,14 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.28 — 01/01/2027
+
+- Drops adicionais: 43 novos pares monstro/mapa com fichas RagnaPlace LATAM cujo total publicado coincide com a soma das linhas normais, MVP e adicionais; 4 sem publicação de adicionais. Total 59/74 pares, 11/11 mapas com pesquisa parcial, 187 combinações de item e 70 IDs distintos. Não representa taxa vigente; alternativas e ausências preservadas. Excluída da importação a ficha #20271 Landverse (servidor diferente). Nome inglês preservado quando localização PT não confirmada (#28023).
+- Guardadas 18 linhas de divergência dos IDs 3799, 3801, 3803 no primeiro andar da Tartaruga, que não estão na população principal desse mapa. Não são resultados de busca nem população presumida. Cobertura e divergência visíveis em comparador e guia.
+- Arqueiro Cruel #3763: dois registros adicionais de Flecha de Fogo #1752 com taxa desconhecida na segunda fonte, sem inferir chance. 503 slots normais e 9 MVP; 318 itens distintos, 32 com raster. Fila geral 439 IDs. Nenhuma imagem nova ou APK.
+- Validador, 17 suítes Python/JavaScript, manifesto e relatório visual aprovados. Chromium, Android físico e interop Java não testados localmente.
+- Próxima etapa: 15 pares pendentes (lista em RETOMADA), depois chefes invocados fora da população fixa.
+
 ## Lote 1.30.27 — 01/01/2027
 
 - Drops adicionais por par monstro/mapa: Labirinto e Ursinho, 16 pares, 48 combinações de item, 72 registros de taxa/ausência, 12 IDs distintos. RagnaPlace LATAM informa equipamento 0,02%, pedra 0,01%, cubo desconhecido no Labirinto; no Ursinho há duas séries por item (equipamento 0,25%/0,02%, pedra 0,1%/0,01%, cubo 0,05%/desconhecida). Não confirmado se são versões/eventos/slots; não soma nem presume qual vigora. [GNJOY #161](https://ro.gnjoyamericas.com/pt/news/notice/161) explicita isenção de penalidade de drop/EXP no Ursinho; [#228](https://ro.gnjoyamericas.com/pt/news/notice/228) menciona ausência de penalidade de nível sem especificar drop; [RagNews #407](https://ro.gnjoyamericas.com/pt/news/notice/407) não esclarece séries de taxas.

@@ -492,7 +492,7 @@ setImmediate(()=>{
   assert.doesNotMatch(run('illusionComparisonPanel()'),/data-illusion-map=/);
   assert.match(run('illusionComparisonContent()'),/EXP bruta/);
   assert.equal(Object.keys(data.illusionMonsterDrops).length,70);
-  assert.equal(Object.values(data.illusionMonsterDrops).reduce((n,r)=>n+r.entries.length,0),501);
+  assert.equal(Object.values(data.illusionMonsterDrops).reduce((n,r)=>n+r.entries.length,0),503);
   assert.deepEqual(data.illusionMonsterDrops['20526'].entries.find(i=>i.id===926),{id:926,name:'Escamas de Cobra',percent:25});
   assert.match(run('renderMonsterDrops(20526)'),/Karvodailnirol/);
   assert.match(run('renderMonsterDrops(20526)'),/0,05%/);
@@ -522,6 +522,14 @@ setImmediate(()=>{
   assert.equal(run("illusionDropSearch(db,'cubo do labirinto')[0].item.reportedPercents[0]"),null);
   assert.match(run("renderMapDrops(20525,'prt_mz03_i')"),/data-map-drop-code="prt_mz03_i"/);
   assert.doesNotMatch(run("renderMapDrops(20525,'prt_mz03_i')"),/Cubo do Labirinto/);
+  assert.equal(Object.keys(data.illusionMapDrops).length,11);
+  assert.equal(Object.values(data.illusionMapDrops).reduce((n,r)=>n+Object.keys(r).length,0),59);
+  assert.equal(data.illusionMapDropUnmatched.length,18);
+  assert.match(run("mapDropConflictNote('tur_d03_i')"),/não constam/);
+  assert.equal(run("illusionDropSearch(db,'huuma ilusional tur_d03_i').filter(r=>r.mob.id===3799).length"),0);
+  assert.match(run("mapDropBody(1080,'pay_d03_i')"),/não publica/);
+  assert.equal(data.illusionMonsterDrops['3763'].entries.filter(i=>i.id===1752&&i.percent===null).length,2);
+
 
   run("dropSearchMode=true;dropQuery='carapaca de tartaruga'");
   assert.match(run('accessPage()'),/Voltar aos acessos/);

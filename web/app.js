@@ -607,7 +607,7 @@ function accessPopulationContent(a){
   const maps=(a.maps||[]).filter(code=>db?.illusionMapPopulations?.[code]);
   return '<p class="muted">Unidades cadastradas na base LATAM; não é contagem ao vivo nem meta da missão. Grupos, chefes e regras de surgimento podem variar.</p>'+maps.map(code=>{
     const p=db.illusionMapPopulations[code],rows=p.entries;
-    return '<div class="map-section"><strong>'+esc(db.mapLabels?.[code]||code)+' · '+number(rows.reduce((n,v)=>n+v.count,0))+' unidades</strong>'+(p.note?'<p class="muted">'+esc(p.note)+'</p>':'')+rows.map(v=>{
+    return '<div class="map-section"><strong>'+esc(db.mapLabels?.[code]||code)+' · '+number(rows.reduce((n,v)=>n+v.count,0))+' unidades</strong>'+(p.note?'<p class="muted">'+esc(p.note)+'</p>':'')+mapDropCoverageNote(code)+mapDropConflictNote(code)+rows.map(v=>{
       const img=populationImage(v),profile=db?.campaignMonsterProfiles?.[v.id]||Object.values(db?.monsterProfiles||{}).find(x=>x.id===v.id);
       const stats=profile?.id===v.id&&profile.element===v.element&&profile.elementLevel===v.elementLevel?profile:null;
       const spawn=spawnDetails(v,p,['Chefe','MVP'].includes(stats?.classification));
@@ -861,6 +861,7 @@ function mapDropChance(item){
 }
 function mapDropBody(id,code){
   const record=db?.illusionMapDrops?.[code]?.[id];if(!record)return '';
+  if(record.status==='notPublished')return '<p class="combat-legend">A ficha consultada não publica drops adicionais para este mapa. Isso não prova ausência de drop. '+externalLink(record.source,'Ficha LATAM')+'</p>';
   const policy=db.illusionMapDropPolicies?.[code];
   return '<ul class="monster-drop-list">'+record.entries.map(item=>{
     const image=dropItemImage(item);
@@ -869,7 +870,17 @@ function mapDropBody(id,code){
 }
 function renderMapDrops(id,code,lazy=true){
   const record=db?.illusionMapDrops?.[code]?.[id];if(!record)return '';
-  return '<details class="combat-subsection map-drops" '+(lazy?'data-map-drop-id="'+id+'" data-map-drop-code="'+esc(code)+'"':'')+'><summary>Drops adicionais · '+esc(db.mapLabels?.[code]||code)+' · '+record.entries.length+' itens</summary><div class="combat-subsection-body" data-map-drop-body'+(lazy?'':' data-loaded="1"')+'>'+(lazy?'':mapDropBody(id,code))+'</div></details>';
+  return '<details class="combat-subsection map-drops" '+(lazy?'data-map-drop-id="'+id+'" data-map-drop-code="'+esc(code)+'"':'')+'><summary>Drops adicionais · '+esc(db.mapLabels?.[code]||code)+' · '+(record.status==='notPublished'?'sem publicação':record.entries.length+' itens')+'</summary><div class="combat-subsection-body" data-map-drop-body'+(lazy?'':' data-loaded="1"')+'>'+(lazy?'':mapDropBody(id,code))+'</div></details>';
+}
+function mapDropCoverageNote(code){
+  const count=Object.keys(db?.illusionMapDrops?.[code]||{}).length,total=db?.illusionMapPopulations?.[code]?.entries?.length||0;
+  return total?'<small class="muted">Drops adicionais: '+count+'/'+total+' monstros pesquisados'+(count<total?' · cobertura parcial':'')+'.</small>':'';
+}
+function mapDropConflictNote(code){
+  const rows=(db?.illusionMapDropUnmatched||[]).filter(r=>r.code===code);
+  if(!rows.length)return '';
+  const unique=[...new Map(rows.map(r=>[r.monsterId,r])).values()];
+  return '<p class="combat-legend">A fonte de drops também lista '+unique.map(r=>externalLink(r.source,'#'+r.monsterId)).join(', ')+' neste mapa, mas esses IDs não constam na população cadastrada. Não aparecem nos resultados de caça até confirmação.</p>';
 }
 function renderKnownMapDrops(id){
   return Object.keys(db?.illusionMapDrops||{}).map(code=>renderMapDrops(id,code)).join('');
@@ -1568,7 +1579,7 @@ function illusionComparisonResults(){
         (adjusted?'<small>EXP bruta média: base '+number(r.rawBase.value)+' · classe '+number(r.rawJob.value)+'</small>':'')+(r.pop.levelExpPolicy?'<small>'+(r.pop.levelExpPolicy.penalty==='exempt'?'Sem penalidade de nível':'Regra de penalidade não confirmada')+' · '+externalLink(r.pop.levelExpPolicy.source,'Nota oficial do mapa')+'</small>':'')+
         '<p class="muted illusion-count-note">'+(r.bosses?number(r.bosses)+' chefe(s)/MVP · ':'')+(r.noXp?number(r.noXp)+' sem EXP · ':'')+(r.unknownClass?number(r.unknownClass)+' elegíveis sem classe confirmada · ':'')+number(r.eligible)+' unidades no filtro.</p>'+
         (r.pop.note?'<p class="muted illusion-source-note">'+esc(r.pop.note)+'</p>':'')+(r.pop.source?'<small>'+externalLink(r.pop.source,'Fonte da população')+'</small>':'')+
-        '<details class="illusion-monsters"><summary>Monstros e dados por abate · '+r.entries.length+'</summary>'+detail+'</details><div class="illusion-map-actions"><button class="secondary" data-action="illusion-guide" data-id="'+esc(r.guide.id)+'" data-map="'+esc(r.code)+'" aria-haspopup="dialog">Ver acesso</button>'+mapButton(r.code)+'</div></article>';
+        mapDropCoverageNote(r.code)+mapDropConflictNote(r.code)+'<details class="illusion-monsters"><summary>Monstros e dados por abate · '+r.entries.length+'</summary>'+detail+'</details><div class="illusion-map-actions"><button class="secondary" data-action="illusion-guide" data-id="'+esc(r.guide.id)+'" data-map="'+esc(r.code)+'" aria-haspopup="dialog">Ver acesso</button>'+mapButton(r.code)+'</div></article>';
     }).join(''):'<div class="empty"><h3>Nenhum mapa neste nível</h3><p>Selecione outro nível para comparar.</p></div>');
 }
 function illusionComparisonContent(){
@@ -1664,7 +1675,7 @@ function illusionDropSearch(catalog,query){
 function illusionDropSearchResults(){
   if(!dropQuery.trim())return '<div class="empty"><h3>Buscar drops das Ilusões</h3><p>Digite o nome ou ID do item, monstro ou mapa. As chances base são exibidas por fonte e por slot.</p></div>';
   const rows=illusionDropSearch(db,dropQuery);
-  if(!rows.length)return '<div class="empty"><h3>Nenhum drop encontrado</h3><p>Tente outro nome ou ID. Os drops adicionais de mapa ainda têm cobertura parcial.</p></div>';
+  if(!rows.length)return '<div class="empty"><h3>Nenhum drop encontrado</h3><p>Tente outro nome ou ID. A pesquisa de drops adicionais ainda tem lacunas por monstro.</p></div>';
   return '<p class="access-count" role="status">'+rows.length+' combinações de item, monstro e mapa · '+Math.min(rows.length,dropSearchLimit)+' visíveis</p><div class="drop-search-results">'+rows.slice(0,dropSearchLimit).map(r=>{
     const chances=r.slots.map(dropChance),same=chances.every(v=>v===chances[0]),image=dropItemImage(r.item),rate=r.group==='map'?mapDropChance(r.item):(same?chances[0]+(chances.length>1?' × '+chances.length+' slots':''):chances.join(' / '));
     return '<article class="illusion-map-card drop-result"><div class="drop-result-head">'+image+'<div><strong>'+esc(r.item.name)+'</strong><small>#'+r.item.id+' · '+(r.group==='mvp'?'Recompensa MVP':r.group==='map'?'Drop adicional do mapa':'Drop normal')+(!image?' · Imagem pendente':'')+'</small></div><b>'+esc(rate)+'</b></div><span>'+esc(r.mob.name)+' · '+number(r.mob.count)+' unid. cadastradas</span><small>'+esc(r.map)+' · Nv. '+r.level+'</small>'+(r.group==='map'&&r.item.reportedPercents.length>1?'<small>Taxas publicadas alternativas; contexto não confirmado.</small>':'')+(r.record.sourceNote?'<small>'+esc(r.record.sourceNote)+'</small>':'')+'<div class="illusion-map-actions">'+(r.guide?'<button class="secondary" data-action="illusion-guide" data-id="'+esc(r.guide.id)+'" data-map="'+esc(r.code)+'">Ver acesso</button>':'')+mapButton(r.code)+externalLink(r.record.source,'Fonte LATAM')+(r.record.idSource!==r.record.source?externalLink(r.record.idSource,'Fonte alternativa / IDs'):'')+'</div></article>';

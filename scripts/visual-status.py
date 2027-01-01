@@ -112,7 +112,7 @@ def render(repo):
         map_drop_rows=[r for r in plan["identified"] if any(x.get("role")=="map-drop" for x in r["contexts"])]
         map_drop_covered=sum(r["historicalLocal"] or r["coveredByPack"] for r in map_drop_rows)
         lines.extend(["","## Drops adicionais de mapa","",
-                      f"- {len(map_drops)}/{len(populations)} mapas, {sum(len(r) for r in map_drops.values())} pares monstro/mapa; {sum(len(r['entries']) for rs in map_drops.values() for r in rs.values())} combinações de item; {map_drop_covered}/{len(map_drop_rows)} IDs distintos com raster. Taxas alternativas não somadas."])
+                      f"- {len(map_drops)}/{len(populations)} mapas, {sum(len(r) for r in map_drops.values())}/{sum(len(p['entries']) for p in populations.values())} pares monstro/mapa pesquisados ({sum(r.get('status')=='notPublished' for rs in map_drops.values() for r in rs.values())} sem publicação); {sum(len(r['entries']) for rs in map_drops.values() for r in rs.values())} combinações de item; {map_drop_covered}/{len(map_drop_rows)} IDs distintos com raster. Taxas alternativas não somadas. {len(q.get('illusionMapDropUnmatched',[]))} linhas de divergência com a população excluídas da busca."])
     baseline = repo / "docs/inventario-visual-lote-02.json"
     if baseline.is_file():
         keys = set(json.loads(baseline.read_text())["baseline"]["keys"])

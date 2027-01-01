@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.27",
+  "version": "1.30.28",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-01",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -58127,9 +58127,20 @@
           "id": 27086,
           "name": "Carta Arqueiro Cruel",
           "percent": 0.01
+        },
+        {
+          "id": 1752,
+          "name": "Flecha de Fogo",
+          "percent": null
+        },
+        {
+          "id": 1752,
+          "name": "Flecha de Fogo",
+          "percent": null
         }
       ],
-      "mvp": []
+      "mvp": [],
+      "sourceNote": "A LATAMRO registra 8 slots; a RagnaPlace registra também duas Flechas de Fogo com taxa desconhecida, mantidas sem estimativa."
     },
     "3765": {
       "source": "https://latamro.com/monstro/3765/",
@@ -60338,6 +60349,1357 @@
           }
         ]
       }
+    },
+    "pay_d03_i": {
+      "1080": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/1080/planta-verde",
+        "entries": [],
+        "status": "notPublished"
+      },
+      "1185": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/1185/sussurro",
+        "entries": [],
+        "status": "notPublished"
+      },
+      "3759": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3759/raposa-raivosa",
+        "entries": [
+          {
+            "id": 15195,
+            "name": "Robe Puente Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100391,
+            "name": "Cubo de Refino do Luar",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "3760": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3760/munak-ressentida",
+        "entries": [
+          {
+            "id": 19209,
+            "name": "Chapéu de Enfermagem Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 22133,
+            "name": "Sapato Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100391,
+            "name": "Cubo de Refino do Luar",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "3761": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3761/bongun-ressentido",
+        "entries": [
+          {
+            "id": 16063,
+            "name": "Maça Longa Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 26007,
+            "name": "Lança Espectral Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 100391,
+            "name": "Cubo de Refino do Luar",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "3762": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3762/sohee-ressentida",
+        "entries": [
+          {
+            "id": 20838,
+            "name": "Sobrepeliz Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 28725,
+            "name": "Walgwanggum Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 100391,
+            "name": "Cubo de Refino do Luar",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "3763": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3763/arqueiro-cruel",
+        "entries": [
+          {
+            "id": 19210,
+            "name": "Maçã Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 26109,
+            "name": "Cajado do Maestro Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 100391,
+            "name": "Cubo de Refino do Luar",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "3765": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3765",
+        "entries": [],
+        "status": "notPublished"
+      }
+    },
+    "gef_d01_i": {
+      "3750": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3750/mattiliar",
+        "entries": [
+          {
+            "id": 18149,
+            "name": "Balista Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100414,
+            "name": "Cubo de Refino do Vampiro",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "3751": {
+        "source": "https://ragnaplace.com/en/ro/latam/mob/3751",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 28023,
+            "name": "Illusion Sharpened Legbone of Ghoul [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 28612,
+            "name": "Apocalipse Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 100414,
+            "name": "Cubo de Refino do Vampiro",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "3752": {
+        "source": "https://ragnaplace.com/en/ro/latam/mob/3752",
+        "entries": [
+          {
+            "id": 20840,
+            "name": "Capa do Marquês Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100414,
+            "name": "Cubo de Refino do Vampiro",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "3753": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3753/carnical-inquieto",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 28022,
+            "name": "Infiltrador Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 28508,
+            "name": "Anel de Caveira Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 100414,
+            "name": "Cubo de Refino do Vampiro",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "3754": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3754/doce-pesadelo",
+        "entries": [
+          {
+            "id": 2039,
+            "name": "Esfíngico Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 28509,
+            "name": "Anel Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 100414,
+            "name": "Cubo de Refino do Vampiro",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "3755": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3755/cogumelo-brilhante",
+        "entries": [],
+        "status": "notPublished"
+      }
+    },
+    "ice_d03_i": {
+      "3793": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3793/yeti-de-cristal",
+        "entries": [
+          {
+            "id": 9785,
+            "name": "Cubo de Refino do Gelo",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          },
+          {
+            "id": 13337,
+            "name": "Nevasca Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 19223,
+            "name": "Barrete Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          }
+        ]
+      },
+      "3794": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3794/de-titan-de-hielo-furioso",
+        "entries": [
+          {
+            "id": 1846,
+            "name": "Combo Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 9785,
+            "name": "Cubo de Refino do Gelo",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 28922,
+            "name": "Sancti Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          }
+        ]
+      },
+      "3795": {
+        "source": "https://ragnaplace.com/pt/laro-pt/mob/3795",
+        "entries": [
+          {
+            "id": 9785,
+            "name": "Cubo de Refino do Gelo",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          }
+        ]
+      }
+    },
+    "tur_d04_i": {
+      "3799": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3799/agressor-ominoso",
+        "entries": [
+          {
+            "id": 13338,
+            "name": "Huuma Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100417,
+            "name": "Cubo da Tartaruga",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "3800": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3800",
+        "entries": [
+          {
+            "id": 19247,
+            "name": "Florzinha Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100417,
+            "name": "Cubo da Tartaruga",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "3801": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3801/congelador-ominoso",
+        "entries": [
+          {
+            "id": 13469,
+            "name": "Espada Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100417,
+            "name": "Cubo da Tartaruga",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "3802": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3802",
+        "entries": [
+          {
+            "id": 1326,
+            "name": "Machado Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 16065,
+            "name": "Taco Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100417,
+            "name": "Cubo da Tartaruga",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "3803": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3803",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 32005,
+            "name": "Bardiche Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 100417,
+            "name": "Cubo da Tartaruga",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "tur_d03_i": {
+      "3800": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3800",
+        "entries": [
+          {
+            "id": 19247,
+            "name": "Florzinha Ilusional [1]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100417,
+            "name": "Cubo da Tartaruga",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "3802": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3802",
+        "entries": [
+          {
+            "id": 1326,
+            "name": "Machado Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 16065,
+            "name": "Taco Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100417,
+            "name": "Cubo da Tartaruga",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      }
+    },
+    "com_d02_i": {
+      "20270": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20270",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 28626,
+            "name": "Tábula Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 100421,
+            "name": "Cubo de Luanda",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "20272": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20272/megalith-ancestral",
+        "entries": [
+          {
+            "id": 18174,
+            "name": "Arco de Caça Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100421,
+            "name": "Cubo de Luanda",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "20273": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20273/tao-gunka-ancestral",
+        "entries": [
+          {
+            "id": 15348,
+            "name": "Armadura Goibne Ilusional [1]",
+            "reportedPercents": [
+              50,
+              5
+            ]
+          },
+          {
+            "id": 19366,
+            "name": "Elmo Goibne Ilusional [1]",
+            "reportedPercents": [
+              50,
+              5
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              100,
+              15,
+              10,
+              5
+            ]
+          },
+          {
+            "id": 28626,
+            "name": "Tábula Ilusional [2]",
+            "reportedPercents": [
+              50,
+              5
+            ]
+          },
+          {
+            "id": 100422,
+            "name": "Super Cubo de Luanda",
+            "reportedPercents": [
+              1.5,
+              0.15
+            ]
+          }
+        ]
+      },
+      "20274": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20274/disparador-de-pedras",
+        "entries": [
+          {
+            "id": 18174,
+            "name": "Arco de Caça Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100421,
+            "name": "Cubo de Luanda",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "20275": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20275/arqueiro-wootan",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 28626,
+            "name": "Tábula Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 100421,
+            "name": "Cubo de Luanda",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "20276": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20276/lutador-wootan",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 28626,
+            "name": "Tábula Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          },
+          {
+            "id": 100421,
+            "name": "Cubo de Luanda",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "20277": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20277/defensor-wootan",
+        "entries": [
+          {
+            "id": 18174,
+            "name": "Arco de Caça Ilusional [2]",
+            "reportedPercents": [
+              50,
+              5
+            ]
+          },
+          {
+            "id": 20923,
+            "name": "Ombreira Goibne Ilusional [1]",
+            "reportedPercents": [
+              50,
+              5
+            ]
+          },
+          {
+            "id": 22192,
+            "name": "Greva Goibne Ilusional [1]",
+            "reportedPercents": [
+              50,
+              5
+            ]
+          },
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              100,
+              15,
+              10,
+              5
+            ]
+          },
+          {
+            "id": 100422,
+            "name": "Super Cubo de Luanda",
+            "reportedPercents": [
+              1.5,
+              0.15
+            ]
+          }
+        ]
+      }
+    },
+    "iz_d04_i": {
+      "20803": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20803/deviace-abismal",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100425,
+            "name": "Cubo do Mar",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          },
+          {
+            "id": 610012,
+            "name": "Gélida Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          }
+        ]
+      },
+      "20805": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20805/tritao-abismal",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100425,
+            "name": "Cubo do Mar",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          },
+          {
+            "id": 630007,
+            "name": "Zéfiro Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          }
+        ]
+      }
+    },
+    "iz_d05_i": {
+      "20808": {
+        "source": "https://ragnaplace.com/en/ro/latam/mob/20808/abysmal-strouf",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100425,
+            "name": "Cubo do Mar",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          },
+          {
+            "id": 630006,
+            "name": "Brionac Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          }
+        ]
+      },
+      "20810": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20810/dramoh-abismal",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100425,
+            "name": "Cubo do Mar",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          },
+          {
+            "id": 600011,
+            "name": "Guia Ilusional [2]",
+            "reportedPercents": [
+              0.25,
+              0.02
+            ]
+          }
+        ]
+      }
+    },
+    "ant_d02_i": {
+      "21386": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/21386/andre-diligente",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 500030,
+            "name": "Excalibur Ilusional [2]",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          }
+        ]
+      },
+      "21387": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/21387/guerreiro-andre",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100699,
+            "name": "Cubo das Gêmeas",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          },
+          {
+            "id": 620010,
+            "name": "Apocalíptico Ilusional [2]",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          }
+        ]
+      },
+      "21388": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/21388/larva-de-formiga",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 460017,
+            "name": "Vembrassa Ilusional [1]",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          },
+          {
+            "id": 490121,
+            "name": "Luva Corredora Ilusional [1]",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "21389": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/21389/deniro-diligente",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 450182,
+            "name": "Malha Corredora Ilusional [1]",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          }
+        ]
+      },
+      "21390": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/21390/piere-diligente",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 530015,
+            "name": "Gelerdria Ilusional [2]",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          }
+        ]
+      },
+      "21391": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/21391/ovo-de-formiga",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 460018,
+            "name": "Prateada Ilusional [1]",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          },
+          {
+            "id": 470066,
+            "name": "Sapato Corredor Ilusional [1]",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          }
+        ]
+      },
+      "21392": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/21392/giearth-intrepido",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          },
+          {
+            "id": 100699,
+            "name": "Cubo das Gêmeas",
+            "reportedPercents": [
+              0.05,
+              null
+            ]
+          },
+          {
+            "id": 550030,
+            "name": "Espinho Ilusional [2]",
+            "reportedPercents": [
+              0.1,
+              0.01
+            ]
+          }
+        ]
+      },
+      "21395": {
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/21395/maya-silente",
+        "entries": [
+          {
+            "id": 25271,
+            "name": "Pedra Ilusional",
+            "reportedPercents": [
+              100,
+              15,
+              10,
+              5
+            ]
+          },
+          {
+            "id": 100700,
+            "name": "Super Cubo das Gêmeas",
+            "reportedPercents": [
+              1.5,
+              0.15
+            ]
+          },
+          {
+            "id": 450182,
+            "name": "Malha Corredora Ilusional [1]",
+            "reportedPercents": [
+              12.5,
+              1.25
+            ]
+          },
+          {
+            "id": 460017,
+            "name": "Vembrassa Ilusional [1]",
+            "reportedPercents": [
+              12.5,
+              1.25
+            ]
+          },
+          {
+            "id": 460018,
+            "name": "Prateada Ilusional [1]",
+            "reportedPercents": [
+              12.5,
+              1.25
+            ]
+          },
+          {
+            "id": 470066,
+            "name": "Sapato Corredor Ilusional [1]",
+            "reportedPercents": [
+              12.5,
+              1.25
+            ]
+          },
+          {
+            "id": 490120,
+            "name": "Anel Corredor Ilusional [1]",
+            "reportedPercents": [
+              12.5,
+              1.25
+            ]
+          },
+          {
+            "id": 490121,
+            "name": "Luva Corredora Ilusional [1]",
+            "reportedPercents": [
+              12.5,
+              1.25
+            ]
+          },
+          {
+            "id": 500030,
+            "name": "Excalibur Ilusional [2]",
+            "reportedPercents": [
+              12.5,
+              1.25
+            ]
+          },
+          {
+            "id": 510034,
+            "name": "Ritualística Ilusional [2]",
+            "reportedPercents": [
+              12.5,
+              1.25
+            ]
+          },
+          {
+            "id": 530015,
+            "name": "Gelerdria Ilusional [2]",
+            "reportedPercents": [
+              12.5,
+              1.25
+            ]
+          },
+          {
+            "id": 550030,
+            "name": "Espinho Ilusional [2]",
+            "reportedPercents": [
+              12.5,
+              1.25
+            ]
+          },
+          {
+            "id": 550031,
+            "name": "Dea Ilusional [2]",
+            "reportedPercents": [
+              25,
+              2.5
+            ]
+          },
+          {
+            "id": 620010,
+            "name": "Apocalíptico Ilusional [2]",
+            "reportedPercents": [
+              12.5,
+              1.25
+            ]
+          }
+        ]
+      }
     }
   },
   "illusionMapDropPolicies": {
@@ -60351,5 +61713,187 @@
       "source": "https://ro.gnjoyamericas.com/pt/news/notice/228",
       "note": "A nota oficial menciona ausência de penalidade de nível, sem explicitar a regra específica de drop."
     }
-  }
+  },
+  "illusionMapDropUnmatched": [
+    {
+      "monsterId": 3799,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 13338,
+        "name": "Huuma Ilusional [2]",
+        "percent": 0.25
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3799/agressor-ominoso"
+    },
+    {
+      "monsterId": 3799,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 25271,
+        "name": "Pedra Ilusional",
+        "percent": 0.1
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3799/agressor-ominoso"
+    },
+    {
+      "monsterId": 3799,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 100417,
+        "name": "Cubo da Tartaruga",
+        "percent": 0.05
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3799/agressor-ominoso"
+    },
+    {
+      "monsterId": 3799,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 13338,
+        "name": "Huuma Ilusional [2]",
+        "percent": 0.02
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3799/agressor-ominoso"
+    },
+    {
+      "monsterId": 3799,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 25271,
+        "name": "Pedra Ilusional",
+        "percent": 0.01
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3799/agressor-ominoso"
+    },
+    {
+      "monsterId": 3799,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 100417,
+        "name": "Cubo da Tartaruga",
+        "percent": null
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3799/agressor-ominoso"
+    },
+    {
+      "monsterId": 3801,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 13469,
+        "name": "Espada Ilusional [2]",
+        "percent": 0.25
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3801/congelador-ominoso"
+    },
+    {
+      "monsterId": 3801,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 25271,
+        "name": "Pedra Ilusional",
+        "percent": 0.1
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3801/congelador-ominoso"
+    },
+    {
+      "monsterId": 3801,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 100417,
+        "name": "Cubo da Tartaruga",
+        "percent": 0.05
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3801/congelador-ominoso"
+    },
+    {
+      "monsterId": 3801,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 13469,
+        "name": "Espada Ilusional [2]",
+        "percent": 0.02
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3801/congelador-ominoso"
+    },
+    {
+      "monsterId": 3801,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 25271,
+        "name": "Pedra Ilusional",
+        "percent": 0.01
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3801/congelador-ominoso"
+    },
+    {
+      "monsterId": 3801,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 100417,
+        "name": "Cubo da Tartaruga",
+        "percent": null
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3801/congelador-ominoso"
+    },
+    {
+      "monsterId": 3803,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 32005,
+        "name": "Bardiche Ilusional [2]",
+        "percent": 0.25
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3803"
+    },
+    {
+      "monsterId": 3803,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 25271,
+        "name": "Pedra Ilusional",
+        "percent": 0.1
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3803"
+    },
+    {
+      "monsterId": 3803,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 100417,
+        "name": "Cubo da Tartaruga",
+        "percent": 0.05
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3803"
+    },
+    {
+      "monsterId": 3803,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 32005,
+        "name": "Bardiche Ilusional [2]",
+        "percent": 0.02
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3803"
+    },
+    {
+      "monsterId": 3803,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 25271,
+        "name": "Pedra Ilusional",
+        "percent": 0.01
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3803"
+    },
+    {
+      "monsterId": 3803,
+      "code": "tur_d03_i",
+      "item": {
+        "id": 100417,
+        "name": "Cubo da Tartaruga",
+        "percent": null
+      },
+      "source": "https://ragnaplace.com/pt/ro/latam/mob/3803"
+    }
+  ]
 }
