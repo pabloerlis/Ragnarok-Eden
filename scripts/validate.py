@@ -482,9 +482,10 @@ for code, pop in populations.items():
     for v in pop["entries"]:
         p = all_profiles[v["id"]]
         require((p["element"], p["elementLevel"]) == (v["element"], v["elementLevel"]), f"Ficha de população diverge da propriedade: {code} #{v['id']}")
+        require(bool(p.get("skills")) or p.get("skillsStatus")=="unpublished", f"Pesquisa de habilidades da população sem conclusão: {code} #{v['id']}")
         if p["id"] not in eden_ids and p["id"] not in episode_ids | access_ids:
             validate_profile_details(p, str(v["id"]), required=True)
-print(f"Fichas de combate da população: {len(population_ids)}/{len(population_ids)} IDs.")
+print(f"Fichas de combate da população: {len(population_ids)}/{len(population_ids)} IDs; {sum(bool(all_profiles[i].get('skills')) for i in population_ids)} com habilidades, {sum(all_profiles[i].get('skillsStatus')=='unpublished' for i in population_ids)} sem dados publicados.")
 print(f"Fichas de combate dos episódios: {len(episode_ids)}/{len(episode_ids)} IDs; acessos: {len(access_ids)}/{len(access_ids)} IDs; {len(campaign_profiles)} fichas exclusivas.")
 episode_images = set()
 known_bundle_keys = {"object:"+ident for ident in object_refs} | {f"npc:{ref['id']}" for ref in [*npc_refs.values(), *board_refs.values()]} | {f"mob:{ref['id']}" for ref in monster_refs.values()}

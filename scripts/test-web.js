@@ -388,6 +388,17 @@ setImmediate(()=>{
   assert.match(population,/ID LATAM/);
   const allProfiles=new Map([...Object.values(data.monsterProfiles),...Object.values(data.campaignMonsterProfiles)].map(p=>[p.id,p]));
   for(const map of Object.values(data.illusionMapPopulations))for(const v of map.entries){const p=allProfiles.get(v.id);assert.ok(p&&p.hp>0);assert.equal(p.element,v.element);assert.equal(p.elementLevel,v.elementLevel);}
+  const popIds=new Set(Object.values(data.illusionMapPopulations).flatMap(p=>p.entries.map(v=>v.id)));
+  assert.equal([...popIds].filter(id=>allProfiles.get(id).skills?.length).length,63);
+  assert.equal([...popIds].filter(id=>allProfiles.get(id).skillsStatus==='unpublished').length,7);
+  assert.equal([...popIds].reduce((n,id)=>n+(allProfiles.get(id).skills?.length||0),0),332);
+  assert.match(population,/Lâmina Dançante/);
+  const moonPop=run("accessPopulationContent(db.standaloneAccesses.find(a=>a.id==='ilusao-lua'))");
+  assert.match(moonPop,/Rajada de Flechas/);
+  assert.match(moonPop,/A fonte LATAM não publica dados de habilidades/);
+  assert.ok(data.campaignMonsterProfiles[20277].skills.some(s=>s.id===476));
+  assert.ok(data.campaignMonsterProfiles[21395].skills.some(s=>s.id===754));
+  assert.equal(data.campaignMonsterProfiles[3753].hp,267379);
   assert.equal(data.campaignMonsterProfiles[21391].range,0);
   assert.equal(data.campaignMonsterProfiles[20277].classification,"MVP");
   assert.equal(data.campaignMonsterProfiles[1082].expBase,0);

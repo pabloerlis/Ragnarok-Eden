@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.19 — 01/01/2027
+
+- 27 IDs de população pesquisados: 22 fichas com 139 registros de habilidades e cinco sem publicação (Plantas Azul, Verde, Amarela, Branca e Sussurro). As listas foram extraídas das seções de habilidades RagnaPlace LATAM por ID exato, sem misturar servidores; links de mapas e cartas localizaram fichas não indexadas diretamente. 63/70 IDs da população com 332 registros de habilidades, sete sem dados publicados, nenhum inconclusivo. Fichas exclusivas de campanha: 95/106 com 494 registros, dez sem publicação, uma inconclusiva.
+- Preservados HP, nível, EXP e atributos LATAMRO; as quatro fichas do Vampiro com dados antigos no RagnaPlace mostram a divergência. A fonte de #3826 ainda não publica comportamento verificável; #3629 ainda não tem ficha LATAM completa. Nenhum raster novo nem mudança de APK. Validador exige pesquisa de habilidades concluída para os IDs ilusionais; testes cobrem lista, indicação sem dados, três MVPs e preservação dos atributos.
+- Validador, status, fila, seis suítes Python e onze JavaScript sem navegador aprovados. Chromium, Android físico e interop Java não verificados localmente.
+- Próximo passo: comparação prática dos mapas das Ilusões com filtros e ordenação por parâmetros documentados, conforme RETOMADA.md.
+
 ## Lote 1.30.18 — 01/01/2027
 
 - 27 fichas de combate novas dos IDs exclusivos de população: Lua, Vampiro, Mar, Tartaruga, Luanda e Gêmeas. Fontes LATAMRO individuais, atributos, HP, EXP, ATQ/ATQM, defesas, alcance, precisão e comportamento; propriedade e nível conferidos contra a população. 70/70 IDs dos 11 mapas com ficha, 106 fichas exclusivas de campanha, 451 no total. Habilidades individuais das 27 fichas ainda não confirmadas.
