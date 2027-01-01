@@ -353,14 +353,50 @@ async function illusionComparison(browser,mobile){
   await noOverflow(page,'comparison '+(mobile?'mobile':'desktop'));
   if(process.env.QUALITY_ARTIFACTS)await page.screenshot({path:path.join(process.env.QUALITY_ARTIFACTS,mobile?'illusion-mobile.png':'illusion-desktop.png')});
   await luanda.getByRole('button',{name:'Ver acesso'}).click();
-  assert.equal(await page.locator('#access-search').inputValue(),'Ilusão de Luanda');
-  assert.equal(await page.locator('.access-card[open]').count(),1);
+  await page.waitForSelector('#mission-sheet[open][data-kind="access"]');
+  assert.equal(await page.locator('#sheet-title').textContent(),'Ilusão de Luanda');
+  await page.locator('#mission-sheet [data-action="sheet-back"]').click();
+  await page.waitForFunction(()=>!document.querySelector('#mission-sheet[open]'));
+  assert.equal(await page.locator('#illusion-attack').inputValue(),'Fogo');
+  assert.ok(await luanda.locator('.illusion-monsters').evaluate(e=>e.open));
   await panel.locator(':scope > summary').click();
   await cards.first().waitFor({state:'detached'});
   assert.equal(await cards.count(),0,'comparison unmounted on close');
   assert.deepEqual(await state(page),before,'comparison does not change character progress or preferences');
   assert.deepEqual(errors,[]);assert.deepEqual(badRequests,[]);
   console.log('OK: comparação das Ilusões, filtros, ordenação, dados individuais, acesso e layout '+(mobile?'mobile':'desktop'));
+ }finally{await ctx.close();}
+}
+async function accessNavigation(browser,mobile){
+ const {ctx,page,badRequests,errors}=await launchPage(browser,mobile);
+ try{
+  const q=data.quests.find(q=>q.access.title==='Ilusão do Labirinto'),map='prt_mz03_i';
+  await page.evaluate(id=>openSheet({kind:'mission',id}),q.id);
+  const sheet=page.locator('#mission-sheet');
+  await sheet.locator('.access-row [data-action="sheet-access"]').click();
+  await page.waitForSelector('#mission-sheet[data-kind="access"]');
+  assert.equal(await page.locator('#sheet-title').textContent(),'Ilusão do Labirinto');
+  await sheet.locator('.access-chain > summary').click();
+  assert.ok(await sheet.locator('.access-chain[open]').count());
+  await sheet.locator('[data-action="access-toggle"][data-value="'+map+'"]').click();
+  assert.ok((await state(page)).profiles.default.unlocked.includes(map));
+  assert.deepEqual(await progress(page),{});
+  await sheet.locator('[data-action="sheet-back"]').click();
+  await page.waitForSelector('#mission-sheet[data-kind="mission"]');
+  await page.waitForFunction(()=>!sheetHistoryPending);
+  assert.match(await sheet.locator('.access-row').innerText(),/Liberado/);
+  await sheet.locator('[data-action="sheet-map"][data-map="'+map+'"]').first().click();
+  await page.waitForSelector('#mission-sheet[data-kind="map"]');
+  await sheet.locator('[data-action="sheet-access"][data-map="'+map+'"]').first().click();
+  await page.waitForSelector('#mission-sheet[data-kind="access"]');
+  await page.goBack();
+  await page.waitForSelector('#mission-sheet[data-kind="map"]');
+  assert.ok(await sheet.locator('.access-map-link').count());
+  await noOverflow(page,'access sheet '+(mobile?'mobile':'desktop'));
+  await sheet.locator('[data-action="sheet-close"]').click();
+  await page.waitForFunction(()=>!document.querySelector('#mission-sheet[open]'));
+  assert.deepEqual(errors,[]);assert.deepEqual(badRequests,[]);
+  console.log('OK: link interno de desbloqueio, confirmação local, retorno ao mapa e à caçada '+(mobile?'mobile':'desktop'));
  }finally{await ctx.close();}
 }
 async function androidBack(browser){
@@ -393,5 +429,5 @@ async function androidBack(browser){
 }
 (async()=>{
  const browser=await chromium.launch({...(process.env.CHROMIUM_PATH?{executablePath:process.env.CHROMIUM_PATH}:{}),args:['--enable-unsafe-swiftshader']});
- try{if(!process.env.ILLUSION_ONLY){await desktop(browser);await mobile(browser);await facets(browser);await stickySearch(browser);await androidBack(browser);}await illusionComparison(browser,true);await illusionComparison(browser,false);}finally{await browser.close();}
+ try{if(!process.env.ILLUSION_ONLY){await desktop(browser);await mobile(browser);await facets(browser);await stickySearch(browser);await androidBack(browser);}await illusionComparison(browser,true);await illusionComparison(browser,false);await accessNavigation(browser,true);await accessNavigation(browser,false);}finally{await browser.close();}
 })().catch(error=>{console.error(error);process.exitCode=1;});

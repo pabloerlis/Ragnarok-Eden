@@ -12,6 +12,10 @@ Guia independente do Grupo do Éden para Ragnarok Online LATAM / Nidhogg, em por
 
 A cada sessão, a IA deve ler esses arquivos no GitHub e atualizar a continuidade no mesmo commit das mudanças. Se o proprietário disser apenas **Continue**, a próxima etapa registrada deve ser executada. Ao final de cada sessão, deixe o próximo passo explícito tanto no Git quanto na resposta.
 
+## Guias de acesso na caçada (v1.30.22)
+
+Toque em **Quest indicada**, **Entrada por NPC** ou **Item de acesso** na ficha ou no mapa. O guia de desbloqueio documentado abre uma janela interna da mesma pilha, incluindo o roteiro/NPC e comandos de navegação disponíveis. Confirme o mapa depois de liberá-lo no jogo; o registro fica no personagem atual e não conclui a caçada. **Voltar** restaura a caçada ou mapa anterior. O comparador também abre o guia sem modificar seus filtros.
+
 ## Comparador das Ilusões (v1.30.21)
 
 Em **Acessos → Comparar mapas das Ilusões**, escolha o nível de acesso, elemento ofensivo e faixa de dano. Ordene os onze mapas pela população elegível, EXP base/classe média ponderada por abate, HP médio ou nível de entrada. Chefes/MVPs são excluídos por padrão; EXP não publicada é sinalizada e não entra na média. Os totais são dados documentados, não uma leitura ao vivo; não representam EXP/hora. Abra cada mapa para conferir a composição, EXP individual, acesso e comando /navi. As preferências do comparador não alteram o progresso.

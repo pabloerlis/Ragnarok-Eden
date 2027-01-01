@@ -222,6 +222,46 @@ setImmediate(()=>{
   navClick('sheet-close');
   assert.equal(run('sheetStack.length'),0);
   assert.equal(run("status(db.quests.find(q=>q.id==='"+heartId+"'))"),'available');
+  // Every documented prerequisite opens its own internal guide, not a hunt
+  // with the same name. Unknown/normal access labels stay noninteractive.
+  const accessHunt=data.quests.find(q=>q.access.title==='Ilusão do Labirinto');
+  const accessMap=accessHunt.maps.find(m=>m==='prt_mz03_i');
+  assert.ok(accessHunt&&accessMap);
+  const accessId=accessHunt.id, beforeAccess=run('JSON.stringify(profile().progress)');
+  const unlockedBefore=run('JSON.stringify(profile().unlocked||[])');
+  for(const q of data.quests){
+    const tag=run('accessTag(sheetQuest('+JSON.stringify(q.id)+'))');
+    assert.equal(tag.includes('data-action="sheet-access"'),['quest','npc','item'].includes(q.access.type),q.id);
+  }
+  navClick('sheet-mission',accessId);
+  assert.match(element('#sheet-body').innerHTML,/data-action="sheet-access".*Ilusão do Labirinto/);
+  element('#sheet-body').scrollTop=222;
+  navClick('sheet-access',accessId);
+  assert.equal(run("sheetStack.at(-1).kind"),'access');
+  assert.equal(element('#sheet-title').textContent,'Ilusão do Labirinto');
+  assert.match(element('#sheet-body').innerHTML,/Etapas de acesso/);
+  assert.match(element('#sheet-body').innerHTML,/data-value="prt_mz03_i"/);
+  navClick('access-toggle',undefined,{value:accessMap});
+  assert.equal(run('accessSet().has("prt_mz03_i")'),true);
+  assert.equal(run('JSON.stringify(profile().progress)'),beforeAccess);
+  navClick('sheet-back');
+  assert.equal(run("sheetStack.at(-1).kind"),'mission');
+  assert.equal(element('#sheet-body').scrollTop,222);
+  assert.match(element('#sheet-body').innerHTML,/Liberado/);
+  navClick('sheet-map',accessId,{map:accessMap});
+  assert.match(element('#sheet-body').innerHTML,/Acesso ao mapa/);
+  assert.match(element('#sheet-body').innerHTML,/data-id="ilusao-labirinto" data-map="prt_mz03_i"/);
+  element('#sheet-body').scrollTop=89;
+  navClick('sheet-access','ilusao-labirinto',{map:accessMap});
+  assert.equal(run('sheetStack.length'),3);
+  navClick('sheet-back');
+  assert.equal(run("sheetStack.at(-1).kind"),'map');
+  assert.equal(element('#sheet-body').scrollTop,89);
+  assert.equal(run("sheetFrameValid({kind:'access',id:'ilusao-labirinto',map:'prontera'})"),false);
+  assert.equal(run("sheetFrameValid({kind:'access',id:'inventado'})"),false);
+  navClick('sheet-close');
+  assert.equal(run('sheetStack.length'),0);
+  run('profile().unlocked='+unlockedBefore+';persist()');
   // Simulate same-document browser history separately from the synchronous fallback.
   let hIndex=0,hPending=null;const hStates=[null];
   context.window.history={
@@ -243,6 +283,15 @@ setImmediate(()=>{
   assert.equal(run('sheetStack.length'),1);
   navClick('sheet-close');flushHistory();
   assert.equal(run('sheetStack.length'),0);
+  run("getPrefs().missionPresentation='inline'");
+  navClick('sheet-access',accessId);
+  assert.equal(run('sheetStack.length'),1);
+  context.window.history.go(-1);flushHistory();
+  assert.equal(run('sheetStack.length'),0);
+  context.window.history.go(1);flushHistory();
+  assert.equal(run('sheetStack.length'),1);
+  navClick('sheet-close');flushHistory();
+  run("getPrefs().missionPresentation='sheets'");
   delete context.window.history;
   // The Android shell consults this hook on system back: it must close the
   // top-most native dialog and report true, or report false when none is open.

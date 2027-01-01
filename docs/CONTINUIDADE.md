@@ -2,6 +2,13 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.22 — 01/01/2027
+
+- A pedido do proprietário, a etiqueta de requisito (quest, NPC ou item) abre o guia interno exato na mesma pilha de janelas. Caçada, detalhes, caçadas relacionadas e ficha de mapa usam os guias existentes; o comparador das Ilusões não altera a busca ao abrir o guia. Mapas sem requisito documentado não recebem um link indevido. Roteiros ausentes são sinalizados.
+- Confirmação manual de acesso por mapa no personagem atual; o progresso das caçadas permanece intacto. Voltar preserva a janela, rolagem e hierarquia anteriores, inclusive histórico em apresentação inline. Sem alteração de APK ou acervo.
+- Validador, seis suítes Python e onze JavaScript sem navegador aprovados; regressão de navegação e confirmação por personagem incluída. Testes mobile/desktop preparados em test-journey.js, execução bloqueada pelo binário Chromium ausente. Android físico e interop Java pendentes.
+- Próxima etapa anterior preservada: grupos e tempos de respawn dos nove mapas das Ilusões restantes.
+
 ## Lote 1.30.21 — 01/01/2027
 
 - EXP base/job completada em dez IDs; classificação Normal confirmada em 13 fichas exatas LATAMRO. Cobertura 70/70 para cada métrica; médias ponderadas completas para a população selecionada. Cada ficha nova cita a fonte dos campos. Sem arte nova.

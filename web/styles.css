@@ -1903,3 +1903,11 @@ html.sheet-open{overflow:hidden;overscroll-behavior:none}
 .illusion-map-actions{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .illusion-map-actions .map-code{min-width:0;flex:1 1 120px}
 @media(min-width:900px){.illusion-compare-controls{grid-template-columns:repeat(4,minmax(0,1fr))}.illusion-compare-results{grid-template-columns:repeat(2,minmax(0,1fr))}.illusion-compare-results>p,.illusion-compare-results>.empty{grid-column:1/-1}}
+
+/* Access prerequisites are actionable without leaving the current sheet. */
+.access-link{cursor:pointer;text-align:left;justify-content:space-between;min-height:44px;max-width:100%;white-space:normal}
+.access-link>span:first-child{overflow-wrap:anywhere;min-width:0}
+.access-link>span:last-child{font-size:21px;line-height:1;flex:none}
+.access-link:hover,.access-link:focus-visible{border-color:var(--tone-access);box-shadow:0 0 0 2px var(--tone-access)}
+.access-confirmation{display:grid;gap:8px;min-width:0}
+.access-confirmation .map-manager-row{flex-wrap:wrap}
