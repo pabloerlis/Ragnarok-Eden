@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.30.47",
+  "catalogVersion": "1.30.48",
   "files": [
     {
       "path": "app.js",
-      "size": 262247,
-      "sha256": "92b410318939f8cfa0a4d354f1b8ed69e4d2b6b7a85f02cbd0ca953a19e5878e"
+      "size": 262509,
+      "sha256": "7259d52ae4718032469c479e0beefb73ff0571584d791744f80ff57508f04d32"
     },
     {
       "path": "assets/boards/4507.png",
@@ -1195,8 +1195,8 @@
     },
     {
       "path": "episode-ui.js",
-      "size": 40490,
-      "sha256": "90df8136651cacca3c8e27aa7e7cc941f89edc6065853100c7e5d0c867d498e0"
+      "size": 42310,
+      "sha256": "ce3c2a7e6c405853395c3c1f9817c5fbbe1a5b03b4380fef2b1dc2c7755e0735"
     },
     {
       "path": "episodes.json",
@@ -1220,8 +1220,8 @@
     },
     {
       "path": "index.html",
-      "size": 10697,
-      "sha256": "7466782317ff592d31e48c1d96759dd7adfa3b196fa1b56b9b6459567e39f2a9"
+      "size": 10692,
+      "sha256": "749c5ba5059f681d26b722175f5416766892326a4005bb9ab27098402b4e2adb"
     },
     {
       "path": "map-sprites.js",
@@ -1261,7 +1261,7 @@
     {
       "path": "quests.json",
       "size": 2252631,
-      "sha256": "bf3e96f3d6ca51b8ed24ffbe30f972a8af7233605bf0f9effdbafc73db1d0d61"
+      "sha256": "951fb271214a34d3fd26203e0835d28d4234acf870701ccf301cd0227f38ae11"
     },
     {
       "path": "route-engine.js",
@@ -1270,8 +1270,8 @@
     },
     {
       "path": "styles.css",
-      "size": 145412,
-      "sha256": "7110201f7bac3c5fac6d902a21db879bcde78b7cbe00b4849e4ad00b6fd79f2a"
+      "size": 146208,
+      "sha256": "74500641221a6e92702ceed1d0ab82a60224248c8836521e23fdd4972a78f909"
     },
     {
       "path": "visual-bundle.json",

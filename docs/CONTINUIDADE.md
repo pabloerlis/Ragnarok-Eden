@@ -1,5 +1,10 @@
 # Continuidade do Ragnarok Eden
 
+## 02/01/2027 — 1.30.48: navegação de atividades
+
+- A barra principal passa a oferecer Atividades: Liga dos Desbravadores, Instâncias, Diárias, Semanais e Episódios e quests. Liga e Instâncias abrem páginas próprias; a segunda lista apenas os quatro roteiros disponíveis, com os mesmos controles e IDs persistidos da rota e do episódio. Liga → roteiro abre a instância correspondente; campanhas e filtros de placa preservados.
+- Atalhos da Minha rota mantidos. Sem novos dados de missão, imagens ou APK; manifesto 1.30.48. Validador e 11 suítes JS offline aprovados, incluindo navegação simulada e quatro instâncias. Testes de navegador atualizados, mas bloqueados pela ausência do Chromium/Playwright; Android físico não verificado. Próximo: Quadro D e IDs pendentes da Liga (RETOMADA.md).
+
 ## 02/01/2027 — 1.30.47: 50 missões da Liga dos Desbravadores
 
 - [GNJOY #288](https://ro.gnjoyamericas.com/pt/news/notice/288) confirma entrada Alberta 116/71, reset dos quadros 4h, Lammir, Yanoma e Quadro D. [Tabela LATAM](https://ragnaplace.com/pt/ro/wiki/browiki/liga_dos_desbravadores) confirma 30 missões A/B/C; [guia de dezembro](https://ragnaplace.com/pt/guides/liga-dos-desbravadores-melhores-missoes-por-nivel-e-o-que-comprar-5eca1987) publica 50 missões, EXP base/classe iguais por missão, moedas e níveis; todas as 50 fichas de objetivo abertas pelo ID LATAM. Quadro das 20 adicionais não confirmado; retorno da instância é referência, não reset automático. O nível 30–60 da Vila e 130 do Quarto Crescente são específicos da caçada/entrada, não nível do monstro.

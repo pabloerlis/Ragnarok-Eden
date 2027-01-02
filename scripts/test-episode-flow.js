@@ -266,7 +266,19 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   // Liga: independent objective, completion/delivery, eligibility and backup.
   run("profile().level=180;episodeAction({dataset:{action:'episode-league-browse'}})");
   assert.equal(run("leagueMissions().length"),50);
-  assert.match(run("episodePage()"),/Liga dos Desbravadores/);
+  assert.equal(run('view'),'league');
+  assert.match(run("activityDetailPage('league')"),/Liga dos Desbravadores/);
+  assert.match(run("activityDetailPage('league')"),/id="league-search"/);
+  run("switchView('activities')");
+  for(const target of ['league','instances','episodes'])assert.match(run('activitiesPage()'),new RegExp('data-view="'+target+'"'));
+  for(const board of ['Diárias','Semanais'])assert.match(run('activitiesPage()'),new RegExp('data-board="'+board+'"'));
+  run("episodeAction({dataset:{action:'episode-instance-browse'}})");
+  assert.equal(run('view'),'instances');
+  assert.equal(run("activityDetailPage('instances').match(/name=\"episode-daily\"/g).length"),4);
+  assert.doesNotMatch(run("activityDetailPage('instances')"),/id="episode-select"|Reiniciar marcações das diárias/);
+  for(const id of ['fazenda','sweety','jardim','ortus'])assert.match(run("activityDetailPage('instances')"),new RegExp('ep-17-2--daily--'+id));
+  run("episodeAction({dataset:{action:'episode-league-browse'}})");
+  assert.equal(run('view'),'league');
   assert.equal(run("leagueEligible(leagueMissions().find(q=>q.id===1057))"),false);
   assert.equal(run("leagueEligible(leagueMissions().find(q=>q.id===1097))"),true);
   assert.equal(run("leagueMissions().find(q=>q.id===1069).targets.length"),2);

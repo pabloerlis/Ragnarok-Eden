@@ -2058,7 +2058,7 @@ function refreshSide() {
   $('#side-version').textContent='Catálogo v'+db.version+' · '+db.quests.length+' missões';
   $('#side-boards').innerHTML=boards.map(b=>'<button data-board="'+esc(b)+'" aria-pressed="'+((b==='Todas'?!selectedBoards().length:selectedBoards().includes(b))&&view==='catalog')+'" class="'+((b==='Todas'?!selectedBoards().length:selectedBoards().includes(b))&&view==='catalog'?'active':'')+'">'+esc(boardName(b))+'<span class="board-count">'+(b==='Todas'?db.quests.length:db.quests.filter(q=>q.board===b).length)+'</span></button>').join('');
   $$('.sidebar-nav [data-view], .bottom-nav [data-view]').forEach(b=>{
-    const active=b.dataset.view===view||(view==='optimizer'&&b.dataset.view==='catalog');
+    const active=b.dataset.view===view||(view==='optimizer'&&b.dataset.view==='catalog')||(['episodes','league','instances'].includes(view)&&b.dataset.view==='activities');
     b.classList.toggle('active',active);
     if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
   });
@@ -2233,7 +2233,7 @@ function render() {
   const saved=$('.saved-disclosure');if(typeof saved?.open==='boolean')savedFiltersOpen=saved.open;
   const oldTools=$('.catalog-tools');if(typeof oldTools?.open==='boolean')toolsOpen=oldTools.open;
   setThemes();refreshSide();
-  $('#page').innerHTML=view==='guides'?boosterPage():view==='episodes'?episodePage():({catalog,plan:route,access:accessPage,settings,optimizer:optimizerPage})[view]();
+  $('#page').innerHTML=view==='guides'?boosterPage():view==='episodes'?episodePage():['league','instances'].includes(view)?activityDetailPage(view):view==='activities'?activitiesPage():({catalog,plan:route,access:accessPage,settings,optimizer:optimizerPage})[view]();
   syncingUI();
   if(sheetStack.length)renderSheet('refresh',focus);else if(focus) $(focus)?.focus?.({preventScroll:true});
   if(view==='catalog'){const chip=$('.filters .chip.active'),parent=chip?.parentElement;if(parent&&parent.scrollWidth>parent.clientWidth)parent.scrollLeft=Math.max(0,chip.offsetLeft-parent.offsetLeft-(parent.clientWidth-chip.offsetWidth)/2);}
@@ -2256,10 +2256,10 @@ function renderResults(resetLimit=true) {
   const clear=$('[data-action="clear-search"]');if(clear)clear.hidden=!getPrefs().query;
 }
 function switchView(v) {
-  if(!['catalog','plan','access','settings','optimizer','guides','episodes'].includes(v)||!db)return;
+  if(!['catalog','plan','access','settings','optimizer','guides','episodes','activities','league','instances'].includes(v)||!db)return;
   const changed=v!==view;
   if(changed&&sheetStack.length)sheetGoTo(0);
-  if(changed)clearSelection();view=v;if(v==='guides')boosterLoad();if(v==='episodes'){if(changed)episodeResetStage();episodeLoad();}if(v==='plan'&&routeInstanceKeys().length)episodeLoad();render();window.scrollTo(0,0);
+  if(changed)clearSelection();view=v;if(v==='guides')boosterLoad();if(v==='episodes'&&changed)episodeResetStage();if(['episodes','league','instances'].includes(v))episodeLoad();if(v==='plan'&&routeInstanceKeys().length)episodeLoad();render();window.scrollTo(0,0);
   if(changed) $('#page').focus?.({preventScroll:true});
 }
 // Bridge v2 reports actual transferred bytes; v1 only reports the final result.

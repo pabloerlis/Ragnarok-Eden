@@ -32,8 +32,16 @@ async function test(browser,width,mobile){
     await p.waitForFunction(()=>window.EdenVisuals?.stats().bundled===1);
     assert.match(await p.evaluate(()=>window.EdenVisuals.get('npc',4543)),/^data:image\/png;base64,/);
     assert.equal(await p.evaluate(()=>window.EdenVisuals.stats().total),0);
-    await nav('episodes').click();await p.locator('#episode-select').waitFor();
-    assert.equal(await nav('episodes').getAttribute('aria-current'),'page');
+    await nav('activities').click();
+    await p.locator('.activity-link[data-view=league]').click();await p.locator('#league-search').waitFor();
+    await noOverflow();
+    await p.locator('#page [data-view=activities]').click();
+    await p.locator('.activity-link[data-view=instances]').click();await p.locator('details[name=episode-daily]').first().waitFor();
+    assert.equal(await p.locator('details[name=episode-daily]').count(),4);
+    await noOverflow();
+    await p.locator('#page [data-view=activities]').click();
+    await p.locator('.activity-link[data-view=episodes]').click();await p.locator('#episode-select').waitFor();
+    assert.equal(await nav('activities').getAttribute('aria-current'),'page');
     assert.match(await p.locator('.episode-overview').first().textContent(),/Nível insuficiente/);
     const first=p.locator('#ep-17-1--intro--nihil');
     assert.ok(await first.isDisabled());
@@ -99,7 +107,7 @@ async function test(browser,width,mobile){
     await npc697.scrollIntoViewIfNeeded();
     await npc697.evaluate(async img=>{await img.decode();if(!img.naturalWidth)throw Error('Imagem NPC ausente');});
     await noOverflow();await p.screenshot({path:path.join(out,'episode-172-equipment-'+width+'.png')});
-    await p.reload();await p.waitForSelector('.board-list');await nav('episodes').click();await p.locator('#episode-select').waitFor();
+    await p.reload();await p.waitForSelector('.board-list');await nav('activities').click();await p.locator('.activity-link[data-view=episodes]').click();await p.locator('#episode-select').waitFor();
     assert.ok(await p.locator('#ep-17-1--intro--nihil').isChecked(),'progress after reload');
     await p.locator('#episode-select').selectOption('17-2');
     assert.ok(await prep.isChecked(),'17.2 progress after reload');
@@ -209,7 +217,7 @@ async function test(browser,width,mobile){
     assert.equal(await p.evaluate(()=>window.EdenVisuals.stats().local),2);
     assert.match(await p.evaluate(()=>window.EdenVisuals.get('mob',2912)),/^data:image\/png;base64,/);
     assert.ok(await p.locator('.board-plaque.visual-plaque img').first().isVisible());
-    await nav('episodes').click();await p.locator('#episode-select').selectOption('16-1');
+    await nav('activities').click();await p.locator('.activity-link[data-view=episodes]').click();await p.locator('#episode-select').selectOption('16-1');
     const npc=p.locator('.npc-reference img[alt="Andarilho Real"]');
     await npc.first().waitFor();assert.match(await npc.first().getAttribute('src'),/^data:image\/png;base64,/);
     await p.locator('[data-action="episode-tab"][data-key="equipment"]').click();
@@ -282,7 +290,7 @@ async function testPersonalCopy(browser){
     await page.waitForFunction(()=>window.EdenVisuals?.stats().bundled===3);
     assert.ok(await page.locator('#sync').isDisabled());
     await page.waitForFunction(()=>document.querySelector('.board-plaque.visual-plaque img')?.naturalWidth>0);
-    await page.locator('.bottom-nav [data-view="episodes"]').click();
+    await page.locator('.bottom-nav [data-view="activities"]').click();await page.locator('.activity-link[data-view=episodes]').click();
     await page.locator('#episode-select').selectOption('16-1');
     await page.waitForFunction(()=>document.querySelector('.npc-reference img[alt="Andarilho Real"]')?.naturalWidth>0);
     await page.locator('#episode-phase-familias').click();

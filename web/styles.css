@@ -1947,3 +1947,13 @@ html.sheet-open{overflow:hidden;overscroll-behavior:none}
 .episode-instance-controls{display:grid;gap:8px;min-width:0;padding:10px 0}
 .episode-instance-controls select{display:block;width:100%;max-width:100%;margin-top:5px}
 .episode-instance-controls p{margin:0}
+
+
+/* Repeatable content, directly accessible from the primary navigation. */
+[data-view=activities]{--nav-tone:var(--tone-episode)!important}
+.activity-links{display:grid;gap:8px;min-width:0}
+.activity-link{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:64px;white-space:normal;text-align:left;padding:12px 14px;background:var(--surface);color:var(--text);border:1px solid var(--line);border-radius:var(--ui-radius,12px);box-shadow:none}
+.activity-link>span:first-child{display:grid;gap:4px;min-width:0}
+.activity-link small{font-weight:400;color:var(--muted);font-size:.82rem;line-height:1.4}
+.activity-link>span:last-child{font-size:1.4rem;color:var(--gold-2)}
+.activity-link:focus-visible{outline:2px solid var(--tone-episode);outline-offset:2px}

@@ -120,7 +120,7 @@ function episodeInstanceChange(t){
   episodeInstanceSave(key,record,checks);episodeInstanceRerender(t,key);
 }
 // League objectives are a separate contract from each instance's own reward.
-let leagueOpen=false,leagueQuery='',leagueLevelOnly=true,leagueBoard='all',leagueSort='level';
+let leagueQuery='',leagueLevelOnly=true,leagueBoard='all',leagueSort='level';
 const leagueMissions=()=>episodeData?.league?.missions||[];
 const leagueKey=q=>'liga-'+q.id;
 const leagueSelectedKeys=()=>Object.keys(profile().leaguePlans||{}).filter(k=>profile().leaguePlans[k].selected);
@@ -165,7 +165,7 @@ function leagueCatalogRows(){
 function leaguePage(){
   const l=episodeData.league;if(!l)return '<p>Catálogo da Liga indisponível. Atualize o aplicativo.</p>';
   const coin=dropItemImage({id:l.coin.itemId,name:l.coin.name});
-  return '<section class="episode-overview"><h2>Liga dos Desbravadores</h2><p>Receba e entregue as missões no prédio de Alberta. Os quadros reiniciam às 4h; a instância tem seu próprio intervalo. Confirme a liberação no jogo antes de reiniciar. Lammir oferece teleporte por 20.000 zeny, ou gratuito em acessos elegíveis.</p>'+episodeNavi([l.entry])+'<div class="episode-visual">'+coin+'<span>'+externalLink(l.coin.source,l.coin.name)+' · #'+l.coin.itemId+(!coin?'<small>Imagem não instalada</small>':'')+'</span></div><p class="muted">Yanoma troca as moedas. Quadro D (conversão de itens) ainda não integrado. EXP e moedas de referência da Liga, separadas da instância.</p>'+externalLink(l.official,'Nota oficial')+' · '+externalLink(l.guide,'Guia de recompensas e níveis')+'</section>'+
+  return '<section class="episode-overview"><h2>Como participar</h2><p>Receba e entregue as missões no prédio de Alberta. Os quadros reiniciam às 4h; a instância tem seu próprio intervalo. Confirme a liberação no jogo antes de reiniciar. Lammir oferece teleporte por 20.000 zeny, ou gratuito em acessos elegíveis.</p>'+episodeNavi([l.entry])+'<div class="episode-visual">'+coin+'<span>'+externalLink(l.coin.source,l.coin.name)+' · #'+l.coin.itemId+(!coin?'<small>Imagem não instalada</small>':'')+'</span></div><p class="muted">Yanoma troca as moedas. Quadro D (conversão de itens) ainda não integrado. EXP e moedas de referência da Liga, separadas da instância.</p>'+externalLink(l.official,'Nota oficial')+' · '+externalLink(l.guide,'Guia de recompensas e níveis')+'</section>'+
     '<div class="search-dock" role="search"><label class="visually-hidden" for="league-search">Buscar na Liga</label><input id="league-search" type="search" placeholder="Buscar instância, alvo ou ID" value="'+esc(leagueQuery)+'"><label class="episode-daily-check"><input type="checkbox" id="league-eligible" '+(leagueLevelOnly?'checked':'')+'> Somente no meu nível</label><div class="episode-commands"><label>Quadro<select id="league-board">'+[['all','Todos'],['A','A'],['B','B'],['C','C'],['unknown','Não confirmado']].map(([k,v])=>'<option value="'+k+'" '+(leagueBoard===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label>Ordenar<select id="league-sort">'+[['level','Nível'],['xp','Maior EXP'],['coins','Mais moedas']].map(([k,v])=>'<option value="'+k+'" '+(leagueSort===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label></div><button class="secondary" data-action="episode-league-bulk">Adicionar elegíveis da busca à rota</button></div><div id="league-results">'+leagueCatalogRows()+'</div>';
 }
 function leagueRoutePanel(){
@@ -194,7 +194,7 @@ function leagueApply(t){
   }else return;
   leagueSave(q,next);render();const card=document.getElementById(k);if(card)card.open=true;
 }
-function leagueBrowse(){leagueOpen=true;switchView('episodes');}
+function leagueBrowse(){switchView('league');}
 function episodeInstancePanel(d){
   const i=d.instance;if(!i)return episodeVisuals(d);
   const ids=new Set(i.modes.flatMap(m=>m.mobIds));
@@ -225,7 +225,7 @@ function episodeLoad(){
   fetch('episodes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();})
     .then(data=>{if(!episodeValidate(data))throw Error('Dados de episódio inválidos');episodeData=data;})
     .catch(()=>{episodeError=true;})
-    .finally(()=>{episodeLoading=false;if(view==='episodes'||view==='plan')render();});
+    .finally(()=>{episodeLoading=false;if(['episodes','league','instances','plan'].includes(view))render();});
 }
 function episodeCurrent(){return episodeData?.episodes.find(e=>e.id===episodeId)||episodeData?.episodes[0];}
 function episodeResetStage(){episodePhaseId='';episodeSideId='';}
@@ -262,26 +262,45 @@ function episodeDaily(ep,checks){
   return '<section class="episode-overview"><strong>Missões complementares</strong><p>'+esc(ep.sideNote)+'</p></section>'+
     ep.side.map(p=>episodePhase(ep,p,checks,sideOpen===p.id,'side')).join('')+
     '<section class="episode-overview"><div class="episode-progress-heading"><strong>Diárias e instâncias repetíveis</strong><span>'+dailyDone+'/'+ep.daily.length+'</span></div><p>Controle manual do ciclo. Confirme o reinício no jogo antes de limpar as marcações; a campanha não é alterada.</p><button type="button" class="secondary" data-action="episode-reset-daily" '+(!resettable?'disabled':'')+'>Reiniciar marcações das diárias</button></section>'+
-    ep.daily.map(d=>{
+    ep.daily.map(d=>episodeDailyCard(ep,d,checks)).join('');
+}
+function episodeDailyCard(ep,d,checks){
       const key=episodeDailyKey(ep,d),done=checks.has(key);
       return '<details name="episode-daily" class="episode-phase"><summary><span><strong>'+esc(d.title)+'</strong><small>'+esc(d.npc+episodeLevelLabel(ep,d))+(done?(d.instance?.commonRewards?' · Chefe concluído':' · Concluída'):'')+(d.instance?.commonRewards&&checks.has(episodeInstanceCommonKey(key))?' · Jardineiras entregues':'')+'</small></span></summary><div class="episode-phase-body"><p><strong>Requisito:</strong> '+esc(d.requirement)+'</p><p>'+esc(d.text)+'</p><div class="episode-commands">'+episodeNavi(d.navi)+'</div>'+episodeInstancePanel(d)+(d.instance?'':'<p class="episode-reward">'+esc(d.reward)+'</p>')+(d.plannerQuestId&&db?.quests.some(q=>q.id===d.plannerQuestId)?'<button type="button" class="secondary" data-action="sheet-mission" data-id="'+esc(d.plannerQuestId)+'">Abrir no planejador ›</button><small class="muted">O checklist deste episódio é independente da rota.</small>':'')+(d.instance?episodeInstanceControls(ep,d):'<label class="episode-daily-check" for="'+esc(key)+'"><input id="'+esc(key)+'" type="checkbox" data-action="episode-check" data-id="'+esc(key)+'" '+(done?'checked ':'')+(profile().level<episodeEntryLevel(ep,d)?'disabled ':'')+'> Concluída neste ciclo</label>')+'</div></details>';
-    }).join('');
 }
 function episodeEquipment(ep,checks){
   const done=episodeProgress(ep,ep.main,checks).complete,available=profile().level>=ep.equipmentLevel;
   return '<section class="episode-overview"><strong>'+esc(ep.equipmentLabel)+' · nível '+ep.equipmentLevel+'</strong><p>'+esc(done?'Campanha marcada como concluída.':ep.equipmentRequirement+' Seu checklist ainda tem passos pendentes.')+' '+esc(available?'Nível para equipar o conjunto atingido.':'Seu personagem ainda não atingiu o nível para equipar o conjunto.')+'</p><p>'+esc(ep.equipmentNote)+'</p></section>'+
     ep.equipment.map(g=>'<details name="episode-equipment" class="episode-phase"><summary><span><strong>'+esc(g.title)+'</strong><small>'+esc(g.cost+episodeLevelLabel(ep,g))+'</small></span></summary><div class="episode-phase-body"><p>'+esc(g.text)+'</p>'+episodeVisuals(g)+'<div class="episode-commands">'+episodeNavi(g.navi)+'</div>'+(g.items?'<ul>'+g.items.map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+(g.note?'<p class="episode-reward">'+esc(g.note)+'</p>':'')+'</div></details>').join('');
 }
+// Primary activity hub: no episode selector or campaign steps needed.
+function activitiesPage(){
+  const link=(target,title,subtitle,board=false)=>'<button class="activity-link" '+(board?'data-board':'data-view')+'="'+esc(target)+'"><span><strong>'+esc(title)+'</strong><small>'+esc(subtitle)+'</small></span><span aria-hidden="true">›</span></button>';
+  return '<div class="episode-page"><div class="heading"><h1>Atividades</h1></div>'+mobileProfile()+
+    '<div class="activity-links">'+link('league','Liga dos Desbravadores','Missões, EXP e moedas')+
+    link('instances','Instâncias','Roteiros, chefes e recompensas')+
+    link('Diárias','Missões diárias','Caçadas e objetivos repetíveis',true)+
+    link('Semanais','Missões semanais','Objetivos de ciclo semanal',true)+
+    link('episodes','Episódios e quests','Campanhas, acessos e equipamentos')+'</div></div>';
+}
+function activityDetailPage(kind){
+  const isLeague=kind==='league',title=isLeague?'Liga dos Desbravadores':'Instâncias';
+  const head='<div class="episode-page"><div class="heading"><h1>'+title+'</h1></div>'+mobileProfile()+'<div class="episode-commands"><button class="secondary" data-view="activities">‹ Atividades</button><button class="secondary" data-view="plan">Minha rota ›</button></div>';
+  if(!episodeData)return head+(episodeError?'<div class="episode-overview"><p role="alert">Não foi possível ler o catálogo.</p><button data-action="episode-retry">Tentar novamente</button></div>':'<div class="loading" role="status">Carregando…</div>')+'</div>';
+  if(isLeague)return head+leaguePage()+'</div>';
+  const rows=episodeInstanceEntries(),checks=episodeChecks();
+  return head+'<section class="episode-overview"><p>'+rows.length+' instâncias com roteiro. Toque no nome para ver requisitos, modalidades e adicionar à rota.</p></section>'+
+    rows.map(({ep,d})=>episodeDailyCard(ep,d,checks)).join('')+'</div>';
+}
 function episodePage(){
   const head='<div class="episode-page"><div class="heading"><div><h1>Episódios e quests</h1><p>Campanhas, instâncias e equipamentos</p></div></div>'+mobileProfile();
   if(!episodeData)return head+(episodeError?'<div class="episode-overview"><p role="alert">Não foi possível ler o catálogo de episódios.</p><button data-action="episode-retry">Tentar novamente</button></div>':'<div class="loading" role="status">Carregando episódios…</div>')+'</div>';
-  if(leagueOpen)return head+'<button class="secondary" data-action="episode-league-close">‹ Episódios e acessos</button>'+leaguePage()+'</div>';
   const ep=episodeCurrent(),checks=episodeChecks();
   const tabs=episodeTabs(ep);
   if(!tabs.some(([key])=>key===episodeTab))episodeTab='main';
   const nav=tabs.length>1?'<div class="episode-tabs">'+tabs.map(([key,name])=>'<button type="button" data-action="episode-tab" data-key="'+key+'" aria-pressed="'+(episodeTab===key)+'">'+name+'</button>').join('')+'</div>':'';
   const selected='<label class="episode-select">Episódio ou acesso<select id="episode-select">'+episodeData.episodes.map(e=>'<option value="'+esc(e.id)+'" '+(e.id===ep.id?'selected':'')+'>'+esc(e.title)+'</option>').join('')+'</select></label>';
-  return head+'<div class="episode-commands"><button class="secondary" data-action="episode-league-browse">Liga dos Desbravadores ›</button></div>'+selected+'<section class="episode-overview"><div class="episode-progress-heading"><strong>Requisito · Nv. '+ep.minLevel+'</strong><span>'+esc(profile().level>=ep.minLevel?'Nível atingido':'Nível insuficiente')+'</span></div><p>'+esc(ep.requirement)+'</p><small>Progresso local por personagem; não consulta o servidor nem valida pré-requisitos automaticamente.</small></section>'+nav+
+  return head+'<div class="episode-commands"><button class="secondary" data-view="activities">‹ Atividades</button><button class="secondary" data-view="league">Liga dos Desbravadores ›</button><button class="secondary" data-view="instances">Instâncias ›</button></div>'+selected+'<section class="episode-overview"><div class="episode-progress-heading"><strong>Requisito · Nv. '+ep.minLevel+'</strong><span>'+esc(profile().level>=ep.minLevel?'Nível atingido':'Nível insuficiente')+'</span></div><p>'+esc(ep.requirement)+'</p><small>Progresso local por personagem; não consulta o servidor nem valida pré-requisitos automaticamente.</small></section>'+nav+
     (episodeTab==='daily'?episodeDaily(ep,checks):episodeTab==='equipment'?episodeEquipment(ep,checks):episodeStory(ep,checks))+
     '<details class="episode-phase episode-sources"><summary>Fontes LATAM e referências</summary><div class="episode-phase-body">'+ep.sources.map(s=>externalLink(s.url,s.name)).join('')+'<small>Dados pesquisados em '+esc(episodeData.updated)+'. As fontes comunitárias complementam os requisitos oficiais; confirme diálogos e recompensas em jogo.</small></div></details></div>';
 }
@@ -289,7 +308,7 @@ function episodeAction(b){
   const ep=episodeCurrent(),action=b.dataset.action;
   if(action==='episode-retry'){episodeError=false;episodeLoad();render();return;}
   if(action==='episode-league-browse'){leagueBrowse();return;}
-  if(action==='episode-league-close'){leagueOpen=false;render();return;}
+  if(action==='episode-league-close'){switchView('activities');return;}
   if(action==='episode-league-bulk'){
     const rows=leagueFiltered().filter(q=>leagueEligible(q)&&!leagueRecord(q).selected);
     if(!rows.length){toast('Nenhuma nova missão elegível.');return;}
@@ -298,10 +317,10 @@ function episodeAction(b){
     if(!persist())p.leaguePlans=old;render();return;
   }
   if(action==='episode-league-instance'){
-    leagueOpen=false;episodeId='17-2';episodeTab='daily';switchView('episodes');const c=document.getElementById('ep-17-2--daily--'+b.dataset.id);if(c?.closest('details')){c.closest('details').open=true;c.closest('details').scrollIntoView?.({block:'start'});}return;
+    switchView('instances');const c=document.getElementById('ep-17-2--daily--'+b.dataset.id);if(c?.closest('details')){c.closest('details').open=true;c.closest('details').scrollIntoView?.({block:'start'});}return;
   }
   if(action.startsWith('episode-league-')){leagueApply(b);return;}
-  if(action==='episode-instance-browse'){leagueOpen=false;episodeId='17-2';episodeTab='daily';switchView('episodes');return;}
+  if(action==='episode-instance-browse'){switchView('instances');return;}
   if(action.startsWith('episode-instance-')){episodeInstanceAction(b);return;}
   if(!ep)return;
   if(action==='episode-tab'&&episodeTabs(ep).some(([key])=>key===b.dataset.key)){episodeTab=b.dataset.key;render();return;}
@@ -331,7 +350,7 @@ function episodeChange(t){
     $('#league-results').innerHTML=leagueCatalogRows();return;
   }
   if(t.dataset?.action?.startsWith('episode-league-')){leagueApply(t);return;}
-  if(t.id==='episode-select'){leagueOpen=false;
+  if(t.id==='episode-select'){
     if(episodeData?.episodes.some(x=>x.id===t.value)){episodeId=t.value;episodeResetStage();episodeTab='main';render();}
     return;
   }
