@@ -68,6 +68,9 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
     for name,v in q["monsterReferences"].items():
         add("mob",v["id"],name,v["url"],{"type":"eden-monster","name":name},name in sprite_names)
     for quest in q["quests"]:
+        for code in quest["maps"] if quest["board"]=="130+" else []:
+            for v in q.get("boardMapMonsters",{}).get(code,{}).get("entries",[]):
+                add("mob",v["id"],v["name"],v["idSource"],{"type":"eden-monster","board":quest["board"],"quest":quest["id"],"map":code,"role":"board-map-monster"},bool(v.get("imagePath")))
         for v in quest.get("access",{}).get("visuals",[]):
             ref=q.get("itemReferences",{}).get(v["name"],{})
             local=bool(v.get("image")) or (v["kind"]=="mob" and v["name"] in sprite_names) or (v["kind"]=="item" and ref.get("id")==v["id"] and bool(ref.get("image")))

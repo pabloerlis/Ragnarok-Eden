@@ -43,12 +43,17 @@
     }
     return f;
   }
+  // Generic kill counters remain untouched; map monsters are search/filter candidates only.
+  function boardMapCandidates(q,db,maps=q.maps||[]){
+    if(q.board!=='130+'||!(q.objectives||[]).some(o=>normalize(o.action)==='cacar'&&(o.anyMonster||o.target==='Monstros do mapa')))return [];
+    return maps.flatMap(m=>(db.boardMapMonsters?.[m]?.entries||[]).map(v=>({action:'caçar',target:v.name,element:v.element,elementLevel:v.elementLevel,elementSource:db.boardMapMonsters[m].source,mapProfile:v})));
+  }
   function createIndex(db){
     const quests=db.quests||[], monsterMap=new Map(), maps=new Set(), graphNodes=new Set(), groups=new Set(), levels=new Set();
     for(const q of quests){
       levels.add(String(q.level));groups.add(q.group);
       for(const map of q.maps||[])maps.add(map);
-      for(const o of q.objectives||[]){
+      for(const o of [...(q.objectives||[]),...boardMapCandidates(q,db)]){
         if(normalize(o.action)!=='cacar'||o.anyMonster)continue;
         const key=normalize(o.target);
         if(!key)continue;
@@ -257,7 +262,9 @@
     }
     // Property, attack modifiers, race, size and name must describe the SAME objective.
     if(s.elements.size||s.monsters.size||s.attackElements.size||s.immuneElements.size||s.races.size||s.sizes.size||s.behaviors.size){
-      const matched=(q.objectives||[]).some(o=>{
+      const mapCandidates=boardMapCandidates(q,c.db,matchingMaps(q,c).filter(m=>!f.nearMap||c.distances.has(m)));
+      const objectives=(q.objectives||[]).filter(o=>!mapCandidates.length||o.target!=='Monstros do mapa');
+      const matched=[...objectives,...mapCandidates].some(o=>{
         if(normalize(o.action)!=='cacar'||o.anyMonster)return false;
         const names=[normalize(o.target),...(Array.isArray(o.aliases)?o.aliases.map(normalize):[])];
         if(s.monsters.size&&!names.some(n=>s.monsters.has(n)))return false;
@@ -265,7 +272,7 @@
         if(!any('elements',element))return false;
         if(s.attackElements.size&&![...s.attackElements].some(a=>affinityFor(c.db,o,a)>100))return false;
         if(s.immuneElements.size&&![...s.immuneElements].some(a=>affinityFor(c.db,o,a)===0))return false;
-        const p=profileFor(c.db,o);
+        const p=o.mapProfile||profileFor(c.db,o);
         if(s.races.size&&(!p||!s.races.has(raceGroup(p.race))))return false;
         if(s.sizes.size&&(!p||!s.sizes.has(p.size)))return false;
         if(s.behaviors.size&&(!p||!p.behavior?.some(b=>s.behaviors.has(b))))return false;
@@ -276,6 +283,6 @@
     return true;
   }
   function count(f){return keys.reduce((n,k)=>n+(f[k]?.length?1:0),0)+Number(Boolean(f.nearMap))+Number(f.minBase!=='')+Number(f.minJob!=='')+Number(hasLevelRange(f));}
-  const api=Object.freeze({keys,labels,empty,sanitize,createIndex,validForIndex,knownDistances,huntIndex,relatedHunts,relationIndex,relatedMissions,mapOpportunity,prepare,matches,distance,count,normalize,parseLevelBound,hasLevelRange,levelInRange});
+  const api=Object.freeze({keys,labels,empty,sanitize,createIndex,validForIndex,knownDistances,huntIndex,relatedHunts,relationIndex,relatedMissions,mapOpportunity,prepare,matches,distance,count,normalize,boardMapCandidates,parseLevelBound,hasLevelRange,levelInRange});
   if(typeof module==='object'&&module.exports)module.exports=api;else global.EdenFilters=api;
 })(typeof globalThis==='object'?globalThis:this);

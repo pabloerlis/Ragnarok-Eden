@@ -693,7 +693,21 @@ setImmediate(()=>{
   const drop=run("boardDropVisuals(db.quests.find(q=>q.objectives.some(o=>o.target==='Coração de Sereia')))");
   assert.match(drop,/Monstros que fornecem os itens/);
   assert.match(drop,/assets\/mobs\/obeaune.png/);
-  assert.match(run("boardMapMonsterVisuals(db.quests.find(q=>q.maps.includes('verus01')))"),/Monstros registrados nos mapas/);
+  assert.match(run("boardMapMonsterVisuals(db.quests.find(q=>q.maps.includes('verus01')))"),/Monstros do mapa · 3 fichas de combate/);
+  const odin=run("boardMapRoster('odin_past')");
+  assert.match(odin,/Angelgolt Rosa/);
+  assert.match(odin,/Sagrado 4/);
+  assert.match(odin,/Imune: Sagrado/);
+  assert.match(odin,/Plasma Espectral/);
+  const sauna=run("boardMapRoster('ba_bath')");
+  assert.match(sauna,/<img[^>]+alt="Carpa Escaldada"/);
+  assert.match(sauna,/Imagem pendente/);
+  const nogg=run("boardMapRoster('mag_dun03')");
+  assert.match(nogg,/Exterminador[^<]* <span[^>]*>Neutro 2/);
+  assert.doesNotMatch(nogg,/assets\/mobs\/exterminador.png/);
+  assert.equal(run("db.quests.find(q=>q.maps.includes('odin_past')).objectives.length"),1);
+  assert.match(run("mapSheetContent({map:'odin_past',id:db.quests.find(q=>q.maps.includes('odin_past')).id})"),/Monstros do mapa/);
+  for(const row of Object.values(data.boardMapMonsters).flatMap(r=>r.entries))assert.ok(knownKeys.has('mob:'+row.id));
   assert.match(run("boardNpcVisuals(db.quests.find(q=>q.npc==='Zeca'))"),/alt="Zeca"/);
   assert.match(run("boardNpcVisuals(db.quests.find(q=>q.npc==='Padre Lúcifer'))"),/Padre Lúcifer/);
   assert.match(run("boardNpcVisuals(db.quests.find(q=>q.npc==='Padre Lúcifer'))"),/<img[^>]+alt="Padre Lúcifer"/);
@@ -816,7 +830,7 @@ setImmediate(()=>{
   assert.match(run("visualSettings()"),/Mapas de missões <b>249\/257/);
   run("window.EdenVisuals.get=()=>''");
 
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>409/448','Variantes de NPC <b>3/5','Monstros do Éden <b>345/345','Itens do Éden <b>43/43','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52','Monstros dos mapas ilusionais <b>33/70'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>409/448','Variantes de NPC <b>3/5','Monstros do Éden <b>345/345','Monstros da placa 130+ <b>41/158','Itens do Éden <b>43/43','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52','Monstros dos mapas ilusionais <b>33/70'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>43\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");

@@ -2,6 +2,11 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.35 — 02/01/2027
+- Auditoria da placa avançada 130–190+: 33 missões, 35 mapas, 184 pares de população e 158 IDs distintos, todos com nível, HP, raça, tamanho, propriedade e nível elemental confirmados por tabelas de mapa LATAMRO ou RagnaPlace LATAM e fichas individuais por ID. Exterminador de Noggroad #20374 (Neutro 2), distinto de #1384 (Fogo 2); Bellare Elite do mapa #20688 não é a variante #20699; Caçador de Coração #20680 (Neutro 2) e #20682 (Sombrio 2) separados. População informativa não altera os contadores nem presume quais espécies o jogo aceita.
+- Fichas acessíveis na missão e janela do mapa, fraquezas, resistências, imunidades e dez multiplicadores. Filtros/busca em missões de abates genéricos passam a considerar a população documentada. As 41 imagens existentes por ID exato (18 de placas + 23 de episódios) são exibidas; 117 faltantes entram na fila direta 130+ e no importador privado. Nenhuma imagem nova adquirida. Fila geral 641 IDs, 343 missões, progresso e APK mantidos.
+- Próxima ação: completar os 117 rasters com acervo pessoal correspondente; sem insumo, retomar diárias locais das Ilusões. Chromium/Android físico pendentes.
+
 ## Lote 1.30.34 — 02/01/2027
 
 - Filtro solicitado pelo proprietário: seletor Nível → Intervalo de níveis com mínimo e máximo inclusivos, opcionais e independentes. Reage à digitação, valida inteiros de 1 a 300 e informa inversão. Compatível com placa, busca, XP e facetas alternativas; níveis exatos/múltiplos substituem a faixa. Preferências e presets persistem, progresso intacto. Visualização de missões futuras e aceitação elegível continuam independentes.

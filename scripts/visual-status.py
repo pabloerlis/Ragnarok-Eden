@@ -52,7 +52,7 @@ def render(repo):
         "",
         "## Prioridade: somente entidades diretas das placas",
         "",
-        "Entidades diretas das missões, sem pré-requisitos de mapa: placas, NPCs/objetos, alvos, itens e mapas de caça/entrega. Imagens disponíveis / total distinto; fontes de drop e exemplos de mapa são referências complementares.",
+        "Entidades diretas das missões, sem pré-requisitos de mapa: placas, NPCs/objetos, alvos, itens e mapas de caça/entrega. Imagens disponíveis / total distinto; fontes de drop são referências complementares. A placa 130+ inclui os IDs da população documentada dos 35 mapas, não somente os objetivos nomeados.",
         "",
         "| Grupo | Missões | " + " | ".join(LABELS) + " | Sem ID numérico |",
         "|---|---:|" + "---:|" * (len(KINDS) + 1),

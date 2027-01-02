@@ -192,9 +192,12 @@ def inventory(repo, include_access=True):
             kind="mob" if obj["action"]=="caçar" else "item"
             if kind=="mob" and (obj.get("anyMonster") or name=="Monstros do mapa"): continue
             refs=catalog["monsterReferences"] if kind=="mob" else catalog.get("itemReferences",{})
-            ref=refs.get(name,{})
+            ref=refs.get(name,{}) or (catalog.get("monsterProfiles",{}).get(name,{}) if kind=="mob" and board=="130+" else {})
             record(kind,name,f"{kind}:{ref['id']}" if ref else None,name in sprites if kind=="mob" else bool(ref.get("image")))
         for code in quest["maps"]:
+            if board=="130+":
+                for v in catalog.get("boardMapMonsters",{}).get(code,{}).get("entries",[]):
+                    record("mob",v["name"],f"mob:{v['id']}",bool(v.get("imagePath")))
             record("map",code,"map:"+code,((web/"assets/maps"/(code+".webp")).is_file() or (repo/"visuals/packed/assets/maps"/(code+".webp")).is_file()))
         boards[board].append({"id":quest["id"],"name":quest["name"],"entities":entities})
     plan["missionsByBoard"]=dict(boards)

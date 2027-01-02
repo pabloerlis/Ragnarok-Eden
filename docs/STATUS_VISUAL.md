@@ -2,16 +2,16 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.30.34** · **343** missões.
+- Catálogo: **1.30.35** · **343** missões.
 - Placas: **7/7**; pontos NPC/objeto cadastrados: **409/448**.
-- Monstros nomeados em missões e acessos: **365/414**; itens: **81/219**; mapas: **260/268**.
+- Monstros nomeados em missões e acessos: **388/550**; itens: **81/219**; mapas: **260/268**.
 - Arquivos raster locais/agrupados: **1241**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **11,344,870** bytes / 32 MiB.
+- Manifesto: **256/300** arquivos · **11,530,586** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
 
-Entidades diretas das missões, sem pré-requisitos de mapa: placas, NPCs/objetos, alvos, itens e mapas de caça/entrega. Imagens disponíveis / total distinto; fontes de drop e exemplos de mapa são referências complementares.
+Entidades diretas das missões, sem pré-requisitos de mapa: placas, NPCs/objetos, alvos, itens e mapas de caça/entrega. Imagens disponíveis / total distinto; fontes de drop são referências complementares. A placa 130+ inclui os IDs da população documentada dos 35 mapas, não somente os objetivos nomeados.
 
 | Grupo | Missões | Placas | NPC/objeto | Monstros | Itens | Mapas | Sem ID numérico |
 |---|---:|---:|---:|---:|---:|---:|---:|
@@ -20,7 +20,7 @@ Entidades diretas das missões, sem pré-requisitos de mapa: placas, NPCs/objeto
 | 70–99 | 47 | 1/1 | 24/24 | 62/62 | 2/2 | 41/41 | 0 |
 | 100–110 | 40 | 1/1 | 14/14 | 42/42 | 7/7 | 24/24 | 0 |
 | 120–140 | 44 | 1/1 | 10/10 | 53/53 | — | 25/25 | 0 |
-| 130+ | 33 | 1/1 | — | 14/14 | — | 35/35 | 0 |
+| 130+ | 33 | 1/1 | — | 41/158 | — | 35/35 | 0 |
 | Entrega | 20 | — | 1/1 | — | 20/20 | 1/1 | 0 |
 | Especiais | 74 | 1/1 | 1/1 | 74/74 | — | 72/72 | 0 |
 
@@ -35,7 +35,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 | 70–99 | 47 | 1/1 | 47/47 | 67/67 | 20/20 | 54/54 | 10 |
 | 100–110 | 40 | 1/1 | 30/30 | 43/43 | 10/10 | 37/37 | 7 |
 | 120–140 | 44 | 1/1 | 26/26 | 54/54 | 3/3 | 44/44 | 15 |
-| 130+ | 33 | 1/1 | 147/154 | 32/32 | 17/17 | 78/78 | 79 |
+| 130+ | 33 | 1/1 | 147/154 | 58/175 | 17/17 | 78/78 | 79 |
 | Entrega | 20 | — | 1/1 | — | 20/20 | 1/1 | 0 |
 | Especiais | 74 | 1/1 | 18/18 | 75/75 | 3/3 | 89/89 | 14 |
 | SJM | 22 | — | 22/22 | — | — | 23/23 | 1 |
@@ -43,7 +43,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 
 ## Fila de IDs estruturados
 
-- **527** IDs distintos sem imagem: NPC/objeto: 41, Monstros: 50, Itens: 436.
+- **641** IDs distintos sem imagem: NPC/objeto: 41, Monstros: 164, Itens: 436.
 - Objetos regionais sem ID numérico: **3/3** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.
 - **8** mapas sem imagem (códigos exatos), incluindo acessos independentes. Aparecem em mapPending; o recorte directPending só contém mapas das placas.
 - Ocorrências com imagem por classe de NPC/objeto scriptado, sem ID LATAM de navegação: **66** (separadas da contagem de IDs).

@@ -133,7 +133,7 @@ function routeSearchMatch(q,query=routeQuery){
     return [m,db.mapLabels?.[m],...(bio?['BioLab '+bio[1],'Bio '+bio[1]]:[])];
   });
   const hay=norm([q.name,q.group,q.npc,q.board,...mapTerms,...(Array.isArray(q.aliases)?q.aliases:[]),
-    ...q.objectives.flatMap(o=>[o.target,...(Array.isArray(o.aliases)?o.aliases:[])])].join(' '));
+    ...q.objectives.flatMap(o=>[o.target,...(Array.isArray(o.aliases)?o.aliases:[])]),...F.boardMapCandidates(q,db).map(o=>o.target)].join(' '));
   return terms.every(t=>hay.includes(t));
 }
 const searchedRoute=()=>selectedInRoute().filter(q=>routeSearchMatch(q));
@@ -322,7 +322,7 @@ function filtered() {
     const terms=s.split(/\s+/);
     const indexed=qs.map(q=>{
       const hay=norm([q.name,q.group,q.level,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),q.npc,q.npcCoord,q.access.title,q.access.navi,q.access.note,q.reviewNote,q.note,q.guideNote,q.repeat?.resetItem,
-        ...(Array.isArray(q.aliases)?q.aliases:[]),...q.objectives.flatMap(o=>[o.target,o.note,...(Array.isArray(o.aliases)?o.aliases:[])])].join(' '));
+        ...(Array.isArray(q.aliases)?q.aliases:[]),...q.objectives.flatMap(o=>[o.target,o.note,...(Array.isArray(o.aliases)?o.aliases:[])]),...F.boardMapCandidates(q,db).map(o=>o.target)].join(' '));
       return {q,hay};
     });
     qs=indexed.filter(({hay})=>terms.every(t=>hay.includes(t))).map(x=>x.q);
@@ -915,7 +915,7 @@ function mapDropConflictNote(code){
 function renderKnownMapDrops(id){
   return [...new Set([...Object.keys(db?.illusionMapDrops||{}),...Object.keys(db?.illusionSpecialBosses||{})])].map(code=>renderMapDrops(id,code)).join('');
 }
-function renderCombatCard(info){
+function renderCombatCard(info,thumbnail=""){
   if(!info)return '';
   const {stats,attacks,row}=info;
   const fields=stats?[[ 'Nível',stats.level ],['HP',stats.hp],['Raça',stats.race],['Tamanho',stats.size],['DEF',stats.def],['MDEF',stats.mdef],['Precisão necessária (100% acerto)',stats.hit],['Esquiva necessária (95%)',stats.flee],['Esquiva necessária alternativa (95%)',stats.alternateFlee?.value],['Classe',stats.classification],[stats.attackBasis==='base'?'ATQ base':'ATQ',stats.attack],[stats.attackBasis==='base'?'ATQM base':'ATQM',stats.magicAttack],['RES',stats.res],['MRES',stats.mres],['EXP base do monstro',stats.expBase],['EXP classe do monstro',stats.expJob],['ID LATAM',stats.id]].filter(([,v])=>v!=null&&v!==''):[];
@@ -926,7 +926,7 @@ function renderCombatCard(info){
   const statsGrid=rows=>'<dl class="combat-stats">'+rows.map(([label,value])=>'<div><dt>'+esc(label)+'</dt><dd>'+esc(typeof value==='number'?number(value):value)+'</dd></div>').join('')+'</dl>';
   const advanced=(attributes.length||behavior.length)?'<details class="combat-subsection"><summary>Atributos e comportamento</summary><div class="combat-subsection-body">'+(attributes.length?statsGrid(attributes):'')+(behavior.length?'<div class="combat-behavior">'+behavior.map(b=>'<span class="combat-hint behavior">'+esc(b)+'</span>').join('')+'</div>':'')+(stats.detailSource?'<p class="combat-legend">'+externalLink(stats.detailSource,'Fonte dos atributos e comportamento')+'</p>':'')+'</div></details>':'';
   const skillSection=skills.length?'<details class="combat-subsection"><summary>Habilidades registradas · '+skills.length+'</summary><div class="combat-subsection-body"><ul class="combat-skills">'+skills.map(skill=>'<li>'+esc(skill.name)+'</li>').join('')+'</ul><p class="combat-legend">Lista de habilidades documentadas, não garante uso em toda luta nem cobertura completa. Nomes mantidos conforme a fonte.</p>'+externalLink(stats.skillsSource,'Fonte das habilidades')+'</div></details>':stats?.skillsStatus==='unpublished'?'<p class="combat-legend">A fonte LATAM não publica dados de habilidades para este ID. Isso não significa que o monstro não tenha habilidades. '+externalLink(stats.skillsEvidence,'Consultar fonte')+'</p>':stats?'<p class="combat-legend">Habilidades individuais ainda não confirmadas.</p>':'';
-  return '<details class="combat-card"><summary><span class="combat-title">'+esc(info.name)+(info.element?' <span class="objective-element" data-element="'+esc(norm(info.element))+'">'+esc(info.element)+' '+esc(info.level||'')+'</span>':'')+'</span><span class="combat-hints">'+monsterCombatHint(info)+(aggression?'<span class="combat-hint behavior">'+esc(aggression)+'</span>':'')+'</span></summary>'+
+  return '<details class="combat-card"><summary>'+thumbnail+'<span class="combat-title">'+esc(info.name)+(info.element?' <span class="objective-element" data-element="'+esc(norm(info.element))+'">'+esc(info.element)+' '+esc(info.level||'')+'</span>':'')+'</span><span class="combat-hints">'+monsterCombatHint(info)+(aggression?'<span class="combat-hint behavior">'+esc(aggression)+'</span>':'')+'</span></summary>'+
     '<div class="combat-content">'+(fields.length?statsGrid(fields):'<p class="combat-legend">Atributos individuais (HP, raça, tamanho e defesas) ainda não registrados.</p>')+
     (attacks.length?'<div class="combat-grid" aria-label="Dano recebido por elemento de ataque">'+attacks.map(({attack,value})=>'<div class="combat-cell" data-effect="'+esc(norm(combatEffect(value)))+'"><span>'+esc(attack)+'</span><b>'+value+'%</b><small>'+combatEffect(value)+(value>0&&value!==100?' · '+(value>100?'+':'')+(value-100)+'%':'')+'</small></div>').join('')+'</div><p class="combat-legend">100% = dano normal; 0% = imunidade elemental. Valores antes dos demais modificadores de dano. Não incluem imunidades específicas de habilidades ou estados.</p>':'<p class="combat-legend">Não há dados elementais suficientes confirmados para este alvo. Nenhum multiplicador presumido.</p>')+
     advanced+skillSection+renderMonsterDrops(stats?.id,false,true)+renderKnownMapDrops(stats?.id)+(stats?.sourceNote?'<p class="combat-legend">'+esc(stats.sourceNote)+'</p>':'')+'<div class="source-list">'+[stats?externalLink(stats.source,'Ficha LATAM'):info.elementSource?externalLink(info.elementSource,'Propriedade do alvo'):null,row?externalLink(row.source,'Multiplicadores LATAM'):null,stats?.classificationSource?externalLink(stats.classificationSource,stats.expSource===stats.classificationSource?'Fonte da EXP e classificação':'Fonte da classificação'):null,stats?.expSource&&stats.expSource!==stats.classificationSource?externalLink(stats.expSource,'Fonte da EXP'):null].filter(Boolean).join(' · ')+'</div></div></details>';
@@ -968,9 +968,28 @@ function boardDropVisuals(q){
     return '<div class="map-section"><strong>'+esc(o.target)+'</strong>'+boardSupportMonsters(rel.monsters)+externalLink(rel.source,'Fonte do drop')+'</div>';
   }).join('')+'</details>';
 }
+// Exact map+ID roster. The map population is informational, not a new quest objective.
+function boardMapMonsterImage(v){
+  const imported=privateVisualThumbnail('mob',v.id,v.name);
+  if(imported)return imported;
+  const path=v.imagePath;
+  return typeof path==='string'&&/^assets\/(?:mobs\/[a-z0-9-]+|episode-visuals\/mob-\d+)\.png$/.test(path)?'<img class="monster-thumbnail" src="'+esc(visualAssetSrc(path))+'" alt="'+esc(v.name)+'" width="56" height="56" loading="lazy" decoding="async">':'';
+}
+function boardMapRoster(code){
+  const roster=db?.boardMapMonsters?.[code];if(!roster)return '';
+  return '<section class="map-section board-map-roster" data-board-roster="'+esc(code)+'"><h4>'+esc(db.mapLabels?.[code]||code)+'</h4><div class="combat-panel">'+roster.entries.map(v=>{
+    const img=boardMapMonsterImage(v),info=combatInfo(v.name,v.element,v.elementLevel,v,roster.source);
+    return renderCombatCard(info,img||'<small class="muted">Imagem pendente</small>');
+  }).join('')+'</div><small class="muted">População documentada do mapa, usada nos filtros de missões com abates genéricos; cada espécie pode não contar para a missão. '+externalLink(roster.source,'Fonte LATAM do mapa')+'</small></section>';
+}
 function boardMapMonsterVisuals(q){
   const maps=q.maps.filter(m=>Array.isArray(db.mapMonsters?.[m])&&db.mapMonsters[m].length);
-  return maps.length?'<details class="map-section board-map-monsters"><summary>Monstros registrados nos mapas</summary>'+maps.map(m=>'<div class="map-section"><strong>'+esc(db.mapLabels?.[m]||m)+'</strong>'+boardSupportMonsters(db.mapMonsters[m])+'</div>').join('')+'</details>':'';
+  if(!maps.length)return '';
+  if(q.board==='130+'&&maps.some(m=>db.boardMapMonsters?.[m])){
+    const total=new Set(maps.flatMap(m=>(db.boardMapMonsters?.[m]?.entries||[]).map(v=>v.id))).size;
+    return '<details class="map-section board-map-monsters"><summary>Monstros do mapa · '+total+' fichas de combate</summary>'+maps.map(boardMapRoster).join('')+'</details>';
+  }
+  return '<details class="map-section board-map-monsters"><summary>Monstros registrados nos mapas</summary>'+maps.map(m=>'<div class="map-section"><strong>'+esc(db.mapLabels?.[m]||m)+'</strong>'+boardSupportMonsters(db.mapMonsters[m])+'</div>').join('')+'</details>';
 }
 function boardNpcVisuals(q){
   if(!q.npcCoord||['daily','sjm'].includes(q.kind))return '';
@@ -1080,14 +1099,14 @@ function card(q,forceOpen=false,rewardKind='base',sheet=false) {
     '<div class="quest-context"><span>'+esc(title)+'</span></div>'+
     '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+nums+monsterReferenceLinks(q)+pendingItemLinks(q)+'</div>'+monsterCombatPanel(q)+
     '<div class="map-section"><div class="map-section-heading"><span>'+(q.kind==='delivery'?'Local da entrega':'Mapa'+(q.maps.length>1?'s':''))+'</span><span class="evidence '+(mapSourced?'sourced':'suggested')+'">'+esc(mapBadge)+'</span></div><div class="map-line">'+(q.maps.length?q.maps.map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)+(sheet?'<button class="sheet-map-open" data-action="sheet-map" data-id="'+id+'" data-map="'+esc(m)+'">Ver mapa ›</button>':'')+pendingMapLink(m)).join(''):'<span class="muted">Mapa a confirmar</span>')+'</div></div>'+
-    '<div class="access-row">'+accessTag(q)+'</div>'+
+    '<div class="access-row">'+accessTag(q)+'</div>'+(q.board==='130+'?boardMapMonsterVisuals(q):'')+
     (review?'<p class="review-note">'+esc(review)+'</p>':'')+
     '<dl class="rewards"><div><dt>XP base</dt><dd>'+number(q.xpBase)+'</dd></div><div><dt>XP classe</dt><dd>'+number(q.xpJob)+'</dd></div>'+(q.coins?'<div class="coin"><dt>Moedas do Éden</dt><dd>'+number(q.coins)+'</dd></div>':'')+'</dl>'+
     '<div class="actions"><button class="'+(s==='delivered'||(s==='available'&&locked)?'secondary':'primary')+'" data-action="advance" data-id="'+id+'">'+act+'</button><button class="secondary favorite-button" data-action="favorite" data-id="'+id+'" aria-pressed="'+Boolean(favorite(q))+'">'+(favorite(q)?'★ Favorita':'☆ Favoritar')+'</button><button class="secondary" data-action="'+(sheet?'sheet-details':'detail')+'" data-id="'+id+'" '+(sheet?'aria-haspopup="dialog"':'aria-expanded="'+expanded+'" aria-controls="details-'+id+'"')+'>'+(sheet?'Acesso e detalhes ›':expanded?'Fechar detalhes':'Detalhes')+'</button></div>'+
     relatedHuntPanel(q,relations,matchingHuntMaps,chosenMap)+
     (q.regionalNpcCoords?.length?'<div class="map-section"><div class="map-section-heading"><span>NPCs da história regional</span></div><p class="muted">'+esc(q.regionalNote||'')+'</p>'+q.regionalNpcCoords.map(coord=>'<div class="map-line">'+mapButton(coord.replace('/',' '))+'</div>'+npcReferenceLink(coord)).join('')+(q.regionalObjects||[]).map(regionalObjectVisual).join('')+'</div>':'')+
     (q.regionalTargetCoords?.length?'<details class="map-section"><summary>Pontos de interação · '+esc(db.npcReferences?.[q.regionalTargetCoords[0]]?.name||'Alvos regionais')+' ('+q.regionalTargetCoords.length+')</summary>'+q.regionalTargetCoords.map(coord=>'<div class="map-line">'+mapButton(coord.replace('/',' '))+'</div>'+npcReferenceLink(coord)).join('')+'</details>':'')+
-    boardNpcVisuals(q)+boardDropVisuals(q)+boardMapMonsterVisuals(q)+repeatInfo(q)+
+    boardNpcVisuals(q)+boardDropVisuals(q)+(q.board==='130+'?'':boardMapMonsterVisuals(q))+repeatInfo(q)+
     (sheet?'':'<div class="details" id="details-'+id+'" '+(expanded?'':'hidden')+'>'+missionDetails(q,imageCredit)+'</div>')+'</div></article>';
 
 }
@@ -1852,6 +1871,8 @@ function visualSettings(){
   const objects=Object.entries(db.regionalObjectReferences||{}),objectCount=objects.filter(([objectKey,r])=>Boolean(regionalObjectThumbnail({...r,objectKey}))).length;
   const targets=new Set([...Object.keys(window.EdenMobSprites||{}),...Object.keys(db.monsterReferences||{})]);
   const totalMonsters=[...targets].filter(target=>Boolean(monsterThumbnail({action:'caçar',target}))).length;
+  const advancedMonsters=new Map(Object.values(db.boardMapMonsters||{}).flatMap(p=>p.entries.map(v=>[v.id,v])));
+  const advancedCount=[...advancedMonsters.values()].filter(v=>Boolean(boardMapMonsterImage(v))).length;
   const items=Object.keys(db.itemReferences||{}),itemCount=items.filter(target=>Boolean(monsterThumbnail({action:'coletar',target}))).length;
   const accesses=[...db.quests.map(q=>q.access),...(db.standaloneAccesses||[])];
   const accessEntities=new Map(accesses.flatMap(a=>(a?.visuals||[]).filter(v=>v.kind!=='npc').map(v=>[v.kind+':'+v.id,v])));
@@ -1863,7 +1884,7 @@ function visualSettings(){
   const prerequisites=new Map(db.quests.flatMap(q=>accessRouteSteps(q.access).flatMap(s=>(s.visuals||[]).map(v=>[v.kind+':'+(v.id??v.name),v]))));
   const prerequisiteCount=[...prerequisites.values()].filter(v=>Boolean(accessRouteImage(v))).length;
   const maps=new Set([...db.quests.flatMap(q=>[...(q.maps||[]),...(q.access?.navi?[q.access.navi.split(' ')[0]]:[]),...[...(q.access?.steps||[]),...accessRouteSteps(q.access)].flatMap(s=>s.navi.map(n=>n.split(' ')[0]))]),...(db.standaloneAccesses||[]).flatMap(a=>[...a.maps,a.navi.split(' ')[0],...a.steps.flatMap(s=>s.navi.map(n=>n.split(' ')[0]))])]),mapCount=[...maps].filter(code=>Boolean(gitVisualThumbnail('map',code,code))).length;
-  return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+boards.length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+npcs.length+'</b></span>'+(variants.size?'<span>Variantes de NPC <b>'+variantsCovered+'/'+variants.size+'</b></span>':'')+'<span>Objetos regionais <b>'+objectCount+'/'+objects.length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+targets.size+'</b></span><span>Itens do Éden <b>'+itemCount+'/'+items.length+'</b></span><span>Mapas de missões <b>'+mapCount+'/'+maps.size+'</b></span><span>Itens/monstros de acesso <b>'+accessCount+'/'+accessEntities.size+'</b></span>'+(populationEntities.size?'<span>Monstros dos mapas ilusionais <b>'+populationCount+'/'+populationEntities.size+'</b></span>':'')+'<span>Entidades dos pré-requisitos <b>'+prerequisiteCount+'/'+prerequisites.size+'</b></span><span>Itens adicionais <b>'+stats.availableCounts.item+'</b></span><span>Mapas adicionais <b>'+(stats.availableCounts.map||0)+'</b></span></div>'+
+  return gitVisualSettings()+'<p><strong>'+stats.total+' imagens privadas</strong> neste dispositivo. '+stats.bundled+' imagens adicionais incorporadas ao pacote web.</p><div class="visual-coverage"><span>Placas <b>'+boardCount+'/'+boards.length+'</b></span><span>NPCs cadastrados <b>'+npcCount+'/'+npcs.length+'</b></span>'+(variants.size?'<span>Variantes de NPC <b>'+variantsCovered+'/'+variants.size+'</b></span>':'')+'<span>Objetos regionais <b>'+objectCount+'/'+objects.length+'</b></span><span>Monstros do Éden <b>'+totalMonsters+'/'+targets.size+'</b></span>'+(advancedMonsters.size?'<span>Monstros da placa 130+ <b>'+advancedCount+'/'+advancedMonsters.size+'</b></span>':'')+'<span>Itens do Éden <b>'+itemCount+'/'+items.length+'</b></span><span>Mapas de missões <b>'+mapCount+'/'+maps.size+'</b></span><span>Itens/monstros de acesso <b>'+accessCount+'/'+accessEntities.size+'</b></span>'+(populationEntities.size?'<span>Monstros dos mapas ilusionais <b>'+populationCount+'/'+populationEntities.size+'</b></span>':'')+'<span>Entidades dos pré-requisitos <b>'+prerequisiteCount+'/'+prerequisites.size+'</b></span><span>Itens adicionais <b>'+stats.availableCounts.item+'</b></span><span>Mapas adicionais <b>'+(stats.availableCounts.map||0)+'</b></span></div>'+
     (stats.problem?'<p class="error-text">'+esc(stats.problem)+'</p>':'')+(stats.bundleProblem?'<p class="error-text">'+esc(stats.bundleProblem)+'</p>':'')+
     (stats.local?'<small>'+stats.local+' imagem(ns) com procedência de arquivo local.</small>':'')+
     '<button data-action="visual-import" class="primary" '+(!stats.ready||stats.problem?'disabled':'')+'>Importar pacote de imagens</button><button data-action="visual-clear" class="secondary danger" '+(!stats.total?'disabled':'')+'>Remover imagens importadas</button><small>As imagens importadas ficam separadas do backup dos personagens. Mantenha uma cópia dos pacotes.</small>';
@@ -2003,7 +2024,7 @@ function mapSheetContent(f){
     Number(a.level>profile().level)-Number(b.level>profile().level)||Number(status(a)==='delivered')-Number(status(b)==='delivered')||a.name.localeCompare(b.name,'pt-BR'));
   const neighbors=(db.mapAdjacency?.[m]||[]).filter(x=>typeof x==='string');
   return '<section class="sheet-map-card"><div class="sheet-map-portrait">'+gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+'</div><div>'+mapButton(m)+pendingMapLink(m)+'</div></section>'+
-    mapAccessContent(m)+'<section class="sheet-section"><h3>Missões neste mapa</h3>'+(rows.length?rows.map(q=>'<button class="sheet-list-row" data-action="sheet-mission" data-id="'+esc(q.id)+'"><div class="sheet-list-text"><strong>'+esc(q.name)+'</strong><small>'+esc(plaqueLabel(q.board))+' · Nv. '+q.level+' · '+number(q.xpBase)+' XP base</small>'+compactObjectiveSummary(q.objectives)+'</div><span class="sheet-list-side">'+statusChip(q,status(q))+'<span aria-hidden="true">›</span></span></button>').join(''):'<p class="muted">Nenhuma missão de caça com esse mapa confirmado no catálogo.</p>')+'</section>'+
+    mapAccessContent(m)+(db.boardMapMonsters?.[m]?'<details class="map-section board-map-monsters"><summary>Monstros do mapa · '+db.boardMapMonsters[m].entries.length+' fichas</summary>'+boardMapRoster(m)+'</details>':'')+'<section class="sheet-section"><h3>Missões neste mapa</h3>'+(rows.length?rows.map(q=>'<button class="sheet-list-row" data-action="sheet-mission" data-id="'+esc(q.id)+'"><div class="sheet-list-text"><strong>'+esc(q.name)+'</strong><small>'+esc(plaqueLabel(q.board))+' · Nv. '+q.level+' · '+number(q.xpBase)+' XP base</small>'+compactObjectiveSummary(q.objectives)+'</div><span class="sheet-list-side">'+statusChip(q,status(q))+'<span aria-hidden="true">›</span></span></button>').join(''):'<p class="muted">Nenhuma missão de caça com esse mapa confirmado no catálogo.</p>')+'</section>'+
     (neighbors.length?'<section class="sheet-section"><h3>Mapas conectados</h3>'+neighbors.map(n=>'<button class="sheet-list-row" data-action="sheet-map" data-id="'+esc(f.id)+'" data-map="'+esc(n)+'"><div class="sheet-list-text"><strong>'+esc(db.mapLabels?.[n]||n)+'</strong><small>'+esc(n)+' · conexão registrada</small></div><span aria-hidden="true">›</span></button>').join('')+'<p class="muted">Acesso e passagem sujeitos às condições do jogo.</p></section>':'');
 }
 function sheetMeta(f,q){

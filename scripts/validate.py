@@ -511,6 +511,25 @@ for key, p in campaign_profiles.items():
     require("classification" not in p or p["classification"] in ("Normal","Chefe","MVP"), f"Classe de campanha inválida: {key}")
     require("attackBasis" not in p or p["attackBasis"]=="base", f"Tipo de ATQ inválido: {key}")
     validate_profile_details(p, key)
+# Advanced-board map monsters are exact map identities, independent of generic kill objectives.
+rosters=data.get("boardMapMonsters",{})
+advanced_maps={m for q in quests if q["board"]=="130+" for m in q["maps"]}
+require(set(rosters)==advanced_maps,"Cobertura de mapas da placa avançada incompleta")
+by_id={p["id"]:name for name,p in profiles.items()}
+for code,roster in rosters.items():
+    require(bool(re.fullmatch(rf"https://(?:latamro\.com/mapa/{code}/|ragnaplace\.com/(?:pt|en)/ro/latam/map/{code}(?:/[a-z0-9-]+)?)",roster["source"])),"Fonte LATAM de mapa inválida: "+code)
+    rows=roster["entries"]
+    require(bool(rows) and len({r["id"] for r in rows})==len(rows),"População sem identidade ou duplicada: "+code)
+    for v in rows:
+        ident=v["id"]
+        require(integer(ident,1) and v["idSource"]==f"https://latamro.com/monstro/{ident}/" and nonempty(v["name"]),"ID de monstro do mapa inválido")
+        require(v["element"] in chart["rows"] and integer(v["elementLevel"],1) and v["elementLevel"]<=4 and integer(v["level"],1),"Afinidade do monstro de mapa inválida")
+        require(integer(v.get("hp"),1) and nonempty(v.get("race")) and nonempty(v.get("size")),"Dados básicos de monstro de mapa incompletos")
+        require(v["source"]==roster["source"] or bool(re.fullmatch(rf"https://(?:latamro\.com/monstro/{ident}/|ragnaplace\.com/(?:pt|en|es|fr|zh-s)/ro/latam/mob/{ident}(?:/[a-z0-9-]+)?)",v["source"])),"Ficha de mapa de outro ID")
+        if "imagePath" in v:
+            path=v["imagePath"]
+            require(path==f"assets/episode-visuals/mob-{ident}.png" or path==sprites.get(by_id.get(ident)),"Imagem de monstro de mapa de outro ID")
+            require(asset_file(path).is_file(),"Imagem de monstro de mapa ausente: "+path)
 all_profiles = {p["id"]:p for p in [*profiles.values(), *campaign_profiles.values()]}
 special_ids=set()
 for code, bosses in data.get("illusionSpecialBosses",{}).items():

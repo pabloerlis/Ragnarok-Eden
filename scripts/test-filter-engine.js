@@ -158,3 +158,15 @@ assert.equal(F.sanitize({minLevel:'016',maxLevel:'301'}).minLevel,'16');
 assert.equal(F.sanitize({minLevel:'1.5',maxLevel:'301'}).maxLevel,'');
 assert.equal(F.validForIndex({...F.empty(),minLevel:'159',maxLevel:'191'},idx).minLevel,'159');
 console.log('OK: faixa inclusiva, limites opcionais, nível futuro, intervalos invertidos, validação e facetas combinadas.');
+
+// Advanced generic map kills use the exact roster for matching, not for creating objectives.
+const odinQuest=db.quests.find(q=>q.id==='130-190-passado-do-templo');
+const rMatch=(q,facets)=>F.matches(q,F.prepare({...F.empty(),...facets},db,200));
+assert.ok(rMatch(odinQuest,{monsters:['angelgolt rosa'],elements:['Sagrado']}));
+assert.ok(rMatch(odinQuest,{monsters:['angelgolt rosa'],immuneElements:['Sagrado']}));
+assert.ok(!rMatch(odinQuest,{monsters:['angelgolt rosa'],elements:['Fantasma']}));
+assert.ok(!rMatch(odinQuest,{monsters:['exterminador']}));
+assert.equal(odinQuest.objectives.length,1);
+assert.equal(F.boardMapCandidates(odinQuest,db).length,10);
+assert.ok(F.createIndex(db).monsters.some(o=>o.value==='angelgolt rosa'));
+console.log('OK: população da placa avançada em filtros combinados, sem alterar os objetivos.');

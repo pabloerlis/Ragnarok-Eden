@@ -153,6 +153,9 @@ assert not m["source_matches"]("object:inventado","https://ragnaplace.com/en/ro/
 advanced=next(q for q in plan["missionsByBoard"]["130+"] if q["name"]=="Sauna Meditatio")
 assert any(e["key"]=="npc:672" and e["status"]=="image" for e in advanced["entities"])
 assert {"npc:672","npc:583","npc:591","npc:596","npc:597","npc:609"} <= {e["key"] for e in advanced["entities"] if e["status"]=="image"}
+assert any(e["key"]=="mob:20646" and e["status"]=="image" for e in advanced["entities"])
+assert any(e["key"]=="mob:20643" and e["status"]=="pending" for e in advanced["entities"])
+assert any(r["key"]=="mob:20643" for r in plan["pending"])
 warehouse=next(q for q in plan["missionsByBoard"]["130+"] if q["name"]=="Armazém Tártaro II")
 assert {"npc:573","npc:575","npc:576","npc:577","npc:578"} <= {e["key"] for e in warehouse["entities"] if e["status"]=="image"}
 assert any(e["key"]=="map:ba_2whs01" for e in warehouse["entities"])
