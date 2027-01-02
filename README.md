@@ -20,6 +20,10 @@ Toque em **Quest indicada**, **Entrada por NPC** ou **Item de acesso** na ficha 
 
 Em **Placas → Nível → Intervalo de níveis**, informe o mínimo e/ou máximo (por exemplo, 160 e 190). Todos os níveis entre os limites, inclusive, aparecem imediatamente. Deixe um campo vazio para não impor aquele limite. A faixa combina com busca e demais filtros, é salva nas preferências/presets e não modifica o progresso. Missões acima do nível do personagem podem ser consultadas; aceitar em lote continua restrito às elegíveis.
 
+## Diárias da Estufa e Sauna (v1.30.44)
+
+Em **Placas → Diárias → 17.2 · Mansão de Varmunt**, Brincando com Pitayas (150+) tem um único contador de 20 abates, da cor sorteada no jogo; as cinco fichas de combate são alternativas, não metas cumulativas. Entre Água Quente e Fria (130+) exige 10 Empregadas de cano, 10 Auxiliares de balde e 5 Peças de Autômata Quebrada inseridas no inventário (guia: 30%, taxa ativa não confirmada). Peixe de Água Fervida (130+) exige 15 Marc e 15 Carpa Escaldados. Links internos no episódio, pré-requisitos, EXP e recompensas por missão. Imagem dos Sais de Banho B ainda pendente.
+
 ## Transmissores e Biblioteca (v1.30.43)
 
 Quatro diárias de nível 130 no grupo **17.2 · Mansão de Varmunt**: Transmissor sem Sinal (10 Comunicadores de Autômato), Limpeza na Biblioteca (20 Traças-de-Livro), Organizando Livros (20 Grimórios Errantes) e Coletando Sucata (20 Partes de Guardião). O comunicador é um item de missão que entra diretamente no inventário; a ficha da quest #17340 aponta 50%, enquanto o guia comunitário aponta 30%. Ambas as taxas são exibidas como divergentes, sem inventar uma quantidade de abates. Todos os recursos visuais diretos dessas quatro tarefas estão no acervo existente. Acesso aos pré-requisitos, links no episódio e buscas pela fonte dos itens na rota.

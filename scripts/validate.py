@@ -210,7 +210,7 @@ for q in quests:
                 p=known[0]
                 require((o["target"],o.get("element"),o.get("elementLevel"))==(p["name"],p["element"],p["elementLevel"]),f"Caçada divergente da ficha: {qid}")
             else:
-                require(qid=="daily-frozen-sort" and set(ids)=={3792,3793,3794,3795} and o.get("count")==10 and "element" not in o,f"Sorteio inválido: {qid}")
+                require(((qid=="daily-frozen-sort" and set(ids)=={3792,3793,3794,3795} and o.get("count")==10) or (qid=="daily-172-pitayas" and set(ids)==set(range(20649,20654)) and o.get("count")==20)) and "element" not in o,f"Sorteio inválido: {qid}")
             allowed={i for m in q["maps"] for i in supported_mob_ids(m)}
             require(set(ids)<=allowed,f"Alvo identificado fora dos mapas: {qid}")
         if o["action"]=="falar":
@@ -229,7 +229,11 @@ for q in quests:
         for c in q["collectionSources"]:
             require(c["itemId"] in [data["itemReferences"][o["target"]]["id"] for o in objs if o["action"]=="coletar"] and c["map"] in q["maps"] and c["mobId"] in supported_mob_ids(c["map"]) and str(c["mobId"]) in data["campaignMonsterProfiles"] and 0<c["percent"]<=100,f"Drop de coleta inválido: {qid}")
             if c.get("method")=="quest":
-                require(integer(c.get("questId"),1) and re.fullmatch(rf"https://ragnaplace\.com/[a-z-]+/ro/latam/item/{c['itemId']}(?:/[a-z0-9-]+)?",c["source"]) and 0<c.get("alternatePercent",0)<=100 and c["alternatePercent"]!=c["percent"] and c.get("alternateSource") in sources.values(),f"Drop de missão inválido: {qid}")
+                item_source=re.fullmatch(rf"https://ragnaplace\.com/[a-z-]+/ro/latam/item/{c['itemId']}(?:/[a-z0-9-]+)?",c["source"])
+                guide_source=c["source"] in sources.values() and re.fullmatch(rf"https://ragnaplace\.com/[a-z-]+/laro-pt/quest/{c.get('questId')}(?:/[a-z0-9-]+)?",c.get("questEvidence",""))
+                require(integer(c.get("questId"),1) and (item_source or guide_source),f"Drop de missão inválido: {qid}")
+                if item_source or "alternatePercent" in c or "alternateSource" in c:
+                    require(0<c.get("alternatePercent",0)<=100 and c["alternatePercent"]!=c["percent"] and c.get("alternateSource") in sources.values(),f"Taxa alternativa inválida: {qid}")
             else:
                 require(c.get("method","normal")=="normal" and c["source"]==f"https://latamro.com/monstro/{c['mobId']}/" and not any(k in c for k in ("questId","alternatePercent","alternateSource")),f"Drop comum inválido: {qid}")
     if "rewardItems" in q:

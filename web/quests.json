@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.43",
+  "version": "1.30.44",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-02",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -1289,7 +1289,10 @@
     "dailyLibraryLATAM": "https://ragnaplace.com/zh-s/ro/wiki/browiki/Sil%C3%AAncio_na_Biblioteca",
     "dailyTransmittersLATAM": "https://ragnaplace.com/en/ro/wiki/browiki/Legado_do_S%C3%A1bio",
     "dailyCommunicatorLATAM": "https://ragnaplace.com/en/ro/latam/item/1000232",
-    "dailyGardenMapLATAM": "https://ragnaplace.com/tl/ro/latam/map/ba_maison/varmunt-mansion-garden"
+    "dailyGardenMapLATAM": "https://ragnaplace.com/tl/ro/latam/map/ba_maison/varmunt-mansion-garden",
+    "dailySaunaLATAM": "https://ragnaplace.com/en/ro/wiki/browiki/Mist%C3%A9rio_na_Sauna",
+    "dailySaunaQuestLATAM": "https://ragnaplace.com/pt/laro-pt/quest/17376/entre-agua-quente-e-fria",
+    "dailyBathSaltLATAM": "https://ragnaplace.com/pt/ro/latam/item/100148"
   },
   "quests": [
     {
@@ -20332,6 +20335,466 @@
         }
       ],
       "guideNote": "Aceite e entregue com Tamarin após concluir Silêncio na Biblioteca. As Partes de Guardião são alvos de abate (HP 20), não uma coleta de itens."
+    },
+    {
+      "id": "daily-172-pitayas",
+      "name": "Brincando com Pitayas",
+      "board": "Diárias",
+      "group": "17.2 · Mansão de Varmunt",
+      "kind": "daily",
+      "level": 150,
+      "maps": [
+        "ba_lost"
+      ],
+      "npc": "Macieza",
+      "npcCoord": "ba_maison 306 206",
+      "xpBase": 1800000,
+      "xpJob": 1320000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMansionLATAM",
+        "officialMar31",
+        "advMap_ba_lost"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Legado do Sábio",
+        "navi": "sp_cor 255/285",
+        "note": "Conclua Legado do Sábio e confirme acesso à Estufa de Pitayas (ba_lost). A diária exige nível 150; a exigência exata do portal não foi confirmada. Não é a instância Fazenda de Pitayas.",
+        "steps": [
+          {
+            "label": "Lukie no Distrito COR",
+            "navi": [
+              "sp_cor 255/285"
+            ]
+          },
+          {
+            "label": "Resgatar no esgoto",
+            "navi": [
+              "ba_pw02 93/93"
+            ]
+          },
+          {
+            "label": "Passagem pela Usina Mágica",
+            "navi": [
+              "ba_pw01 14/115"
+            ]
+          },
+          {
+            "label": "Chegar à Mansão",
+            "navi": [
+              "ba_in01 20/319"
+            ]
+          },
+          {
+            "label": "Encontrar Tamarin",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Registrar-se como convidado",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          }
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao"
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Pitaya da cor sorteada",
+          "count": 20,
+          "mobIds": [
+            20649,
+            20650,
+            20651,
+            20652,
+            20653
+          ],
+          "aliases": [
+            "Pitaya Vermelha",
+            "Pitaya Amarela",
+            "Pitaya Azul",
+            "Pitaya Roxa",
+            "Pitaya Verde"
+          ],
+          "note": "Confirme a cor recebida de Macieza; apenas uma das cinco alternativas conta para a missão."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 1000103,
+          "name": "Vale Varmida",
+          "count": 2
+        }
+      ],
+      "guideNote": "O anúncio oficial cita a Pitaya Roxa (150+); o guia LATAM documenta o sorteio entre cinco cores. Mate 20 somente da cor recebida. As cinco fichas são alternativas, não objetivos cumulativos."
+    },
+    {
+      "id": "daily-172-sauna-agua",
+      "name": "Entre Água Quente e Fria",
+      "board": "Diárias",
+      "group": "17.2 · Mansão de Varmunt",
+      "kind": "daily",
+      "level": 130,
+      "maps": [
+        "ba_bath"
+      ],
+      "npc": "Caldira",
+      "npcCoord": "ba_bath 286 68",
+      "xpBase": 695812,
+      "xpJob": 487084,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailySaunaLATAM",
+        "dailyMansionLATAM",
+        "dailySaunaQuestLATAM",
+        "dailyBathSaltLATAM",
+        "advMap_ba_bath"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Mistério na Sauna — concluir investigação",
+        "navi": "ba_in01 384/38",
+        "note": "Conclua Legado do Sábio e Mistério na Sauna, incluindo o retorno final, para liberar as duas diárias.",
+        "steps": [
+          {
+            "label": "Lukie no Distrito COR",
+            "navi": [
+              "sp_cor 255/285"
+            ]
+          },
+          {
+            "label": "Resgatar no esgoto",
+            "navi": [
+              "ba_pw02 93/93"
+            ]
+          },
+          {
+            "label": "Passagem pela Usina Mágica",
+            "navi": [
+              "ba_pw01 14/115"
+            ]
+          },
+          {
+            "label": "Chegar à Mansão",
+            "navi": [
+              "ba_in01 20/319"
+            ]
+          },
+          {
+            "label": "Encontrar Tamarin",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Registrar-se como convidado",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          },
+          {
+            "label": "Iniciar no interior da Mansão — Fale com Esfriga e entre na sauna.",
+            "navi": [
+              "ba_in01 384/38"
+            ]
+          },
+          {
+            "label": "Falar com Esfriga na sauna — Siga o diálogo na entrada.",
+            "navi": [
+              "ba_bath 165/43"
+            ]
+          },
+          {
+            "label": "Investigar a caldeira — Encontre Caldira e conclua a conversa.",
+            "navi": [
+              "ba_bath 286/68"
+            ]
+          },
+          {
+            "label": "Encontrar Lukie — Saia da caldeira e avance até Lukie.",
+            "navi": [
+              "ba_bath 270/94"
+            ]
+          },
+          {
+            "label": "Voltar à entrada e ao vestiário — Relate a Esfriga; procure Lukie no vestiário para receber as armadilhas.",
+            "navi": [
+              "ba_bath 165/43",
+              "ba_bath 203/58"
+            ]
+          },
+          {
+            "label": "Instalar 4 armadilhas — Siga esta ordem de pontos: sudoeste, leste, noroeste, norte. Confirme cada instalação antes de ir ao próximo.",
+            "navi": [
+              "ba_bath 55/55",
+              "ba_bath 306/121",
+              "ba_bath 21/276",
+              "ba_bath 155/305"
+            ]
+          },
+          {
+            "label": "Resolver o mistério — Siga o chamado para a fonte e conclua a história.",
+            "navi": [
+              "ba_bath 286/298"
+            ]
+          }
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao",
+        "stepsSource": "https://ragnaplace.com/en/ro/wiki/browiki/Mist%C3%A9rio_na_Sauna"
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Empregada Quebrada (cano)",
+          "count": 10,
+          "mobIds": [
+            20633
+          ],
+          "element": "Neutro",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/20633/",
+          "aliases": [
+            "Empregada Quebrada"
+          ]
+        },
+        {
+          "action": "caçar",
+          "target": "Empregada Quebrada (balde)",
+          "count": 10,
+          "mobIds": [
+            20634
+          ],
+          "element": "Neutro",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/20634/",
+          "aliases": [
+            "Auxiliar Quebrada"
+          ]
+        },
+        {
+          "action": "coletar",
+          "target": "Peça de Autômata Quebrada",
+          "count": 5,
+          "note": "Inserida diretamente no inventário durante a missão."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 1000103,
+          "name": "Vale Varmida",
+          "count": 2
+        },
+        {
+          "id": 100148,
+          "name": "Sais de Banho B",
+          "count": 2
+        }
+      ],
+      "guideNote": "Derrote 10 Empregadas de cano e 10 Auxiliares de balde; obtenha também 5 peças de missão. Guia comunitário indica 30% por abate; taxa ativa não confirmada. Sais de Banho B constam no guia.",
+      "collectionSources": [
+        {
+          "itemId": 1000231,
+          "mobId": 20633,
+          "map": "ba_bath",
+          "method": "quest",
+          "questId": 17376,
+          "percent": 30,
+          "source": "https://ragnaplace.com/en/ro/wiki/browiki/Mist%C3%A9rio_na_Sauna",
+          "questEvidence": "https://ragnaplace.com/pt/laro-pt/quest/17376/entre-agua-quente-e-fria"
+        },
+        {
+          "itemId": 1000231,
+          "mobId": 20634,
+          "map": "ba_bath",
+          "method": "quest",
+          "questId": 17376,
+          "percent": 30,
+          "source": "https://ragnaplace.com/en/ro/wiki/browiki/Mist%C3%A9rio_na_Sauna",
+          "questEvidence": "https://ragnaplace.com/pt/laro-pt/quest/17376/entre-agua-quente-e-fria"
+        }
+      ]
+    },
+    {
+      "id": "daily-172-sauna-peixes",
+      "name": "Peixe de Água Fervida",
+      "board": "Diárias",
+      "group": "17.2 · Mansão de Varmunt",
+      "kind": "daily",
+      "level": 130,
+      "maps": [
+        "ba_bath"
+      ],
+      "npc": "Vahida",
+      "npcCoord": "ba_bath 288 68",
+      "xpBase": 722940,
+      "xpJob": 506070,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailySaunaLATAM",
+        "dailyMansionLATAM",
+        "advMap_ba_bath"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Mistério na Sauna — concluir investigação",
+        "navi": "ba_in01 384/38",
+        "note": "Conclua Legado do Sábio e Mistério na Sauna, incluindo o retorno final, para liberar as duas diárias.",
+        "steps": [
+          {
+            "label": "Lukie no Distrito COR",
+            "navi": [
+              "sp_cor 255/285"
+            ]
+          },
+          {
+            "label": "Resgatar no esgoto",
+            "navi": [
+              "ba_pw02 93/93"
+            ]
+          },
+          {
+            "label": "Passagem pela Usina Mágica",
+            "navi": [
+              "ba_pw01 14/115"
+            ]
+          },
+          {
+            "label": "Chegar à Mansão",
+            "navi": [
+              "ba_in01 20/319"
+            ]
+          },
+          {
+            "label": "Encontrar Tamarin",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Registrar-se como convidado",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          },
+          {
+            "label": "Iniciar no interior da Mansão — Fale com Esfriga e entre na sauna.",
+            "navi": [
+              "ba_in01 384/38"
+            ]
+          },
+          {
+            "label": "Falar com Esfriga na sauna — Siga o diálogo na entrada.",
+            "navi": [
+              "ba_bath 165/43"
+            ]
+          },
+          {
+            "label": "Investigar a caldeira — Encontre Caldira e conclua a conversa.",
+            "navi": [
+              "ba_bath 286/68"
+            ]
+          },
+          {
+            "label": "Encontrar Lukie — Saia da caldeira e avance até Lukie.",
+            "navi": [
+              "ba_bath 270/94"
+            ]
+          },
+          {
+            "label": "Voltar à entrada e ao vestiário — Relate a Esfriga; procure Lukie no vestiário para receber as armadilhas.",
+            "navi": [
+              "ba_bath 165/43",
+              "ba_bath 203/58"
+            ]
+          },
+          {
+            "label": "Instalar 4 armadilhas — Siga esta ordem de pontos: sudoeste, leste, noroeste, norte. Confirme cada instalação antes de ir ao próximo.",
+            "navi": [
+              "ba_bath 55/55",
+              "ba_bath 306/121",
+              "ba_bath 21/276",
+              "ba_bath 155/305"
+            ]
+          },
+          {
+            "label": "Resolver o mistério — Siga o chamado para a fonte e conclua a história.",
+            "navi": [
+              "ba_bath 286/298"
+            ]
+          }
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao",
+        "stepsSource": "https://ragnaplace.com/en/ro/wiki/browiki/Mist%C3%A9rio_na_Sauna"
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Marc Escaldado",
+          "count": 15,
+          "mobIds": [
+            20644
+          ],
+          "element": "Água",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/20644/"
+        },
+        {
+          "action": "caçar",
+          "target": "Carpa Escaldada",
+          "count": 15,
+          "mobIds": [
+            20646
+          ],
+          "element": "Água",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/monstro/20646/"
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 1000103,
+          "name": "Vale Varmida",
+          "count": 2
+        }
+      ],
+      "guideNote": "Aceite e entregue com Vahida após concluir Mistério na Sauna."
     }
   ],
   "mapLabels": {
@@ -21096,7 +21559,10 @@
     "dailyLibraryLATAM": "Silêncio na Biblioteca — bROWiki LATAM",
     "dailyTransmittersLATAM": "Legado do Sábio — transmissores",
     "dailyCommunicatorLATAM": "Comunicador de Autômato — item de missão #17340",
-    "dailyGardenMapLATAM": "Jardim da Mansão — mapa LATAM"
+    "dailyGardenMapLATAM": "Jardim da Mansão — mapa LATAM",
+    "dailySaunaLATAM": "Mistério na Sauna — diárias e recompensas",
+    "dailySaunaQuestLATAM": "Entre Água Quente e Fria — ficha LATAM #17376",
+    "dailyBathSaltLATAM": "Sais de Banho B — item LATAM #100148"
   },
   "mapMonsters": {
     "ecl_fild01": [
@@ -22770,7 +23236,7 @@
   },
   "routeDataAudit": {
     "date": "2026-12-21",
-    "elementsVerified": 374,
+    "elementsVerified": 378,
     "combatObjectives": 392,
     "elementsUnresolved": 46,
     "elementConflicts": 0,
@@ -28160,6 +28626,11 @@
       "id": 1000232,
       "url": "https://ragnaplace.com/pt/ro/latam/item/1000232",
       "identitySource": "https://ragnaplace.com/en/ro/latam/item/1000232"
+    },
+    "Peça de Autômata Quebrada": {
+      "id": 1000231,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1000231",
+      "identitySource": "https://ragnaplace.com/en/ro/wiki/browiki/Mist%C3%A9rio_na_Sauna"
     }
   },
   "dropRelations": {

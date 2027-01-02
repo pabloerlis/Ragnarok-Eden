@@ -745,7 +745,7 @@ setImmediate(()=>{
 
   run("delete window.EdenPackedVisuals;delete window.EdenMobSprites");
 
-  assert.equal(Object.keys(data.itemReferences).length,62);
+  assert.equal(Object.keys(data.itemReferences).length,63);
   const sea=data.quests.find(q=>q.id==='daily-sea-essencias');
   assert.equal(sea.objectives[0].target,'Essência Abismal');
   assert.equal(sea.objectives[0].count,10);
@@ -777,7 +777,7 @@ setImmediate(()=>{
   assert.match(run("monsterCombatPanel(db.quests.find(q=>q.id==='daily-frozen-sort'))"),/Gazeti de Cristal/);
   assert.match(run("monsterCombatPanel(db.quests.find(q=>q.id==='daily-frozen-sort'))"),/Cristal de Gelo/);
   assert.match(run("card(db.quests.find(q=>q.id==='daily-turtle-memoria'),true)"),/tur_d04_i 26\/167/);
-  assert.equal(data.quests.filter(q=>q.kind==='daily').length,54);
+  assert.equal(data.quests.filter(q=>q.kind==='daily').length,57);
   for(const shard of fs.readdirSync('web').filter(x=>/^packed-visuals-\d+\.js$/.test(x)).sort())vm.runInContext(fs.readFileSync('web/'+shard,'utf8'),context);
   for(const [id,mob,level,map,xp,job,element] of [
     ['daily-172-armazem',20682,160,'ba_2whs01',4431108,3101760,'Sombrio'],
@@ -823,6 +823,22 @@ setImmediate(()=>{
   assert.match(txPanel,/inserção direta no inventário/);assert.match(txPanel,/50% · guia: 30%/);assert.doesNotMatch(txPanel,/Drop base:/);
   assert.match(run("monsterThumbnail({action:'coletar',target:'Comunicador de Autômato'})"),/src="data:image\/png;base64,/);
   assert.equal(run("routeSearchMatch(db.quests.find(q=>q.id==='daily-172-transmissor'),'beta quebrada')"),true);
+
+  const pitayas=data.quests.find(q=>q.id==='daily-172-pitayas');
+  assert.equal(pitayas.objectives.length,1);
+  assert.equal(pitayas.objectives[0].count,20);
+  assert.deepEqual(pitayas.objectives[0].mobIds,[20649,20650,20651,20652,20653]);
+  assert.deepEqual([pitayas.level,pitayas.xpBase,pitayas.xpJob,pitayas.rewardItems[0].count],[150,1800000,1320000,2]);
+  assert.equal(run("F.questCombatObjectives(db.quests.find(q=>q.id==='daily-172-pitayas'),db).filter(o=>o.action==='caçar').length"),5);
+  assert.match(run("monsterCombatPanel(db.quests.find(q=>q.id==='daily-172-pitayas'))"),/Pitaya Roxa/);
+  const sauna172=data.quests.find(q=>q.id==='daily-172-sauna-agua');
+  assert.deepEqual(sauna172.objectives.map(o=>o.count),[10,10,5]);
+  assert.deepEqual(sauna172.collectionSources.map(c=>c.mobId),[20633,20634]);
+  const saunaPanel=run("collectionSourcePanel(db.quests.find(q=>q.id==='daily-172-sauna-agua'))");
+  assert.match(saunaPanel,/guia: 30%/);assert.match(saunaPanel,/também alvo da caçada/);
+  assert.doesNotMatch(saunaPanel,/NaN|Drop base:/);
+  assert.match(run("monsterThumbnail({action:'coletar',target:'Peça de Autômata Quebrada'})"),/src="data:image\/png;base64,/);
+  assert.deepEqual(data.quests.find(q=>q.id==='daily-172-sauna-peixes').objectives.map(o=>o.count),[15,15]);
 
   run('delete window.EdenPackedVisuals');
 
@@ -954,9 +970,9 @@ setImmediate(()=>{
   assert.match(run("visualSettings()"),/Mapas de missões <b>249\/257/);
   run("window.EdenVisuals.get=()=>''");
 
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>409/453','Variantes de NPC <b>3/5','Monstros do Éden <b>345/345','Monstros da placa 130+ <b>41/158','Itens de missões <b>43/62','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52','Monstros dos mapas ilusionais <b>33/70'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>409/453','Variantes de NPC <b>3/5','Monstros do Éden <b>345/345','Monstros da placa 130+ <b>41/158','Itens de missões <b>43/63','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52','Monstros dos mapas ilusionais <b>33/70'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
-  assert.match(run("visualSettings()"),/Itens de missões <b>43\/62/);
+  assert.match(run("visualSettings()"),/Itens de missões <b>43\/63/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");
   // Mission ranges are live, inclusive, persisted, and independent of eligibility.
   run("var savedRangePrefs=JSON.stringify(getPrefs()), savedRangeLevel=profile().level, savedRangeView=view, savedRangeProgress=JSON.stringify(profile().progress); state.prefs={...getPrefs(),...cleanFilterSet({})}; profile().level=170; view='catalog'");

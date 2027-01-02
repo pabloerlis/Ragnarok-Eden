@@ -1,5 +1,11 @@
 # Continuidade do Ragnarok Eden
 
+## 02/01/2027 — 1.30.44: Estufa e Sauna
+
+- [Aventuras na Mansão](https://ragnaplace.com/en/ro/wiki/browiki/Aventuras_na_Mans%C3%A3o) e [GNJOY #308](https://ro.gnjoyamericas.com/pt/news/notice/308): Pitayas 150+, 20 abates de uma única cor, 1.800.000/1.320.000 EXP, 2 Vales; anúncio oficial cita Roxa, guia cita sorteio. Macieza #774. Cinco fichas #20649–20653, um contador e uma recompensa; a escolha da cor não é persistida. Estufa ba_lost não é Fazenda.
+- [Mistério na Sauna](https://ragnaplace.com/en/ro/wiki/browiki/Mist%C3%A9rio_na_Sauna) e [quest #17376](https://ragnaplace.com/pt/laro-pt/quest/17376/entre-agua-quente-e-fria): 130+, Caldira #591 (10+10, 5 peças #1000231, 695.812/487.084 EXP, 2 Vales e 2 Sais #100148 conforme guia) e Vahida #595 (15+15, 722.940/506.070 EXP, 2 Vales). Peças inseridas no inventário, 30% no guia, taxa ativa inconclusiva; não criar contadores de abates extras. Evitada duplicação das fichas de combate.
+- 384 missões, 57 diárias e 1 semanal. 653 IDs gerais e 117 avançados pendentes; Sais #100148 acrescentado à fila, demais imagens diretas reaproveitadas. Testes offline e validador; Chromium/Android físico e interop Java não verificados. Sem novo raster/APK. Próximo passo: instâncias repetíveis 17.2 (RETOMADA.md).
+
 ## 02/01/2027 — 1.30.43: transmissores e biblioteca
 
 - [Aventuras na Mansão — bROWiki LATAM](https://ragnaplace.com/en/ro/wiki/browiki/Aventuras_na_Mans%C3%A3o): Transmissor sem Sinal (949.720/664.800 EXP, 10 comunicadores), Limpeza na Biblioteca (910.040/637.040 EXP, 20 Traças), Organizando Livros (934.000/653.800 EXP, 20 Grimórios), Coletando Sucata (500.000/500.000 EXP, 20 Partes de Guardião). Todas 130+, 2 Vales e ciclo às 4h. NPCs Alpha #775, Bibliotecária #726 e Tamarin #792. História dos transmissores e Silêncio na Biblioteca até entrega final, respectivamente.

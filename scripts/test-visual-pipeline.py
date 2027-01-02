@@ -19,10 +19,10 @@ assert len({r["key"] for r in plan["pending"]}) == len(plan["pending"])
 assert all(not r["historicalLocal"] for r in plan["pending"])
 assert len(plan["identified"]) == plan["coverage"]["unique"]
 assert plan["coverage"]["unresolvedQuestItemNames"]==0
-assert plan["coverage"]["instanceVisualOccurrences"]==102
+assert plan["coverage"]["instanceVisualOccurrences"]==114
 from collections import Counter
 assert Counter(r["name"] for r in plan["instanceVisuals"])=={
-    "Skia Nerius":25,"Pilha de Pólvora":47,"Objeto Suspeito":23,"Arivero Yuhrik":6,"Luz azul (passagem)":1}
+    "Skia Nerius":28,"Pilha de Pólvora":53,"Objeto Suspeito":26,"Arivero Yuhrik":6,"Luz azul (passagem)":1}
 assert not any(r["name"] in ("Mutantes (história)","Pilha de Pólvora","Objeto Suspeito","Arivero Yuhrik") for r in plan["unresolved"])
 assert all(any(r["id"]==ident and r["historicalLocal"] for r in plan["identified"] if r["kind"]=="mob") for ident in (20348,20349,20350))
 assert not any(r["name"]=="Skia Nerius" and r["context"].get("step")=="skia" for r in plan["unresolved"])
@@ -98,9 +98,9 @@ sjm_npcs={e["key"]:e["status"] for q in plan["missionsByBoard"]["SJM"] for e in 
 assert len(sjm_npcs)==22
 assert sum(s=="image" for s in sjm_npcs.values())==22  # fechado em 1.30.1
 daily_npcs={e["key"]:e["status"] for q in direct["missionsByBoard"]["Diárias"] for e in q["entities"] if e["kind"]=="npc" and (e["key"] or "").startswith("npc:")}
-assert len(daily_npcs)==35
+assert len(daily_npcs)==38
 assert any(e["kind"]=="npc" and e["status"]=="identity" for q in plan["missionsByBoard"]["Diárias"] for e in q["entities"])
-assert sum(s=="image" for s in daily_npcs.values())==17
+assert sum(s=="image" for s in daily_npcs.values())==20
 assert all(daily_npcs["npc:"+str(i)]=="pending" for i in (5450,1824,1765,7579))
 agency=next(q for q in plan["missionsByBoard"]["Diárias"] if q["id"]=="daily-agency-iz-d05-i")
 assert {e["key"] for e in agency["entities"] if e["kind"]=="mob"}=={f"mob:{v['id']}" for v in json.loads((root/"web/quests.json").read_text())["illusionMapPopulations"]["iz_d05_i"]["entries"]}
@@ -109,9 +109,9 @@ frozen=next(q for q in plan["missionsByBoard"]["Diárias"] if q["id"]=="daily-fr
 assert {e["key"] for e in frozen["entities"] if e["kind"]=="mob"}=={"mob:3792","mob:3793","mob:3794","mob:3795"}
 assert daily_npcs["npc:573"]=="image"
 for q in direct["missionsByBoard"]["Diárias"]:
-    if q["id"] in ("daily-172-armazem","daily-172-subsolo","daily-172-transmissor","daily-172-tracas","daily-172-livros","daily-172-sucata"):
+    if q["id"] in ("daily-172-armazem","daily-172-subsolo","daily-172-transmissor","daily-172-tracas","daily-172-livros","daily-172-sucata","daily-172-pitayas","daily-172-sauna-peixes"):
         assert all(e["status"]=="image" for e in q["entities"])
-for qid,keys in [("daily-172-faxina-usina",{"mob:20688"}),("daily-172-bioeletronica",{"mob:20692"})]:
+for qid,keys in [("daily-172-faxina-usina",{"mob:20688"}),("daily-172-bioeletronica",{"mob:20692"}),("daily-172-sauna-agua",{"item:100148"})]:
     q=next(q for q in direct["missionsByBoard"]["Diárias"] if q["id"]==qid)
     assert {e["key"] for e in q["entities"] if e["status"]=="pending"}==keys
 assert daily_npcs["npc:2954"]=="image"  # Kenna #84, lote 1.30.1

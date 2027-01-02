@@ -995,8 +995,9 @@ function collectionSourcePanel(q){
     const p=db?.campaignMonsterProfiles?.[c.mobId];if(!p)return '';
     const image=populationImage(p);
     const questDrop=c.method==='quest';
-    const rate=questDrop?'Item de missão · inserção direta no inventário · ficha #'+c.questId+': '+number(c.percent)+'% · guia: '+number(c.alternatePercent)+'% · taxa ativa não confirmada':'Drop base: '+number(c.percent)+'%';
-    return '<div class="combat-support"><small>'+esc(rate)+' · '+esc(db.mapLabels?.[c.map]||c.map)+' · não é objetivo de abates</small>'+renderCombatCard(combatInfo(p.name,p.element,p.elementLevel,p,p.source),image||'<small class="muted">Imagem pendente</small>')+externalLink(c.source,questDrop?'Ficha do item de missão':'Fonte LATAM do drop')+(questDrop?' · '+externalLink(c.alternateSource,'Guia comunitário LATAM'):'')+'</div>';
+    const rate=questDrop?'Item de missão · inserção direta no inventário · '+(c.alternatePercent!=null?'ficha #'+c.questId+': '+number(c.percent)+'% · guia: '+number(c.alternatePercent)+'%':'guia: '+number(c.percent)+'%')+' · taxa ativa não confirmada':'Drop base: '+number(c.percent)+'%';
+    const alreadyHunted=q.objectives.some(o=>o.mobIds?.includes(c.mobId));
+    return '<div class="combat-support"><small>'+esc(p.name)+' · '+esc(rate)+' · '+esc(db.mapLabels?.[c.map]||c.map)+' · '+(alreadyHunted?'também alvo da caçada':'não é objetivo de abates')+'</small>'+(alreadyHunted?'':renderCombatCard(combatInfo(p.name,p.element,p.elementLevel,p,p.source),image||'<small class="muted">Imagem pendente</small>'))+externalLink(c.source,questDrop?(c.alternateSource?'Ficha do item de missão':'Guia comunitário LATAM'):'Fonte LATAM do drop')+(c.alternateSource?' · '+externalLink(c.alternateSource,'Guia comunitário LATAM'):'')+(c.questEvidence?' · '+externalLink(c.questEvidence,'Ficha da missão #'+c.questId):'')+'</div>';
   }).filter(Boolean);
   return rows.length?'<section class="combat-panel"><h3>Monstros que fornecem os itens</h3>'+rows.join('')+'</section>':'';
 }
