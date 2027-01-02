@@ -190,3 +190,11 @@ const local=db.quests.find(q=>q.id==='daily-sea-peixes');
 assert.ok(F.mapOpportunity(local,db,'iz_d05_i',180).groups[0].rows.some(r=>r.quest.id===agency.id));
 assert.equal(agency.objectives.length,1);
 console.log('OK: Agência, população do piso correto, filtros, 100 abates únicos e oportunidade de mapa.');
+
+const weeklyQuest=db.quests.find(q=>q.kind==='weekly');
+assert.equal(F.weeklyCandidates(weeklyQuest,db).length,4);
+assert.ok(rMatch(weeklyQuest,{boards:['Semanais'],monsters:['cecilia'],elements:['Neutro']}));
+assert.ok(!rMatch(weeklyQuest,{boards:['Diárias']}));
+assert.ok(!rMatch(weeklyQuest,{monsters:['bafome caotico']}));
+assert.equal(weeklyQuest.objectives.length,1);
+console.log('OK: variantes semanais de consulta, categoria separada e contador único.');

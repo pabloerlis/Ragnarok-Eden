@@ -5,7 +5,7 @@
   const compareText = (a,b) => collator.compare(String(a??''),String(b??''));
   const normalize = value => String(value??'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
   const compareNames = (a,b) => compareText(a.name,b.name)||compareText(a.id,b.id);
-  const boardOrder=['1–39','40–69','70–99','100–110','120–140','130+','Especiais','Entrega','SJM','Diárias'];
+  const boardOrder=['1–39','40–69','70–99','100–110','120–140','130+','Especiais','Entrega','SJM','Diárias','Semanais'];
   const modes=['proximity','xp','job','xpQuest','jobQuest','board','element','efficiency','az','level','map'];
   const boardRank=b=>{const i=boardOrder.indexOf(b);return i<0?boardOrder.length:i;};
   const distinct = values => [...new Set(values.filter(Boolean))];
@@ -293,7 +293,7 @@
       const checks=new Set(progress(q)?.checks||[]);
       (q.objectives||[]).forEach((o,index)=>{
         if(checks.has(index))return;
-        const hunt=normalize(o.action)==='cacar', shared=hunt&&step.maps?.length===1;
+        const hunt=normalize(o.action)==='cacar', shared=hunt&&!q.weeklyGuide&&step.maps?.length===1;
         const key=shared?JSON.stringify(['hunt',normalize(o.target)]):JSON.stringify([q.id,index]);
         if(!groups.has(key))groups.set(key,{key,target:o.target,action:o.action,element:canonicalElement(o.element),refs:[],max:null,total:null});
         const g=groups.get(key);g.refs.push({id:q.id,name:q.name,index,count:o.count??null});

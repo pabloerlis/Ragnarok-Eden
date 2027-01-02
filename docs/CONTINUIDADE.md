@@ -1,5 +1,11 @@
 # Continuidade do Ragnarok Eden
 
+## 02/01/2027 — 1.30.40: purificação semanal do Labirinto no planejador
+
+- Slot único weekly-maze-purificacao (nível 170), categoria Semanais. Reutiliza a tabela semanal verificada na nota oficial #228, sem converter as quatro purificações em quatro missões. O objetivo e a recompensa aparecem conforme escolha da missão recebida; há 2.500.000 EXP base e 1.625.000 classe por ciclo. NPCs Agnes e Silvano, quatro IDs de combate 20521–20524, itens 25781–25784.
+- Escolha persistente por personagem, bloqueada após abate; novo ciclo manual limpa a variante, sem dia de reset arbitrário. Progressão bloqueada sem seleção inclusive em sugestões e guia; busca e filtros consultam alternativas, guia não une contadores semanais com diários. Backup e reconciliação rejeitam variante inválida. 372 missões / 45 diárias / 1 semanal. 652 IDs pendentes gerais, 117 da placa avançada. Nenhum raster/APK novo; navegador/Android físico não testados. Próxima etapa: auditar caçadas de mapas avançados, ver RETOMADA.md.
+
+
 ## 02/01/2027 — 1.30.39: Agência Ilusional no planejador
 
 - Nove novas diárias, uma por Ilusão. [Tabela comunitária LATAM](https://ragnaplace.com/pt/ro/wiki/browiki/Cavernas_Ilusionais) confirma cadastro Joel (47/228), 100 abates, níveis 100–180, EXP base/classe e reinício às 4h. Sem validação ao vivo no Nidhogg. ID LATAM de Joel não confirmado; coordenadas alternativas da Lua/Gelo preservadas. Sem supor reset por Água Mineral (regra da SJM).

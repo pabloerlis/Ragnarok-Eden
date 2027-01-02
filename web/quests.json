@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.39",
+  "version": "1.30.40",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-02",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -19145,6 +19145,47 @@
         "resetHour": 4
       },
       "agencyGuide": "ilusao-labirinto"
+    },
+    {
+      "id": "weekly-maze-purificacao",
+      "name": "Purificação semanal",
+      "board": "Semanais",
+      "group": "Ilusão do Labirinto",
+      "kind": "weekly",
+      "level": 170,
+      "maps": [
+        "prt_mz03_i"
+      ],
+      "npc": "Agnes",
+      "npcCoord": "prt_maze01 97/25",
+      "deliveryNpc": "Silvano",
+      "deliveryCoord": "prt_maze01 101/25",
+      "xpBase": 2500000,
+      "xpJob": 1625000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMaze",
+        "illus-labirinto"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Labirinto",
+        "note": "Conclua a investigação inicial e fale com Agnes para receber uma das quatro purificações."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Purificação sorteada",
+          "count": 1,
+          "variantRequired": true
+        }
+      ],
+      "weeklyGuide": "ilusao-labirinto",
+      "repeat": {
+        "frequency": "weekly"
+      },
+      "boss": true
     }
   ],
   "mapLabels": {

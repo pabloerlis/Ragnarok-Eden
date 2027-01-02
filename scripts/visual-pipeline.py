@@ -201,10 +201,16 @@ def inventory(repo, include_access=True):
                 record("npc",ref["name"],f"npc:{ref['id']}",bool(ref.get("image")))
                 continue
             kind="mob" if obj["action"]=="caçar" else "item"
-            if kind=="mob" and (obj.get("anyMonster") or name=="Monstros do mapa"): continue
+            if kind=="mob" and (obj.get("anyMonster") or obj.get("variantRequired") or name=="Monstros do mapa"): continue
             refs=catalog["monsterReferences"] if kind=="mob" else catalog.get("itemReferences",{})
             ref=refs.get(name,{}) or (catalog.get("monsterProfiles",{}).get(name,{}) if kind=="mob" and board=="130+" else {})
             record(kind,name,f"{kind}:{ref['id']}" if ref else None,name in sprites if kind=="mob" else bool(ref.get("image")))
+        if quest.get("weeklyGuide"):
+            w=next(a["weekly"] for a in catalog["standaloneAccesses"] if a["id"]==quest["weeklyGuide"])
+            for v in w["variants"]:
+                b=next(b for b in catalog["illusionSpecialBosses"][quest["maps"][0]] if b["id"]==v["mobId"])
+                record("mob",b["name"],f"mob:{b['id']}")
+                item=v["reward"];record("item",item["name"],f"item:{item['id']}")
         if quest.get("agencyGuide"):
             record("npc","Joel (cadastro em prontera 47/228)",None)
             agency=next(a["agency"] for a in catalog["standaloneAccesses"] if a["id"]==quest["agencyGuide"])
@@ -464,7 +470,7 @@ def main():
     if args.command == "plan":
         args.out.parent.mkdir(parents=True, exist_ok=True)
         if args.direct:
-            eligible=[m for b,ms in report["missionsByBoard"].items() if b not in ("SJM","Diárias") and (not args.board or b==args.board) for m in ms]
+            eligible=[m for b,ms in report["missionsByBoard"].items() if b not in ("SJM","Diárias","Semanais") and (not args.board or b==args.board) for m in ms]
             keys={e["key"] for m in eligible for e in m["entities"] if e["status"]=="pending"}
             report["directPending"]=[r for r in report["pending"]+report["mapPending"]+report["objectPending"] if r["key"] in keys]
             report["directScope"]=args.board or "Placas do Éden"
@@ -475,7 +481,7 @@ def main():
         print(f'Imagens históricas: {c["historicalNamedMonsters"]}; bundle público: {c["publicBundle"]}; Git por ID: {c["gitIndexed"]}; IDs pendentes: {c["missingUnique"]}; ocorrências sem ID em episódios: {c["unresolved"]}; itens Éden sem ID: {c["unresolvedQuestItemNames"]}; envelope: {c["encryptedEnvelope"]}.')
         pending=report["pending"]+report["mapPending"]+report["objectPending"]
         if args.board or args.direct:
-            missions=report["missionsByBoard"].get(args.board) if args.board else [m for board,ms in report["missionsByBoard"].items() if board not in ("SJM","Diárias") for m in ms]
+            missions=report["missionsByBoard"].get(args.board) if args.board else [m for board,ms in report["missionsByBoard"].items() if board not in ("SJM","Diárias","Semanais") for m in ms]
             if missions is None: p.error("Placa não encontrada")
             from collections import Counter
             unique={(e["kind"],e["key"] or e["name"]):e for m in missions for e in m["entities"]}

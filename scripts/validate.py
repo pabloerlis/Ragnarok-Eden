@@ -158,19 +158,27 @@ for q in quests:
     level = q.get("level")
     require(integer(level, 1) and level <= 300, f"Nível inválido: {qid}")
     board, kind = q.get("board"), q.get("kind")
-    require(kind in {"plate","special","delivery","sjm","daily"}, f"Tipo inválido: {qid}")
+    require(kind in {"plate","special","delivery","sjm","daily","weekly"}, f"Tipo inválido: {qid}")
     if kind == "plate":
         require(board in boards and boards[board][0] <= level <= boards[board][1], f"Placa e nível inconsistentes: {qid}")
     else:
-        require(board == {"special":"Especiais","delivery":"Entrega","sjm":"SJM","daily":"Diárias"}[kind], f"Placa especial inconsistente: {qid}")
-    if kind in {"sjm","daily"}:
+        require(board == {"special":"Especiais","delivery":"Entrega","sjm":"SJM","daily":"Diárias","weekly":"Semanais"}[kind], f"Placa especial inconsistente: {qid}")
+    if kind in {"sjm","daily","weekly"}:
         repeat=q.get("repeat",{})
-        require(repeat.get("frequency")=="daily" and nonempty(q.get("npc")) and coordinate(q.get("npcCoord")), f"Caçada repetível inválida: {qid}")
+        require(repeat.get("frequency")==("weekly" if kind=="weekly" else "daily") and nonempty(q.get("npc")) and coordinate(q.get("npcCoord")), f"Caçada repetível inválida: {qid}")
         if kind=="sjm":
             require(repeat.get("resetHour")==4 and repeat.get("resetItem")=="Água Mineral" and repeat.get("resetCount")==3, f"Reinício SJM inválido: {qid}")
             require(len(q.get("objectives",[]))==1 and q["objectives"][0].get("anyMonster") is True and q["objectives"][0].get("count")==80, f"Objetivo SJM inválido: {qid}")
     else:
         require("repeat" not in q, f"Recorrência fora da categoria: {qid}")
+    if kind=="weekly":
+        a=next((a for a in standalone_accesses if a["id"]==q.get("weeklyGuide")),None)
+        require(a is not None and "weekly" in a and qid=="weekly-maze-purificacao","Guia semanal inválido")
+        w=a["weekly"]
+        require(q["level"]==a["level"] and q["maps"]==a["maps"] and q["npcCoord"]==w["coord"] and q.get("deliveryCoord")==w["deliveryCoord"] and q["access"]["title"]==a["title"] and all(q[k]==w[k] for k in ("npc","deliveryNpc","xpBase","xpJob")),"Dados semanais divergentes")
+        require(q["repeat"]=={"frequency":"weekly"} and q["objectives"]==[{"action":"caçar","target":"Purificação sorteada","count":w["count"],"variantRequired":True}] and "rewardItems" not in q and w["source"] in q["sources"],"Objetivo semanal inválido")
+    else:
+        require("weeklyGuide" not in q and not any(o.get("variantRequired") for o in q["objectives"]),"Variante semanal fora da categoria")
     if "agencyGuide" in q:
         a=next((a for a in standalone_accesses if a["id"]==q["agencyGuide"]),None)
         require(a is not None and "agency" in a,f"Guia da Agência inválido: {qid}")
@@ -246,10 +254,12 @@ for q in quests:
 agency_guides=[q["agencyGuide"] for q in quests if "agencyGuide" in q]
 require(len(agency_guides)==len(set(agency_guides)) and set(agency_guides)=={a["id"] for a in standalone_accesses if "agency" in a},"Cobertura das caçadas da Agência incompleta ou duplicada")
 
+require(sum(q["kind"]=="weekly" for q in quests)==1,"Slot semanal ausente ou duplicado")
+
 # External visual references are data page links, not embedded third-party images.
 monster_refs = data.get("monsterReferences", {})
 require(isinstance(monster_refs, dict), "Referências de monstros inválidas")
-named_targets = {o["target"] for q in quests for o in q["objectives"] if o["action"] == "caçar" and not o.get("anyMonster") and not o.get("mobIds") and o["target"] != "Monstros do mapa"}
+named_targets = {o["target"] for q in quests for o in q["objectives"] if o["action"] == "caçar" and not o.get("anyMonster") and not o.get("variantRequired") and not o.get("mobIds") and o["target"] != "Monstros do mapa"}
 for target, ref in monster_refs.items():
     require(target in named_targets and isinstance(ref, dict), f"Referência de monstro fora do catálogo: {target}")
     require(integer(ref.get("id"), 1) and nonempty(ref.get("url")), f"Referência de monstro incompleta: {target}")
@@ -269,7 +279,7 @@ for element, levels in chart["rows"].items():
         require(bool(re.fullmatch(r"https://ragnaplace\.com/pt/ro/latam/(?:element-table|mob/\d+(?:/[a-z0-9-]+)?)", row["source"])), "Fonte da tabela inválida")
 for q in quests:
     for o in q["objectives"]:
-        if o["action"] == "caçar" and not o.get("anyMonster") and not o.get("mobIds") and o["target"] != "Monstros do mapa":
+        if o["action"] == "caçar" and not o.get("anyMonster") and not o.get("variantRequired") and not o.get("mobIds") and o["target"] != "Monstros do mapa":
             require(o.get("element") in chart["rows"] and str(o.get("elementLevel")) in chart["rows"][o["element"]], f"Alvo nomeado sem afinidade: {o['target']}")
 profiles = data["monsterProfiles"]
 require(isinstance(profiles,dict) and set(profiles) == named_targets, "Fichas de monstros não cobrem exatamente o catálogo")

@@ -20,13 +20,17 @@ Toque em **Quest indicada**, **Entrada por NPC** ou **Item de acesso** na ficha 
 
 Em **Placas → Nível → Intervalo de níveis**, informe o mínimo e/ou máximo (por exemplo, 160 e 190). Todos os níveis entre os limites, inclusive, aparecem imediatamente. Deixe um campo vazio para não impor aquele limite. A faixa combina com busca e demais filtros, é salva nas preferências/presets e não modifica o progresso. Missões acima do nível do personagem podem ser consultadas; aceitar em lote continua restrito às elegíveis.
 
+## Purificação semanal do Labirinto (v1.30.40)
+
+Em **Placas → Semanais** ou no guia de acesso do Labirinto, abra Purificação semanal (nível 170). Escolha o alvo recebido de Agnes, nunca as quatro opções juntas. A seleção define uma meta de abate, ficha de combate e recompensa de três itens específicos; EXP base 2.500.000 e EXP classe 1.625.000 por missão. A entrega é com Silvano. A escolha é salva por personagem, fica bloqueada após o abate e é limpa ao iniciar manualmente outro ciclo. Não há dia de reinício confirmado. A rota soma a EXP apenas uma vez por ciclo.
+
 ## Agência Ilusional (v1.30.39)
 
 Em **Placas → Diárias**, filtre o grupo Agência Ilusional, ou abra a caçada diretamente no guia de acesso da Ilusão. As nove tarefas de nível 100–180 têm uma única meta de 100 abates no mapa indicado e EXP de missão. Cadastre-se com Joel em Prontera (47, 228). A fonte comunitária LATAM indica reinício às 4h; confirme no servidor antes de reiniciar manualmente o checklist. O segundo piso do Mar exige nível 180, e o segundo piso da Tartaruga exige 150. Fichas dos monstros do mapa ajudam a escolher munição e elemento, sem acrescentar objetivos. As diárias locais relacionadas são sugeridas separadamente; nenhum progresso é completado automaticamente.
 
 ## Diárias de Ursinho, Mar e Labirinto (v1.30.38)
 
-Revisadas as 15 diárias: três do Ursinho, quatro do Mar e oito do Labirinto. **Amostra de Essências** acrescenta a coleta de 10 Essências Abismais com Jeremias no primeiro piso (140+). As recompensas de todas as 15 são exibidas, e o Labirinto indica Andrea para a retirada e Silvano para a entrega. Em **Acessos → Ilusão do Labirinto → Purificações semanais**, consulte as quatro alternativas, fichas de combate e recompensas; Agnes sorteia somente uma por semana. A seleção semanal ainda não entra no checklist diário.
+Revisadas as 15 diárias: três do Ursinho, quatro do Mar e oito do Labirinto. **Amostra de Essências** acrescenta a coleta de 10 Essências Abismais com Jeremias no primeiro piso (140+). As recompensas de todas as 15 são exibidas, e o Labirinto indica Andrea para a retirada e Silvano para a entrega. Em **Acessos → Ilusão do Labirinto → Purificações semanais**, consulte as quatro alternativas, fichas de combate e recompensas; Agnes sorteia somente uma por semana. A seleção semanal entrou no planejador em 1.30.40, separada das diárias.
 
 ## Diárias de Lua, Gelo, Vampiro e Tartaruga (v1.30.37)
 
@@ -172,7 +176,7 @@ Em **Expansões**, escolha quantas placas e quantas missões/etapas podem perman
 ## Estrutura
 
 - `web/index.html`, `web/styles.css`, `web/app.js`, `web/route-engine.js`, `web/filter-engine.js`: aplicação web sem WebGL nem dependências externas.
-- `web/quests.json`: catálogo de 371 entradas (304 do Éden e 67 missões complementares).
+- `web/quests.json`: catálogo de 372 entradas (304 do Éden e 68 missões complementares).
 - `web/manifest.json`: arquivos, tamanho e hashes SHA-256 para atualização.
 - `android/`: projeto Gradle do aplicativo-base Android.
 - `scripts/manifest.py` e `scripts/validate.py`: geração e validação do pacote de conteúdo.

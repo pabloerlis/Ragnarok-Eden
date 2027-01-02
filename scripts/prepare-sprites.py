@@ -15,7 +15,7 @@ def filename(name):
     return re.sub(r"[^a-z0-9]+", "-", unicodedata.normalize("NFKD", name).encode("ascii", "ignore").decode().lower()).strip("-") + ".png"
 
 def targets(board=None):
-    return sorted({o["target"] for q in DATA["quests"] if board is None or q["board"] == board for o in q["objectives"] if o["action"] == "caçar" and not o.get("anyMonster") and not o.get("mobIds") and o["target"] != "Monstros do mapa"})
+    return sorted({o["target"] for q in DATA["quests"] if board is None or q["board"] == board for o in q["objectives"] if o["action"] == "caçar" and not o.get("anyMonster") and not o.get("variantRequired") and not o.get("mobIds") and o["target"] != "Monstros do mapa"})
 
 def check_png(p):
     b = p.read_bytes()

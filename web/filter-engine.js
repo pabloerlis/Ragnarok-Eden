@@ -9,8 +9,8 @@
   const elements=['Neutro','Água','Terra','Fogo','Vento','Veneno','Sagrado','Sombrio','Fantasma','Maldito'];
   const accessLabels={normal:'Sem quest documentada',npc:'Entrada por NPC',quest:'Quest indicada',item:'Item de acesso',unknown:'Acesso a confirmar',unconfirmed:'Sem confirmação completa'};
   const statusLabels={available:'Na placa',working:'Em andamento',ready:'Pronta',delivered:'Entregue'};
-  const boardNames={'1–39':'Placa 1–39','40–69':'Placa 40–69','70–99':'Placa 70–99','100–110':'Placa 100–110','120–140':'Placa 120–140','130+':'Placa avançada · 130–190+','Especiais':'Caçadas especiais','Entrega':'Entrega de itens','SJM':'Sociedade de Monstros','Diárias':'Caçadas diárias'};
-  const kindLabels={plate:'Placa por nível',special:'Caçada especial',delivery:'Entrega de itens',sjm:'Sociedade de Monstros',daily:'Missão diária de mapa'};
+  const boardNames={'1–39':'Placa 1–39','40–69':'Placa 40–69','70–99':'Placa 70–99','100–110':'Placa 100–110','120–140':'Placa 120–140','130+':'Placa avançada · 130–190+','Especiais':'Caçadas especiais','Entrega':'Entrega de itens','SJM':'Sociedade de Monstros','Diárias':'Caçadas diárias','Semanais':'Missões semanais'};
+  const kindLabels={plate:'Placa por nível',special:'Caçada especial',delivery:'Entrega de itens',sjm:'Sociedade de Monstros',daily:'Missão diária de mapa',weekly:'Missão semanal'};
   const evidenceLabels={source:'Mapa citado em fonte',suggested:'Mapa sugerido',unknown:'Sem mapa conhecido'};
   const option=(value,label,search='')=>({value:String(value),label:String(label),search:normalize(label+' '+search+' '+value)});
   const unique=a=>[...new Set(a)];
@@ -53,8 +53,19 @@
     if(q.board!=='130+')return [];
     return maps.flatMap(m=>(db.boardMapMonsters?.[m]?.entries||[]).map(v=>({action:'caçar',target:v.name,element:v.element,elementLevel:v.elementLevel,elementSource:db.boardMapMonsters[m].source,mapProfile:v})));
   }
+  function weeklyCandidates(q,db){
+    if(!q.weeklyGuide)return [];
+    const w=(db.standaloneAccesses||[]).find(a=>a.id===q.weeklyGuide)?.weekly;
+    if(!w)return [];
+    const bosses=(db.illusionSpecialBosses?.[q.maps[0]]||[]);
+    return w.variants.flatMap(v=>{
+      const b=bosses.find(b=>b.id===v.mobId), p=b?.profile;
+      return p?[{action:'caçar',target:b.name,count:w.count,element:p.element,elementLevel:p.elementLevel,elementSource:p.source,mapProfile:p,weeklyBossId:b.id}]:[];
+    });
+  }
   // A single checklist objective can represent one randomly selected monster.
   function questCombatObjectives(q,db){
+    if(q.weeklyGuide)return weeklyCandidates(q,db);
     return (q.objectives||[]).flatMap(o=>o.mobIds?.length?o.mobIds.flatMap(id=>{
       const p=db.campaignMonsterProfiles?.[id];if(!p)return [];
       return [{action:'caçar',target:p.name,count:o.count,element:p.element,elementLevel:p.elementLevel,elementSource:p.source,mobIds:[id],mapProfile:p,aliases:o.mobIds.length===1?o.aliases:[]}];
@@ -159,7 +170,7 @@
       for(const mob of r.monsters)add(dropItems,mob,item);
     }
     for(const q of db.quests||[]){
-      const mobs=unique((q.objectives||[]).filter(o=>o.action==='caçar'&&!o.anyMonster&&o.target!=='Monstros do mapa').map(o=>o.target));
+      const mobs=unique((q.objectives||[]).filter(o=>o.action==='caçar'&&!o.anyMonster&&!o.variantRequired&&o.target!=='Monstros do mapa').map(o=>o.target));
       const items=unique((q.objectives||[]).filter(o=>['coletar','entregar'].includes(o.action)&&db.itemReferences?.[o.target]).map(o=>o.target));
       targets.set(q.id,{mobs,items});
       for(const m of farmMaps(q))add(byMap,m,q);
@@ -295,6 +306,6 @@
     return true;
   }
   function count(f){return keys.reduce((n,k)=>n+(f[k]?.length?1:0),0)+Number(Boolean(f.nearMap))+Number(f.minBase!=='')+Number(f.minJob!=='')+Number(hasLevelRange(f));}
-  const api=Object.freeze({keys,labels,empty,sanitize,createIndex,validForIndex,knownDistances,huntIndex,relatedHunts,relationIndex,relatedMissions,mapOpportunity,prepare,matches,distance,count,normalize,boardMapCandidates,questCombatObjectives,parseLevelBound,hasLevelRange,levelInRange});
+  const api=Object.freeze({keys,labels,empty,sanitize,createIndex,validForIndex,knownDistances,huntIndex,relatedHunts,relationIndex,relatedMissions,mapOpportunity,prepare,matches,distance,count,normalize,boardMapCandidates,questCombatObjectives,weeklyCandidates,parseLevelBound,hasLevelRange,levelInRange});
   if(typeof module==='object'&&module.exports)module.exports=api;else global.EdenFilters=api;
 })(typeof globalThis==='object'?globalThis:this);

@@ -757,6 +757,17 @@ setImmediate(()=>{
   assert.match(weekly,/apenas uma das quatro/);
   for(const n of ['Andrea','Agnes','Silvano','Cecília'])assert.match(weekly,new RegExp('Purificar '+n));
   assert.match(weekly,/3 × Lanterna Fraca/);
+  assert.match(weekly,/data-id="weekly-maze-purificacao"/);
+  const weeklyQuest=data.quests.find(q=>q.kind==='weekly');
+  assert.equal(data.quests.filter(q=>q.kind==='weekly').length,1);
+  assert.equal(weeklyQuest.objectives.length,1);
+  assert.deepEqual(weeklyQuest.repeat,{frequency:'weekly'});
+  const weeklyHtml=run("card(db.quests.find(q=>q.kind==='weekly'),true)");
+  assert.match(weeklyHtml,/Selecione a missão sorteada/);
+  assert.match(weeklyHtml,/data-action="objective"[^>]+disabled/);
+  assert.match(weeklyHtml,/Dia de reinício não confirmado/);
+  assert.doesNotMatch(weeklyHtml,/Reinício diário/);
+
   assert.equal(data.quests.filter(q=>q.group==='Ilusão do Labirinto'&&q.name.startsWith('Purificar ')).length,0);
   const frozen=data.quests.find(q=>q.id==='daily-frozen-sort');
   assert.equal(frozen.objectives.length,2);
@@ -806,7 +817,7 @@ setImmediate(()=>{
   assert.equal(run("filtered().length"),data.quests.filter(q=>q.level<=100).length);
   // A reference is a voluntary external link only if an exact local thumbnail is unavailable.
   const sprites=JSON.parse(fs.readFileSync('web/monster-sprites.js','utf8').match(/Object.freeze\((\{[\s\S]*\})\)/)[1]);
-  const targets=new Set(data.quests.flatMap(q=>q.objectives.filter(o=>o.action==='caçar'&&!o.anyMonster&&!o.mobIds&&o.target!=='Monstros do mapa').map(o=>o.target)));
+  const targets=new Set(data.quests.flatMap(q=>q.objectives.filter(o=>o.action==='caçar'&&!o.anyMonster&&!o.variantRequired&&!o.mobIds&&o.target!=='Monstros do mapa').map(o=>o.target)));
   assert.ok(targets.size>=345);
   assert.ok(Object.keys(sprites).length>=159);
   for(const target of targets)assert.ok(sprites[target]||data.monsterReferences[target],target);

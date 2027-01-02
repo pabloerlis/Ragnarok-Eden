@@ -58,7 +58,7 @@ def render(repo):
         "|---|---:|" + "---:|" * (len(KINDS) + 1),
     ]
     for board,batch in direct["missionsByBoard"].items():
-        if board in ("SJM","Diárias"):continue
+        if board in ("SJM","Diárias","Semanais"):continue
         rows=entities(batch)
         cells=[cell(counts(rows,kind)) for kind in KINDS]
         lines.append("| "+" | ".join([board,str(len(batch)),*cells,str(sum(e["status"]=="identity" or (e["key"] or "").startswith("object:") for e in rows))])+" |")

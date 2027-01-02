@@ -4,12 +4,12 @@ const $ = s => document.querySelector(s);
 const F = window.EdenFilters;
 const $$ = s => Array.from(document.querySelectorAll(s));
 
-const boards = ['Todas', '1–39', '40–69', '70–99', '100–110', '120–140', '130+', 'Especiais', 'Entrega', 'SJM', 'Diárias'];
+const boards = ['Todas', '1–39', '40–69', '70–99', '100–110', '120–140', '130+', 'Especiais', 'Entrega', 'SJM', 'Diárias', 'Semanais'];
 const boardSortOptions = [['general','Ordem geral'],['xp','Maior XP base'],['xp-asc','Menor XP base'],['job','Maior XP classe'],['job-asc','Menor XP classe'],['az','Nome A–Z'],['za','Nome Z–A'],['level','Menor nível'],['level-desc','Maior nível'],['map','Mapa A–Z'],['efficiency','XP por abate']];
 const journeyModes=[['proximity','Menor deslocamento entre mapas'],['xpQuest','Maior XP base por missão'],['jobQuest','Maior XP classe por missão'],['xp','Maior XP base por mapa'],['job','Maior XP classe por mapa'],['board','Por placa'],['efficiency','Maior XP base por abate'],['element','Agrupar elementos'],['level','Menor nível'],['az','Nome A–Z'],['map','Mapa A–Z']];
 const journeyModeValues=new Set(journeyModes.map(([v])=>v));
 const boardSortValues = new Set(boardSortOptions.map(([value])=>value));
-const boardLabels = { Todas:'Todas as missões', '130+':'130–190+', Especiais:'Caçadas especiais', Entrega:'Entrega de itens', SJM:'Sociedade de Monstros', 'Diárias':'Caçadas diárias de mapas' };
+const boardLabels = { Todas:'Todas as missões', '130+':'130–190+', Especiais:'Caçadas especiais', Entrega:'Entrega de itens', SJM:'Sociedade de Monstros', 'Diárias':'Caçadas diárias de mapas', 'Semanais':'Missões semanais' };
 const accessLabels = {
   npc:'Entrada por NPC', quest:'Quest indicada', item:'Item de acesso',
   normal:'Sem quest documentada', unknown:'Acesso a confirmar'
@@ -64,6 +64,7 @@ function cleanState(raw) {
     for (const [id,e] of entries) {
       if (!validId(id) || !isRecord(e) || typeof e.selected !== 'boolean' || !Array.isArray(e.checks) || e.checks.length > 1000 || e.checks.some(i=>!Number.isInteger(i)||i<0||i>999)) throw Error('Progresso inválido');
       progress[id] = {selected:e.selected || e.delivered===true || e.checks.length>0, checks:[...new Set(e.checks)], delivered:e.delivered===true};
+      if(id==='weekly-maze-purificacao'&&Number.isInteger(e.weeklyVariant)&&e.weeklyVariant>=20521&&e.weeklyVariant<=20524)progress[id].weeklyVariant=e.weeklyVariant;
       if (Array.isArray(e.objectiveKeys) && e.objectiveKeys.length <= 1000 && e.objectiveKeys.every(k=>typeof k==='string'&&k.length<=500)) progress[id].objectiveKeys=[...e.objectiveKeys];
     }
     profiles[key] = {name:p.name.trim().slice(0,40),level:p.level,progress};
@@ -133,7 +134,7 @@ function routeSearchMatch(q,query=routeQuery){
     return [m,db.mapLabels?.[m],...(bio?['BioLab '+bio[1],'Bio '+bio[1]]:[])];
   });
   const hay=norm([q.name,q.group,q.npc,q.board,...mapTerms,...(Array.isArray(q.aliases)?q.aliases:[]),
-    ...q.objectives.flatMap(o=>[o.target,...(Array.isArray(o.aliases)?o.aliases:[])]),...F.boardMapCandidates(q,db).map(o=>o.target)].join(' '));
+    ...displayObjectives(q).flatMap(o=>[o.target,...(Array.isArray(o.aliases)?o.aliases:[])]),...F.boardMapCandidates(q,db).map(o=>o.target)].join(' '));
   return terms.every(t=>hay.includes(t));
 }
 const searchedRoute=()=>selectedInRoute().filter(q=>routeSearchMatch(q));
@@ -244,6 +245,9 @@ function reconcileProgress() {
       const key=keys[i], n=done.get(key)||0;
       if(n>0){checks.push(i);done.set(key,n-1);}
     }
+    if(q.weeklyGuide&&!weeklyVariant(q,e)){
+      if(e.weeklyVariant!==undefined||e.delivered||checks.length){delete e.weeklyVariant;e.delivered=false;checks.length=0;changed=true;}
+    }
     // Do not reset historical deliveries. Partial matching marks alone are
     // invalidated when the quantity or target no longer matches the catalog.
     if(!e.delivered&&checks.length<e.checks.length)adjusted++;
@@ -267,9 +271,30 @@ function toast(msg) {
 function entry(q) {
   return profile().progress[q.id] || {selected:false,checks:[],delivered:false,objectiveKeys:objectiveKeys(q)};
 }
+function weeklyGuide(q){return q.weeklyGuide?(db?.standaloneAccesses||[]).find(a=>a.id===q.weeklyGuide)?.weekly:null;}
+function weeklyVariant(q,e){const w=weeklyGuide(q);return w?w.variants.find(v=>v.mobId===(e||entry(q)).weeklyVariant)||null:null;}
+function weeklyNeedsChoice(q){return Boolean(q?.weeklyGuide&&!weeklyVariant(q));}
+function displayObjectives(q){
+  const v=weeklyVariant(q);
+  return v?F.weeklyCandidates(q,db).filter(o=>o.weeklyBossId===v.mobId):q.objectives;
+}
+function displayRewards(q){const v=weeklyVariant(q);return q.weeklyGuide?(v?[v.reward]:[]):q.rewardItems||[];}
+function chooseWeeklyVariant(q,id){
+  const w=weeklyGuide(q),old=entry(q);
+  if(!w||q.level>profile().level||old.delivered||old.checks.length||!w.variants.some(v=>v.mobId===id))return false;
+  const had=hasOwn(profile().progress,q.id);
+  profile().progress[q.id]={...old,selected:true,weeklyVariant:id,checks:[],delivered:false,objectiveKeys:objectiveKeys(q)};
+  if(!persist()){if(had)profile().progress[q.id]=old;else delete profile().progress[q.id];render();return false;}
+  render();return true;
+}
+function weeklyChoice(q){
+  const w=weeklyGuide(q);if(!w)return '';
+  const e=entry(q),v=weeklyVariant(q);
+  return '<div class="map-section"><label><strong>Purificação recebida de Agnes</strong><select data-action="weekly-variant" data-id="'+esc(q.id)+'" aria-label="Purificação sorteada" '+(e.delivered||e.checks.length||q.level>profile().level?'disabled':'')+'><option value="" '+(!v?'selected':'')+' disabled>Selecione a missão sorteada</option>'+w.variants.map(x=>'<option value="'+x.mobId+'" '+(v?.mobId===x.mobId?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label><small>Selecione somente a missão recebida no jogo. Há uma recompensa por semana.</small></div>';
+}
 function status(q) {
   const e=entry(q);
-  return e.delivered?'delivered':e.selected&&q.objectives.every((_,i)=>e.checks.includes(i))?'ready':e.selected?'working':'available';
+  return e.delivered&&!weeklyNeedsChoice(q)?'delivered':e.selected&&!weeklyNeedsChoice(q)&&q.objectives.every((_,i)=>e.checks.includes(i))?'ready':e.selected?'working':'available';
 }
 function setEntry(q,fn) {
   const previous=status(q), e={...entry(q),checks:[...entry(q).checks],objectiveKeys:objectiveKeys(q)};
@@ -322,7 +347,7 @@ function filtered() {
     const terms=s.split(/\s+/);
     const indexed=qs.map(q=>{
       const hay=norm([q.name,q.group,q.level,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),q.npc,q.npcCoord,q.access.title,q.access.navi,q.access.note,q.reviewNote,q.note,q.guideNote,q.repeat?.resetItem,
-        ...(Array.isArray(q.aliases)?q.aliases:[]),...q.objectives.flatMap(o=>[o.target,o.note,...(Array.isArray(o.aliases)?o.aliases:[])]),...F.boardMapCandidates(q,db).map(o=>o.target)].join(' '));
+        ...(Array.isArray(q.aliases)?q.aliases:[]),...q.objectives.flatMap(o=>[o.target,o.note,...(Array.isArray(o.aliases)?o.aliases:[])]),...F.boardMapCandidates(q,db).map(o=>o.target),...F.weeklyCandidates(q,db).flatMap(o=>[o.target,'Purificar '+o.target])].join(' '));
       return {q,hay};
     });
     qs=indexed.filter(({hay})=>terms.every(t=>hay.includes(t))).map(x=>x.q);
@@ -589,10 +614,11 @@ function illusionAgency(a){
 }
 function illusionWeekly(a){
   const w=a.weekly;if(!w)return '';
+  const q=db.quests.find(q=>q.weeklyGuide===a.id);
   return '<details class="map-section"><summary>Purificações semanais · Labirinto</summary><p>Agnes sorteia apenas uma das quatro missões. Entregue a missão a Silvano. XP base: '+number(w.xpBase)+' · XP classe: '+number(w.xpJob)+'</p><strong>Solicitante: '+esc(w.npc)+'</strong>'+accessCoordinate(w.coord)+'<strong>Entrega: '+esc(w.deliveryNpc)+'</strong>'+accessCoordinate(w.deliveryCoord)+w.variants.map(v=>{
     const b=specialBossById(db,v.mobId),r=v.reward,image=dropItemImage(r);
     return '<details class="map-section"><summary>'+esc(v.name)+'</summary><div class="compact-objective">'+populationImage(b)+'<span>Derrote '+w.count+' × '+esc(b.name)+'</span></div><div class="episode-visual">'+image+'<span>'+number(r.count)+' × '+esc(r.name)+'<small>Recompensa'+(!image?' · Imagem pendente':'')+'</small></span></div>'+renderCombatCard(combatInfo(b.name,b.profile.element,b.profile.elementLevel,b.profile,b.profile.source))+'</details>';
-  }).join('')+externalLink(db.sources[w.source],'Nota oficial LATAM')+'</details>';
+  }).join('')+(q?'<button class="secondary" data-action="sheet-mission" data-id="'+esc(q.id)+'">Abrir missão semanal no planejador ›</button>':'')+externalLink(db.sources[w.source],'Nota oficial LATAM')+'</details>';
 }
 // Population is a separate database snapshot, not a quest objective or a live count.
 function populationImage(v){
@@ -755,7 +781,7 @@ function agencyEnrollment(q){
 function repeatInfo(q){
   const r=q.repeat;
   if(!r)return '';
-  return '<div class="repeat-info"><strong>'+(q.objectives.some(o=>o.action==='caçar')?'Caçada repetível':'Missão repetível')+' · diária'+(q.boss?' · MVP':'')+'</strong><p>'+(r.resetHour!=null?'Reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (horário do servidor). ':'')+(r.resetItem?'Reinício antecipado com '+r.resetCount+' Águas Minerais no agente.':'Confira a liberação de um novo ciclo no jogo.')+'</p><small>Solicitante: '+esc(q.npc)+'</small><div class="map-line">'+mapButton(q.npcCoord)+'</div>'+(npcReferenceLink(q.npcCoord)||'')+agencyEnrollment(q)+(q.deliveryCoord?'<small>Entrega: '+esc(q.deliveryNpc||'')+'</small><div class="map-line">'+mapButton(q.deliveryCoord)+'</div>'+npcReferenceLink(q.deliveryCoord):'')+'</div>';
+  return '<div class="repeat-info"><strong>'+(q.objectives.some(o=>o.action==='caçar')?'Caçada repetível':'Missão repetível')+(r.frequency==='weekly'?' · semanal':' · diária')+(q.boss?(q.weeklyGuide?' · Chefe':' · MVP'):'')+'</strong><p>'+(r.frequency==='weekly'?'Dia de reinício não confirmado; inicie novo ciclo somente após a nova missão no jogo. ':r.resetHour!=null?'Reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (horário do servidor). ':'')+(r.resetItem?'Reinício antecipado com '+r.resetCount+' Águas Minerais no agente.':'Confira a liberação de um novo ciclo no jogo.')+'</p><small>Solicitante: '+esc(q.npc)+'</small><div class="map-line">'+mapButton(q.npcCoord)+'</div>'+(npcReferenceLink(q.npcCoord)||'')+agencyEnrollment(q)+(q.deliveryCoord?'<small>Entrega: '+esc(q.deliveryNpc||'')+'</small><div class="map-line">'+mapButton(q.deliveryCoord)+'</div>'+npcReferenceLink(q.deliveryCoord):'')+'</div>';
 }
 function opportunityOrigin(q,maps=q.maps){
   const available=q.kind!=='delivery'&&q.mapEvidence==='source'?(maps||[]):[];
@@ -792,11 +818,11 @@ function relatedHuntPanel(q,relations,maps,defaultMap){
     const h=r.quest,locked=h.level>level,st=status(h);
     const reasons=[...r.drops.map(d=>'Drop confirmado: '+d.mob+' → '+d.item),...r.mobs.map(m=>'Mesmo alvo: '+m),...r.items.map(i=>'Mesmo item: '+i),...r.maps.map(m=>'Mesmo mapa: '+mapName(m))];
     if(!groupMap&&!r.maps.length)reasons.push(h.kind==='delivery'?'Entrega separada no Éden':'Confira local e contador da missão');
-    const action=st==='available'?'<button class="op-add secondary" data-action="related-accept" data-id="'+esc(h.id)+'" '+(locked?'disabled':'')+'>Adicionar à rota</button>':st==='working'||st==='ready'?'<button class="op-add secondary" data-action="related-progress" data-id="'+esc(h.id)+'" data-state="'+st+'" '+(locked?'disabled':'')+'>'+(st==='working'?'Concluir objetivos':'Marcar entregue')+'</button>':'';
-    const goals=['working','ready'].includes(st)&&!locked?'<div class="compact-objectives opportunity-checks">'+h.objectives.map((o,i)=>'<label class="compact-objective"><input type="checkbox" data-action="related-objective" data-id="'+esc(h.id)+'" data-index="'+i+'" '+(entry(h).checks.includes(i)?'checked':'')+'>'+monsterThumbnail(o)+'<span>'+esc((o.count!=null?number(o.count)+' × ':'')+o.target)+'</span></label>').join('')+'</div>':compactObjectiveSummary(h.objectives);
+    const action=st==='available'?'<button class="op-add secondary" data-action="related-accept" data-id="'+esc(h.id)+'" '+(locked?'disabled':'')+'>Adicionar à rota</button>':st==='working'||st==='ready'?'<button class="op-add secondary" data-action="related-progress" data-id="'+esc(h.id)+'" data-state="'+st+'" '+(locked||weeklyNeedsChoice(h)?'disabled':'')+'>'+(st==='working'?'Concluir objetivos':'Marcar entregue')+'</button>':'';
+    const goals=h.weeklyGuide?compactObjectiveSummary(displayObjectives(h))+'<button class="secondary" data-action="sheet-mission" data-id="'+esc(h.id)+'">Abrir purificação ›</button>':['working','ready'].includes(st)&&!locked?'<div class="compact-objectives opportunity-checks">'+h.objectives.map((o,i)=>'<label class="compact-objective"><input type="checkbox" data-action="related-objective" data-id="'+esc(h.id)+'" data-index="'+i+'" '+(entry(h).checks.includes(i)?'checked':'')+'>'+monsterThumbnail(o)+'<span>'+esc((o.count!=null?number(o.count)+' × ':'')+o.target)+'</span></label>').join('')+'</div>':compactObjectiveSummary(h.objectives);
     const extra=h.npcCoord?'<div class="op-npc">'+mapButton(h.npcCoord)+'<details><summary>NPC / entrega</summary>'+npcReferenceLink(h.npcCoord)+'</details></div>':'';
     const access=accessDescriptor(h.id)?'<div class="op-access-detail">'+accessTag(h,groupMap&&h.maps.includes(groupMap)?groupMap:'')+'</div>':'';
-    return '<div class="related-hunt opportunity-row" data-related-quest="'+esc(h.id)+'"><div class="op-row-title">'+(getPrefs().missionPresentation==='sheets'?'<button class="context-link" data-action="sheet-mission" data-id="'+esc(h.id)+'"><strong>'+esc(h.name)+'</strong><span aria-hidden="true">›</span></button>':'<strong>'+esc(h.name)+'</strong>')+statusChip(h,st)+'</div><small class="op-meta">'+esc(plaqueLabel(h.board))+' · Nv. '+h.level+' · '+number(h.xpBase)+' XP'+(h.repeat?' · Diária':'')+'</small>'+goals+(reasons.length?'<small class="related-reason">'+esc(reasons.join(' · '))+'</small>':'')+(h.maps.length>1?'<small>Outros mapas citados: '+esc(h.maps.filter(m=>m!==groupMap).map(m=>db.mapLabels?.[m]||m).join(', '))+'</small>':'')+access+'<div class="op-row-actions">'+(locked?'<small class="op-locked">Requer nível '+h.level+'</small>':'')+action+extra+'</div></div>';
+    return '<div class="related-hunt opportunity-row" data-related-quest="'+esc(h.id)+'"><div class="op-row-title">'+(getPrefs().missionPresentation==='sheets'?'<button class="context-link" data-action="sheet-mission" data-id="'+esc(h.id)+'"><strong>'+esc(h.name)+'</strong><span aria-hidden="true">›</span></button>':'<strong>'+esc(h.name)+'</strong>')+statusChip(h,st)+'</div><small class="op-meta">'+esc(plaqueLabel(h.board))+' · Nv. '+h.level+' · '+number(h.xpBase)+' XP'+(h.repeat?(h.repeat.frequency==='weekly'?' · Semanal':' · Diária'):'')+'</small>'+goals+(reasons.length?'<small class="related-reason">'+esc(reasons.join(' · '))+'</small>':'')+(h.maps.length>1?'<small>Outros mapas citados: '+esc(h.maps.filter(m=>m!==groupMap).map(m=>db.mapLabels?.[m]||m).join(', '))+'</small>':'')+access+'<div class="op-row-actions">'+(locked?'<small class="op-locked">Requer nível '+h.level+'</small>':'')+action+extra+'</div></div>';
   };
   const groups=plan.groups.filter(g=>g.map===origin?g.rows.length||plan.groups.length>1:g.rows.length);
   if(!groups.length&&!other.length&&maps.length<2)return '';
@@ -812,6 +838,7 @@ function relatedHuntPanel(q,relations,maps,defaultMap){
   return '<section class="related-hunts opportunity-panel" data-hunt-panel="'+esc(q.id)+'" aria-label="Aproveitamento do mapa"><header class="op-panel-head"><div><h3>Aproveitamento do mapa</h3><small>Mesmo mapa primeiro · vizinhos até 2 conexões do inicial.</small></div></header>'+(maps.length>1&&q.kind!=='delivery'&&q.mapEvidence==='source'?'<label class="op-map-select">Mapa de referência<select data-action="opportunity-map" data-id="'+esc(q.id)+'">'+options(maps.map(m=>[m,mapName(m)]),origin)+'</select></label>':'')+(groups.length>1&&allFresh.length?'<button class="op-bulk op-bulk-all" data-action="opportunity-accept" data-id="'+esc(q.id)+'" data-origin="'+esc(origin)+'" data-map="all">Adicionar '+allFresh.length+' missões da sequência</button>':'')+groupHtml+(!groups.length&&origin?'<p class="muted">Nenhuma outra missão confirmada neste mapa ou nos mapas a até 2 conexões.</p>':'')+(other.length?'<section class="op-other"><h4>Outras relações · local separado</h4>'+other.map(r=>row(r)).join('')+'</section>':'')+'<p class="op-footnote">Sugestões de todo o catálogo, independentemente dos filtros. Conexões conhecidas por código de mapa; confirme acessos e contadores no jogo. Itens de entrega têm quantidades próprias.</p></section>';
 }
 function monsterThumbnail(o) {
+  if(o.weeklyBossId)return populationImage({id:o.weeklyBossId,name:o.target});
   if(o.mobIds?.length)return o.mobIds.length===1?populationImage({id:o.mobIds[0],name:o.target}):'';
   if(o.action==='falar')return referenceThumbnail(db?.npcReferences?.[o.npcCoord],'npcs');
   if(o.action!=='caçar'){
@@ -847,8 +874,8 @@ function catalogMonster(name){
   return monsterObjectiveIndex?.get(name)||null;
 }
 function monsterCombatInfo(o){
-  if(o.action!=='caçar'||o.anyMonster||o.target==='Monstros do mapa'||o.target==='Monstros elegíveis do mapa')return null;
-  const name=o.target, profile=o.mobIds?.length===1?db?.campaignMonsterProfiles?.[o.mobIds[0]]:Object.prototype.hasOwnProperty.call(db?.monsterProfiles||{},name)?db.monsterProfiles[name]:null;
+  if(o.action!=='caçar'||o.anyMonster||o.variantRequired||o.target==='Monstros do mapa'||o.target==='Monstros elegíveis do mapa')return null;
+  const name=o.target, profile=o.weeklyBossId?specialBossById(db,o.weeklyBossId)?.profile:o.mobIds?.length===1?db?.campaignMonsterProfiles?.[o.mobIds[0]]:Object.prototype.hasOwnProperty.call(db?.monsterProfiles||{},name)?db.monsterProfiles[name]:null;
   const known=o.element?o:catalogMonster(name);
   const element=known?.element||profile?.element, level=known?.elementLevel||profile?.elementLevel;
   // A profile is only shown when its defensive property agrees with the specific objective.
@@ -875,7 +902,7 @@ function monsterCombatHint(info){
 }
 function monsterCombatCard(o){
   const info=monsterCombatInfo(o);
-  return renderCombatCard(info,o.mobIds?.length===1?monsterThumbnail(o):"");
+  return renderCombatCard(info,(o.mobIds?.length===1||o.weeklyBossId)?monsterThumbnail(o):"");
 }
 // Exact monster IDs only; map-specific and MVP rewards are not merged with regular drops.
 function dropItemImage(item){
@@ -962,7 +989,7 @@ function entityCombatCards(entities){
 }
 function monsterCombatPanel(quest){
   const targets=new Map();
-  for(const o of F.questCombatObjectives(quest,db))if(monsterCombatInfo(o))targets.set(o.target,o);
+  for(const o of (quest.weeklyGuide?displayObjectives(quest):F.questCombatObjectives(quest,db)))if(monsterCombatInfo(o))targets.set(o.target,o);
   if(!targets.size)return '';
   return '<section class="combat-panel" aria-label="Fraquezas e resistências"><h3>Fraquezas e resistências</h3><p class="muted">Escolha o elemento de ataque. Abra o monstro para ver os dez multiplicadores e os atributos disponíveis.</p>'+[...targets.values()].map(monsterCombatCard).join('')+'</section>';
 }
@@ -1009,7 +1036,7 @@ function boardMapMonsterVisuals(q){
   return '<details class="map-section board-map-monsters"><summary>Monstros registrados nos mapas</summary>'+maps.map(m=>'<div class="map-section"><strong>'+esc(db.mapLabels?.[m]||m)+'</strong>'+boardSupportMonsters(db.mapMonsters[m])+'</div>').join('')+'</details>';
 }
 function boardNpcVisuals(q){
-  if(!q.npcCoord||['daily','sjm'].includes(q.kind))return '';
+  if(!q.npcCoord||q.repeat)return '';
   const special=q.npc==='Monstrólogo'&&q.npcCoord==='moc_para01 16 33';
   const coord=special?'moc_para01 18/35':q.npcCoord;
   if((q.regionalNpcCoords||[]).includes(coord.replace(/^(\S+) (\d+) (\d+)$/,'$1 $2/$3')))return '';
@@ -1029,9 +1056,9 @@ document.addEventListener('error',ev=>{
 function monsterReferenceLinks(q) {
   const refs=db.monsterReferences;
   if(!refs)return '';
-  const targets=F.questCombatObjectives(q,db).filter(o=>o.action==='caçar'&&!o.anyMonster&&o.target!=='Monstros do mapa'&&!monsterThumbnail(o));
+  const targets=(q.weeklyGuide?displayObjectives(q):F.questCombatObjectives(q,db)).filter(o=>o.action==='caçar'&&!o.anyMonster&&o.target!=='Monstros do mapa'&&!monsterThumbnail(o));
   const links=targets.map(o=>{
-    const target=o.target;if(o.mobIds?.length===1)return externalLink('https://latamro.com/monstro/'+o.mobIds[0]+'/',target);
+    const target=o.target;if(o.weeklyBossId)return externalLink('https://latamro.com/monstro/'+o.weeklyBossId+'/',target);if(o.mobIds?.length===1)return externalLink('https://latamro.com/monstro/'+o.mobIds[0]+'/',target);
     const ref=Object.prototype.hasOwnProperty.call(refs,target)?refs[target]:null;
     if(!ref||!Number.isInteger(ref.id)||ref.id<=0||typeof ref.url!=='string')return '';
     const validURL=new RegExp('^https://(?:ragnaplace\\.com/(?:pt|en|es)/ro/latam/mob/'+ref.id+'(?:/[a-z0-9-]+)?/?|latamro\\.com/monstro/'+ref.id+'/?)$');
@@ -1091,19 +1118,19 @@ function card(q,forceOpen=false,rewardKind='base',sheet=false) {
   const relations=F.relatedMissions(q,F.relationIndex(db),matchingHuntMaps);
   const mapPreview=chosenMap?(db.mapLabels?.[chosenMap]||chosenMap)+(q.maps.length>1?' +'+(q.maps.length-1):''):'Mapa a confirmar';
   const nearDistance=activeContext?.f.nearMap?F.distance(q,activeContext):null;
-  const targetPreview=q.objectives.slice(0,2).map(o=>(o.count!=null?number(o.count)+' × ':'')+o.target).join(' · ')+(q.objectives.length>2?' · +'+(q.objectives.length-2):'');
+  const targetPreview=displayObjectives(q).slice(0,2).map(o=>(o.count!=null?number(o.count)+' × ':'')+o.target).join(' · ')+(q.objectives.length>2?' · +'+(q.objectives.length-2):'');
   const selection=!sheet&&selectionMode&&['catalog','plan'].includes(view)?'<label class="select-mission"><input type="checkbox" data-action="pick-mission" data-id="'+id+'" '+(selectedIds.has(q.id)?'checked':'')+'><span>Selecionar '+esc(q.name)+'</span></label>':'';
   const start=sheet?'<article class="quest sheet-quest" data-sheet-quest="'+id+'" data-mission-state="'+s+'">':'<article class="quest compact-quest '+(s==='delivered'?'done ':'')+(expandedRow?'expanded':'')+'" data-quest="'+id+'" data-mission-state="'+s+'" aria-labelledby="title-'+id+'">'+selection+
     '<button type="button" class="quest-toggle" id="quest-toggle-'+id+'" data-action="mission-toggle" data-id="'+id+'" aria-expanded="'+expandedRow+'" '+(getPrefs().missionPresentation==='sheets'?'aria-haspopup="dialog"':'aria-controls="quest-body-'+id+'"')+'>'+
       '<span class="mini-plaque mission-plaque"><small>NV.</small><strong>'+q.level+'</strong></span>'+
-      '<span class="quest-preview"><strong id="title-'+id+'">'+(favorite(q)?'<span class="favorite-mark" aria-label="Favorita">★ </span>':'')+esc(q.name)+'</strong><span class="quest-preview-target">'+esc(targetPreview)+'</span><span class="quest-preview-map">'+esc(mapPreview)+(Number.isFinite(nearDistance)?' · '+(nearDistance===0?'Mesmo mapa':nearDistance+' conexão(ões)'):'')+'</span>'+(relatedHunts.length?'<span class="hunt-indicator">＋ '+relatedHunts.length+' '+(relatedHunts.length===1?'caçada extra':'caçadas extras')+(eligibleHunts<relatedHunts.length?' · '+eligibleHunts+' no nível':'')+'</span>':relations.length?'<span class="hunt-indicator">＋ '+relations.length+' miss'+(relations.length===1?'ão relacionada':'ões relacionadas')+'</span>':q.repeat?'<span class="hunt-indicator">Diária'+(q.kind==='sjm'?' · Água Mineral':'')+'</span>':'')+'</span>'+
+      '<span class="quest-preview"><strong id="title-'+id+'">'+(favorite(q)?'<span class="favorite-mark" aria-label="Favorita">★ </span>':'')+esc(q.name)+'</strong><span class="quest-preview-target">'+esc(targetPreview)+'</span><span class="quest-preview-map">'+esc(mapPreview)+(Number.isFinite(nearDistance)?' · '+(nearDistance===0?'Mesmo mapa':nearDistance+' conexão(ões)'):'')+'</span>'+(relatedHunts.length?'<span class="hunt-indicator">＋ '+relatedHunts.length+' '+(relatedHunts.length===1?'caçada extra':'caçadas extras')+(eligibleHunts<relatedHunts.length?' · '+eligibleHunts+' no nível':'')+'</span>':relations.length?'<span class="hunt-indicator">＋ '+relations.length+' miss'+(relations.length===1?'ão relacionada':'ões relacionadas')+'</span>':q.repeat?'<span class="hunt-indicator">'+(q.repeat.frequency==='weekly'?'Semanal':'Diária')+(q.kind==='sjm'?' · Água Mineral':'')+'</span>':'')+'</span>'+
       '<span class="quest-preview-meta">'+statusChip(q,s)+'<span class="quest-preview-xp">'+(rewardKind==='job'?number(q.xpJob)+' XP classe':number(q.xpBase)+' XP base')+'</span>'+(e.selected?'<span class="quest-preview-progress">'+(e.delivered?'Entregue':complete+'/'+q.objectives.length+' objetivos')+'</span><span class="quest-mini-progress" aria-hidden="true"><i style="width:'+(100*(e.delivered?1:complete/Math.max(1,q.objectives.length)))+'%"></i></span>':'')+'</span>'+
       '<span class="disclosure-chevron" aria-hidden="true"></span>'+
       (locked?'<span class="level-warning"><strong>Indisponível para seu nível</strong><small>Seu nível: '+profile().level+' · Requer nível '+q.level+'</small></span>':'')+'</button>';
   if(!expandedRow)return start+'<div id="quest-body-'+id+'" hidden></div></article>';
   const act=s==='available'?(locked?'Planejar para depois':'Aceitar missão'):s==='working'?'Concluir todos':s==='ready'?'Marcar entregue':q.repeat?'Iniciar novo ciclo':'Reabrir missão';
   const checkedCount=q.objectives.filter((_,i)=>e.checks.includes(i)).length;
-  const nums=q.objectives.map((o,i)=>'<label class="obj-row '+(e.checks.includes(i)?'checked':'')+'"><input type="checkbox" class="objective-check" data-action="objective" data-id="'+id+'" data-index="'+i+'" '+(e.checks.includes(i)?'checked':'')+' '+(e.delivered?'disabled':'')+'>'+monsterThumbnail(o)+'<span class="obj-text"><span class="verb">'+esc(o.action)+'</span> <b>'+(o.count==null?'':number(o.count)+' × ')+esc(o.target)+'</b>'+(o.count==null?' <span class="unknown-count">Quantidade a confirmar</span>':'')+(o.element?'<span class="objective-element" data-element="'+esc(norm(o.element))+'"> '+esc(o.element)+(o.elementLevel?' '+esc(o.elementLevel):'')+'</span>':'')+(o.note?'<span class="objective-note">'+esc(o.note)+'</span>':'')+'</span></label>'+ (o.npcCoord?'<div class="map-line">'+mapButton(o.npcCoord)+'</div>'+npcReferenceLink(o.npcCoord):'')).join('');
+  const nums=displayObjectives(q).map((o,i)=>'<label class="obj-row '+(e.checks.includes(i)?'checked':'')+'"><input type="checkbox" class="objective-check" data-action="objective" data-id="'+id+'" data-index="'+i+'" '+(e.checks.includes(i)?'checked':'')+' '+(e.delivered||weeklyNeedsChoice(q)||(q.weeklyGuide&&locked)?'disabled':'')+'>'+monsterThumbnail(o)+'<span class="obj-text"><span class="verb">'+esc(o.action)+'</span> <b>'+(o.count==null?'':number(o.count)+' × ')+esc(o.target)+'</b>'+(o.count==null?' <span class="unknown-count">Quantidade a confirmar</span>':'')+(o.element?'<span class="objective-element" data-element="'+esc(norm(o.element))+'"> '+esc(o.element)+(o.elementLevel?' '+esc(o.elementLevel):'')+'</span>':'')+(o.note?'<span class="objective-note">'+esc(o.note)+'</span>':'')+'</span></label>'+ (o.npcCoord?'<div class="map-line">'+mapButton(o.npcCoord)+'</div>'+npcReferenceLink(o.npcCoord):'')).join('');
   const imageCredit=nums.includes('class="monster-thumbnail"')?'<p class="monster-credit">© Gravity Co., Ltd. &amp; Lee MyoungJin(studio DTDS). All Rights Reserved. Published by GungHo Online Entertainment, Inc. Reutilização e redistribuição proibidas. · '+externalLink('https://ragnarokonline.gungho.jp/support/play-manner/copyright.html','Créditos e condições de uso')+'</p>':'';
   const access=q.access;
   const mapSourced=q.mapEvidence==='source';
@@ -1115,13 +1142,13 @@ function card(q,forceOpen=false,rewardKind='base',sheet=false) {
 
   return start+'<div class="quest-body" id="'+(sheet?'sheet-':'')+'quest-body-'+id+'">'+
     '<div class="quest-context"><span>'+esc(title)+'</span></div>'+
-    '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+nums+monsterReferenceLinks(q)+pendingItemLinks(q)+'</div>'+monsterCombatPanel(q)+
+    '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+weeklyChoice(q)+nums+monsterReferenceLinks(q)+pendingItemLinks(q)+'</div>'+monsterCombatPanel(q)+
     '<div class="map-section"><div class="map-section-heading"><span>'+(q.kind==='delivery'?'Local da entrega':'Mapa'+(q.maps.length>1?'s':''))+'</span><span class="evidence '+(mapSourced?'sourced':'suggested')+'">'+esc(mapBadge)+'</span></div><div class="map-line">'+(q.maps.length?q.maps.map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)+(sheet?'<button class="sheet-map-open" data-action="sheet-map" data-id="'+id+'" data-map="'+esc(m)+'">Ver mapa ›</button>':'')+pendingMapLink(m)).join(''):'<span class="muted">Mapa a confirmar</span>')+'</div></div>'+
     '<div class="access-row">'+accessTag(q)+'</div>'+(q.board==='130+'?boardMapMonsterVisuals(q):'')+
     (review?'<p class="review-note">'+esc(review)+'</p>':'')+
     '<dl class="rewards"><div><dt>XP base</dt><dd>'+number(q.xpBase)+'</dd></div><div><dt>XP classe</dt><dd>'+number(q.xpJob)+'</dd></div>'+(q.coins?'<div class="coin"><dt>Moedas do Éden</dt><dd>'+number(q.coins)+'</dd></div>':'')+'</dl>'+
-    (q.rewardItems?.length?'<div class="episode-visuals" aria-label="Itens de recompensa">'+q.rewardItems.map(item=>{const image=dropItemImage(item);return '<span class="episode-visual">'+image+'<span>'+number(item.count)+' × '+esc(item.name)+'<small>Recompensa da missão'+(!image?' · Imagem pendente':'')+'</small>'+(!image?externalLink('https://ragnaplace.com/pt/ro/latam/item/'+item.id,'Ver ficha online'):'')+'</span></span>';}).join('')+'</div>':'')+
-    '<div class="actions"><button class="'+(s==='delivered'||(s==='available'&&locked)?'secondary':'primary')+'" data-action="advance" data-id="'+id+'">'+act+'</button><button class="secondary favorite-button" data-action="favorite" data-id="'+id+'" aria-pressed="'+Boolean(favorite(q))+'">'+(favorite(q)?'★ Favorita':'☆ Favoritar')+'</button><button class="secondary" data-action="'+(sheet?'sheet-details':'detail')+'" data-id="'+id+'" '+(sheet?'aria-haspopup="dialog"':'aria-expanded="'+expanded+'" aria-controls="details-'+id+'"')+'>'+(sheet?'Acesso e detalhes ›':expanded?'Fechar detalhes':'Detalhes')+'</button></div>'+
+    (displayRewards(q).length?'<div class="episode-visuals" aria-label="Itens de recompensa">'+displayRewards(q).map(item=>{const image=dropItemImage(item);return '<span class="episode-visual">'+image+'<span>'+number(item.count)+' × '+esc(item.name)+'<small>Recompensa da missão'+(!image?' · Imagem pendente':'')+'</small>'+(!image?externalLink('https://ragnaplace.com/pt/ro/latam/item/'+item.id,'Ver ficha online'):'')+'</span></span>';}).join('')+'</div>':'')+
+    '<div class="actions"><button class="'+(s==='delivered'||(s==='available'&&locked)?'secondary':'primary')+'" data-action="advance" data-id="'+id+'" '+(s==='working'&&weeklyNeedsChoice(q)?'disabled':'')+'>'+act+'</button><button class="secondary favorite-button" data-action="favorite" data-id="'+id+'" aria-pressed="'+Boolean(favorite(q))+'">'+(favorite(q)?'★ Favorita':'☆ Favoritar')+'</button><button class="secondary" data-action="'+(sheet?'sheet-details':'detail')+'" data-id="'+id+'" '+(sheet?'aria-haspopup="dialog"':'aria-expanded="'+expanded+'" aria-controls="details-'+id+'"')+'>'+(sheet?'Acesso e detalhes ›':expanded?'Fechar detalhes':'Detalhes')+'</button></div>'+
     relatedHuntPanel(q,relations,matchingHuntMaps,chosenMap)+
     (q.regionalNpcCoords?.length?'<div class="map-section"><div class="map-section-heading"><span>NPCs da história regional</span></div><p class="muted">'+esc(q.regionalNote||'')+'</p>'+q.regionalNpcCoords.map(coord=>'<div class="map-line">'+mapButton(coord.replace('/',' '))+'</div>'+npcReferenceLink(coord)).join('')+(q.regionalObjects||[]).map(regionalObjectVisual).join('')+'</div>':'')+
     (q.regionalTargetCoords?.length?'<details class="map-section"><summary>Pontos de interação · '+esc(db.npcReferences?.[q.regionalTargetCoords[0]]?.name||'Alvos regionais')+' ('+q.regionalTargetCoords.length+')</summary>'+q.regionalTargetCoords.map(coord=>'<div class="map-line">'+mapButton(coord.replace('/',' '))+'</div>'+npcReferenceLink(coord)).join('')+'</details>':'')+
@@ -1482,7 +1509,7 @@ function currentGuide(){
   const steps=j?.steps||[];
   let i=steps.findIndex(s=>s.key===guideKey);if(i<0)i=0;
   const step=steps[i];guideKey=step?.key||'';
-  return {all,eligible,allowed,steps,i,step,groups:step?routeAPI().sharedTargets(step,entry):[]};
+  return {all,eligible,allowed,steps,i,step,groups:step?routeAPI().sharedTargets({...step,quests:step.quests.map(q=>({...q,objectives:displayObjectives(q)}))},entry):[]};
 }
 function moveGuide(delta){
   const g=currentGuide();if(!g.steps.length)return;
@@ -1493,7 +1520,7 @@ function finishGuideGroup(index){
   if(!confirm('Você conferiu no jogo que todos os '+group.refs.length+' objetivos de '+group.target+' foram concluídos?'))return;
   const previous=profile().progress,next=Object.assign(Object.create(null),previous);
   for(const r of group.refs){
-    const q=db.quests.find(q=>q.id===r.id);if(!q||status(q)!=='working'||q.level>profile().level)continue;
+    const q=db.quests.find(q=>q.id===r.id);if(!q||weeklyNeedsChoice(q)||status(q)!=='working'||q.level>profile().level)continue;
     const old=next[q.id];next[q.id]={...old,checks:[...new Set([...old.checks,r.index])],objectiveKeys:objectiveKeys(q)};
   }
   profile().progress=next;
@@ -1511,7 +1538,7 @@ function guidedPanel(ready){
       const shared=group.refs.length>1, element=group.element;
       return '<article class="guide-target"><div class="guide-target-head"><div><strong>'+esc(group.target)+'</strong><small>'+esc(group.action)+(shared?' · '+group.refs.length+' objetivos em comum':'')+'</small></div>'+(element?'<span class="objective-element" data-element="'+esc(norm(element))+'">'+esc(element)+'</span>':'')+'</div>'+
       (shared?'<p class="guide-shared">'+(group.max!=null?'Até '+number(group.max)+' abates se a contagem for simultânea; '+number(group.total)+' se não for.':'Quantidade a confirmar no jogo.')+'</p>':'')+
-      '<div class="guide-objectives">'+group.refs.map(r=>'<label class="obj-row"><input class="objective-check" type="checkbox" data-action="objective" data-id="'+esc(r.id)+'" data-index="'+r.index+'"><span class="obj-text"><b>'+(r.count==null?'Quantidade a confirmar':number(r.count)+' ×')+'</b> '+esc(r.name)+'</span></label>').join('')+'</div>'+
+      '<div class="guide-objectives">'+group.refs.map(r=>{const q=db.quests.find(q=>q.id===r.id);return weeklyNeedsChoice(q)?'<button class="secondary" data-action="sheet-mission" data-id="'+esc(r.id)+'">Selecionar purificação sorteada ›</button>':'<label class="obj-row"><input class="objective-check" type="checkbox" data-action="objective" data-id="'+esc(r.id)+'" data-index="'+r.index+'"><span class="obj-text"><b>'+(r.count==null?'Quantidade a confirmar':number(r.count)+' ×')+'</b> '+esc(r.name)+'</span></label>';}).join('')+'</div>'+
       (shared?'<button class="secondary" data-action="guide-finish-group" data-index="'+i+'">Confirmar todos os contadores</button>':'')+'</article>';
     }).join('')+'</div>':'<div class="empty"><h3>Nenhuma etapa executável</h3><p>'+(routeQuery.trim()?'Nenhuma missão executável corresponde à busca. Abra o checklist para ver os outros estados.':ready.length?'Entregue as missões prontas no jogo.':'Adicione missões elegíveis ou revise seus acessos.')+'</p>'+(routeQuery.trim()?'<button class="secondary" data-action="journey-checklist">Ver checklist</button>':'')+'</div>')+'</section>';
 }
@@ -1576,7 +1603,7 @@ function journeyPanel(working,ready) {
         '<div class="journey-step-meta journey-meta">'+esc(step.region||'Região a confirmar')+' · '+esc(step.confidence==='source'?'Mapa citado em fonte':step.confidence==='suggested'?'Mapa sugerido':'Mapa sem confirmação')+(i||p.startMap?' · '+esc(step.distanceEvidence==='graph'?step.distance+' conexão(ões) de mapa registradas':distanceLabels[step.distanceEvidence]||'Distância não confirmada'):'')+'</div>'+
         '<div class="map-line">'+maps.map(mapButton).join('')+'</div>'+connectionDetail(step)+(tags?'<div class="journey-badges">'+tags+'</div>':'')+
         '<div class="journey-step-meta">'+xp(step.xpBase,step.unknownBaseXpCount)+' XP base · '+xp(step.xpJob,step.unknownJobXpCount)+' XP classe</div>'+
-        '<ul class="journey-quests">'+step.quests.map(q=>'<li><button class="link-button" data-action="journey-open" data-id="'+esc(q.id)+'">'+esc(q.name)+'</button><small>'+esc(plaqueLabel(q.board))+' · '+number(q.xpBase)+' XP base · '+number(q.xpJob)+' XP classe'+(q.level>profile().level?' · Nível futuro':'')+'</small><small>'+q.objectives.filter((_,idx)=>!entry(q).checks.includes(idx)).map(o=>(o.count==null?'':number(o.count)+' × ')+esc(o.target)).join(' · ')+'</small></li>').join('')+'</ul></div></div></li>';
+        '<ul class="journey-quests">'+step.quests.map(q=>'<li><button class="link-button" data-action="journey-open" data-id="'+esc(q.id)+'">'+esc(q.name)+'</button><small>'+esc(plaqueLabel(q.board))+' · '+number(q.xpBase)+' XP base · '+number(q.xpJob)+' XP classe'+(q.level>profile().level?' · Nível futuro':'')+'</small><small>'+displayObjectives(q).filter((_,idx)=>!entry(q).checks.includes(idx)).map(o=>(o.count==null?'':number(o.count)+' × ')+esc(o.target)).join(' · ')+'</small></li>').join('')+'</ul></div></div></li>';
     }).join('')+'</ol>'+pager('journey',j.steps)+'</section>';
 }
 function clearRouteButton() {
@@ -2043,7 +2070,7 @@ function mapSheetContent(f){
     Number(a.level>profile().level)-Number(b.level>profile().level)||Number(status(a)==='delivered')-Number(status(b)==='delivered')||a.name.localeCompare(b.name,'pt-BR'));
   const neighbors=(db.mapAdjacency?.[m]||[]).filter(x=>typeof x==='string');
   return '<section class="sheet-map-card"><div class="sheet-map-portrait">'+gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+'</div><div>'+mapButton(m)+pendingMapLink(m)+'</div></section>'+
-    mapAccessContent(m)+(db.boardMapMonsters?.[m]?'<details class="map-section board-map-monsters"><summary>Monstros do mapa · '+db.boardMapMonsters[m].entries.length+' fichas</summary>'+boardMapRoster(m)+'</details>':'')+'<section class="sheet-section"><h3>Missões neste mapa</h3>'+(rows.length?rows.map(q=>'<button class="sheet-list-row" data-action="sheet-mission" data-id="'+esc(q.id)+'"><div class="sheet-list-text"><strong>'+esc(q.name)+'</strong><small>'+esc(plaqueLabel(q.board))+' · Nv. '+q.level+' · '+number(q.xpBase)+' XP base</small>'+compactObjectiveSummary(q.objectives)+'</div><span class="sheet-list-side">'+statusChip(q,status(q))+'<span aria-hidden="true">›</span></span></button>').join(''):'<p class="muted">Nenhuma missão de caça com esse mapa confirmado no catálogo.</p>')+'</section>'+
+    mapAccessContent(m)+(db.boardMapMonsters?.[m]?'<details class="map-section board-map-monsters"><summary>Monstros do mapa · '+db.boardMapMonsters[m].entries.length+' fichas</summary>'+boardMapRoster(m)+'</details>':'')+'<section class="sheet-section"><h3>Missões neste mapa</h3>'+(rows.length?rows.map(q=>'<button class="sheet-list-row" data-action="sheet-mission" data-id="'+esc(q.id)+'"><div class="sheet-list-text"><strong>'+esc(q.name)+'</strong><small>'+esc(plaqueLabel(q.board))+' · Nv. '+q.level+' · '+number(q.xpBase)+' XP base</small>'+compactObjectiveSummary(displayObjectives(q))+'</div><span class="sheet-list-side">'+statusChip(q,status(q))+'<span aria-hidden="true">›</span></span></button>').join(''):'<p class="muted">Nenhuma missão de caça com esse mapa confirmado no catálogo.</p>')+'</section>'+
     (neighbors.length?'<section class="sheet-section"><h3>Mapas conectados</h3>'+neighbors.map(n=>'<button class="sheet-list-row" data-action="sheet-map" data-id="'+esc(f.id)+'" data-map="'+esc(n)+'"><div class="sheet-list-text"><strong>'+esc(db.mapLabels?.[n]||n)+'</strong><small>'+esc(n)+' · conexão registrada</small></div><span aria-hidden="true">›</span></button>').join('')+'<p class="muted">Acesso e passagem sujeitos às condições do jogo.</p></section>':'');
 }
 function sheetMeta(f,q){
@@ -2307,13 +2334,14 @@ function newProfile() {
 }
 function advance(q) {
   const s=status(q);
-  if(s==='delivered'&&q.repeat&&!confirm('Já reiniciou esta caçada no jogo? Iniciar um novo ciclo zera apenas os objetivos desta missão no aplicativo.'))return;
+  if(q.weeklyGuide&&s!=='available'&&(q.level>profile().level||weeklyNeedsChoice(q))){toast('Selecione a purificação recebida de Agnes.');return;}
+  if(s==='delivered'&&q.repeat&&!confirm(q.weeklyGuide?'Agnes já liberou uma nova missão semanal no jogo? Iniciar novo ciclo limpa a variante e o abate anteriores.':'Já reiniciou esta caçada no jogo? Iniciar um novo ciclo zera apenas os objetivos desta missão no aplicativo.'))return;
   if(s==='working'&&q.objectives.length-entry(q).checks.length>1&&!confirm('Marcar todos os objetivos desta missão como concluídos?'))return;
   setEntry(q,e=>{
     if(s==='available')e.selected=true;
     else if(s==='working')e.checks=q.objectives.map((_,i)=>i);
     else if(s==='ready')e.delivered=true;
-    else {e.delivered=false;if(q.repeat)e.checks=[];}
+    else {e.delivered=false;if(q.repeat)e.checks=[];if(q.weeklyGuide)delete e.weeklyVariant;}
   });
 }
 function requestClearRoute() {
@@ -2338,7 +2366,7 @@ function clearRoute() {
 }
 function resetProgress() {
   if(!confirm('Reiniciar os objetivos e as entregas do personagem ativo? As missões continuarão na rota.'))return;
-  for(const e of Object.values(profile().progress)){e.checks=[];e.delivered=false;}
+  for(const e of Object.values(profile().progress)){e.checks=[];e.delivered=false;delete e.weeklyVariant;}
   persist();render();toast('Ciclo reiniciado.');
 }
 function deleteProfile() {
@@ -2508,14 +2536,15 @@ document.addEventListener('change',ev=>{
     if(q&&q.mapEvidence==='source'&&q.maps.includes(t.value)){opportunityMaps.set(q.id,t.value);render();}
     return;
   }
+  if(t.dataset.action==='weekly-variant'){const q=db?.quests.find(q=>q.id===t.dataset.id);if(q)chooseWeeklyVariant(q,Number(t.value));return;}
   if(t.dataset.action==='related-objective'){
     const q=db?.quests.find(q=>q.id===t.dataset.id),i=Number(t.dataset.index);
-    if(q&&q.level<=profile().level&&['working','ready'].includes(status(q))&&Number.isInteger(i)&&i>=0&&i<q.objectives.length)setEntry(q,e=>{e.checks=t.checked?[...new Set([...e.checks,i])]:e.checks.filter(x=>x!==i);});
+    if(q&&!weeklyNeedsChoice(q)&&q.level<=profile().level&&['working','ready'].includes(status(q))&&Number.isInteger(i)&&i>=0&&i<q.objectives.length)setEntry(q,e=>{e.checks=t.checked?[...new Set([...e.checks,i])]:e.checks.filter(x=>x!==i);});
     return;
   }
   if(t.dataset.action==='objective'){
     const q=db?.quests.find(q=>q.id===t.dataset.id),i=Number(t.dataset.index);
-    if(q&&Number.isInteger(i)&&i>=0&&i<q.objectives.length)setEntry(q,e=>{
+    if(q&&!weeklyNeedsChoice(q)&&(!q.weeklyGuide||q.level<=profile().level&&!entry(q).delivered)&&Number.isInteger(i)&&i>=0&&i<q.objectives.length)setEntry(q,e=>{
       e.selected=true;e.delivered=false;e.checks=t.checked?[...new Set([...e.checks,i])]:e.checks.filter(x=>x!==i);
     });return;
   }
