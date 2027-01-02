@@ -180,3 +180,13 @@ assert.ok(!rMatch(frozenDaily,{monsters:['gazeti de cristal'],elements:['Fogo']}
 assert.ok(!rMatch(frozenDaily,{monsters:['raposa raivosa']}));
 assert.equal(F.questCombatObjectives(frozenDaily,db).filter(o=>o.action==='caçar').length,4);
 console.log('OK: alternativas de caçada ilusionais por ID, filtro por espécie e checklist original.');
+
+const agency=db.quests.find(q=>q.id==='daily-agency-iz-d05-i');
+assert.ok(rMatch(agency,{monsters:['peixe abismal'],elements:['Água'],minLevel:'180',maxLevel:'190'}));
+assert.ok(!rMatch(agency,{monsters:['sropho abismal']}));
+assert.ok(!rMatch(agency,{monsters:['peixe abismal'],elements:['Fogo']}));
+assert.ok(!rMatch(agency,{maxLevel:'179'}));
+const local=db.quests.find(q=>q.id==='daily-sea-peixes');
+assert.ok(F.mapOpportunity(local,db,'iz_d05_i',180).groups[0].rows.some(r=>r.quest.id===agency.id));
+assert.equal(agency.objectives.length,1);
+console.log('OK: Agência, população do piso correto, filtros, 100 abates únicos e oportunidade de mapa.');

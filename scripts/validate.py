@@ -171,6 +171,12 @@ for q in quests:
             require(len(q.get("objectives",[]))==1 and q["objectives"][0].get("anyMonster") is True and q["objectives"][0].get("count")==80, f"Objetivo SJM inválido: {qid}")
     else:
         require("repeat" not in q, f"Recorrência fora da categoria: {qid}")
+    if "agencyGuide" in q:
+        a=next((a for a in standalone_accesses if a["id"]==q["agencyGuide"]),None)
+        require(a is not None and "agency" in a,f"Guia da Agência inválido: {qid}")
+        r=a["agency"]
+        require(kind=="daily" and q["group"]=="Agência Ilusional" and qid=="daily-agency-"+r["map"].replace("_","-") and q["maps"]==[r["map"]] and q["access"]["title"]==a["title"] and q["npcCoord"]==r["coord"] and all(q[k]==r[k] for k in ("npc","level","xpBase","xpJob")),f"Dados da Agência divergentes: {qid}")
+        require(q["repeat"]=={"frequency":"daily","resetHour":r["resetHour"]} and len(q["objectives"])==1 and q["objectives"][0]["action"]=="caçar" and q["objectives"][0]["count"]==r["count"] and q["objectives"][0]["anyMonster"] is True and "illus-agency" in q["sources"],f"Objetivo da Agência inválido: {qid}")
     if q.get("deliveryCoord"):
         require(coordinate(q["deliveryCoord"]), f"Coordenada de entrega inválida: {qid}")
     objs = q.get("objectives")
@@ -236,6 +242,9 @@ for q in quests:
         require(coordinate(q["npcCoord"]), f"Coordenada NPC inválida: {qid}")
     refs = q.get("sources")
     require(isinstance(refs,list) and refs and len(set(refs))==len(refs) and all(s in sources for s in refs), f"Fontes inválidas: {qid}")
+
+agency_guides=[q["agencyGuide"] for q in quests if "agencyGuide" in q]
+require(len(agency_guides)==len(set(agency_guides)) and set(agency_guides)=={a["id"] for a in standalone_accesses if "agency" in a},"Cobertura das caçadas da Agência incompleta ou duplicada")
 
 # External visual references are data page links, not embedded third-party images.
 monster_refs = data.get("monsterReferences", {})

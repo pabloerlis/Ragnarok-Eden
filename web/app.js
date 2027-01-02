@@ -584,7 +584,8 @@ function resolveAccessGuide(a){
 }
 function illusionAgency(a){
   const r=a.agency;if(!r)return '';
-  return '<details class="map-section"><summary>Agência Ilusional · nível '+r.level+'</summary><p>Cadastre-se com Joel em Prontera. Derrote '+r.count+' monstros quaisquer do mapa indicado; reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (servidor).</p>'+mapButton('prontera 47/228')+'<p><strong>'+esc(r.npc)+'</strong></p>'+accessCoordinate(r.coord)+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.alternateCoord?accessCoordinate(r.alternateCoord):'')+mapButton(r.map)+'<p>XP base: '+r.xpBase.toLocaleString('pt-BR')+' · XP classe: '+r.xpJob.toLocaleString('pt-BR')+'</p></details>';
+  const q=db.quests.find(q=>q.agencyGuide===a.id);
+  return '<details class="map-section"><summary>Agência Ilusional · nível '+r.level+'</summary><p>Cadastre-se com Joel em Prontera. Derrote '+r.count+' monstros quaisquer do mapa indicado; reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (servidor).</p>'+mapButton('prontera 47/228')+'<p><strong>'+esc(r.npc)+'</strong></p>'+accessCoordinate(r.coord)+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.alternateCoord?accessCoordinate(r.alternateCoord):'')+mapButton(r.map)+'<p>XP base: '+r.xpBase.toLocaleString('pt-BR')+' · XP classe: '+r.xpJob.toLocaleString('pt-BR')+'</p>'+(q?'<button class="secondary" data-action="sheet-mission" data-id="'+esc(q.id)+'">Abrir caçada no planejador ›</button>':'')+'</details>';
 }
 function illusionWeekly(a){
   const w=a.weekly;if(!w)return '';
@@ -745,10 +746,16 @@ function statusChip(q,s) {
   return '<span class="status '+(s==='delivered'?'finished':s)+'">'+esc(statusLabels[s])+'</span>';
 }
 const opportunityMaps=new Map();
+function agencyEnrollment(q){
+  if(!q.agencyGuide)return '';
+  const r=db.standaloneAccesses.find(a=>a.id===q.agencyGuide)?.agency;
+  if(!r)return '';
+  return '<div class="map-section"><strong>Cadastro na Agência</strong><p>Fale com Joel antes de solicitar a caçada.</p>'+accessCoordinate('prontera 47/228')+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.alternateCoord?'<small>Local alternativo a conferir</small>'+accessCoordinate(r.alternateCoord):'')+'</div>';
+}
 function repeatInfo(q){
   const r=q.repeat;
   if(!r)return '';
-  return '<div class="repeat-info"><strong>'+(q.objectives.some(o=>o.action==='caçar')?'Caçada repetível':'Missão repetível')+' · diária'+(q.boss?' · MVP':'')+'</strong><p>'+(r.resetHour!=null?'Reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (horário do servidor). ':'')+(r.resetItem?'Reinício antecipado com '+r.resetCount+' Águas Minerais no agente.':'Confira a liberação de um novo ciclo no jogo.')+'</p><small>Solicitante: '+esc(q.npc)+'</small><div class="map-line">'+mapButton(q.npcCoord)+'</div>'+(npcReferenceLink(q.npcCoord)||'')+(q.deliveryCoord?'<small>Entrega: '+esc(q.deliveryNpc||'')+'</small><div class="map-line">'+mapButton(q.deliveryCoord)+'</div>'+npcReferenceLink(q.deliveryCoord):'')+'</div>';
+  return '<div class="repeat-info"><strong>'+(q.objectives.some(o=>o.action==='caçar')?'Caçada repetível':'Missão repetível')+' · diária'+(q.boss?' · MVP':'')+'</strong><p>'+(r.resetHour!=null?'Reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (horário do servidor). ':'')+(r.resetItem?'Reinício antecipado com '+r.resetCount+' Águas Minerais no agente.':'Confira a liberação de um novo ciclo no jogo.')+'</p><small>Solicitante: '+esc(q.npc)+'</small><div class="map-line">'+mapButton(q.npcCoord)+'</div>'+(npcReferenceLink(q.npcCoord)||'')+agencyEnrollment(q)+(q.deliveryCoord?'<small>Entrega: '+esc(q.deliveryNpc||'')+'</small><div class="map-line">'+mapButton(q.deliveryCoord)+'</div>'+npcReferenceLink(q.deliveryCoord):'')+'</div>';
 }
 function opportunityOrigin(q,maps=q.maps){
   const available=q.kind!=='delivery'&&q.mapEvidence==='source'?(maps||[]):[];
@@ -992,6 +999,7 @@ function boardMapRoster(code){
   }).join('')+'</div><small class="muted">População documentada do mapa, usada nos filtros de missões com abates genéricos; cada espécie pode não contar para a missão. '+externalLink(roster.source,'Fonte LATAM do mapa')+'</small></section>';
 }
 function boardMapMonsterVisuals(q){
+  if(q.agencyGuide)return accessPopulationPanel({maps:q.maps});
   const maps=q.maps.filter(m=>Array.isArray(db.mapMonsters?.[m])&&db.mapMonsters[m].length);
   if(!maps.length)return '';
   if(q.board==='130+'&&maps.some(m=>db.boardMapMonsters?.[m])){

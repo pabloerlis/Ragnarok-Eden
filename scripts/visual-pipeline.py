@@ -205,7 +205,15 @@ def inventory(repo, include_access=True):
             refs=catalog["monsterReferences"] if kind=="mob" else catalog.get("itemReferences",{})
             ref=refs.get(name,{}) or (catalog.get("monsterProfiles",{}).get(name,{}) if kind=="mob" and board=="130+" else {})
             record(kind,name,f"{kind}:{ref['id']}" if ref else None,name in sprites if kind=="mob" else bool(ref.get("image")))
+        if quest.get("agencyGuide"):
+            record("npc","Joel (cadastro em prontera 47/228)",None)
+            agency=next(a["agency"] for a in catalog["standaloneAccesses"] if a["id"]==quest["agencyGuide"])
+            alt=catalog["npcReferences"].get(agency.get("alternateCoord"))
+            if alt: record("npc",alt["name"],f"npc:{alt['id']}",bool(alt.get("image")))
         for code in quest["maps"]:
+            if quest.get("agencyGuide"):
+                for v in catalog.get("illusionMapPopulations",{}).get(code,{}).get("entries",[]):
+                    record("mob",v["name"],f"mob:{v['id']}")
             if board=="130+":
                 for v in catalog.get("boardMapMonsters",{}).get(code,{}).get("entries",[]):
                     record("mob",v["name"],f"mob:{v['id']}",bool(v.get("imagePath")))

@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.30.38** · **362** missões.
+- Catálogo: **1.30.39** · **371** missões.
 - Placas: **7/7**; pontos NPC/objeto cadastrados: **409/453**.
-- Monstros nomeados em missões e acessos: **388/550**; itens: **81/235**; mapas: **260/272**.
+- Monstros nomeados em missões e acessos: **391/553**; itens: **81/235**; mapas: **260/272**.
 - Arquivos raster locais/agrupados: **1241**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **11,570,694** bytes / 32 MiB.
+- Manifesto: **256/300** arquivos · **11,583,362** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -39,7 +39,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 | Entrega | 20 | — | 1/1 | — | 20/20 | 1/1 | 0 |
 | Especiais | 74 | 1/1 | 18/18 | 75/75 | 3/3 | 89/89 | 14 |
 | SJM | 22 | — | 22/22 | — | — | 23/23 | 1 |
-| Diárias | 36 | — | 10/22 | 34/51 | 0/22 | 6/10 | 1 |
+| Diárias | 45 | — | 12/33 | 34/70 | 0/22 | 6/10 | 3 |
 
 ## Fila de IDs estruturados
 

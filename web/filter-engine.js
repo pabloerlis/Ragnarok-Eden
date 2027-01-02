@@ -45,7 +45,12 @@
   }
   // Generic kill counters remain untouched; map monsters are search/filter candidates only.
   function boardMapCandidates(q,db,maps=q.maps||[]){
-    if(q.board!=='130+'||!(q.objectives||[]).some(o=>normalize(o.action)==='cacar'&&(o.anyMonster||o.target==='Monstros do mapa')))return [];
+    if(!(q.objectives||[]).some(o=>normalize(o.action)==='cacar'&&(o.anyMonster||o.target==='Monstros do mapa')))return [];
+    if(q.agencyGuide)return maps.flatMap(m=>(db.illusionMapPopulations?.[m]?.entries||[]).map(v=>{
+      const p=db.campaignMonsterProfiles?.[v.id]||Object.values(db.monsterProfiles||{}).find(p=>p.id===v.id);
+      return {action:'caçar',target:v.name,element:v.element,elementLevel:v.elementLevel,elementSource:v.spawnSource||v.source||db.illusionMapPopulations[m].source,mapProfile:p};
+    }));
+    if(q.board!=='130+')return [];
     return maps.flatMap(m=>(db.boardMapMonsters?.[m]?.entries||[]).map(v=>({action:'caçar',target:v.name,element:v.element,elementLevel:v.elementLevel,elementSource:db.boardMapMonsters[m].source,mapProfile:v})));
   }
   // A single checklist objective can represent one randomly selected monster.

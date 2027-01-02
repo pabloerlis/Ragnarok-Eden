@@ -98,10 +98,13 @@ sjm_npcs={e["key"]:e["status"] for q in plan["missionsByBoard"]["SJM"] for e in 
 assert len(sjm_npcs)==22
 assert sum(s=="image" for s in sjm_npcs.values())==22  # fechado em 1.30.1
 daily_npcs={e["key"]:e["status"] for q in plan["missionsByBoard"]["Diárias"] for e in q["entities"] if e["kind"]=="npc" and (e["key"] or "").startswith("npc:")}
-assert len(daily_npcs)==21
+assert len(daily_npcs)==30
 assert any(e["kind"]=="npc" and e["status"]=="identity" for q in plan["missionsByBoard"]["Diárias"] for e in q["entities"])
-assert sum(s=="image" for s in daily_npcs.values())==10
+assert sum(s=="image" for s in daily_npcs.values())==12
 assert all(daily_npcs["npc:"+str(i)]=="pending" for i in (5450,1824,1765,7579))
+agency=next(q for q in plan["missionsByBoard"]["Diárias"] if q["id"]=="daily-agency-iz-d05-i")
+assert {e["key"] for e in agency["entities"] if e["kind"]=="mob"}=={f"mob:{v['id']}" for v in json.loads((root/"web/quests.json").read_text())["illusionMapPopulations"]["iz_d05_i"]["entries"]}
+assert any(e["name"].startswith("Joel") and e["status"]=="identity" for e in agency["entities"])
 frozen=next(q for q in plan["missionsByBoard"]["Diárias"] if q["id"]=="daily-frozen-sort")
 assert {e["key"] for e in frozen["entities"] if e["kind"]=="mob"}=={"mob:3792","mob:3793","mob:3794","mob:3795"}
 assert daily_npcs["npc:2954"]=="image"  # Kenna #84, lote 1.30.1

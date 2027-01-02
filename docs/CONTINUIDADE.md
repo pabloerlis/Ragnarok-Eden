@@ -1,5 +1,12 @@
 # Continuidade do Ragnarok Eden
 
+## 02/01/2027 — 1.30.39: Agência Ilusional no planejador
+
+- Nove novas diárias, uma por Ilusão. [Tabela comunitária LATAM](https://ragnaplace.com/pt/ro/wiki/browiki/Cavernas_Ilusionais) confirma cadastro Joel (47/228), 100 abates, níveis 100–180, EXP base/classe e reinício às 4h. Sem validação ao vivo no Nidhogg. ID LATAM de Joel não confirmado; coordenadas alternativas da Lua/Gelo preservadas. Sem supor reset por Água Mineral (regra da SJM).
+- As nove tarefas referenciam os guias existentes; validação exige cobertura 1:1 e igualdade de dados (mapa, nível, XP, NPC, contador, reset). A entrada pelo guia abre a ficha no planejador. População regular por ID alimenta busca/filtros e fichas, sem mudar o contador de 100; as missões diárias locais continuam independentes. Novo ciclo manual não altera outras missões.
+- 371 missões / 45 diárias; 652 IDs pendentes gerais, 117 da placa avançada; nenhum raster ou APK novo. Próxima ação: Purificação semanal com variante manual (RETOMADA.md).
+
+
 ## 02/01/2027 — 1.30.38: revisão das diárias do Ursinho, Mar e Labirinto
 
 - 15 diárias auditadas contra notas oficiais [Ursinho #161](https://ro.gnjoyamericas.com/pt/news/notice/161), [Mar #259](https://ro.gnjoyamericas.com/pt/news/notice/259) e [Labirinto #228](https://ro.gnjoyamericas.com/pt/news/notice/228). 14 IDs e seus objetivos antigos preservados; adicionada Amostra de Essências, 10 × item #25899, 4.441.860 EXP base e 3.109.300 de classe. 362 missões, 36 diárias.

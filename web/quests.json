@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.38",
+  "version": "1.30.39",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-02",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -18772,6 +18772,379 @@
           "count": 1
         }
       ]
+    },
+    {
+      "id": "daily-agency-pay-d03-i",
+      "name": "Agência Ilusional — Ilusão da Lua",
+      "board": "Diárias",
+      "group": "Agência Ilusional",
+      "kind": "daily",
+      "level": 100,
+      "maps": [
+        "pay_d03_i"
+      ],
+      "npc": "Zeroker",
+      "npcCoord": "pay_d03_i 149/34",
+      "xpBase": 2500000,
+      "xpJob": 2500000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "illus-agency",
+        "illus-lua",
+        "illus-catalog"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão da Lua",
+        "note": "Cadastre-se com Joel em Prontera (47, 228) e libere o mapa indicado. Nível base 100. A entrada fica na Caverna de Payon; conclua a investigação para liberar as diárias."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 100,
+          "anyMonster": true,
+          "note": "Um contador único, independente da espécie. Confira o crédito de abates no diário do jogo."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "agencyGuide": "ilusao-lua"
+    },
+    {
+      "id": "daily-agency-ice-d03-i",
+      "name": "Agência Ilusional — Ilusão do Gelo",
+      "board": "Diárias",
+      "group": "Agência Ilusional",
+      "kind": "daily",
+      "level": 120,
+      "maps": [
+        "ice_d03_i"
+      ],
+      "npc": "Eliane",
+      "npcCoord": "ice_dun02 142/18",
+      "xpBase": 6000000,
+      "xpJob": 6000000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "illus-agency",
+        "illus-gelo",
+        "illus-catalog"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Gelo",
+        "note": "Cadastre-se com Joel em Prontera (47, 228) e libere o mapa indicado. Nível base 120. A investigação e a coleta liberam a rotina diária. A caçada é sorteada, não quatro metas cumulativas."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 100,
+          "anyMonster": true,
+          "note": "Um contador único, independente da espécie. Confira o crédito de abates no diário do jogo."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "agencyGuide": "ilusao-gelo"
+    },
+    {
+      "id": "daily-agency-gef-d01-i",
+      "name": "Agência Ilusional — Ilusão do Vampiro",
+      "board": "Diárias",
+      "group": "Agência Ilusional",
+      "kind": "daily",
+      "level": 130,
+      "maps": [
+        "gef_d01_i"
+      ],
+      "npc": "Radmir",
+      "npcCoord": "gef_d01_i 122/237",
+      "xpBase": 10000000,
+      "xpJob": 10000000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "illus-agency",
+        "illus-vampiro",
+        "illus-catalog"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Vampiro",
+        "note": "Cadastre-se com Joel em Prontera (47, 228) e libere o mapa indicado. Nível base 130. Inicie com Grimm; os itens da investigação vão diretamente ao inventário."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 100,
+          "anyMonster": true,
+          "note": "Um contador único, independente da espécie. Confira o crédito de abates no diário do jogo."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "agencyGuide": "ilusao-vampiro"
+    },
+    {
+      "id": "daily-agency-iz-d05-i",
+      "name": "Agência Ilusional — Ilusão do Mar",
+      "board": "Diárias",
+      "group": "Agência Ilusional",
+      "kind": "daily",
+      "level": 180,
+      "maps": [
+        "iz_d05_i"
+      ],
+      "npc": "Rista",
+      "npcCoord": "iz_d04_i 127/224",
+      "xpBase": 65000000,
+      "xpJob": 45000000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "illus-agency",
+        "illus-mar",
+        "illus-catalog",
+        "illus-mar-official"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Mar",
+        "note": "Cadastre-se com Joel em Prontera (47, 228) e libere o mapa indicado. Nível base 140 para Túnel Abismal; nível 180 para Templo Abismal (segundo piso) e a Agência. O acesso também é conhecido como Ilusão Submarina."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 100,
+          "anyMonster": true,
+          "note": "Um contador único, independente da espécie. Confira o crédito de abates no diário do jogo."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "agencyGuide": "ilusao-mar"
+    },
+    {
+      "id": "daily-agency-tur-d04-i",
+      "name": "Agência Ilusional — Ilusão da Tartaruga",
+      "board": "Diárias",
+      "group": "Agência Ilusional",
+      "kind": "daily",
+      "level": 150,
+      "maps": [
+        "tur_d04_i"
+      ],
+      "npc": "Orian",
+      "npcCoord": "tur_d03_i 125/186",
+      "xpBase": 22500000,
+      "xpJob": 16000000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "illus-agency",
+        "turtleIllusionGuide",
+        "turtleIllusion16101",
+        "turtleIllusion16102",
+        "illus-catalog"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão da Tartaruga",
+        "note": "Cadastre-se com Joel em Prontera (47, 228) e libere o mapa indicado. Nível base 150. Comece com o Soldado Elivar (Eilvar no diário de quests), em Alberta. Ele transporta diretamente para a Vila das Boas Tartarugas; não confunda com o acesso à ilha comum. Recompensa documentada: 3.600.000 XP base, 2.400.000 XP classe e 5 Pedras Ilusionais."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 100,
+          "anyMonster": true,
+          "note": "Um contador único, independente da espécie. Confira o crédito de abates no diário do jogo."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "agencyGuide": "ilusao-tartaruga"
+    },
+    {
+      "id": "daily-agency-ein-d02-i",
+      "name": "Agência Ilusional — Ilusão do Ursinho",
+      "board": "Diárias",
+      "group": "Agência Ilusional",
+      "kind": "daily",
+      "level": 150,
+      "maps": [
+        "ein_d02_i"
+      ],
+      "npc": "Mahoco",
+      "npcCoord": "ein_d02_i 161/180",
+      "xpBase": 17500000,
+      "xpJob": 12500000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "illus-agency",
+        "illus-ursinho",
+        "illus-catalog"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Ursinho",
+        "note": "Cadastre-se com Joel em Prontera (47, 228) e libere o mapa indicado. Nível base 150. Investigue os ursinhos na mina de Einbech; a missão inicial rende 5 Pedras Ilusionais, 3.500.000 XP base e 2.500.000 XP classe."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 100,
+          "anyMonster": true,
+          "note": "Um contador único, independente da espécie. Confira o crédito de abates no diário do jogo."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "agencyGuide": "ilusao-ursinho"
+    },
+    {
+      "id": "daily-agency-ant-d02-i",
+      "name": "Agência Ilusional — Ilusão das Gêmeas",
+      "board": "Diárias",
+      "group": "Agência Ilusional",
+      "kind": "daily",
+      "level": 160,
+      "maps": [
+        "ant_d02_i"
+      ],
+      "npc": "Seshin",
+      "npcCoord": "ant_d02_i 167/184",
+      "xpBase": 27000000,
+      "xpJob": 18000000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "illus-agency",
+        "illus-gemeas",
+        "illus-catalog"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão das Gêmeas",
+        "note": "Cadastre-se com Joel em Prontera (47, 228) e libere o mapa indicado. Nível base 160. A investigação envolve as três aparições; elas podem ser visitadas em qualquer ordem."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 100,
+          "anyMonster": true,
+          "note": "Um contador único, independente da espécie. Confira o crédito de abates no diário do jogo."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "agencyGuide": "ilusao-gemeas"
+    },
+    {
+      "id": "daily-agency-com-d02-i",
+      "name": "Agência Ilusional — Ilusão de Luanda",
+      "board": "Diárias",
+      "group": "Agência Ilusional",
+      "kind": "daily",
+      "level": 160,
+      "maps": [
+        "com_d02_i"
+      ],
+      "npc": "Kesis",
+      "npcCoord": "com_d02_i 253/232",
+      "xpBase": 29000000,
+      "xpJob": 19600000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "illus-agency",
+        "illus-luanda",
+        "illus-catalog"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão de Luanda",
+        "note": "Cadastre-se com Joel em Prontera (47, 228) e libere o mapa indicado. Nível base 160. A entrada pelo totem permite acessar o mapa e as diárias; a história dos vórtices é opcional e depende de eventos em dias e horários específicos."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 100,
+          "anyMonster": true,
+          "note": "Um contador único, independente da espécie. Confira o crédito de abates no diário do jogo."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "agencyGuide": "ilusao-luanda"
+    },
+    {
+      "id": "daily-agency-prt-mz03-i",
+      "name": "Agência Ilusional — Ilusão do Labirinto",
+      "board": "Diárias",
+      "group": "Agência Ilusional",
+      "kind": "daily",
+      "level": 170,
+      "maps": [
+        "prt_mz03_i"
+      ],
+      "npc": "Terrian",
+      "npcCoord": "prt_mz03_i 97/31",
+      "xpBase": 35000000,
+      "xpJob": 22750000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "illus-agency",
+        "illus-labirinto",
+        "illus-catalog",
+        "dailyMaze"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Labirinto",
+        "note": "Cadastre-se com Joel em Prontera (47, 228) e libere o mapa indicado. Nível base 170. A investigação dos quatro remanescentes libera as missões de vingança. O acesso ao primeiro Labirinto pode ser feito a partir de prt_fild01."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Monstros elegíveis do mapa",
+          "count": 100,
+          "anyMonster": true,
+          "note": "Um contador único, independente da espécie. Confira o crédito de abates no diário do jogo."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "agencyGuide": "ilusao-labirinto"
     }
   ],
   "mapLabels": {

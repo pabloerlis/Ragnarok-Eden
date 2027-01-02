@@ -80,5 +80,15 @@ setImmediate(()=>{
   assert.match(run("route()"),/data-action="clear-route" disabled/);
   assert.equal(run("clearRoute()"),false,'second reset is a no-op');
   assert.equal(run("acceptBulk('filtered')"),data.quests.length,'new cycle can start normally');
+  run("var agencyQuest=db.quests.find(q=>q.id==='daily-agency-iz-d05-i');var localQuest=db.quests.find(q=>q.id==='daily-sea-peixes');setEntry(localQuest,e=>{e.checks=[0];e.delivered=false})");
+  const localProgress=plain('entry(localQuest)');
+  run('advance(agencyQuest)');
+  assert.equal(run('status(agencyQuest)'),'ready');
+  run('advance(agencyQuest)');
+  assert.equal(run('status(agencyQuest)'),'delivered');
+  run('advance(agencyQuest)');
+  assert.equal(run('status(agencyQuest)'),'working');
+  assert.deepEqual(plain('entry(agencyQuest).checks'),[]);
+  assert.deepEqual(plain('entry(localQuest)'),localProgress);
   console.log('OK: lote por placa, nível e filtros, elegibilidade, seleção integral, persistência, idempotência, entregas, personagens, limpeza total, falha de armazenamento e novo ciclo.');
 });

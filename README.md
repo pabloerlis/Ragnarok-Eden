@@ -20,6 +20,10 @@ Toque em **Quest indicada**, **Entrada por NPC** ou **Item de acesso** na ficha 
 
 Em **Placas → Nível → Intervalo de níveis**, informe o mínimo e/ou máximo (por exemplo, 160 e 190). Todos os níveis entre os limites, inclusive, aparecem imediatamente. Deixe um campo vazio para não impor aquele limite. A faixa combina com busca e demais filtros, é salva nas preferências/presets e não modifica o progresso. Missões acima do nível do personagem podem ser consultadas; aceitar em lote continua restrito às elegíveis.
 
+## Agência Ilusional (v1.30.39)
+
+Em **Placas → Diárias**, filtre o grupo Agência Ilusional, ou abra a caçada diretamente no guia de acesso da Ilusão. As nove tarefas de nível 100–180 têm uma única meta de 100 abates no mapa indicado e EXP de missão. Cadastre-se com Joel em Prontera (47, 228). A fonte comunitária LATAM indica reinício às 4h; confirme no servidor antes de reiniciar manualmente o checklist. O segundo piso do Mar exige nível 180, e o segundo piso da Tartaruga exige 150. Fichas dos monstros do mapa ajudam a escolher munição e elemento, sem acrescentar objetivos. As diárias locais relacionadas são sugeridas separadamente; nenhum progresso é completado automaticamente.
+
 ## Diárias de Ursinho, Mar e Labirinto (v1.30.38)
 
 Revisadas as 15 diárias: três do Ursinho, quatro do Mar e oito do Labirinto. **Amostra de Essências** acrescenta a coleta de 10 Essências Abismais com Jeremias no primeiro piso (140+). As recompensas de todas as 15 são exibidas, e o Labirinto indica Andrea para a retirada e Silvano para a entrega. Em **Acessos → Ilusão do Labirinto → Purificações semanais**, consulte as quatro alternativas, fichas de combate e recompensas; Agnes sorteia somente uma por semana. A seleção semanal ainda não entra no checklist diário.
@@ -168,7 +172,7 @@ Em **Expansões**, escolha quantas placas e quantas missões/etapas podem perman
 ## Estrutura
 
 - `web/index.html`, `web/styles.css`, `web/app.js`, `web/route-engine.js`, `web/filter-engine.js`: aplicação web sem WebGL nem dependências externas.
-- `web/quests.json`: catálogo de 362 entradas (304 do Éden e 58 missões complementares).
+- `web/quests.json`: catálogo de 371 entradas (304 do Éden e 67 missões complementares).
 - `web/manifest.json`: arquivos, tamanho e hashes SHA-256 para atualização.
 - `android/`: projeto Gradle do aplicativo-base Android.
 - `scripts/manifest.py` e `scripts/validate.py`: geração e validação do pacote de conteúdo.

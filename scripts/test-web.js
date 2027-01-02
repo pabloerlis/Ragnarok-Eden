@@ -382,6 +382,24 @@ setImmediate(()=>{
   const moonAgency=run("illusionAgency(db.standaloneAccesses.find(a=>a.id==='ilusao-lua'))");
   assert.match(moonAgency,/pay_d03_i 149\/34/);
   assert.match(moonAgency,/pay_dun03 143\/46/);
+  assert.match(moonAgency,/data-id="daily-agency-pay-d03-i"/);
+  const agency=data.quests.filter(q=>q.agencyGuide);
+  assert.equal(agency.length,9);
+  for(const q of agency){
+    assert.equal(q.objectives.length,1);
+    assert.equal(q.objectives[0].count,100);
+    assert.equal(q.repeat.resetHour,4);
+  }
+  const marAgency=run("card(db.quests.find(q=>q.id==='daily-agency-iz-d05-i'),true)");
+  assert.match(marAgency,/65\.000\.000/);
+  assert.match(marAgency,/prontera 47\/228/);
+  assert.match(marAgency,/Rista/);
+  assert.match(marAgency,/Peixe Abismal/);
+  assert.match(marAgency,/Monstros e população dos mapas/);
+  assert.doesNotMatch(marAgency,/Reinício antecipado com/);
+  assert.equal(data.quests.find(q=>q.id==='daily-agency-iz-d05-i').level,180);
+  assert.equal(data.quests.find(q=>q.id==='daily-agency-tur-d04-i').maps[0],'tur_d04_i');
+
   assert.equal(data.npcReferences['ein_d02_i 170/193'].id,1477);
   assert.equal(data.npcReferences['ein_d02_i 133/233'].id,1481);
   assert.equal(data.npcReferences['com_d02_i 253/232'].id,987);
@@ -396,7 +414,7 @@ setImmediate(()=>{
   // Independent accesses are searchable without inserting artificial Eden quests.
   run("accessQuery='Ilusão da Tartaruga'");
   assert.equal(run("accessEntries().length"),1);
-  assert.equal(run("accessEntries()[0][1].qs.length"),3);
+  assert.equal(run("accessEntries()[0][1].qs.length"),4);
   assert.equal(run("accessEntries()[0][1].level"),150);
   assert.match(run("accessChainContent(accessEntries()[0][1])"),/Leiphen/);
   assert.match(run("accessCardContent(accessEntries()[0][1])"),/tur_d04_i/);
@@ -748,7 +766,7 @@ setImmediate(()=>{
   assert.match(run("monsterCombatPanel(db.quests.find(q=>q.id==='daily-frozen-sort'))"),/Gazeti de Cristal/);
   assert.match(run("monsterCombatPanel(db.quests.find(q=>q.id==='daily-frozen-sort'))"),/Cristal de Gelo/);
   assert.match(run("card(db.quests.find(q=>q.id==='daily-turtle-memoria'),true)"),/tur_d04_i 26\/167/);
-  assert.equal(data.quests.filter(q=>q.kind==='daily').length,36);
+  assert.equal(data.quests.filter(q=>q.kind==='daily').length,45);
   assert.equal(data.quests.find(q=>q.id==='daily-turtle-desejo').maps[0],'tur_d04_i');
   assert.equal(data.quests.find(q=>q.id==='daily-vampire-sonho').objectives[0].mobIds[0],3754);
 
