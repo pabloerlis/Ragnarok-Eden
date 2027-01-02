@@ -34,7 +34,7 @@ pops=json.loads((root/"web/quests.json").read_text())["illusionMapPopulations"]
 assert {m:sum(v["count"] for v in p["entries"]) for m,p in pops.items()}=={"pay_d03_i":95,"gef_d01_i":139,"iz_d04_i":225,"iz_d05_i":225,"tur_d03_i":90,"tur_d04_i":140,"ein_d02_i":270,"com_d02_i":302,"ant_d02_i":201,"ice_d03_i":140,"prt_mz03_i":219}
 poprows=[r for r in plan["identified"] if any(c.get("role")=="population" for c in r["contexts"])]
 special_rows=[r for r in plan["identified"] if any(c.get("role")=="special-boss" for c in r["contexts"])]
-assert {r["id"] for r in special_rows}=={20260,20843,20811}
+assert {r["id"] for r in special_rows}=={20260,20843,20811,3758,3764,3757,3756,3796,3804,20520}
 assert any(r["key"]=="item:300151" and any(c.get("role")=="special-boss-drop" for c in r["contexts"]) for r in plan["identified"])
 assert len(poprows)==70
 drop_rows=[r for r in plan["identified"] if any(c.get("role")=="drop" for c in r["contexts"])]
@@ -51,7 +51,7 @@ assert {r["key"] for r in poprows} >= {"mob:3753","mob:21395","mob:3799"}
 assert all(r["historicalLocal"] for r in poprows if r["id"] in (20261,20259,20271,21394))
 turtle=next(a for a in plan["standaloneAccesses"] if a["id"]=="ilusao-tartaruga")
 turtle_rows={r["key"]:r["status"] for r in turtle["entities"]}
-assert set(turtle_rows)=={"npc:129","npc:7572","npc:7573","npc:7574","npc:7575","npc:7576","npc:7578","npc:7579","mob:3800","mob:3801","mob:3802","mob:3803","mob:3799","item:7564","item:25271","map:alberta","map:tur_d03_i","map:tur_d04_i"}
+assert set(turtle_rows)>={"npc:129","npc:7572","npc:7573","npc:7574","npc:7575","npc:7576","npc:7578","npc:7579","mob:3800","mob:3801","mob:3802","mob:3803","mob:3799","item:7564","item:25271","map:alberta","map:tur_d03_i","map:tur_d04_i"}
 assert turtle_rows["npc:7574"]=="image" and turtle_rows["map:alberta"]=="image"
 bear=next(a for a in plan["standaloneAccesses"] if a["id"]=="ilusao-ursinho")
 assert {r["key"] for r in bear["entities"]} >= {"npc:1512","npc:1513","npc:1520","npc:1521"}

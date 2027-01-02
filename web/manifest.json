@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.30.30",
+  "catalogVersion": "1.30.31",
   "files": [
     {
       "path": "app.js",
-      "size": 239489,
-      "sha256": "bd52a21efd8031d0d87620963a7867820e0d9437d76b2e77fc6de24645a0d257"
+      "size": 239623,
+      "sha256": "5fc0fae805642ee063305611b8dce898eb21e68a2a518b9624bc093b1e6ff3ec"
     },
     {
       "path": "assets/boards/4507.png",
@@ -1260,8 +1260,8 @@
     },
     {
       "path": "quests.json",
-      "size": 1875973,
-      "sha256": "ba5c08261c9e721a330b2a14c1cbb4572c40de352455b96e22337a4774276bc2"
+      "size": 1929609,
+      "sha256": "129a51b21c1a2034ae4af8a0dc7ea8d8992658d62d61d453590e5a9c9e657884"
     },
     {
       "path": "route-engine.js",

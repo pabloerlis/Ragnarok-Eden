@@ -115,8 +115,8 @@ def render(repo):
                       f"- {len(map_drops)}/{len(populations)} mapas, {sum(len(r) for r in map_drops.values())}/{sum(len(p['entries']) for p in populations.values())} pares monstro/mapa pesquisados ({sum(r.get('status')=='notPublished' for rs in map_drops.values() for r in rs.values())} sem publicação); {sum(len(r['entries']) for rs in map_drops.values() for r in rs.values())} combinações de item; {map_drop_covered}/{len(map_drop_rows)} IDs distintos com raster. Taxas alternativas não somadas. {len(q.get('illusionMapDropUnmatched',[]))} linhas de divergência com a população excluídas da busca."])
     bosses=[b for rows in q.get("illusionSpecialBosses",{}).values() for b in rows]
     if bosses:
-        lines.extend(["","## Chefes especiais das Ilusões","",
-                      f"- {len(bosses)} chefes fora da população regular, {sum(len(b['drops']['entries']) for b in bosses)} drops normais, {sum(len(b['drops']['mvp']) for b in bosses)} recompensas MVP, {sum(len(b['mapDrops']['entries']) for b in bosses)} combinações adicionais. Condições comunitárias sem confirmação no Nidhogg; não entram nas médias. IDs e itens incluídos na fila."])
+        lines.extend(["","## Encontros especiais das Ilusões","",
+                      f"- {len(bosses)} encontros fora da população regular, {sum(len(b['drops']['entries']) for b in bosses)} drops normais, {sum(len(b['drops']['mvp']) for b in bosses)} recompensas MVP, {sum(len(b['mapDrops']['entries']) for b in bosses)} combinações adicionais. Condições comunitárias sem confirmação no Nidhogg; não entram nas médias. IDs e itens incluídos na fila."])
     baseline = repo / "docs/inventario-visual-lote-02.json"
     if baseline.is_file():
         keys = set(json.loads(baseline.read_text())["baseline"]["keys"])

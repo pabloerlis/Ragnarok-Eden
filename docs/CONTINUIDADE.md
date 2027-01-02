@@ -2,6 +2,12 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.31 — 01/01/2027
+
+- Sete encontros especiais acrescentados (3758, 3764, 3757, 3756, 3796, 3804, 20520); total dez, em oito mapas. 8 MVP, Bomi Chefe e Veritas Normal. 72 slots de drops normais, 21 MVP, 70 combinações adicionais e 148 valores documentados; 144 habilidades registradas. Ktullanux e Marechal mantêm dois slots iguais de MVP, sem soma. Bomi e Veritas não têm publicação de adicionais nas fichas consultadas. Nomes de fontes em inglês/espanhol e IDs preservados quando não há correspondência portuguesa conhecida. Bafomé sem alcance/comportamento publicado, classificação pelo guia e recompensas.
+- Condições distinguem abates compartilhados, diária Coleta de Sangue, Bomi, quatro Noviços e cristais do Gelo; os quatro /navi documentados são copiáveis. Contadores e tempos comunitários não confirmados no Nidhogg. Marechal registrado no segundo piso; as 18 linhas adicionais do primeiro piso não provam presença, mantidas em nota fora da busca. Resumos antigos de Pedra Ilusional de Lua/Tartaruga exibiam 150%, fichas atuais 100% e taxas inferiores: nenhuma probabilidade >100% presumida.
+- 74 entradas de população e as 343 missões intactas. Fila 518 IDs; sem raster/APK novo. Validador, status e 17 suítes Python/JS aprovados. Sem Chromium executável, teste nativo Java e Android físico. Próxima etapa no RETOMADA: Noviços de combate do Labirinto, outros encontros complementares e mecanismos dos MVPs da população, além de corroborar fontes dos especiais.
+
 ## Lote 1.30.30 — 01/01/2027
 
 - Três chefes especiais (20260, 20843, 20811) com fichas LATAM e vínculo por nota oficial/registro de drops de mapa. 20 drops normais, 7 recompensas MVP e 24 combinações adicionais (56 taxas publicadas); taxas alternativas não somadas. A ficha do Ursinho não classifica MVP, mas a nota oficial #161 confirma; consta 1 unidade/5s em RagnaPlace, não interpretada como respawn periódico.

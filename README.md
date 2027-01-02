@@ -22,9 +22,9 @@ Em **Acessos → Comparar mapas das Ilusões**, escolha o nível de acesso, elem
 
 Nos detalhes de cada monstro das onze Ilusões, expanda **Drops base** para consultar item, ID LATAM e chance cadastrada; valores de fontes divergentes, registros repetidos por slot, taxas desconhecidas e recompensas MVP separadas são sinalizados. Em **Acessos → Buscar drops das Ilusões**, use a barra fixa para pesquisar item, ID, monstro ou código de mapa. Resultados com correspondência exata do item primeiro, depois chance decrescente; acesse o guia sem perder a busca. As listas de drops nas fichas só são montadas quando abertas. 70 IDs de monstro, 504 registros normais e 9 MVP. Não estima bônus, preços, EXP ou drops por hora; drops adicionais específicos dos onze mapas também aparecem separadamente nas fichas e na busca, com 74/74 pares pesquisados (9 sem publicação). Divergências de população ficam fora dos resultados. Taxas alternativas, incluindo as duplicidades do Ursinho, são exibidas sem soma nem hipótese de taxa ativa.
 
-### Chefes especiais (v1.30.30)
+### Encontros especiais (v1.30.31)
 
-As fichas dos três primeiros chefes especiais (Ursinho Brilhante, Bruxa do Mar e Kraken Abismal) aparecem em **Chefes especiais** no mapa e no comparador, separadas da população regular. Consulte atributos, fraquezas, drops e condições de invocação documentadas (não confirmadas no Nidhogg). Eles também aparecem na busca de drops, sem quantidade ou respawn presumido. Nenhum entra nos totais nem nas médias de EXP por abate, inclusive com a opção de chefes regulares ligada.
+As fichas de dez encontros especiais (oito MVPs, Bomi e Veritas) aparecem em **Encontros especiais** no mapa e no comparador, separadas da população regular. Consulte atributos, fraquezas, habilidades, drops e condições de invocação documentadas (não confirmadas no Nidhogg). Eles também aparecem na busca de drops, sem quantidade ou respawn presumido. Nenhum entra nos totais nem nas médias de EXP por abate, inclusive com a opção de chefes regulares ligada.
 
 ## Imagens offline (v1.22.1)
 

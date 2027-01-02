@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.30",
+  "version": "1.30.31",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-01",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -62263,7 +62263,95 @@
             "Troca de alvo ao perseguir"
           ],
           "def": 313,
-          "sourceNote": "Classificação MVP confirmada pela nota oficial GNJOY #161; a ficha RagnaPlace não rotula a classe."
+          "sourceNote": "Classificação MVP confirmada pela nota oficial GNJOY #161; a ficha RagnaPlace não rotula a classe.",
+          "skills": [
+            {
+              "id": 25,
+              "name": "Escudo Sagrado",
+              "code": "AL_PNEUMA"
+            },
+            {
+              "id": 26,
+              "name": "Teleporte",
+              "code": "AL_TELEPORT"
+            },
+            {
+              "id": 196,
+              "name": "Invocar Lacaios",
+              "code": "NPC_SUMMONSLAVE"
+            },
+            {
+              "id": 202,
+              "name": "Sopro Sombrio",
+              "code": "NPC_DARKBREATH"
+            },
+            {
+              "id": 253,
+              "name": "Crux Divinum",
+              "code": "CR_HOLYCROSS"
+            },
+            {
+              "id": 264,
+              "name": "Passo Etéreo",
+              "code": "MO_BODYRELOCATION"
+            },
+            {
+              "id": 288,
+              "name": "Proteger Terreno",
+              "code": "SA_LANDPROTECTOR"
+            },
+            {
+              "id": 339,
+              "name": "Grande Cruz das Trevas",
+              "code": "NPC_GRANDDARKNESS"
+            },
+            {
+              "id": 343,
+              "name": "Quebrar Arma",
+              "code": "NPC_WEAPONBRAKER"
+            },
+            {
+              "id": 349,
+              "name": "Aumento de Poder",
+              "code": "NPC_POWERUP"
+            },
+            {
+              "id": 350,
+              "name": "Aumento de Agilidade",
+              "code": "NPC_AGIUP"
+            },
+            {
+              "id": 352,
+              "name": "Reagrupar Lacaios",
+              "code": "NPC_CALLSLAVE"
+            },
+            {
+              "id": 653,
+              "name": "Terremoto",
+              "code": "NPC_EARTHQUAKE"
+            },
+            {
+              "id": 661,
+              "name": "Golpe Avassalador",
+              "code": "NPC_PULSESTRIKE"
+            },
+            {
+              "id": 669,
+              "name": "Visão",
+              "code": "NPC_WIDESIGHT"
+            },
+            {
+              "id": 673,
+              "name": "Ferimento Mortal",
+              "code": "NPC_CRITICALWOUND"
+            },
+            {
+              "id": 764,
+              "name": "Bleeding",
+              "code": "NPC_BLEEDING2"
+            }
+          ],
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20260/ursinho-brilhante"
         },
         "condition": {
           "status": "unconfirmed",
@@ -62442,7 +62530,105 @@
             "Reage a cast",
             "Troca de alvo ao perseguir"
           ],
-          "def": 452
+          "def": 452,
+          "skills": [
+            {
+              "id": 26,
+              "name": "Teleporte",
+              "code": "AL_TELEPORT"
+            },
+            {
+              "id": 86,
+              "name": "Esfera d'Água",
+              "code": "WZ_WATERBALL"
+            },
+            {
+              "id": 88,
+              "name": "Congelar",
+              "code": "WZ_FROSTNOVA"
+            },
+            {
+              "id": 190,
+              "name": "Ataque de Elemento Sombrio",
+              "code": "NPC_DARKNESSATTACK"
+            },
+            {
+              "id": 196,
+              "name": "Invocar Lacaios",
+              "code": "NPC_SUMMONSLAVE"
+            },
+            {
+              "id": 341,
+              "name": "Trovão de Júpiter das Trevas",
+              "code": "NPC_DARKTHUNDER"
+            },
+            {
+              "id": 352,
+              "name": "Reagrupar Lacaios",
+              "code": "NPC_CALLSLAVE"
+            },
+            {
+              "id": 483,
+              "name": "Ganbantein",
+              "code": "HW_GANBANTEIN"
+            },
+            {
+              "id": 659,
+              "name": "Terror Draconiano",
+              "code": "NPC_DRAGONFEAR"
+            },
+            {
+              "id": 661,
+              "name": "Golpe Avassalador",
+              "code": "NPC_PULSESTRIKE"
+            },
+            {
+              "id": 663,
+              "name": "Som do Silêncio",
+              "code": "NPC_WIDESILENCE"
+            },
+            {
+              "id": 664,
+              "name": "Beijo do Inverno",
+              "code": "NPC_WIDEFREEZE"
+            },
+            {
+              "id": 668,
+              "name": "Sussurro de Morfeu",
+              "code": "NPC_WIDESLEEP"
+            },
+            {
+              "id": 677,
+              "name": "Espírito dos Amaldiçoados",
+              "code": "NPC_WIDECURSE"
+            },
+            {
+              "id": 678,
+              "name": "Atordoamento Titânico",
+              "code": "NPC_WIDESTUN"
+            },
+            {
+              "id": 680,
+              "name": "Drenar SP",
+              "code": "NPC_WIDESOULDRAIN"
+            },
+            {
+              "id": 739,
+              "name": "Maldição de Jormungand",
+              "code": "NPC_CLOUD_KILL"
+            },
+            {
+              "id": 753,
+              "name": "Cura por Dano",
+              "code": "NPC_DAMAGE_HEAL"
+            },
+            {
+              "id": 768,
+              "name": "Julgamento Infernal",
+              "code": "NPC_HELLJUDGEMENT2"
+            }
+          ],
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20843/bruxa-do-mar"
         },
         "condition": {
           "status": "unconfirmed",
@@ -62650,7 +62836,115 @@
             "Reage a cast",
             "Troca de alvo ao perseguir"
           ],
-          "def": 335
+          "def": 335,
+          "skills": [
+            {
+              "id": 15,
+              "name": "Rajada Congelante",
+              "code": "MG_FROSTDIVER"
+            },
+            {
+              "id": 26,
+              "name": "Teleporte",
+              "code": "AL_TELEPORT"
+            },
+            {
+              "id": 86,
+              "name": "Esfera d'Água",
+              "code": "WZ_WATERBALL"
+            },
+            {
+              "id": 88,
+              "name": "Congelar",
+              "code": "WZ_FROSTNOVA"
+            },
+            {
+              "id": 184,
+              "name": "Ataque de Elemento Água",
+              "code": "NPC_WATERATTACK"
+            },
+            {
+              "id": 196,
+              "name": "Invocar Lacaios",
+              "code": "NPC_SUMMONSLAVE"
+            },
+            {
+              "id": 352,
+              "name": "Reagrupar Lacaios",
+              "code": "NPC_CALLSLAVE"
+            },
+            {
+              "id": 483,
+              "name": "Ganbantein",
+              "code": "HW_GANBANTEIN"
+            },
+            {
+              "id": 659,
+              "name": "Terror Draconiano",
+              "code": "NPC_DRAGONFEAR"
+            },
+            {
+              "id": 661,
+              "name": "Golpe Avassalador",
+              "code": "NPC_PULSESTRIKE"
+            },
+            {
+              "id": 663,
+              "name": "Som do Silêncio",
+              "code": "NPC_WIDESILENCE"
+            },
+            {
+              "id": 664,
+              "name": "Beijo do Inverno",
+              "code": "NPC_WIDEFREEZE"
+            },
+            {
+              "id": 665,
+              "name": "Sangria",
+              "code": "NPC_WIDEBLEEDING"
+            },
+            {
+              "id": 668,
+              "name": "Sussurro de Morfeu",
+              "code": "NPC_WIDESLEEP"
+            },
+            {
+              "id": 677,
+              "name": "Espírito dos Amaldiçoados",
+              "code": "NPC_WIDECURSE"
+            },
+            {
+              "id": 678,
+              "name": "Atordoamento Titânico",
+              "code": "NPC_WIDESTUN"
+            },
+            {
+              "id": 680,
+              "name": "Drenar SP",
+              "code": "NPC_WIDESOULDRAIN"
+            },
+            {
+              "id": 739,
+              "name": "Maldição de Jormungand",
+              "code": "NPC_CLOUD_KILL"
+            },
+            {
+              "id": 741,
+              "name": "Estocada Fantasma",
+              "code": "NPC_PHANTOMTHRUST"
+            },
+            {
+              "id": 753,
+              "name": "Cura por Dano",
+              "code": "NPC_DAMAGE_HEAL"
+            },
+            {
+              "id": 768,
+              "name": "Julgamento Infernal",
+              "code": "NPC_HELLJUDGEMENT2"
+            }
+          ],
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20811/kraken-abismal"
         },
         "condition": {
           "status": "unconfirmed",
@@ -62806,6 +63100,1625 @@
               "name": "Super Cubo do Mar",
               "reportedPercents": [
                 1.5,
+                0.15
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "pay_d03_i": [
+      {
+        "id": 3758,
+        "name": "Ilusão do Luar",
+        "profile": {
+          "id": 3758,
+          "name": "Ilusão do Luar",
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/3758/ilusao-do-luar",
+          "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3758/ilusao-do-luar",
+          "level": 118,
+          "hp": 4287803,
+          "race": "Demônio",
+          "size": "Médio",
+          "element": "Fogo",
+          "elementLevel": 3,
+          "classification": "MVP",
+          "expBase": 1403238,
+          "expJob": 962759,
+          "attack": "3902",
+          "magicAttack": "2242",
+          "attackBasis": "base",
+          "mdef": 81,
+          "hit": 523,
+          "flee": 553,
+          "str": 166,
+          "agi": 205,
+          "vit": 150,
+          "int": 167,
+          "dex": 290,
+          "luk": 240,
+          "def": 254,
+          "range": 1,
+          "behavior": [
+            "Agressivo",
+            "Troca de alvo ao ser atacado",
+            "Reage a cast",
+            "Troca de alvo ao perseguir"
+          ],
+          "skills": [
+            {
+              "id": 14,
+              "name": "Lanças de Gelo",
+              "code": "MG_COLDBOLT"
+            },
+            {
+              "id": 19,
+              "name": "Lanças de Fogo",
+              "code": "MG_FIREBOLT"
+            },
+            {
+              "id": 20,
+              "name": "Relâmpago",
+              "code": "MG_LIGHTNINGBOLT"
+            },
+            {
+              "id": 26,
+              "name": "Teleporte",
+              "code": "AL_TELEPORT"
+            },
+            {
+              "id": 28,
+              "name": "Curar",
+              "code": "AL_HEAL"
+            },
+            {
+              "id": 42,
+              "name": "Mammonita",
+              "code": "MC_MAMMONITE"
+            },
+            {
+              "id": 110,
+              "name": "Martelo de Thor",
+              "code": "BS_HAMMERFALL"
+            },
+            {
+              "id": 172,
+              "name": "Ataque Guiado",
+              "code": "NPC_GUIDEDATTACK"
+            },
+            {
+              "id": 196,
+              "name": "Invocar Lacaios",
+              "code": "NPC_SUMMONSLAVE"
+            },
+            {
+              "id": 288,
+              "name": "Proteger Terreno",
+              "code": "SA_LANDPROTECTOR"
+            },
+            {
+              "id": 289,
+              "name": "Desencantar",
+              "code": "SA_DISPELL"
+            },
+            {
+              "id": 349,
+              "name": "Aumento de Poder",
+              "code": "NPC_POWERUP"
+            },
+            {
+              "id": 352,
+              "name": "Reagrupar Lacaios",
+              "code": "NPC_CALLSLAVE"
+            },
+            {
+              "id": 476,
+              "name": "Remoção Total",
+              "code": "ST_FULLSTRIP"
+            },
+            {
+              "id": 663,
+              "name": "Som do Silêncio",
+              "code": "NPC_WIDESILENCE"
+            },
+            {
+              "id": 673,
+              "name": "Ferimento Mortal",
+              "code": "NPC_CRITICALWOUND"
+            },
+            {
+              "id": 682,
+              "name": "Falar",
+              "code": "NPC_TALK"
+            }
+          ],
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3758/ilusao-do-luar"
+        },
+        "condition": {
+          "status": "unconfirmed",
+          "source": "https://browiki.org/wiki/Ilus%C3%A3o_da_Lua",
+          "scope": "server",
+          "requirements": [
+            {
+              "id": 3759,
+              "count": 999
+            }
+          ],
+          "note": "Guia comunitário: contador de 999 Raposas Raivosas de todo o servidor, reiniciado após a morte. Não confirmado no Nidhogg."
+        },
+        "associationSource": "https://ragnaplace.com/pt/ro/latam/map/pay_d03_i/ilusao-da-lua",
+        "drops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/3758/ilusao-do-luar",
+          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3758/ilusao-do-luar",
+          "sourceNote": "Chances e IDs de uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg. Um resumo anterior publicou 150% de Pedra Ilusional; a ficha atual mostra 100%, 15%, 10% e 5%. Não interpretar 150% como probabilidade.",
+          "entries": [
+            {
+              "id": 6224,
+              "name": "Bradium",
+              "percent": 50
+            },
+            {
+              "id": 25256,
+              "name": "Pedaço de Sonho",
+              "percent": 30
+            },
+            {
+              "id": 638,
+              "name": "Faca de Prata da Castidade",
+              "percent": 6
+            },
+            {
+              "id": 1477,
+              "name": "Lança Espectral",
+              "percent": 5
+            },
+            {
+              "id": 1234,
+              "name": "Walgwanggum",
+              "percent": 1
+            },
+            {
+              "id": 1648,
+              "name": "Cajado do Maestro",
+              "percent": 1
+            },
+            {
+              "id": 27081,
+              "name": "Carta Ilusão do Luar",
+              "percent": 0.01
+            }
+          ],
+          "mvp": [
+            {
+              "id": 617,
+              "name": "Velha Caixa Roxa",
+              "percent": 50
+            },
+            {
+              "id": 607,
+              "name": "Fruto de Yggdrasil",
+              "percent": 20
+            },
+            {
+              "id": 25271,
+              "name": "Pedra Ilusional",
+              "percent": 5
+            }
+          ]
+        },
+        "mapDrops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/3758/ilusao-do-luar",
+          "entries": [
+            {
+              "id": 25271,
+              "name": "Pedra Ilusional",
+              "reportedPercents": [
+                100,
+                15,
+                10,
+                5
+              ]
+            },
+            {
+              "id": 19210,
+              "name": "Maçã Ilusional [1]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 16063,
+              "name": "Maça Longa Ilusional [2]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 28725,
+              "name": "Walgwanggum Ilusional [1]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 20838,
+              "name": "Sobrepeliz Ilusional [1]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 19209,
+              "name": "Chapéu de Enfermagem Ilusional [1]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 15195,
+              "name": "Robe Puente Ilusional [1]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 22133,
+              "name": "Sapato Ilusional [1]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 26007,
+              "name": "Lança Espectral Ilusional [1]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 26109,
+              "name": "Cajado do Maestro Ilusional [2]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 100392,
+              "name": "Super Cubo de Refino do Luar",
+              "reportedPercents": [
+                1.5,
+                0.15
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": 3764,
+        "name": "Veritas",
+        "profile": {
+          "id": 3764,
+          "name": "Veritas",
+          "source": "https://latamro.com/monstro/3764/",
+          "detailSource": "https://latamro.com/monstro/3764/",
+          "level": 118,
+          "hp": 121847,
+          "race": "Morto-vivo",
+          "size": "Médio",
+          "element": "Sombrio",
+          "elementLevel": 1,
+          "expBase": 8599,
+          "expJob": 7695,
+          "behavior": [
+            "Normal"
+          ],
+          "hit": 407,
+          "flee": 543,
+          "attack": "1.800 – 2.591",
+          "magicAttack": "576 – 793",
+          "mdef": 90,
+          "res": 0,
+          "mres": 0,
+          "range": 1,
+          "str": 101,
+          "agi": 89,
+          "vit": 60,
+          "int": 205,
+          "dex": 255,
+          "luk": 124,
+          "classification": "Normal",
+          "sourceNote": "A fonte LATAMRO usa Wizard of Truth para o mesmo ID 3764; Veritas é o nome na missão. Comportamento Normal na fonte de atributos; RagnaPlace o classifica como Passivo. Não implica ausência de ataques.",
+          "def": 20,
+          "skills": [
+            {
+              "id": 18,
+              "name": "Barreira de Fogo",
+              "code": "MG_FIREWALL"
+            },
+            {
+              "id": 26,
+              "name": "Teleporte",
+              "code": "AL_TELEPORT"
+            },
+            {
+              "id": 83,
+              "name": "Chuva de Meteoros",
+              "code": "WZ_METEOR"
+            },
+            {
+              "id": 85,
+              "name": "Ira de Thor",
+              "code": "WZ_VERMILION"
+            },
+            {
+              "id": 86,
+              "name": "Esfera d’Água",
+              "code": "WZ_WATERBALL"
+            },
+            {
+              "id": 89,
+              "name": "Nevasca",
+              "code": "WZ_STORMGUST"
+            },
+            {
+              "id": 91,
+              "name": "Fúria da Terra",
+              "code": "WZ_HEAVENDRIVE"
+            },
+            {
+              "id": 682,
+              "name": "Fala",
+              "code": "NPC_TALK"
+            }
+          ],
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3764/veritas"
+        },
+        "condition": {
+          "status": "unconfirmed",
+          "source": "https://browiki.org/wiki/Ilus%C3%A3o_da_Lua",
+          "scope": "server",
+          "requirements": [
+            {
+              "id": 3765,
+              "count": 12
+            }
+          ],
+          "note": "Guia comunitário: 12 Aventureiros derrotados no servidor invocam Veritas. RagnaPlace lista 3 unidades/5s, mas não comprova surgimento periódico. Não confirmado no Nidhogg."
+        },
+        "associationSource": "https://ragnaplace.com/pt/ro/latam/mob/3764/veritas",
+        "drops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/3764/veritas",
+          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3764/veritas",
+          "sourceNote": "Fonte única LATAM; classificação Normal, não MVP. Chances não confirmadas em jogo.",
+          "entries": [
+            {
+              "id": 715,
+              "name": "Gema Amarela",
+              "percent": 30
+            },
+            {
+              "id": 716,
+              "name": "Gema Vermelha",
+              "percent": 30
+            },
+            {
+              "id": 699,
+              "name": "Barreira de Fogo Nível 5",
+              "percent": 2
+            },
+            {
+              "id": 14514,
+              "name": "Pergaminho de Ira de Thor",
+              "percent": 2
+            },
+            {
+              "id": 14512,
+              "name": "Pergam. Chuva de Meteoros",
+              "percent": 0.5
+            },
+            {
+              "id": 14513,
+              "name": "Pergaminho de Nevasca",
+              "percent": 0.5
+            },
+            {
+              "id": 26110,
+              "name": "Bengala Adocicada [2]",
+              "percent": 0.1
+            },
+            {
+              "id": 27087,
+              "name": "Carta Veritas",
+              "percent": 0.01
+            }
+          ],
+          "mvp": []
+        },
+        "mapDrops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/3764/veritas",
+          "entries": [],
+          "status": "notPublished"
+        }
+      }
+    ],
+    "gef_d01_i": [
+      {
+        "id": 3757,
+        "name": "Conde Drácula",
+        "profile": {
+          "id": 3757,
+          "name": "Conde Drácula",
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/3757/conde-dracula",
+          "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3757/conde-dracula",
+          "level": 139,
+          "hp": 6909690,
+          "race": "Demônio",
+          "size": "Grande",
+          "element": "Sombrio",
+          "elementLevel": 4,
+          "classification": "MVP",
+          "expBase": 2682753,
+          "expJob": 1817882,
+          "attack": "5116",
+          "magicAttack": "2275",
+          "attackBasis": "base",
+          "mdef": 146,
+          "hit": 578,
+          "flee": 579,
+          "str": 195,
+          "agi": 239,
+          "vit": 174,
+          "int": 201,
+          "dex": 270,
+          "luk": 195,
+          "def": 252,
+          "range": 3,
+          "behavior": [
+            "Agressivo",
+            "Troca de alvo ao ser atacado",
+            "Reage a cast",
+            "Troca de alvo ao perseguir"
+          ],
+          "skills": [
+            {
+              "id": 26,
+              "name": "Teleporte",
+              "code": "AL_TELEPORT"
+            },
+            {
+              "id": 30,
+              "name": "Diminuir Agilidade",
+              "code": "AL_DECAGI"
+            },
+            {
+              "id": 137,
+              "name": "Tocaia",
+              "code": "AS_GRIMTOOTH"
+            },
+            {
+              "id": 196,
+              "name": "Invocar Lacaios",
+              "code": "NPC_SUMMONSLAVE"
+            },
+            {
+              "id": 199,
+              "name": "Sugar Sangue",
+              "code": "NPC_BLOODDRAIN"
+            },
+            {
+              "id": 200,
+              "name": "Drenar Energia",
+              "code": "NPC_ENERGYDRAIN"
+            },
+            {
+              "id": 202,
+              "name": "Sopro Sombrio",
+              "code": "NPC_DARKBREATH"
+            },
+            {
+              "id": 264,
+              "name": "Passo Etéreo",
+              "code": "MO_BODYRELOCATION"
+            },
+            {
+              "id": 338,
+              "name": "Cruz das Trevas",
+              "code": "NPC_DARKCROSS"
+            },
+            {
+              "id": 339,
+              "name": "Grande Cruz das Trevas",
+              "code": "NPC_GRANDDARKNESS"
+            },
+            {
+              "id": 340,
+              "name": "Ataque Espiritual das Trevas",
+              "code": "NPC_DARKSTRIKE"
+            },
+            {
+              "id": 341,
+              "name": "Trovão de Júpiter das Trevas",
+              "code": "NPC_DARKTHUNDER"
+            },
+            {
+              "id": 348,
+              "name": "Mudança para Elemento Maldito",
+              "code": "NPC_CHANGEUNDEAD"
+            },
+            {
+              "id": 350,
+              "name": "Aumento de Agilidade",
+              "code": "NPC_AGIUP"
+            },
+            {
+              "id": 352,
+              "name": "Reagrupar Lacaios",
+              "code": "NPC_CALLSLAVE"
+            },
+            {
+              "id": 353,
+              "name": "Invisibilidade",
+              "code": "NPC_INVISIBLE"
+            },
+            {
+              "id": 662,
+              "name": "Julgamento Infernal",
+              "code": "NPC_HELLJUDGEMENT"
+            },
+            {
+              "id": 663,
+              "name": "Som do Silêncio",
+              "code": "NPC_WIDESILENCE"
+            }
+          ],
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3757/conde-dracula"
+        },
+        "condition": {
+          "status": "unconfirmed",
+          "source": "https://browiki.org/wiki/Ilus%C3%A3o_do_Vampiro",
+          "scope": "server",
+          "requirements": [],
+          "note": "Guia comunitário: derrotar Bomi para invocar o Conde; a contagem da missão é reiniciada após a derrota do MVP. Não confirmado no Nidhogg."
+        },
+        "associationSource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i",
+        "drops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/3757/conde-dracula",
+          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3757/conde-dracula",
+          "sourceNote": "Chances e IDs de uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "entries": [
+            {
+              "id": 607,
+              "name": "Fruto de Yggdrasil",
+              "percent": 50
+            },
+            {
+              "id": 25262,
+              "name": "Trevo Murcho",
+              "percent": 20
+            },
+            {
+              "id": 28510,
+              "name": "Gaiola Vampírica [1]",
+              "percent": 1
+            },
+            {
+              "id": 1557,
+              "name": "Livro do Apocalipse",
+              "percent": 0.8
+            },
+            {
+              "id": 1727,
+              "name": "Balista [1]",
+              "percent": 0.8
+            },
+            {
+              "id": 2525,
+              "name": "Capa do Marquês [1]",
+              "percent": 0.8
+            },
+            {
+              "id": 2621,
+              "name": "Anel [1]",
+              "percent": 0.8
+            },
+            {
+              "id": 27104,
+              "name": "Carta Conde Drácula",
+              "percent": 0.01
+            }
+          ],
+          "mvp": [
+            {
+              "id": 617,
+              "name": "Velha Caixa Roxa",
+              "percent": 50
+            },
+            {
+              "id": 25271,
+              "name": "Pedra Ilusional",
+              "percent": 5
+            }
+          ]
+        },
+        "mapDrops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/3757/conde-dracula",
+          "entries": [
+            {
+              "id": 25271,
+              "name": "Pedra Ilusional",
+              "reportedPercents": [
+                100,
+                15,
+                10,
+                5
+              ]
+            },
+            {
+              "id": 20840,
+              "name": "Capa do Marquês Ilusional [1]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 18149,
+              "name": "Balista Ilusional [2]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 28612,
+              "name": "Apocalipse Ilusional [2]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 28022,
+              "name": "Infiltrador Ilusional [2]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 28509,
+              "name": "Anel Ilusional [1]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 28023,
+              "name": "Osso Afiado Ilusional [2]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 28508,
+              "name": "Anel de Caveira Ilusional [1]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 2039,
+              "name": "Esfíngico Ilusional [2]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 100415,
+              "name": "Super Cubo de Refino do Vampiro",
+              "reportedPercents": [
+                1.5,
+                0.15
+              ]
+            }
+          ]
+        }
+      },
+      {
+        "id": 3756,
+        "name": "Bomi",
+        "profile": {
+          "id": 3756,
+          "name": "Bomi",
+          "source": "https://ragnaplace.com/es/ro/latam/mob/3756/bomi",
+          "detailSource": "https://ragnaplace.com/es/ro/latam/mob/3756/bomi",
+          "level": 137,
+          "hp": 378510,
+          "race": "Humano",
+          "size": "Médio",
+          "element": "Maldito",
+          "elementLevel": 2,
+          "classification": "Chefe",
+          "expBase": 15034,
+          "expJob": 13533,
+          "attack": "2967",
+          "magicAttack": "1455",
+          "attackBasis": "base",
+          "mdef": 60,
+          "hit": 424,
+          "flee": 506,
+          "str": 90,
+          "agi": 87,
+          "vit": 40,
+          "int": 140,
+          "dex": 199,
+          "luk": 91,
+          "def": 60,
+          "range": 1,
+          "behavior": [
+            "Agressivo",
+            "Troca de alvo ao ser atacado",
+            "Reage a cast",
+            "Troca de alvo ao perseguir"
+          ],
+          "skills": [
+            {
+              "id": 12,
+              "name": "Barrera de Protección",
+              "code": "MG_SAFETYWALL"
+            },
+            {
+              "id": 13,
+              "name": "Golpe de Alma",
+              "code": "MG_SOULSTRIKE"
+            },
+            {
+              "id": 15,
+              "name": "Congelación",
+              "code": "MG_FROSTDIVER"
+            },
+            {
+              "id": 18,
+              "name": "Barrera de Fuego",
+              "code": "MG_FIREWALL"
+            },
+            {
+              "id": 20,
+              "name": "Relámpago",
+              "code": "MG_LIGHTNINGBOLT"
+            },
+            {
+              "id": 21,
+              "name": "Tormenta de Rayo",
+              "code": "MG_THUNDERSTORM"
+            },
+            {
+              "id": 196,
+              "name": "Invocar seguidores",
+              "code": "NPC_SUMMONSLAVE"
+            },
+            {
+              "id": 340,
+              "name": "Golpe de alma oscuro",
+              "code": "NPC_DARKSTRIKE"
+            },
+            {
+              "id": 722,
+              "name": "Chupasangre amplio",
+              "code": "NPC_WIDESUCK"
+            }
+          ],
+          "skillsSource": "https://ragnaplace.com/es/ro/latam/mob/3756/bomi"
+        },
+        "condition": {
+          "status": "unconfirmed",
+          "source": "https://browiki.org/wiki/Ilus%C3%A3o_do_Vampiro",
+          "scope": "server",
+          "requirements": [],
+          "note": "Guia comunitário: 30 pessoas do servidor devem completar a diária Coleta de Sangue; eliminar Bomi é condição para invocar o Conde Drácula. Não confirmado no Nidhogg."
+        },
+        "associationSource": "https://ragnaplace.com/es/ro/latam/mob/3756/bomi",
+        "drops": {
+          "source": "https://ragnaplace.com/es/ro/latam/mob/3756/bomi",
+          "idSource": "https://ragnaplace.com/es/ro/latam/mob/3756/bomi",
+          "sourceNote": "Chances e IDs de uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "entries": [
+            {
+              "id": 25261,
+              "name": "Papel Rasgado",
+              "percent": 30
+            },
+            {
+              "id": 718,
+              "name": "Granada",
+              "percent": 20
+            },
+            {
+              "id": 6211,
+              "name": "Semente de Planta Sanguessuga",
+              "percent": 5
+            },
+            {
+              "id": 6223,
+              "name": "Carnium",
+              "percent": 1
+            },
+            {
+              "id": 6224,
+              "name": "Bradium",
+              "percent": 1
+            },
+            {
+              "id": 28510,
+              "name": "Gaiola Vampírica [1]",
+              "percent": 1
+            },
+            {
+              "id": 2525,
+              "name": "Capa Antigua [1]",
+              "percent": 0.5
+            },
+            {
+              "id": 27105,
+              "name": "Carta Bomi",
+              "percent": 0.01
+            }
+          ],
+          "mvp": []
+        },
+        "mapDrops": {
+          "source": "https://ragnaplace.com/es/ro/latam/mob/3756/bomi",
+          "entries": [],
+          "status": "notPublished"
+        }
+      }
+    ],
+    "ice_d03_i": [
+      {
+        "id": 3796,
+        "name": "Ktullanux de Cristal",
+        "profile": {
+          "id": 3796,
+          "name": "Ktullanux de Cristal",
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/3796/ktullanux-de-cristal",
+          "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3796/ktullanux-de-cristal",
+          "level": 135,
+          "hp": 13521442,
+          "race": "Bruto",
+          "size": "Grande",
+          "element": "Água",
+          "elementLevel": 4,
+          "classification": "MVP",
+          "expBase": 2777284,
+          "expJob": 1937023,
+          "attack": "4603",
+          "magicAttack": "2175",
+          "attackBasis": "base",
+          "mdef": 78,
+          "hit": 491,
+          "flee": 567,
+          "str": 125,
+          "agi": 156,
+          "vit": 70,
+          "int": 165,
+          "dex": 262,
+          "luk": 142,
+          "def": 129,
+          "range": 3,
+          "behavior": [
+            "Agressivo",
+            "Troca de alvo ao ser atacado",
+            "Reage a cast",
+            "Troca de alvo ao perseguir"
+          ],
+          "skills": [
+            {
+              "id": 15,
+              "name": "Rajada Congelante",
+              "code": "MG_FROSTDIVER"
+            },
+            {
+              "id": 26,
+              "name": "Teleporte",
+              "code": "AL_TELEPORT"
+            },
+            {
+              "id": 86,
+              "name": "Esfera d'Água",
+              "code": "WZ_WATERBALL"
+            },
+            {
+              "id": 88,
+              "name": "Congelar",
+              "code": "WZ_FROSTNOVA"
+            },
+            {
+              "id": 89,
+              "name": "Nevasca",
+              "code": "WZ_STORMGUST"
+            },
+            {
+              "id": 159,
+              "name": "Destruição Espiritual",
+              "code": "NPC_MENTALBREAKER"
+            },
+            {
+              "id": 184,
+              "name": "Ataque de Elemento Água",
+              "code": "NPC_WATERATTACK"
+            },
+            {
+              "id": 196,
+              "name": "Invocar Lacaios",
+              "code": "NPC_SUMMONSLAVE"
+            },
+            {
+              "id": 289,
+              "name": "Desencantar",
+              "code": "SA_DISPELL"
+            },
+            {
+              "id": 344,
+              "name": "Quebrar Armadura",
+              "code": "NPC_ARMORBRAKE"
+            },
+            {
+              "id": 349,
+              "name": "Aumento de Poder",
+              "code": "NPC_POWERUP"
+            },
+            {
+              "id": 350,
+              "name": "Aumento de Agilidade",
+              "code": "NPC_AGIUP"
+            },
+            {
+              "id": 352,
+              "name": "Reagrupar Lacaios",
+              "code": "NPC_CALLSLAVE"
+            },
+            {
+              "id": 664,
+              "name": "Beijo do Inverno",
+              "code": "NPC_WIDEFREEZE"
+            },
+            {
+              "id": 673,
+              "name": "Ferimento Mortal",
+              "code": "NPC_CRITICALWOUND"
+            },
+            {
+              "id": 687,
+              "name": "Corrente da Vida",
+              "code": "NPC_ALLHEAL"
+            },
+            {
+              "id": 720,
+              "name": "Esquife de Gelo",
+              "code": "NPC_JACKFROST"
+            }
+          ],
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3796/ktullanux-de-cristal"
+        },
+        "condition": {
+          "status": "unconfirmed",
+          "source": "https://browiki.org/wiki/Ilus%C3%A3o_de_Gelo",
+          "scope": "server",
+          "requirements": [],
+          "note": "Guia comunitário: interagir com os quatro cristais congelados em até 30 segundos. A referência histórica menciona 22 horas após a derrota; não está confirmado no Nidhogg.",
+          "navi": [
+            "ice_d03_i 126/126",
+            "ice_d03_i 172/126",
+            "ice_d03_i 172/173",
+            "ice_d03_i 127/172"
+          ]
+        },
+        "associationSource": "https://ragnaplace.com/pt/ro/latam/mob/3796/ktullanux-de-cristal",
+        "drops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/3796/ktullanux-de-cristal",
+          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3796/ktullanux-de-cristal",
+          "sourceNote": "Chances e IDs de uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "entries": [
+            {
+              "id": 25300,
+              "name": "Olho de Ktullanux",
+              "percent": 40
+            },
+            {
+              "id": 2111,
+              "name": "Spiritus Sancti",
+              "percent": 10
+            },
+            {
+              "id": 2509,
+              "name": "Capa do Sobrevivente",
+              "percent": 10
+            },
+            {
+              "id": 13314,
+              "name": "Shuriken da Nevasca",
+              "percent": 10
+            },
+            {
+              "id": 27113,
+              "name": "Carta Ktullanux de Cristal",
+              "percent": 0.01
+            }
+          ],
+          "mvp": [
+            {
+              "id": 607,
+              "name": "Fruto de Yggdrasil",
+              "percent": 50
+            },
+            {
+              "id": 607,
+              "name": "Fruto de Yggdrasil",
+              "percent": 50
+            },
+            {
+              "id": 25271,
+              "name": "Pedra Ilusional",
+              "percent": 30
+            }
+          ]
+        },
+        "mapDrops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/3796/ktullanux-de-cristal",
+          "entries": [
+            {
+              "id": 25271,
+              "name": "Pedra Ilusional",
+              "reportedPercents": [
+                100,
+                15,
+                10,
+                5
+              ]
+            },
+            {
+              "id": 19223,
+              "name": "Barrete Ilusional [1]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 1846,
+              "name": "Combo Ilusional [2]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 13337,
+              "name": "Nevasca Ilusional [2]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 28922,
+              "name": "Sancti Ilusional [1]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 20847,
+              "name": "Sobrevivente Ilusional [1]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 100416,
+              "name": "Super Cubo de Refino do Gelo",
+              "reportedPercents": [
+                1.5,
+                0.15
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "tur_d04_i": [
+      {
+        "id": 3804,
+        "name": "Marechal Tartaruga",
+        "profile": {
+          "id": 3804,
+          "name": "Marechal Tartaruga",
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/3804/marechal-tartaruga",
+          "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/3804/marechal-tartaruga",
+          "level": 165,
+          "hp": 11628549,
+          "race": "Bruto",
+          "size": "Grande",
+          "element": "Terra",
+          "elementLevel": 2,
+          "classification": "MVP",
+          "expBase": 3431854,
+          "expJob": 2146800,
+          "attack": "5115",
+          "magicAttack": "2319",
+          "attackBasis": "base",
+          "mdef": 246,
+          "hit": 611,
+          "flee": 734,
+          "str": 232,
+          "agi": 246,
+          "vit": 302,
+          "int": 189,
+          "dex": 424,
+          "luk": 180,
+          "def": 796,
+          "range": 2,
+          "behavior": [
+            "Agressivo",
+            "Troca de alvo ao ser atacado",
+            "Reage a cast",
+            "Troca de alvo ao perseguir"
+          ],
+          "skills": [
+            {
+              "id": 8,
+              "name": "Vigor",
+              "code": "SM_ENDURE"
+            },
+            {
+              "id": 26,
+              "name": "Teleporte",
+              "code": "AL_TELEPORT"
+            },
+            {
+              "id": 86,
+              "name": "Esfera d'Água",
+              "code": "WZ_WATERBALL"
+            },
+            {
+              "id": 114,
+              "name": "Amplificar Poder",
+              "code": "BS_MAXIMIZE"
+            },
+            {
+              "id": 136,
+              "name": "Lâminas Destruidoras",
+              "code": "AS_SONICBLOW"
+            },
+            {
+              "id": 179,
+              "name": "Ataque Atordoante",
+              "code": "NPC_STUNATTACK"
+            },
+            {
+              "id": 185,
+              "name": "Ataque de Elemento Terra",
+              "code": "NPC_GROUNDATTACK"
+            },
+            {
+              "id": 196,
+              "name": "Invocar Lacaios",
+              "code": "NPC_SUMMONSLAVE"
+            },
+            {
+              "id": 343,
+              "name": "Quebrar Arma",
+              "code": "NPC_WEAPONBRAKER"
+            },
+            {
+              "id": 350,
+              "name": "Aumento de Agilidade",
+              "code": "NPC_AGIUP"
+            },
+            {
+              "id": 352,
+              "name": "Reagrupar Lacaios",
+              "code": "NPC_CALLSLAVE"
+            },
+            {
+              "id": 764,
+              "name": "Bleeding",
+              "code": "NPC_BLEEDING2"
+            }
+          ],
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3804/marechal-tartaruga"
+        },
+        "condition": {
+          "status": "unconfirmed",
+          "source": "https://arquivo.browiki.org/wiki/Ilus%C3%A3o_da_Tartaruga",
+          "scope": "server",
+          "requirements": [
+            {
+              "id": 3799,
+              "count": 2500
+            },
+            {
+              "id": 3800,
+              "count": 2500
+            },
+            {
+              "id": 3801,
+              "count": 2500
+            },
+            {
+              "id": 3802,
+              "count": 2500
+            },
+            {
+              "id": 3803,
+              "count": 2500
+            }
+          ],
+          "note": "Guia comunitário: contador coletivo dos cinco tipos (2.500 de cada) no segundo andar, reiniciado após a derrota. Não confirmado no Nidhogg."
+        },
+        "associationSource": "https://ragnaplace.com/pt/ro/latam/map/tur_d04_i/ilusao-da-tartaruga-2",
+        "drops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/3804/marechal-tartaruga",
+          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3804/marechal-tartaruga",
+          "sourceNote": "Chances e IDs de uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg. Ficha também publica 18 linhas adicionais para tur_d03_i, sem confirmar presença do chefe no primeiro piso. Mantidas fora da busca; resumo antigo indicava 150% de Pedra, ficha atual mostra 100%.",
+          "entries": [
+            {
+              "id": 25314,
+              "name": "Diário de Bordo",
+              "percent": 40
+            },
+            {
+              "id": 607,
+              "name": "Fruto de Yggdrasil",
+              "percent": 10
+            },
+            {
+              "id": 658,
+              "name": "União da Tribo",
+              "percent": 5
+            },
+            {
+              "id": 1141,
+              "name": "Espada Imaterial",
+              "percent": 3
+            },
+            {
+              "id": 1306,
+              "name": "Machado de Combate [1]",
+              "percent": 3
+            },
+            {
+              "id": 1417,
+              "name": "Bardiche [1]",
+              "percent": 3
+            },
+            {
+              "id": 1529,
+              "name": "Taco",
+              "percent": 3
+            },
+            {
+              "id": 27119,
+              "name": "Carta Marechal Tartaruga",
+              "percent": 0.01
+            }
+          ],
+          "mvp": [
+            {
+              "id": 617,
+              "name": "Velha Caixa Roxa",
+              "percent": 20
+            },
+            {
+              "id": 617,
+              "name": "Velha Caixa Roxa",
+              "percent": 20
+            },
+            {
+              "id": 25271,
+              "name": "Pedra Ilusional",
+              "percent": 20
+            }
+          ]
+        },
+        "mapDrops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/3804/marechal-tartaruga",
+          "entries": [
+            {
+              "id": 25271,
+              "name": "Pedra Ilusional",
+              "reportedPercents": [
+                100,
+                15,
+                10,
+                5
+              ]
+            },
+            {
+              "id": 19247,
+              "name": "Florzinha Ilusional [1]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 13469,
+              "name": "Espada Ilusional [2]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 16065,
+              "name": "Taco Ilusional [2]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 32005,
+              "name": "Bardiche Ilusional [2]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 1326,
+              "name": "Machado Ilusional [2]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 13338,
+              "name": "Huuma Ilusional [2]",
+              "reportedPercents": [
+                50,
+                5
+              ]
+            },
+            {
+              "id": 100418,
+              "name": "Super Cubo da Tartaruga",
+              "reportedPercents": [
+                1.5,
+                0.15
+              ]
+            }
+          ]
+        }
+      }
+    ],
+    "prt_mz03_i": [
+      {
+        "id": 20520,
+        "name": "Bafomé Caótico",
+        "profile": {
+          "id": 20520,
+          "name": "Bafomé Caótico",
+          "source": "https://ragnaplace.com/en/ro/latam/mob/20520/chaotic-baphomet",
+          "detailSource": "https://ragnaplace.com/en/ro/latam/mob/20520/chaotic-baphomet",
+          "level": 178,
+          "hp": 21278744,
+          "race": "Demônio",
+          "size": "Grande",
+          "element": "Sombrio",
+          "elementLevel": 3,
+          "classification": "MVP",
+          "expBase": 4255749,
+          "expJob": 2979024,
+          "attack": "4912",
+          "magicAttack": "2662",
+          "attackBasis": "base",
+          "mdef": 122,
+          "hit": 566,
+          "flee": 567,
+          "str": 276,
+          "agi": 188,
+          "vit": 55,
+          "int": 267,
+          "dex": 244,
+          "luk": 99,
+          "def": 343,
+          "skills": [
+            {
+              "id": 26,
+              "name": "Teleport",
+              "code": "AL_TELEPORT"
+            },
+            {
+              "id": 28,
+              "name": "Heal",
+              "code": "AL_HEAL"
+            },
+            {
+              "id": 57,
+              "name": "Brandish Spear",
+              "code": "KN_BRANDISHSPEAR"
+            },
+            {
+              "id": 85,
+              "name": "Lord of Vermilion",
+              "code": "WZ_VERMILION"
+            },
+            {
+              "id": 673,
+              "name": "Critical Wounds",
+              "code": "NPC_CRITICALWOUND"
+            },
+            {
+              "id": 768,
+              "name": "Demonic Hell Judgment",
+              "code": "NPC_HELLJUDGEMENT2"
+            }
+          ],
+          "skillsSource": "https://ragnaplace.com/en/ro/latam/mob/20520/chaotic-baphomet",
+          "sourceNote": "Ficha LATAM não publica alcance ou comportamento; classificação MVP pelo guia comunitário e recompensas MVP da ficha."
+        },
+        "condition": {
+          "status": "unconfirmed",
+          "source": "https://browiki.org/wiki/Ilus%C3%A3o_do_Labirinto",
+          "scope": "server",
+          "requirements": [],
+          "note": "Guia comunitário: derrotar os quatro Noviços (Andrea, Agnes, Silvano e Cecília); referência indica retorno uma hora depois da derrota do MVP. IDs dos Noviços e tempo não confirmados no Nidhogg."
+        },
+        "associationSource": "https://ragnaplace.com/en/ro/latam/mob/20520/chaotic-baphomet",
+        "drops": {
+          "source": "https://ragnaplace.com/en/ro/latam/mob/20520/chaotic-baphomet",
+          "idSource": "https://ragnaplace.com/en/ro/latam/mob/20520/chaotic-baphomet",
+          "sourceNote": "Chances e IDs de uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "entries": [
+            {
+              "id": 25780,
+              "name": "Essência do Demônio",
+              "percent": 50
+            },
+            {
+              "id": 923,
+              "name": "Chifre de Bafomé",
+              "percent": 35
+            },
+            {
+              "id": 6004,
+              "name": "Boneco de Bafomé Maldito",
+              "percent": 10
+            },
+            {
+              "id": 1231,
+              "name": "Bazerald",
+              "percent": 2
+            },
+            {
+              "id": 1466,
+              "name": "Crescent Scythe",
+              "percent": 1.5
+            },
+            {
+              "id": 1181,
+              "name": "Tae Goo Lyeon [2]",
+              "percent": 1
+            },
+            {
+              "id": 512,
+              "name": "Maçã",
+              "percent": 0.01
+            },
+            {
+              "id": 27334,
+              "name": "Carta Bafomé Caótico",
+              "percent": 0.01
+            }
+          ],
+          "mvp": [
+            {
+              "id": 12246,
+              "name": "Álbum Mágico de Cartas",
+              "percent": 50
+            },
+            {
+              "id": 616,
+              "name": "Velho Álbum de Cartas",
+              "percent": 40
+            },
+            {
+              "id": 617,
+              "name": "Velha Caixa Roxa",
+              "percent": 30
+            }
+          ]
+        },
+        "mapDrops": {
+          "source": "https://ragnaplace.com/en/ro/latam/mob/20520/chaotic-baphomet",
+          "entries": [
+            {
+              "id": 25271,
+              "name": "Pedra Ilusional",
+              "reportedPercents": [
+                15,
+                10,
+                5
+              ]
+            },
+            {
+              "id": 28762,
+              "name": "Bazerald Ilusional [2]",
+              "reportedPercents": [
+                5
+              ]
+            },
+            {
+              "id": 28254,
+              "name": "Retalhadora Ilusional [2]",
+              "reportedPercents": [
+                5
+              ]
+            },
+            {
+              "id": 32301,
+              "name": "Brilho Ilusional [2]",
+              "reportedPercents": [
+                5
+              ]
+            },
+            {
+              "id": 32239,
+              "name": "Morpheus Illusional Bracelet [1]",
+              "reportedPercents": [
+                5
+              ]
+            },
+            {
+              "id": 19428,
+              "name": "Illusion Morpheus's Hood [1]",
+              "reportedPercents": [
+                5
+              ]
+            },
+            {
+              "id": 32238,
+              "name": "Morpheus Illusional Ring [1]",
+              "reportedPercents": [
+                5
+              ]
+            },
+            {
+              "id": 20948,
+              "name": "Illusion Morpheus's Shawl [1]",
+              "reportedPercents": [
+                5
+              ]
+            },
+            {
+              "id": 21050,
+              "name": "Tae Goo Lyeon Ilusional [2]",
+              "reportedPercents": [
+                5
+              ]
+            },
+            {
+              "id": 100424,
+              "name": "Super Cubo do Labirinto",
+              "reportedPercents": [
                 0.15
               ]
             }
