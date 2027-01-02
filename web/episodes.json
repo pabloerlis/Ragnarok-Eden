@@ -2644,7 +2644,7 @@
           "minLevel": 130,
           "requirement": "Legado do Sábio; instância repetível, solo ou grupo.",
           "text": "Reserve com Luynan. Acompanhe Silka pelas caixas e derrote as ondas de Pitayas. Nas roseiras, interaja com a caixa de madeira para invocar a Árvore de Pitaya. Derrote o chefe, fale com Silka e entregue a Luynan.",
-          "reward": "4 Vale Varmida por ciclo; primeira entrega adicional de 20 segundo guia comunitário.",
+          "reward": "4 Vale Varmida por ciclo; 20 Vales e 3.094.009 EXP base adicionais apenas na primeira entrega.",
           "navi": [
             "ba_maison 311/206"
           ],
@@ -2659,8 +2659,99 @@
                 "source": "https://render.ragnaplace.com/c/gateway-laro_job-20659_action-0_enableShadow-false.png",
                 "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
               }
+            },
+            {
+              "kind": "mob",
+              "id": 20660,
+              "name": "Pitaya Vermelha",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20660"
+            },
+            {
+              "kind": "mob",
+              "id": 20661,
+              "name": "Pitaya Amarela",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20661"
+            },
+            {
+              "kind": "mob",
+              "id": 20662,
+              "name": "Pitaya Azul",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20662"
+            },
+            {
+              "kind": "mob",
+              "id": 20663,
+              "name": "Pitaya Roxa",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20663"
+            },
+            {
+              "kind": "mob",
+              "id": 20664,
+              "name": "Pitaya Verde",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20664"
+            },
+            {
+              "kind": "item",
+              "id": 1000103,
+              "name": "Vale Varmida",
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000103",
+              "image": {
+                "path": "assets/episode-visuals/item-1000103.png",
+                "source": "https://static.divine-pride.net/images/items/collection/1000103.png",
+                "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
+            },
+            {
+              "kind": "npc",
+              "name": "Silka (interior da instância)"
+            },
+            {
+              "kind": "npc",
+              "name": "Caixa de Madeira (interação)"
             }
-          ]
+          ],
+          "instance": {
+            "source": "https://ragnaplace.com/zh-s/ro/wiki/browiki/Fazenda_de_Pitayas",
+            "durationMinutes": 60,
+            "resetHour": 4,
+            "minParty": 1,
+            "modes": [
+              {
+                "label": "Único",
+                "minLevel": 130,
+                "bossId": 20659,
+                "mobIds": [
+                  20659,
+                  20660,
+                  20661,
+                  20662,
+                  20663,
+                  20664
+                ],
+                "rewards": [
+                  {
+                    "title": "Conclusão com Silka",
+                    "count": 4,
+                    "itemId": 1000103
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              "Reserve com Luynan e entre em grupo de uma pessoa ou mais.",
+              "Acompanhe Silka e elimine as ondas de Pitayas.",
+              "Siga um dos dois caminhos indicados e interaja com a Caixa de Madeira nas roseiras.",
+              "Derrote a Árvore de Pitaya e fale com Silka para sair.",
+              "Se for a primeira conclusão, volte a Luynan para receber a recompensa adicional."
+            ],
+            "firstReward": {
+              "title": "Primeira entrega adicional com Luynan",
+              "count": 20,
+              "itemId": 1000103,
+              "xpBase": 3094009
+            },
+            "note": "Os IDs MD_PITAYA #20660–20664 são as variantes da instância. Não confundir com #20649–20653 da Estufa. Lacaios com apelidos não foram identificados individualmente."
+          }
         },
         {
           "id": "sweety",
@@ -2669,7 +2760,7 @@
           "minLevel": 130,
           "requirement": "Desfecho da campanha até liberar o duelo.",
           "text": "Pegue Coletar Núcleos antes de reservar. Enfrente Sweety, saindo da célula marcada para evitar o Laser Rastreador. Após derrotá-la, obtenha 10 Núcleos de Autômata Quebrada nos pontos da instância e conclua a entrega com Amêndoa.",
-          "reward": "6 Vale Varmida",
+          "reward": "6 Vale Varmida e 206.266 EXP base; EXP classe não informada.",
           "navi": [
             "ba_in01 28/255"
           ],
@@ -2695,8 +2786,67 @@
                 "source": "https://static.divine-pride.net/images/items/collection/1000226.png",
                 "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
               }
+            },
+            {
+              "kind": "mob",
+              "name": "Emboscador (Bellare Elite)",
+              "id": 20699,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20699",
+              "image": {
+                "path": "assets/episode-visuals/mob-20699.png",
+                "source": "https://render.ragnaplace.com/c/gateway-laro_job-20699_action-0_enableShadow-false.png",
+                "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
+            },
+            {
+              "kind": "item",
+              "id": 1000103,
+              "name": "Vale Varmida",
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000103",
+              "image": {
+                "path": "assets/episode-visuals/item-1000103.png",
+                "source": "https://static.divine-pride.net/images/items/collection/1000103.png",
+                "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
+            },
+            {
+              "kind": "npc",
+              "name": "Autômatas quebradas (pontos de coleta)"
             }
-          ]
+          ],
+          "instance": {
+            "source": "https://ragnaplace.com/de/ro/wiki/browiki/Duelo_com_Sweety",
+            "durationMinutes": 60,
+            "resetHour": 4,
+            "minParty": 1,
+            "modes": [
+              {
+                "label": "Único",
+                "minLevel": 130,
+                "bossId": 20642,
+                "mobIds": [
+                  20642,
+                  20699
+                ],
+                "rewards": [
+                  {
+                    "title": "Coletar Núcleos — entrega a Amêndoa",
+                    "count": 6,
+                    "itemId": 1000103,
+                    "xpBase": 206266
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              "Pegue Coletar Núcleos com Beta Amêndoa antes de reservar.",
+              "Enfrente Sweety; mova-se para outra célula quando o Laser Rastreador marcar sua posição.",
+              "Depois da vitória, passe pelo portal e interaja com as autômatas quebradas até reunir 10 Núcleos.",
+              "Os Emboscadores também podem inserir núcleos no inventário (guia: 30%, taxa ativa não confirmada).",
+              "Volte ao mini aeroporto, saia com Amêndoa e entregue a tarefa fora da instância."
+            ],
+            "note": "A ficha do guia vincula Emboscadores ao ID #20699 (G_BELLARE3, sem EXP), não ao Bellare Elite #20688 da Faxina na Usina. EXP classe da recompensa não publicada."
+          }
         },
         {
           "id": "jardim",
@@ -2705,7 +2855,7 @@
           "minLevel": 130,
           "requirement": "Zona Restrita concluída. Normal 130+, difícil 180+.",
           "text": "Reserve a dificuldade adequada. Limpe as salas e enfrente Kappa (normal) ou Lambda (difícil). Elimine as peças de guardião nos cantos para reduzir a proteção do chefe; permaneça na tela até a vitória. Conclua com Sigma.",
-          "reward": "Normal: 6 Vale Varmida; difícil: caixa aleatória H, conforme guia comunitário.",
+          "reward": "Normal: 6 Vales. Difícil: conteúdo aleatório da Caixa de Automódulo H-; não é uma caixa garantida no inventário.",
           "navi": [
             "ba_maison 120/321"
           ],
@@ -2731,8 +2881,124 @@
                 "source": "https://render.ragnaplace.com/c/gateway-laro_job-20621_action-0_enableShadow-false.png",
                 "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
               }
+            },
+            {
+              "kind": "mob",
+              "id": 20622,
+              "name": "Assistente",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20622"
+            },
+            {
+              "kind": "mob",
+              "id": 20624,
+              "name": "Raflésia Seca",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20624"
+            },
+            {
+              "kind": "mob",
+              "id": 20626,
+              "name": "Alnoldi Comum",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20626"
+            },
+            {
+              "kind": "mob",
+              "id": 20623,
+              "name": "Assistente Superior",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20623"
+            },
+            {
+              "kind": "mob",
+              "id": 20625,
+              "name": "Raflésia Superior",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20625"
+            },
+            {
+              "kind": "mob",
+              "id": 20627,
+              "name": "Alnoldi Superior",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20627"
+            },
+            {
+              "kind": "item",
+              "id": 1000103,
+              "name": "Vale Varmida",
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000103",
+              "image": {
+                "path": "assets/episode-visuals/item-1000103.png",
+                "source": "https://static.divine-pride.net/images/items/collection/1000103.png",
+                "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
+            },
+            {
+              "kind": "item",
+              "id": 100161,
+              "name": "Caixa de Automódulo H-",
+              "url": "https://ragnaplace.com/pt/ro/latam/item/100161"
+            },
+            {
+              "kind": "npc",
+              "name": "Gerente da Zona Restrita / Autômata (ID não confirmado)"
+            },
+            {
+              "kind": "npc",
+              "name": "Sigma (interior da instância)"
+            },
+            {
+              "kind": "npc",
+              "name": "Peças de Guardião invocadas (ID da instância não confirmado)"
             }
-          ]
+          ],
+          "instance": {
+            "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Jardim_Secreto",
+            "durationMinutes": 60,
+            "resetHour": 4,
+            "minParty": 1,
+            "modes": [
+              {
+                "label": "Normal",
+                "minLevel": 130,
+                "bossId": 20620,
+                "mobIds": [
+                  20620,
+                  20622,
+                  20624,
+                  20626
+                ],
+                "rewards": [
+                  {
+                    "title": "Prêmio por vitória",
+                    "count": 6,
+                    "itemId": 1000103
+                  }
+                ]
+              },
+              {
+                "label": "Difícil",
+                "minLevel": 180,
+                "bossId": 20621,
+                "mobIds": [
+                  20621,
+                  20623,
+                  20625,
+                  20627
+                ],
+                "rewards": [
+                  {
+                    "title": "Conteúdo aleatório da Caixa de Automódulo H-",
+                    "itemId": 100161
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              "Conclua Zona Restrita (história de acesso, não uma diária). Reserve a dificuldade com a Autômata.",
+              "Derrote os monstros das fases até ser transportado à arena.",
+              "Abaixo de 90% de HP, o chefe pode ativar Aliviar; destrua as quatro peças invocadas nos cantos para reduzir o nível do efeito.",
+              "A cura do chefe a cada 2 segundos é de 50.000 HP no normal e 500.000 no difícil.",
+              "Mantenha o chefe visível quando ele morrer e siga até Sigma para receber o prêmio."
+            ],
+            "note": "As duas dificuldades são alternativas de consulta; não somar recompensas. Exclusividade por dia não confirmada nesta fonte. A edição do guia específico chama o Assistente do difícil apenas de Assistente; o guia complementar LATAM identifica a variante Superior #20623. EXP de missão não publicada."
+          }
         },
         {
           "id": "ortus",
@@ -2741,7 +3007,7 @@
           "minLevel": 130,
           "requirement": "Salvando Elyumina; normal 130+, difícil 180+. Apenas um modo por ciclo.",
           "text": "Aceite primeiro Caçar Papilia Violeta (ou Rubra no difícil) e Encontrar Jardineiras com Seiyu. Reserve com Harad. Avance pelas salas eliminando os monstros e obtenha o Biscoito da Jardineira. No chefe, conduza as papilas aos pilares da cor correspondente para evitar penalidade. Fale com a Jardineira para sair e entregue as duas tarefas.",
-          "reward": "4 Vale Varmida por missão (8 se entregar chefe e jardineiras).",
+          "reward": "4 Vales por tarefa; chefe e jardineiras totalizam 8, sem somar normal e difícil.",
           "navi": [
             "ba_maison 239/47",
             "ba_maison 238/44"
@@ -2779,8 +3045,173 @@
                 "source": "https://static.divine-pride.net/images/items/collection/1000099.png",
                 "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
               }
+            },
+            {
+              "kind": "mob",
+              "id": 20677,
+              "name": "Fada das Águas",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20677"
+            },
+            {
+              "kind": "mob",
+              "id": 20669,
+              "name": "Papila",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20669"
+            },
+            {
+              "kind": "mob",
+              "id": 20631,
+              "name": "Jardineira Quebrada",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20631"
+            },
+            {
+              "kind": "mob",
+              "id": 20665,
+              "name": "Verporta",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20665"
+            },
+            {
+              "kind": "mob",
+              "id": 20671,
+              "name": "Papila Vermelha",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20671"
+            },
+            {
+              "kind": "mob",
+              "id": 20674,
+              "name": "Papila Azul",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20674"
+            },
+            {
+              "kind": "mob",
+              "id": 20678,
+              "name": "Fada das Chamas",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20678"
+            },
+            {
+              "kind": "mob",
+              "id": 20670,
+              "name": "Papila Lilás",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20670"
+            },
+            {
+              "kind": "mob",
+              "id": 20632,
+              "name": "Jardineira Superior",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20632"
+            },
+            {
+              "kind": "mob",
+              "id": 20666,
+              "name": "Verporte",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20666"
+            },
+            {
+              "kind": "mob",
+              "id": 20672,
+              "name": "Papila Escarlate",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20672"
+            },
+            {
+              "kind": "mob",
+              "id": 20675,
+              "name": "Papila Anil",
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20675"
+            },
+            {
+              "kind": "item",
+              "id": 1000103,
+              "name": "Vale Varmida",
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000103",
+              "image": {
+                "path": "assets/episode-visuals/item-1000103.png",
+                "source": "https://static.divine-pride.net/images/items/collection/1000103.png",
+                "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
+            },
+            {
+              "kind": "npc",
+              "name": "Jardineira (interior da instância)"
+            },
+            {
+              "kind": "npc",
+              "name": "Pilares coloridos (interações)"
             }
-          ]
+          ],
+          "instance": {
+            "source": "https://ragnaplace.com/pt/ro/wiki/browiki/Ortus_Aqua",
+            "durationMinutes": 60,
+            "resetHour": 4,
+            "minParty": 1,
+            "modes": [
+              {
+                "label": "Normal",
+                "minLevel": 130,
+                "bossId": 20667,
+                "mobIds": [
+                  20667,
+                  20677,
+                  20669,
+                  20631,
+                  20665,
+                  20671,
+                  20674
+                ],
+                "rewards": [
+                  {
+                    "title": "Caçar Papilia Violeta",
+                    "count": 4,
+                    "itemId": 1000103,
+                    "xpBase": 800000,
+                    "xpJob": 500000
+                  }
+                ]
+              },
+              {
+                "label": "Difícil",
+                "minLevel": 180,
+                "bossId": 20668,
+                "mobIds": [
+                  20668,
+                  20678,
+                  20670,
+                  20632,
+                  20666,
+                  20672,
+                  20675
+                ],
+                "rewards": [
+                  {
+                    "title": "Caçar Papilia Rubra",
+                    "count": 4,
+                    "itemId": 1000103,
+                    "xpBase": 8000000,
+                    "xpJob": 4000000
+                  }
+                ]
+              }
+            ],
+            "steps": [
+              "Conclua Salvando Elyumina e aguarde a liberação do dia seguinte. Aceite as tarefas com Seiyu e reserve com Harad.",
+              "Jardim Aquático: fale com a Jardineira, evite as folhas quando houver aviso de chuva meteórica e elimine os monstros móveis.",
+              "Jardim Xadrez: converse na entrada e avance evitando as áreas em cruz e em X.",
+              "Orquidário: fale com a Jardineira e limpe o caminho.",
+              "Labirinto: fale na entrada, elimine as Papilas dos pontos 7 e 1 e receba 1 Biscoito da Jardineira.",
+              "Gazebo: converse para invocar o chefe. Conduza as papilas ao pilar da cor correspondente; matar as papilas por ataque causa perda de HP.",
+              "Derrote o chefe, saia com a Jardineira e entregue as duas tarefas a Seiyu."
+            ],
+            "exclusivePerDay": true,
+            "commonRewards": [
+              {
+                "title": "Encontrar Jardineiras — 1 Biscoito",
+                "count": 4,
+                "itemId": 1000103,
+                "xpBase": 800000,
+                "xpJob": 500000
+              }
+            ],
+            "note": "Um modo por dia: 8 Vales se concluir chefe e jardineiras. EXP total das duas missões: normal 1.600.000 base / 1.000.000 classe; difícil 8.800.000 / 4.500.000. Seiyu #767 fica em ba_maison 239/47 na ficha LATAM; guia específico traz coordenadas divergentes."
+          }
         }
       ],
       "equipment": [
@@ -3129,7 +3560,7 @@
           "url": "https://ragnaplace.com/zh-t/ro/wiki/browiki/Fazenda_de_Pitayas"
         },
         {
-          "name": "Duelo com Sweety",
+          "name": "Duelo com Sweety — guia de instância LATAM",
           "url": "https://ragnaplace.com/de/ro/wiki/browiki/Duelo_com_Sweety"
         },
         {
@@ -3137,7 +3568,7 @@
           "url": "https://ragnaplace.com/zh-s/ro/wiki/browiki/Jardim_Secreto"
         },
         {
-          "name": "Ortus Aqua",
+          "name": "Ortus Aqua / Jardim Suspenso — guia de instância LATAM",
           "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Ortus_Aqua"
         },
         {
@@ -3171,6 +3602,14 @@
         {
           "name": "Evento de Evolução — guia oficial de dezembro",
           "url": "https://ro.gnjoyamericas.com/pt/news/notice/463"
+        },
+        {
+          "name": "Fazenda de Pitayas — guia de instância LATAM",
+          "url": "https://ragnaplace.com/zh-s/ro/wiki/browiki/Fazenda_de_Pitayas"
+        },
+        {
+          "name": "Jardim Secreto — guia de instância LATAM",
+          "url": "https://ragnaplace.com/pt/ro/wiki/browiki/Jardim_Secreto"
         }
       ]
     },
@@ -10152,18 +10591,5 @@
       ]
     }
   ],
-  "archivedVisuals": [
-    {
-      "kind": "mob",
-      "name": "Bellare Elite",
-      "id": 20699,
-      "url": "https://ragnaplace.com/pt/ro/latam/mob/20699",
-      "image": {
-        "path": "assets/episode-visuals/mob-20699.png",
-        "source": "https://render.ragnaplace.com/c/gateway-laro_job-20699_action-0_enableShadow-false.png",
-        "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
-      },
-      "reason": "Variante G_BELLARE3 sem EXP: não é o alvo 20688 da Faxina na Usina. Mantida apenas como registro do raster histórico, sem exibição."
-    }
-  ]
+  "archivedVisuals": []
 }

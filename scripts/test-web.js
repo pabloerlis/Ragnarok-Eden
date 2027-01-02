@@ -110,7 +110,7 @@ setImmediate(()=>{
   assert.equal(data.monsterProfiles['Chifres Duplos'].id,2084);
   assert.match(run("entityCombatCards([{kind:'mob',id:1775,name:'Yeti'}])"),/Melhor dano: Vento · 175%/);
   assert.equal(run("entityCombatCards([{kind:'mob',id:999999,name:'Yeti'},{kind:'item',id:1775,name:'Yeti'}])"),'');
-  assert.equal(Object.keys(data.campaignMonsterProfiles).length,108);
+  assert.equal(Object.keys(data.campaignMonsterProfiles).length,131);
   const illusionCombat=[3750,3755,3764,3792,3793,3794,3795].map(id=>data.campaignMonsterProfiles[id]);
   assert.ok(illusionCombat.every(p=>['str','agi','vit','int','dex','luk','range'].every(k=>Number.isInteger(p[k]))&&p.behavior.length));
   assert.equal(illusionCombat[0].hp,242246); assert.equal(illusionCombat[0].level,137);

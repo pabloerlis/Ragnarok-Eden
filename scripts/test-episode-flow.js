@@ -95,7 +95,24 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.match(run('episodePage()'),/data-action="sheet-mission" data-id="daily-172-faxina-usina"/);
   for(const id of ['transmissor','tracas','livros','sucata','pitayas','sauna-agua','sauna-peixes'])assert.match(run('episodePage()'),new RegExp('data-action="sheet-mission" data-id="daily-172-'+id+'"'));
 
-  assert.doesNotMatch(run('episodePage()'),/mob-20699\.png/);
+  const instance=(id)=>plain("episodeCurrent().daily.find(d=>d.id==='"+id+"').instance");
+  const farm=instance('fazenda'),sweety=instance('sweety'),garden=instance('jardim'),ortus=instance('ortus');
+  assert.deepEqual(farm.modes[0].mobIds,[20659,20660,20661,20662,20663,20664]);
+  assert.equal(farm.firstReward.count,20);assert.equal(farm.modes[0].rewards[0].count,4);
+  assert.deepEqual(sweety.modes[0].mobIds,[20642,20699]);
+  assert.equal(sweety.modes[0].rewards[0].xpBase,206266);
+  assert.deepEqual(garden.modes.map(m=>m.minLevel),[130,180]);
+  assert.equal(garden.modes[1].rewards[0].itemId,100161);
+  assert.equal(ortus.exclusivePerDay,true);
+  assert.deepEqual(ortus.modes.map(m=>m.rewards[0].xpBase),[800000,8000000]);
+  assert.equal(ortus.commonRewards[0].xpBase,800000);
+  assert.equal(ortus.commonRewards[0].count,4);
+  assert.match(run('episodePage()'),/Um único modo por dia/);
+  assert.match(run('episodePage()'),/Emboscador \(Bellare Elite\)/);
+  assert.match(run('episodePage()'),/Papila Escarlate/);
+  assert.equal(run("episodeInstanceValid({...episodeCurrent().daily.find(d=>d.id==='ortus'),instance:{...episodeCurrent().daily.find(d=>d.id==='ortus').instance,modes:[{label:'Inválido',minLevel:180,bossId:999,mobIds:[999],rewards:[{title:'X'}]}]}})"),false);
+  assert.equal((run('episodePage()').match(/id="ep-17-2--daily--ortus"/g)||[]).length,2); // label for and single input, plus data-id suffix
+
 
   assert.match(run('episodePage()'),/O checklist deste episódio é independente da rota/);
 

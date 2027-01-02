@@ -1936,3 +1936,10 @@ html.sheet-open{overflow:hidden;overscroll-behavior:none}
 .level-range-fields input{width:100%;min-width:0;min-height:42px}
 .level-range #level-range-error{display:block;color:var(--danger,var(--text));margin-top:4px}
 .level-range #level-range-error:empty{display:none}
+
+/* Audited repeatable instances: keep modes and rewards separate. */
+.episode-instance{display:grid;gap:9px;min-width:0}
+.episode-instance>p,.episode-instance .episode-reward{margin:0}
+.episode-instance details>summary{cursor:pointer;padding:8px 0;overflow-wrap:anywhere}
+.episode-instance ol{margin:0;padding:0 0 0 1.5rem}
+.episode-instance li+li{margin-top:6px}

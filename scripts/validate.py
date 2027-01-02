@@ -696,6 +696,20 @@ for a in [*(q["access"] for q in quests),*standalone_accesses]:
     known_bundle_keys.update(f"{v['kind']}:{v['id']}" for v in a.get("visuals",[]))
 for ep in episode_catalog["episodes"]:
     for daily in ep["daily"]:
+        if "instance" in daily:
+            inst=daily["instance"]
+            entities={(v["kind"],v.get("id")) for v in daily.get("visuals",[])}
+            require(inst["source"] in {r["url"] for r in ep["sources"]} and re.fullmatch(r"https://ragnaplace\.com/[a-z-]+/ro/wiki/browiki/[A-Za-z_0-9%]+",inst["source"]),f"Fonte da instância inválida: {daily['id']}")
+            require((inst["durationMinutes"],inst["resetHour"],inst["minParty"])==(60,4,1) and nonempty(inst["note"]) and isinstance(inst["steps"],list) and inst["steps"] and all(nonempty(step) for step in inst["steps"]),f"Metadados da instância inválidos: {daily['id']}")
+            modes=inst["modes"]
+            require(isinstance(modes,list) and 1<=len(modes)<=2 and len({m["label"] for m in modes})==len(modes),f"Modos inválidos: {daily['id']}")
+            def valid_rewards(rs):
+                return isinstance(rs,list) and bool(rs) and all(nonempty(r.get("title")) and ("itemId" not in r or ("item",r["itemId"]) in entities) and ("count" not in r or integer(r["count"],1) and "itemId" in r) and all(k not in r or integer(r[k]) for k in ("xpBase","xpJob")) for r in rs)
+            for m in modes:
+                require(nonempty(m["label"]) and integer(m["minLevel"],daily["minLevel"]) and m["minLevel"]<=300 and m["bossId"] in m["mobIds"] and len(set(m["mobIds"]))==len(m["mobIds"]) and all(("mob",i) in entities and i in all_profiles for i in m["mobIds"]) and valid_rewards(m["rewards"]),f"Modo ou recompensa inválidos: {daily['id']}")
+            require("exclusivePerDay" not in inst or type(inst["exclusivePerDay"]) is bool and len(modes)==2,f"Exclusividade inválida: {daily['id']}")
+            require("commonRewards" not in inst or valid_rewards(inst["commonRewards"]),f"Recompensa compartilhada inválida: {daily['id']}")
+            require("firstReward" not in inst or valid_rewards([inst["firstReward"]]),f"Recompensa única inválida: {daily['id']}")
         if "plannerQuestId" in daily:
             q=next((q for q in quests if q["id"]==daily["plannerQuestId"]),None)
             require(q is not None and q["kind"]=="daily" and q["name"]==daily["title"] and q["level"]==daily.get("minLevel",ep["minLevel"]) and q["npc"]==daily["npc"],f"Diária do episódio divergente: {daily['id']}")

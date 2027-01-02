@@ -114,6 +114,10 @@ for q in direct["missionsByBoard"]["Diárias"]:
 for qid,keys in [("daily-172-faxina-usina",{"mob:20688"}),("daily-172-bioeletronica",{"mob:20692"}),("daily-172-sauna-agua",{"item:100148"})]:
     q=next(q for q in direct["missionsByBoard"]["Diárias"] if q["id"]==qid)
     assert {e["key"] for e in q["entities"] if e["status"]=="pending"}==keys
+instance_ids={20622,20623,20624,20625,20626,20627,20631,20632,20660,20661,20662,20663,20664,20665,20666,20669,20670,20671,20672,20674,20675,20677,20678}
+assert {f"mob:{i}" for i in instance_ids} <= {r["key"] for r in plan["pending"]}
+assert "item:100161" in {r["key"] for r in plan["pending"]}
+assert any(r["key"]=="mob:20699" and r["historicalLocal"] for r in plan["identified"])
 assert daily_npcs["npc:2954"]=="image"  # Kenna #84, lote 1.30.1
 
 entities=[e for q in plan["missionsByBoard"]["40–69"] for e in q["entities"]]

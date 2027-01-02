@@ -34,6 +34,33 @@ function episodeVisuals(entry){
     return '<span class="episode-visual">'+local+'<span>'+link+(!local?'<small>'+(interactionPointLabel(v)||(window.EdenGitVisuals?.supported()?'Imagem ainda não cadastrada':(valid&&v.url)?'Imagem não instalada · ficha online':'Imagem e ficha pendentes'))+'</small>':'')+'</span></span>';
   }).join('')+'</div>'+entityCombatCards(entry.visuals.filter(episodeVisualValid));
 }
+// One checklist slot per instance. Mode cards are reference alternatives, never additive.
+function episodeInstanceValid(d){
+  const i=d.instance;if(i===undefined)return true;
+  const text=x=>typeof x==='string'&&x.trim().length>0;
+  const uint=x=>Number.isInteger(x)&&x>=0;
+  const entities=new Map((d.visuals||[]).filter(v=>v.id).map(v=>[v.kind+':'+v.id,v]));
+  const rewardOk=r=>r&&text(r.title)&&(!('count' in r)||(Number.isInteger(r.count)&&r.count>0&&entities.has('item:'+r.itemId)))&&(!('itemId' in r)||entities.has('item:'+r.itemId))&&(!('xpBase' in r)||uint(r.xpBase))&&(!('xpJob' in r)||uint(r.xpJob));
+  const rewards=rs=>Array.isArray(rs)&&rs.length>0&&rs.every(rewardOk);
+  return i&&/^https:\/\/ragnaplace\.com\/[a-z-]+\/ro\/wiki\/browiki\/[A-Za-z_0-9%]+$/.test(i.source)&&i.durationMinutes===60&&i.resetHour===4&&i.minParty===1&&text(i.note)&&Array.isArray(i.steps)&&i.steps.length>0&&i.steps.every(text)&&Array.isArray(i.modes)&&i.modes.length>0&&i.modes.length<=2&&new Set(i.modes.map(m=>m?.label)).size===i.modes.length&&i.modes.every(m=>m&&text(m.label)&&Number.isInteger(m.minLevel)&&m.minLevel>=d.minLevel&&m.minLevel<=300&&Array.isArray(m.mobIds)&&m.mobIds.includes(m.bossId)&&new Set(m.mobIds).size===m.mobIds.length&&m.mobIds.every(id=>entities.has('mob:'+id))&&rewards(m.rewards))&&(!('exclusivePerDay' in i)||typeof i.exclusivePerDay==='boolean'&&i.modes.length===2)&&(!('firstReward' in i)||rewardOk(i.firstReward))&&(!('commonRewards' in i)||rewards(i.commonRewards));
+}
+function episodeInstanceReward(d,r){
+  const item=d.visuals.find(v=>v.kind==='item'&&v.id===r.itemId);
+  const parts=[r.count&&item?number(r.count)+' × '+item.name:'',r.xpBase!==undefined?number(r.xpBase)+' EXP base':'',r.xpJob!==undefined?number(r.xpJob)+' EXP classe':''].filter(Boolean);
+  return '<p class="episode-reward"><strong>'+esc(r.title)+'</strong>'+(parts.length?' · '+esc(parts.join(' · ')):'')+'</p>';
+}
+function episodeInstancePanel(d){
+  const i=d.instance;if(!i)return episodeVisuals(d);
+  const ids=new Set(i.modes.flatMap(m=>m.mobIds));
+  const common=d.visuals.filter(v=>v.kind!=='mob'||!ids.has(v.id));
+  return '<section class="episode-instance"><p><strong>Instância diária</strong> · '+i.durationMinutes+' min · solo ou grupo · reinício às '+i.resetHour+'h conforme guia (confirme no jogo).</p>'+
+    (i.modes.length===2?'<p><strong>'+(i.exclusivePerDay?'Um único modo por dia.':'Compare os modos separadamente.')+'</strong></p>':'')+
+    i.modes.map(m=>'<section class="episode-phase"><div class="episode-phase-body"><strong>'+esc(m.label)+' · Nv. '+m.minLevel+'</strong>'+(profile().level<m.minLevel?'<small> · Nível insuficiente</small>':'')+m.rewards.map(r=>episodeInstanceReward(d,r)).join('')+'<details><summary>Monstros e chefe · '+m.mobIds.length+' fichas</summary>'+episodeVisuals({visuals:m.mobIds.map(id=>d.visuals.find(v=>v.kind==='mob'&&v.id===id))})+'</details></div></section>').join('')+
+    (i.commonRewards?' <div><strong>Missão disponível em ambos os modos (uma vez por ciclo)</strong>'+i.commonRewards.map(r=>episodeInstanceReward(d,r)).join('')+'</div>':'')+
+    (i.firstReward?'<div><strong>Recompensa única, fora do ciclo diário</strong>'+episodeInstanceReward(d,i.firstReward)+'</div>':'')+
+    '<details><summary>Roteiro da instância</summary><ol>'+i.steps.map(s=>'<li>'+esc(s)+'</li>').join('')+'</ol></details>'+
+    episodeVisuals({visuals:common})+'<p class="muted">'+esc(i.note)+'</p>'+externalLink(i.source,'Fonte LATAM da instância')+'</section>';
+}
 function episodeValidate(data){
   const id=x=>typeof x==='string'&&/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(x);
   const str=x=>typeof x==='string'&&x.trim().length>0;
@@ -44,7 +71,7 @@ function episodeValidate(data){
   const steps=x=>arr(x,s=>s&&id(s.id)&&str(s.title)&&str(s.text)&&coords(s.navi)&&visuals(s))&&x.length>0&&unique(x);
   const level=(e,x)=>x.minLevel===undefined||(Number.isInteger(x.minLevel)&&x.minLevel>=e.minLevel&&x.minLevel<=300);
   const phases=x=>arr(x,p=>p&&id(p.id)&&p.id!=='daily'&&str(p.title)&&str(p.summary)&&steps(p.steps)&&(!p.unlock||str(p.unlock))&&(!p.rewards||str(p.rewards)));
-  return !!(data?.schema===1&&arr(data.episodes,e=>e&&id(e.id)&&str(e.title)&&str(e.requirement)&&str(e.campaignNote)&&str(e.equipmentNote)&&str(e.sideNote)&&str(e.completeNote)&&str(e.equipmentRequirement)&&str(e.equipmentLabel)&&Number.isInteger(e.minLevel)&&e.minLevel>0&&e.minLevel<=300&&Number.isInteger(e.equipmentLevel)&&e.equipmentLevel>=e.minLevel&&e.equipmentLevel<=300&&phases(e.main)&&e.main.length>0&&phases(e.side)&&[...e.main,...e.side].every(p=>level(e,p))&&unique([...e.main,...e.side])&&arr(e.daily,d=>d&&id(d.id)&&level(e,d)&&str(d.title)&&str(d.npc)&&str(d.requirement)&&str(d.text)&&str(d.reward)&&coords(d.navi)&&visuals(d)&&(!d.plannerQuestId||id(d.plannerQuestId)))&&unique(e.daily)&&arr(e.equipment,g=>g&&id(g.id)&&level(e,g)&&str(g.title)&&str(g.cost)&&str(g.text)&&coords(g.navi)&&visuals(g)&&(!g.items||arr(g.items,str))&&(!g.note||str(g.note)))&&unique(e.equipment)&&arr(e.sources,s=>s&&str(s.name)&&typeof s.url==='string'&&/^https:\/\/(?:ro\.gnjoyamericas\.com|ragnaplace\.com|myroverse\.com)\/[^\s<>]+$/.test(s.url))&&e.sources.length>0)&&data.episodes.length>0&&unique(data.episodes));
+  return !!(data?.schema===1&&arr(data.episodes,e=>e&&id(e.id)&&str(e.title)&&str(e.requirement)&&str(e.campaignNote)&&str(e.equipmentNote)&&str(e.sideNote)&&str(e.completeNote)&&str(e.equipmentRequirement)&&str(e.equipmentLabel)&&Number.isInteger(e.minLevel)&&e.minLevel>0&&e.minLevel<=300&&Number.isInteger(e.equipmentLevel)&&e.equipmentLevel>=e.minLevel&&e.equipmentLevel<=300&&phases(e.main)&&e.main.length>0&&phases(e.side)&&[...e.main,...e.side].every(p=>level(e,p))&&unique([...e.main,...e.side])&&arr(e.daily,d=>d&&id(d.id)&&level(e,d)&&str(d.title)&&str(d.npc)&&str(d.requirement)&&str(d.text)&&str(d.reward)&&coords(d.navi)&&visuals(d)&&episodeInstanceValid(d)&&(!d.plannerQuestId||id(d.plannerQuestId)))&&unique(e.daily)&&arr(e.equipment,g=>g&&id(g.id)&&level(e,g)&&str(g.title)&&str(g.cost)&&str(g.text)&&coords(g.navi)&&visuals(g)&&(!g.items||arr(g.items,str))&&(!g.note||str(g.note)))&&unique(e.equipment)&&arr(e.sources,s=>s&&str(s.name)&&typeof s.url==='string'&&/^https:\/\/(?:ro\.gnjoyamericas\.com|ragnaplace\.com|myroverse\.com)\/[^\s<>]+$/.test(s.url))&&e.sources.length>0)&&data.episodes.length>0&&unique(data.episodes));
 }
 function episodeLoad(){
   if(episodeData||episodeLoading||episodeError)return;
@@ -90,7 +117,7 @@ function episodeDaily(ep,checks){
     '<section class="episode-overview"><div class="episode-progress-heading"><strong>Diárias e instâncias repetíveis</strong><span>'+dailyDone+'/'+ep.daily.length+'</span></div><p>Controle manual do ciclo. Confirme o reinício no jogo antes de limpar as marcações; a campanha não é alterada.</p><button type="button" class="secondary" data-action="episode-reset-daily" '+(!dailyDone?'disabled':'')+'>Reiniciar marcações das diárias</button></section>'+
     ep.daily.map(d=>{
       const key=episodeDailyKey(ep,d),done=checks.has(key);
-      return '<details name="episode-daily" class="episode-phase"><summary><span><strong>'+esc(d.title)+'</strong><small>'+esc(d.npc+episodeLevelLabel(ep,d))+(done?' · Concluída':'')+'</small></span></summary><div class="episode-phase-body"><p><strong>Requisito:</strong> '+esc(d.requirement)+'</p><p>'+esc(d.text)+'</p>'+episodeVisuals(d)+'<div class="episode-commands">'+episodeNavi(d.navi)+'</div><p class="episode-reward">'+esc(d.reward)+'</p>'+(d.plannerQuestId&&db?.quests.some(q=>q.id===d.plannerQuestId)?'<button type="button" class="secondary" data-action="sheet-mission" data-id="'+esc(d.plannerQuestId)+'">Abrir no planejador ›</button><small class="muted">O checklist deste episódio é independente da rota.</small>':'')+'<label class="episode-daily-check" for="'+esc(key)+'"><input id="'+esc(key)+'" type="checkbox" data-action="episode-check" data-id="'+esc(key)+'" '+(done?'checked ':'')+(profile().level<episodeEntryLevel(ep,d)?'disabled ':'')+'> Concluída neste ciclo</label></div></details>';
+      return '<details name="episode-daily" class="episode-phase"><summary><span><strong>'+esc(d.title)+'</strong><small>'+esc(d.npc+episodeLevelLabel(ep,d))+(done?' · Concluída':'')+'</small></span></summary><div class="episode-phase-body"><p><strong>Requisito:</strong> '+esc(d.requirement)+'</p><p>'+esc(d.text)+'</p><div class="episode-commands">'+episodeNavi(d.navi)+'</div>'+episodeInstancePanel(d)+(d.instance?'':'<p class="episode-reward">'+esc(d.reward)+'</p>')+(d.plannerQuestId&&db?.quests.some(q=>q.id===d.plannerQuestId)?'<button type="button" class="secondary" data-action="sheet-mission" data-id="'+esc(d.plannerQuestId)+'">Abrir no planejador ›</button><small class="muted">O checklist deste episódio é independente da rota.</small>':'')+'<label class="episode-daily-check" for="'+esc(key)+'"><input id="'+esc(key)+'" type="checkbox" data-action="episode-check" data-id="'+esc(key)+'" '+(done?'checked ':'')+(profile().level<episodeEntryLevel(ep,d)?'disabled ':'')+'> Concluída neste ciclo</label></div></details>';
     }).join('');
 }
 function episodeEquipment(ep,checks){
