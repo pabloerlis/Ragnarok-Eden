@@ -10,13 +10,13 @@
   const accessLabels={normal:'Sem quest documentada',npc:'Entrada por NPC',quest:'Quest indicada',item:'Item de acesso',unknown:'Acesso a confirmar',unconfirmed:'Sem confirmação completa'};
   const statusLabels={available:'Na placa',working:'Em andamento',ready:'Pronta',delivered:'Entregue'};
   const boardNames={'1–39':'Placa 1–39','40–69':'Placa 40–69','70–99':'Placa 70–99','100–110':'Placa 100–110','120–140':'Placa 120–140','130+':'Placa avançada · 130–190+','Especiais':'Caçadas especiais','Entrega':'Entrega de itens','SJM':'Sociedade de Monstros','Diárias':'Caçadas diárias'};
-  const kindLabels={plate:'Placa por nível',special:'Caçada especial',delivery:'Entrega de itens',sjm:'Sociedade de Monstros',daily:'Caçada diária de mapa'};
+  const kindLabels={plate:'Placa por nível',special:'Caçada especial',delivery:'Entrega de itens',sjm:'Sociedade de Monstros',daily:'Missão diária de mapa'};
   const evidenceLabels={source:'Mapa citado em fonte',suggested:'Mapa sugerido',unknown:'Sem mapa conhecido'};
   const option=(value,label,search='')=>({value:String(value),label:String(label),search:normalize(label+' '+search+' '+value)});
   const unique=a=>[...new Set(a)];
   // Group explicit race subtypes by base race, but preserve full value on the combat card.
   const raceGroup=value=>String(value||'').replace(/\s*\([^)]*\)\s*$/,'').trim();
-  const profileFor=(db,o)=>{const p=db?.monsterProfiles?.[o.target];return p&&p.element===o.element&&p.elementLevel===o.elementLevel?p:null;};
+  const profileFor=(db,o)=>{const p=o.mobIds?.length===1?db?.campaignMonsterProfiles?.[o.mobIds[0]]:db?.monsterProfiles?.[o.target];return p&&p.element===o.element&&p.elementLevel===o.elementLevel?p:null;};
   const affinityFor=(db,o,attack)=>{
     const table=db?.elementalDamage,idx=table?.attackOrder?.indexOf(attack);
     return o.elementSource&&idx>=0?table.rows?.[o.element]?.[o.elementLevel]?.values?.[idx]:undefined;
@@ -48,12 +48,19 @@
     if(q.board!=='130+'||!(q.objectives||[]).some(o=>normalize(o.action)==='cacar'&&(o.anyMonster||o.target==='Monstros do mapa')))return [];
     return maps.flatMap(m=>(db.boardMapMonsters?.[m]?.entries||[]).map(v=>({action:'caçar',target:v.name,element:v.element,elementLevel:v.elementLevel,elementSource:db.boardMapMonsters[m].source,mapProfile:v})));
   }
+  // A single checklist objective can represent one randomly selected monster.
+  function questCombatObjectives(q,db){
+    return (q.objectives||[]).flatMap(o=>o.mobIds?.length?o.mobIds.flatMap(id=>{
+      const p=db.campaignMonsterProfiles?.[id];if(!p)return [];
+      return [{action:'caçar',target:p.name,count:o.count,element:p.element,elementLevel:p.elementLevel,elementSource:p.source,mobIds:[id],mapProfile:p,aliases:o.mobIds.length===1?o.aliases:[]}];
+    }):[o]);
+  }
   function createIndex(db){
     const quests=db.quests||[], monsterMap=new Map(), maps=new Set(), graphNodes=new Set(), groups=new Set(), levels=new Set();
     for(const q of quests){
       levels.add(String(q.level));groups.add(q.group);
       for(const map of q.maps||[])maps.add(map);
-      for(const o of [...(q.objectives||[]),...boardMapCandidates(q,db)]){
+      for(const o of [...questCombatObjectives(q,db),...boardMapCandidates(q,db)]){
         if(normalize(o.action)!=='cacar'||o.anyMonster)continue;
         const key=normalize(o.target);
         if(!key)continue;
@@ -263,7 +270,7 @@
     // Property, attack modifiers, race, size and name must describe the SAME objective.
     if(s.elements.size||s.monsters.size||s.attackElements.size||s.immuneElements.size||s.races.size||s.sizes.size||s.behaviors.size){
       const mapCandidates=boardMapCandidates(q,c.db,matchingMaps(q,c).filter(m=>!f.nearMap||c.distances.has(m)));
-      const objectives=(q.objectives||[]).filter(o=>!mapCandidates.length||o.target!=='Monstros do mapa');
+      const objectives=questCombatObjectives(q,c.db).filter(o=>!mapCandidates.length||o.target!=='Monstros do mapa');
       const matched=[...objectives,...mapCandidates].some(o=>{
         if(normalize(o.action)!=='cacar'||o.anyMonster)return false;
         const names=[normalize(o.target),...(Array.isArray(o.aliases)?o.aliases.map(normalize):[])];
@@ -283,6 +290,6 @@
     return true;
   }
   function count(f){return keys.reduce((n,k)=>n+(f[k]?.length?1:0),0)+Number(Boolean(f.nearMap))+Number(f.minBase!=='')+Number(f.minJob!=='')+Number(hasLevelRange(f));}
-  const api=Object.freeze({keys,labels,empty,sanitize,createIndex,validForIndex,knownDistances,huntIndex,relatedHunts,relationIndex,relatedMissions,mapOpportunity,prepare,matches,distance,count,normalize,boardMapCandidates,parseLevelBound,hasLevelRange,levelInRange});
+  const api=Object.freeze({keys,labels,empty,sanitize,createIndex,validForIndex,knownDistances,huntIndex,relatedHunts,relationIndex,relatedMissions,mapOpportunity,prepare,matches,distance,count,normalize,boardMapCandidates,questCombatObjectives,parseLevelBound,hasLevelRange,levelInRange});
   if(typeof module==='object'&&module.exports)module.exports=api;else global.EdenFilters=api;
 })(typeof globalThis==='object'?globalThis:this);

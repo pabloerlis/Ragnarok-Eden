@@ -170,3 +170,13 @@ assert.equal(odinQuest.objectives.length,1);
 assert.equal(F.boardMapCandidates(odinQuest,db).length,10);
 assert.ok(F.createIndex(db).monsters.some(o=>o.value==='angelgolt rosa'));
 console.log('OK: população da placa avançada em filtros combinados, sem alterar os objetivos.');
+
+// Four possible targets share one real checklist objective, not four counters.
+const frozenDaily=db.quests.find(q=>q.id==='daily-frozen-sort');
+assert.equal(frozenDaily.objectives.length,2);
+assert.ok(rMatch(frozenDaily,{monsters:['gazeti de cristal'],elements:['Água']}));
+assert.ok(rMatch(frozenDaily,{monsters:['tita de cristal'],elements:['Água']}));
+assert.ok(!rMatch(frozenDaily,{monsters:['gazeti de cristal'],elements:['Fogo']}));
+assert.ok(!rMatch(frozenDaily,{monsters:['raposa raivosa']}));
+assert.equal(F.questCombatObjectives(frozenDaily,db).filter(o=>o.action==='caçar').length,4);
+console.log('OK: alternativas de caçada ilusionais por ID, filtro por espécie e checklist original.');

@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.30.36** · **348** missões.
-- Placas: **7/7**; pontos NPC/objeto cadastrados: **409/448**.
-- Monstros nomeados em missões e acessos: **388/550**; itens: **81/224**; mapas: **260/268**.
+- Catálogo: **1.30.37** · **361** missões.
+- Placas: **7/7**; pontos NPC/objeto cadastrados: **409/451**.
+- Monstros nomeados em missões e acessos: **388/550**; itens: **81/231**; mapas: **260/272**.
 - Arquivos raster locais/agrupados: **1241**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **11,539,272** bytes / 32 MiB.
+- Manifesto: **256/300** arquivos · **11,564,097** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -39,11 +39,11 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 | Entrega | 20 | — | 1/1 | — | 20/20 | 1/1 | 0 |
 | Especiais | 74 | 1/1 | 18/18 | 75/75 | 3/3 | 89/89 | 14 |
 | SJM | 22 | — | 22/22 | — | — | 23/23 | 1 |
-| Diárias | 22 | — | 8/9 | 34/34 | 0/5 | 6/6 | 1 |
+| Diárias | 35 | — | 10/22 | 34/51 | 0/16 | 6/10 | 2 |
 
 ## Fila de IDs estruturados
 
-- **641** IDs distintos sem imagem: NPC/objeto: 41, Monstros: 164, Itens: 436.
+- **646** IDs distintos sem imagem: NPC/objeto: 44, Monstros: 164, Itens: 438.
 - Objetos regionais sem ID numérico: **3/3** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.
 - **8** mapas sem imagem (códigos exatos), incluindo acessos independentes. Aparecem em mapPending; o recorte directPending só contém mapas das placas.
 - Ocorrências com imagem por classe de NPC/objeto scriptado, sem ID LATAM de navegação: **66** (separadas da contagem de IDs).

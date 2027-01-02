@@ -88,7 +88,7 @@ def inventory(repo, include_access=True):
     items = {}
     for quest in catalog["quests"]:
         for objective in quest["objectives"]:
-            if objective["action"] != "caçar" and objective["target"] not in catalog.get("itemReferences",{}):
+            if objective["action"] not in ("caçar","falar") and objective["target"] not in catalog.get("itemReferences",{}):
                 items.setdefault(objective["target"], []).append({"quest":quest["id"],"action":objective["action"]})
     plan["unresolvedQuestItems"] = [{"name":name,"kind":"item","contexts":contexts} for name,contexts in sorted(items.items())]
     plan["coverage"]["unresolvedQuestItemNames"] = len(items)
@@ -189,6 +189,15 @@ def inventory(repo, include_access=True):
             record("npc",obj["name"],"object:"+obj["objectKey"] if obj.get("objectKey") else None)
         for obj in quest["objectives"]:
             name=obj["target"]
+            if obj.get("mobIds"):
+                for ident in obj["mobIds"]:
+                    p=catalog["campaignMonsterProfiles"][str(ident)]
+                    record("mob",p["name"],f"mob:{ident}")
+                continue
+            if obj["action"]=="falar":
+                ref=catalog["npcReferences"][obj["npcCoord"]]
+                record("npc",ref["name"],f"npc:{ref['id']}",bool(ref.get("image")))
+                continue
             kind="mob" if obj["action"]=="caçar" else "item"
             if kind=="mob" and (obj.get("anyMonster") or name=="Monstros do mapa"): continue
             refs=catalog["monsterReferences"] if kind=="mob" else catalog.get("itemReferences",{})

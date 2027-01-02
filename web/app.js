@@ -741,7 +741,7 @@ const opportunityMaps=new Map();
 function repeatInfo(q){
   const r=q.repeat;
   if(!r)return '';
-  return '<div class="repeat-info"><strong>'+(q.objectives.some(o=>o.action==='caçar')?'Caçada repetível':'Missão repetível')+' · diária'+(q.boss?' · MVP':'')+'</strong><p>'+(r.resetHour!=null?'Reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (horário do servidor). ':'')+(r.resetItem?'Reinício antecipado com '+r.resetCount+' Águas Minerais no agente.':'Confira a liberação de um novo ciclo no jogo.')+'</p><small>Solicitante: '+esc(q.npc)+'</small><div class="map-line">'+mapButton(q.npcCoord)+'</div>'+(q.deliveryCoord?'<small>Entrega:</small><div class="map-line">'+mapButton(q.deliveryCoord)+'</div>':'')+'</div>';
+  return '<div class="repeat-info"><strong>'+(q.objectives.some(o=>o.action==='caçar')?'Caçada repetível':'Missão repetível')+' · diária'+(q.boss?' · MVP':'')+'</strong><p>'+(r.resetHour!=null?'Reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (horário do servidor). ':'')+(r.resetItem?'Reinício antecipado com '+r.resetCount+' Águas Minerais no agente.':'Confira a liberação de um novo ciclo no jogo.')+'</p><small>Solicitante: '+esc(q.npc)+'</small><div class="map-line">'+mapButton(q.npcCoord)+'</div>'+(npcReferenceLink(q.npcCoord)||'')+(q.deliveryCoord?'<small>Entrega:</small><div class="map-line">'+mapButton(q.deliveryCoord)+'</div>':'')+'</div>';
 }
 function opportunityOrigin(q,maps=q.maps){
   const available=q.kind!=='delivery'&&q.mapEvidence==='source'?(maps||[]):[];
@@ -798,6 +798,8 @@ function relatedHuntPanel(q,relations,maps,defaultMap){
   return '<section class="related-hunts opportunity-panel" data-hunt-panel="'+esc(q.id)+'" aria-label="Aproveitamento do mapa"><header class="op-panel-head"><div><h3>Aproveitamento do mapa</h3><small>Mesmo mapa primeiro · vizinhos até 2 conexões do inicial.</small></div></header>'+(maps.length>1&&q.kind!=='delivery'&&q.mapEvidence==='source'?'<label class="op-map-select">Mapa de referência<select data-action="opportunity-map" data-id="'+esc(q.id)+'">'+options(maps.map(m=>[m,mapName(m)]),origin)+'</select></label>':'')+(groups.length>1&&allFresh.length?'<button class="op-bulk op-bulk-all" data-action="opportunity-accept" data-id="'+esc(q.id)+'" data-origin="'+esc(origin)+'" data-map="all">Adicionar '+allFresh.length+' missões da sequência</button>':'')+groupHtml+(!groups.length&&origin?'<p class="muted">Nenhuma outra missão confirmada neste mapa ou nos mapas a até 2 conexões.</p>':'')+(other.length?'<section class="op-other"><h4>Outras relações · local separado</h4>'+other.map(r=>row(r)).join('')+'</section>':'')+'<p class="op-footnote">Sugestões de todo o catálogo, independentemente dos filtros. Conexões conhecidas por código de mapa; confirme acessos e contadores no jogo. Itens de entrega têm quantidades próprias.</p></section>';
 }
 function monsterThumbnail(o) {
+  if(o.mobIds?.length)return o.mobIds.length===1?populationImage({id:o.mobIds[0],name:o.target}):'';
+  if(o.action==='falar')return referenceThumbnail(db?.npcReferences?.[o.npcCoord],'npcs');
   if(o.action!=='caçar'){
     const refs=db?.itemReferences;
     const ref=refs&&Object.prototype.hasOwnProperty.call(refs,o.target)?refs[o.target]:null;
@@ -832,7 +834,7 @@ function catalogMonster(name){
 }
 function monsterCombatInfo(o){
   if(o.action!=='caçar'||o.anyMonster||o.target==='Monstros do mapa'||o.target==='Monstros elegíveis do mapa')return null;
-  const name=o.target, profile=Object.prototype.hasOwnProperty.call(db?.monsterProfiles||{},name)?db.monsterProfiles[name]:null;
+  const name=o.target, profile=o.mobIds?.length===1?db?.campaignMonsterProfiles?.[o.mobIds[0]]:Object.prototype.hasOwnProperty.call(db?.monsterProfiles||{},name)?db.monsterProfiles[name]:null;
   const known=o.element?o:catalogMonster(name);
   const element=known?.element||profile?.element, level=known?.elementLevel||profile?.elementLevel;
   // A profile is only shown when its defensive property agrees with the specific objective.
@@ -859,7 +861,7 @@ function monsterCombatHint(info){
 }
 function monsterCombatCard(o){
   const info=monsterCombatInfo(o);
-  return renderCombatCard(info);
+  return renderCombatCard(info,o.mobIds?.length===1?monsterThumbnail(o):"");
 }
 // Exact monster IDs only; map-specific and MVP rewards are not merged with regular drops.
 function dropItemImage(item){
@@ -946,7 +948,7 @@ function entityCombatCards(entities){
 }
 function monsterCombatPanel(quest){
   const targets=new Map();
-  for(const o of quest.objectives||[])if(monsterCombatInfo(o))targets.set(o.target,o);
+  for(const o of F.questCombatObjectives(quest,db))if(monsterCombatInfo(o))targets.set(o.target,o);
   if(!targets.size)return '';
   return '<section class="combat-panel" aria-label="Fraquezas e resistências"><h3>Fraquezas e resistências</h3><p class="muted">Escolha o elemento de ataque. Abra o monstro para ver os dez multiplicadores e os atributos disponíveis.</p>'+[...targets.values()].map(monsterCombatCard).join('')+'</section>';
 }
@@ -1012,14 +1014,15 @@ document.addEventListener('error',ev=>{
 function monsterReferenceLinks(q) {
   const refs=db.monsterReferences;
   if(!refs)return '';
-  const targets=[...new Set(q.objectives.filter(o=>o.action==='caçar'&&!o.anyMonster&&o.target!=='Monstros do mapa'&&!monsterThumbnail(o)).map(o=>o.target))];
-  const links=targets.map(target=>{
+  const targets=F.questCombatObjectives(q,db).filter(o=>o.action==='caçar'&&!o.anyMonster&&o.target!=='Monstros do mapa'&&!monsterThumbnail(o));
+  const links=targets.map(o=>{
+    const target=o.target;if(o.mobIds?.length===1)return externalLink('https://latamro.com/monstro/'+o.mobIds[0]+'/',target);
     const ref=Object.prototype.hasOwnProperty.call(refs,target)?refs[target]:null;
     if(!ref||!Number.isInteger(ref.id)||ref.id<=0||typeof ref.url!=='string')return '';
     const validURL=new RegExp('^https://(?:ragnaplace\\.com/(?:pt|en|es)/ro/latam/mob/'+ref.id+'(?:/[a-z0-9-]+)?/?|latamro\\.com/monstro/'+ref.id+'/?)$');
     return validURL.test(ref.url)?externalLink(ref.url,target):'';
   }).filter(Boolean);
-  return links.length?'<p class="monster-reference">Imagem pendente · Ficha e imagem online: '+links.join(' · ')+'</p>':'';
+  return links.length?'<p class="monster-reference">Imagem pendente · Ficha e imagem online: '+[...new Set(links)].join(' · ')+'</p>':'';
 }
 
 // Source-site consultation is intentional navigation, not a downloaded asset.
@@ -1085,7 +1088,7 @@ function card(q,forceOpen=false,rewardKind='base',sheet=false) {
   if(!expandedRow)return start+'<div id="quest-body-'+id+'" hidden></div></article>';
   const act=s==='available'?(locked?'Planejar para depois':'Aceitar missão'):s==='working'?'Concluir todos':s==='ready'?'Marcar entregue':q.repeat?'Iniciar novo ciclo':'Reabrir missão';
   const checkedCount=q.objectives.filter((_,i)=>e.checks.includes(i)).length;
-  const nums=q.objectives.map((o,i)=>'<label class="obj-row '+(e.checks.includes(i)?'checked':'')+'"><input type="checkbox" class="objective-check" data-action="objective" data-id="'+id+'" data-index="'+i+'" '+(e.checks.includes(i)?'checked':'')+' '+(e.delivered?'disabled':'')+'>'+monsterThumbnail(o)+'<span class="obj-text"><span class="verb">'+esc(o.action)+'</span> <b>'+(o.count==null?'':number(o.count)+' × ')+esc(o.target)+'</b>'+(o.count==null?' <span class="unknown-count">Quantidade a confirmar</span>':'')+(o.element?'<span class="objective-element" data-element="'+esc(norm(o.element))+'"> '+esc(o.element)+(o.elementLevel?' '+esc(o.elementLevel):'')+'</span>':'')+(o.note?'<span class="objective-note">'+esc(o.note)+'</span>':'')+'</span></label>').join('');
+  const nums=q.objectives.map((o,i)=>'<label class="obj-row '+(e.checks.includes(i)?'checked':'')+'"><input type="checkbox" class="objective-check" data-action="objective" data-id="'+id+'" data-index="'+i+'" '+(e.checks.includes(i)?'checked':'')+' '+(e.delivered?'disabled':'')+'>'+monsterThumbnail(o)+'<span class="obj-text"><span class="verb">'+esc(o.action)+'</span> <b>'+(o.count==null?'':number(o.count)+' × ')+esc(o.target)+'</b>'+(o.count==null?' <span class="unknown-count">Quantidade a confirmar</span>':'')+(o.element?'<span class="objective-element" data-element="'+esc(norm(o.element))+'"> '+esc(o.element)+(o.elementLevel?' '+esc(o.elementLevel):'')+'</span>':'')+(o.note?'<span class="objective-note">'+esc(o.note)+'</span>':'')+'</span></label>'+ (o.npcCoord?'<div class="map-line">'+mapButton(o.npcCoord)+'</div>'+npcReferenceLink(o.npcCoord):'')).join('');
   const imageCredit=nums.includes('class="monster-thumbnail"')?'<p class="monster-credit">© Gravity Co., Ltd. &amp; Lee MyoungJin(studio DTDS). All Rights Reserved. Published by GungHo Online Entertainment, Inc. Reutilização e redistribuição proibidas. · '+externalLink('https://ragnarokonline.gungho.jp/support/play-manner/copyright.html','Créditos e condições de uso')+'</p>':'';
   const access=q.access;
   const mapSourced=q.mapEvidence==='source';

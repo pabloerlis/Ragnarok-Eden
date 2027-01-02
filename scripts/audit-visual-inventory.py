@@ -87,7 +87,12 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
                         local=bool(v.get("image") or (ident and v["kind"]=="mob" and v["name"] in sprite_names) or (ident and v["kind"]=="item" and ref.get("id")==ident and ref.get("image")))
                         add(v["kind"],ident,v["name"],v.get("url"),{"type":"eden-access","board":quest["board"],"quest":quest["id"],"route":rid,"step":step["id"]},local,v.get("instanceSprite"),v.get("interactionPoint"))
         for obj in quest["objectives"]:
-            if obj["action"] == "caçar": continue
+            if obj.get("mobIds"):
+                for ident in obj["mobIds"]:
+                    p=q["campaignMonsterProfiles"][str(ident)]
+                    add("mob",ident,p["name"],p["source"],{"type":"daily-monster","board":quest["board"],"quest":quest["id"]})
+                continue
+            if obj["action"] in ("caçar","falar"): continue
             ref=q.get("itemReferences",{}).get(obj["target"],{})
             if ref:
                 add("item",ref["id"],obj["target"],ref["url"],{"type":"eden-item","board":quest["board"],"quest":quest["id"]},bool(ref.get("image")))

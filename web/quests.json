@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.36",
+  "version": "1.30.37",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-02",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -1280,7 +1280,10 @@
     "illus-gemeas": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_das_G%C3%AAmeas",
     "illus-luanda": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_de_Luanda",
     "illus-labirinto": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Labirinto",
-    "dailyTwinOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/232"
+    "dailyTwinOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/232",
+    "dailyMoonOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/131",
+    "dailyFrozenVampireOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/138",
+    "dailyTurtleOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/148"
   },
   "quests": [
     {
@@ -17815,6 +17818,808 @@
         "frequency": "daily"
       },
       "deliveryCoord": "prt_maze01 101 25"
+    },
+    {
+      "id": "daily-moon-verdade",
+      "name": "A Verdade!",
+      "board": "Diárias",
+      "group": "Ilusão da Lua",
+      "kind": "daily",
+      "level": 100,
+      "maps": [
+        "pay_d03_i"
+      ],
+      "npc": "Arthur",
+      "npcCoord": "pay_d03_i 149 45",
+      "xpBase": 300000,
+      "xpJob": 300000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMoonOfficial",
+        "illus-lua"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão da Lua",
+        "note": "Siga o guia de acesso da Ilusão da Lua para desbloquear as diárias."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Veritas",
+          "count": 1,
+          "mobIds": [
+            3764
+          ],
+          "element": "Sombrio",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/monstro/3764/"
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "daily-moon-ancestrais",
+      "name": "Lembrando meus Ancestrais",
+      "board": "Diárias",
+      "group": "Ilusão da Lua",
+      "kind": "daily",
+      "level": 100,
+      "maps": [
+        "pay_d03_i"
+      ],
+      "npc": "Soldado Junghee",
+      "npcCoord": "pay_d03_i 152 45",
+      "xpBase": 300000,
+      "xpJob": 300000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMoonOfficial",
+        "illus-lua"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão da Lua",
+        "note": "Siga o guia de acesso da Ilusão da Lua para desbloquear as diárias."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Arqueiro Cruel",
+          "count": 20,
+          "mobIds": [
+            3763
+          ],
+          "element": "Maldito",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/monstro/3763/"
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "daily-moon-piedade",
+      "name": "Sem Piedade!",
+      "board": "Diárias",
+      "group": "Ilusão da Lua",
+      "kind": "daily",
+      "level": 100,
+      "maps": [
+        "pay_d03_i"
+      ],
+      "npc": "Soldado Junghee",
+      "npcCoord": "pay_d03_i 152 45",
+      "xpBase": 300000,
+      "xpJob": 300000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMoonOfficial",
+        "illus-lua"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão da Lua",
+        "note": "Siga o guia de acesso da Ilusão da Lua para desbloquear as diárias."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Raposa Raivosa",
+          "count": 20,
+          "mobIds": [
+            3759
+          ],
+          "element": "Fogo",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/monstro/3759/"
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "daily-frozen-sort",
+      "name": "Ilusão do Gelo",
+      "board": "Diárias",
+      "group": "Ilusão do Gelo",
+      "kind": "daily",
+      "level": 120,
+      "maps": [
+        "ice_d03_i"
+      ],
+      "npc": "Zeith e Vrid",
+      "npcCoord": "ice_d03_i 155 43",
+      "xpBase": 1200000,
+      "xpJob": 1200000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyFrozenVampireOfficial",
+        "illus-gelo"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Gelo",
+        "note": "Siga o guia de acesso da Ilusão do Gelo para desbloquear as diárias."
+      },
+      "objectives": [
+        {
+          "action": "coletar",
+          "target": "Galho Morto",
+          "count": 10,
+          "note": "Interaja com as Terras Secas; receber dano interrompe a coleta."
+        },
+        {
+          "action": "caçar",
+          "target": "Espécie sorteada pelo NPC",
+          "count": 10,
+          "mobIds": [
+            3792,
+            3793,
+            3794,
+            3795
+          ],
+          "aliases": [
+            "Gazeti de Cristal",
+            "Yeti de Cristal",
+            "Titã de Cristal",
+            "Cristal de Gelo"
+          ],
+          "note": "Apenas uma das quatro espécies. Confira o diário após entregar os galhos."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 3
+        }
+      ],
+      "guideNote": "Retorne a Zeith e Vrid; se congelarem, quebre o gelo antes de receber a recompensa."
+    },
+    {
+      "id": "daily-vampire-descanso",
+      "name": "Descanso Eterno",
+      "board": "Diárias",
+      "group": "Ilusão do Vampiro",
+      "kind": "daily",
+      "level": 130,
+      "maps": [
+        "gef_d01_i"
+      ],
+      "npc": "Gemma",
+      "npcCoord": "gef_d01_i 113 230",
+      "xpBase": 500000,
+      "xpJob": 500000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyFrozenVampireOfficial",
+        "illus-vampiro"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Vampiro",
+        "note": "Siga o guia de acesso da Ilusão do Vampiro para desbloquear as diárias."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Morto-Vivo",
+          "count": 10,
+          "mobIds": [
+            3751
+          ],
+          "element": "Maldito",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/monstro/3751/"
+        },
+        {
+          "action": "caçar",
+          "target": "Zumbi Inquieto",
+          "count": 10,
+          "mobIds": [
+            3752
+          ],
+          "element": "Maldito",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/monstro/3752/",
+          "aliases": [
+            "Zumbi Ilusional"
+          ]
+        },
+        {
+          "action": "caçar",
+          "target": "Carniçal Inquieto",
+          "count": 10,
+          "mobIds": [
+            3753
+          ],
+          "element": "Maldito",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/3753/",
+          "aliases": [
+            "Carniçal Ilusional"
+          ]
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "daily-vampire-sonho",
+      "name": "Doce Sonho",
+      "board": "Diárias",
+      "group": "Ilusão do Vampiro",
+      "kind": "daily",
+      "level": 130,
+      "maps": [
+        "gef_d01_i"
+      ],
+      "npc": "Antônio",
+      "npcCoord": "gef_d01_i 85 139",
+      "xpBase": 500000,
+      "xpJob": 500000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyFrozenVampireOfficial",
+        "illus-vampiro"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Vampiro",
+        "note": "Siga o guia de acesso da Ilusão do Vampiro para desbloquear as diárias."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Doce Pesadelo",
+          "count": 10,
+          "mobIds": [
+            3754
+          ],
+          "element": "Fantasma",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/3754/"
+        },
+        {
+          "action": "coletar",
+          "target": "Crina de Pesadelo",
+          "count": 20,
+          "note": "Recebida diretamente no inventário ao derrotar Doce Pesadelo."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ],
+      "guideNote": "Ficha LATAM: 85/139; guia comunitário: 116/228. Confirme o solicitante no jogo."
+    },
+    {
+      "id": "daily-vampire-sangue",
+      "name": "Coleta de Sangue",
+      "board": "Diárias",
+      "group": "Ilusão do Vampiro",
+      "kind": "daily",
+      "level": 130,
+      "maps": [
+        "gef_d01_i"
+      ],
+      "npc": "Bomi",
+      "npcCoord": "gef_d01_i 81 135",
+      "xpBase": 500000,
+      "xpJob": 500000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyFrozenVampireOfficial",
+        "illus-vampiro"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Vampiro",
+        "note": "Siga o guia de acesso da Ilusão do Vampiro para desbloquear as diárias."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Mattiliar",
+          "count": 5,
+          "mobIds": [
+            3750
+          ],
+          "element": "Sombrio",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/3750/"
+        },
+        {
+          "action": "coletar",
+          "target": "Esporo Brilhante",
+          "count": 5,
+          "note": "Drop do Cogumelo Brilhante: 10% cadastrados."
+        },
+        {
+          "action": "coletar",
+          "target": "Seiva de Cogumelo",
+          "count": 10,
+          "note": "Material de missão recebido no inventário durante a coleta/caçada."
+        },
+        {
+          "action": "coletar",
+          "target": "Sangue Coagulado",
+          "count": 10,
+          "note": "Material de missão recebido no inventário durante a coleta/caçada."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "daily-vampire-curiosa",
+      "name": "Curiosa e Empolgada",
+      "board": "Diárias",
+      "group": "Ilusão do Vampiro",
+      "kind": "daily",
+      "level": 130,
+      "maps": [
+        "gef_d01_i"
+      ],
+      "npc": "Mojo",
+      "npcCoord": "gef_dun01 134 224",
+      "xpBase": 500000,
+      "xpJob": 500000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyFrozenVampireOfficial",
+        "illus-vampiro"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Vampiro",
+        "note": "Siga o guia de acesso da Ilusão do Vampiro para desbloquear as diárias."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Morto-Vivo",
+          "count": 5,
+          "mobIds": [
+            3751
+          ],
+          "element": "Maldito",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/monstro/3751/"
+        },
+        {
+          "action": "caçar",
+          "target": "Zumbi Inquieto",
+          "count": 5,
+          "mobIds": [
+            3752
+          ],
+          "element": "Maldito",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/monstro/3752/",
+          "aliases": [
+            "Zumbi Ilusional"
+          ]
+        },
+        {
+          "action": "coletar",
+          "target": "Pentáculo Suspeito",
+          "count": 10,
+          "note": "Morto-Vivo 20%, Zumbi Inquieto 3%, Carniçal Inquieto 4%."
+        },
+        {
+          "action": "coletar",
+          "target": "Folha Seca de Yggdrasil",
+          "count": 10,
+          "note": "Morto-Vivo 20%, Zumbi Inquieto 15%, Carniçal Inquieto 20%."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "daily-vampire-luz",
+      "name": "Luz para Todos",
+      "board": "Diárias",
+      "group": "Ilusão do Vampiro",
+      "kind": "daily",
+      "level": 130,
+      "maps": [
+        "gef_d01_i"
+      ],
+      "npc": "Jojo",
+      "npcCoord": "gef_d01_i 80 132",
+      "xpBase": 500000,
+      "xpJob": 500000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyFrozenVampireOfficial",
+        "illus-vampiro"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Vampiro",
+        "note": "Siga o guia de acesso da Ilusão do Vampiro para desbloquear as diárias."
+      },
+      "objectives": [
+        {
+          "action": "coletar",
+          "target": "Coágulo de Pesadelo",
+          "count": 10,
+          "note": "Doce Pesadelo: 15% cadastrados."
+        },
+        {
+          "action": "coletar",
+          "target": "Esporo Brilhante",
+          "count": 10,
+          "note": "Cogumelo Brilhante: 10% cadastrados."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ],
+      "guideNote": "Ficha LATAM: 80/132; guia comunitário: 191/96. Confirme o solicitante no jogo."
+    },
+    {
+      "id": "daily-vampire-barulho",
+      "name": "Barulho Irritante",
+      "board": "Diárias",
+      "group": "Ilusão do Vampiro",
+      "kind": "daily",
+      "level": 130,
+      "maps": [
+        "gef_d01_i"
+      ],
+      "npc": "Qing",
+      "npcCoord": "gef_d01_i 185 97",
+      "xpBase": 500000,
+      "xpJob": 500000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyFrozenVampireOfficial",
+        "illus-vampiro"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Vampiro",
+        "note": "Siga o guia de acesso da Ilusão do Vampiro para desbloquear as diárias."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Mattiliar",
+          "count": 10,
+          "mobIds": [
+            3750
+          ],
+          "element": "Sombrio",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/3750/"
+        },
+        {
+          "action": "coletar",
+          "target": "Cabelo de Morcego",
+          "count": 20,
+          "note": "Mattiliar: 15% cadastrados."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "daily-turtle-memoria",
+      "name": "Não vou esquecer!",
+      "board": "Diárias",
+      "group": "Ilusão da Tartaruga",
+      "kind": "daily",
+      "level": 150,
+      "maps": [
+        "tur_d04_i"
+      ],
+      "npc": "Garota",
+      "npcCoord": "tur_d03_i 139 186",
+      "xpBase": 1200000,
+      "xpJob": 1000000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyTurtleOfficial",
+        "turtleIllusionGuide"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão da Tartaruga",
+        "note": "Siga o guia de acesso da Ilusão da Tartaruga para desbloquear as diárias."
+      },
+      "objectives": [
+        {
+          "action": "falar",
+          "target": "Arqueólogo Leiphen",
+          "count": 1,
+          "npcCoord": "tur_d04_i 26/167",
+          "note": "Converse no Palácio Tartaruga e retorne à Garota."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ],
+      "guideNote": "A solicitação é no primeiro piso; o diálogo do objetivo é no segundo."
+    },
+    {
+      "id": "daily-turtle-desejo",
+      "name": "Desejo impossível",
+      "board": "Diárias",
+      "group": "Ilusão da Tartaruga",
+      "kind": "daily",
+      "level": 150,
+      "maps": [
+        "tur_d04_i"
+      ],
+      "npc": "Soldado Bravo",
+      "npcCoord": "tur_d03_i 235 187",
+      "xpBase": 1200000,
+      "xpJob": 1000000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyTurtleOfficial",
+        "turtleIllusionGuide"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão da Tartaruga",
+        "note": "Siga o guia de acesso da Ilusão da Tartaruga para desbloquear as diárias."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Agressor Ominoso",
+          "count": 10,
+          "mobIds": [
+            3799
+          ],
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/3799/"
+        },
+        {
+          "action": "coletar",
+          "target": "Metal Corroído",
+          "count": 5,
+          "note": "Recebido diretamente no inventário ao derrotar Agressor Ominoso."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ],
+      "guideNote": "Aceite no primeiro piso e cace no segundo, onde a presença de Agressor Ominoso está confirmada."
+    },
+    {
+      "id": "daily-turtle-fome",
+      "name": "Fome eterna",
+      "board": "Diárias",
+      "group": "Ilusão da Tartaruga",
+      "kind": "daily",
+      "level": 150,
+      "maps": [
+        "tur_d04_i"
+      ],
+      "npc": "Moça Debilitada",
+      "npcCoord": "tur_d04_i 96 112",
+      "xpBase": 1200000,
+      "xpJob": 1000000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyTurtleOfficial",
+        "turtleIllusionGuide"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão da Tartaruga",
+        "note": "Siga o guia de acesso da Ilusão da Tartaruga para desbloquear as diárias."
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Batedor Ominoso",
+          "count": 10,
+          "mobIds": [
+            3800
+          ],
+          "element": "Neutro",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/3800/"
+        },
+        {
+          "action": "caçar",
+          "target": "Aquecedor Ominoso",
+          "count": 10,
+          "mobIds": [
+            3803
+          ],
+          "element": "Fogo",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/3803/"
+        },
+        {
+          "action": "caçar",
+          "target": "Agressor Ominoso",
+          "count": 10,
+          "mobIds": [
+            3799
+          ],
+          "element": "Vento",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/3799/"
+        },
+        {
+          "action": "caçar",
+          "target": "Congelador Ominoso",
+          "count": 10,
+          "mobIds": [
+            3801
+          ],
+          "element": "Água",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/3801/"
+        },
+        {
+          "action": "caçar",
+          "target": "Solidificador Ominoso",
+          "count": 10,
+          "mobIds": [
+            3802
+          ],
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/3802/"
+        },
+        {
+          "action": "coletar",
+          "target": "Carne Estragada",
+          "count": 10,
+          "note": "Batedor, Aquecedor, Congelador e Solidificador Ominosos: 28% cadastrados."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ],
+      "guideNote": "Cinco espécies e coleta conforme guia LATAM; confirme os contadores no diário. "
     }
   ],
   "mapLabels": {
@@ -18570,7 +19375,10 @@
     "illus-gemeas": "Ilusão das Gêmeas — roteiro",
     "illus-luanda": "Ilusão de Luanda — roteiro",
     "illus-labirinto": "Ilusão do Labirinto — roteiro",
-    "dailyTwinOfficial": "LATAM · Ilusão das Gêmeas"
+    "dailyTwinOfficial": "LATAM · Ilusão das Gêmeas",
+    "dailyMoonOfficial": "LATAM · Lua",
+    "dailyFrozenVampireOfficial": "LATAM · Gelo e Vampiro",
+    "dailyTurtleOfficial": "LATAM · Tartaruga"
   },
   "mapMonsters": {
     "ecl_fild01": [
@@ -20243,7 +21051,7 @@
   },
   "routeDataAudit": {
     "date": "2026-12-21",
-    "elementsVerified": 346,
+    "elementsVerified": 363,
     "combatObjectives": 392,
     "elementsUnresolved": 46,
     "elementConflicts": 0,
@@ -24997,6 +25805,24 @@
       "name": "Elysia (ponto interior na base LATAM)",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/2678/elysia",
       "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/2678/elysia"
+    },
+    "pay_d03_i 152/45": {
+      "id": 5450,
+      "name": "Soldado Junghee",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/5450",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/pay_d03_i"
+    },
+    "gef_dun01 134/224": {
+      "id": 1824,
+      "name": "Mojo",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1824",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/map/gef_dun01"
+    },
+    "gef_d01_i 85/139": {
+      "id": 1765,
+      "name": "Antônio",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/1765",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/1765/antonio"
     }
   },
   "boardReferences": {
@@ -25144,6 +25970,11 @@
         "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 1034 (nome Blue Hair = Cabelo Azul); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
       }
     },
+    "Cabelo de Morcego": {
+      "id": 25263,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25263",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Vampiro"
+    },
     "Cabelos Morenos": {
       "id": 1020,
       "url": "https://ragnaplace.com/pt/ro/latam/item/1020",
@@ -25153,6 +25984,11 @@
         "source": "https://static.divine-pride.net/images/items/collection/1020.png",
         "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 1020 (nome Black Hair = Cabelos Morenos); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
       }
+    },
+    "Carne Estragada": {
+      "id": 7564,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/7564",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_da_Tartaruga"
     },
     "Carne de Ostra": {
       "id": 966,
@@ -25234,6 +26070,11 @@
         "provenance": "Arquivo histórico já publicado no catálogo 1.26.7."
       }
     },
+    "Coágulo de Pesadelo": {
+      "id": 25264,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25264",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Vampiro"
+    },
     "Crina": {
       "id": 1028,
       "url": "https://ragnaplace.com/pt/ro/latam/item/1028",
@@ -25243,6 +26084,11 @@
         "source": "https://static.divine-pride.net/images/items/collection/1028.png",
         "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 1028 (nome Mane = Crina); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
       }
+    },
+    "Crina de Pesadelo": {
+      "id": 25270,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25270",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Vampiro"
     },
     "Célula Única": {
       "id": 1052,
@@ -25263,6 +26109,11 @@
         "source": "https://static.divine-pride.net/images/items/collection/25074.png",
         "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 25074 (nome Old Coin = Dobrão); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
       }
+    },
+    "Esporo Brilhante": {
+      "id": 25265,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25265",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Vampiro"
     },
     "Espólio": {
       "id": 934,
@@ -25303,6 +26154,16 @@
         "source": "https://static.divine-pride.net/images/items/collection/944.png",
         "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 944 (nome Horseshoe = Ferradura); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
       }
+    },
+    "Folha Seca de Yggdrasil": {
+      "id": 25266,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25266",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Vampiro"
+    },
+    "Galho Morto": {
+      "id": 25309,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25309",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Gelo"
     },
     "Garra de Crustáceo": {
       "id": 960,
@@ -25348,6 +26209,11 @@
       "id": 1000505,
       "url": "https://ragnaplace.com/pt/ro/latam/item/1000505",
       "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_das_G%C3%AAmeas"
+    },
+    "Metal Corroído": {
+      "id": 25316,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25316",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_da_Tartaruga"
     },
     "Osso": {
       "id": 932,
@@ -25434,6 +26300,11 @@
         "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 7101 (nome PecoPeco Feather = Pena de Grand Peco); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
       }
     },
+    "Pentáculo Suspeito": {
+      "id": 25267,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25267",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Vampiro"
+    },
     "Pequeno Chifre Maligno": {
       "id": 1038,
       "url": "https://ragnaplace.com/pt/ro/latam/item/1038",
@@ -25483,6 +26354,16 @@
         "source": "https://static.divine-pride.net/images/items/collection/907.png",
         "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 907 (nome Resin = Resina); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
       }
+    },
+    "Sangue Coagulado": {
+      "id": 25268,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25268",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Vampiro"
+    },
+    "Seiva de Cogumelo": {
+      "id": 25269,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25269",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Vampiro"
     },
     "Símbolo de Megalito": {
       "id": 25638,

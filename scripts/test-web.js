@@ -396,7 +396,7 @@ setImmediate(()=>{
   // Independent accesses are searchable without inserting artificial Eden quests.
   run("accessQuery='Ilusão da Tartaruga'");
   assert.equal(run("accessEntries().length"),1);
-  assert.equal(run("accessEntries()[0][1].qs.length"),0);
+  assert.equal(run("accessEntries()[0][1].qs.length"),3);
   assert.equal(run("accessEntries()[0][1].level"),150);
   assert.match(run("accessChainContent(accessEntries()[0][1])"),/Leiphen/);
   assert.match(run("accessCardContent(accessEntries()[0][1])"),/tur_d04_i/);
@@ -727,7 +727,19 @@ setImmediate(()=>{
 
   run("delete window.EdenPackedVisuals;delete window.EdenMobSprites");
 
-  assert.equal(Object.keys(data.itemReferences).length,48);
+  assert.equal(Object.keys(data.itemReferences).length,59);
+  const frozen=data.quests.find(q=>q.id==='daily-frozen-sort');
+  assert.equal(frozen.objectives.length,2);
+  assert.equal(frozen.objectives[1].count,10);
+  assert.deepEqual(frozen.objectives[1].mobIds,[3792,3793,3794,3795]);
+  assert.equal(run("F.questCombatObjectives(db.quests.find(q=>q.id==='daily-frozen-sort'),db).filter(o=>o.action==='caçar').length"),4);
+  assert.match(run("monsterCombatPanel(db.quests.find(q=>q.id==='daily-frozen-sort'))"),/Gazeti de Cristal/);
+  assert.match(run("monsterCombatPanel(db.quests.find(q=>q.id==='daily-frozen-sort'))"),/Cristal de Gelo/);
+  assert.match(run("card(db.quests.find(q=>q.id==='daily-turtle-memoria'),true)"),/tur_d04_i 26\/167/);
+  assert.equal(data.quests.filter(q=>q.kind==='daily').length,35);
+  assert.equal(data.quests.find(q=>q.id==='daily-turtle-desejo').maps[0],'tur_d04_i');
+  assert.equal(data.quests.find(q=>q.id==='daily-vampire-sonho').objectives[0].mobIds[0],3754);
+
   for(const group of ['Ilusão de Luanda','Ilusão das Gêmeas']){
     const rows=data.quests.filter(q=>q.group===group&&q.kind==='daily');
     assert.equal(rows.length,4);
@@ -764,7 +776,7 @@ setImmediate(()=>{
   assert.equal(run("filtered().length"),data.quests.filter(q=>q.level<=100).length);
   // A reference is a voluntary external link only if an exact local thumbnail is unavailable.
   const sprites=JSON.parse(fs.readFileSync('web/monster-sprites.js','utf8').match(/Object.freeze\((\{[\s\S]*\})\)/)[1]);
-  const targets=new Set(data.quests.flatMap(q=>q.objectives.filter(o=>o.action==='caçar'&&!o.anyMonster&&o.target!=='Monstros do mapa').map(o=>o.target)));
+  const targets=new Set(data.quests.flatMap(q=>q.objectives.filter(o=>o.action==='caçar'&&!o.anyMonster&&!o.mobIds&&o.target!=='Monstros do mapa').map(o=>o.target)));
   assert.ok(targets.size>=345);
   assert.ok(Object.keys(sprites).length>=159);
   for(const target of targets)assert.ok(sprites[target]||data.monsterReferences[target],target);
@@ -853,9 +865,9 @@ setImmediate(()=>{
   assert.match(run("visualSettings()"),/Mapas de missões <b>249\/257/);
   run("window.EdenVisuals.get=()=>''");
 
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>409/448','Variantes de NPC <b>3/5','Monstros do Éden <b>345/345','Monstros da placa 130+ <b>41/158','Itens de missões <b>43/48','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52','Monstros dos mapas ilusionais <b>33/70'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>409/451','Variantes de NPC <b>3/5','Monstros do Éden <b>345/345','Monstros da placa 130+ <b>41/158','Itens de missões <b>43/59','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52','Monstros dos mapas ilusionais <b>33/70'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
-  assert.match(run("visualSettings()"),/Itens de missões <b>43\/48/);
+  assert.match(run("visualSettings()"),/Itens de missões <b>43\/59/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");
   // Mission ranges are live, inclusive, persisted, and independent of eligibility.
   run("var savedRangePrefs=JSON.stringify(getPrefs()), savedRangeLevel=profile().level, savedRangeView=view, savedRangeProgress=JSON.stringify(profile().progress); state.prefs={...getPrefs(),...cleanFilterSet({})}; profile().level=170; view='catalog'");

@@ -172,6 +172,19 @@ for q in quests:
     for o in objs:
         require(nonempty(o.get("action")) and nonempty(o.get("target")), f"Objetivo inválido: {qid}")
         require("count" in o and (o["count"] is None or integer(o["count"],1)), f"Quantidade inválida: {qid}")
+        if "mobIds" in o:
+            ids=o["mobIds"]
+            require(kind=="daily" and o["action"]=="caçar" and isinstance(ids,list) and ids and len(set(ids))==len(ids) and all(integer(i,1) and str(i) in data["campaignMonsterProfiles"] for i in ids),f"IDs de caçada ilusional inválidos: {qid}")
+            known=[data["campaignMonsterProfiles"][str(i)] for i in ids]
+            if len(ids)==1:
+                p=known[0]
+                require((o["target"],o.get("element"),o.get("elementLevel"))==(p["name"],p["element"],p["elementLevel"]),f"Caçada divergente da ficha: {qid}")
+            else:
+                require(qid=="daily-frozen-sort" and set(ids)=={3792,3793,3794,3795} and o.get("count")==10 and "element" not in o,f"Sorteio inválido: {qid}")
+            allowed={v["id"] for m in q["maps"] for v in [*data["illusionMapPopulations"].get(m,{}).get("entries",[]),*data["illusionSpecialBosses"].get(m,[])]}
+            require(set(ids)<=allowed,f"Alvo ilusional fora dos mapas: {qid}")
+        if o["action"]=="falar":
+            require(kind=="daily" and o.get("npcCoord") in data["npcReferences"] and data["npcReferences"][o["npcCoord"]]["name"]==o["target"],f"Interlocutor inválido: {qid}")
         if "element" in o:
             require(o["element"] in {"Neutro","Água","Terra","Fogo","Vento","Veneno","Sagrado","Sombrio","Fantasma","Maldito"}, f"Elemento inválido: {qid}")
             require(o["action"] == "caçar" and integer(o.get("elementLevel"),1) and o["elementLevel"] <= 4, f"Nível de elemento inválido: {qid}")
@@ -221,7 +234,7 @@ for q in quests:
 # External visual references are data page links, not embedded third-party images.
 monster_refs = data.get("monsterReferences", {})
 require(isinstance(monster_refs, dict), "Referências de monstros inválidas")
-named_targets = {o["target"] for q in quests for o in q["objectives"] if o["action"] == "caçar" and not o.get("anyMonster") and o["target"] != "Monstros do mapa"}
+named_targets = {o["target"] for q in quests for o in q["objectives"] if o["action"] == "caçar" and not o.get("anyMonster") and not o.get("mobIds") and o["target"] != "Monstros do mapa"}
 for target, ref in monster_refs.items():
     require(target in named_targets and isinstance(ref, dict), f"Referência de monstro fora do catálogo: {target}")
     require(integer(ref.get("id"), 1) and nonempty(ref.get("url")), f"Referência de monstro incompleta: {target}")
@@ -241,7 +254,7 @@ for element, levels in chart["rows"].items():
         require(bool(re.fullmatch(r"https://ragnaplace\.com/pt/ro/latam/(?:element-table|mob/\d+(?:/[a-z0-9-]+)?)", row["source"])), "Fonte da tabela inválida")
 for q in quests:
     for o in q["objectives"]:
-        if o["action"] == "caçar" and not o.get("anyMonster") and o["target"] != "Monstros do mapa":
+        if o["action"] == "caçar" and not o.get("anyMonster") and not o.get("mobIds") and o["target"] != "Monstros do mapa":
             require(o.get("element") in chart["rows"] and str(o.get("elementLevel")) in chart["rows"][o["element"]], f"Alvo nomeado sem afinidade: {o['target']}")
 profiles = data["monsterProfiles"]
 require(isinstance(profiles,dict) and set(profiles) == named_targets, "Fichas de monstros não cobrem exatamente o catálogo")
@@ -319,7 +332,7 @@ require(len({ref["id"] for ref in monster_refs.values()}) == len(monster_refs), 
 
 check_png = runpy.run_path(str(Path(__file__).with_name("prepare-sprites.py")))["check_png"]
 item_refs = data.get("itemReferences", {})
-item_targets = {o["target"] for q in quests for o in q["objectives"] if o["action"] != "caçar"}
+item_targets = {o["target"] for q in quests for o in q["objectives"] if o["action"] not in ("caçar","falar")}
 require(isinstance(item_refs,dict) and set(item_refs)==item_targets, "Itens sem ID ou fora dos objetivos")
 item_paths=set()
 for name,ref in item_refs.items():

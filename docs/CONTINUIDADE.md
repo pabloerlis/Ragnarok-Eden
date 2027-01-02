@@ -2,6 +2,11 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.37 — 02/01/2027
+
+- 13 diárias novas: Lua 3, Gelo 1, Vampiro 6, Tartaruga 3. Nota GNJOY #131/#138/#148 confirma oferta e acesso; detalhes de EXP/quantidades e reinício por guia LATAM. Gelo: coleta Galho Morto #25309, caçada sorteada de 10 de uma das quatro espécies; um único checkbox de abate e fichas informativas por ID. Tartaruga: diálogo com Leiphen, caça no piso 2, Metal Corroído recebido diretamente, fontes divergentes sobre contador de cinco espécies sinalizadas para confirmação. Vampiro: oito itens, diferenças de nomes Zumbi/Carniçal e coordenadas Antônio/Jojo explicitadas.
+- Filtros por ID de campanha preservam afinidades, imagem privada e referência exata; inventário considera alternativas sem somar o contador. 361 missões, 35 diárias, 59 itens de coleta com 43 rasters, 646 IDs sem imagem; três NPCs cadastrados, sem imagem nova. IDs de missões anteriores preservados. Próxima ação: acervo novo se fornecido, senão diárias Ursinho, Mar e Labirinto. Android físico e Chromium local pendentes.
+
 ## Lote 1.30.36 — 02/01/2027
 
 - Cinco coletas adicionadas às Diárias: Luanda (duas) e Gêmeas (três), quatro diárias em cada mapa. Objetivos/EXP/recompensa conferidos nas notas GNJOY [#188](https://ro.gnjoyamericas.com/pt/news/notice/188) e [#232](https://ro.gnjoyamericas.com/pt/news/notice/232); IDs dos cinco itens e coordenadas pelo guia LATAM RagnaPlace, drops pelo cruzamento de IDs das fichas já documentadas. Oito diárias exibem uma Pedra Ilusional. Solicitante corrigido nas duas caçadas de Luanda para Quadro de Tarefas #989; história opcional; horário de reset local não confirmado.
