@@ -126,6 +126,7 @@ const favorite=q=>getPrefs().favorites?.includes(q.id);
 const selectedInRoute=()=>db.quests.filter(q=>entry(q).selected);
 // Route lookup is a display-only projection of the character's accepted quests.
 // Match partial words, ignore accents, and combine terms across quest/target/map fields.
+const collectionTargetNames=q=>(q.collectionSources||[]).map(c=>db?.campaignMonsterProfiles?.[c.mobId]?.name).filter(Boolean);
 function routeSearchMatch(q,query=routeQuery){
   const terms=norm(query).trim().split(/\s+/).filter(Boolean);
   if(!terms.length)return true;
@@ -134,7 +135,7 @@ function routeSearchMatch(q,query=routeQuery){
     return [m,db.mapLabels?.[m],...(bio?['BioLab '+bio[1],'Bio '+bio[1]]:[])];
   });
   const hay=norm([q.name,q.group,q.npc,q.board,...mapTerms,...(Array.isArray(q.aliases)?q.aliases:[]),
-    ...displayObjectives(q).flatMap(o=>[o.target,...(Array.isArray(o.aliases)?o.aliases:[])]),...F.boardMapCandidates(q,db).map(o=>o.target)].join(' '));
+    ...displayObjectives(q).flatMap(o=>[o.target,...(Array.isArray(o.aliases)?o.aliases:[])]),...F.boardMapCandidates(q,db).map(o=>o.target),...collectionTargetNames(q)].join(' '));
   return terms.every(t=>hay.includes(t));
 }
 const searchedRoute=()=>selectedInRoute().filter(q=>routeSearchMatch(q));
@@ -347,7 +348,7 @@ function filtered() {
     const terms=s.split(/\s+/);
     const indexed=qs.map(q=>{
       const hay=norm([q.name,q.group,q.level,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),q.npc,q.npcCoord,q.access.title,q.access.navi,q.access.note,q.reviewNote,q.note,q.guideNote,q.repeat?.resetItem,
-        ...(Array.isArray(q.aliases)?q.aliases:[]),...q.objectives.flatMap(o=>[o.target,o.note,...(Array.isArray(o.aliases)?o.aliases:[])]),...F.boardMapCandidates(q,db).map(o=>o.target),...F.weeklyCandidates(q,db).flatMap(o=>[o.target,'Purificar '+o.target])].join(' '));
+        ...(Array.isArray(q.aliases)?q.aliases:[]),...q.objectives.flatMap(o=>[o.target,o.note,...(Array.isArray(o.aliases)?o.aliases:[])]),...F.boardMapCandidates(q,db).map(o=>o.target),...F.weeklyCandidates(q,db).flatMap(o=>[o.target,'Purificar '+o.target]),...collectionTargetNames(q)].join(' '));
       return {q,hay};
     });
     qs=indexed.filter(({hay})=>terms.every(t=>hay.includes(t))).map(x=>x.q);
@@ -993,7 +994,9 @@ function collectionSourcePanel(q){
   const rows=(q.collectionSources||[]).map(c=>{
     const p=db?.campaignMonsterProfiles?.[c.mobId];if(!p)return '';
     const image=populationImage(p);
-    return '<div class="combat-support"><small>Drop base: '+number(c.percent)+'% · '+esc(db.mapLabels?.[c.map]||c.map)+' · não é objetivo de abates</small>'+renderCombatCard(combatInfo(p.name,p.element,p.elementLevel,p,p.source),image||'<small class="muted">Imagem pendente</small>')+externalLink(c.source,'Fonte LATAM do drop')+'</div>';
+    const questDrop=c.method==='quest';
+    const rate=questDrop?'Item de missão · inserção direta no inventário · ficha #'+c.questId+': '+number(c.percent)+'% · guia: '+number(c.alternatePercent)+'% · taxa ativa não confirmada':'Drop base: '+number(c.percent)+'%';
+    return '<div class="combat-support"><small>'+esc(rate)+' · '+esc(db.mapLabels?.[c.map]||c.map)+' · não é objetivo de abates</small>'+renderCombatCard(combatInfo(p.name,p.element,p.elementLevel,p,p.source),image||'<small class="muted">Imagem pendente</small>')+externalLink(c.source,questDrop?'Ficha do item de missão':'Fonte LATAM do drop')+(questDrop?' · '+externalLink(c.alternateSource,'Guia comunitário LATAM'):'')+'</div>';
   }).filter(Boolean);
   return rows.length?'<section class="combat-panel"><h3>Monstros que fornecem os itens</h3>'+rows.join('')+'</section>':'';
 }

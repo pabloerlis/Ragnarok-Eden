@@ -1,5 +1,11 @@
 # Continuidade do Ragnarok Eden
 
+## 02/01/2027 — 1.30.43: transmissores e biblioteca
+
+- [Aventuras na Mansão — bROWiki LATAM](https://ragnaplace.com/en/ro/wiki/browiki/Aventuras_na_Mans%C3%A3o): Transmissor sem Sinal (949.720/664.800 EXP, 10 comunicadores), Limpeza na Biblioteca (910.040/637.040 EXP, 20 Traças), Organizando Livros (934.000/653.800 EXP, 20 Grimórios), Coletando Sucata (500.000/500.000 EXP, 20 Partes de Guardião). Todas 130+, 2 Vales e ciclo às 4h. NPCs Alpha #775, Bibliotecária #726 e Tamarin #792. História dos transmissores e Silêncio na Biblioteca até entrega final, respectivamente.
+- [Comunicador #1000232, quest #17340](https://ragnaplace.com/en/ro/latam/item/1000232) registra taxa de 50%, contra 30% do guia. Ambas exibidas separadamente; obtenção direta no inventário, não drop normal. Não estimar abates nem completar outra caçada. Jardim #ba_maison: associação parcial por fonte individual dos IDs #20630 e #20679, sem inventar um roster completo. Busca na rota inclui nome da fonte de coleta. Parte de Guardião é alvo de abate (HP 20), não item.
+- Os quatro conjuntos de entidades diretas estão cobertos usando imagens já existentes. 381 missões, 54 diárias, 1 semanal; fila 652 IDs gerais/117 avançados, nenhum raster/APK novo. Testes locais; Android físico/Chromium não testados. Próxima ação: Pitayas sorteadas e Sauna (RETOMADA.md).
+
 ## 02/01/2027 — 1.30.42: diárias da Mansão de Varmunt
 
 - [Aventuras na Mansão — bROWiki LATAM](https://ragnaplace.com/en/ro/wiki/browiki/Aventuras_na_Mans%C3%A3o): Faxina no Esgoto (5.065.368/3.545.696 EXP) e Faxina na Usina (5.197.368/3.638.096), ambas 130+, 3 × 44 abates, 2 Vales por conjunto; Interferência Bioeletrônica (180+, 6.236.363/4.365.715 EXP, 1 Vale, 10 Chips). Reinício às 4h documentado, não verificado ao vivo.

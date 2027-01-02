@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.42",
+  "version": "1.30.43",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-02",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -1285,7 +1285,11 @@
     "dailyFrozenVampireOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/138",
     "dailyTurtleOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/148",
     "dailySeaLatamWiki": "https://wiki.latamro.com/wiki/Ilus%C3%A3o_do_Mar",
-    "dailyMansionLATAM": "https://ragnaplace.com/en/ro/wiki/browiki/Aventuras_na_Mans%C3%A3o"
+    "dailyMansionLATAM": "https://ragnaplace.com/en/ro/wiki/browiki/Aventuras_na_Mans%C3%A3o",
+    "dailyLibraryLATAM": "https://ragnaplace.com/zh-s/ro/wiki/browiki/Sil%C3%AAncio_na_Biblioteca",
+    "dailyTransmittersLATAM": "https://ragnaplace.com/en/ro/wiki/browiki/Legado_do_S%C3%A1bio",
+    "dailyCommunicatorLATAM": "https://ragnaplace.com/en/ro/latam/item/1000232",
+    "dailyGardenMapLATAM": "https://ragnaplace.com/tl/ro/latam/map/ba_maison/varmunt-mansion-garden"
   },
   "quests": [
     {
@@ -19760,6 +19764,574 @@
           "source": "https://latamro.com/monstro/20692/"
         }
       ]
+    },
+    {
+      "id": "daily-172-transmissor",
+      "name": "Transmissor sem Sinal",
+      "board": "Diárias",
+      "group": "17.2 · Mansão de Varmunt",
+      "kind": "daily",
+      "level": 130,
+      "maps": [
+        "ba_maison"
+      ],
+      "npc": "Gerente Alpha",
+      "npcCoord": "ba_maison 74 150",
+      "xpBase": 949720,
+      "xpJob": 664800,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMansionLATAM",
+        "dailyTransmittersLATAM",
+        "dailyGardenMapLATAM",
+        "dailyCommunicatorLATAM"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Legado do Sábio — Os transmissores",
+        "navi": "ba_maison 74/150",
+        "note": "Conclua o registro de visitante e toda a investigação dos transmissores, incluindo o retorno final à Gerente Alpha. A coleta de 1 comunicador da história não é a diária de 10.",
+        "steps": [
+          {
+            "label": "Lukie no Distrito COR",
+            "navi": [
+              "sp_cor 255/285"
+            ]
+          },
+          {
+            "label": "Resgatar no esgoto",
+            "navi": [
+              "ba_pw02 93/93"
+            ]
+          },
+          {
+            "label": "Passagem pela Usina Mágica",
+            "navi": [
+              "ba_pw01 14/115"
+            ]
+          },
+          {
+            "label": "Chegar à Mansão",
+            "navi": [
+              "ba_in01 20/319"
+            ]
+          },
+          {
+            "label": "Encontrar Tamarin",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Registrar-se como convidado",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          },
+          {
+            "label": "Aceitar a investigação — Volte à Gerente Alpha e siga a conversa até receber a tarefa dos transmissores.",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          },
+          {
+            "label": "Mazang — Receba a solicitação de um Comunicador de Autômato.",
+            "navi": [
+              "ba_maison 146/109"
+            ]
+          },
+          {
+            "label": "Coletar 1 Comunicador — Mate Betas Quebradas no jardim até que a missão registre o Comunicador de Autômato no inventário. Não confunda com o material de 10 unidades da diária.",
+            "navi": []
+          },
+          {
+            "label": "Entregar a Mazang — Retorne após obter o comunicador.",
+            "navi": [
+              "ba_maison 146/109"
+            ]
+          },
+          {
+            "label": "Verificar o Transmissor — Converse no ponto registrado da base LATAM.",
+            "navi": [
+              "ba_maison 334/143"
+            ]
+          },
+          {
+            "label": "Falar com Gaduri — Complete a verificação com Gaduri.",
+            "navi": [
+              "ba_maison 245/206"
+            ]
+          },
+          {
+            "label": "Relatar a Alpha — Finalize a investigação com a Gerente Alpha.",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          }
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao",
+        "stepsSource": "https://ragnaplace.com/en/ro/wiki/browiki/Legado_do_S%C3%A1bio"
+      },
+      "objectives": [
+        {
+          "action": "coletar",
+          "target": "Comunicador de Autômato",
+          "count": 10,
+          "note": "Item de missão inserido no inventário depois do abate; não é drop comum."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 1000103,
+          "name": "Vale Varmida",
+          "count": 2
+        }
+      ],
+      "guideNote": "Aceite a diária com a Gerente Alpha. Obtenha 10 Comunicadores de Autômato de Beta Quebrada no jardim, inseridos diretamente no inventário durante a missão. O guia comunitário indica 30%; a ficha LATAM da quest #17340 indica 50%. Taxa ativa não confirmada; não há meta fixa de abates.",
+      "collectionSources": [
+        {
+          "itemId": 1000232,
+          "mobId": 20630,
+          "map": "ba_maison",
+          "method": "quest",
+          "questId": 17340,
+          "percent": 50,
+          "source": "https://ragnaplace.com/en/ro/latam/item/1000232",
+          "alternatePercent": 30,
+          "alternateSource": "https://ragnaplace.com/en/ro/wiki/browiki/Aventuras_na_Mans%C3%A3o"
+        }
+      ]
+    },
+    {
+      "id": "daily-172-tracas",
+      "name": "Limpeza na Biblioteca",
+      "board": "Diárias",
+      "group": "17.2 · Mansão de Varmunt",
+      "kind": "daily",
+      "level": 130,
+      "maps": [
+        "ba_lib"
+      ],
+      "npc": "Bibliotecária Beta",
+      "npcCoord": "ba_lib 157 19",
+      "xpBase": 910040,
+      "xpJob": 637040,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMansionLATAM",
+        "dailyLibraryLATAM",
+        "advMap_ba_lib"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Silêncio na Biblioteca — concluir investigação",
+        "navi": "ba_maison 70/145",
+        "note": "Conclua o registro de visitante e toda a missão Silêncio na Biblioteca, incluindo a entrega final à Bibliotecária Beta; só então aceite as diárias.",
+        "steps": [
+          {
+            "label": "Lukie no Distrito COR",
+            "navi": [
+              "sp_cor 255/285"
+            ]
+          },
+          {
+            "label": "Resgatar no esgoto",
+            "navi": [
+              "ba_pw02 93/93"
+            ]
+          },
+          {
+            "label": "Passagem pela Usina Mágica",
+            "navi": [
+              "ba_pw01 14/115"
+            ]
+          },
+          {
+            "label": "Chegar à Mansão",
+            "navi": [
+              "ba_in01 20/319"
+            ]
+          },
+          {
+            "label": "Encontrar Tamarin",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Registrar-se como convidado",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          },
+          {
+            "label": "Iniciar com Tamarin — Receba a investigação da biblioteca.",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Encontrar o grupo na fonte — Siga até a fonte e converse com o grupo.",
+            "navi": [
+              "ba_maison 85/111"
+            ]
+          },
+          {
+            "label": "Entrar na biblioteca — Acesse o interior da biblioteca pelo jardim e o portal do Corredor das Memórias.",
+            "navi": [
+              "ba_maison 197/103",
+              "ba_in01 211/183"
+            ]
+          },
+          {
+            "label": "Registro com Bibliotecária Beta — Fale com a bibliotecária para obter a tarefa.",
+            "navi": [
+              "ba_lib 157/19"
+            ]
+          },
+          {
+            "label": "Localizar o grupo de Du Lian — Encontre Mark, Maggi, Alp, Tamarin e Oliver nos pontos indicados.",
+            "navi": [
+              "ba_lib 84/85",
+              "ba_lib 112/266",
+              "ba_lib 293/234",
+              "ba_lib 96/208",
+              "ba_lib 199/233"
+            ]
+          },
+          {
+            "label": "Retornar à bibliotecária — Entregue o resultado da investigação.",
+            "navi": [
+              "ba_lib 157/19"
+            ]
+          }
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao",
+        "stepsSource": "https://ragnaplace.com/zh-s/ro/wiki/browiki/Sil%C3%AAncio_na_Biblioteca"
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Traça-de-Livro",
+          "count": 20,
+          "mobIds": [
+            20683
+          ],
+          "element": "Terra",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/20683/"
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 1000103,
+          "name": "Vale Varmida",
+          "count": 2
+        }
+      ],
+      "guideNote": "Aceite e entregue com Bibliotecária Beta após concluir Silêncio na Biblioteca."
+    },
+    {
+      "id": "daily-172-livros",
+      "name": "Organizando Livros",
+      "board": "Diárias",
+      "group": "17.2 · Mansão de Varmunt",
+      "kind": "daily",
+      "level": 130,
+      "maps": [
+        "ba_lib"
+      ],
+      "npc": "Bibliotecária Beta",
+      "npcCoord": "ba_lib 157 19",
+      "xpBase": 934000,
+      "xpJob": 653800,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMansionLATAM",
+        "dailyLibraryLATAM",
+        "advMap_ba_lib"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Silêncio na Biblioteca — concluir investigação",
+        "navi": "ba_maison 70/145",
+        "note": "Conclua o registro de visitante e toda a missão Silêncio na Biblioteca, incluindo a entrega final à Bibliotecária Beta; só então aceite as diárias.",
+        "steps": [
+          {
+            "label": "Lukie no Distrito COR",
+            "navi": [
+              "sp_cor 255/285"
+            ]
+          },
+          {
+            "label": "Resgatar no esgoto",
+            "navi": [
+              "ba_pw02 93/93"
+            ]
+          },
+          {
+            "label": "Passagem pela Usina Mágica",
+            "navi": [
+              "ba_pw01 14/115"
+            ]
+          },
+          {
+            "label": "Chegar à Mansão",
+            "navi": [
+              "ba_in01 20/319"
+            ]
+          },
+          {
+            "label": "Encontrar Tamarin",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Registrar-se como convidado",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          },
+          {
+            "label": "Iniciar com Tamarin — Receba a investigação da biblioteca.",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Encontrar o grupo na fonte — Siga até a fonte e converse com o grupo.",
+            "navi": [
+              "ba_maison 85/111"
+            ]
+          },
+          {
+            "label": "Entrar na biblioteca — Acesse o interior da biblioteca pelo jardim e o portal do Corredor das Memórias.",
+            "navi": [
+              "ba_maison 197/103",
+              "ba_in01 211/183"
+            ]
+          },
+          {
+            "label": "Registro com Bibliotecária Beta — Fale com a bibliotecária para obter a tarefa.",
+            "navi": [
+              "ba_lib 157/19"
+            ]
+          },
+          {
+            "label": "Localizar o grupo de Du Lian — Encontre Mark, Maggi, Alp, Tamarin e Oliver nos pontos indicados.",
+            "navi": [
+              "ba_lib 84/85",
+              "ba_lib 112/266",
+              "ba_lib 293/234",
+              "ba_lib 96/208",
+              "ba_lib 199/233"
+            ]
+          },
+          {
+            "label": "Retornar à bibliotecária — Entregue o resultado da investigação.",
+            "navi": [
+              "ba_lib 157/19"
+            ]
+          }
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao",
+        "stepsSource": "https://ragnaplace.com/zh-s/ro/wiki/browiki/Sil%C3%AAncio_na_Biblioteca"
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Grimório Errante",
+          "count": 20,
+          "mobIds": [
+            20684
+          ],
+          "element": "Neutro",
+          "elementLevel": 3,
+          "elementSource": "https://latamro.com/monstro/20684/"
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 1000103,
+          "name": "Vale Varmida",
+          "count": 2
+        }
+      ],
+      "guideNote": "Aceite e entregue com Bibliotecária Beta após concluir Silêncio na Biblioteca."
+    },
+    {
+      "id": "daily-172-sucata",
+      "name": "Coletando Sucata",
+      "board": "Diárias",
+      "group": "17.2 · Mansão de Varmunt",
+      "kind": "daily",
+      "level": 130,
+      "maps": [
+        "ba_maison"
+      ],
+      "npc": "Tamarin",
+      "npcCoord": "ba_maison 70 145",
+      "xpBase": 500000,
+      "xpJob": 500000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMansionLATAM",
+        "dailyLibraryLATAM",
+        "dailyGardenMapLATAM"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Silêncio na Biblioteca — concluir investigação",
+        "navi": "ba_maison 70/145",
+        "note": "Conclua o registro de visitante e toda a missão Silêncio na Biblioteca, incluindo a entrega final à Bibliotecária Beta; só então aceite as diárias.",
+        "steps": [
+          {
+            "label": "Lukie no Distrito COR",
+            "navi": [
+              "sp_cor 255/285"
+            ]
+          },
+          {
+            "label": "Resgatar no esgoto",
+            "navi": [
+              "ba_pw02 93/93"
+            ]
+          },
+          {
+            "label": "Passagem pela Usina Mágica",
+            "navi": [
+              "ba_pw01 14/115"
+            ]
+          },
+          {
+            "label": "Chegar à Mansão",
+            "navi": [
+              "ba_in01 20/319"
+            ]
+          },
+          {
+            "label": "Encontrar Tamarin",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Registrar-se como convidado",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          },
+          {
+            "label": "Iniciar com Tamarin — Receba a investigação da biblioteca.",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Encontrar o grupo na fonte — Siga até a fonte e converse com o grupo.",
+            "navi": [
+              "ba_maison 85/111"
+            ]
+          },
+          {
+            "label": "Entrar na biblioteca — Acesse o interior da biblioteca pelo jardim e o portal do Corredor das Memórias.",
+            "navi": [
+              "ba_maison 197/103",
+              "ba_in01 211/183"
+            ]
+          },
+          {
+            "label": "Registro com Bibliotecária Beta — Fale com a bibliotecária para obter a tarefa.",
+            "navi": [
+              "ba_lib 157/19"
+            ]
+          },
+          {
+            "label": "Localizar o grupo de Du Lian — Encontre Mark, Maggi, Alp, Tamarin e Oliver nos pontos indicados.",
+            "navi": [
+              "ba_lib 84/85",
+              "ba_lib 112/266",
+              "ba_lib 293/234",
+              "ba_lib 96/208",
+              "ba_lib 199/233"
+            ]
+          },
+          {
+            "label": "Retornar à bibliotecária — Entregue o resultado da investigação.",
+            "navi": [
+              "ba_lib 157/19"
+            ]
+          }
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao",
+        "stepsSource": "https://ragnaplace.com/zh-s/ro/wiki/browiki/Sil%C3%AAncio_na_Biblioteca"
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Parte de Guardião",
+          "count": 20,
+          "mobIds": [
+            20679
+          ],
+          "element": "Neutro",
+          "elementLevel": 3,
+          "elementSource": "https://ragnaplace.com/zh-s/ro/latam/mob/20679/guardian-parts"
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 1000103,
+          "name": "Vale Varmida",
+          "count": 2
+        }
+      ],
+      "guideNote": "Aceite e entregue com Tamarin após concluir Silêncio na Biblioteca. As Partes de Guardião são alvos de abate (HP 20), não uma coleta de itens."
     }
   ],
   "mapLabels": {
@@ -19983,7 +20555,8 @@
     "gef_d01_i": "Ilusão do Vampiro",
     "anthell02": "Formigueiro Infernal (2)",
     "prt_elib": "Biblioteca Leste de Prontera",
-    "prt_fild01": "Arredores de Prontera (1)"
+    "prt_fild01": "Arredores de Prontera (1)",
+    "ba_maison": "Jardim da Mansão"
   },
   "sourceLabels": {
     "eden": "RagnaPlace · catálogo comunitário do Éden",
@@ -20519,7 +21092,11 @@
     "dailyMoonOfficial": "LATAM · Lua",
     "dailyFrozenVampireOfficial": "LATAM · Gelo e Vampiro",
     "dailyTurtleOfficial": "LATAM · Tartaruga",
-    "dailyMansionLATAM": "Aventuras na Mansão — bROWiki LATAM"
+    "dailyMansionLATAM": "Aventuras na Mansão — bROWiki LATAM",
+    "dailyLibraryLATAM": "Silêncio na Biblioteca — bROWiki LATAM",
+    "dailyTransmittersLATAM": "Legado do Sábio — transmissores",
+    "dailyCommunicatorLATAM": "Comunicador de Autômato — item de missão #17340",
+    "dailyGardenMapLATAM": "Jardim da Mansão — mapa LATAM"
   },
   "mapMonsters": {
     "ecl_fild01": [
@@ -20907,7 +21484,8 @@
     "gef_d01_i": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i",
     "anthell02": "https://ragnaplace.com/pt/ro/latam/map/anthell02/formigueiro-infernal-2",
     "prt_elib": "https://latamro.com/mapa/prt_elib/",
-    "prt_fild01": "https://ragnaplace.com/pt/ro/latam/map/prt_fild01/arredores-de-prontera-1"
+    "prt_fild01": "https://ragnaplace.com/pt/ro/latam/map/prt_fild01/arredores-de-prontera-1",
+    "ba_maison": "https://ragnaplace.com/tl/ro/latam/map/ba_maison/varmunt-mansion-garden"
   },
   "audit": {
     "date": "2026-12-20",
@@ -22192,7 +22770,7 @@
   },
   "routeDataAudit": {
     "date": "2026-12-21",
-    "elementsVerified": 371,
+    "elementsVerified": 374,
     "combatObjectives": 392,
     "elementsUnresolved": 46,
     "elementConflicts": 0,
@@ -27577,6 +28155,11 @@
       "id": 1000225,
       "url": "https://ragnaplace.com/pt/ro/latam/item/1000225",
       "identitySource": "https://ragnaplace.com/en/ro/wiki/browiki/Aventuras_na_Mans%C3%A3o"
+    },
+    "Comunicador de Autômato": {
+      "id": 1000232,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1000232",
+      "identitySource": "https://ragnaplace.com/en/ro/latam/item/1000232"
     }
   },
   "dropRelations": {
@@ -74410,5 +74993,17 @@
         }
       ]
     }
+  },
+  "questMapTargets": {
+    "ba_maison": [
+      {
+        "id": 20630,
+        "source": "https://latamro.com/monstro/20630/"
+      },
+      {
+        "id": 20679,
+        "source": "https://ragnaplace.com/en/ro/latam/mob/20679"
+      }
+    ]
   }
 }

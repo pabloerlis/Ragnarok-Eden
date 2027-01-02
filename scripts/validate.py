@@ -55,6 +55,16 @@ for code, label in data.get("mapLabels",{}).items():
     require(map_code(code) and nonempty(label), f"Rótulo de mapa inválido: {code}")
 for key, label in data.get("sourceLabels",{}).items():
     require(key in sources and nonempty(label), f"Rótulo de fonte inválido: {key}")
+# Explicit map associations for mission targets outside the advanced plate roster.
+quest_map_targets=data.get("questMapTargets",{})
+require(isinstance(quest_map_targets,dict),"Mapas de alvos complementares inválidos")
+for code,entries in quest_map_targets.items():
+    require(map_code(code) and code in data["mapLabels"] and isinstance(entries,list) and entries and len({r["id"] for r in entries})==len(entries),"Mapa complementar inválido")
+    for row in entries:
+        i=row["id"]
+        require(integer(i,1) and str(i) in data["campaignMonsterProfiles"] and bool(re.fullmatch(rf"https://(?:latamro\.com/monstro/{i}/|ragnaplace\.com/[a-z-]+/ro/latam/mob/{i}(?:/[a-z0-9-]+)?)",row["source"])),f"Fonte de alvo complementar inválida: {i}")
+def supported_mob_ids(code):
+    return {v["id"] for v in [*data["illusionMapPopulations"].get(code,{}).get("entries",[]),*data["boardMapMonsters"].get(code,{}).get("entries",[]),*data["illusionSpecialBosses"].get(code,[]),*quest_map_targets.get(code,[])]}
 access_routes=runpy.run_path(str(root.parent/"scripts/access-routes.py"))["routes"](read_json(root/"episodes.json"))
 require(data.get("accessRoutes")==access_routes, "Roteiros de acesso desatualizados")
 standalone_accesses = data.get("standaloneAccesses", [])
@@ -201,7 +211,7 @@ for q in quests:
                 require((o["target"],o.get("element"),o.get("elementLevel"))==(p["name"],p["element"],p["elementLevel"]),f"Caçada divergente da ficha: {qid}")
             else:
                 require(qid=="daily-frozen-sort" and set(ids)=={3792,3793,3794,3795} and o.get("count")==10 and "element" not in o,f"Sorteio inválido: {qid}")
-            allowed={v["id"] for m in q["maps"] for v in [*data["illusionMapPopulations"].get(m,{}).get("entries",[]),*data["boardMapMonsters"].get(m,{}).get("entries",[]),*data["illusionSpecialBosses"].get(m,[])]}
+            allowed={i for m in q["maps"] for i in supported_mob_ids(m)}
             require(set(ids)<=allowed,f"Alvo identificado fora dos mapas: {qid}")
         if o["action"]=="falar":
             require(kind=="daily" and o.get("npcCoord") in data["npcReferences"] and data["npcReferences"][o["npcCoord"]]["name"]==o["target"],f"Interlocutor inválido: {qid}")
@@ -217,7 +227,11 @@ for q in quests:
     if "collectionSources" in q:
         require(kind=="daily" and isinstance(q["collectionSources"],list) and q["collectionSources"],f"Fontes de coleta inválidas: {qid}")
         for c in q["collectionSources"]:
-            require(c["itemId"] in [data["itemReferences"][o["target"]]["id"] for o in objs if o["action"]=="coletar"] and c["map"] in q["maps"] and c["mobId"] in {v["id"] for v in data["boardMapMonsters"][c["map"]]["entries"]} and str(c["mobId"]) in data["campaignMonsterProfiles"] and c["source"]==f"https://latamro.com/monstro/{c['mobId']}/" and 0<c["percent"]<=100,f"Drop de coleta inválido: {qid}")
+            require(c["itemId"] in [data["itemReferences"][o["target"]]["id"] for o in objs if o["action"]=="coletar"] and c["map"] in q["maps"] and c["mobId"] in supported_mob_ids(c["map"]) and str(c["mobId"]) in data["campaignMonsterProfiles"] and 0<c["percent"]<=100,f"Drop de coleta inválido: {qid}")
+            if c.get("method")=="quest":
+                require(integer(c.get("questId"),1) and re.fullmatch(rf"https://ragnaplace\.com/[a-z-]+/ro/latam/item/{c['itemId']}(?:/[a-z0-9-]+)?",c["source"]) and 0<c.get("alternatePercent",0)<=100 and c["alternatePercent"]!=c["percent"] and c.get("alternateSource") in sources.values(),f"Drop de missão inválido: {qid}")
+            else:
+                require(c.get("method","normal")=="normal" and c["source"]==f"https://latamro.com/monstro/{c['mobId']}/" and not any(k in c for k in ("questId","alternatePercent","alternateSource")),f"Drop comum inválido: {qid}")
     if "rewardItems" in q:
         rewards=q["rewardItems"]
         require(kind=="daily" and isinstance(rewards,list) and rewards and all(isinstance(r,dict) and integer(r.get("id"),1) and nonempty(r.get("name")) and integer(r.get("count"),1) for r in rewards) and len({r["id"] for r in rewards})==len(rewards),f"Itens de recompensa inválidos: {qid}")

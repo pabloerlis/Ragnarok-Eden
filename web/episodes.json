@@ -2075,8 +2075,8 @@
           "npc": "Gerente Alpha",
           "minLevel": 130,
           "requirement": "Investigação dos transmissores concluída.",
-          "text": "No Jardim da Mansão (ba_maison), obtenha 10 Comunicadores de Autômato de Betas Quebradas; volte à gerente.",
-          "reward": "2 Vale Varmida",
+          "text": "Aceite a diária com a Gerente Alpha. Obtenha 10 Comunicadores de Autômato de Beta Quebrada no jardim, inseridos diretamente no inventário durante a missão. O guia comunitário indica 30%; a ficha LATAM da quest #17340 indica 50%. Taxa ativa não confirmada; não há meta fixa de abates.",
+          "reward": "2 Vale Varmida · 949.720 EXP base · 664.800 EXP classe",
           "navi": [
             "ba_maison 74/150"
           ],
@@ -2102,8 +2102,20 @@
                 "source": "https://static.divine-pride.net/images/items/collection/1000232.png",
                 "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
               }
+            },
+            {
+              "kind": "item",
+              "name": "Vale Varmida",
+              "id": 1000103,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000103",
+              "image": {
+                "path": "assets/episode-visuals/item-1000103.png",
+                "source": "https://static.divine-pride.net/images/items/collection/1000103.png",
+                "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             }
-          ]
+          ],
+          "plannerQuestId": "daily-172-transmissor"
         },
         {
           "id": "faxina-esgoto",
@@ -2337,7 +2349,7 @@
           "minLevel": 130,
           "requirement": "Silêncio na Biblioteca.",
           "text": "Derrote 20 Traças-de-Livro no Corredor das Memórias (ba_lib).",
-          "reward": "2 Vale Varmida",
+          "reward": "2 Vale Varmida · 910.040 EXP base · 637.040 EXP classe",
           "navi": [
             "ba_lib 157/19"
           ],
@@ -2352,8 +2364,20 @@
                 "source": "https://render.ragnaplace.com/c/gateway-laro_job-20683_action-0_enableShadow-false.png",
                 "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
               }
+            },
+            {
+              "kind": "item",
+              "name": "Vale Varmida",
+              "id": 1000103,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000103",
+              "image": {
+                "path": "assets/episode-visuals/item-1000103.png",
+                "source": "https://static.divine-pride.net/images/items/collection/1000103.png",
+                "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             }
-          ]
+          ],
+          "plannerQuestId": "daily-172-tracas"
         },
         {
           "id": "livros",
@@ -2362,7 +2386,7 @@
           "minLevel": 130,
           "requirement": "Silêncio na Biblioteca.",
           "text": "Derrote 20 Grimórios Errantes no Corredor das Memórias (ba_lib).",
-          "reward": "2 Vale Varmida",
+          "reward": "2 Vale Varmida · 934.000 EXP base · 653.800 EXP classe",
           "navi": [
             "ba_lib 157/19"
           ],
@@ -2377,8 +2401,20 @@
                 "source": "https://render.ragnaplace.com/c/gateway-laro_job-20684_action-0_enableShadow-false.png",
                 "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
               }
+            },
+            {
+              "kind": "item",
+              "name": "Vale Varmida",
+              "id": 1000103,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000103",
+              "image": {
+                "path": "assets/episode-visuals/item-1000103.png",
+                "source": "https://static.divine-pride.net/images/items/collection/1000103.png",
+                "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             }
-          ]
+          ],
+          "plannerQuestId": "daily-172-livros"
         },
         {
           "id": "sucata",
@@ -2387,7 +2423,7 @@
           "minLevel": 130,
           "requirement": "Silêncio na Biblioteca.",
           "text": "Destrua 20 Partes de Guardião no Jardim da Mansão (ba_maison).",
-          "reward": "2 Vale Varmida",
+          "reward": "2 Vale Varmida · 500.000 EXP base · 500.000 EXP classe",
           "navi": [
             "ba_maison 70/145"
           ],
@@ -2402,8 +2438,20 @@
                 "source": "https://render.ragnaplace.com/c/gateway-laro_job-20679_action-0_enableShadow-false.png",
                 "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
               }
+            },
+            {
+              "kind": "item",
+              "name": "Vale Varmida",
+              "id": 1000103,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000103",
+              "image": {
+                "path": "assets/episode-visuals/item-1000103.png",
+                "source": "https://static.divine-pride.net/images/items/collection/1000103.png",
+                "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             }
-          ]
+          ],
+          "plannerQuestId": "daily-172-sucata"
         },
         {
           "id": "armazem",

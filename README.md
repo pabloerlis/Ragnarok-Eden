@@ -20,6 +20,10 @@ Toque em **Quest indicada**, **Entrada por NPC** ou **Item de acesso** na ficha 
 
 Em **Placas → Nível → Intervalo de níveis**, informe o mínimo e/ou máximo (por exemplo, 160 e 190). Todos os níveis entre os limites, inclusive, aparecem imediatamente. Deixe um campo vazio para não impor aquele limite. A faixa combina com busca e demais filtros, é salva nas preferências/presets e não modifica o progresso. Missões acima do nível do personagem podem ser consultadas; aceitar em lote continua restrito às elegíveis.
 
+## Transmissores e Biblioteca (v1.30.43)
+
+Quatro diárias de nível 130 no grupo **17.2 · Mansão de Varmunt**: Transmissor sem Sinal (10 Comunicadores de Autômato), Limpeza na Biblioteca (20 Traças-de-Livro), Organizando Livros (20 Grimórios Errantes) e Coletando Sucata (20 Partes de Guardião). O comunicador é um item de missão que entra diretamente no inventário; a ficha da quest #17340 aponta 50%, enquanto o guia comunitário aponta 30%. Ambas as taxas são exibidas como divergentes, sem inventar uma quantidade de abates. Todos os recursos visuais diretos dessas quatro tarefas estão no acervo existente. Acesso aos pré-requisitos, links no episódio e buscas pela fonte dos itens na rota.
+
 ## Diárias da Mansão de Varmunt (v1.30.42)
 
 Em **Placas → Diárias → 17.2 · Mansão de Varmunt**, as duas faxinas (130+) possuem três objetivos de 44 abates, mas apenas uma recompensa por conjunto. Interferência Bioeletrônica (180+) exige 10 Chips de Batata; a ficha da Sanare Viciada informa chance de drop base de 20%, sem meta de abates. Links no episódio preservam o checklist independente. Corrigido o alvo Bellare Elite #20688 (não #20699); as imagens exatas de Bellare, Sanare e da Faxineira ainda estão pendentes. As fichas de combate estão disponíveis.
@@ -184,7 +188,7 @@ Em **Expansões**, escolha quantas placas e quantas missões/etapas podem perman
 ## Estrutura
 
 - `web/index.html`, `web/styles.css`, `web/app.js`, `web/route-engine.js`, `web/filter-engine.js`: aplicação web sem WebGL nem dependências externas.
-- `web/quests.json`: catálogo de 377 entradas (304 do Éden e 73 missões complementares).
+- `web/quests.json`: catálogo de 381 entradas (304 do Éden e 77 missões complementares).
 - `web/manifest.json`: arquivos, tamanho e hashes SHA-256 para atualização.
 - `android/`: projeto Gradle do aplicativo-base Android.
 - `scripts/manifest.py` e `scripts/validate.py`: geração e validação do pacote de conteúdo.
