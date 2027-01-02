@@ -529,7 +529,11 @@ setImmediate(()=>{
   assert.deepEqual(data.illusionMapDrops.iz_d05_i['20807'].entries.find(i=>i.id===100425).reportedPercents,[0.05,null]);
   assert.match(run("mapDropBody(1082,'gef_d01_i')"),/não publica/);
   assert.match(run('monsterDropBody(1081)'),/Não confirmada · alternativa: 3%/);
-  assert.deepEqual(Object.values(data.illusionSpecialBosses).flat().map(b=>b.id),[20260,20843,20811,3758,3764,3757,3756,3796,3804,20520]);
+  assert.deepEqual(Object.values(data.illusionSpecialBosses).flat().map(b=>b.id),[20260,20843,20811,3758,3764,3757,3756,3796,3804,20520,20521,20522,20523,20524]);
+  assert.equal(run("illusionDropSearch(db,'27343').length"),4);
+  assert.match(run("specialBossPanel('prt_mz03_i')"),/Andrea · 1 abate/);
+  assert.match(run("specialBossPanel('prt_mz03_i')"),/Classe não publicada/);
+  assert.equal(data.illusionSpecialBosses.prt_mz03_i[0].condition.specialRequirements.length,4);
   assert.match(run("specialBossPanel('iz_d04_i')"),/Bruxa do Mar/);
   assert.match(run("specialBossPanel('iz_d04_i')"),/fora da população/);
   assert.match(run("accessPopulationContent(db.standaloneAccesses.find(a=>a.id==='ilusao-ursinho'))"),/Ursinho Brilhante/);

@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.30.31** · **343** missões.
+- Catálogo: **1.30.32** · **343** missões.
 - Placas: **7/7**; pontos NPC/objeto cadastrados: **409/448**.
-- Monstros nomeados em missões e acessos: **365/410**; itens: **80/211**; mapas: **260/268**.
+- Monstros nomeados em missões e acessos: **365/414**; itens: **81/219**; mapas: **260/268**.
 - Arquivos raster locais/agrupados: **1241**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **11,313,122** bytes / 32 MiB.
+- Manifesto: **256/300** arquivos · **11,327,397** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -43,7 +43,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 
 ## Fila de IDs estruturados
 
-- **518** IDs distintos sem imagem: NPC/objeto: 41, Monstros: 46, Itens: 431.
+- **527** IDs distintos sem imagem: NPC/objeto: 41, Monstros: 50, Itens: 436.
 - Objetos regionais sem ID numérico: **3/3** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.
 - **8** mapas sem imagem (códigos exatos), incluindo acessos independentes. Aparecem em mapPending; o recorte directPending só contém mapas das placas.
 - Ocorrências com imagem por classe de NPC/objeto scriptado, sem ID LATAM de navegação: **66** (separadas da contagem de IDs).
@@ -73,7 +73,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 | Ilusão do Ursinho | 5/8 | 9/9 | 3/14 | 3/3 | 0 |
 | Ilusão das Gêmeas | 9/10 | 3/10 | 0/1 | 1/2 | 0 |
 | Ilusão de Luanda | 3/11 | 6/8 | — | 2/2 | 0 |
-| Ilusão do Labirinto | 2/9 | 8/9 | 0/21 | 3/4 | 0 |
+| Ilusão do Labirinto | 2/9 | 8/13 | 1/30 | 3/4 | 0 |
 
 ## População documentada das Ilusões
 
@@ -89,7 +89,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 
 ## Encontros especiais das Ilusões
 
-- 10 encontros fora da população regular, 72 drops normais, 21 recompensas MVP, 70 combinações adicionais. Condições comunitárias sem confirmação no Nidhogg; não entram nas médias. IDs e itens incluídos na fila.
+- 14 encontros fora da população regular, 96 drops normais, 21 recompensas MVP, 70 combinações adicionais. Condições comunitárias sem confirmação no Nidhogg; não entram nas médias. IDs e itens incluídos na fila.
 
 ## Acervo pessoal conhecido (metadados)
 

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.31",
+  "version": "1.30.32",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-01",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -64580,7 +64580,25 @@
           "source": "https://browiki.org/wiki/Ilus%C3%A3o_do_Labirinto",
           "scope": "server",
           "requirements": [],
-          "note": "Guia comunitário: derrotar os quatro Noviços (Andrea, Agnes, Silvano e Cecília); referência indica retorno uma hora depois da derrota do MVP. IDs dos Noviços e tempo não confirmados no Nidhogg."
+          "note": "Guia comunitário: derrotar os quatro Noviços; referência indica retorno uma hora após a derrota do MVP. IDs de combate identificados na base LATAM; condição e tempo não confirmados no Nidhogg.",
+          "specialRequirements": [
+            {
+              "id": 20521,
+              "count": 1
+            },
+            {
+              "id": 20522,
+              "count": 1
+            },
+            {
+              "id": 20523,
+              "count": 1
+            },
+            {
+              "id": 20524,
+              "count": 1
+            }
+          ]
         },
         "associationSource": "https://ragnaplace.com/en/ro/latam/mob/20520/chaotic-baphomet",
         "drops": {
@@ -64723,6 +64741,470 @@
               ]
             }
           ]
+        }
+      },
+      {
+        "id": 20521,
+        "name": "Andrea",
+        "profile": {
+          "id": 20521,
+          "name": "Andrea",
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/20521",
+          "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/20521",
+          "level": 177,
+          "hp": 1057547,
+          "race": "Humano",
+          "size": "Médio",
+          "element": "Neutro",
+          "elementLevel": 3,
+          "expBase": 96141,
+          "expJob": 67298,
+          "attack": "3398",
+          "magicAttack": "1287",
+          "attackBasis": "base",
+          "mdef": 110,
+          "hit": 499,
+          "flee": 510,
+          "str": 192,
+          "agi": 122,
+          "vit": 51,
+          "int": 175,
+          "dex": 188,
+          "luk": 68,
+          "sourceNote": "A ficha LATAM não publica classe, alcance ou comportamento.",
+          "skills": [
+            {
+              "id": 5,
+              "name": "Golpe Fulminante",
+              "code": "SM_BASH"
+            },
+            {
+              "id": 25,
+              "name": "Escudo Sagrado",
+              "code": "AL_PNEUMA"
+            },
+            {
+              "id": 26,
+              "name": "Teleporte",
+              "code": "AL_TELEPORT"
+            },
+            {
+              "id": 28,
+              "name": "Curar",
+              "code": "AL_HEAL"
+            },
+            {
+              "id": 30,
+              "name": "Diminuir Agilidade",
+              "code": "AL_DECAGI"
+            },
+            {
+              "id": 253,
+              "name": "Crux Divinum",
+              "code": "CR_HOLYCROSS"
+            }
+          ],
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20521",
+          "def": 330
+        },
+        "condition": {
+          "status": "unconfirmed",
+          "source": "https://browiki.org/wiki/Ilus%C3%A3o_do_Labirinto",
+          "scope": "server",
+          "requirements": [],
+          "note": "Noviço de combate associado à invocação do Bafomé Caótico pelo guia comunitário; surgimento e contadores não confirmados no Nidhogg."
+        },
+        "associationSource": "https://browiki.org/wiki/Ilus%C3%A3o_do_Labirinto",
+        "drops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/20521",
+          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20521",
+          "sourceNote": "Uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "entries": [
+            {
+              "id": 7054,
+              "name": "Brigan",
+              "percent": 50
+            },
+            {
+              "id": 7321,
+              "name": "Fragmento de Cristal",
+              "percent": 25
+            },
+            {
+              "id": 2648,
+              "name": "Anel de Morpheus",
+              "percent": 1
+            },
+            {
+              "id": 607,
+              "name": "Fruto de Yggdrasil",
+              "percent": 0.5
+            },
+            {
+              "id": 608,
+              "name": "Semente de Yggdrasil",
+              "percent": 0.5
+            },
+            {
+              "id": 27343,
+              "name": "Carta Noviços do Caos",
+              "percent": 0.01
+            }
+          ],
+          "mvp": []
+        },
+        "mapDrops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/20521",
+          "entries": [],
+          "status": "notPublished"
+        }
+      },
+      {
+        "id": 20522,
+        "name": "Agnes",
+        "profile": {
+          "id": 20522,
+          "name": "Agnes",
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/20522",
+          "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/20522",
+          "level": 177,
+          "hp": 1057444,
+          "race": "Humano",
+          "size": "Médio",
+          "element": "Neutro",
+          "elementLevel": 3,
+          "expBase": 96131,
+          "expJob": 67292,
+          "attack": "3451",
+          "magicAttack": "1309",
+          "attackBasis": "base",
+          "mdef": 110,
+          "hit": 499,
+          "flee": 500,
+          "str": 195,
+          "agi": 122,
+          "vit": 50,
+          "int": 174,
+          "dex": 178,
+          "luk": 61,
+          "sourceNote": "A ficha LATAM não publica classe, alcance ou comportamento.",
+          "skills": [
+            {
+              "id": 5,
+              "name": "Golpe Fulminante",
+              "code": "SM_BASH"
+            },
+            {
+              "id": 12,
+              "name": "Escudo Mágico",
+              "code": "MG_SAFETYWALL"
+            },
+            {
+              "id": 25,
+              "name": "Escudo Sagrado",
+              "code": "AL_PNEUMA"
+            },
+            {
+              "id": 26,
+              "name": "Teleporte",
+              "code": "AL_TELEPORT"
+            },
+            {
+              "id": 28,
+              "name": "Curar",
+              "code": "AL_HEAL"
+            },
+            {
+              "id": 30,
+              "name": "Diminuir Agilidade",
+              "code": "AL_DECAGI"
+            }
+          ],
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20522",
+          "def": 327
+        },
+        "condition": {
+          "status": "unconfirmed",
+          "source": "https://browiki.org/wiki/Ilus%C3%A3o_do_Labirinto",
+          "scope": "server",
+          "requirements": [],
+          "note": "Noviço de combate associado à invocação do Bafomé Caótico pelo guia comunitário; surgimento e contadores não confirmados no Nidhogg."
+        },
+        "associationSource": "https://browiki.org/wiki/Ilus%C3%A3o_do_Labirinto",
+        "drops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/20522",
+          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20522",
+          "sourceNote": "Uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "entries": [
+            {
+              "id": 7054,
+              "name": "Brigan",
+              "percent": 50
+            },
+            {
+              "id": 7321,
+              "name": "Fragmento de Cristal",
+              "percent": 35
+            },
+            {
+              "id": 5126,
+              "name": "Capuz de Morpheus",
+              "percent": 1
+            },
+            {
+              "id": 607,
+              "name": "Fruto de Yggdrasil",
+              "percent": 0.5
+            },
+            {
+              "id": 608,
+              "name": "Semente de Yggdrasil",
+              "percent": 0.5
+            },
+            {
+              "id": 27343,
+              "name": "Carta Noviços do Caos",
+              "percent": 0.01
+            }
+          ],
+          "mvp": []
+        },
+        "mapDrops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/20522",
+          "entries": [],
+          "status": "notPublished"
+        }
+      },
+      {
+        "id": 20523,
+        "name": "Silvano",
+        "profile": {
+          "id": 20523,
+          "name": "Silvano",
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/20523",
+          "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/20523",
+          "level": 177,
+          "hp": 1057650,
+          "race": "Humano",
+          "size": "Médio",
+          "element": "Neutro",
+          "elementLevel": 3,
+          "expBase": 96150,
+          "expJob": 67305,
+          "attack": "3433",
+          "magicAttack": "1322",
+          "attackBasis": "base",
+          "mdef": 111,
+          "hit": 499,
+          "flee": 506,
+          "str": 194,
+          "agi": 122,
+          "vit": 52,
+          "int": 176,
+          "dex": 184,
+          "luk": 57,
+          "sourceNote": "A ficha LATAM não publica classe, alcance ou comportamento.",
+          "skills": [
+            {
+              "id": 5,
+              "name": "Golpe Fulminante",
+              "code": "SM_BASH"
+            },
+            {
+              "id": 25,
+              "name": "Escudo Sagrado",
+              "code": "AL_PNEUMA"
+            },
+            {
+              "id": 26,
+              "name": "Teleporte",
+              "code": "AL_TELEPORT"
+            },
+            {
+              "id": 28,
+              "name": "Curar",
+              "code": "AL_HEAL"
+            },
+            {
+              "id": 30,
+              "name": "Diminuir Agilidade",
+              "code": "AL_DECAGI"
+            },
+            {
+              "id": 254,
+              "name": "Crux Magnum",
+              "code": "CR_GRANDCROSS"
+            }
+          ],
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20523",
+          "def": 333
+        },
+        "condition": {
+          "status": "unconfirmed",
+          "source": "https://browiki.org/wiki/Ilus%C3%A3o_do_Labirinto",
+          "scope": "server",
+          "requirements": [],
+          "note": "Noviço de combate associado à invocação do Bafomé Caótico pelo guia comunitário; surgimento e contadores não confirmados no Nidhogg."
+        },
+        "associationSource": "https://browiki.org/wiki/Ilus%C3%A3o_do_Labirinto",
+        "drops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/20523",
+          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20523",
+          "sourceNote": "Uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "entries": [
+            {
+              "id": 7054,
+              "name": "Brigan",
+              "percent": 50
+            },
+            {
+              "id": 7321,
+              "name": "Fragmento de Cristal",
+              "percent": 35
+            },
+            {
+              "id": 2518,
+              "name": "Véu de Morpheus",
+              "percent": 1
+            },
+            {
+              "id": 607,
+              "name": "Fruto de Yggdrasil",
+              "percent": 0.5
+            },
+            {
+              "id": 608,
+              "name": "Semente de Yggdrasil",
+              "percent": 0.5
+            },
+            {
+              "id": 27343,
+              "name": "Carta Noviços do Caos",
+              "percent": 0.01
+            }
+          ],
+          "mvp": []
+        },
+        "mapDrops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/20523",
+          "entries": [],
+          "status": "notPublished"
+        }
+      },
+      {
+        "id": 20524,
+        "name": "Cecília",
+        "profile": {
+          "id": 20524,
+          "name": "Cecília",
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/20524",
+          "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/20524",
+          "level": 177,
+          "hp": 1056411,
+          "race": "Humano",
+          "size": "Médio",
+          "element": "Neutro",
+          "elementLevel": 3,
+          "expBase": 96037,
+          "expJob": 67226,
+          "attack": "3487",
+          "magicAttack": "1328",
+          "attackBasis": "base",
+          "mdef": 111,
+          "hit": 499,
+          "flee": 508,
+          "str": 197,
+          "agi": 122,
+          "vit": 40,
+          "int": 177,
+          "dex": 186,
+          "luk": 61,
+          "sourceNote": "A ficha LATAM não publica classe, alcance ou comportamento.",
+          "skills": [
+            {
+              "id": 5,
+              "name": "Golpe Fulminante",
+              "code": "SM_BASH"
+            },
+            {
+              "id": 25,
+              "name": "Escudo Sagrado",
+              "code": "AL_PNEUMA"
+            },
+            {
+              "id": 26,
+              "name": "Teleporte",
+              "code": "AL_TELEPORT"
+            },
+            {
+              "id": 28,
+              "name": "Curar",
+              "code": "AL_HEAL"
+            },
+            {
+              "id": 30,
+              "name": "Diminuir Agilidade",
+              "code": "AL_DECAGI"
+            },
+            {
+              "id": 727,
+              "name": "Lex Regio",
+              "code": "NPC_LEX_AETERNA"
+            }
+          ],
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20524",
+          "def": 297
+        },
+        "condition": {
+          "status": "unconfirmed",
+          "source": "https://browiki.org/wiki/Ilus%C3%A3o_do_Labirinto",
+          "scope": "server",
+          "requirements": [],
+          "note": "Noviço de combate associado à invocação do Bafomé Caótico pelo guia comunitário; surgimento e contadores não confirmados no Nidhogg."
+        },
+        "associationSource": "https://browiki.org/wiki/Ilus%C3%A3o_do_Labirinto",
+        "drops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/20524",
+          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20524",
+          "sourceNote": "Uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "entries": [
+            {
+              "id": 7054,
+              "name": "Brigan",
+              "percent": 50
+            },
+            {
+              "id": 7321,
+              "name": "Fragmento de Cristal",
+              "percent": 35
+            },
+            {
+              "id": 2649,
+              "name": "Bracelete de Morpheus",
+              "percent": 1
+            },
+            {
+              "id": 607,
+              "name": "Fruto de Yggdrasil",
+              "percent": 0.5
+            },
+            {
+              "id": 608,
+              "name": "Semente de Yggdrasil",
+              "percent": 0.5
+            },
+            {
+              "id": 27343,
+              "name": "Carta Noviços do Caos",
+              "percent": 0.01
+            }
+          ],
+          "mvp": []
+        },
+        "mapDrops": {
+          "source": "https://ragnaplace.com/pt/ro/latam/mob/20524",
+          "entries": [],
+          "status": "notPublished"
         }
       }
     ]

@@ -34,7 +34,7 @@ pops=json.loads((root/"web/quests.json").read_text())["illusionMapPopulations"]
 assert {m:sum(v["count"] for v in p["entries"]) for m,p in pops.items()}=={"pay_d03_i":95,"gef_d01_i":139,"iz_d04_i":225,"iz_d05_i":225,"tur_d03_i":90,"tur_d04_i":140,"ein_d02_i":270,"com_d02_i":302,"ant_d02_i":201,"ice_d03_i":140,"prt_mz03_i":219}
 poprows=[r for r in plan["identified"] if any(c.get("role")=="population" for c in r["contexts"])]
 special_rows=[r for r in plan["identified"] if any(c.get("role")=="special-boss" for c in r["contexts"])]
-assert {r["id"] for r in special_rows}=={20260,20843,20811,3758,3764,3757,3756,3796,3804,20520}
+assert {r["id"] for r in special_rows}=={20260,20843,20811,3758,3764,3757,3756,3796,3804,20520,20521,20522,20523,20524}
 assert any(r["key"]=="item:300151" and any(c.get("role")=="special-boss-drop" for c in r["contexts"]) for r in plan["identified"])
 assert len(poprows)==70
 drop_rows=[r for r in plan["identified"] if any(c.get("role")=="drop" for c in r["contexts"])]

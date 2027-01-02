@@ -505,18 +505,20 @@ for code, bosses in data.get("illusionSpecialBosses",{}).items():
     require(code in populations and isinstance(bosses,list) and bosses,"Mapa de chefes especiais inválido")
     for b in bosses:
         ident=b["id"]; p=b["profile"]; c=b["condition"]
-        require(integer(ident,1) and ident not in population_ids|special_ids and p["id"]==ident and p["name"]==b["name"] and p["classification"] in ("Normal","Chefe","MVP"),"Identidade especial inválida")
+        require(integer(ident,1) and ident not in population_ids|special_ids and p["id"]==ident and p["name"]==b["name"] and (p.get("classification") in ("Normal","Chefe","MVP") or (ident in range(20521,20525) and "classification" not in p and nonempty(p.get("sourceNote")))),"Identidade especial inválida")
         special_ids.add(ident)
         require(p["element"] in chart["rows"] and 1<=p["elementLevel"]<=4 and all(integer(p.get(f),1) for f in ("hp","level","expBase","expJob","def","mdef","hit","flee")),"Atributos especiais inválidos")
-        validate_profile_details(p,str(ident),required=(ident!=20520))
+        validate_profile_details(p,str(ident),required=(ident not in range(20520,20525)))
         require(c["status"]=="unconfirmed" and c["scope"]=="server" and nonempty(c["note"]) and c["source"].startswith("https://") and b["associationSource"].startswith("https://"),"Condição especial sem evidência")
         require(isinstance(c["requirements"],list) and len({r["id"] for r in c["requirements"]})==len(c["requirements"]) and all(r["id"] in {v["id"] for v in populations[code]["entries"]} and integer(r["count"],1) for r in c["requirements"]),"Requisitos de invocação inválidos")
+        sr=c.get("specialRequirements",[])
+        require(isinstance(sr,list) and len({r["id"] for r in sr})==len(sr) and all(r["id"] in {v["id"] for v in bosses if v["id"]!=ident} and integer(r["count"],1) for r in sr),"Requisitos especiais inválidos")
         require(all(coordinate(v) and v.split()[0]==code for v in c.get("navi",[])),"Ponto de invocação inválido")
         for record, groups in ((b["drops"],("entries","mvp")),(b["mapDrops"],("entries",))):
             require(bool(re.fullmatch(r"https://ragnaplace\.com/(?:pt|en|es)/ro/latam/mob/"+str(ident)+r"(?:/[a-z0-9-]+)?",record["source"])),"Fonte especial divergente")
             for group in groups:
                 require(isinstance(record[group],list) and (group=="mvp" or record[group] or record.get("status")=="notPublished"),"Drops especiais vazios")
-                require(group!="mvp" or not record[group] or p["classification"]=="MVP","Recompensa MVP em encontro não MVP")
+                require(group!="mvp" or not record[group] or p.get("classification")=="MVP","Recompensa MVP em encontro não MVP")
                 require(record is not b["mapDrops"] or len({v["id"] for v in record[group]})==len(record[group]),"Item adicional especial duplicado")
                 for item in record[group]:
                     rates=item.get("reportedPercents",[item.get("percent")])

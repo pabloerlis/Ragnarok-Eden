@@ -2,6 +2,11 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.32 — 01/01/2027
+
+- Quatro Noviços do Caos identificados por ficha LATAM de combate: Andrea #20521, Agnes #20522, Silvano #20523 e Cecília #20524. Todos nível 177, médio, humano, neutro 3; classe, alcance e comportamento não publicados. 24 habilidades e 24 slots de drops novos, incluindo a Carta Noviços do Caos #27343 (0,01% por ficha). Nenhum adicional ou prêmio MVP publicado.
+- Bafomé Caótico referencia os quatro IDs no requisito especial (um de cada segundo guia comunitário); tempos e condições não confirmados no Nidhogg. Mantidos 74 registros de população, 219 unidades no Labirinto, 343 missões e médias originais. Total 14 encontros, 96 slots normais, 21 MVP, 70 combinações adicionais (148 taxas), 168 habilidades. Fila de 527 IDs. Validador, status e 17 suítes locais aprovados; Chromium ausente, Java nativo e Android físico não testados. Sem raster/APK novo. Próximo passo conforme RETOMADA.
+
 ## Lote 1.30.31 — 01/01/2027
 
 - Sete encontros especiais acrescentados (3758, 3764, 3757, 3756, 3796, 3804, 20520); total dez, em oito mapas. 8 MVP, Bomi Chefe e Veritas Normal. 72 slots de drops normais, 21 MVP, 70 combinações adicionais e 148 valores documentados; 144 habilidades registradas. Ktullanux e Marechal mantêm dois slots iguais de MVP, sem soma. Bomi e Veritas não têm publicação de adicionais nas fichas consultadas. Nomes de fontes em inglês/espanhol e IDs preservados quando não há correspondência portuguesa conhecida. Bafomé sem alcance/comportamento publicado, classificação pelo guia e recompensas.
