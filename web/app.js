@@ -603,6 +603,18 @@ function spawnDetails(v,p,boss=false){
   const alternative=alt?'<small>Outra fonte: '+number(alt.count)+' unid.'+(alt.groups?.length?' · '+esc(spawnGroupText(alt.groups)):'')+' · '+externalLink(alt.source,'Conferir divergência')+'</small>':'';
   return groups+alternative+(boss?'<small>Chefe/MVP: registro cadastral, não é confirmação do intervalo real de surgimento.</small>':'');
 }
+function specialBosses(catalog,code){return catalog?.illusionSpecialBosses?.[code]||[];}
+function specialBossById(catalog,id){return Object.values(catalog?.illusionSpecialBosses||{}).flat().find(v=>v.id===id);}
+function monsterDropRecord(id){return db?.illusionMonsterDrops?.[id]||specialBossById(db,id)?.drops;}
+function mapDropRecord(id,code){return db?.illusionMapDrops?.[code]?.[id]||specialBosses(db,code).find(v=>v.id===id)?.mapDrops;}
+function specialBossPanel(code){
+  const bosses=specialBosses(db,code);if(!bosses.length)return '';
+  return '<details class="map-section special-bosses"><summary>Chefes especiais · '+bosses.length+' (fora da população)</summary><p class="muted">Não entram nos totais, filtros de unidades ou médias de EXP, mesmo com chefes regulares ativados. Tempo de surgimento não confirmado.</p>'+bosses.map(b=>{
+    const p=b.profile,c=b.condition,img=populationImage(b);
+    const requirements=c.requirements.map(r=>{const v=db.illusionMapPopulations[code].entries.find(v=>v.id===r.id);return '<li>'+esc(v?.name||'#'+r.id)+' · '+number(r.count)+' abates</li>';}).join('');
+    return '<div class="combat-support"><span class="compact-objective">'+img+'<span>'+esc(b.name)+' · MVP<small>Nv. '+p.level+' · HP '+number(p.hp)+' · '+esc(p.element)+' '+p.elementLevel+(!img?' · Imagem pendente':'')+'</small></span></span><small>'+esc(c.note)+'</small><details><summary>Condições de invocação documentadas (não confirmadas no LATAM)</summary><ul>'+requirements+'</ul>'+externalLink(c.source,'Fonte comunitária')+'</details>'+renderCombatCard(combatInfo(b.name,p.element,p.elementLevel,p,p.source))+externalLink(b.associationSource,'Evidência do mapa / evento')+'</div>';
+  }).join('')+'</details>';
+}
 function accessPopulationContent(a){
   const maps=(a.maps||[]).filter(code=>db?.illusionMapPopulations?.[code]);
   return '<p class="muted">Unidades cadastradas na base LATAM; não é contagem ao vivo nem meta da missão. Grupos, chefes e regras de surgimento podem variar.</p>'+maps.map(code=>{
@@ -612,7 +624,7 @@ function accessPopulationContent(a){
       const stats=profile?.id===v.id&&profile.element===v.element&&profile.elementLevel===v.elementLevel?profile:null;
       const spawn=spawnDetails(v,p,['Chefe','MVP'].includes(stats?.classification));
       return '<div class="combat-support"><span class="compact-objective">'+img+'<span>'+esc(v.name)+' · '+number(v.count)+' unid.<small> Nível '+v.level+' · '+esc(v.element)+' '+v.elementLevel+(!img?' · Imagem pendente':'')+'</small>'+spawn+'</span></span>'+renderCombatCard(combatInfo(v.name,v.element,v.elementLevel,stats,v.source||p.source))+(!db.illusionMonsterDrops?.[v.id]?renderMonsterDrops(v.id,true):'')+externalLink(v.spawnSource||v.source||'https://latamro.com/monstro/'+v.id+'/',v.source||v.spawnSource?'Ficha e grupos de spawn':'Ficha do monstro')+'</div>';
-    }).join('')+(p.source?externalLink(p.source,'Fonte das quantidades'):'')+(p.comparisonSource?externalLink(p.comparisonSource,'Tabela de mapa para comparação'):'')+'</div>';
+    }).join('')+specialBossPanel(code)+(p.source?externalLink(p.source,'Fonte das quantidades'):'')+(p.comparisonSource?externalLink(p.comparisonSource,'Tabela de mapa para comparação'):'')+'</div>';
   }).join('');
 }
 function accessPopulationPanel(a,lazy=false){
@@ -842,7 +854,7 @@ function dropChance(item){
   return (item.percent===null?'Não confirmada':number(item.percent)+'%')+(Object.prototype.hasOwnProperty.call(item,'alternatePercent')?' · alternativa: '+(item.alternatePercent===null?'desconhecida':number(item.alternatePercent)+'%'):'');
 }
 function monsterDropBody(id){
-  const record=db?.illusionMonsterDrops?.[id];if(!record)return '';
+  const record=monsterDropRecord(id);if(!record)return '';
   const itemRows=items=>'<ul class="monster-drop-list">'+items.map(item=>{
     const image=dropItemImage(item);
     return '<li>'+image+'<span>'+esc(item.name)+'<small>#'+item.id+(!image?' · Imagem pendente':'')+'</small></span><strong>'+esc(dropChance(item))+'</strong></li>';
@@ -850,7 +862,7 @@ function monsterDropBody(id){
   return itemRows(record.entries)+(record.mvp.length?'<h4>Recompensas MVP (separadas)</h4>'+itemRows(record.mvp):'')+'<p class="combat-legend">Chance cadastrada por item, sem bônus. Drops adicionais do mapa, quando documentados, aparecem separadamente.</p>'+(record.sourceNote?'<p class="combat-legend">'+esc(record.sourceNote)+'</p>':'')+externalLink(record.source,'Fonte das chances LATAM')+(record.idSource!==record.source?' · '+externalLink(record.idSource,'Fonte dos IDs / alternativa LATAM'):'');
 }
 function renderMonsterDrops(id,showPending=false,lazy=false){
-  const record=db?.illusionMonsterDrops?.[id];
+  const record=monsterDropRecord(id);
   if(!record)return showPending?'<small class="muted">Drops individuais ainda não pesquisados.</small>':'';
   return '<details class="combat-subsection monster-drops" '+(lazy?'data-monster-drop-id="'+id+'"':'')+'><summary>Drops base · '+record.entries.length+' registros'+(record.mvp.length?' + '+record.mvp.length+' MVP':'')+'</summary><div class="combat-subsection-body" data-drop-body'+(lazy?'':' data-loaded="1"')+'>'+(lazy?'':monsterDropBody(id))+'</div></details>';
 }
@@ -860,7 +872,7 @@ function mapDropChance(item){
   return item.reportedPercents.map(p=>p===null?'desconhecida':number(p)+'%').join(' / ');
 }
 function mapDropBody(id,code){
-  const record=db?.illusionMapDrops?.[code]?.[id];if(!record)return '';
+  const record=mapDropRecord(id,code);if(!record)return '';
   if(record.status==='notPublished')return '<p class="combat-legend">A ficha consultada não publica drops adicionais para este mapa. Isso não prova ausência de drop. '+externalLink(record.source,'Ficha LATAM')+'</p>';
   const policy=db.illusionMapDropPolicies?.[code];
   return '<ul class="monster-drop-list">'+record.entries.map(item=>{
@@ -869,7 +881,7 @@ function mapDropBody(id,code){
   }).join('')+'</ul><p class="combat-legend">Taxas adicionais publicadas para este mapa, não somadas. Taxas alternativas e eventos vigentes não confirmados.</p>'+externalLink(record.source,'Fonte LATAM do drop de mapa')+(policy?'<p class="combat-legend">'+esc(policy.note)+' '+externalLink(policy.source,'Nota oficial')+'</p>':'');
 }
 function renderMapDrops(id,code,lazy=true){
-  const record=db?.illusionMapDrops?.[code]?.[id];if(!record)return '';
+  const record=mapDropRecord(id,code);if(!record)return '';
   return '<details class="combat-subsection map-drops" '+(lazy?'data-map-drop-id="'+id+'" data-map-drop-code="'+esc(code)+'"':'')+'><summary>Drops adicionais · '+esc(db.mapLabels?.[code]||code)+' · '+(record.status==='notPublished'?'sem publicação':record.entries.length+' itens')+'</summary><div class="combat-subsection-body" data-map-drop-body'+(lazy?'':' data-loaded="1"')+'>'+(lazy?'':mapDropBody(id,code))+'</div></details>';
 }
 function mapDropCoverageNote(code){
@@ -883,7 +895,7 @@ function mapDropConflictNote(code){
   return '<p class="combat-legend">A fonte de drops também lista '+unique.map(r=>externalLink(r.source,'#'+r.monsterId)).join(', ')+' neste mapa, mas esses IDs não constam na população cadastrada. Não aparecem nos resultados de caça até confirmação.</p>';
 }
 function renderKnownMapDrops(id){
-  return Object.keys(db?.illusionMapDrops||{}).map(code=>renderMapDrops(id,code)).join('');
+  return [...new Set([...Object.keys(db?.illusionMapDrops||{}),...Object.keys(db?.illusionSpecialBosses||{})])].map(code=>renderMapDrops(id,code)).join('');
 }
 function renderCombatCard(info){
   if(!info)return '';
@@ -1579,7 +1591,7 @@ function illusionComparisonResults(){
         (adjusted?'<small>EXP bruta média: base '+number(r.rawBase.value)+' · classe '+number(r.rawJob.value)+'</small>':'')+(r.pop.levelExpPolicy?'<small>'+(r.pop.levelExpPolicy.penalty==='exempt'?'Sem penalidade de nível':'Regra de penalidade não confirmada')+' · '+externalLink(r.pop.levelExpPolicy.source,'Nota oficial do mapa')+'</small>':'')+
         '<p class="muted illusion-count-note">'+(r.bosses?number(r.bosses)+' chefe(s)/MVP · ':'')+(r.noXp?number(r.noXp)+' sem EXP · ':'')+(r.unknownClass?number(r.unknownClass)+' elegíveis sem classe confirmada · ':'')+number(r.eligible)+' unidades no filtro.</p>'+
         (r.pop.note?'<p class="muted illusion-source-note">'+esc(r.pop.note)+'</p>':'')+(r.pop.source?'<small>'+externalLink(r.pop.source,'Fonte da população')+'</small>':'')+
-        mapDropCoverageNote(r.code)+mapDropConflictNote(r.code)+'<details class="illusion-monsters"><summary>Monstros e dados por abate · '+r.entries.length+'</summary>'+detail+'</details><div class="illusion-map-actions"><button class="secondary" data-action="illusion-guide" data-id="'+esc(r.guide.id)+'" data-map="'+esc(r.code)+'" aria-haspopup="dialog">Ver acesso</button>'+mapButton(r.code)+'</div></article>';
+        mapDropCoverageNote(r.code)+mapDropConflictNote(r.code)+'<details class="illusion-monsters"><summary>Monstros e dados por abate · '+r.entries.length+'</summary>'+detail+'</details>'+specialBossPanel(r.code)+'<div class="illusion-map-actions"><button class="secondary" data-action="illusion-guide" data-id="'+esc(r.guide.id)+'" data-map="'+esc(r.code)+'" aria-haspopup="dialog">Ver acesso</button>'+mapButton(r.code)+'</div></article>';
     }).join(''):'<div class="empty"><h3>Nenhum mapa neste nível</h3><p>Selecione outro nível para comparar.</p></div>');
 }
 function illusionComparisonContent(){
@@ -1632,7 +1644,7 @@ function accessEntries(){
   const d=accessEntryIndex(),terms=norm(accessQuery).trim().split(/\s+/).filter(Boolean);
   if(!terms.length)return [...d.entries()];
   if(!accessSearchIndex)accessSearchIndex=new Map([...d].map(([key,a])=>{
-    const hay=norm([a.title,a.type,accessLabels[a.type],a.note,a.navi,a.level,...(a.aliases||[]),a.agency?.npc,a.agency?.coord,a.agency?.map,a.agency?.level,...(a.maps||[]).flatMap(m=>[m,db.mapLabels?.[m],...(db.illusionMapPopulations?.[m]?.entries||[]).map(v=>v.name)]),...(a.steps||[]).flatMap(s=>[s.label,...s.navi]),...(a.visuals||[]).map(v=>v.name),...accessRoutes(a).map(r=>r.title),...accessRouteSteps(a).flatMap(s=>[s.title,...s.navi,...(s.visuals||[]).map(v=>v.name)]),...a.qs.flatMap(q=>[q.name,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),...q.objectives.map(o=>o.target)])].join(' '));
+    const hay=norm([a.title,a.type,accessLabels[a.type],a.note,a.navi,a.level,...(a.aliases||[]),a.agency?.npc,a.agency?.coord,a.agency?.map,a.agency?.level,...(a.maps||[]).flatMap(m=>[m,db.mapLabels?.[m],...(db.illusionMapPopulations?.[m]?.entries||[]).map(v=>v.name),...specialBosses(db,m).map(v=>v.name)]),...(a.steps||[]).flatMap(s=>[s.label,...s.navi]),...(a.visuals||[]).map(v=>v.name),...accessRoutes(a).map(r=>r.title),...accessRouteSteps(a).flatMap(s=>[s.title,...s.navi,...(s.visuals||[]).map(v=>v.name)]),...a.qs.flatMap(q=>[q.name,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),...q.objectives.map(o=>o.target)])].join(' '));
     return [key,hay];
   }));
   return [...d].filter(([key])=>terms.every(t=>accessSearchIndex.get(key).includes(t)));
@@ -1649,8 +1661,8 @@ function illusionDropSearch(catalog,query){
   const result=[];
   for(const [code,pop] of Object.entries(catalog.illusionMapPopulations||{})){
     const map=catalog.mapLabels?.[code]||code,guide=(catalog.standaloneAccesses||[]).find(a=>a.maps.includes(code));
-    for(const mob of pop.entries){
-      const record=catalog.illusionMonsterDrops?.[mob.id];if(!record)continue;
+    for(const mob of [...pop.entries,...specialBosses(catalog,code)]){
+      const record=catalog.illusionMonsterDrops?.[mob.id]||mob.drops;if(!record)continue;
       for(const group of ['entries','mvp']){
         const byId=new Map();
         for(const item of record[group]){
@@ -1661,7 +1673,7 @@ function illusionDropSearch(catalog,query){
         }
         result.push(...byId.values());
       }
-      const mapRecord=catalog.illusionMapDrops?.[code]?.[mob.id];
+      const mapRecord=catalog.illusionMapDrops?.[code]?.[mob.id]||mob.mapDrops;
       for(const item of mapRecord?.entries||[]){
         const hay=norm([item.name,item.id,mob.name,mob.id,map,code,guide?.title].join(' '));
         if(terms.every(t=>hay.includes(t)))result.push({item,mob,map,code,guide,group:'map',slots:[],record:mapRecord,level:pop.accessLevel});
@@ -1678,7 +1690,7 @@ function illusionDropSearchResults(){
   if(!rows.length)return '<div class="empty"><h3>Nenhum drop encontrado</h3><p>Tente outro nome ou ID. A pesquisa de drops adicionais ainda tem lacunas por monstro.</p></div>';
   return '<p class="access-count" role="status">'+rows.length+' combinações de item, monstro e mapa · '+Math.min(rows.length,dropSearchLimit)+' visíveis</p><div class="drop-search-results">'+rows.slice(0,dropSearchLimit).map(r=>{
     const chances=r.slots.map(dropChance),same=chances.every(v=>v===chances[0]),image=dropItemImage(r.item),rate=r.group==='map'?mapDropChance(r.item):(same?chances[0]+(chances.length>1?' × '+chances.length+' slots':''):chances.join(' / '));
-    return '<article class="illusion-map-card drop-result"><div class="drop-result-head">'+image+'<div><strong>'+esc(r.item.name)+'</strong><small>#'+r.item.id+' · '+(r.group==='mvp'?'Recompensa MVP':r.group==='map'?'Drop adicional do mapa':'Drop normal')+(!image?' · Imagem pendente':'')+'</small></div><b>'+esc(rate)+'</b></div><span>'+esc(r.mob.name)+' · '+number(r.mob.count)+' unid. cadastradas</span><small>'+esc(r.map)+' · Nv. '+r.level+'</small>'+(r.group==='map'&&r.item.reportedPercents.length>1?'<small>Taxas publicadas alternativas; contexto não confirmado.</small>':'')+(r.record.sourceNote?'<small>'+esc(r.record.sourceNote)+'</small>':'')+'<div class="illusion-map-actions">'+(r.guide?'<button class="secondary" data-action="illusion-guide" data-id="'+esc(r.guide.id)+'" data-map="'+esc(r.code)+'">Ver acesso</button>':'')+mapButton(r.code)+externalLink(r.record.source,'Fonte LATAM')+(r.record.idSource!==r.record.source?externalLink(r.record.idSource,'Fonte alternativa / IDs'):'')+'</div></article>';
+    return '<article class="illusion-map-card drop-result"><div class="drop-result-head">'+image+'<div><strong>'+esc(r.item.name)+'</strong><small>#'+r.item.id+' · '+(r.group==='mvp'?'Recompensa MVP':r.group==='map'?'Drop adicional do mapa':'Drop normal')+(!image?' · Imagem pendente':'')+'</small></div><b>'+esc(rate)+'</b></div><span>'+esc(r.mob.name)+(r.mob.condition?' · Chefe especial; surgimento não confirmado':' · '+number(r.mob.count)+' unid. cadastradas')+'</span><small>'+esc(r.map)+' · Nv. '+r.level+'</small>'+(r.group==='map'&&r.item.reportedPercents.length>1?'<small>Taxas publicadas alternativas; contexto não confirmado.</small>':'')+(r.record.sourceNote?'<small>'+esc(r.record.sourceNote)+'</small>':'')+'<div class="illusion-map-actions">'+(r.guide?'<button class="secondary" data-action="illusion-guide" data-id="'+esc(r.guide.id)+'" data-map="'+esc(r.code)+'">Ver acesso</button>':'')+mapButton(r.code)+externalLink(r.record.source,'Fonte LATAM')+(r.record.idSource!==r.record.source?externalLink(r.record.idSource,'Fonte alternativa / IDs'):'')+'</div></article>';
   }).join('')+'</div>'+(rows.length>dropSearchLimit?'<button class="secondary" data-action="drop-search-more">Mostrar mais resultados</button>':'')+'<p class="muted combat-legend">Slots cadastrados e taxas adicionais alternativas nunca são somados. Não estima bônus, preços ou drops por hora.</p>';
 }
 function accessResults(){

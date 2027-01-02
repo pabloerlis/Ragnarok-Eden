@@ -500,6 +500,24 @@ for key, p in campaign_profiles.items():
     require("attackBasis" not in p or p["attackBasis"]=="base", f"Tipo de ATQ inválido: {key}")
     validate_profile_details(p, key)
 all_profiles = {p["id"]:p for p in [*profiles.values(), *campaign_profiles.values()]}
+special_ids=set()
+for code, bosses in data.get("illusionSpecialBosses",{}).items():
+    require(code in populations and isinstance(bosses,list) and bosses,"Mapa de chefes especiais inválido")
+    for b in bosses:
+        ident=b["id"]; p=b["profile"]; c=b["condition"]
+        require(integer(ident,1) and ident not in population_ids|special_ids and p["id"]==ident and p["name"]==b["name"] and p["classification"]=="MVP","Identidade especial inválida")
+        special_ids.add(ident)
+        require(p["element"] in chart["rows"] and 1<=p["elementLevel"]<=4 and all(integer(p.get(f),1) for f in ("hp","level","expBase","expJob","def","mdef","hit","flee")),"Atributos especiais inválidos")
+        validate_profile_details(p,str(ident),required=True)
+        require(c["status"]=="unconfirmed" and c["scope"]=="server" and nonempty(c["note"]) and c["source"].startswith("https://") and b["associationSource"].startswith("https://"),"Condição especial sem evidência")
+        require(c["requirements"] and len({r["id"] for r in c["requirements"]})==len(c["requirements"]) and all(r["id"] in {v["id"] for v in populations[code]["entries"]} and integer(r["count"],1) for r in c["requirements"]),"Requisitos de invocação inválidos")
+        for record, groups in ((b["drops"],("entries","mvp")),(b["mapDrops"],("entries",))):
+            require(record["source"]==p["source"],"Fonte especial divergente")
+            for group in groups:
+                require(record[group] and len({v["id"] for v in record[group]})==len(record[group]),"Drops especiais vazios/duplicados")
+                for item in record[group]:
+                    rates=item.get("reportedPercents",[item.get("percent")])
+                    require(integer(item["id"],1) and nonempty(item["name"]) and rates and all(type(v) in (int,float) and 0<v<=100 for v in rates),"Drop especial inválido")
 drops=data.get("illusionMonsterDrops",{})
 require({int(key) for key in drops} == population_ids, "Cobertura de drops das Ilusões incompleta")
 for key, record in drops.items():

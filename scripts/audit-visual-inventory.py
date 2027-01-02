@@ -104,6 +104,13 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
             for v in q.get("illusionMapPopulations",{}).get(code,{}).get("entries",[]):
                 local=any(ref["id"]==v["id"] and name in sprite_names for name,ref in q["monsterReferences"].items())
                 add("mob",v["id"],v["name"],f"https://latamro.com/monstro/{v['id']}/",{**context,"map":code,"role":"population"},local)
+            for b in q.get("illusionSpecialBosses",{}).get(code,[]):
+                local=any(ref["id"]==b["id"] and name in sprite_names for name,ref in q["monsterReferences"].items())
+                add("mob",b["id"],b["name"],f"https://latamro.com/monstro/{b['id']}/",{**context,"map":code,"role":"special-boss"},local)
+                for item in [*b["drops"]["entries"],*b["drops"]["mvp"],*b["mapDrops"]["entries"]]:
+                    ident=item["id"]
+                    local=any(ref["id"]==ident and bool(ref.get("image")) for ref in q.get("itemReferences",{}).values())
+                    add("item",ident,item["name"],f"https://ragnaplace.com/pt/ro/latam/item/{ident}",{**context,"map":code,"monster":b["id"],"role":"special-boss-drop"},local)
         coords=dict.fromkeys([access["navi"],*(c for step in access["steps"] for c in step["navi"])])
         if access.get("agency"):
             agency=access["agency"]

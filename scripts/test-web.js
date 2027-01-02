@@ -517,7 +517,7 @@ setImmediate(()=>{
   assert.match(run("mapDropBody(20255,'ein_d02_i')"),/0,25% \/ 0,02%/);
   assert.match(run("mapDropBody(20255,'ein_d02_i')"),/isenção de penalidade/);
   assert.equal(run("mapDropBody(20255,'prt_mz03_i')"),'');
-  assert.equal(run("illusionDropSearch(db,'pedra ilusional ursinho').filter(r=>r.group==='map').length"),8);
+  assert.equal(run("illusionDropSearch(db,'pedra ilusional ursinho').filter(r=>r.group==='map').length"),9);
   assert.equal(run("illusionDropSearch(db,'cubo do labirinto').filter(r=>r.group==='map').length"),8);
   assert.equal(run("illusionDropSearch(db,'cubo do labirinto')[0].item.reportedPercents[0]"),null);
   assert.match(run("renderMapDrops(20525,'prt_mz03_i')"),/data-map-drop-code="prt_mz03_i"/);
@@ -529,6 +529,18 @@ setImmediate(()=>{
   assert.deepEqual(data.illusionMapDrops.iz_d05_i['20807'].entries.find(i=>i.id===100425).reportedPercents,[0.05,null]);
   assert.match(run("mapDropBody(1082,'gef_d01_i')"),/não publica/);
   assert.match(run('monsterDropBody(1081)'),/Não confirmada · alternativa: 3%/);
+  assert.deepEqual(Object.values(data.illusionSpecialBosses).flat().map(b=>b.id),[20260,20843,20811]);
+  assert.match(run("specialBossPanel('iz_d04_i')"),/Bruxa do Mar/);
+  assert.match(run("specialBossPanel('iz_d04_i')"),/fora da população/);
+  assert.match(run("accessPopulationContent(db.standaloneAccesses.find(a=>a.id==='ilusao-ursinho'))"),/Ursinho Brilhante/);
+  assert.match(run("monsterDropBody(20843)"),/Carta Bruxa do Mar/);
+  assert.match(run("mapDropBody(20811,'iz_d05_i')"),/Super Cubo do Mar/);
+  assert.equal(run("illusionDropSearch(db,'300151')[0].mob.id"),20811);
+  assert.equal(run("illusionDropSearch(db,'300151')[0].mob.count"),undefined);
+  assert.equal(run("illusionDropSearch(db,'300145')[0].code"),'iz_d04_i');
+  assert.equal(run("illusionDropSearch(db,'300145')[0].mob.condition.status"),'unconfirmed');
+  assert.match(run("dropSearchMode=true;dropQuery='300145';illusionDropSearchResults()"),/Chefe especial; surgimento não confirmado/);
+  run("dropSearchMode=false;dropQuery=''");
   assert.equal(data.illusionMapDropUnmatched.length,18);
   assert.match(run("mapDropConflictNote('tur_d03_i')"),/não constam/);
   assert.equal(run("illusionDropSearch(db,'huuma ilusional tur_d03_i').filter(r=>r.mob.id===3799).length"),0);

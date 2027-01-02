@@ -2,6 +2,12 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.30 — 01/01/2027
+
+- Três chefes especiais (20260, 20843, 20811) com fichas LATAM e vínculo por nota oficial/registro de drops de mapa. 20 drops normais, 7 recompensas MVP e 24 combinações adicionais (56 taxas publicadas); taxas alternativas não somadas. A ficha do Ursinho não classifica MVP, mas a nota oficial #161 confirma; consta 1 unidade/5s em RagnaPlace, não interpretada como respawn periódico.
+- Condições de 2.500 abates de cada espécie por servidor, descritas em fontes comunitárias, sinalizadas como não confirmadas no Nidhogg. Painel separado nos acessos e comparador; busca de drops indica chefe especial sem quantidade. Nenhum chefe especial entra nos totais ou médias; 74 registros da população preservados. A nota oficial #259 documenta ausência de penalidade de nível para drops nos dois andares do Mar. Nova consulta Tartaruga 1: LATAMRO continua com apenas 90 unidades (50 Batedor + 40 Solidificador); RagnaPlace mantém drops de cinco espécies, sem evidência adicional de spawn dos três IDs ausentes. 18 linhas continuam fora dos resultados.
+- Fila de imagens 462 IDs (sem raster novo), 343 missões e 256 arquivos, sem APK novo. Validador/status e 17 suítes Python/JS locais aprovados; Chromium instalado apenas como wrapper sem executável, teste físico e interop Java não realizados. Próxima ação: chefes especiais das demais Ilusões e habilidades/segunda fonte dos três primeiros.
+
 ## Lote 1.30.29 — 01/01/2027
 
 - Pesquisa dos 15 pares restantes concluída pela ficha LATAM exata: 74/74 pares dos onze mapas (65 com entradas, nove sem publicação), 215 combinações, 412 taxas/ausências e 76 IDs distintos. Recuperação por link do mapa seguido de abertura da ficha na seção Drops; total publicado igual à soma das linhas extraídas. Nenhuma taxa ativa presumida.
