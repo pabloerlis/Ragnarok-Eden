@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.30.41** · **374** missões.
+- Catálogo: **1.30.42** · **377** missões.
 - Placas: **7/7**; pontos NPC/objeto cadastrados: **409/453**.
-- Monstros nomeados em missões e acessos: **392/554**; itens: **82/236**; mapas: **260/272**.
+- Monstros nomeados em missões e acessos: **392/554**; itens: **83/237**; mapas: **260/272**.
 - Arquivos raster locais/agrupados: **1241**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **11,598,587** bytes / 32 MiB.
+- Manifesto: **256/300** arquivos · **11,618,377** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -39,7 +39,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 | Entrega | 20 | — | 1/1 | — | 20/20 | 1/1 | 0 |
 | Especiais | 74 | 1/1 | 18/18 | 75/75 | 3/3 | 89/89 | 14 |
 | SJM | 22 | — | 22/22 | — | — | 23/23 | 1 |
-| Diárias | 47 | — | 136/161 | 49/85 | 18/40 | 46/50 | 61 |
+| Diárias | 50 | — | 137/163 | 54/92 | 19/41 | 47/51 | 62 |
 | Semanais | 1 | — | 0/2 | 0/4 | 0/4 | 1/1 | 0 |
 
 ## Fila de IDs estruturados
@@ -47,16 +47,16 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 - **652** IDs distintos sem imagem: NPC/objeto: 46, Monstros: 164, Itens: 442.
 - Objetos regionais sem ID numérico: **3/3** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.
 - **8** mapas sem imagem (códigos exatos), incluindo acessos independentes. Aparecem em mapPending; o recorte directPending só contém mapas das placas.
-- Ocorrências com imagem por classe de NPC/objeto scriptado, sem ID LATAM de navegação: **74** (separadas da contagem de IDs).
-- Destas ocorrências sem imagem, **18** são pontos de interação sem sprite próprio documentados; continuam sem captura de cenário.
-- Itens Éden sem identidade: 0; ocorrências ainda sem ID e sem imagem (episódios e rotas): 100.
+- Ocorrências com imagem por classe de NPC/objeto scriptado, sem ID LATAM de navegação: **86** (separadas da contagem de IDs).
+- Destas ocorrências sem imagem, **21** são pontos de interação sem sprite próprio documentados; continuam sem captura de cenário.
+- Itens Éden sem identidade: 0; ocorrências ainda sem ID e sem imagem (episódios e rotas): 115.
 
 ## Episódios e acessos
 
 | Episódio | IDs com imagem / identificados | Ocorrências sem ID e sem imagem |
 |---|---:|---:|
 | 17-1 | 32/32 | 2 |
-| 17-2 | 51/51 | 0 |
+| 17-2 | 50/52 | 0 |
 | 16-1 | 107/107 | 4 |
 | 16-2 | 194/194 | 13 |
 | novo-mundo | 3/3 | 0 |

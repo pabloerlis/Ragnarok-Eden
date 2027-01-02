@@ -91,6 +91,10 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.match(run('episodePage()'),/id="ep-17-2--daily--bioeletronica"[^>]*disabled/);
   assert.match(run('episodePage()'),/data-action="sheet-mission" data-id="daily-172-armazem"/);
   assert.match(run('episodePage()'),/data-action="sheet-mission" data-id="daily-172-subsolo"/);
+  assert.match(run('episodePage()'),/data-action="sheet-mission" data-id="daily-172-bioeletronica"/);
+  assert.match(run('episodePage()'),/data-action="sheet-mission" data-id="daily-172-faxina-usina"/);
+  assert.doesNotMatch(run('episodePage()'),/mob-20699\.png/);
+
   assert.match(run('episodePage()'),/O checklist deste episódio é independente da rota/);
 
   run('profile().level=160');tick(side);assert.equal(run('episodeChecks().has("'+side+'")'),true);

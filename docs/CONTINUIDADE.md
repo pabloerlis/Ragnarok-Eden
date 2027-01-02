@@ -1,5 +1,11 @@
 # Continuidade do Ragnarok Eden
 
+## 02/01/2027 — 1.30.42: diárias da Mansão de Varmunt
+
+- [Aventuras na Mansão — bROWiki LATAM](https://ragnaplace.com/en/ro/wiki/browiki/Aventuras_na_Mans%C3%A3o): Faxina no Esgoto (5.065.368/3.545.696 EXP) e Faxina na Usina (5.197.368/3.638.096), ambas 130+, 3 × 44 abates, 2 Vales por conjunto; Interferência Bioeletrônica (180+, 6.236.363/4.365.715 EXP, 1 Vale, 10 Chips). Reinício às 4h documentado, não verificado ao vivo.
+- Bellare #20688 tem EXP e alvo de caçada documentados; #20699 variante sem EXP para fins históricos, raster arquivado sem exibição. Fichas #20688 e #20692 completas (atributos, elemento, habilidades); [Sanare Viciada](https://latamro.com/monstro/20692/) drop base 20% e ficha de combate sem meta fictícia de abate. Item #1000225 tem imagem agrupada reutilizada; imagens destes dois monstros e da Faxineira ainda pendentes. Sem alterar IDs do episódio; entradas vinculadas à rota, checklists independentes.
+- 377 missões, 50 diárias, 1 semanal; 652 IDs gerais e 117 avançados sem imagem. Sem raster/APK novo. Testes locais; Android e Chromium não testados. Próxima ação: diárias de transmissores e biblioteca (RETOMADA.md).
+
 ## 02/01/2027 — 1.30.41: diárias do Armazém Tártaro
 
 - [Segredo no Armazém — bROWiki LATAM](https://ragnaplace.com/ja/ro/wiki/browiki/Segredo_no_Armaz%C3%A9m): Limpeza do Armazém (160+, 4.431.108/3.101.760 EXP, 1 Vale) e Vigiar o Subsolo (170+, 5.974.540/4.182.156 EXP, 2 Vales segundo a página específica; tabela geral cita 1). Ambas com 20 abates e Sibila #573. IDs 20682 (Sombrio 2) e 20637 (Neutro 2) confirmados no cadastro LATAM existente. Reuso de imagens e fichas exatas.

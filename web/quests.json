@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.41",
+  "version": "1.30.42",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-02",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -1284,7 +1284,8 @@
     "dailyMoonOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/131",
     "dailyFrozenVampireOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/138",
     "dailyTurtleOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/148",
-    "dailySeaLatamWiki": "https://wiki.latamro.com/wiki/Ilus%C3%A3o_do_Mar"
+    "dailySeaLatamWiki": "https://wiki.latamro.com/wiki/Ilus%C3%A3o_do_Mar",
+    "dailyMansionLATAM": "https://ragnaplace.com/en/ro/wiki/browiki/Aventuras_na_Mans%C3%A3o"
   },
   "quests": [
     {
@@ -19421,6 +19422,344 @@
         }
       ],
       "guideNote": "Aceite e entregue com Sibila no primeiro piso. Reinício diário; horário não confirmado. A página específica da missão indica 2 Vales Varmida; a tabela geral indica 1. Confira a recompensa no jogo."
+    },
+    {
+      "id": "daily-172-faxina-esgoto",
+      "name": "Faxina no Esgoto I–III",
+      "board": "Diárias",
+      "group": "17.2 · Mansão de Varmunt",
+      "kind": "daily",
+      "level": 130,
+      "maps": [
+        "ba_pw02"
+      ],
+      "npc": "Faxineira Ømega",
+      "npcCoord": "ba_in01 22 326",
+      "xpBase": 5065368,
+      "xpJob": 3545696,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMansionLATAM",
+        "advMap_ba_pw02"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Legado do Sábio",
+        "navi": "sp_cor 255/285",
+        "note": "Conclua Legado do Sábio até o registro de visitante da Mansão.",
+        "steps": [
+          {
+            "label": "Lukie no Distrito COR",
+            "navi": [
+              "sp_cor 255/285"
+            ]
+          },
+          {
+            "label": "Resgatar no esgoto",
+            "navi": [
+              "ba_pw02 93/93"
+            ]
+          },
+          {
+            "label": "Passagem pela Usina Mágica",
+            "navi": [
+              "ba_pw01 14/115"
+            ]
+          },
+          {
+            "label": "Chegar à Mansão",
+            "navi": [
+              "ba_in01 20/319"
+            ]
+          },
+          {
+            "label": "Encontrar Tamarin",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Registrar-se como convidado",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          }
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao"
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Venenum Poluído",
+          "count": 44,
+          "mobIds": [
+            20685
+          ],
+          "element": "Sombrio",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/20685/"
+        },
+        {
+          "action": "caçar",
+          "target": "Cãibra Poluído",
+          "count": 44,
+          "mobIds": [
+            20686
+          ],
+          "element": "Veneno",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/monstro/20686/"
+        },
+        {
+          "action": "caçar",
+          "target": "Cachoeira Poluída",
+          "count": 44,
+          "mobIds": [
+            20687
+          ],
+          "element": "Veneno",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/20687/"
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 1000103,
+          "name": "Vale Varmida",
+          "count": 2
+        }
+      ],
+      "guideNote": "Aceite os três registros de caçada I–III e conclua todos os 132 abates antes de entregar. EXP e Vales são a recompensa do conjunto, não de cada registro."
+    },
+    {
+      "id": "daily-172-faxina-usina",
+      "name": "Faxina na Usina I–III",
+      "board": "Diárias",
+      "group": "17.2 · Mansão de Varmunt",
+      "kind": "daily",
+      "level": 130,
+      "maps": [
+        "ba_pw01"
+      ],
+      "npc": "Faxineira Ømega",
+      "npcCoord": "ba_in01 22 326",
+      "xpBase": 5197368,
+      "xpJob": 3638096,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMansionLATAM",
+        "advMap_ba_pw01"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Legado do Sábio",
+        "navi": "sp_cor 255/285",
+        "note": "Conclua Legado do Sábio até o registro de visitante da Mansão.",
+        "steps": [
+          {
+            "label": "Lukie no Distrito COR",
+            "navi": [
+              "sp_cor 255/285"
+            ]
+          },
+          {
+            "label": "Resgatar no esgoto",
+            "navi": [
+              "ba_pw02 93/93"
+            ]
+          },
+          {
+            "label": "Passagem pela Usina Mágica",
+            "navi": [
+              "ba_pw01 14/115"
+            ]
+          },
+          {
+            "label": "Chegar à Mansão",
+            "navi": [
+              "ba_in01 20/319"
+            ]
+          },
+          {
+            "label": "Encontrar Tamarin",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Registrar-se como convidado",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          }
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao"
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Bellare Elite",
+          "count": 44,
+          "mobIds": [
+            20688
+          ],
+          "element": "Fantasma",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/monstro/20688/"
+        },
+        {
+          "action": "caçar",
+          "target": "Dolor Viciada",
+          "count": 44,
+          "mobIds": [
+            20689
+          ],
+          "element": "Fantasma",
+          "elementLevel": 1,
+          "elementSource": "https://latamro.com/monstro/20689/"
+        },
+        {
+          "action": "caçar",
+          "target": "Magia Liberta",
+          "count": 44,
+          "mobIds": [
+            20690
+          ],
+          "element": "Fantasma",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/20690/"
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 1000103,
+          "name": "Vale Varmida",
+          "count": 2
+        }
+      ],
+      "guideNote": "Aceite os três registros de caçada I–III e conclua todos os 132 abates antes de entregar. EXP e Vales são a recompensa do conjunto, não de cada registro."
+    },
+    {
+      "id": "daily-172-bioeletronica",
+      "name": "Interferência Bioeletrônica",
+      "board": "Diárias",
+      "group": "17.2 · Mansão de Varmunt",
+      "kind": "daily",
+      "level": 180,
+      "maps": [
+        "ba_pw03"
+      ],
+      "npc": "Eorfa",
+      "npcCoord": "ba_maison 79 278",
+      "xpBase": 6236363,
+      "xpJob": 4365715,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyMansionLATAM",
+        "advMap_ba_pw03"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Legado do Sábio",
+        "navi": "sp_cor 255/285",
+        "note": "Conclua Legado do Sábio e confirme acesso à Usina Mágica II (ba_pw03). A diária exige nível 180; a exigência exata do portal não foi confirmada.",
+        "steps": [
+          {
+            "label": "Lukie no Distrito COR",
+            "navi": [
+              "sp_cor 255/285"
+            ]
+          },
+          {
+            "label": "Resgatar no esgoto",
+            "navi": [
+              "ba_pw02 93/93"
+            ]
+          },
+          {
+            "label": "Passagem pela Usina Mágica",
+            "navi": [
+              "ba_pw01 14/115"
+            ]
+          },
+          {
+            "label": "Chegar à Mansão",
+            "navi": [
+              "ba_in01 20/319"
+            ]
+          },
+          {
+            "label": "Encontrar Tamarin",
+            "navi": [
+              "ba_maison 70/145"
+            ]
+          },
+          {
+            "label": "Registrar-se como convidado",
+            "navi": [
+              "ba_maison 74/150"
+            ]
+          }
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1"
+        ],
+        "alternativeRoute": "outra-dimensao"
+      },
+      "objectives": [
+        {
+          "action": "coletar",
+          "target": "Chip de Batata",
+          "count": 10
+        }
+      ],
+      "repeat": {
+        "frequency": "daily",
+        "resetHour": 4
+      },
+      "rewardItems": [
+        {
+          "id": 1000103,
+          "name": "Vale Varmida",
+          "count": 1
+        }
+      ],
+      "guideNote": "Colete 10 Chips de Batata de Sanare Viciada (#20692), na Usina Mágica II. Chance base de drop documentada: 20%. Não há meta de abates; entregue os itens a Eorfa.",
+      "collectionSources": [
+        {
+          "itemId": 1000225,
+          "mobId": 20692,
+          "percent": 20,
+          "map": "ba_pw03",
+          "source": "https://latamro.com/monstro/20692/"
+        }
+      ]
     }
   ],
   "mapLabels": {
@@ -20179,7 +20518,8 @@
     "dailyTwinOfficial": "LATAM · Ilusão das Gêmeas",
     "dailyMoonOfficial": "LATAM · Lua",
     "dailyFrozenVampireOfficial": "LATAM · Gelo e Vampiro",
-    "dailyTurtleOfficial": "LATAM · Tartaruga"
+    "dailyTurtleOfficial": "LATAM · Tartaruga",
+    "dailyMansionLATAM": "Aventuras na Mansão — bROWiki LATAM"
   },
   "mapMonsters": {
     "ecl_fild01": [
@@ -21852,7 +22192,7 @@
   },
   "routeDataAudit": {
     "date": "2026-12-21",
-    "elementsVerified": 365,
+    "elementsVerified": 371,
     "combatObjectives": 392,
     "elementsUnresolved": 46,
     "elementConflicts": 0,
@@ -21870,18 +22210,18 @@
     "monsterProfilesVerified": 345,
     "monsterProfileAuditDate": "2026-12-31",
     "campaignMonsterProfileAuditDate": "2027-01-01",
-    "campaignMonsterProfilesVerified": 106,
+    "campaignMonsterProfilesVerified": 108,
     "monsterDetailAuditDate": "2026-12-31",
     "monsterDetailedAttributesVerified": 345,
     "monsterSkillsVerified": 329,
     "monsterSkillRecords": 1275,
     "monsterSkillsUnpublished": 14,
     "monsterBehaviorVerified": 345,
-    "campaignMonsterSkillsVerified": 95,
-    "campaignMonsterSkillRecords": 494,
+    "campaignMonsterSkillsVerified": 97,
+    "campaignMonsterSkillRecords": 507,
     "campaignMonsterSkillsUnpublished": 10,
-    "campaignMonsterBehaviorVerified": 104,
-    "campaignMonsterDetailedAttributesVerified": 105,
+    "campaignMonsterBehaviorVerified": 106,
+    "campaignMonsterDetailedAttributesVerified": 107,
     "campaignMonsterDetailAuditDate": "2027-01-01"
   },
   "npcReferences": {
@@ -27232,6 +27572,11 @@
       "id": 25899,
       "url": "https://ragnaplace.com/pt/ro/latam/item/25899",
       "identitySource": "https://latamro.com/item/25899/"
+    },
+    "Chip de Batata": {
+      "id": 1000225,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1000225",
+      "identitySource": "https://ragnaplace.com/en/ro/wiki/browiki/Aventuras_na_Mans%C3%A3o"
     }
   },
   "dropRelations": {
@@ -57316,6 +57661,144 @@
         }
       ],
       "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3765/aventureiro"
+    },
+    "20688": {
+      "id": 20688,
+      "source": "https://latamro.com/monstro/20688/",
+      "name": "Bellare Elite",
+      "level": 143,
+      "hp": 295508,
+      "race": "Humano",
+      "size": "Médio",
+      "element": "Fantasma",
+      "classification": "Normal",
+      "hit": 464,
+      "flee": 426,
+      "expBase": 19701,
+      "expJob": 13790,
+      "attack": "1.795 – 2.568",
+      "magicAttack": "664 – 1.053",
+      "def": 383,
+      "mdef": 80,
+      "res": 0,
+      "mres": 0,
+      "range": 5,
+      "str": 108,
+      "agi": 121,
+      "vit": 80,
+      "int": 68,
+      "dex": 113,
+      "luk": 80,
+      "elementLevel": 1,
+      "detailSource": "https://latamro.com/monstro/20688/",
+      "behavior": [
+        "Agressivo"
+      ],
+      "skills": [
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 122,
+          "name": "Instalar Mina",
+          "code": "HT_BLASTMINE"
+        },
+        {
+          "id": 149,
+          "name": "Chutar Areia",
+          "code": "TF_SPRINKLESAND"
+        },
+        {
+          "id": 171,
+          "name": "Ataque em Múltiplos Golpes",
+          "code": "NPC_COMBOATTACK"
+        },
+        {
+          "id": 172,
+          "name": "Ataque Guiado",
+          "code": "NPC_GUIDEDATTACK"
+        },
+        {
+          "id": 177,
+          "name": "Ataque Cegante",
+          "code": "NPC_BLINDATTACK"
+        },
+        {
+          "id": 197,
+          "name": "Emoção",
+          "code": "NPC_EMOTION"
+        }
+      ],
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20688/bellare-elite"
+    },
+    "20692": {
+      "id": 20692,
+      "name": "Sanare Viciada",
+      "source": "https://latamro.com/monstro/20692/",
+      "detailSource": "https://latamro.com/monstro/20692/",
+      "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20692/sanare-viciada",
+      "level": 194,
+      "hp": 2979073,
+      "race": "Humano",
+      "size": "Médio",
+      "element": "Sagrado",
+      "elementLevel": 2,
+      "classification": "Normal",
+      "hit": 562,
+      "flee": 526,
+      "expBase": 198605,
+      "expJob": 139023,
+      "attack": "3.947 – 5.732",
+      "magicAttack": "2.184 – 3.721",
+      "mdef": 122,
+      "res": 0,
+      "mres": 0,
+      "range": 1,
+      "str": 184,
+      "agi": 168,
+      "vit": 103,
+      "int": 198,
+      "dex": 162,
+      "luk": 72,
+      "behavior": [
+        "Agressivo",
+        "Troca de alvo"
+      ],
+      "skills": [
+        {
+          "id": 26,
+          "name": "Teleporte",
+          "code": "AL_TELEPORT"
+        },
+        {
+          "id": 28,
+          "name": "Curar",
+          "code": "AL_HEAL"
+        },
+        {
+          "id": 156,
+          "name": "Luz Divina",
+          "code": "AL_HOLYLIGHT"
+        },
+        {
+          "id": 189,
+          "name": "Ataque de Elemento Sagrado",
+          "code": "NPC_HOLYATTACK"
+        },
+        {
+          "id": 197,
+          "name": "Emoção",
+          "code": "NPC_EMOTION"
+        },
+        {
+          "id": 338,
+          "name": "Cruz das Trevas",
+          "code": "NPC_DARKCROSS"
+        }
+      ],
+      "def": 503
     }
   },
   "illusionMapPopulations": {
@@ -68123,7 +68606,50 @@
           "int": 68,
           "dex": 113,
           "luk": 80,
-          "detailSource": "https://latamro.com/monstro/20688/"
+          "detailSource": "https://latamro.com/monstro/20688/",
+          "res": 0,
+          "mres": 0,
+          "behavior": [
+            "Agressivo"
+          ],
+          "skills": [
+            {
+              "id": 26,
+              "name": "Teleporte",
+              "code": "AL_TELEPORT"
+            },
+            {
+              "id": 122,
+              "name": "Instalar Mina",
+              "code": "HT_BLASTMINE"
+            },
+            {
+              "id": 149,
+              "name": "Chutar Areia",
+              "code": "TF_SPRINKLESAND"
+            },
+            {
+              "id": 171,
+              "name": "Ataque em Múltiplos Golpes",
+              "code": "NPC_COMBOATTACK"
+            },
+            {
+              "id": 172,
+              "name": "Ataque Guiado",
+              "code": "NPC_GUIDEDATTACK"
+            },
+            {
+              "id": 177,
+              "name": "Ataque Cegante",
+              "code": "NPC_BLINDATTACK"
+            },
+            {
+              "id": 197,
+              "name": "Emoção",
+              "code": "NPC_EMOTION"
+            }
+          ],
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20688/bellare-elite"
         },
         {
           "id": 20687,
@@ -68288,11 +68814,71 @@
           "element": "Fantasma",
           "elementLevel": 1,
           "level": 143,
-          "source": "https://ragnaplace.com/en/ro/latam/map/ba_pw01",
+          "source": "https://latamro.com/monstro/20688/",
           "idSource": "https://latamro.com/monstro/20688/",
           "hp": 295508,
           "race": "Humanoide",
-          "size": "Médio"
+          "size": "Médio",
+          "classification": "Normal",
+          "hit": 464,
+          "flee": 426,
+          "expBase": 19701,
+          "expJob": 13790,
+          "attack": "1.795 – 2.568",
+          "magicAttack": "664 – 1.053",
+          "def": 383,
+          "mdef": 80,
+          "res": 0,
+          "mres": 0,
+          "range": 5,
+          "str": 108,
+          "agi": 121,
+          "vit": 80,
+          "int": 68,
+          "dex": 113,
+          "luk": 80,
+          "detailSource": "https://latamro.com/monstro/20688/",
+          "behavior": [
+            "Agressivo"
+          ],
+          "skills": [
+            {
+              "id": 26,
+              "name": "Teleporte",
+              "code": "AL_TELEPORT"
+            },
+            {
+              "id": 122,
+              "name": "Instalar Mina",
+              "code": "HT_BLASTMINE"
+            },
+            {
+              "id": 149,
+              "name": "Chutar Areia",
+              "code": "TF_SPRINKLESAND"
+            },
+            {
+              "id": 171,
+              "name": "Ataque em Múltiplos Golpes",
+              "code": "NPC_COMBOATTACK"
+            },
+            {
+              "id": 172,
+              "name": "Ataque Guiado",
+              "code": "NPC_GUIDEDATTACK"
+            },
+            {
+              "id": 177,
+              "name": "Ataque Cegante",
+              "code": "NPC_BLINDATTACK"
+            },
+            {
+              "id": 197,
+              "name": "Emoção",
+              "code": "NPC_EMOTION"
+            }
+          ],
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20688/bellare-elite"
         },
         {
           "id": 20689,
@@ -71091,11 +71677,67 @@
           "element": "Sagrado",
           "elementLevel": 2,
           "level": 194,
-          "source": "https://ragnaplace.com/pt/ro/latam/map/ba_pw03",
+          "source": "https://latamro.com/monstro/20692/",
           "idSource": "https://latamro.com/monstro/20692/",
           "hp": 2979073,
           "race": "Humanoide",
-          "size": "Médio"
+          "size": "Médio",
+          "detailSource": "https://latamro.com/monstro/20692/",
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20692/sanare-viciada",
+          "classification": "Normal",
+          "hit": 562,
+          "flee": 526,
+          "expBase": 198605,
+          "expJob": 139023,
+          "attack": "3.947 – 5.732",
+          "magicAttack": "2.184 – 3.721",
+          "mdef": 122,
+          "res": 0,
+          "mres": 0,
+          "range": 1,
+          "str": 184,
+          "agi": 168,
+          "vit": 103,
+          "int": 198,
+          "dex": 162,
+          "luk": 72,
+          "behavior": [
+            "Agressivo",
+            "Troca de alvo"
+          ],
+          "skills": [
+            {
+              "id": 26,
+              "name": "Teleporte",
+              "code": "AL_TELEPORT"
+            },
+            {
+              "id": 28,
+              "name": "Curar",
+              "code": "AL_HEAL"
+            },
+            {
+              "id": 156,
+              "name": "Luz Divina",
+              "code": "AL_HOLYLIGHT"
+            },
+            {
+              "id": 189,
+              "name": "Ataque de Elemento Sagrado",
+              "code": "NPC_HOLYATTACK"
+            },
+            {
+              "id": 197,
+              "name": "Emoção",
+              "code": "NPC_EMOTION"
+            },
+            {
+              "id": 338,
+              "name": "Cruz das Trevas",
+              "code": "NPC_DARKCROSS"
+            }
+          ],
+          "def": 503
         },
         {
           "id": 20693,

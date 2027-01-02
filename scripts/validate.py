@@ -214,6 +214,10 @@ for q in quests:
             require("elementLevel" not in o and "elementSource" not in o, f"Metadados isolados de elemento: {qid}")
     for k in ("xpBase","xpJob","coins"):
         require(integer(q.get(k)), f"{k} inválido: {qid}")
+    if "collectionSources" in q:
+        require(kind=="daily" and isinstance(q["collectionSources"],list) and q["collectionSources"],f"Fontes de coleta inválidas: {qid}")
+        for c in q["collectionSources"]:
+            require(c["itemId"] in [data["itemReferences"][o["target"]]["id"] for o in objs if o["action"]=="coletar"] and c["map"] in q["maps"] and c["mobId"] in {v["id"] for v in data["boardMapMonsters"][c["map"]]["entries"]} and str(c["mobId"]) in data["campaignMonsterProfiles"] and c["source"]==f"https://latamro.com/monstro/{c['mobId']}/" and 0<c["percent"]<=100,f"Drop de coleta inválido: {qid}")
     if "rewardItems" in q:
         rewards=q["rewardItems"]
         require(kind=="daily" and isinstance(rewards,list) and rewards and all(isinstance(r,dict) and integer(r.get("id"),1) and nonempty(r.get("name")) and integer(r.get("count"),1) for r in rewards) and len({r["id"] for r in rewards})==len(rewards),f"Itens de recompensa inválidos: {qid}")
@@ -655,6 +659,15 @@ for code, pop in populations.items():
 print(f"Fichas de combate da população: {len(population_ids)}/{len(population_ids)} IDs; {sum(bool(all_profiles[i].get('skills')) for i in population_ids)} com habilidades, {sum(all_profiles[i].get('skillsStatus')=='unpublished' for i in population_ids)} sem dados publicados.")
 print(f"Fichas de combate dos episódios: {len(episode_ids)}/{len(episode_ids)} IDs; acessos: {len(access_ids)}/{len(access_ids)} IDs; {len(campaign_profiles)} fichas exclusivas.")
 episode_images = set()
+# Retired exact-ID raster retained for backward-compatible historical assets, never rendered as a quest target.
+for v in episode_catalog.get("archivedVisuals",[]):
+    ident=v.get("id")
+    require(v.get("kind")=="mob" and integer(ident,1) and nonempty(v.get("reason")) and v.get("url")==f"https://ragnaplace.com/pt/ro/latam/mob/{ident}", "Imagem histórica inválida")
+    img=v.get("image",{})
+    require(img.get("path")==f"assets/episode-visuals/mob-{ident}.png" and nonempty(img.get("source")) and nonempty(img.get("permission")), "Proveniência histórica inválida")
+    check_png(asset_file(img["path"]))
+    episode_images.add(img["path"])
+
 known_bundle_keys = {"object:"+ident for ident in object_refs} | {f"npc:{ref['id']}" for ref in [*npc_refs.values(), *board_refs.values()]} | {f"mob:{ref['id']}" for ref in monster_refs.values()}
 known_bundle_keys.update("map:"+m for m in bundle_map_codes)
 known_bundle_keys.update(f"item:{ref['id']}" for ref in item_refs.values())

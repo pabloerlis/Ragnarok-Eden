@@ -626,7 +626,7 @@ function populationImage(v){
   if(direct)return direct;
   const path='assets/episode-visuals/mob-'+v.id+'.png';
   if(Object.prototype.hasOwnProperty.call(window.EdenPackedVisuals||{},path))return '<img class="monster-thumbnail" src="'+esc(visualAssetSrc(path))+'" alt="" width="56" height="56" loading="lazy" decoding="async">';
-  const name=Object.keys(db?.monsterReferences||{}).find(n=>db.monsterReferences[n].id===v.id&&window.EdenMobSprites?.[n]);
+  const name=Object.keys(window.EdenMobSprites||{}).find(n=>(db?.monsterReferences?.[n]?.id??db?.monsterProfiles?.[n]?.id)===v.id);
   return name?monsterThumbnail({action:'caçar',target:name}):'';
 }
 // Format identical groups compactly without merging or losing their counts.
@@ -783,7 +783,7 @@ function agencyEnrollment(q){
 function repeatInfo(q){
   const r=q.repeat;
   if(!r)return '';
-  return '<div class="repeat-info"><strong>'+(q.objectives.some(o=>o.action==='caçar')?'Caçada repetível':'Missão repetível')+(r.frequency==='weekly'?' · semanal':' · diária')+(q.boss?(q.weeklyGuide?' · Chefe':' · MVP'):'')+'</strong><p>'+(r.frequency==='weekly'?'Dia de reinício não confirmado; inicie novo ciclo somente após a nova missão no jogo. ':r.resetHour!=null?'Reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (horário do servidor). ':'')+(r.resetItem?'Reinício antecipado com '+r.resetCount+' Águas Minerais no agente.':'Confira a liberação de um novo ciclo no jogo.')+'</p><small>Solicitante: '+esc(q.npc)+'</small><div class="map-line">'+mapButton(q.npcCoord)+'</div>'+(npcReferenceLink(q.npcCoord)||'')+agencyEnrollment(q)+(q.deliveryCoord?'<small>Entrega: '+esc(q.deliveryNpc||'')+'</small><div class="map-line">'+mapButton(q.deliveryCoord)+'</div>'+npcReferenceLink(q.deliveryCoord):'')+'</div>';
+  return '<div class="repeat-info"><strong>'+(q.objectives.some(o=>o.action==='caçar')?'Caçada repetível':'Missão repetível')+(r.frequency==='weekly'?' · semanal':' · diária')+(q.boss?(q.weeklyGuide?' · Chefe':' · MVP'):'')+'</strong><p>'+(r.frequency==='weekly'?'Dia de reinício não confirmado; inicie novo ciclo somente após a nova missão no jogo. ':r.resetHour!=null?'Reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (horário do servidor). ':'')+(r.resetItem?'Reinício antecipado com '+r.resetCount+' Águas Minerais no agente.':'Confira a liberação de um novo ciclo no jogo.')+'</p><small>Solicitante: '+esc(q.npc)+'</small><div class="map-line">'+mapButton(q.npcCoord)+'</div>'+(npcReferenceLink(q.npcCoord)||'<small class="muted">Imagem do solicitante pendente</small>')+agencyEnrollment(q)+(q.deliveryCoord?'<small>Entrega: '+esc(q.deliveryNpc||'')+'</small><div class="map-line">'+mapButton(q.deliveryCoord)+'</div>'+npcReferenceLink(q.deliveryCoord):'')+'</div>';
 }
 function opportunityOrigin(q,maps=q.maps){
   const available=q.kind!=='delivery'&&q.mapEvidence==='source'?(maps||[]):[];
@@ -849,7 +849,7 @@ function monsterThumbnail(o) {
     if(!ref||!Number.isInteger(ref.id)||ref.id<1)return '';
     const img=ref.image;
     if(img?.path==='assets/items/'+ref.id+'.png')return '<img class="monster-thumbnail" src="'+esc(visualAssetSrc(img.path))+'" alt="" width="56" height="56" loading="lazy" decoding="async">';
-    return privateVisualThumbnail('item',ref.id,o.target);
+    return dropItemImage({id:ref.id,name:o.target});
   }
   if(o.action!=='caçar'||o.anyMonster)return '';
   const refs=db?.monsterReferences;const ref=refs&&Object.prototype.hasOwnProperty.call(refs,o.target)?refs[o.target]:null;
@@ -988,6 +988,14 @@ function entityCombatCards(entities){
     if(p&&p.id===id)cards.push(renderCombatCard(combatInfo(v.name,p.element,p.elementLevel,p,p.source)));
   }
   return cards.length?'<div class="combat-panel" aria-label="Ficha de combate dos monstros da etapa">'+cards.join('')+'</div>':'';
+}
+function collectionSourcePanel(q){
+  const rows=(q.collectionSources||[]).map(c=>{
+    const p=db?.campaignMonsterProfiles?.[c.mobId];if(!p)return '';
+    const image=populationImage(p);
+    return '<div class="combat-support"><small>Drop base: '+number(c.percent)+'% · '+esc(db.mapLabels?.[c.map]||c.map)+' · não é objetivo de abates</small>'+renderCombatCard(combatInfo(p.name,p.element,p.elementLevel,p,p.source),image||'<small class="muted">Imagem pendente</small>')+externalLink(c.source,'Fonte LATAM do drop')+'</div>';
+  }).filter(Boolean);
+  return rows.length?'<section class="combat-panel"><h3>Monstros que fornecem os itens</h3>'+rows.join('')+'</section>':'';
 }
 function monsterCombatPanel(quest){
   const targets=new Map();
@@ -1144,7 +1152,7 @@ function card(q,forceOpen=false,rewardKind='base',sheet=false) {
 
   return start+'<div class="quest-body" id="'+(sheet?'sheet-':'')+'quest-body-'+id+'">'+
     '<div class="quest-context"><span>'+esc(title)+'</span></div>'+
-    '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+weeklyChoice(q)+nums+monsterReferenceLinks(q)+pendingItemLinks(q)+'</div>'+monsterCombatPanel(q)+
+    '<div class="obj-list" role="group" aria-label="Objetivos de '+esc(q.name)+'"><div class="obj-summary"><span>Objetivos</span><span>'+(e.delivered&&checkedCount<q.objectives.length?'Entrega registrada':checkedCount+' de '+q.objectives.length)+'</span></div>'+weeklyChoice(q)+nums+monsterReferenceLinks(q)+pendingItemLinks(q)+'</div>'+monsterCombatPanel(q)+collectionSourcePanel(q)+
     '<div class="map-section"><div class="map-section-heading"><span>'+(q.kind==='delivery'?'Local da entrega':'Mapa'+(q.maps.length>1?'s':''))+'</span><span class="evidence '+(mapSourced?'sourced':'suggested')+'">'+esc(mapBadge)+'</span></div><div class="map-line">'+(q.maps.length?q.maps.map(m=>gitVisualThumbnail('map',m,db.mapLabels?.[m]||m)+mapButton(m)+(sheet?'<button class="sheet-map-open" data-action="sheet-map" data-id="'+id+'" data-map="'+esc(m)+'">Ver mapa ›</button>':'')+pendingMapLink(m)).join(''):'<span class="muted">Mapa a confirmar</span>')+'</div></div>'+
     '<div class="access-row">'+accessTag(q)+'</div>'+(q.board==='130+'?boardMapMonsterVisuals(q):'')+
     (review?'<p class="review-note">'+esc(review)+'</p>':'')+

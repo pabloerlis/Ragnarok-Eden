@@ -2112,7 +2112,7 @@
           "minLevel": 130,
           "requirement": "Registro de visitante liberado.",
           "text": "Aceite as três missões. Na Estação de Esgoto (ba_pw02) derrote 44 Cachoeira Poluída, 44 Cãibra Poluído e 44 Venenum Poluído. A entrega exige as três contagens completas.",
-          "reward": "2 Vale Varmida pelo conjunto",
+          "reward": "2 Vale Varmida · 5.065.368 EXP base · 3.545.696 EXP classe pelo conjunto I–III",
           "navi": [
             "ba_in01 22/326"
           ],
@@ -2149,8 +2149,20 @@
                 "source": "https://render.ragnaplace.com/c/gateway-laro_job-20685_action-0_enableShadow-false.png",
                 "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
               }
+            },
+            {
+              "kind": "item",
+              "name": "Vale Varmida",
+              "id": 1000103,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000103",
+              "image": {
+                "path": "assets/episode-visuals/item-1000103.png",
+                "source": "https://static.divine-pride.net/images/items/collection/1000103.png",
+                "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             }
-          ]
+          ],
+          "plannerQuestId": "daily-172-faxina-esgoto"
         },
         {
           "id": "faxina-usina",
@@ -2159,7 +2171,7 @@
           "minLevel": 130,
           "requirement": "Registro de visitante liberado.",
           "text": "Na Usina Mágica (ba_pw01), elimine 44 Bellare Elite, 44 Dolor Viciada e 44 Magia Liberta. Retorne após completar as três.",
-          "reward": "2 Vale Varmida pelo conjunto",
+          "reward": "2 Vale Varmida · 5.197.368 EXP base · 3.638.096 EXP classe pelo conjunto I–III",
           "navi": [
             "ba_in01 22/326"
           ],
@@ -2167,13 +2179,8 @@
             {
               "kind": "mob",
               "name": "Bellare Elite",
-              "id": 20699,
-              "url": "https://ragnaplace.com/pt/ro/latam/mob/20699",
-              "image": {
-                "path": "assets/episode-visuals/mob-20699.png",
-                "source": "https://render.ragnaplace.com/c/gateway-laro_job-20699_action-0_enableShadow-false.png",
-                "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
-              }
+              "id": 20688,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20688"
             },
             {
               "kind": "mob",
@@ -2196,8 +2203,20 @@
                 "source": "https://render.ragnaplace.com/c/gateway-laro_job-20690_action-0_enableShadow-false.png",
                 "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
               }
+            },
+            {
+              "kind": "item",
+              "name": "Vale Varmida",
+              "id": 1000103,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000103",
+              "image": {
+                "path": "assets/episode-visuals/item-1000103.png",
+                "source": "https://static.divine-pride.net/images/items/collection/1000103.png",
+                "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             }
-          ]
+          ],
+          "plannerQuestId": "daily-172-faxina-usina"
         },
         {
           "id": "pitayas",
@@ -2275,7 +2294,7 @@
           "minLevel": 180,
           "requirement": "Usina Mágica II; nível 180.",
           "text": "Consiga 10 Chips de Batata na Usina Mágica II (ba_pw03) e entregue a Eorfa.",
-          "reward": "1 Vale Varmida",
+          "reward": "1 Vale Varmida · 6.236.363 EXP base · 4.365.715 EXP classe",
           "navi": [
             "ba_maison 79/278"
           ],
@@ -2290,8 +2309,26 @@
                 "source": "https://static.divine-pride.net/images/items/collection/1000225.png",
                 "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
               }
+            },
+            {
+              "kind": "mob",
+              "name": "Sanare Viciada",
+              "id": 20692,
+              "url": "https://ragnaplace.com/pt/ro/latam/mob/20692"
+            },
+            {
+              "kind": "item",
+              "name": "Vale Varmida",
+              "id": 1000103,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000103",
+              "image": {
+                "path": "assets/episode-visuals/item-1000103.png",
+                "source": "https://static.divine-pride.net/images/items/collection/1000103.png",
+                "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             }
-          ]
+          ],
+          "plannerQuestId": "daily-172-bioeletronica"
         },
         {
           "id": "tracas",
@@ -10038,6 +10075,20 @@
           "url": "https://ragnaplace.com/pt/ro/latam/map/ra_temple"
         }
       ]
+    }
+  ],
+  "archivedVisuals": [
+    {
+      "kind": "mob",
+      "name": "Bellare Elite",
+      "id": 20699,
+      "url": "https://ragnaplace.com/pt/ro/latam/mob/20699",
+      "image": {
+        "path": "assets/episode-visuals/mob-20699.png",
+        "source": "https://render.ragnaplace.com/c/gateway-laro_job-20699_action-0_enableShadow-false.png",
+        "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
+      },
+      "reason": "Variante G_BELLARE3 sem EXP: não é o alvo 20688 da Faxina na Usina. Mantida apenas como registro do raster histórico, sem exibição."
     }
   ]
 }

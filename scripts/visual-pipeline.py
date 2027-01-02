@@ -187,6 +187,9 @@ def inventory(repo, include_access=True):
             record("npc",ref["name"],f"npc:{ref['id']}",bool(ref.get("image")))
         for obj in quest.get("regionalObjects",[]):
             record("npc",obj["name"],"object:"+obj["objectKey"] if obj.get("objectKey") else None)
+        for c in quest.get("collectionSources",[]):
+            p=catalog["campaignMonsterProfiles"][str(c["mobId"])]
+            record("mob",p["name"],f"mob:{c['mobId']}")
         for item in quest.get("rewardItems",[]):
             record("item",item["name"],f"item:{item['id']}")
         for obj in quest["objectives"]:
