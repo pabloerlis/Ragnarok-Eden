@@ -120,6 +120,12 @@ for a in standalone_accesses:
     require(isinstance(a.get("sources"), list) and bool(a["sources"]) and all(k in sources for k in a["sources"]), f"Fontes de acesso inválidas: {aid}")
     require(isinstance(a.get("steps"), list) and bool(a["steps"]) and all(nonempty(step.get("label")) and isinstance(step.get("navi"), list) and all(coordinate(c) for c in step["navi"]) for step in a["steps"]), f"Etapas independentes inválidas: {aid}")
     require(all(v.get("kind") in ("mob", "item", "npc") and integer(v.get("id"), 1) and nonempty(v.get("name")) and nonempty(v.get("role")) and (coordinate(v.get("coord")) and nonempty(v.get("identitySource")) and "count" not in v if v["kind"]=="npc" else integer(v.get("count"), 1)) and v.get("url") == f"https://ragnaplace.com/pt/ro/latam/{v['kind']}/{v['id']}" for v in a.get("visuals", [])), f"Entidades de acesso inválidas: {aid}")
+    if "weekly" in a:
+        w=a["weekly"]
+        require(aid=="ilusao-labirinto" and w["source"] in a["sources"] and w["count"]==1 and w["xpBase"]==2500000 and w["xpJob"]==1625000,"Purificações semanais inválidas")
+        require(all(coordinate(w[f]) and data["npcReferences"].get(w[f],{}).get("name")==w[n] for f,n in (("coord","npc"),("deliveryCoord","deliveryNpc"))),"NPC semanal inválido")
+        variants=w["variants"]
+        require(len(variants)==4 and [v["mobId"] for v in variants]==list(range(20521,20525)) and [v["reward"]["id"] for v in variants]==list(range(25781,25785)) and all(v["reward"]["count"]==3 and nonempty(v["reward"]["name"]) and v["name"]=="Purificar "+next(b["name"] for b in data["illusionSpecialBosses"]["prt_mz03_i"] if b["id"]==v["mobId"]) for v in variants),"Alternativas semanais inválidas")
     if "agency" in a:
         r=a["agency"]
         require(integer(r.get("level"),a["level"]) and r["level"]<=300 and coordinate(r.get("coord")) and r.get("map") in a["maps"] and nonempty(r.get("npc")) and r.get("count")==100 and r.get("resetHour")==4 and integer(r.get("xpBase"),1) and integer(r.get("xpJob"),1), f"Agência inválida: {aid}")

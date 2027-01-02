@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.37",
+  "version": "1.30.38",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-02",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -1283,7 +1283,8 @@
     "dailyTwinOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/232",
     "dailyMoonOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/131",
     "dailyFrozenVampireOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/138",
-    "dailyTurtleOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/148"
+    "dailyTurtleOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/148",
+    "dailySeaLatamWiki": "https://wiki.latamro.com/wiki/Ilus%C3%A3o_do_Mar"
   },
   "quests": [
     {
@@ -16825,7 +16826,14 @@
       ],
       "repeat": {
         "frequency": "daily"
-      }
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
     },
     {
       "id": "daily-bear-desastrosos",
@@ -16895,7 +16903,14 @@
       ],
       "repeat": {
         "frequency": "daily"
-      }
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
     },
     {
       "id": "daily-bear-iluminado",
@@ -16934,7 +16949,14 @@
       "repeat": {
         "frequency": "daily"
       },
-      "boss": true
+      "boss": true,
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
     },
     {
       "id": "daily-sea-criaturas",
@@ -16989,7 +17011,14 @@
       ],
       "repeat": {
         "frequency": "daily"
-      }
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
     },
     {
       "id": "daily-sea-peixes",
@@ -17044,7 +17073,14 @@
       ],
       "repeat": {
         "frequency": "daily"
-      }
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
     },
     {
       "id": "daily-sea-especies",
@@ -17091,7 +17127,14 @@
       ],
       "repeat": {
         "frequency": "daily"
-      }
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
     },
     {
       "id": "daily-twin-mesma",
@@ -17544,7 +17587,15 @@
       "repeat": {
         "frequency": "daily"
       },
-      "deliveryCoord": "prt_maze01 101 25"
+      "deliveryCoord": "prt_maze01 101 25",
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ],
+      "deliveryNpc": "Silvano"
     },
     {
       "id": "daily-maze-andrea-ii",
@@ -17583,7 +17634,15 @@
       "repeat": {
         "frequency": "daily"
       },
-      "deliveryCoord": "prt_maze01 101 25"
+      "deliveryCoord": "prt_maze01 101 25",
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ],
+      "deliveryNpc": "Silvano"
     },
     {
       "id": "daily-maze-agnes-i",
@@ -17622,7 +17681,15 @@
       "repeat": {
         "frequency": "daily"
       },
-      "deliveryCoord": "prt_maze01 101 25"
+      "deliveryCoord": "prt_maze01 101 25",
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ],
+      "deliveryNpc": "Silvano"
     },
     {
       "id": "daily-maze-agnes-ii",
@@ -17661,7 +17728,15 @@
       "repeat": {
         "frequency": "daily"
       },
-      "deliveryCoord": "prt_maze01 101 25"
+      "deliveryCoord": "prt_maze01 101 25",
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ],
+      "deliveryNpc": "Silvano"
     },
     {
       "id": "daily-maze-silvano-i",
@@ -17700,7 +17775,15 @@
       "repeat": {
         "frequency": "daily"
       },
-      "deliveryCoord": "prt_maze01 101 25"
+      "deliveryCoord": "prt_maze01 101 25",
+      "rewardItems": [
+        {
+          "id": 25781,
+          "name": "Pequena Vela Decorativa",
+          "count": 1
+        }
+      ],
+      "deliveryNpc": "Silvano"
     },
     {
       "id": "daily-maze-silvano-ii",
@@ -17739,7 +17822,15 @@
       "repeat": {
         "frequency": "daily"
       },
-      "deliveryCoord": "prt_maze01 101 25"
+      "deliveryCoord": "prt_maze01 101 25",
+      "rewardItems": [
+        {
+          "id": 25782,
+          "name": "Saco de Remédios",
+          "count": 1
+        }
+      ],
+      "deliveryNpc": "Silvano"
     },
     {
       "id": "daily-maze-cecilia-i",
@@ -17778,7 +17869,15 @@
       "repeat": {
         "frequency": "daily"
       },
-      "deliveryCoord": "prt_maze01 101 25"
+      "deliveryCoord": "prt_maze01 101 25",
+      "rewardItems": [
+        {
+          "id": 25783,
+          "name": "Tigela de Água",
+          "count": 1
+        }
+      ],
+      "deliveryNpc": "Silvano"
     },
     {
       "id": "daily-maze-cecilia-ii",
@@ -17817,7 +17916,15 @@
       "repeat": {
         "frequency": "daily"
       },
-      "deliveryCoord": "prt_maze01 101 25"
+      "deliveryCoord": "prt_maze01 101 25",
+      "rewardItems": [
+        {
+          "id": 25784,
+          "name": "Lanterna Fraca",
+          "count": 1
+        }
+      ],
+      "deliveryNpc": "Silvano"
     },
     {
       "id": "daily-moon-verdade",
@@ -18620,6 +18727,51 @@
         }
       ],
       "guideNote": "Cinco espécies e coleta conforme guia LATAM; confirme os contadores no diário. "
+    },
+    {
+      "id": "daily-sea-essencias",
+      "name": "Amostra de Essências",
+      "board": "Diárias",
+      "group": "Ilusão do Mar",
+      "kind": "daily",
+      "level": 140,
+      "maps": [
+        "iz_d04_i"
+      ],
+      "npc": "Jeremias",
+      "npcCoord": "iz_d04_i 127 228",
+      "xpBase": 4441860,
+      "xpJob": 3109300,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailySea",
+        "dailySeaWiki",
+        "dailySeaLatamWiki"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão do Mar",
+        "note": "Conclua a missão de acesso da Ilusão do Mar, iniciada com Gael em Izlude (132, 49)."
+      },
+      "objectives": [
+        {
+          "action": "coletar",
+          "target": "Essência Abismal",
+          "count": 10,
+          "note": "Drops cadastrados: Sropho, Obeaune, Deviace, Marse e Tritão Abismal a 2,5% cada no primeiro piso; sem bônus."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
     }
   ],
   "mapLabels": {
@@ -25823,6 +25975,18 @@
       "name": "Antônio",
       "url": "https://ragnaplace.com/pt/ro/latam/npc/1765",
       "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/1765/antonio"
+    },
+    "prt_maze01 97/25": {
+      "id": 6414,
+      "name": "Agnes",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6414",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6414"
+    },
+    "prt_maze01 101/25": {
+      "id": 6415,
+      "name": "Silvano",
+      "url": "https://ragnaplace.com/pt/ro/latam/npc/6415",
+      "identitySource": "https://ragnaplace.com/pt/ro/latam/npc/6415"
     }
   },
   "boardReferences": {
@@ -26414,6 +26578,11 @@
         "source": "https://latamro.com/img/colecao/1068.png",
         "provenance": "Arquivo histórico já publicado no catálogo 1.26.7."
       }
+    },
+    "Essência Abismal": {
+      "id": 25899,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25899",
+      "identitySource": "https://latamro.com/item/25899/"
     }
   },
   "dropRelations": {
@@ -30769,7 +30938,8 @@
       "sources": [
         "illus-labirinto",
         "illus-catalog",
-        "illus-agency"
+        "illus-agency",
+        "dailyMaze"
       ],
       "agency": {
         "level": 170,
@@ -30780,6 +30950,54 @@
         "xpBase": 35000000,
         "xpJob": 22750000,
         "resetHour": 4
+      },
+      "weekly": {
+        "npc": "Agnes",
+        "coord": "prt_maze01 97/25",
+        "deliveryNpc": "Silvano",
+        "deliveryCoord": "prt_maze01 101/25",
+        "xpBase": 2500000,
+        "xpJob": 1625000,
+        "count": 1,
+        "variants": [
+          {
+            "name": "Purificar Andrea",
+            "mobId": 20521,
+            "reward": {
+              "id": 25781,
+              "name": "Pequena Vela Decorativa",
+              "count": 3
+            }
+          },
+          {
+            "name": "Purificar Agnes",
+            "mobId": 20522,
+            "reward": {
+              "id": 25782,
+              "name": "Saco de Remédios",
+              "count": 3
+            }
+          },
+          {
+            "name": "Purificar Silvano",
+            "mobId": 20523,
+            "reward": {
+              "id": 25783,
+              "name": "Tigela de Água",
+              "count": 3
+            }
+          },
+          {
+            "name": "Purificar Cecília",
+            "mobId": 20524,
+            "reward": {
+              "id": 25784,
+              "name": "Lanterna Fraca",
+              "count": 3
+            }
+          }
+        ],
+        "source": "dailyMaze"
       }
     }
   ],

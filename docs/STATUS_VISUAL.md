@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.30.37** · **361** missões.
-- Placas: **7/7**; pontos NPC/objeto cadastrados: **409/451**.
-- Monstros nomeados em missões e acessos: **388/550**; itens: **81/231**; mapas: **260/272**.
+- Catálogo: **1.30.38** · **362** missões.
+- Placas: **7/7**; pontos NPC/objeto cadastrados: **409/453**.
+- Monstros nomeados em missões e acessos: **388/550**; itens: **81/235**; mapas: **260/272**.
 - Arquivos raster locais/agrupados: **1241**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **11,564,097** bytes / 32 MiB.
+- Manifesto: **256/300** arquivos · **11,570,694** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -39,11 +39,11 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 | Entrega | 20 | — | 1/1 | — | 20/20 | 1/1 | 0 |
 | Especiais | 74 | 1/1 | 18/18 | 75/75 | 3/3 | 89/89 | 14 |
 | SJM | 22 | — | 22/22 | — | — | 23/23 | 1 |
-| Diárias | 35 | — | 10/22 | 34/51 | 0/16 | 6/10 | 2 |
+| Diárias | 36 | — | 10/22 | 34/51 | 0/22 | 6/10 | 1 |
 
 ## Fila de IDs estruturados
 
-- **646** IDs distintos sem imagem: NPC/objeto: 44, Monstros: 164, Itens: 438.
+- **652** IDs distintos sem imagem: NPC/objeto: 46, Monstros: 164, Itens: 442.
 - Objetos regionais sem ID numérico: **3/3** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.
 - **8** mapas sem imagem (códigos exatos), incluindo acessos independentes. Aparecem em mapPending; o recorte directPending só contém mapas das placas.
 - Ocorrências com imagem por classe de NPC/objeto scriptado, sem ID LATAM de navegação: **66** (separadas da contagem de IDs).
@@ -73,7 +73,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 | Ilusão do Ursinho | 5/8 | 9/9 | 3/14 | 3/3 | 0 |
 | Ilusão das Gêmeas | 9/10 | 3/10 | 0/1 | 1/2 | 0 |
 | Ilusão de Luanda | 3/11 | 6/8 | — | 2/2 | 0 |
-| Ilusão do Labirinto | 2/9 | 8/13 | 1/30 | 3/4 | 0 |
+| Ilusão do Labirinto | 2/11 | 8/13 | 1/34 | 3/4 | 0 |
 
 ## População documentada das Ilusões
 

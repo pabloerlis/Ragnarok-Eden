@@ -173,6 +173,7 @@
     for(const r of Object.values(catalog?.boardReferences||{}))add('npc',r.id,r.name,r.url);
     for(const [name,r] of Object.entries(catalog?.monsterReferences||{}))add('mob',r.id,name,r.url);
     for(const [name,r] of Object.entries(catalog?.itemReferences||{}))add('item',r.id,name,r.url);
+    for(const q of catalog?.quests||[])for(const r of q.rewardItems||[])add('item',r.id,r.name,'https://ragnaplace.com/pt/ro/latam/item/'+r.id);
     // Map codes are exact identifiers too. Preserve the catalogue's existing
     // source when compatible, otherwise use a canonical database reference.
     const mapCodes=new Set([...(catalog?.quests||[]).flatMap(q=>q.maps||[]),...(catalog?.standaloneAccesses||[]).flatMap(a=>[...(a.maps||[]),a.navi?.split(' ')[0],...(a.steps||[]).flatMap(s=>(s.navi||[]).map(c=>c.split(' ')[0]))]).filter(Boolean)]);

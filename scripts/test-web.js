@@ -727,7 +727,19 @@ setImmediate(()=>{
 
   run("delete window.EdenPackedVisuals;delete window.EdenMobSprites");
 
-  assert.equal(Object.keys(data.itemReferences).length,59);
+  assert.equal(Object.keys(data.itemReferences).length,60);
+  const sea=data.quests.find(q=>q.id==='daily-sea-essencias');
+  assert.equal(sea.objectives[0].target,'Essência Abismal');
+  assert.equal(sea.objectives[0].count,10);
+  assert.equal(sea.xpBase,4441860);
+  assert.equal(sea.rewardItems[0].id,25271);
+  assert.equal(data.quests.filter(q=>q.group==='Ilusão do Mar'&&q.kind==='daily').length,4);
+  assert.match(run("repeatInfo(db.quests.find(q=>q.id==='daily-maze-silvano-i'))"),/Entrega: Silvano/);
+  const weekly=run("illusionWeekly(db.standaloneAccesses.find(a=>a.id==='ilusao-labirinto'))");
+  assert.match(weekly,/apenas uma das quatro/);
+  for(const n of ['Andrea','Agnes','Silvano','Cecília'])assert.match(weekly,new RegExp('Purificar '+n));
+  assert.match(weekly,/3 × Lanterna Fraca/);
+  assert.equal(data.quests.filter(q=>q.group==='Ilusão do Labirinto'&&q.name.startsWith('Purificar ')).length,0);
   const frozen=data.quests.find(q=>q.id==='daily-frozen-sort');
   assert.equal(frozen.objectives.length,2);
   assert.equal(frozen.objectives[1].count,10);
@@ -736,7 +748,7 @@ setImmediate(()=>{
   assert.match(run("monsterCombatPanel(db.quests.find(q=>q.id==='daily-frozen-sort'))"),/Gazeti de Cristal/);
   assert.match(run("monsterCombatPanel(db.quests.find(q=>q.id==='daily-frozen-sort'))"),/Cristal de Gelo/);
   assert.match(run("card(db.quests.find(q=>q.id==='daily-turtle-memoria'),true)"),/tur_d04_i 26\/167/);
-  assert.equal(data.quests.filter(q=>q.kind==='daily').length,35);
+  assert.equal(data.quests.filter(q=>q.kind==='daily').length,36);
   assert.equal(data.quests.find(q=>q.id==='daily-turtle-desejo').maps[0],'tur_d04_i');
   assert.equal(data.quests.find(q=>q.id==='daily-vampire-sonho').objectives[0].mobIds[0],3754);
 
@@ -865,9 +877,9 @@ setImmediate(()=>{
   assert.match(run("visualSettings()"),/Mapas de missões <b>249\/257/);
   run("window.EdenVisuals.get=()=>''");
 
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>409/451','Variantes de NPC <b>3/5','Monstros do Éden <b>345/345','Monstros da placa 130+ <b>41/158','Itens de missões <b>43/59','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52','Monstros dos mapas ilusionais <b>33/70'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>409/453','Variantes de NPC <b>3/5','Monstros do Éden <b>345/345','Monstros da placa 130+ <b>41/158','Itens de missões <b>43/60','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52','Monstros dos mapas ilusionais <b>33/70'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
-  assert.match(run("visualSettings()"),/Itens de missões <b>43\/59/);
+  assert.match(run("visualSettings()"),/Itens de missões <b>43\/60/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");
   // Mission ranges are live, inclusive, persisted, and independent of eligibility.
   run("var savedRangePrefs=JSON.stringify(getPrefs()), savedRangeLevel=profile().level, savedRangeView=view, savedRangeProgress=JSON.stringify(profile().progress); state.prefs={...getPrefs(),...cleanFilterSet({})}; profile().level=170; view='catalog'");

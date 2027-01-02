@@ -1,5 +1,12 @@
 # Continuidade do Ragnarok Eden
 
+## 02/01/2027 — 1.30.38: revisão das diárias do Ursinho, Mar e Labirinto
+
+- 15 diárias auditadas contra notas oficiais [Ursinho #161](https://ro.gnjoyamericas.com/pt/news/notice/161), [Mar #259](https://ro.gnjoyamericas.com/pt/news/notice/259) e [Labirinto #228](https://ro.gnjoyamericas.com/pt/news/notice/228). 14 IDs e seus objetivos antigos preservados; adicionada Amostra de Essências, 10 × item #25899, 4.441.860 EXP base e 3.109.300 de classe. 362 missões, 36 diárias.
+- Recompensas de todas as 15 registradas, incluindo quatro consumíveis específicos do Labirinto. Silvano #6415 é a entrega de todas as oito diárias; Agnes #6414 é a solicitante semanal. Guia semanal apresenta uma dentre quatro Purificações sorteadas (20521–20524), sem somar recompensas ou introduzir quatro checklists diários. Ainda não integra a rota/checklist semanal.
+- Inventário e importador incluem recompensas por ID exato. 409/453 pontos NPC, 43/60 itens de objetivos, 652 IDs gerais pendentes, 117 da placa 130+ inalterados. Sem novo raster ou APK. Próxima ação: Agência Ilusional no planejador e, posteriormente, recorrência semanal separada. Ver RETOMADA.md.
+
+
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
 ## Lote 1.30.37 — 02/01/2027

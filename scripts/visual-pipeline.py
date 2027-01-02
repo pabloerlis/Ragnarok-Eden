@@ -187,6 +187,8 @@ def inventory(repo, include_access=True):
             record("npc",ref["name"],f"npc:{ref['id']}",bool(ref.get("image")))
         for obj in quest.get("regionalObjects",[]):
             record("npc",obj["name"],"object:"+obj["objectKey"] if obj.get("objectKey") else None)
+        for item in quest.get("rewardItems",[]):
+            record("item",item["name"],f"item:{item['id']}")
         for obj in quest["objectives"]:
             name=obj["target"]
             if obj.get("mobIds"):

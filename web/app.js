@@ -586,6 +586,13 @@ function illusionAgency(a){
   const r=a.agency;if(!r)return '';
   return '<details class="map-section"><summary>Agência Ilusional · nível '+r.level+'</summary><p>Cadastre-se com Joel em Prontera. Derrote '+r.count+' monstros quaisquer do mapa indicado; reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (servidor).</p>'+mapButton('prontera 47/228')+'<p><strong>'+esc(r.npc)+'</strong></p>'+accessCoordinate(r.coord)+(r.note?'<p class="muted">'+esc(r.note)+'</p>':'')+(r.alternateCoord?accessCoordinate(r.alternateCoord):'')+mapButton(r.map)+'<p>XP base: '+r.xpBase.toLocaleString('pt-BR')+' · XP classe: '+r.xpJob.toLocaleString('pt-BR')+'</p></details>';
 }
+function illusionWeekly(a){
+  const w=a.weekly;if(!w)return '';
+  return '<details class="map-section"><summary>Purificações semanais · Labirinto</summary><p>Agnes sorteia apenas uma das quatro missões. Entregue a missão a Silvano. XP base: '+number(w.xpBase)+' · XP classe: '+number(w.xpJob)+'</p><strong>Solicitante: '+esc(w.npc)+'</strong>'+accessCoordinate(w.coord)+'<strong>Entrega: '+esc(w.deliveryNpc)+'</strong>'+accessCoordinate(w.deliveryCoord)+w.variants.map(v=>{
+    const b=specialBossById(db,v.mobId),r=v.reward,image=dropItemImage(r);
+    return '<details class="map-section"><summary>'+esc(v.name)+'</summary><div class="compact-objective">'+populationImage(b)+'<span>Derrote '+w.count+' × '+esc(b.name)+'</span></div><div class="episode-visual">'+image+'<span>'+number(r.count)+' × '+esc(r.name)+'<small>Recompensa'+(!image?' · Imagem pendente':'')+'</small></span></div>'+renderCombatCard(combatInfo(b.name,b.profile.element,b.profile.elementLevel,b.profile,b.profile.source))+'</details>';
+  }).join('')+externalLink(db.sources[w.source],'Nota oficial LATAM')+'</details>';
+}
 // Population is a separate database snapshot, not a quest objective or a live count.
 function populationImage(v){
   const direct=privateVisualThumbnail('mob',v.id,v.name);
@@ -702,7 +709,7 @@ function accessReference(a,lazy=false){
   const steps=Array.isArray(a.steps)?a.steps:[];
   const code=a.navi.split(' ')[0];
   const chain=steps.length?accessDisclosure('access-chain','Etapas de acesso · '+steps.length,'chain','',lazy,()=>accessChainContent(a)):'';
-  return '<div class="access-point">'+portrait+'<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(a.navi)+'</div>'+chain+(!steps.length?accessVisuals(a):'')+accessRoutePanels(a,lazy)+illusionAgency(a)+accessPopulationPanel(a,lazy)+'</div>';
+  return '<div class="access-point">'+portrait+'<div class="map-line">'+gitVisualThumbnail('map',code,db.mapLabels?.[code]||code)+mapButton(a.navi)+'</div>'+chain+(!steps.length?accessVisuals(a):'')+accessRoutePanels(a,lazy)+illusionAgency(a)+illusionWeekly(a)+accessPopulationPanel(a,lazy)+'</div>';
 }
 function accessDeferredContent(a,part,routeIndex,phaseIndex){
   a=resolveAccessGuide(a);
@@ -741,7 +748,7 @@ const opportunityMaps=new Map();
 function repeatInfo(q){
   const r=q.repeat;
   if(!r)return '';
-  return '<div class="repeat-info"><strong>'+(q.objectives.some(o=>o.action==='caçar')?'Caçada repetível':'Missão repetível')+' · diária'+(q.boss?' · MVP':'')+'</strong><p>'+(r.resetHour!=null?'Reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (horário do servidor). ':'')+(r.resetItem?'Reinício antecipado com '+r.resetCount+' Águas Minerais no agente.':'Confira a liberação de um novo ciclo no jogo.')+'</p><small>Solicitante: '+esc(q.npc)+'</small><div class="map-line">'+mapButton(q.npcCoord)+'</div>'+(npcReferenceLink(q.npcCoord)||'')+(q.deliveryCoord?'<small>Entrega:</small><div class="map-line">'+mapButton(q.deliveryCoord)+'</div>':'')+'</div>';
+  return '<div class="repeat-info"><strong>'+(q.objectives.some(o=>o.action==='caçar')?'Caçada repetível':'Missão repetível')+' · diária'+(q.boss?' · MVP':'')+'</strong><p>'+(r.resetHour!=null?'Reinício diário às '+String(r.resetHour).padStart(2,'0')+'h (horário do servidor). ':'')+(r.resetItem?'Reinício antecipado com '+r.resetCount+' Águas Minerais no agente.':'Confira a liberação de um novo ciclo no jogo.')+'</p><small>Solicitante: '+esc(q.npc)+'</small><div class="map-line">'+mapButton(q.npcCoord)+'</div>'+(npcReferenceLink(q.npcCoord)||'')+(q.deliveryCoord?'<small>Entrega: '+esc(q.deliveryNpc||'')+'</small><div class="map-line">'+mapButton(q.deliveryCoord)+'</div>'+npcReferenceLink(q.deliveryCoord):'')+'</div>';
 }
 function opportunityOrigin(q,maps=q.maps){
   const available=q.kind!=='delivery'&&q.mapEvidence==='source'?(maps||[]):[];
@@ -1726,7 +1733,7 @@ function accessEntries(){
   const d=accessEntryIndex(),terms=norm(accessQuery).trim().split(/\s+/).filter(Boolean);
   if(!terms.length)return [...d.entries()];
   if(!accessSearchIndex)accessSearchIndex=new Map([...d].map(([key,a])=>{
-    const hay=norm([a.title,a.type,accessLabels[a.type],a.note,a.navi,a.level,...(a.aliases||[]),a.agency?.npc,a.agency?.coord,a.agency?.map,a.agency?.level,...(a.maps||[]).flatMap(m=>[m,db.mapLabels?.[m],...(db.illusionMapPopulations?.[m]?.entries||[]).map(v=>v.name),...specialBosses(db,m).map(v=>v.name)]),...(a.steps||[]).flatMap(s=>[s.label,...s.navi]),...(a.visuals||[]).map(v=>v.name),...accessRoutes(a).map(r=>r.title),...accessRouteSteps(a).flatMap(s=>[s.title,...s.navi,...(s.visuals||[]).map(v=>v.name)]),...a.qs.flatMap(q=>[q.name,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),...q.objectives.map(o=>o.target)])].join(' '));
+    const hay=norm([a.title,a.type,accessLabels[a.type],a.note,a.navi,a.level,...(a.aliases||[]),a.agency?.npc,a.agency?.coord,a.agency?.map,a.agency?.level,a.weekly?.npc,a.weekly?.deliveryNpc,...(a.weekly?.variants||[]).flatMap(v=>[v.name,v.reward.name]),...(a.maps||[]).flatMap(m=>[m,db.mapLabels?.[m],...(db.illusionMapPopulations?.[m]?.entries||[]).map(v=>v.name),...specialBosses(db,m).map(v=>v.name)]),...(a.steps||[]).flatMap(s=>[s.label,...s.navi]),...(a.visuals||[]).map(v=>v.name),...accessRoutes(a).map(r=>r.title),...accessRouteSteps(a).flatMap(s=>[s.title,...s.navi,...(s.visuals||[]).map(v=>v.name)]),...a.qs.flatMap(q=>[q.name,...q.maps,...q.maps.map(m=>db.mapLabels?.[m]),...q.objectives.map(o=>o.target)])].join(' '));
     return [key,hay];
   }));
   return [...d].filter(([key])=>terms.every(t=>accessSearchIndex.get(key).includes(t)));

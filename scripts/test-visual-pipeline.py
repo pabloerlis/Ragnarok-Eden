@@ -98,7 +98,7 @@ sjm_npcs={e["key"]:e["status"] for q in plan["missionsByBoard"]["SJM"] for e in 
 assert len(sjm_npcs)==22
 assert sum(s=="image" for s in sjm_npcs.values())==22  # fechado em 1.30.1
 daily_npcs={e["key"]:e["status"] for q in plan["missionsByBoard"]["Diárias"] for e in q["entities"] if e["kind"]=="npc" and (e["key"] or "").startswith("npc:")}
-assert len(daily_npcs)==20
+assert len(daily_npcs)==21
 assert any(e["kind"]=="npc" and e["status"]=="identity" for q in plan["missionsByBoard"]["Diárias"] for e in q["entities"])
 assert sum(s=="image" for s in daily_npcs.values())==10
 assert all(daily_npcs["npc:"+str(i)]=="pending" for i in (5450,1824,1765,7579))

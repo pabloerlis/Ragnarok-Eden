@@ -68,6 +68,10 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
     for name,v in q["monsterReferences"].items():
         add("mob",v["id"],name,v["url"],{"type":"eden-monster","name":name},name in sprite_names)
     for quest in q["quests"]:
+        for item in quest.get("rewardItems",[]):
+            ident=item["id"]
+            local=any(ref["id"]==ident and bool(ref.get("image")) for ref in q.get("itemReferences",{}).values())
+            add("item",ident,item["name"],f"https://ragnaplace.com/pt/ro/latam/item/{ident}",{"type":"daily-reward","board":quest["board"],"quest":quest["id"]},local)
         for code in quest["maps"] if quest["board"]=="130+" else []:
             for v in q.get("boardMapMonsters",{}).get(code,{}).get("entries",[]):
                 add("mob",v["id"],v["name"],v["idSource"],{"type":"eden-monster","board":quest["board"],"quest":quest["id"],"map":code,"role":"board-map-monster"},bool(v.get("imagePath")))
@@ -120,6 +124,12 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
                     local=any(ref["id"]==ident and bool(ref.get("image")) for ref in q.get("itemReferences",{}).values())
                     add("item",ident,item["name"],f"https://ragnaplace.com/pt/ro/latam/item/{ident}",{**context,"map":code,"monster":b["id"],"role":"special-boss-drop"},local)
         coords=dict.fromkeys([access["navi"],*(c for step in access["steps"] for c in step["navi"])])
+        if access.get("weekly"):
+            weekly=access["weekly"]
+            for field in ("coord","deliveryCoord"): coords[weekly[field]]=None
+            for v in weekly["variants"]:
+                item=v["reward"]
+                add("item",item["id"],item["name"],f"https://ragnaplace.com/pt/ro/latam/item/{item['id']}",{**context,"role":"weekly-reward"})
         if access.get("agency"):
             agency=access["agency"]
             coords[agency["coord"]]=None
