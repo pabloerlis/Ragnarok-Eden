@@ -2,6 +2,12 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.34 — 02/01/2027
+
+- Filtro solicitado pelo proprietário: seletor Nível → Intervalo de níveis com mínimo e máximo inclusivos, opcionais e independentes. Reage à digitação, valida inteiros de 1 a 300 e informa inversão. Compatível com placa, busca, XP e facetas alternativas; níveis exatos/múltiplos substituem a faixa. Preferências e presets persistem, progresso intacto. Visualização de missões futuras e aceitação elegível continuam independentes.
+- Integra o lote local 1.30.33 (não publicado separadamente): mecanismos de surgimento dos três MVPs regulares; Luanda alterna duas fases com 150 regulares + 1 MVP por fase; comparador não soma fases para população simultânea. Auditoria dos 14 encontros por segunda fonte LATAMRO; classe/alcance/comportamento e atributos alternativos, três aliases de item, dois novos slots alternativos MVP do Ursinho. 96 slots normais, 23 MVP, 70 combinações adicionais. Preservados 74 registros, 343 missões, 527 IDs pendentes. Sem novo raster ou APK.
+- Próxima ação: auditar diárias locais das Ilusões, Luanda e Gêmeas primeiro, evitando duplicações. Testes de faixa no motor, eventos e cenário de navegador; execução local sem Chromium/Android físico.
+
 ## Lote 1.30.32 — 01/01/2027
 
 - Quatro Noviços do Caos identificados por ficha LATAM de combate: Andrea #20521, Agnes #20522, Silvano #20523 e Cecília #20524. Todos nível 177, médio, humano, neutro 3; classe, alcance e comportamento não publicados. 24 habilidades e 24 slots de drops novos, incluindo a Carta Noviços do Caos #27343 (0,01% por ficha). Nenhum adicional ou prêmio MVP publicado.

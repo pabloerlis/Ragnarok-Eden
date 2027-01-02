@@ -1927,3 +1927,12 @@ html.sheet-open{overflow:hidden;overscroll-behavior:none}
 .drop-result-head .monster-thumbnail{width:32px;height:32px;object-fit:contain;flex:none}
 .drop-result small{display:block;color:var(--muted);overflow-wrap:anywhere}
 @media(min-width:900px){.drop-search-results{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* Faixa inclusiva de nível: ocupa a largura disponível em telas estreitas. */
+.compact-filters>.level-range{grid-column:1/-1;min-width:0}
+.level-range[hidden]{display:none!important}
+.level-range-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.level-range-fields .filter-label{min-width:0}
+.level-range-fields input{width:100%;min-width:0;min-height:42px}
+.level-range #level-range-error{display:block;color:var(--danger,var(--text));margin-top:4px}
+.level-range #level-range-error:empty{display:none}

@@ -257,6 +257,16 @@ async function testFutureSearch(browser) {
       await input.fill(' ');
       assert.equal(await page.locator('#result-count').textContent(),data.quests.filter(q=>q.level<=50).length+' missões');
       assert.equal(await page.locator('.level-warning').count(),0);
+      await page.locator('#exact').selectOption('range');
+      await page.locator('#level-min').fill('160');
+      await page.locator('#level-max').fill('190');
+      assert.equal(await page.locator('#result-count').textContent(),data.quests.filter(q=>q.level>=160&&q.level<=190).length+' missões');
+      await noOverflow(page,'mission level range '+viewport.width);
+      await page.locator('#level-max').fill('150');
+      assert.equal(await page.locator('#result-count').textContent(),'0 missões');
+      assert.match(await page.locator('#level-range-error').textContent(),/não pode/);
+      await page.locator('#exact').selectOption('eligible');
+      assert.ok(await page.locator('#level-range').isHidden());
       await input.fill('magmaring');await target.waitFor();
       await setMobileLevel(page,100);
       await target.waitFor();

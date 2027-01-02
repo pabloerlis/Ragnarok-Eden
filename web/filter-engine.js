@@ -22,13 +22,19 @@
     return o.elementSource&&idx>=0?table.rows?.[o.element]?.[o.elementLevel]?.values?.[idx]:undefined;
   };
 
-  function empty(){return {...Object.fromEntries(keys.map(k=>[k,[]])),nearMap:'',hops:2,minBase:'',minJob:''};}
+  function empty(){return {...Object.fromEntries(keys.map(k=>[k,[]])),nearMap:'',hops:2,minBase:'',minJob:'',minLevel:'',maxLevel:''};}
+  function parseLevelBound(raw){
+    return typeof raw==='string'&&/^\d{1,3}$/.test(raw)&&Number(raw)>=1&&Number(raw)<=300?String(Number(raw)):'';
+  }
+  function hasLevelRange(f){return Boolean(f.minLevel||f.maxLevel);}
+  function levelInRange(level,f){return (!f.minLevel||level>=Number(f.minLevel))&&(!f.maxLevel||level<=Number(f.maxLevel));}
   function sanitize(value,legacy={}){
     const f=empty(), raw=value&&typeof value==='object'&&!Array.isArray(value)?value:null;
     if(raw){
       for(const key of keys)if(Array.isArray(raw[key]))f[key]=unique(raw[key].filter(v=>typeof v==='string'&&v.length>0&&v.length<=180)).slice(0,400);
       if(typeof raw.nearMap==='string'&&/^[a-zA-Z0-9_]{0,64}$/.test(raw.nearMap))f.nearMap=raw.nearMap;
       if(Number.isInteger(raw.hops)&&raw.hops>=0&&raw.hops<=15)f.hops=raw.hops;
+      for(const k of ['minLevel','maxLevel'])f[k]=parseLevelBound(raw[k]);
       for(const k of ['minBase','minJob'])if(typeof raw[k]==='string'&&/^\d{1,12}$/.test(raw[k]))f[k]=String(Number(raw[k]));
     }else{
       if(legacy.elementFilter&&legacy.elementFilter!=='all')f.elements=[String(legacy.elementFilter)];
@@ -234,6 +240,7 @@
   function matches(q,c,getStatus=()=>null){
     const {f,sets:s}=c;
     const any=(key,value)=>!s[key].size||s[key].has(value);
+    if(!levelInRange(q.level,f))return false;
     if(!any('boards',q.board)||!any('levels',String(q.level))||!any('groups',q.group)||!any('kinds',q.kind)||!any('statuses',getStatus(q)))return false;
     if(s.access.size&&!s.access.has(q.access?.type)&&!(s.access.has('unconfirmed')&&['normal','unknown'].includes(q.access?.type)))return false;
     const evidence=!(q.maps||[]).length?'unknown':q.mapEvidence==='source'?'source':'suggested';
@@ -268,7 +275,7 @@
     }
     return true;
   }
-  function count(f){return keys.reduce((n,k)=>n+(f[k]?.length?1:0),0)+Number(Boolean(f.nearMap))+Number(f.minBase!=='')+Number(f.minJob!=='');}
-  const api=Object.freeze({keys,labels,empty,sanitize,createIndex,validForIndex,knownDistances,huntIndex,relatedHunts,relationIndex,relatedMissions,mapOpportunity,prepare,matches,distance,count,normalize});
+  function count(f){return keys.reduce((n,k)=>n+(f[k]?.length?1:0),0)+Number(Boolean(f.nearMap))+Number(f.minBase!=='')+Number(f.minJob!=='')+Number(hasLevelRange(f));}
+  const api=Object.freeze({keys,labels,empty,sanitize,createIndex,validForIndex,knownDistances,huntIndex,relatedHunts,relationIndex,relatedMissions,mapOpportunity,prepare,matches,distance,count,normalize,parseLevelBound,hasLevelRange,levelInRange});
   if(typeof module==='object'&&module.exports)module.exports=api;else global.EdenFilters=api;
 })(typeof globalThis==='object'?globalThis:this);

@@ -77,7 +77,7 @@ function element(k) {
 const store = {};
 const handlers={};
 const context = vm.createContext({
-   document:{querySelector:element,querySelectorAll:()=>[],addEventListener(name,fn){if(name==='click'||name==='change')handlers[name]=fn;}},
+   document:{querySelector:element,querySelectorAll:()=>[],addEventListener(name,fn){if(name==='click'||name==='change'||name==='input')handlers[name]=fn;}},
    localStorage:{getItem:k=>store[k],setItem:(k,v)=>store[k]=v},
    fetch:async()=>({ok:true,json:async()=>data}),
    window:{scrollTo(){},addEventListener(name,fn){handlers['window-'+name]=fn;},EdenFilters:require('../web/filter-engine.js')}, console, setTimeout:()=>0,clearTimeout:()=>{},confirm:()=>true
@@ -447,6 +447,18 @@ setImmediate(()=>{
   assert.ok(lua.selected.length>0&&lua.selected.every(v=>v.multiplier>100&&!v.noXp&&!v.boss));
   const all=cmp({level:'all'}), luanda=all.find(r=>r.code==='com_d02_i');
   assert.ok(luanda.bosses>0&&luanda.selected.every(v=>!v.boss));
+  for(const phase of ['wootan','megalito']){
+    const r=cmp({level:'all',luandaPhase:phase}).find(r=>r.code==='com_d02_i');
+    assert.equal(r.total,151);assert.equal(r.eligible,150);assert.equal(r.base.units,150);assert.equal(r.entries.length,4);assert.equal(r.selected.filter(v=>v.boss).length,0);
+    assert.equal(cmp({level:'all',bosses:true,luandaPhase:phase}).find(r=>r.code==='com_d02_i').eligible,151);
+  }
+  assert.notEqual(cmp({level:'all'})[0].code,'com_d02_i','Luanda não lidera por soma de tribos alternadas');
+  assert.match(run("accessPopulationContent(db.standaloneAccesses.find(a=>a.id==='ilusao-luanda'))"),/302 não representa população simultânea/);
+  assert.match(run("accessPopulationContent(db.standaloneAccesses.find(a=>a.id==='ilusao-gemeas'))"),/Andre Diligente · 2.500 abates/);
+  assert.match(run("accessPopulationContent(db.standaloneAccesses.find(a=>a.id==='ilusao-luanda'))"),/1.500 abates/);
+  assert.match(run("illusionCompare.level='all';illusionComparisonContent()"),/150<small> \/ 151 por fase/);
+  run("illusionCompare.level='profile'");
+
   assert.ok(cmp({level:'all',bosses:true}).find(r=>r.code==='com_d02_i').selected.some(v=>v.boss));
   for(const r of all){assert.equal(r.base.units,r.eligible,r.code);assert.equal(r.job.units,r.eligible,r.code);}
   // Independently assert every inclusive boundary, the +16 cliff and both XP metrics.
@@ -532,7 +544,14 @@ setImmediate(()=>{
   assert.deepEqual(Object.values(data.illusionSpecialBosses).flat().map(b=>b.id),[20260,20843,20811,3758,3764,3757,3756,3796,3804,20520,20521,20522,20523,20524]);
   assert.equal(run("illusionDropSearch(db,'27343').length"),4);
   assert.match(run("specialBossPanel('prt_mz03_i')"),/Andrea · 1 abate/);
-  assert.match(run("specialBossPanel('prt_mz03_i')"),/Classe não publicada/);
+  assert.match(run("specialBossPanel('prt_mz03_i')"),/Andrea · Chefe/);
+  assert.equal(run("illusionDropSearch(db,'chifre de bafome bafome caotico')[0].item.id"),923);
+  assert.equal(run("illusionDropSearch(db,'crescent scythe')[0].item.id"),1466);
+  assert.equal(run("illusionDropSearch(db,'capa antigua')[0].item.id"),2525);
+  assert.match(run("specialBossPanel('prt_mz03_i')"),/Esquiva necessária alternativa/);
+  assert.equal(run("illusionDropSearch(db,'elunium ursinho brilhante').find(r=>r.group==='mvp').item.alternatePercent"),30);
+  assert.match(run('monsterDropBody(20260)'),/Não confirmada · alternativa: 30%/);
+  assert.equal(Object.values(data.illusionSpecialBosses).flat().reduce((n,b)=>n+b.drops.mvp.length,0),23);
   assert.equal(data.illusionSpecialBosses.prt_mz03_i[0].condition.specialRequirements.length,4);
   assert.match(run("specialBossPanel('iz_d04_i')"),/Bruxa do Mar/);
   assert.match(run("specialBossPanel('iz_d04_i')"),/fora da população/);
@@ -801,6 +820,32 @@ setImmediate(()=>{
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
   assert.match(run("visualSettings()"),/Itens do Éden <b>43\/43/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");
+  // Mission ranges are live, inclusive, persisted, and independent of eligibility.
+  run("var savedRangePrefs=JSON.stringify(getPrefs()), savedRangeLevel=profile().level, savedRangeView=view, savedRangeProgress=JSON.stringify(profile().progress); state.prefs={...getPrefs(),...cleanFilterSet({})}; profile().level=170; view='catalog'");
+  handlers.change({target:{id:'exact',value:'range',dataset:{}}});
+  assert.equal(run("getPrefs().rangeMode"),true);
+  assert.equal(run("bulkCandidates('level').length"),0);
+  const bound=(id,value)=>handlers.input({target:{id,value,dataset:{}}});
+  bound('level-min','160');bound('level-max','190');
+  assert.equal(run("filtered().length"),data.quests.filter(q=>q.level>=160&&q.level<=190).length);
+  assert.equal(run("filtered().every(q=>q.level>=160&&q.level<=190)"),true);
+  assert.equal(run("bulkCandidates('filtered').every(q=>q.level<=170)"),true);
+  assert.equal(run("bulkCandidates('level').every(q=>q.level>=160&&q.level<=170)"),true);
+  assert.match(run("activeFilterChips()"),/160–190/);
+  assert.match(run("levelRangeFields(getPrefs())"),/Nível mínimo/);
+  assert.equal(run("cleanState(JSON.parse(JSON.stringify(state))).prefs.facets.maxLevel"),'190');
+  assert.equal(run("cleanFilterSet(getPrefs()).rangeMode"),true);
+  bound('level-min','');assert.equal(run("filtered().length"),data.quests.filter(q=>q.level<=190).length);
+  bound('level-min','160');bound('level-max','');assert.equal(run("filtered().length"),data.quests.filter(q=>q.level>=160).length);
+  bound('level-max','150');assert.equal(run("filtered().length"),0);
+  assert.match(run("levelRangeError(getPrefs().facets)"),/não pode/);
+  bound('level-max','190');bound('level-max','301');assert.equal(run("getPrefs().facets.maxLevel"),'190');
+  run("applyFacet('levels','180',true)");assert.equal(run("getPrefs().rangeMode"),false);
+  assert.equal(run("filtered().length"),data.quests.filter(q=>q.level===180).length);
+  handlers.change({target:{id:'exact',value:'range',dataset:{}}});bound('level-min','160');bound('level-max','190');
+  run("removeFacet('levelRange','')");assert.equal(run("getPrefs().rangeMode"),false);
+  assert.equal(run("JSON.stringify(profile().progress)===savedRangeProgress"),true);
+  run("state.prefs=JSON.parse(savedRangePrefs);profile().level=savedRangeLevel;view=savedRangeView");
   // An exploratory text search includes above-level missions; bulk selection remains gated.
   run("profile().level=50; state.prefs.query='magmaring'");
   assert.equal(run("filtered().length"),1);

@@ -31,17 +31,24 @@ const validId = id => typeof id === 'string' && /^[\w-]{1,160}$/.test(id) && !['
 const safeIds=(raw,limit=5000)=>Array.isArray(raw)?[...new Set(raw.filter(validId))].slice(0,limit):[];
 const safeMaps=raw=>Array.isArray(raw)?[...new Set(raw.filter(m=>typeof m==='string'&&/^[a-zA-Z0-9_]{1,64}$/.test(m)))].slice(0,5000):[];
 const safeName=v=>typeof v==='string'?v.trim().slice(0,40):'';
+// Level modes are mutually exclusive; the range remains independent of all other facets.
+function normalizeLevelMode(p){
+  p.rangeMode=p.rangeMode===true||F.hasLevelRange(p.facets);
+  if(p.rangeMode){p.exact='';p.eligible=false;p.facets.levels=[];}
+  else if(p.facets.levels.length){p.exact='';p.eligible=false;}
+  return p;
+}
 const cleanFilterSet=raw=>{
   const r=isRecord(raw)?raw:{};
-  const f={board:boards.includes(r.board)?r.board:'Todas',exact:typeof r.exact==='string'&&/^(?:[1-9]\d{0,2})?$/.test(r.exact)?r.exact:'',eligible:r.eligible!==false,sort:['region','map','xp','job','level','proximity','efficiency'].includes(r.sort)?r.sort:'level',facets:F.sanitize(r.facets),query:typeof r.query==='string'?r.query.slice(0,160):'',favoritesOnly:r.favoritesOnly===true};
+  const f={board:boards.includes(r.board)?r.board:'Todas',exact:typeof r.exact==='string'&&/^(?:[1-9]\d{0,2})?$/.test(r.exact)?r.exact:'',eligible:r.eligible!==false,rangeMode:r.rangeMode===true,sort:['region','map','xp','job','level','proximity','efficiency'].includes(r.sort)?r.sort:'level',facets:F.sanitize(r.facets),query:typeof r.query==='string'?r.query.slice(0,160):'',favoritesOnly:r.favoritesOnly===true};
   if(f.facets.boards.length)f.board='Todas';
-  if(f.facets.levels.length){f.exact='';f.eligible=false;}
+  normalizeLevelMode(f);
   if(f.sort==='proximity'&&!f.facets.nearMap)f.sort='level';
   return f;
 };
 const fresh = () => ({
   active:'default', profiles:{default:{name:'Meu personagem',level:100,progress:{}}},
-  prefs:{board:'Todas',exact:'',eligible:true,sort:'level',boardSorts:{},query:'',facets:F.empty(),journeyMode:'proximity',startMap:'',preferredElement:'',boardLimit:1,missionLimit:1,pageSize:12,theme:'dark',density:'standard',listMode:'boards',missionPresentation:'sheets',favorites:[],favoritesOnly:false,presets:[],savedRoutes:[],guideConfirmed:false}
+  prefs:{board:'Todas',exact:'',eligible:true,rangeMode:false,sort:'level',boardSorts:{},query:'',facets:F.empty(),journeyMode:'proximity',startMap:'',preferredElement:'',boardLimit:1,missionLimit:1,pageSize:12,theme:'dark',density:'standard',listMode:'boards',missionPresentation:'sheets',favorites:[],favoritesOnly:false,presets:[],savedRoutes:[],guideConfirmed:false}
 });
 
 function cleanState(raw) {
@@ -88,7 +95,7 @@ function cleanState(raw) {
   if(Array.isArray(old.presets))prefs.presets=old.presets.filter(x=>isRecord(x)&&safeName(x.name)).slice(0,30).map(x=>({name:safeName(x.name),filters:cleanFilterSet(x.filters)}));
   if(Array.isArray(old.savedRoutes))prefs.savedRoutes=old.savedRoutes.filter(x=>isRecord(x)&&safeName(x.name)).slice(0,30).map(x=>({name:safeName(x.name),ids:safeIds(x.ids)}));
   if(prefs.facets.boards.length)prefs.board='Todas';
-  if(prefs.facets.levels.length){prefs.exact='';prefs.eligible=false;}
+  prefs.rangeMode=old.rangeMode===true;normalizeLevelMode(prefs);
   if(prefs.sort==='proximity'&&!prefs.facets.nearMap)prefs.sort='level';
   return {active:raw.active,profiles,prefs};
 }
@@ -340,9 +347,10 @@ function filtered() {
 function bulkCandidates(scope,board=null) {
   if(!db||!['board','level','filtered'].includes(scope))return [];
   const p=getPrefs();
+  if(scope==='level'&&p.rangeMode&&!F.hasLevelRange(p.facets))return [];
   const exact=Number(p.exact||profile().level);
   const list=scope==='filtered'?filtered().filter(q=>!board||q.board===board):db.quests.filter(q=>
-    scope==='level'?((!p.facets.boards.length||p.facets.boards.includes(q.board))&&(p.facets.levels.length?p.facets.levels.includes(String(q.level)):q.level===exact)):(board?q.board===board:inBoardScope(q,p)));
+    scope==='level'?((!p.facets.boards.length||p.facets.boards.includes(q.board))&&(p.rangeMode?F.levelInRange(q.level,p.facets):p.facets.levels.length?p.facets.levels.includes(String(q.level)):q.level===exact)):(board?q.board===board:inBoardScope(q,p)));
   return list.filter(q=>q.level<=profile().level&&status(q)==='available');
 }
 function acceptBulk(scope,board=null) {
@@ -373,7 +381,7 @@ function acceptPanel() {
   return '<div class="accept-summary"><div><h2>Aceitar missões</h2><p>Nv. '+profile().level+' · '+number(board.length)+' '+(board.length===1?'missão nova elegível':'missões novas elegíveis')+' '+(!chosen.length?'no catálogo':chosen.length===1?'nesta placa':'nas '+chosen.length+' placas selecionadas')+'.</p></div><button class="link-button" data-view="plan">Minha rota ›</button></div>'+
     '<div class="accept-actions">'+
     button('board',!chosen.length?'Aceitar catálogo elegível':chosen.length===1?'Aceitar todas da placa':'Aceitar todas das placas selecionadas',board,'title="Considera a placa inteira, sem aplicar filtros de busca"')+
-    button('level',p.facets.levels.length?'Aceitar níveis selecionados':'Aceitar nível '+(p.exact||profile().level)+(p.facets.boards.length?' nas selecionadas':' em todas'),level,'title="Aceita as missões do nível escolhido; respeita a seleção múltipla de placas, sem aplicar outros filtros"')+
+    button('level',p.rangeMode?(F.hasLevelRange(p.facets)?'Aceitar faixa de níveis':'Defina a faixa de níveis'):p.facets.levels.length?'Aceitar níveis selecionados':'Aceitar nível '+(p.exact||profile().level)+(p.facets.boards.length?' nas selecionadas':' em todas'),level,'title="Aceita as missões do nível escolhido; respeita a seleção múltipla de placas, sem aplicar outros filtros"')+
     button('filtered','Aceitar resultados filtrados',results,'title="Considera todos os resultados dos filtros, inclusive as missões ainda não exibidas"')+
     '</div><p class="accept-note">É um registro local das missões que você aceita no jogo. Elegibilidade pelo nível mínimo do catálogo; confirme disponibilidade no servidor.</p>';
 }
@@ -596,6 +604,16 @@ function spawnGroupText(groups){
   for(const g of groups||[]){const key=number(g.count)+' × '+spawnTime(g.seconds);compact.set(key,(compact.get(key)||0)+1);}
   return [...compact].map(([label,n])=>(n>1?n+' grupos de ':'')+label).join(' + ');
 }
+function regularSpawnCondition(v,p){
+  const c=v.condition;if(!c)return '';
+  const requirements=c.requirements.map(r=>{const mob=p.entries.find(m=>m.id===r.id);return '<li>'+esc(mob?.name||'#'+r.id)+' · '+number(r.count)+' abates</li>';}).join('');
+  return '<details class="combat-subsection"><summary>Condição de surgimento (não confirmada no Nidhogg)</summary><p class="combat-legend">'+esc(c.note)+'</p>'+(requirements?'<ul>'+requirements+'</ul>':'')+externalLink(c.source,'Fonte comunitária')+(c.classificationSource?' · '+externalLink(c.classificationSource,'Lista LATAM de MVPs'):'')+'</details>';
+}
+function populationPhases(pop,entries=pop.entries,selectedPhase='all'){
+  const ph=pop.phases;if(!ph)return '';
+  const labels=ph.entries.map(p=>{const rows=entries.filter(v=>p.monsterIds.includes(v.id)),total=pop.entries.filter(v=>p.monsterIds.includes(v.id)).reduce((n,v)=>n+v.count,0),eligible=rows.filter(v=>v.eligible).reduce((n,v)=>n+v.count,0);return '<li>'+esc(p.label)+' · '+number(total)+' unid. cadastradas'+(rows.some(v=>'eligible' in v)?' · '+number(eligible)+' elegíveis':'')+'</li>';}).join('');
+  return '<div class="combat-legend"><strong>Tribos alternadas</strong><p>'+esc(ph.note)+'</p><ul>'+labels+'</ul>'+(selectedPhase!=='all'?'<small>Comparação de uma fase hipotética, não detecção em tempo real.</small>':'')+externalLink(ph.source,'Nota oficial sobre a alternância')+'</div>';
+}
 function spawnDetails(v,p,boss=false){
   const source=v.spawnSource||v.source||p.source;
   const groups=Array.isArray(v.groups)?'<small>Respawn registrado: '+esc(spawnGroupText(v.groups))+(source?' · '+externalLink(source,'Fonte dos grupos'):'')+'</small>':'<small>Tempo de respawn não confirmado.</small>';
@@ -612,18 +630,18 @@ function specialBossPanel(code){
   return '<details class="map-section special-bosses"><summary>Encontros especiais · '+bosses.length+' (fora da população)</summary><p class="muted">Não entram nos totais, filtros de unidades ou médias de EXP, mesmo com chefes regulares ativados. Tempo de surgimento não confirmado.</p>'+bosses.map(b=>{
     const p=b.profile,c=b.condition,img=populationImage(b);
     const requirements=[...c.requirements,...(c.specialRequirements||[])].map(r=>{const v=db.illusionMapPopulations[code].entries.find(v=>v.id===r.id)||bosses.find(v=>v.id===r.id);return '<li>'+esc(v?.name||'#'+r.id)+' · '+number(r.count)+(r.count===1?' abate':' abates')+'</li>';}).join('');
-    return '<div class="combat-support"><span class="compact-objective">'+img+'<span>'+esc(b.name)+' · '+esc(p.classification||"Classe não publicada")+'<small>Nv. '+p.level+' · HP '+number(p.hp)+' · '+esc(p.element)+' '+p.elementLevel+(!img?' · Imagem pendente':'')+'</small></span></span><small>'+esc(c.note)+'</small><details><summary>Condições de invocação documentadas (não confirmadas no LATAM)</summary>'+(requirements?'<ul>'+requirements+'</ul>':'')+(c.navi?.length?'<div class="map-line">'+c.navi.map(mapButton).join('')+'</div>':'')+externalLink(c.source,'Fonte comunitária')+'</details>'+renderCombatCard(combatInfo(b.name,p.element,p.elementLevel,p,p.source))+externalLink(b.associationSource,'Evidência do mapa / evento')+'</div>';
+    return '<div class="combat-support"><span class="compact-objective">'+img+'<span>'+esc(b.name)+' · '+esc(p.classification||"Classe não publicada")+'<small>Nv. '+p.level+' · HP '+number(p.hp)+' · '+esc(p.element)+' '+p.elementLevel+(!img?' · Imagem pendente':'')+'</small></span></span><small>'+esc(c.note)+'</small><details><summary>Condições de invocação documentadas (não confirmadas no LATAM)</summary>'+(requirements?'<ul>'+requirements+'</ul>':'')+(c.navi?.length?'<div class="map-line">'+c.navi.map(mapButton).join('')+'</div>':'')+externalLink(c.source,'Fonte comunitária')+(c.classificationSource?' · '+externalLink(c.classificationSource,'Lista LATAM de MVPs'):'')+'</details>'+renderCombatCard(combatInfo(b.name,p.element,p.elementLevel,p,p.source))+externalLink(b.associationSource,'Evidência do mapa / evento')+'</div>';
   }).join('')+'</details>';
 }
 function accessPopulationContent(a){
   const maps=(a.maps||[]).filter(code=>db?.illusionMapPopulations?.[code]);
   return '<p class="muted">Unidades cadastradas na base LATAM; não é contagem ao vivo nem meta da missão. Grupos, chefes e regras de surgimento podem variar.</p>'+maps.map(code=>{
     const p=db.illusionMapPopulations[code],rows=p.entries;
-    return '<div class="map-section"><strong>'+esc(db.mapLabels?.[code]||code)+' · '+number(rows.reduce((n,v)=>n+v.count,0))+' unidades</strong>'+(p.note?'<p class="muted">'+esc(p.note)+'</p>':'')+mapDropCoverageNote(code)+mapDropConflictNote(code)+rows.map(v=>{
+    return '<div class="map-section"><strong>'+esc(db.mapLabels?.[code]||code)+' · '+number(rows.reduce((n,v)=>n+v.count,0))+(p.phases?' unidades cadastradas (soma das fases)':' unidades')+'</strong>'+populationPhases(p)+(p.note?'<p class="muted">'+esc(p.note)+'</p>':'')+mapDropCoverageNote(code)+mapDropConflictNote(code)+rows.map(v=>{
       const img=populationImage(v),profile=db?.campaignMonsterProfiles?.[v.id]||Object.values(db?.monsterProfiles||{}).find(x=>x.id===v.id);
       const stats=profile?.id===v.id&&profile.element===v.element&&profile.elementLevel===v.elementLevel?profile:null;
       const spawn=spawnDetails(v,p,['Chefe','MVP'].includes(stats?.classification));
-      return '<div class="combat-support"><span class="compact-objective">'+img+'<span>'+esc(v.name)+' · '+number(v.count)+' unid.<small> Nível '+v.level+' · '+esc(v.element)+' '+v.elementLevel+(!img?' · Imagem pendente':'')+'</small>'+spawn+'</span></span>'+renderCombatCard(combatInfo(v.name,v.element,v.elementLevel,stats,v.source||p.source))+(!db.illusionMonsterDrops?.[v.id]?renderMonsterDrops(v.id,true):'')+externalLink(v.spawnSource||v.source||'https://latamro.com/monstro/'+v.id+'/',v.source||v.spawnSource?'Ficha e grupos de spawn':'Ficha do monstro')+'</div>';
+      return '<div class="combat-support"><span class="compact-objective">'+img+'<span>'+esc(v.name)+' · '+number(v.count)+' unid.<small> Nível '+v.level+' · '+esc(v.element)+' '+v.elementLevel+(!img?' · Imagem pendente':'')+'</small>'+spawn+'</span></span>'+regularSpawnCondition(v,p)+renderCombatCard(combatInfo(v.name,v.element,v.elementLevel,stats,v.source||p.source))+(!db.illusionMonsterDrops?.[v.id]?renderMonsterDrops(v.id,true):'')+externalLink(v.spawnSource||v.source||'https://latamro.com/monstro/'+v.id+'/',v.source||v.spawnSource?'Ficha e grupos de spawn':'Ficha do monstro')+'</div>';
     }).join('')+specialBossPanel(code)+(p.source?externalLink(p.source,'Fonte das quantidades'):'')+(p.comparisonSource?externalLink(p.comparisonSource,'Tabela de mapa para comparação'):'')+'</div>';
   }).join('');
 }
@@ -900,7 +918,7 @@ function renderKnownMapDrops(id){
 function renderCombatCard(info){
   if(!info)return '';
   const {stats,attacks,row}=info;
-  const fields=stats?[[ 'Nível',stats.level ],['HP',stats.hp],['Raça',stats.race],['Tamanho',stats.size],['DEF',stats.def],['MDEF',stats.mdef],['Precisão necessária (100% acerto)',stats.hit],['Esquiva necessária (95%)',stats.flee],['Classe',stats.classification],[stats.attackBasis==='base'?'ATQ base':'ATQ',stats.attack],[stats.attackBasis==='base'?'ATQM base':'ATQM',stats.magicAttack],['RES',stats.res],['MRES',stats.mres],['EXP base do monstro',stats.expBase],['EXP classe do monstro',stats.expJob],['ID LATAM',stats.id]].filter(([,v])=>v!=null&&v!==''):[];
+  const fields=stats?[[ 'Nível',stats.level ],['HP',stats.hp],['Raça',stats.race],['Tamanho',stats.size],['DEF',stats.def],['MDEF',stats.mdef],['Precisão necessária (100% acerto)',stats.hit],['Esquiva necessária (95%)',stats.flee],['Esquiva necessária alternativa (95%)',stats.alternateFlee?.value],['Classe',stats.classification],[stats.attackBasis==='base'?'ATQ base':'ATQ',stats.attack],[stats.attackBasis==='base'?'ATQM base':'ATQM',stats.magicAttack],['RES',stats.res],['MRES',stats.mres],['EXP base do monstro',stats.expBase],['EXP classe do monstro',stats.expJob],['ID LATAM',stats.id]].filter(([,v])=>v!=null&&v!==''):[];
   const attributes=stats?[['FOR',stats.str],['AGI',stats.agi],['VIT',stats.vit],['INT',stats.int],['DES',stats.dex],['SOR',stats.luk],['Alcance (células)',stats.range]].filter(([,v])=>v!=null):[];
   const behavior=Array.isArray(stats?.behavior)?stats.behavior:[];
   const skills=Array.isArray(stats?.skills)?stats.skills:[];
@@ -1122,7 +1140,7 @@ function boardAccordion(quests) {
 function maybeRevealMatchingBoard(quests) {
   const p=getPrefs(), matching=[...new Set(quests.map(q=>q.board))];
   if((p.query.trim()||p.exact||p.board!=='Todas'||F.count(p.facets))&&matching.length===1)expandItem(openBoards,matching[0],p.boardLimit);
-  else if(p.query.trim()&&matching.length>1&&!matching.some(b=>openBoards.has(b)))expandItem(openBoards,matching[0],p.boardLimit);
+  else if((p.query.trim()||p.rangeMode&&F.hasLevelRange(p.facets))&&matching.length>1&&!matching.some(b=>openBoards.has(b)))expandItem(openBoards,matching[0],p.boardLimit);
 }
 function disclosureControls() {
   const p=getPrefs(), choices=max=>[['0','Sem limite'],...Array.from({length:max},(_,i)=>[String(i+1),String(i+1)])];
@@ -1153,7 +1171,33 @@ function openBoard(b,{query='',keepQuery=false}={}) {
   visibleLimit=48;persist();switchView('catalog');
 }
 function quickLevelOptions(p) {
-  return options([['eligible','Até nv. '+profile().level],['','Todos os níveis'],...(p.facets.levels.length?[['multi',p.facets.levels.length+' níveis selecionados']]:[]),...facetIndex.levels.map(o=>[o.value,o.label])],p.facets.levels.length?'multi':p.exact||(p.eligible?'eligible':''));
+  return options([['eligible','Até nv. '+profile().level],['','Todos os níveis'],['range','Intervalo de níveis'],...(p.facets.levels.length?[['multi',p.facets.levels.length+' níveis selecionados']]:[]),...facetIndex.levels.map(o=>[o.value,o.label])],p.rangeMode?'range':p.facets.levels.length?'multi':p.exact||(p.eligible?'eligible':''));
+}
+function levelRangeLabel(f){
+  return f.minLevel&&f.maxLevel?'Nv. '+f.minLevel+'–'+f.maxLevel:f.minLevel?'Nv. '+f.minLevel+' ou mais':f.maxLevel?'Até nv. '+f.maxLevel:'Todos os níveis';
+}
+function levelRangeError(f){return f.minLevel&&f.maxLevel&&Number(f.minLevel)>Number(f.maxLevel)?'O nível mínimo não pode ser maior que o máximo.':'';}
+function levelRangeFields(p){
+  return '<div id="level-range" class="level-range" '+(!p.rangeMode?'hidden':'')+'><div class="level-range-fields">'+
+    '<label class="filter-label">Nível mínimo<input type="number" inputmode="numeric" min="1" max="300" step="1" id="level-min" value="'+esc(p.facets.minLevel)+'" placeholder="Sem mínimo" aria-describedby="level-range-error"></label>'+
+    '<label class="filter-label">Nível máximo<input type="number" inputmode="numeric" min="1" max="300" step="1" id="level-max" value="'+esc(p.facets.maxLevel)+'" placeholder="Sem máximo" aria-describedby="level-range-error"></label></div>'+
+    '<small id="level-range-error" role="status" aria-live="polite">'+esc(levelRangeError(p.facets))+'</small></div>';
+}
+function changeMissionLevelMode(value){
+  const p=getPrefs();
+  if(value==='multi')return;
+  if(value==='range'){p.rangeMode=true;p.exact='';p.eligible=false;p.facets.levels=[];}
+  else{p.rangeMode=false;p.facets.minLevel='';p.facets.maxLevel='';p.facets.levels=[];p.exact=value==='eligible'?'':value;p.eligible=value==='eligible';}
+  persist();renderResults();
+}
+function changeLevelRangeBound(t,commit=false){
+  const p=getPrefs(),key=t.id==='level-min'?'minLevel':'maxLevel',raw=t.value.trim(),parsed=F.parseLevelBound(raw);
+  if(!p.rangeMode)return;
+  if((raw&&!parsed)||t.validity?.badInput){
+    if(!commit){t.setAttribute?.('aria-invalid','true');const error=$('#level-range-error');if(error)error.textContent='Informe um nível inteiro de 1 a 300. O último valor válido foi mantido.';return;}
+    t.value=p.facets[key];
+  }else{p.facets[key]=parsed;if(commit)t.value=parsed;}
+  t.removeAttribute?.('aria-invalid');persist();renderResults();
 }
 function facetLabel(key,value) {
   return facetIndex?.[key]?.find(o=>o.value===value)?.label||value;
@@ -1175,6 +1219,7 @@ function facetPicker(key) {
 function activeFilterChips(){
   const p=getPrefs(), f=p.facets, chips=[];
   for(const key of F.keys)for(const v of f[key])chips.push([key,v,facetLabel(key,v)]);
+  if(F.hasLevelRange(f))chips.push(['levelRange','range',levelRangeLabel(f)]);
   if(f.nearMap)chips.push(['nearMap',f.nearMap,'Perto de '+facetLabel('nearMap',f.nearMap)+' · até '+f.hops+' conexões']);
   if(f.minBase!=='')chips.push(['minBase',f.minBase,'XP base ≥ '+number(f.minBase)]);
   if(f.minJob!=='')chips.push(['minJob',f.minJob,'XP classe ≥ '+number(f.minJob)]);
@@ -1198,6 +1243,11 @@ function advancedFilters(){
 function updateFilterUI(qs){
   const p=getPrefs(),f=p.facets;
   const exact=$('#exact');if(exact)exact.innerHTML=quickLevelOptions(p);
+  const range=$('#level-range');if(range)range.hidden=!p.rangeMode;
+  for(const [id,key] of [['level-min','minLevel'],['level-max','maxLevel']]){
+    const input=$('#'+id);if(input&&document.activeElement!==input){input.value=f[key];input.removeAttribute?.('aria-invalid');}
+  }
+  const rangeError=$('#level-range-error');if(rangeError)rangeError.textContent=levelRangeError(f);
   for(const node of $$('[data-facet-summary]'))node.textContent=facetSummary(node.dataset.facetSummary,p);
   for(const node of $$('[data-action="facet-check"]')){
     const key=node.dataset.facetKey;node.checked=key==='nearMap'?f.nearMap===node.value:key==='boards'?selectedBoards(p).includes(node.value):f[key].includes(node.value);
@@ -1221,7 +1271,7 @@ function applyFacet(key,value,on=true){
     if(!value||facetIndex.nearMap.some(o=>o.value===value)){f.nearMap=value;if(value)p.sort='proximity';else if(p.sort==='proximity')p.sort='level';}
   }else if(F.keys.includes(key)&&facetIndex[key].some(o=>o.value===value)){
     f[key]=on?[...new Set([...f[key],value])]:f[key].filter(v=>v!==value);
-    if(key==='levels'&&on){p.exact='';p.eligible=false;}
+    if(key==='levels'&&on){p.exact='';p.eligible=false;p.rangeMode=false;f.minLevel='';f.maxLevel='';}
   }
   persist();renderResults();
 }
@@ -1229,13 +1279,14 @@ function removeFacet(key,value){
   const p=getPrefs();
   if(key==='favorites'){p.favoritesOnly=false;persist();render();return;}
   if(key==='board'){openBoard('Todas',{keepQuery:true});return;}
+  if(key==='levelRange'){p.facets.minLevel='';p.facets.maxLevel='';p.rangeMode=false;p.exact='';p.eligible=false;persist();renderResults();return;}
   if(key==='minBase'||key==='minJob'){p.facets[key]='';const input=$('#'+(key==='minBase'?'min-base':'min-job'));if(input)input.value='';persist();renderResults();return;}
   applyFacet(key,key==='nearMap'?'':value,false);
 }
 function missionCount(n){return n+' '+(n===1?'missão':'missões');}
 function searchLevelNotice(qs) {
   const p=getPrefs();
-  if(!p.query.trim()||!p.eligible||p.exact||p.facets.levels.length)return '';
+  if(!p.query.trim()||!p.eligible||p.exact||p.rangeMode||p.facets.levels.length)return '';
   const unavailable=qs.filter(q=>q.level>profile().level).length;
   return '<p class="search-level-notice">Busca em todos os níveis'+(unavailable?' · <strong>'+unavailable+' '+(unavailable===1?'indisponível':'indisponíveis')+' para seu nível</strong>':'')+'. Os demais filtros continuam ativos.</p>';
 }
@@ -1269,7 +1320,7 @@ function catalog() {
     '<section class="filters compact-filters" aria-label="Filtros de missão"><div id="search-suggestions">'+searchSuggestions(qs)+'</div>'+
     '<div class="filter-row primary-filters"><label class="filter-label">Nível<select id="exact" aria-label="Nível da missão">'+quickLevelOptions(p)+'</select></label>'+
     '<button id="global-search" data-action="global-search" class="link-button" '+(!selectedBoards(p).length?'hidden':'')+'>Todas as placas</button></div>'+
-    advancedFilters()+'<div class="board-selector">'+facetPicker('boards')+'</div><div id="active-filters">'+activeFilterChips()+'</div><div id="search-level-notice" aria-live="polite">'+searchLevelNotice(qs)+'</div>'+
+    advancedFilters()+levelRangeFields(p)+'<div class="board-selector">'+facetPicker('boards')+'</div><div id="active-filters">'+activeFilterChips()+'</div><div id="search-level-notice" aria-live="polite">'+searchLevelNotice(qs)+'</div>'+
     '</section>'+
     '<div class="compact-toolbar">'+displayOptions()+'<details class="bulk-disclosure" '+(bulkOpen?'open':'')+'><summary><span>Aceitar em lote</span><span class="disclosure-count">'+bulkCandidates('filtered').length+' elegíveis</span></summary><section class="accept-panel" id="accept-panel" aria-label="Aceitação em lote">'+acceptPanel()+'</section></details></div>'+catalogTools()+selectionPanel()+undoPanel()+
     '<div class="list-heading compact-list-heading"><h2 id="result-count" role="status" aria-live="polite">'+missionCount(qs.length)+'</h2></div><div id="results">'+catalogResults(qs)+'</div>';
@@ -1514,7 +1565,7 @@ function route() {
 }
 // Compare documented populations, not kills/hour or live spawn density.
 let illusionCompareOpen=false;
-const illusionCompare={level:'profile',attack:'',effect:'damage',sort:'population',bosses:false,xpMode:'raw'};
+const illusionCompare={level:'profile',attack:'',effect:'damage',sort:'population',bosses:false,xpMode:'raw',luandaPhase:'all'};
 const illusionSorts=[['population','Mais unidades elegíveis'],['base','Maior EXP base / abate'],['job','Maior EXP classe / abate'],['hp','Menor HP médio'],['level','Menor nível de acesso']];
 // Official LATAM general rule, normal monsters only. Boss exception differs
 // between the community wiki and the individual database calculator.
@@ -1546,6 +1597,7 @@ function illusionComparisonRows(catalog, filters, characterLevel){
   for(const [code,pop] of Object.entries(catalog.illusionMapPopulations||{})){
     const guide=(catalog.standaloneAccesses||[]).find(a=>a.maps.includes(code));
     if(!guide||!Number.isInteger(pop.accessLevel)||pop.accessLevel>maxLevel)continue;
+    const phase=pop.phases?.entries.find(p=>p.id===filters.luandaPhase);
     const entries=pop.entries.map(v=>{
       const p=profiles.get(v.id),stats=p?.element===v.element&&p.elementLevel===v.elementLevel?p:null;
       const boss=['MVP','Chefe'].includes(stats?.classification);
@@ -1557,18 +1609,20 @@ function illusionComparisonRows(catalog, filters, characterLevel){
       return {...v,stats,boss,noXp,multiplier,levelPercent,expBaseAdjusted,expJobAdjusted,levelReason:levelAdjustment.reason,eligible:!noXp&&(!boss||filters.bosses)&&elementOK};
     });
     const count=items=>items.reduce((n,v)=>n+v.count,0);
-    const selected=entries.filter(v=>v.eligible);
+    const phaseEntries=phase?entries.filter(v=>phase.monsterIds.includes(v.id)):entries;
+    const selected=phaseEntries.filter(v=>v.eligible);
+    const phaseCounts=(pop.phases?.entries||[]).map(p=>({eligible:count(entries.filter(v=>p.monsterIds.includes(v.id)&&v.eligible)),total:count(entries.filter(v=>p.monsterIds.includes(v.id)))}));
     const average=(key,apply=false)=>{
       const value=v=>apply?v[key+'Adjusted']:v.stats?.[key];
       const known=selected.filter(v=>Number.isFinite(value(v))&&value(v)>=0);
       const units=count(known);
       return {value:units?Math.round(known.reduce((n,v)=>n+v.count*value(v),0)/units):null,units};
     };
-    rows.push({code,name:catalog.mapLabels?.[code]||code,guide,level:pop.accessLevel,pop,entries,selected,total:count(entries),eligible:count(selected),
-      bosses:count(entries.filter(v=>v.boss)),noXp:count(entries.filter(v=>v.noXp)),unknownClass:count(selected.filter(v=>!v.stats?.classification)),
+    rows.push({code,name:catalog.mapLabels?.[code]||code,guide,level:pop.accessLevel,pop,entries:phaseEntries,allEntries:entries,phase,phaseCounts,selected,total:count(phaseEntries),eligible:count(selected),
+      bosses:count(phaseEntries.filter(v=>v.boss)),noXp:count(phaseEntries.filter(v=>v.noXp)),unknownClass:count(selected.filter(v=>!v.stats?.classification)),
       base:average('expBase',adjusted),job:average('expJob',adjusted),hp:average('hp'),rawBase:average('expBase'),rawJob:average('expJob')});
   }
-  const score=r=>filters.sort==='base'?r.base.value:filters.sort==='job'?r.job.value:filters.sort==='hp'?r.hp.value:filters.sort==='level'?r.level:r.eligible;
+  const score=r=>filters.sort==='base'?r.base.value:filters.sort==='job'?r.job.value:filters.sort==='hp'?r.hp.value:filters.sort==='level'?r.level:(!r.phase&&r.phaseCounts.length?Math.max(...r.phaseCounts.map(p=>p.eligible)):r.eligible);
   return rows.sort((a,b)=>{
     const x=score(a),y=score(b);
     if(x==null||y==null){if(x==null&&y!=null)return 1;if(y==null&&x!=null)return -1;}
@@ -1584,13 +1638,16 @@ function illusionComparisonResults(){
     (rows.length?rows.map(r=>{
       const detail=r.entries.map(v=>{
         const status=v.boss?(v.stats.classification):v.noXp?'Sem EXP':!v.stats?.classification?'Classe não informada':v.stats.classification;
-        return '<div class="illusion-monster '+(!v.eligible?'illusion-excluded':'')+'"><div><strong>'+esc(v.name)+'</strong><small>'+number(v.count)+' unid. · Nv. '+v.level+' · '+esc(v.element)+' '+v.elementLevel+' · '+esc(v.stats?.race||'Raça a confirmar')+' · '+esc(status)+(v.eligible?'':' · Fora do filtro')+'</small></div><div class="illusion-monster-stats"><span>HP <b>'+number(v.stats?.hp)+'</b></span><span>Base '+(adjusted?'bruta ':'')+'<b>'+number(v.stats?.expBase)+'</b></span><span>Classe '+(adjusted?'bruta ':'')+'<b>'+number(v.stats?.expJob)+'</b></span>'+(illusionCompare.attack?'<span>Dano <b>'+ (v.multiplier==null?'—':number(v.multiplier)+'%')+'</b></span>':'')+'</div>'+(adjusted?'<small>'+(v.levelPercent===null?('EXP ajustada não confirmada · '+esc(v.levelReason)):('Diferença de nível: '+(v.level-profile().level>0?'+':'')+(v.level-profile().level)+' · '+v.levelPercent+'% · '+esc(v.levelReason)+' · Base estimada '+number(v.expBaseAdjusted)+' · Classe estimada '+number(v.expJobAdjusted)))+'</small>':'')+spawnDetails(v,r.pop,v.boss)+renderMonsterDrops(v.id,true,true)+renderMapDrops(v.id,r.code)+'</div>';
+        return '<div class="illusion-monster '+(!v.eligible?'illusion-excluded':'')+'"><div><strong>'+esc(v.name)+'</strong><small>'+number(v.count)+' unid. · Nv. '+v.level+' · '+esc(v.element)+' '+v.elementLevel+' · '+esc(v.stats?.race||'Raça a confirmar')+' · '+esc(status)+(v.eligible?'':' · Fora do filtro')+'</small></div><div class="illusion-monster-stats"><span>HP <b>'+number(v.stats?.hp)+'</b></span><span>Base '+(adjusted?'bruta ':'')+'<b>'+number(v.stats?.expBase)+'</b></span><span>Classe '+(adjusted?'bruta ':'')+'<b>'+number(v.stats?.expJob)+'</b></span>'+(illusionCompare.attack?'<span>Dano <b>'+ (v.multiplier==null?'—':number(v.multiplier)+'%')+'</b></span>':'')+'</div>'+(adjusted?'<small>'+(v.levelPercent===null?('EXP ajustada não confirmada · '+esc(v.levelReason)):('Diferença de nível: '+(v.level-profile().level>0?'+':'')+(v.level-profile().level)+' · '+v.levelPercent+'% · '+esc(v.levelReason)+' · Base estimada '+number(v.expBaseAdjusted)+' · Classe estimada '+number(v.expJobAdjusted)))+'</small>':'')+spawnDetails(v,r.pop,v.boss)+regularSpawnCondition(v,r.pop)+renderMonsterDrops(v.id,true,true)+renderMapDrops(v.id,r.code)+'</div>';
       }).join('');
-      return '<article class="illusion-map-card" data-illusion-map="'+esc(r.code)+'"><div class="illusion-map-head"><div><h3>'+esc(r.name)+'</h3><small>Nível mínimo '+r.level+' · '+esc(r.code)+'</small></div><strong class="illusion-map-count">'+number(r.eligible)+'<small> / '+number(r.total)+' unid.</small></strong></div>'+
-        '<dl class="illusion-metrics">'+metric(adjusted?'EXP base ajustada / abate':'EXP base / abate',r.base,r)+metric(adjusted?'EXP classe ajustada / abate':'EXP classe / abate',r.job,r)+metric('HP médio',r.hp,r)+'</dl>'+
+      const range=values=>Math.min(...values)===Math.max(...values)?number(values[0]):number(Math.min(...values))+'–'+number(Math.max(...values));
+      const combined=!r.phase&&r.phaseCounts.length;
+      const countLabel=combined?range(r.phaseCounts.map(p=>p.eligible))+'<small> / '+range(r.phaseCounts.map(p=>p.total))+' por fase</small>':number(r.eligible)+'<small> / '+number(r.total)+' unid.</small>';
+      return '<article class="illusion-map-card" data-illusion-map="'+esc(r.code)+'"><div class="illusion-map-head"><div><h3>'+esc(r.name)+'</h3><small>Nível mínimo '+r.level+' · '+esc(r.code)+(r.pop.phases?' · '+(r.phase?esc(r.phase.label):'soma das fases'):'')+'</small></div><strong class="illusion-map-count">'+countLabel+'</strong></div>'+
+        (combined?'<small>Médias cadastrais das duas fases; ordenação por população usa a maior fase elegível.</small>':'')+'<dl class="illusion-metrics">'+metric(adjusted?'EXP base ajustada / abate':'EXP base / abate',r.base,r)+metric(adjusted?'EXP classe ajustada / abate':'EXP classe / abate',r.job,r)+metric('HP médio',r.hp,r)+'</dl>'+
         (adjusted?'<small>EXP bruta média: base '+number(r.rawBase.value)+' · classe '+number(r.rawJob.value)+'</small>':'')+(r.pop.levelExpPolicy?'<small>'+(r.pop.levelExpPolicy.penalty==='exempt'?'Sem penalidade de nível':'Regra de penalidade não confirmada')+' · '+externalLink(r.pop.levelExpPolicy.source,'Nota oficial do mapa')+'</small>':'')+
-        '<p class="muted illusion-count-note">'+(r.bosses?number(r.bosses)+' chefe(s)/MVP · ':'')+(r.noXp?number(r.noXp)+' sem EXP · ':'')+(r.unknownClass?number(r.unknownClass)+' elegíveis sem classe confirmada · ':'')+number(r.eligible)+' unidades no filtro.</p>'+
-        (r.pop.note?'<p class="muted illusion-source-note">'+esc(r.pop.note)+'</p>':'')+(r.pop.source?'<small>'+externalLink(r.pop.source,'Fonte da população')+'</small>':'')+
+        '<p class="muted illusion-count-note">'+(r.bosses?number(r.bosses)+' chefe(s)/MVP · ':'')+(r.noXp?number(r.noXp)+' sem EXP · ':'')+(r.unknownClass?number(r.unknownClass)+' elegíveis sem classe confirmada · ':'')+number(r.eligible)+(combined?' unidades no cadastro agregado (não simultâneas).':' unidades no filtro.')+'</p>'+
+        populationPhases(r.pop,r.allEntries,r.phase?.id||'all')+(r.pop.note?'<p class="muted illusion-source-note">'+esc(r.pop.note)+'</p>':'')+(r.pop.source?'<small>'+externalLink(r.pop.source,'Fonte da população')+'</small>':'')+
         mapDropCoverageNote(r.code)+mapDropConflictNote(r.code)+'<details class="illusion-monsters"><summary>Monstros e dados por abate · '+r.entries.length+'</summary>'+detail+'</details>'+specialBossPanel(r.code)+'<div class="illusion-map-actions"><button class="secondary" data-action="illusion-guide" data-id="'+esc(r.guide.id)+'" data-map="'+esc(r.code)+'" aria-haspopup="dialog">Ver acesso</button>'+mapButton(r.code)+'</div></article>';
     }).join(''):'<div class="empty"><h3>Nenhum mapa neste nível</h3><p>Selecione outro nível para comparar.</p></div>');
 }
@@ -1601,6 +1658,7 @@ function illusionComparisonContent(){
     '<label class="filter-label">Dano recebido<select id="illusion-effect" '+(!illusionCompare.attack?'disabled':'')+'>'+options([['damage','Acima de 0%'],['normal','100% ou mais'],['weak','Fraqueza (>100%)']],illusionCompare.effect)+'</select></label>'+
     '<label class="filter-label">Ordenar por<select id="illusion-sort">'+options(illusionSorts,illusionCompare.sort)+'</select></label>'+
     '<label class="filter-label">Experiência<select id="illusion-xp-mode">'+options([['raw','EXP bruta'],['adjusted','Ajustada ao meu nível ('+profile().level+')']],illusionCompare.xpMode)+'</select></label>'+
+    '<label class="filter-label">Fase de Luanda<select id="illusion-luanda-phase">'+options([['all','Ambas (soma cadastral)'],['wootan','Wootan'],['megalito','Megalito']],illusionCompare.luandaPhase)+'</select></label>'+
     '<label class="illusion-boss-toggle"><input type="checkbox" id="illusion-bosses" '+(illusionCompare.bosses?'checked':'')+'> Incluir chefes/MVPs (EXP bruta e população)</label></div>'+
     '<p class="muted illusion-compare-note">Nível mínimo não garante acesso liberado. Médias ponderadas pela quantidade cadastrada, apenas entre unidades elegíveis com dado publicado; não são EXP/hora nem população ao vivo. EXP bruta sem ajuste; modo ajustado considera apenas regras de nível confirmadas no mapa, sem eventos, manuais, equipamentos ou grupo. Bônus positivos ainda não confirmados. Filtro de nível de acesso não muda o nível do personagem usado na EXP. Monstros com zero EXP base e classe são excluídos; classe ou EXP desconhecida é indicada.</p>'+
     '<div id="illusion-compare-results" class="illusion-compare-results">'+illusionComparisonResults()+'</div>';
@@ -1614,6 +1672,7 @@ function changeIllusionComparison(t){
   else if(t.id==='illusion-attack'){illusionCompare.attack=t.value;const effect=$('#illusion-effect');if(effect)effect.disabled=!t.value;}
   else if(t.id==='illusion-effect')illusionCompare.effect=t.value;
   else if(t.id==='illusion-sort')illusionCompare.sort=t.value;
+  else if(t.id==='illusion-luanda-phase'&&['all','wootan','megalito'].includes(t.value))illusionCompare.luandaPhase=t.value;
   else if(t.id==='illusion-bosses')illusionCompare.bosses=t.checked;
   else if(t.id==='illusion-xp-mode'&&['raw','adjusted'].includes(t.value))illusionCompare.xpMode=t.value;
   else return false;
@@ -1666,7 +1725,7 @@ function illusionDropSearch(catalog,query){
       for(const group of ['entries','mvp']){
         const byId=new Map();
         for(const item of record[group]){
-          const hay=norm([item.name,item.id,mob.name,mob.id,map,code,guide?.title].join(' '));
+          const hay=norm([item.name,...(item.aliases||[]),item.id,mob.name,mob.id,map,code,guide?.title].join(' '));
           if(!terms.every(t=>hay.includes(t)))continue;
           const row=byId.get(item.id)||{item,mob,map,code,guide,group,slots:[],record,level:pop.accessLevel};
           row.slots.push(item);byId.set(item.id,row);
@@ -1690,7 +1749,7 @@ function illusionDropSearchResults(){
   if(!rows.length)return '<div class="empty"><h3>Nenhum drop encontrado</h3><p>Tente outro nome ou ID. A pesquisa de drops adicionais ainda tem lacunas por monstro.</p></div>';
   return '<p class="access-count" role="status">'+rows.length+' combinações de item, monstro e mapa · '+Math.min(rows.length,dropSearchLimit)+' visíveis</p><div class="drop-search-results">'+rows.slice(0,dropSearchLimit).map(r=>{
     const chances=r.slots.map(dropChance),same=chances.every(v=>v===chances[0]),image=dropItemImage(r.item),rate=r.group==='map'?mapDropChance(r.item):(same?chances[0]+(chances.length>1?' × '+chances.length+' slots':''):chances.join(' / '));
-    return '<article class="illusion-map-card drop-result"><div class="drop-result-head">'+image+'<div><strong>'+esc(r.item.name)+'</strong><small>#'+r.item.id+' · '+(r.group==='mvp'?'Recompensa MVP':r.group==='map'?'Drop adicional do mapa':'Drop normal')+(!image?' · Imagem pendente':'')+'</small></div><b>'+esc(rate)+'</b></div><span>'+esc(r.mob.name)+(r.mob.condition?' · Encontro especial; surgimento não confirmado':' · '+number(r.mob.count)+' unid. cadastradas')+'</span><small>'+esc(r.map)+' · Nv. '+r.level+'</small>'+(r.group==='map'&&r.item.reportedPercents.length>1?'<small>Taxas publicadas alternativas; contexto não confirmado.</small>':'')+(r.record.sourceNote?'<small>'+esc(r.record.sourceNote)+'</small>':'')+'<div class="illusion-map-actions">'+(r.guide?'<button class="secondary" data-action="illusion-guide" data-id="'+esc(r.guide.id)+'" data-map="'+esc(r.code)+'">Ver acesso</button>':'')+mapButton(r.code)+externalLink(r.record.source,'Fonte LATAM')+(r.record.idSource!==r.record.source?externalLink(r.record.idSource,'Fonte alternativa / IDs'):'')+'</div></article>';
+    return '<article class="illusion-map-card drop-result"><div class="drop-result-head">'+image+'<div><strong>'+esc(r.item.name)+'</strong><small>#'+r.item.id+' · '+(r.group==='mvp'?'Recompensa MVP':r.group==='map'?'Drop adicional do mapa':'Drop normal')+(!image?' · Imagem pendente':'')+'</small></div><b>'+esc(rate)+'</b></div><span>'+esc(r.mob.name)+(r.mob.condition?(r.mob.count==null?' · Encontro especial; surgimento não confirmado':' · MVP com condição de surgimento não confirmada'):' · '+number(r.mob.count)+' unid. cadastradas')+'</span><small>'+esc(r.map)+' · Nv. '+r.level+'</small>'+(r.group==='map'&&r.item.reportedPercents.length>1?'<small>Taxas publicadas alternativas; contexto não confirmado.</small>':'')+(r.record.sourceNote?'<small>'+esc(r.record.sourceNote)+'</small>':'')+'<div class="illusion-map-actions">'+(r.guide?'<button class="secondary" data-action="illusion-guide" data-id="'+esc(r.guide.id)+'" data-map="'+esc(r.code)+'">Ver acesso</button>':'')+mapButton(r.code)+externalLink(r.record.source,'Fonte LATAM')+(r.record.idSource!==r.record.source?externalLink(r.record.idSource,'Fonte alternativa / IDs'):'')+'</div></article>';
   }).join('')+'</div>'+(rows.length>dropSearchLimit?'<button class="secondary" data-action="drop-search-more">Mostrar mais resultados</button>':'')+'<p class="muted combat-legend">Slots cadastrados e taxas adicionais alternativas nunca são somados. Não estima bônus, preços ou drops por hora.</p>';
 }
 function accessResults(){
@@ -2426,7 +2485,8 @@ document.addEventListener('change',ev=>{
   else if(id==='board-limit'||id==='mission-limit')setDisclosureLimit(id==='board-limit'?'boardLimit':'missionLimit',t.value);
   else if(id==='board-filter')openBoard(t.value,{keepQuery:true});
   else if(id==='search')persist();
-  else if(id==='exact'){if(t.value!=='multi'){p.facets.levels=[];p.exact=t.value==='eligible'?'':t.value;p.eligible=t.value==='eligible';}persist();renderResults();}
+  else if(id==='exact'){changeMissionLevelMode(t.value);}
+  else if(id==='level-min'||id==='level-max'){changeLevelRangeBound(t,true);}
   else if(id==='near-hops'){p.facets.hops=Math.max(0,Math.min(15,Number(t.value)||0));persist();renderResults();}
   else if(id==='min-base'||id==='min-job'){const raw=t.value.trim();p.facets[id==='min-base'?'minBase':'minJob']=/^\d{1,12}$/.test(raw)?String(Number(raw)):'';t.value=p.facets[id==='min-base'?'minBase':'minJob'];persist();renderResults();}
   else if(['journey-mode','journey-start','journey-element'].includes(id)){
@@ -2436,7 +2496,7 @@ document.addEventListener('change',ev=>{
   }
   else if(id==='sort'){if(t.value==='proximity'&&!p.facets.nearMap){toast('Escolha um mapa de referência para ordenar por proximidade.');t.value=p.sort;return;}p.sort=t.value;persist();renderResults();}
 });
-document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='search'){getPrefs().query=t.value;renderResults();}else if(t.id==='route-search'){updateRouteSearch(t.value);}else if(t.id==='access-search'){if(dropSearchMode){dropQuery=t.value;dropSearchLimit=60;}else accessQuery=t.value;updateAccessSearch();}else if(t.id==='access-map-query'){accessMapQuery=t.value;$('#access-map-results').innerHTML=mapManagerResults();}else if(t.dataset.facetSearch){const key=t.dataset.facetSearch;facetSearches[key]=t.value;const term=F.normalize(t.value);t.closest('.facet-picker')?.querySelectorAll('[data-choice-search]').forEach(node=>node.hidden=!node.dataset.choiceSearch.includes(term));}});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='search'){getPrefs().query=t.value;renderResults();}else if(t.id==='level-min'||t.id==='level-max'){changeLevelRangeBound(t);}else if(t.id==='route-search'){updateRouteSearch(t.value);}else if(t.id==='access-search'){if(dropSearchMode){dropQuery=t.value;dropSearchLimit=60;}else accessQuery=t.value;updateAccessSearch();}else if(t.id==='access-map-query'){accessMapQuery=t.value;$('#access-map-results').innerHTML=mapManagerResults();}else if(t.dataset.facetSearch){const key=t.dataset.facetSearch;facetSearches[key]=t.value;const term=F.normalize(t.value);t.closest('.facet-picker')?.querySelectorAll('[data-choice-search]').forEach(node=>node.hidden=!node.dataset.choiceSearch.includes(term));}});
 document.addEventListener('toggle',ev=>{if(ev.target.isConnected===false)return;if(ev.target.dataset?.mapDropId)mountAccessBody(ev.target.querySelector(':scope > [data-map-drop-body]'),ev.target.open,()=>mapDropBody(Number(ev.target.dataset.mapDropId),ev.target.dataset.mapDropCode));else if(ev.target.dataset?.monsterDropId)mountAccessBody(ev.target.querySelector(':scope > [data-drop-body]'),ev.target.open,()=>monsterDropBody(Number(ev.target.dataset.monsterDropId)));else if(ev.target.classList?.contains('saved-disclosure'))savedFiltersOpen=ev.target.open;else if(ev.target.classList?.contains('optimizer-config'))optimizerOpen=ev.target.open;else if(ev.target.classList?.contains('route-library'))routeLibraryOpen=ev.target.open;else if(ev.target.classList?.contains('route-summary'))routeSummaryOpen=ev.target.open;else if(ev.target.classList?.contains('route-more'))routeMoreOpen=ev.target.open;else if(ev.target.classList?.contains('guide-settings'))guideSettingsOpen=ev.target.open;else if(ev.target.classList?.contains('illusion-compare')){illusionCompareOpen=ev.target.open;mountAccessBody(ev.target.querySelector('#illusion-compare-body'),ev.target.open,illusionComparisonContent);}else if(ev.target.classList?.contains('map-manager'))accessMapManagerOpen=ev.target.open;else if(ev.target.classList?.contains('catalog-tools'))toolsOpen=ev.target.open;else if(ev.target.classList?.contains('facet-picker')){const key=ev.target.dataset.facet;if(ev.target.open)openFacets.add(key);else openFacets.delete(key);}else if(ev.target.classList?.contains('filter-advanced'))advancedOpen=ev.target.open;else if(ev.target.classList?.contains('display-options'))displayOpen=ev.target.open;else if(ev.target.classList?.contains('bulk-disclosure'))bulkOpen=ev.target.open;else if(ev.target.classList?.contains('profile-mobile'))profileOpen=ev.target.open;else if(ev.target.classList?.contains('applied-filters'))appliedOpen=ev.target.open;else if(ev.target.classList?.contains('journey-config'))journeyControlsOpen=ev.target.open;else if(ev.target.dataset?.accessKey)toggleAccessCard(ev.target);else if(ev.target.dataset?.accessPart)toggleAccessPart(ev.target);else if(ev.target.dataset?.settings){const key=ev.target.dataset.settings;if(ev.target.open){settingsOpen=key;$$('.settings-panel[open]').filter(d=>d!==ev.target).forEach(d=>d.open=false);}else if(settingsOpen===key)settingsOpen='';}},true);
 $('#clear-route-dialog').addEventListener('cancel',()=>{clearRouteProfile=null;});
 $('#new-profile').addEventListener('click',newProfile);

@@ -143,3 +143,18 @@ assert.ok(!huntMatch({...yeti,objectives:[...yeti.objectives,passive]},{monsters
 assert.ok(huntMatch({...yeti,objectives:[...yeti.objectives,passive]},{monsters:['pirralho alfa'],behaviors:['Passivo']},100));
 assert.deepEqual(F.validForIndex({...F.empty(),behaviors:['Agressivo','fake']},idx).behaviors,['Agressivo']);
 console.log('OK: comportamento documentado no mesmo objetivo e faceta persistente.');
+
+
+// Inclusive, independent mission level bounds; never limited by character level.
+const matchRange=(lo,hi,extra={})=>db.quests.filter(q=>F.matches(q,F.prepare({...F.empty(),minLevel:lo,maxLevel:hi,...extra},db,50)));
+assert.deepEqual(matchRange('160','190'),db.quests.filter(q=>q.level>=160&&q.level<=190));
+assert.deepEqual(matchRange('160',''),db.quests.filter(q=>q.level>=160));
+assert.deepEqual(matchRange('','190'),db.quests.filter(q=>q.level<=190));
+assert.equal(matchRange('190','160').length,0);
+assert.deepEqual(matchRange('180','180'),db.quests.filter(q=>q.level===180));
+assert.deepEqual(matchRange('160','190',{boards:['130+']}),db.quests.filter(q=>q.level>=160&&q.level<=190&&q.board==='130+'));
+assert.equal(F.count({...F.empty(),minLevel:'160',maxLevel:'190'}),1);
+assert.equal(F.sanitize({minLevel:'016',maxLevel:'301'}).minLevel,'16');
+assert.equal(F.sanitize({minLevel:'1.5',maxLevel:'301'}).maxLevel,'');
+assert.equal(F.validForIndex({...F.empty(),minLevel:'159',maxLevel:'191'},idx).minLevel,'159');
+console.log('OK: faixa inclusiva, limites opcionais, nível futuro, intervalos invertidos, validação e facetas combinadas.');

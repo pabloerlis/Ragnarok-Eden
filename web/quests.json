@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.32",
+  "version": "1.30.34",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-01",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -56268,7 +56268,17 @@
               "seconds": 5
             }
           ],
-          "spawnSource": "https://latamro.com/monstro/20277/"
+          "spawnSource": "https://latamro.com/monstro/20277/",
+          "condition": {
+            "status": "unconfirmed",
+            "scope": "server",
+            "source": "https://browiki.org/wiki/Ilus%C3%A3o_de_Luanda",
+            "note": "Guia comunitário: na fase Wootan, 1.500 abates de monstros do mapa e intervalo mínimo de duas horas para invocar novamente o MVP. Após sua derrota, a outra tribo assume. Alternância confirmada na nota oficial; contagem e intervalo não confirmados no Nidhogg.",
+            "totalKills": 1500,
+            "cooldownSeconds": 7200,
+            "requirements": [],
+            "classificationSource": "https://wiki.latamro.com/wiki/MVP"
+          }
         },
         {
           "id": 20273,
@@ -56283,7 +56293,17 @@
               "seconds": 5
             }
           ],
-          "spawnSource": "https://latamro.com/monstro/20273/"
+          "spawnSource": "https://latamro.com/monstro/20273/",
+          "condition": {
+            "status": "unconfirmed",
+            "scope": "server",
+            "source": "https://browiki.org/wiki/Ilus%C3%A3o_de_Luanda",
+            "note": "Guia comunitário: na fase Megalito, 1.500 abates de monstros do mapa e intervalo mínimo de duas horas para invocar novamente o MVP. Após sua derrota, a outra tribo assume. Alternância confirmada na nota oficial; contagem e intervalo não confirmados no Nidhogg.",
+            "totalKills": 1500,
+            "cooldownSeconds": 7200,
+            "requirements": [],
+            "classificationSource": "https://wiki.latamro.com/wiki/MVP"
+          }
         }
       ],
       "accessLevel": 160,
@@ -56291,6 +56311,32 @@
         "penalty": "exempt",
         "bonus": "unknown",
         "source": "https://ro.gnjoyamericas.com/pt/news/notice/188"
+      },
+      "phases": {
+        "source": "https://ro.gnjoyamericas.com/pt/news/notice/188",
+        "note": "A nota oficial confirma alternância das tribos. Os totais são cadastrados por grupo, não uma medição da fase ativa. A soma de 302 não representa população simultânea.",
+        "entries": [
+          {
+            "id": "wootan",
+            "label": "Wootan",
+            "monsterIds": [
+              20274,
+              20275,
+              20276,
+              20277
+            ]
+          },
+          {
+            "id": "megalito",
+            "label": "Megalito",
+            "monsterIds": [
+              20270,
+              20271,
+              20272,
+              20273
+            ]
+          }
+        ]
       }
     },
     "ant_d02_i": {
@@ -56444,7 +56490,36 @@
               "seconds": 5
             }
           ],
-          "spawnSource": "https://latamro.com/monstro/21395/"
+          "spawnSource": "https://latamro.com/monstro/21395/",
+          "condition": {
+            "status": "unconfirmed",
+            "scope": "server",
+            "source": "https://browiki.org/wiki/Ilus%C3%A3o_das_G%C3%AAmeas",
+            "note": "Guia comunitário: contador compartilhado pelo servidor, reiniciado após a derrota da MVP. Os cinco alvos abaixo exigem 2.500 abates cada; não confirmado no Nidhogg.",
+            "requirements": [
+              {
+                "id": 21386,
+                "count": 2500
+              },
+              {
+                "id": 21389,
+                "count": 2500
+              },
+              {
+                "id": 21390,
+                "count": 2500
+              },
+              {
+                "id": 21394,
+                "count": 2500
+              },
+              {
+                "id": 21387,
+                "count": 2500
+              }
+            ],
+            "classificationSource": "https://wiki.latamro.com/wiki/MVP"
+          }
         }
       ],
       "accessLevel": 160,
@@ -62263,7 +62338,7 @@
             "Troca de alvo ao perseguir"
           ],
           "def": 313,
-          "sourceNote": "Classificação MVP confirmada pela nota oficial GNJOY #161; a ficha RagnaPlace não rotula a classe.",
+          "sourceNote": "Classificação MVP confirmada pela nota oficial GNJOY #161; a ficha RagnaPlace não rotula a classe. Esquiva necessária (95%) diverge entre as bases; valor alternativo exibido sem presumir qual fórmula é a vigente.",
           "skills": [
             {
               "id": 25,
@@ -62351,7 +62426,13 @@
               "code": "NPC_BLEEDING2"
             }
           ],
-          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20260/ursinho-brilhante"
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20260/ursinho-brilhante",
+          "classificationSource": "https://latamro.com/monstro/20260/",
+          "expSource": "https://latamro.com/monstro/20260/",
+          "alternateFlee": {
+            "value": 549,
+            "source": "https://latamro.com/monstro/20260/"
+          }
         },
         "condition": {
           "status": "unconfirmed",
@@ -62379,13 +62460,14 @@
               "count": 2500
             }
           ],
-          "note": "Guia histórico bRO descreve 2.500 abates de cada cor, compartilhados pelo servidor, reiniciados após a morte do MVP. A nota GNJOY confirma a diária O Iluminado, mas não o contador. RagnaPlace lista 1 unidade/5s; isso não comprova respawn periódico."
+          "note": "Guia histórico bRO descreve 2.500 abates de cada cor, compartilhados pelo servidor, reiniciados após a morte do MVP. A nota GNJOY confirma a diária O Iluminado, mas não o contador. RagnaPlace lista 1 unidade/5s; isso não comprova respawn periódico.",
+          "classificationSource": "https://wiki.latamro.com/wiki/MVP"
         },
         "associationSource": "https://ro.gnjoyamericas.com/pt/news/notice/161",
         "drops": {
           "source": "https://ragnaplace.com/pt/ro/latam/mob/20260/ursinho-brilhante",
-          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20260/ursinho-brilhante",
-          "sourceNote": "Chances e IDs de uma única ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "idSource": "https://latamro.com/monstro/20260/",
+          "sourceNote": "Drops normais conferidos em duas fichas LATAM por ID; nomes e taxas de referência, não medições no Nidhogg. Ouro consta em ambas; Elunium e Oridecon constam apenas na tabela MVP LATAMRO consultada (30% cada), não na RagnaPlace.",
           "entries": [
             {
               "id": 7317,
@@ -62423,6 +62505,18 @@
               "id": 969,
               "name": "Ouro",
               "percent": 100
+            },
+            {
+              "id": 985,
+              "name": "Elunium",
+              "percent": null,
+              "alternatePercent": 30
+            },
+            {
+              "id": 984,
+              "name": "Oridecon",
+              "percent": null,
+              "alternatePercent": 30
             }
           ]
         },
@@ -62628,7 +62722,14 @@
               "code": "NPC_HELLJUDGEMENT2"
             }
           ],
-          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20843/bruxa-do-mar"
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20843/bruxa-do-mar",
+          "classificationSource": "https://latamro.com/monstro/20843/",
+          "expSource": "https://latamro.com/monstro/20843/",
+          "alternateFlee": {
+            "value": 576,
+            "source": "https://latamro.com/monstro/20843/"
+          },
+          "sourceNote": "Esquiva necessária (95%) diverge entre as bases; valor alternativo exibido sem presumir qual fórmula é a vigente."
         },
         "condition": {
           "status": "unconfirmed",
@@ -62656,13 +62757,14 @@
               "count": 2500
             }
           ],
-          "note": "Guia comunitário descreve 2.500 abates de cada espécie por todo o servidor; contador reiniciado após a morte do MVP. Quantidades não confirmadas na nota oficial ou em jogo no Nidhogg."
+          "note": "Guia comunitário descreve 2.500 abates de cada espécie por todo o servidor; contador reiniciado após a morte do MVP. Quantidades não confirmadas na nota oficial ou em jogo no Nidhogg.",
+          "classificationSource": "https://wiki.latamro.com/wiki/MVP"
         },
         "associationSource": "https://ragnaplace.com/pt/ro/latam/map/iz_d04_i/ilusao-submarina-1",
         "drops": {
           "source": "https://ragnaplace.com/pt/ro/latam/mob/20843/bruxa-do-mar",
-          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20843/bruxa-do-mar",
-          "sourceNote": "Chances e IDs de uma única ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "idSource": "https://latamro.com/monstro/20843/",
+          "sourceNote": "Drops normais conferidos em duas fichas LATAM por ID; nomes e taxas de referência, não medições no Nidhogg. Slots MVP coincidem nas duas tabelas.",
           "entries": [
             {
               "id": 25897,
@@ -62944,7 +63046,9 @@
               "code": "NPC_HELLJUDGEMENT2"
             }
           ],
-          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20811/kraken-abismal"
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20811/kraken-abismal",
+          "classificationSource": "https://latamro.com/monstro/20811/",
+          "expSource": "https://latamro.com/monstro/20811/"
         },
         "condition": {
           "status": "unconfirmed",
@@ -62972,13 +63076,14 @@
               "count": 2500
             }
           ],
-          "note": "Guia comunitário descreve 2.500 abates de cada espécie por todo o servidor; contador reiniciado após a morte do MVP. Quantidades não confirmadas na nota oficial ou em jogo no Nidhogg."
+          "note": "Guia comunitário descreve 2.500 abates de cada espécie por todo o servidor; contador reiniciado após a morte do MVP. Quantidades não confirmadas na nota oficial ou em jogo no Nidhogg.",
+          "classificationSource": "https://wiki.latamro.com/wiki/MVP"
         },
         "associationSource": "https://ragnaplace.com/pt/ro/latam/map/iz_d05_i",
         "drops": {
           "source": "https://ragnaplace.com/pt/ro/latam/mob/20811/kraken-abismal",
-          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20811/kraken-abismal",
-          "sourceNote": "Chances e IDs de uma única ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "idSource": "https://latamro.com/monstro/20811/",
+          "sourceNote": "Drops normais conferidos em duas fichas LATAM por ID; nomes e taxas de referência, não medições no Nidhogg. Slots MVP coincidem nas duas tabelas.",
           "entries": [
             {
               "id": 962,
@@ -63232,7 +63337,14 @@
               "code": "NPC_TALK"
             }
           ],
-          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3758/ilusao-do-luar"
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3758/ilusao-do-luar",
+          "classificationSource": "https://latamro.com/monstro/3758/",
+          "expSource": "https://latamro.com/monstro/3758/",
+          "alternateFlee": {
+            "value": 578,
+            "source": "https://latamro.com/monstro/3758/"
+          },
+          "sourceNote": "Esquiva necessária (95%) diverge entre as bases; valor alternativo exibido sem presumir qual fórmula é a vigente."
         },
         "condition": {
           "status": "unconfirmed",
@@ -63244,13 +63356,14 @@
               "count": 999
             }
           ],
-          "note": "Guia comunitário: contador de 999 Raposas Raivosas de todo o servidor, reiniciado após a morte. Não confirmado no Nidhogg."
+          "note": "Guia comunitário: contador de 999 Raposas Raivosas de todo o servidor, reiniciado após a morte. Não confirmado no Nidhogg.",
+          "classificationSource": "https://wiki.latamro.com/wiki/MVP"
         },
         "associationSource": "https://ragnaplace.com/pt/ro/latam/map/pay_d03_i/ilusao-da-lua",
         "drops": {
           "source": "https://ragnaplace.com/pt/ro/latam/mob/3758/ilusao-do-luar",
-          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3758/ilusao-do-luar",
-          "sourceNote": "Chances e IDs de uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg. Um resumo anterior publicou 150% de Pedra Ilusional; a ficha atual mostra 100%, 15%, 10% e 5%. Não interpretar 150% como probabilidade.",
+          "idSource": "https://latamro.com/monstro/3758/",
+          "sourceNote": "Drops normais conferidos em duas fichas LATAM por ID; nomes e taxas de referência, não medições no Nidhogg. Slots MVP coincidem nas duas tabelas. Resumo histórico de Pedra Ilusional adicional chegou a 150%; valores atuais de mapa preservados, não somados.",
           "entries": [
             {
               "id": 6224,
@@ -63480,7 +63593,9 @@
               "code": "NPC_TALK"
             }
           ],
-          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3764/veritas"
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3764/veritas",
+          "classificationSource": "https://latamro.com/monstro/3764/",
+          "expSource": "https://latamro.com/monstro/3764/"
         },
         "condition": {
           "status": "unconfirmed",
@@ -63497,8 +63612,8 @@
         "associationSource": "https://ragnaplace.com/pt/ro/latam/mob/3764/veritas",
         "drops": {
           "source": "https://ragnaplace.com/pt/ro/latam/mob/3764/veritas",
-          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3764/veritas",
-          "sourceNote": "Fonte única LATAM; classificação Normal, não MVP. Chances não confirmadas em jogo.",
+          "idSource": "https://latamro.com/monstro/3764/",
+          "sourceNote": "Drops normais conferidos em duas fichas LATAM por ID; nomes e taxas de referência, não medições no Nidhogg.",
           "entries": [
             {
               "id": 715,
@@ -63680,20 +63795,23 @@
               "code": "NPC_WIDESILENCE"
             }
           ],
-          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3757/conde-dracula"
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3757/conde-dracula",
+          "classificationSource": "https://latamro.com/monstro/3757/",
+          "expSource": "https://latamro.com/monstro/3757/"
         },
         "condition": {
           "status": "unconfirmed",
           "source": "https://browiki.org/wiki/Ilus%C3%A3o_do_Vampiro",
           "scope": "server",
           "requirements": [],
-          "note": "Guia comunitário: derrotar Bomi para invocar o Conde; a contagem da missão é reiniciada após a derrota do MVP. Não confirmado no Nidhogg."
+          "note": "Guia comunitário: derrotar Bomi para invocar o Conde; a contagem da missão é reiniciada após a derrota do MVP. Não confirmado no Nidhogg.",
+          "classificationSource": "https://wiki.latamro.com/wiki/MVP"
         },
         "associationSource": "https://ragnaplace.com/pt/ro/latam/map/gef_d01_i",
         "drops": {
           "source": "https://ragnaplace.com/pt/ro/latam/mob/3757/conde-dracula",
-          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3757/conde-dracula",
-          "sourceNote": "Chances e IDs de uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "idSource": "https://latamro.com/monstro/3757/",
+          "sourceNote": "Drops normais conferidos em duas fichas LATAM por ID; nomes e taxas de referência, não medições no Nidhogg. Slots MVP coincidem nas duas tabelas.",
           "entries": [
             {
               "id": 607,
@@ -63921,7 +64039,9 @@
               "code": "NPC_WIDESUCK"
             }
           ],
-          "skillsSource": "https://ragnaplace.com/es/ro/latam/mob/3756/bomi"
+          "skillsSource": "https://ragnaplace.com/es/ro/latam/mob/3756/bomi",
+          "classificationSource": "https://latamro.com/monstro/3756/",
+          "expSource": "https://latamro.com/monstro/3756/"
         },
         "condition": {
           "status": "unconfirmed",
@@ -63933,8 +64053,8 @@
         "associationSource": "https://ragnaplace.com/es/ro/latam/mob/3756/bomi",
         "drops": {
           "source": "https://ragnaplace.com/es/ro/latam/mob/3756/bomi",
-          "idSource": "https://ragnaplace.com/es/ro/latam/mob/3756/bomi",
-          "sourceNote": "Chances e IDs de uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "idSource": "https://latamro.com/monstro/3756/",
+          "sourceNote": "Drops normais conferidos em duas fichas LATAM por ID; nomes e taxas de referência, não medições no Nidhogg.",
           "entries": [
             {
               "id": 25261,
@@ -63968,8 +64088,11 @@
             },
             {
               "id": 2525,
-              "name": "Capa Antigua [1]",
-              "percent": 0.5
+              "name": "Capa do Marquês [1]",
+              "percent": 0.5,
+              "aliases": [
+                "Capa Antigua [1]"
+              ]
             },
             {
               "id": 27105,
@@ -64111,26 +64234,29 @@
               "code": "NPC_JACKFROST"
             }
           ],
-          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3796/ktullanux-de-cristal"
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3796/ktullanux-de-cristal",
+          "classificationSource": "https://latamro.com/monstro/3796/",
+          "expSource": "https://latamro.com/monstro/3796/"
         },
         "condition": {
           "status": "unconfirmed",
           "source": "https://browiki.org/wiki/Ilus%C3%A3o_de_Gelo",
           "scope": "server",
           "requirements": [],
-          "note": "Guia comunitário: interagir com os quatro cristais congelados em até 30 segundos. A referência histórica menciona 22 horas após a derrota; não está confirmado no Nidhogg.",
+          "note": "Guia comunitário: interagir com os quatro cristais congelados em até 30 segundos. A referência histórica menciona 22 horas após a derrota; não está confirmado no Nidhogg. A Wiki LATAM também informa 22 horas; não comprova a regra no servidor atual.",
           "navi": [
             "ice_d03_i 126/126",
             "ice_d03_i 172/126",
             "ice_d03_i 172/173",
             "ice_d03_i 127/172"
-          ]
+          ],
+          "classificationSource": "https://wiki.latamro.com/wiki/MVP"
         },
         "associationSource": "https://ragnaplace.com/pt/ro/latam/mob/3796/ktullanux-de-cristal",
         "drops": {
           "source": "https://ragnaplace.com/pt/ro/latam/mob/3796/ktullanux-de-cristal",
-          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3796/ktullanux-de-cristal",
-          "sourceNote": "Chances e IDs de uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "idSource": "https://latamro.com/monstro/3796/",
+          "sourceNote": "Drops normais conferidos em duas fichas LATAM por ID; nomes e taxas de referência, não medições no Nidhogg. Slots MVP coincidem nas duas tabelas.",
           "entries": [
             {
               "id": 25300,
@@ -64341,7 +64467,14 @@
               "code": "NPC_BLEEDING2"
             }
           ],
-          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3804/marechal-tartaruga"
+          "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/3804/marechal-tartaruga",
+          "classificationSource": "https://latamro.com/monstro/3804/",
+          "expSource": "https://latamro.com/monstro/3804/",
+          "alternateFlee": {
+            "value": 759,
+            "source": "https://latamro.com/monstro/3804/"
+          },
+          "sourceNote": "Esquiva necessária (95%) diverge entre as bases; valor alternativo exibido sem presumir qual fórmula é a vigente."
         },
         "condition": {
           "status": "unconfirmed",
@@ -64369,13 +64502,14 @@
               "count": 2500
             }
           ],
-          "note": "Guia comunitário: contador coletivo dos cinco tipos (2.500 de cada) no segundo andar, reiniciado após a derrota. Não confirmado no Nidhogg."
+          "note": "Guia comunitário: contador coletivo dos cinco tipos (2.500 de cada) no segundo andar, reiniciado após a derrota. Não confirmado no Nidhogg.",
+          "classificationSource": "https://wiki.latamro.com/wiki/MVP"
         },
         "associationSource": "https://ragnaplace.com/pt/ro/latam/map/tur_d04_i/ilusao-da-tartaruga-2",
         "drops": {
           "source": "https://ragnaplace.com/pt/ro/latam/mob/3804/marechal-tartaruga",
-          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/3804/marechal-tartaruga",
-          "sourceNote": "Chances e IDs de uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg. Ficha também publica 18 linhas adicionais para tur_d03_i, sem confirmar presença do chefe no primeiro piso. Mantidas fora da busca; resumo antigo indicava 150% de Pedra, ficha atual mostra 100%.",
+          "idSource": "https://latamro.com/monstro/3804/",
+          "sourceNote": "Drops normais conferidos em duas fichas LATAM por ID; nomes e taxas de referência, não medições no Nidhogg. Slots MVP coincidem nas duas tabelas. A outra tabela de drops adicionais cita o primeiro piso sem comprovação de presença; essas linhas seguem fora da busca.",
           "entries": [
             {
               "id": 25314,
@@ -64517,7 +64651,7 @@
           "id": 20520,
           "name": "Bafomé Caótico",
           "source": "https://ragnaplace.com/en/ro/latam/mob/20520/chaotic-baphomet",
-          "detailSource": "https://ragnaplace.com/en/ro/latam/mob/20520/chaotic-baphomet",
+          "detailSource": "https://latamro.com/monstro/20520/",
           "level": 178,
           "hp": 21278744,
           "race": "Demônio",
@@ -64573,7 +64707,18 @@
             }
           ],
           "skillsSource": "https://ragnaplace.com/en/ro/latam/mob/20520/chaotic-baphomet",
-          "sourceNote": "Ficha LATAM não publica alcance ou comportamento; classificação MVP pelo guia comunitário e recompensas MVP da ficha."
+          "sourceNote": "Classe, alcance e comportamento disponíveis na segunda ficha LATAMRO; não publicados na RagnaPlace. Esquiva necessária (95%) diverge entre as bases; valor alternativo exibido sem presumir qual fórmula é a vigente.",
+          "classificationSource": "https://latamro.com/monstro/20520/",
+          "expSource": "https://latamro.com/monstro/20520/",
+          "range": 2,
+          "behavior": [
+            "Agressivo",
+            "Troca de alvo"
+          ],
+          "alternateFlee": {
+            "value": 592,
+            "source": "https://latamro.com/monstro/20520/"
+          }
         },
         "condition": {
           "status": "unconfirmed",
@@ -64598,13 +64743,14 @@
               "id": 20524,
               "count": 1
             }
-          ]
+          ],
+          "classificationSource": "https://wiki.latamro.com/wiki/MVP"
         },
         "associationSource": "https://ragnaplace.com/en/ro/latam/mob/20520/chaotic-baphomet",
         "drops": {
           "source": "https://ragnaplace.com/en/ro/latam/mob/20520/chaotic-baphomet",
-          "idSource": "https://ragnaplace.com/en/ro/latam/mob/20520/chaotic-baphomet",
-          "sourceNote": "Chances e IDs de uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "idSource": "https://latamro.com/monstro/20520/",
+          "sourceNote": "Drops normais conferidos em duas fichas LATAM por ID; nomes e taxas de referência, não medições no Nidhogg. Slots MVP coincidem nas duas tabelas.",
           "entries": [
             {
               "id": 25780,
@@ -64613,8 +64759,11 @@
             },
             {
               "id": 923,
-              "name": "Chifre de Bafomé",
-              "percent": 35
+              "name": "Chifre Diabólico",
+              "percent": 35,
+              "aliases": [
+                "Chifre de Bafomé"
+              ]
             },
             {
               "id": 6004,
@@ -64628,8 +64777,11 @@
             },
             {
               "id": 1466,
-              "name": "Crescent Scythe",
-              "percent": 1.5
+              "name": "Foice",
+              "percent": 1.5,
+              "aliases": [
+                "Crescent Scythe"
+              ]
             },
             {
               "id": 1181,
@@ -64750,7 +64902,7 @@
           "id": 20521,
           "name": "Andrea",
           "source": "https://ragnaplace.com/pt/ro/latam/mob/20521",
-          "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/20521",
+          "detailSource": "https://latamro.com/monstro/20521/",
           "level": 177,
           "hp": 1057547,
           "race": "Humano",
@@ -64771,7 +64923,7 @@
           "int": 175,
           "dex": 188,
           "luk": 68,
-          "sourceNote": "A ficha LATAM não publica classe, alcance ou comportamento.",
+          "sourceNote": "Classe, alcance e comportamento disponíveis na segunda ficha LATAMRO; não publicados na RagnaPlace. Esquiva necessária (95%) diverge entre as bases; valor alternativo exibido sem presumir qual fórmula é a vigente.",
           "skills": [
             {
               "id": 5,
@@ -64805,7 +64957,19 @@
             }
           ],
           "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20521",
-          "def": 330
+          "def": 330,
+          "classificationSource": "https://latamro.com/monstro/20521/",
+          "expSource": "https://latamro.com/monstro/20521/",
+          "classification": "Chefe",
+          "range": 2,
+          "behavior": [
+            "Agressivo",
+            "Troca de alvo"
+          ],
+          "alternateFlee": {
+            "value": 535,
+            "source": "https://latamro.com/monstro/20521/"
+          }
         },
         "condition": {
           "status": "unconfirmed",
@@ -64817,8 +64981,8 @@
         "associationSource": "https://browiki.org/wiki/Ilus%C3%A3o_do_Labirinto",
         "drops": {
           "source": "https://ragnaplace.com/pt/ro/latam/mob/20521",
-          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20521",
-          "sourceNote": "Uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "idSource": "https://latamro.com/monstro/20521/",
+          "sourceNote": "Drops normais conferidos em duas fichas LATAM por ID; nomes e taxas de referência, não medições no Nidhogg.",
           "entries": [
             {
               "id": 7054,
@@ -64866,7 +65030,7 @@
           "id": 20522,
           "name": "Agnes",
           "source": "https://ragnaplace.com/pt/ro/latam/mob/20522",
-          "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/20522",
+          "detailSource": "https://latamro.com/monstro/20522/",
           "level": 177,
           "hp": 1057444,
           "race": "Humano",
@@ -64887,7 +65051,7 @@
           "int": 174,
           "dex": 178,
           "luk": 61,
-          "sourceNote": "A ficha LATAM não publica classe, alcance ou comportamento.",
+          "sourceNote": "Classe, alcance e comportamento disponíveis na segunda ficha LATAMRO; não publicados na RagnaPlace. Esquiva necessária (95%) diverge entre as bases; valor alternativo exibido sem presumir qual fórmula é a vigente.",
           "skills": [
             {
               "id": 5,
@@ -64921,7 +65085,19 @@
             }
           ],
           "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20522",
-          "def": 327
+          "def": 327,
+          "classificationSource": "https://latamro.com/monstro/20522/",
+          "expSource": "https://latamro.com/monstro/20522/",
+          "classification": "Chefe",
+          "range": 2,
+          "behavior": [
+            "Agressivo",
+            "Troca de alvo"
+          ],
+          "alternateFlee": {
+            "value": 525,
+            "source": "https://latamro.com/monstro/20522/"
+          }
         },
         "condition": {
           "status": "unconfirmed",
@@ -64933,8 +65109,8 @@
         "associationSource": "https://browiki.org/wiki/Ilus%C3%A3o_do_Labirinto",
         "drops": {
           "source": "https://ragnaplace.com/pt/ro/latam/mob/20522",
-          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20522",
-          "sourceNote": "Uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "idSource": "https://latamro.com/monstro/20522/",
+          "sourceNote": "Drops normais conferidos em duas fichas LATAM por ID; nomes e taxas de referência, não medições no Nidhogg.",
           "entries": [
             {
               "id": 7054,
@@ -64982,7 +65158,7 @@
           "id": 20523,
           "name": "Silvano",
           "source": "https://ragnaplace.com/pt/ro/latam/mob/20523",
-          "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/20523",
+          "detailSource": "https://latamro.com/monstro/20523/",
           "level": 177,
           "hp": 1057650,
           "race": "Humano",
@@ -65003,7 +65179,7 @@
           "int": 176,
           "dex": 184,
           "luk": 57,
-          "sourceNote": "A ficha LATAM não publica classe, alcance ou comportamento.",
+          "sourceNote": "Classe, alcance e comportamento disponíveis na segunda ficha LATAMRO; não publicados na RagnaPlace. Esquiva necessária (95%) diverge entre as bases; valor alternativo exibido sem presumir qual fórmula é a vigente.",
           "skills": [
             {
               "id": 5,
@@ -65037,7 +65213,19 @@
             }
           ],
           "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20523",
-          "def": 333
+          "def": 333,
+          "classificationSource": "https://latamro.com/monstro/20523/",
+          "expSource": "https://latamro.com/monstro/20523/",
+          "classification": "Chefe",
+          "range": 2,
+          "behavior": [
+            "Agressivo",
+            "Troca de alvo"
+          ],
+          "alternateFlee": {
+            "value": 531,
+            "source": "https://latamro.com/monstro/20523/"
+          }
         },
         "condition": {
           "status": "unconfirmed",
@@ -65049,8 +65237,8 @@
         "associationSource": "https://browiki.org/wiki/Ilus%C3%A3o_do_Labirinto",
         "drops": {
           "source": "https://ragnaplace.com/pt/ro/latam/mob/20523",
-          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20523",
-          "sourceNote": "Uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "idSource": "https://latamro.com/monstro/20523/",
+          "sourceNote": "Drops normais conferidos em duas fichas LATAM por ID; nomes e taxas de referência, não medições no Nidhogg.",
           "entries": [
             {
               "id": 7054,
@@ -65098,7 +65286,7 @@
           "id": 20524,
           "name": "Cecília",
           "source": "https://ragnaplace.com/pt/ro/latam/mob/20524",
-          "detailSource": "https://ragnaplace.com/pt/ro/latam/mob/20524",
+          "detailSource": "https://latamro.com/monstro/20524/",
           "level": 177,
           "hp": 1056411,
           "race": "Humano",
@@ -65119,7 +65307,7 @@
           "int": 177,
           "dex": 186,
           "luk": 61,
-          "sourceNote": "A ficha LATAM não publica classe, alcance ou comportamento.",
+          "sourceNote": "Classe, alcance e comportamento disponíveis na segunda ficha LATAMRO; não publicados na RagnaPlace. Esquiva necessária (95%) diverge entre as bases; valor alternativo exibido sem presumir qual fórmula é a vigente.",
           "skills": [
             {
               "id": 5,
@@ -65153,7 +65341,19 @@
             }
           ],
           "skillsSource": "https://ragnaplace.com/pt/ro/latam/mob/20524",
-          "def": 297
+          "def": 297,
+          "classificationSource": "https://latamro.com/monstro/20524/",
+          "expSource": "https://latamro.com/monstro/20524/",
+          "classification": "Chefe",
+          "range": 2,
+          "behavior": [
+            "Agressivo",
+            "Troca de alvo"
+          ],
+          "alternateFlee": {
+            "value": 533,
+            "source": "https://latamro.com/monstro/20524/"
+          }
         },
         "condition": {
           "status": "unconfirmed",
@@ -65165,8 +65365,8 @@
         "associationSource": "https://browiki.org/wiki/Ilus%C3%A3o_do_Labirinto",
         "drops": {
           "source": "https://ragnaplace.com/pt/ro/latam/mob/20524",
-          "idSource": "https://ragnaplace.com/pt/ro/latam/mob/20524",
-          "sourceNote": "Uma ficha LATAM; taxas efetivas não confirmadas no Nidhogg.",
+          "idSource": "https://latamro.com/monstro/20524/",
+          "sourceNote": "Drops normais conferidos em duas fichas LATAM por ID; nomes e taxas de referência, não medições no Nidhogg.",
           "entries": [
             {
               "id": 7054,

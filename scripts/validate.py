@@ -83,7 +83,19 @@ for code,pop in populations.items():
     rows=pop.get("entries")
     require(isinstance(rows,list) and rows and all(isinstance(v,dict) and integer(v.get("id"),1) and nonempty(v.get("name")) and integer(v.get("count"),1) and integer(v.get("level"),1) and v["level"]<=300 and v.get("element") in data["elementalDamage"]["rows"] and integer(v.get("elementLevel"),1) and v["elementLevel"]<=4 for v in rows),f"Entradas inválidas: {code}")
     require(len({v["id"] for v in rows})==len(rows),f"ID de população duplicado: {code}")
+    if "phases" in pop:
+        ph=pop["phases"]; phases=ph["entries"]
+        require(code=="com_d02_i" and ph["source"]==pop["levelExpPolicy"]["source"] and nonempty(ph["note"]), "Fonte de fases inválida")
+        require(len(phases)==2 and {v["id"] for v in phases}=={"wootan","megalito"} and all(nonempty(v["label"]) and v["monsterIds"] for v in phases),"Fases inválidas")
+        phase_ids=[i for v in phases for i in v["monsterIds"]]
+        require(len(phase_ids)==len(set(phase_ids))==len(rows) and set(phase_ids)=={v["id"] for v in rows},"Fases não particionam população")
     for v in rows:
+        if "condition" in v:
+            c=v["condition"]
+            require(v["id"] in (20273,20277,21395) and c["status"]=="unconfirmed" and c["scope"]=="server" and nonempty(c["note"]) and c["source"].startswith("https://") and c.get("classificationSource")=="https://wiki.latamro.com/wiki/MVP","Condição de MVP regular inválida")
+            req=c["requirements"]
+            require(isinstance(req,list) and len({r["id"] for r in req})==len(req) and all(r["id"] in {x["id"] for x in rows if x["id"]!=v["id"]} and integer(r["count"],1) for r in req),"Requisitos de MVP regular inválidos")
+            require((bool(req) and "totalKills" not in c) or (not req and integer(c.get("totalKills"),1) and integer(c.get("cooldownSeconds"),1)),"Condição sem metas válidas")
         exact=f"https://latamro.com/monstro/{v['id']}/"
         require(not individual or v.get("source")==exact,f"Fonte individual inválida: {v['id']}")
         require("groups" in v, f"Grupo de respawn não pesquisado: {code} #{v['id']}")
@@ -505,12 +517,17 @@ for code, bosses in data.get("illusionSpecialBosses",{}).items():
     require(code in populations and isinstance(bosses,list) and bosses,"Mapa de chefes especiais inválido")
     for b in bosses:
         ident=b["id"]; p=b["profile"]; c=b["condition"]
-        require(integer(ident,1) and ident not in population_ids|special_ids and p["id"]==ident and p["name"]==b["name"] and (p.get("classification") in ("Normal","Chefe","MVP") or (ident in range(20521,20525) and "classification" not in p and nonempty(p.get("sourceNote")))),"Identidade especial inválida")
+        require(integer(ident,1) and ident not in population_ids|special_ids and p["id"]==ident and p["name"]==b["name"] and p.get("classification") in ("Normal","Chefe","MVP"),"Identidade especial inválida")
         special_ids.add(ident)
         require(p["element"] in chart["rows"] and 1<=p["elementLevel"]<=4 and all(integer(p.get(f),1) for f in ("hp","level","expBase","expJob","def","mdef","hit","flee")),"Atributos especiais inválidos")
-        validate_profile_details(p,str(ident),required=(ident not in range(20520,20525)))
+        validate_profile_details(p,str(ident),required=True)
+        require(p.get("classificationSource")==p.get("expSource")==b["drops"].get("idSource")==f"https://latamro.com/monstro/{ident}/","Segunda fonte especial inválida")
+        if "alternateFlee" in p:
+            alt=p["alternateFlee"]
+            require(integer(alt.get("value"),1) and alt["value"]!=p["flee"] and alt["source"]==p["classificationSource"] and nonempty(p.get("sourceNote")),"Esquiva alternativa especial inválida")
         require(c["status"]=="unconfirmed" and c["scope"]=="server" and nonempty(c["note"]) and c["source"].startswith("https://") and b["associationSource"].startswith("https://"),"Condição especial sem evidência")
         require(isinstance(c["requirements"],list) and len({r["id"] for r in c["requirements"]})==len(c["requirements"]) and all(r["id"] in {v["id"] for v in populations[code]["entries"]} and integer(r["count"],1) for r in c["requirements"]),"Requisitos de invocação inválidos")
+        require(p["classification"]!="MVP" or c.get("classificationSource")=="https://wiki.latamro.com/wiki/MVP","MVP especial sem lista LATAM")
         sr=c.get("specialRequirements",[])
         require(isinstance(sr,list) and len({r["id"] for r in sr})==len(sr) and all(r["id"] in {v["id"] for v in bosses if v["id"]!=ident} and integer(r["count"],1) for r in sr),"Requisitos especiais inválidos")
         require(all(coordinate(v) and v.split()[0]==code for v in c.get("navi",[])),"Ponto de invocação inválido")
@@ -521,7 +538,11 @@ for code, bosses in data.get("illusionSpecialBosses",{}).items():
                 require(group!="mvp" or not record[group] or p.get("classification")=="MVP","Recompensa MVP em encontro não MVP")
                 require(record is not b["mapDrops"] or len({v["id"] for v in record[group]})==len(record[group]),"Item adicional especial duplicado")
                 for item in record[group]:
+                    require("aliases" not in item or (isinstance(item["aliases"],list) and all(nonempty(a) for a in item["aliases"])),"Aliases de item inválidos")
                     rates=item.get("reportedPercents",[item.get("percent")])
+                    if "alternatePercent" in item:
+                        require(record is b["drops"] and group=="mvp" and item.get("percent") is None and nonempty(record.get("sourceNote")),"Alternativa especial sem evidência")
+                        rates=[item["alternatePercent"]]
                     require(integer(item["id"],1) and nonempty(item["name"]) and rates and all(type(v) in (int,float) and 0<v<=100 for v in rates),"Drop especial inválido")
 drops=data.get("illusionMonsterDrops",{})
 require({int(key) for key in drops} == population_ids, "Cobertura de drops das Ilusões incompleta")

@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.30.32** · **343** missões.
+- Catálogo: **1.30.34** · **343** missões.
 - Placas: **7/7**; pontos NPC/objeto cadastrados: **409/448**.
 - Monstros nomeados em missões e acessos: **365/414**; itens: **81/219**; mapas: **260/268**.
 - Arquivos raster locais/agrupados: **1241**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **11,327,397** bytes / 32 MiB.
+- Manifesto: **256/300** arquivos · **11,344,870** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -89,7 +89,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 
 ## Encontros especiais das Ilusões
 
-- 14 encontros fora da população regular, 96 drops normais, 21 recompensas MVP, 70 combinações adicionais. Condições comunitárias sem confirmação no Nidhogg; não entram nas médias. IDs e itens incluídos na fila.
+- 14 encontros fora da população regular, 96 drops normais, 23 recompensas MVP, 70 combinações adicionais. Condições comunitárias sem confirmação no Nidhogg; não entram nas médias. IDs e itens incluídos na fila.
 
 ## Acervo pessoal conhecido (metadados)
 
