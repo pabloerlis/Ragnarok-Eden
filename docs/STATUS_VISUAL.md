@@ -2,11 +2,11 @@
 
 > Não editar manualmente. Execute `python3 scripts/visual-status.py` após alterar o catálogo, as imagens ou a fila. Consulte [RETOMADA.md](RETOMADA.md) para a próxima ação.
 
-- Catálogo: **1.30.46** · **384** missões.
+- Catálogo: **1.30.47** · **384** missões.
 - Placas: **7/7**; pontos NPC/objeto cadastrados: **409/453**.
 - Monstros nomeados em missões e acessos: **395/557**; itens: **84/239**; mapas: **260/272**.
 - Arquivos raster locais/agrupados: **1241**; imagens por índice Git: **0**; bundle público: **0**.
-- Manifesto: **256/300** arquivos · **11,698,153** bytes / 32 MiB.
+- Manifesto: **256/300** arquivos · **11,760,792** bytes / 32 MiB.
 - Envelope: **empty**. Conteúdo privado sem chave não é contabilizado.
 
 ## Prioridade: somente entidades diretas das placas
@@ -44,12 +44,12 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 
 ## Fila de IDs estruturados
 
-- **677** IDs distintos sem imagem: NPC/objeto: 46, Monstros: 187, Itens: 444.
+- **722** IDs distintos sem imagem: NPC/objeto: 46, Monstros: 231, Itens: 445.
 - Objetos regionais sem ID numérico: **3/3** ainda sem imagem. Chaves locais documentadas, não IDs do jogo. Contam em NPC/objeto do recorte direto.
 - **8** mapas sem imagem (códigos exatos), incluindo acessos independentes. Aparecem em mapPending; o recorte directPending só contém mapas das placas.
 - Ocorrências com imagem por classe de NPC/objeto scriptado, sem ID LATAM de navegação: **114** (separadas da contagem de IDs).
 - Destas ocorrências sem imagem, **28** são pontos de interação sem sprite próprio documentados; continuam sem captura de cenário.
-- Itens Éden sem identidade: 0; ocorrências ainda sem ID e sem imagem (episódios e rotas): 158.
+- Itens Éden sem identidade: 0; ocorrências ainda sem ID e sem imagem (episódios e rotas): 164.
 
 ## Episódios e acessos
 
@@ -61,6 +61,7 @@ Imagens disponíveis / total distinto. Inclui cadeias de acesso e grupos complem
 | 16-2 | 194/194 | 13 |
 | novo-mundo | 3/3 | 0 |
 | outra-dimensao | 17/17 | 0 |
+| liga | 10/55 | 6 |
 
 ## Acessos independentes
 

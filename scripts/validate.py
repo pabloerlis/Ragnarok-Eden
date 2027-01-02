@@ -544,6 +544,27 @@ print(f"Somente ficha online: {len(named_targets)-mob_local} monstros; "
 # Validate structured episode visual entities and report independent coverage.
 instance_sprite_donor=runpy.run_path(str(root.parent/"scripts/audit-visual-inventory.py"))["instance_sprite_donor"]
 episode_catalog = read_json(root / "episodes.json")
+league=episode_catalog.get("league")
+if league:
+    require(league["schema"]==1 and league["entry"]=="alberta 116/71" and league["coin"]["itemId"]==1002750, "Liga: cabeçalho inválido")
+    league_missions=league["missions"]
+    require(len(league_missions)==len({m["id"] for m in league_missions}), "Liga: IDs duplicados")
+    for m in league_missions:
+        ident=m["id"]
+        require(integer(ident,1) and m["source"]==f"https://ragnaplace.com/pt/ro/latam/quest/{ident}/liga-dos-desbravadores", "Liga: ficha não corresponde ao ID")
+        require(m["board"] in ("A","B","C",None) and integer(m["level"],1) and m["level"]<=300 and integer(m["xpBase"],1) and integer(m["xpJob"],1) and integer(m["coins"],1) and m["instanceReturnDays"] in (1,3,7), "Liga: nível/recompensa inválidos")
+        require(isinstance(m["targets"],list) and bool(m["targets"]), "Liga: sem objetivo")
+        for t in m["targets"]:
+            require(nonempty(t["name"]) and integer(t["count"],1), "Liga: objetivo inválido")
+            if "mobId" in t:
+                require(integer(t["mobId"],1) and t["source"]==f"https://ragnaplace.com/pt/ro/latam/mob/{t['mobId']}", "Liga: ID de monstro divergente")
+    league_ids={t["mobId"] for m in league_missions for t in m["targets"] if "mobId" in t}
+    existing_ids={p["id"] for p in [*data["monsterProfiles"].values(),*data["campaignMonsterProfiles"].values()]}
+    require(set(league["combat"])=={str(i) for i in league_ids-existing_ids}, "Liga: fichas elementais incompletas ou órfãs")
+    for key,c in league["combat"].items():
+        require(str(c["id"])==key and integer(c["level"],1) and c["level"]<=300 and integer(c["hp"],1) and c["element"] in data["elementalDamage"]["rows"] and integer(c["elementLevel"],1) and c["elementLevel"]<=4 and nonempty(c["race"]) and nonempty(c["size"]) and c["source"] in (f"https://latamro.com/monstro/{key}/",f"https://ragnaplace.com/pt/ro/latam/mob/{key}"), "Liga: ficha de combate inválida")
+    print(f"Liga dos Desbravadores: {len(league_missions)} fichas de missão; {len(league_ids)} IDs de monstros com ficha elemental.")
+
 # Campaign IDs are independent of names (some are instance variants).
 def campaign_mob_ids(obj):
     if isinstance(obj, dict):

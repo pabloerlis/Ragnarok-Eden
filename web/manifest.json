@@ -1,12 +1,12 @@
 {
   "schema": 1,
   "minShell": 1,
-  "catalogVersion": "1.30.46",
+  "catalogVersion": "1.30.47",
   "files": [
     {
       "path": "app.js",
-      "size": 260720,
-      "sha256": "fc43450c655371f4054a49c66d910bc51c8a7b46a14d1c41660cdfd813ba3e79"
+      "size": 262247,
+      "sha256": "92b410318939f8cfa0a4d354f1b8ed69e4d2b6b7a85f02cbd0ca953a19e5878e"
     },
     {
       "path": "assets/boards/4507.png",
@@ -1195,13 +1195,13 @@
     },
     {
       "path": "episode-ui.js",
-      "size": 27991,
-      "sha256": "10ff5b15733c73b276fcba4faf5d8224d67a0ae365be7f5ecfa3d1112b2bab83"
+      "size": 40490,
+      "sha256": "90df8136651cacca3c8e27aa7e7cc941f89edc6065853100c7e5d0c867d498e0"
     },
     {
       "path": "episodes.json",
-      "size": 483272,
-      "sha256": "a91e6c4a888926340398ad3134b087ef91231769b06f59a19df5448a48850521"
+      "size": 531627,
+      "sha256": "2b22b84b6b6231eb8c5f81c910f850b0a056e38c1aa04e71947f51e72926c365"
     },
     {
       "path": "filter-engine.js",
@@ -1220,8 +1220,8 @@
     },
     {
       "path": "index.html",
-      "size": 10686,
-      "sha256": "9f3918673b27fcfa12c6ae96071c72d91fb43dd50d87da9e6b43a9dbbd2a8d74"
+      "size": 10697,
+      "sha256": "7466782317ff592d31e48c1d96759dd7adfa3b196fa1b56b9b6459567e39f2a9"
     },
     {
       "path": "map-sprites.js",
@@ -1255,13 +1255,13 @@
     },
     {
       "path": "private-visuals.js",
-      "size": 16763,
-      "sha256": "d071b31cf167b290cb19580920f2fdad8ee39bc6cb90ed38b83098a07ac99569"
+      "size": 17011,
+      "sha256": "577ba3e2af4552be9d10e5137f5f31a229d69218d0712079965b4c579e2f5502"
     },
     {
       "path": "quests.json",
       "size": 2252631,
-      "sha256": "53b53448cc36ac2f6cc4bb0da8cdaaf6a1415481e81a4fd75ffaaff66a524367"
+      "sha256": "bf3e96f3d6ca51b8ed24ffbe30f972a8af7233605bf0f9effdbafc73db1d0d61"
     },
     {
       "path": "route-engine.js",

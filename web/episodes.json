@@ -10591,5 +10591,1745 @@
       ]
     }
   ],
-  "archivedVisuals": []
+  "archivedVisuals": [],
+  "league": {
+    "schema": 1,
+    "updated": "2027-01-02",
+    "entry": "alberta 116/71",
+    "coin": {
+      "name": "Moeda dos Desbravadores",
+      "itemId": 1002750,
+      "source": "https://ragnaplace.com/pt/ro/latam/item/1002750"
+    },
+    "npcs": [
+      {
+        "name": "Teleportador Lammir"
+      },
+      {
+        "name": "Yanoma"
+      },
+      {
+        "name": "Quadros da Liga"
+      }
+    ],
+    "official": "https://ro.gnjoyamericas.com/pt/news/notice/288",
+    "table": "https://ragnaplace.com/pt/ro/wiki/browiki/liga_dos_desbravadores",
+    "guide": "https://ragnaplace.com/pt/guides/liga-dos-desbravadores-melhores-missoes-por-nivel-e-o-que-comprar-5eca1987",
+    "missions": [
+      {
+        "id": 1017,
+        "board": "A",
+        "level": 60,
+        "title": "Batalha dos Orcs",
+        "xpBase": 200000,
+        "xpJob": 200000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1017/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Orc Falso",
+            "count": 1,
+            "mobId": 3901,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3901"
+          }
+        ]
+      },
+      {
+        "id": 1019,
+        "board": "A",
+        "level": 90,
+        "title": "Torneio de Magia",
+        "xpBase": 200000,
+        "xpJob": 200000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1019/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Muliphen",
+            "count": 1,
+            "mobId": 2555,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/2555"
+          }
+        ]
+      },
+      {
+        "id": 1021,
+        "board": "A",
+        "level": 99,
+        "title": "Memórias de Sarah",
+        "xpBase": 200000,
+        "xpJob": 200000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1021/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Lorde Irine",
+            "count": 1,
+            "mobId": 2542,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/2542"
+          }
+        ]
+      },
+      {
+        "id": 1023,
+        "board": "A",
+        "level": 120,
+        "title": "Palácio das Mágoas",
+        "xpBase": 600000,
+        "xpJob": 600000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1023/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Angústia Torturante",
+            "count": 1,
+            "mobId": 2959,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/2959"
+          }
+        ]
+      },
+      {
+        "id": 1025,
+        "board": "A",
+        "level": 100,
+        "title": "Salão de Ymir",
+        "xpBase": 300000,
+        "xpJob": 300000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1025/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Bijou",
+            "count": 1,
+            "mobId": 3450,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3450"
+          }
+        ],
+        "requirement": "Ritual de Coroação"
+      },
+      {
+        "id": 1027,
+        "board": "A",
+        "level": 100,
+        "title": "Hospital Abandonado",
+        "xpBase": 800000,
+        "xpJob": 800000,
+        "coins": 20,
+        "instanceReturnDays": 7,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1027/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Bangungot",
+            "count": 1,
+            "mobId": 2317,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/2317"
+          }
+        ],
+        "requirement": "Enfermeira no Porto Malaya"
+      },
+      {
+        "id": 1029,
+        "board": "A",
+        "level": 130,
+        "title": "Aos Pés do Rei",
+        "xpBase": 800000,
+        "xpJob": 800000,
+        "coins": 10,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1029/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Charleston 03",
+            "count": 1,
+            "mobId": 3124,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3124"
+          }
+        ]
+      },
+      {
+        "id": 1031,
+        "board": "A",
+        "level": 140,
+        "title": "Fábrica do Terror ou Infantil",
+        "xpBase": 800000,
+        "xpJob": 800000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1031/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Antonio",
+            "count": 1,
+            "mobId": 1247,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/1247"
+          }
+        ],
+        "note": "Confirme a variante do Antonio no jogo; a referência comunitária aponta #1247."
+      },
+      {
+        "id": 1033,
+        "board": "A",
+        "level": 120,
+        "title": "Sonho Sombrio",
+        "xpBase": 800000,
+        "xpJob": 800000,
+        "coins": 10,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1033/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Grand Pere (Réquiem de Marfim)",
+            "count": 1,
+            "mobId": 3073,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3073"
+          }
+        ],
+        "note": "Nome da ficha da missão: Grand Pere; tabela: Réquiem de Marfim."
+      },
+      {
+        "id": 1035,
+        "board": "A",
+        "level": 140,
+        "title": "Covil de Vermes",
+        "xpBase": 600000,
+        "xpJob": 600000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1035/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Verme Sombrio com Rosto",
+            "count": 4,
+            "mobId": 2530,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/2530"
+          }
+        ]
+      },
+      {
+        "id": 1037,
+        "board": "B",
+        "level": 150,
+        "title": "Sala Final",
+        "xpBase": 800000,
+        "xpJob": 800000,
+        "coins": 7,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1037/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "T_W_O",
+            "count": 1,
+            "mobId": 3254,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3254"
+          }
+        ]
+      },
+      {
+        "id": 1039,
+        "board": "B",
+        "level": 70,
+        "title": "Ninho de Nidhogg",
+        "xpBase": 800000,
+        "xpJob": 800000,
+        "coins": 20,
+        "instanceReturnDays": 3,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1039/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Sombra de Nidhogg",
+            "count": 1,
+            "mobId": 2022,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/2022"
+          }
+        ],
+        "requirement": "Guardiã de Yggdrasil; grupo de 2+"
+      },
+      {
+        "id": 1041,
+        "board": "B",
+        "level": 140,
+        "title": "Lago de Bakonawa",
+        "xpBase": 800000,
+        "xpJob": 800000,
+        "coins": 20,
+        "instanceReturnDays": 7,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1041/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Tesouro de Bakonawa",
+            "count": 1,
+            "mobId": 2335,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/2335"
+          }
+        ],
+        "requirement": "Livrar-se de Bakonawa"
+      },
+      {
+        "id": 1043,
+        "board": "B",
+        "level": 130,
+        "title": "Caverna de Buwaya",
+        "xpBase": 200000,
+        "xpJob": 200000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1043/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Buwaya",
+            "count": 1,
+            "mobId": 2319,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/2319"
+          }
+        ],
+        "requirement": "Segredos na Floresta"
+      },
+      {
+        "id": 1045,
+        "board": "B",
+        "level": 160,
+        "title": "Glastheim Sombria",
+        "xpBase": 1000000,
+        "xpJob": 1000000,
+        "coins": 5,
+        "instanceReturnDays": 3,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1045/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Amdarais Sombrio",
+            "count": 1,
+            "mobId": 3150,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3150"
+          }
+        ],
+        "requirement": "Maldição de Glastheim"
+      },
+      {
+        "id": 1047,
+        "board": "B",
+        "level": 145,
+        "title": "Sarah vs Fenrir",
+        "xpBase": 800000,
+        "xpJob": 800000,
+        "coins": 20,
+        "instanceReturnDays": 7,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1047/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Gigante Ancestral",
+            "count": 6
+          }
+        ],
+        "note": "A ficha confirma seis Gigantes Ancestrais; a ligação da wiki aponta outra variante (#3196). ID exato pendente."
+      },
+      {
+        "id": 1049,
+        "board": "B",
+        "level": 130,
+        "title": "Torre do Demônio",
+        "xpBase": 400000,
+        "xpJob": 400000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1049/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Habitante das Sombras",
+            "count": 3,
+            "mobId": 2939,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/2939"
+          },
+          {
+            "name": "Convidado do Inferno",
+            "count": 3,
+            "mobId": 2940,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/2940"
+          },
+          {
+            "name": "Espírito das Trevas",
+            "count": 3,
+            "mobId": 2941,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/2941"
+          }
+        ]
+      },
+      {
+        "id": 1051,
+        "board": "B",
+        "level": 160,
+        "title": "Ilha Bios",
+        "xpBase": 600000,
+        "xpJob": 600000,
+        "coins": 10,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1051/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Ceifador Ankou",
+            "count": 1,
+            "mobId": 3029,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3029"
+          }
+        ],
+        "requirement": "Viagem Dimensional"
+      },
+      {
+        "id": 1053,
+        "board": "B",
+        "level": 160,
+        "title": "Templo do Demônio Rei",
+        "xpBase": 1000000,
+        "xpJob": 1000000,
+        "coins": 10,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1053/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Deus Morroc",
+            "count": 1,
+            "mobId": 3097,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3097"
+          }
+        ],
+        "requirement": "Caverna de Mors"
+      },
+      {
+        "id": 1055,
+        "board": "B",
+        "level": 100,
+        "title": "Laboratório Werner",
+        "xpBase": 300000,
+        "xpJob": 300000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1055/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Fofinho",
+            "count": 1,
+            "mobId": 3621,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3621"
+          }
+        ],
+        "requirement": "Terra Gloria"
+      },
+      {
+        "id": 1057,
+        "board": "C",
+        "level": 30,
+        "title": "Vila dos Porings",
+        "xpBase": 50000,
+        "xpJob": 50000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1057/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Rei Poring",
+            "count": 1,
+            "mobId": 3810,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3810"
+          }
+        ],
+        "note": "Entrada limitada ao nível 60 segundo o guia.",
+        "maxLevel": 60
+      },
+      {
+        "id": 1059,
+        "board": "C",
+        "level": 90,
+        "title": "Caverna do Polvo",
+        "xpBase": 100000,
+        "xpJob": 100000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1059/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Polvo Gigante",
+            "count": 1,
+            "mobId": 2194,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/2194"
+          }
+        ]
+      },
+      {
+        "id": 1061,
+        "board": "C",
+        "level": 130,
+        "title": "Quarto Crescente",
+        "xpBase": 1000000,
+        "xpJob": 1000000,
+        "coins": 10,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1061/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Espectro de Ktullanux",
+            "count": 1,
+            "mobId": 3526,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3526"
+          }
+        ],
+        "note": "A entrada abre antes, mas o alvo da Liga exige 130 segundo o guia."
+      },
+      {
+        "id": 1063,
+        "board": "C",
+        "level": 110,
+        "title": "Missão OS",
+        "xpBase": 800000,
+        "xpJob": 800000,
+        "coins": 7,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1063/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Miguel",
+            "count": 1,
+            "mobId": 20346,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/20346"
+          }
+        ],
+        "requirement": "Ocupação OS"
+      },
+      {
+        "id": 1065,
+        "board": "C",
+        "level": 130,
+        "title": "Maldição de Glastheim",
+        "xpBase": 800000,
+        "xpJob": 800000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1065/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Origem da Maldição",
+            "count": 1,
+            "mobId": 2475,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/2475"
+          },
+          {
+            "name": "Amdarais",
+            "count": 1,
+            "mobId": 2476,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/2476"
+          }
+        ]
+      },
+      {
+        "id": 1067,
+        "board": "C",
+        "level": 100,
+        "title": "Base Militar",
+        "xpBase": 600000,
+        "xpJob": 600000,
+        "coins": 7,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1067/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Malícia",
+            "count": 1,
+            "mobId": 3628,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3628"
+          }
+        ],
+        "requirement": "Terra Gloria"
+      },
+      {
+        "id": 1069,
+        "board": "C",
+        "level": 90,
+        "title": "Laboratório de Wolfchev",
+        "xpBase": 600000,
+        "xpJob": 600000,
+        "coins": 10,
+        "instanceReturnDays": 3,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1069/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Cobaia Faminta",
+            "count": 5,
+            "mobId": 2243,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/2243"
+          },
+          {
+            "name": "Animal Faminto",
+            "count": 10,
+            "mobId": 2242,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/2242"
+          }
+        ],
+        "requirement": "Rumores Sérios",
+        "note": "O guia de Wolfchev aponta #2243 para Cobaias e #2242 para Animais; ambas as fichas usam Cobaia Faminta. Identidade pelo vínculo de cada fase, confirme o contador."
+      },
+      {
+        "id": 1071,
+        "board": "C",
+        "level": 110,
+        "title": "Memorial COR",
+        "xpBase": 600000,
+        "xpJob": 600000,
+        "coins": 7,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1071/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "EL-A17T",
+            "count": 1,
+            "mobId": 20340,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/20340"
+          }
+        ],
+        "requirement": "Ilusión"
+      },
+      {
+        "id": 1073,
+        "board": "C",
+        "level": 145,
+        "title": "Fortaleza Voadora",
+        "xpBase": 400000,
+        "xpJob": 400000,
+        "coins": 7,
+        "instanceReturnDays": 3,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1073/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Espírito Imortal",
+            "count": 3,
+            "mobId": 3483,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3483"
+          },
+          {
+            "name": "Habitante Imortal",
+            "count": 3,
+            "mobId": 3481,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3481"
+          },
+          {
+            "name": "Convidado Imortal",
+            "count": 3,
+            "mobId": 3482,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3482"
+          }
+        ],
+        "requirement": "Salão de Ymir"
+      },
+      {
+        "id": 1075,
+        "board": "C",
+        "level": 160,
+        "title": "Caverna de Mors",
+        "xpBase": 800000,
+        "xpJob": 800000,
+        "coins": 7,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1075/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Necromante de Morroc",
+            "count": 1,
+            "mobId": 3000,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3000"
+          }
+        ],
+        "requirement": "Ilha Bios"
+      },
+      {
+        "id": 1077,
+        "board": null,
+        "level": 130,
+        "title": "Ortus Aqua (normal)",
+        "xpBase": 5000000,
+        "xpJob": 5000000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1077/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Papilia Violeta",
+            "count": 1,
+            "mobId": 20667,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/20667"
+          }
+        ],
+        "requirement": "Salvando Elyumina",
+        "note": "Ortus permite uma modalidade diária; não somar ao difícil como garantido.",
+        "episodeInstance": "ortus"
+      },
+      {
+        "id": 1079,
+        "board": null,
+        "level": 130,
+        "title": "Jardim Secreto (normal)",
+        "xpBase": 5000000,
+        "xpJob": 5000000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1079/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Pimentinha (Kappa)",
+            "count": 1,
+            "mobId": 20620,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/20620"
+          }
+        ],
+        "requirement": "Zona Restrita",
+        "note": "Pimentinha na missão; Kappa na ficha da instância.",
+        "episodeInstance": "jardim"
+      },
+      {
+        "id": 1081,
+        "board": null,
+        "level": 130,
+        "title": "Ruína de Glastheim",
+        "xpBase": 7000000,
+        "xpJob": 7000000,
+        "coins": 7,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1081/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Rei Schmidt",
+            "count": 1,
+            "mobId": 20385,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/20385"
+          }
+        ],
+        "requirement": "Edda de Glastheim"
+      },
+      {
+        "id": 1083,
+        "board": null,
+        "level": 170,
+        "title": "Mansão da Desilusão (normal)",
+        "xpBase": 12000000,
+        "xpJob": 12000000,
+        "coins": 7,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1083/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Schulang",
+            "count": 1,
+            "mobId": 21316,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/21316"
+          }
+        ],
+        "requirement": "Caminho da Oração; grupo de 2+",
+        "note": "IDs por modo conforme guia de Mansão. HP efetivo pode divergir da ficha; o guia cita 300 milhões (normal) e 450 milhões (difícil)."
+      },
+      {
+        "id": 1085,
+        "board": null,
+        "level": 170,
+        "title": "Glastheim Infernal (Amdarais)",
+        "xpBase": 9000000,
+        "xpJob": 9000000,
+        "coins": 10,
+        "instanceReturnDays": 3,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1085/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Miragem de Amdarais",
+            "count": 1,
+            "mobId": 20573,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/20573"
+          }
+        ],
+        "note": "Chefe sorteado; não presumir disponibilidade simultânea com Himmelmez."
+      },
+      {
+        "id": 1087,
+        "board": null,
+        "level": 100,
+        "title": "Túmulo do Monarca (100)",
+        "xpBase": 5000000,
+        "xpJob": 5000000,
+        "coins": 20,
+        "instanceReturnDays": 7,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1087/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Monarca Lich",
+            "count": 1,
+            "mobId": 3658,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3658"
+          }
+        ],
+        "note": "Variante 100 confirmada pelo código MD_LICH_LORD_100 #3658."
+      },
+      {
+        "id": 1089,
+        "board": null,
+        "level": 100,
+        "title": "Espaço Infinito",
+        "xpBase": 2000000,
+        "xpJob": 2000000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1089/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Tao Gunka Espacial",
+            "count": 1,
+            "mobId": 3430,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3430"
+          }
+        ]
+      },
+      {
+        "id": 1091,
+        "board": null,
+        "level": 130,
+        "title": "Fazenda de Pitayas",
+        "xpBase": 7000000,
+        "xpJob": 7000000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1091/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Árvore de Pitaya",
+            "count": 1,
+            "mobId": 20659,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/20659"
+          }
+        ],
+        "requirement": "Legado do Sábio",
+        "episodeInstance": "fazenda"
+      },
+      {
+        "id": 1093,
+        "board": null,
+        "level": 170,
+        "title": "Purificação do Santuário",
+        "xpBase": 5000000,
+        "xpJob": 5000000,
+        "coins": 5,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1093/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Guarda do Templo",
+            "count": 5
+          },
+          {
+            "name": "Segurança do Templo",
+            "count": 5
+          }
+        ],
+        "requirement": "Caminho da Oração"
+      },
+      {
+        "id": 1095,
+        "board": null,
+        "level": 170,
+        "title": "Edda do Biolaboratório",
+        "xpBase": 9000000,
+        "xpJob": 9000000,
+        "coins": 7,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1095/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Espadachim Anônima",
+            "count": 1,
+            "mobId": 20536,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/20536"
+          }
+        ]
+      },
+      {
+        "id": 1097,
+        "board": null,
+        "level": 180,
+        "title": "Ortus Aqua (difícil)",
+        "xpBase": 7000000,
+        "xpJob": 7000000,
+        "coins": 7,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1097/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Papilia Rubra",
+            "count": 1,
+            "mobId": 20668,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/20668"
+          }
+        ],
+        "requirement": "Salvando Elyumina",
+        "note": "Ortus permite uma modalidade diária; não somar ao normal como garantido.",
+        "episodeInstance": "ortus"
+      },
+      {
+        "id": 1099,
+        "board": null,
+        "level": 180,
+        "title": "Jardim Secreto (difícil)",
+        "xpBase": 9000000,
+        "xpJob": 9000000,
+        "coins": 10,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/1099/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Pimentão (Lambda)",
+            "count": 1,
+            "mobId": 20621,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/20621"
+          }
+        ],
+        "requirement": "Zona Restrita",
+        "note": "Pimentão na missão; Lambda na ficha da instância.",
+        "episodeInstance": "jardim"
+      },
+      {
+        "id": 100101,
+        "board": null,
+        "level": 170,
+        "title": "Queda de Glastheim (difícil)",
+        "xpBase": 9000000,
+        "xpJob": 9000000,
+        "coins": 10,
+        "instanceReturnDays": 3,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/100101/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Schmidt Corrompido",
+            "count": 1,
+            "mobId": 20386,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/20386"
+          }
+        ],
+        "requirement": "Edda de Glastheim"
+      },
+      {
+        "id": 100103,
+        "board": null,
+        "level": 200,
+        "title": "Mansão da Desilusão (difícil)",
+        "xpBase": 15000000,
+        "xpJob": 15000000,
+        "coins": 10,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/100103/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Shulang",
+            "count": 1,
+            "mobId": 21360,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/21360"
+          }
+        ],
+        "requirement": "Caminho da Oração; grupo de 2+; Chave da Mansão da Desilusão por membro",
+        "note": "IDs por modo conforme guia de Mansão. HP efetivo pode divergir da ficha; o guia cita 300 milhões (normal) e 450 milhões (difícil)."
+      },
+      {
+        "id": 100105,
+        "board": null,
+        "level": 170,
+        "title": "Glastheim Infernal (Himmelmez)",
+        "xpBase": 15000000,
+        "xpJob": 15000000,
+        "coins": 15,
+        "instanceReturnDays": 3,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/100105/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Miragem de Himmelmez",
+            "count": 1,
+            "mobId": 20572,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/20572"
+          }
+        ],
+        "note": "Chefe sorteado; não presumir disponibilidade simultânea com Amdarais."
+      },
+      {
+        "id": 100107,
+        "board": null,
+        "level": 160,
+        "title": "Túmulo do Monarca (160)",
+        "xpBase": 12000000,
+        "xpJob": 12000000,
+        "coins": 30,
+        "instanceReturnDays": 7,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/100107/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Monarca Lich",
+            "count": 1,
+            "mobId": 3659,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/3659"
+          }
+        ],
+        "note": "Ficha da variante 160 confirma ID #3659."
+      },
+      {
+        "id": 100109,
+        "board": null,
+        "level": 200,
+        "title": "Queda do Aeroplano",
+        "xpBase": 7000000,
+        "xpJob": 7000000,
+        "coins": 5,
+        "instanceReturnDays": 3,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/100109/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Derreting",
+            "count": 10,
+            "mobId": 20887,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/20887"
+          }
+        ]
+      },
+      {
+        "id": 100111,
+        "board": null,
+        "level": 220,
+        "title": "Mausoléu das Mágoas",
+        "xpBase": 15000000,
+        "xpJob": 15000000,
+        "coins": 7,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/100111/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Princesa Tiara",
+            "count": 1,
+            "mobId": 20893,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/20893"
+          }
+        ],
+        "note": "ID #20893 confirmado pelo vínculo da missão Corte em Lágrimas no guia do Mausoléu."
+      },
+      {
+        "id": 100113,
+        "board": null,
+        "level": 210,
+        "title": "Arena Noturna",
+        "xpBase": 12000000,
+        "xpJob": 12000000,
+        "coins": 5,
+        "instanceReturnDays": 3,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/100113/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Muliphen",
+            "count": 1,
+            "mobId": 20862,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/20862"
+          }
+        ]
+      },
+      {
+        "id": 100115,
+        "board": null,
+        "level": 180,
+        "title": "Memórias de Thanatos",
+        "xpBase": 20000000,
+        "xpJob": 20000000,
+        "coins": 10,
+        "instanceReturnDays": 1,
+        "source": "https://ragnaplace.com/pt/ro/latam/quest/100115/liga-dos-desbravadores",
+        "targets": [
+          {
+            "name": "Fragmento de Thanatos",
+            "count": 1,
+            "mobId": 20785,
+            "source": "https://ragnaplace.com/pt/ro/latam/mob/20785"
+          }
+        ]
+      }
+    ],
+    "combat": {
+      "1247": {
+        "id": 1247,
+        "source": "https://latamro.com/monstro/1247/",
+        "level": 10,
+        "hp": 10,
+        "race": "Humanoide",
+        "size": "Médio",
+        "element": "Sagrado",
+        "elementLevel": 3,
+        "classification": "Chefe",
+        "hit": 211,
+        "flee": 280,
+        "expBase": 1,
+        "expJob": 1,
+        "def": 160
+      },
+      "2022": {
+        "id": 2022,
+        "source": "https://latamro.com/monstro/2022/",
+        "level": 117,
+        "hp": 3452000,
+        "race": "Dragão",
+        "size": "Grande",
+        "element": "Sombrio",
+        "elementLevel": 4,
+        "classification": "MVP",
+        "hit": 351,
+        "flee": 550,
+        "expBase": 2808000,
+        "expJob": 1930500,
+        "def": 60
+      },
+      "2194": {
+        "id": 2194,
+        "source": "https://latamro.com/monstro/2194/",
+        "level": 95,
+        "hp": 500000,
+        "race": "Peixe",
+        "size": "Grande",
+        "element": "Água",
+        "elementLevel": 2,
+        "classification": "MVP",
+        "hit": 386,
+        "flee": 378,
+        "expBase": 20000,
+        "expJob": 10000,
+        "def": 154
+      },
+      "2242": {
+        "id": 2242,
+        "source": "https://latamro.com/monstro/2242/",
+        "level": 135,
+        "hp": 551578,
+        "race": "Demônio",
+        "size": "Médio",
+        "element": "Neutro",
+        "elementLevel": 1,
+        "classification": "Normal",
+        "hit": 404,
+        "flee": 403,
+        "expBase": 0,
+        "expJob": 0,
+        "def": 151,
+        "mdef": 39
+      },
+      "2243": {
+        "id": 2243,
+        "source": "https://latamro.com/monstro/2243/",
+        "level": 130,
+        "hp": 274531,
+        "race": "Demônio",
+        "size": "Pequeno",
+        "element": "Neutro",
+        "elementLevel": 1,
+        "classification": "Normal",
+        "hit": 342,
+        "flee": 317,
+        "expBase": 0,
+        "expJob": 0,
+        "def": 13
+      },
+      "2317": {
+        "id": 2317,
+        "source": "https://latamro.com/monstro/2317/",
+        "level": 115,
+        "hp": 1519517,
+        "race": "Demônio",
+        "size": "Médio",
+        "element": "Sombrio",
+        "elementLevel": 2,
+        "classification": "MVP",
+        "hit": 507,
+        "flee": 536,
+        "expBase": 0,
+        "expJob": 0,
+        "def": 411
+      },
+      "2319": {
+        "id": 2319,
+        "source": "https://latamro.com/monstro/2319/",
+        "level": 151,
+        "hp": 4090365,
+        "race": "Dragão",
+        "size": "Grande",
+        "element": "Água",
+        "elementLevel": 4,
+        "classification": "MVP",
+        "hit": 552,
+        "flee": 631,
+        "expBase": 3000012,
+        "expJob": 3081720,
+        "def": 201
+      },
+      "2335": {
+        "id": 2335,
+        "source": "https://latamro.com/monstro/2335/",
+        "level": 140,
+        "hp": 5,
+        "race": "Amorfo",
+        "size": "Pequeno",
+        "element": "Sagrado",
+        "elementLevel": 1,
+        "classification": "Chefe",
+        "hit": 340,
+        "flee": 1509,
+        "expBase": 0,
+        "expJob": 0,
+        "def": 100
+      },
+      "2475": {
+        "id": 2475,
+        "source": "https://latamro.com/monstro/2475/",
+        "level": 150,
+        "hp": 1820000,
+        "race": "Demônio",
+        "size": "Grande",
+        "element": "Terra",
+        "elementLevel": 3,
+        "classification": "MVP",
+        "hit": 370,
+        "flee": 521,
+        "expBase": 1099953,
+        "expJob": 1104662,
+        "def": 333
+      },
+      "2476": {
+        "id": 2476,
+        "source": "https://latamro.com/monstro/2476/",
+        "level": 150,
+        "hp": 4290000,
+        "race": "Morto-vivo",
+        "size": "Grande",
+        "element": "Maldito",
+        "elementLevel": 4,
+        "classification": "MVP",
+        "hit": 389,
+        "flee": 486,
+        "expBase": 1145662,
+        "expJob": 1208363,
+        "def": 30
+      },
+      "2530": {
+        "id": 2530,
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/2530",
+        "level": 144,
+        "hp": 5000000,
+        "race": "Inseto",
+        "size": "Grande",
+        "element": "Veneno",
+        "elementLevel": 2,
+        "def": 100,
+        "mdef": 30,
+        "classification": "Chefe"
+      },
+      "2542": {
+        "id": 2542,
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/2542",
+        "level": 101,
+        "hp": 433110,
+        "race": "Humanoide",
+        "size": "Médio",
+        "element": "Neutro",
+        "elementLevel": 1,
+        "def": 145,
+        "mdef": 73
+      },
+      "2555": {
+        "id": 2555,
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/2555",
+        "level": 110,
+        "hp": 600000,
+        "race": "Humanoide",
+        "size": "Médio",
+        "element": "Neutro",
+        "elementLevel": 1,
+        "def": 107,
+        "mdef": 21
+      },
+      "2939": {
+        "id": 2939,
+        "source": "https://latamro.com/monstro/2939/",
+        "level": 138,
+        "hp": 112000,
+        "race": "Demônio",
+        "size": "Grande",
+        "element": "Sombrio",
+        "elementLevel": 2,
+        "classification": "Normal",
+        "hit": 382,
+        "flee": 403,
+        "expBase": 7456,
+        "expJob": 6581,
+        "def": 30
+      },
+      "2940": {
+        "id": 2940,
+        "source": "https://latamro.com/monstro/2940/",
+        "level": 141,
+        "hp": 127650,
+        "race": "Demônio",
+        "size": "Médio",
+        "element": "Sombrio",
+        "elementLevel": 2,
+        "classification": "Normal",
+        "hit": 444,
+        "flee": 483,
+        "expBase": 8103,
+        "expJob": 8511,
+        "def": 121
+      },
+      "2941": {
+        "id": 2941,
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/2941",
+        "level": 142,
+        "hp": 153400,
+        "race": "Demônio",
+        "size": "Grande",
+        "element": "Sombrio",
+        "elementLevel": 2,
+        "def": 89,
+        "mdef": 44
+      },
+      "2959": {
+        "id": 2959,
+        "source": "https://latamro.com/monstro/2959/",
+        "level": 120,
+        "hp": 124010,
+        "race": "Humanoide",
+        "size": "Médio",
+        "element": "Terra",
+        "elementLevel": 3,
+        "classification": "Normal",
+        "hit": 396,
+        "flee": 465,
+        "expBase": 15885,
+        "expJob": 13820,
+        "def": 144
+      },
+      "3000": {
+        "id": 3000,
+        "source": "https://latamro.com/monstro/3000/",
+        "level": 101,
+        "hp": 80000000,
+        "race": "Humanoide",
+        "size": "Médio",
+        "element": "Terra",
+        "elementLevel": 4,
+        "classification": "MVP",
+        "hit": 302,
+        "flee": 272,
+        "expBase": 2310750,
+        "expJob": 1465200,
+        "def": 1
+      },
+      "3029": {
+        "id": 3029,
+        "source": "https://latamro.com/monstro/3029/",
+        "level": 159,
+        "hp": 50000000,
+        "race": "Morto-vivo",
+        "size": "Grande",
+        "element": "Maldito",
+        "elementLevel": 4,
+        "classification": "MVP",
+        "hit": 459,
+        "flee": 549,
+        "expBase": 300000,
+        "expJob": 330000,
+        "def": 200
+      },
+      "3073": {
+        "id": 3073,
+        "source": "https://latamro.com/monstro/3073/",
+        "level": 140,
+        "hp": 19471800,
+        "race": "Demônio",
+        "size": "Grande",
+        "element": "Maldito",
+        "elementLevel": 3,
+        "classification": "MVP",
+        "hit": 440,
+        "flee": 530,
+        "expBase": 3132000,
+        "expJob": 2720300,
+        "def": 200
+      },
+      "3097": {
+        "id": 3097,
+        "source": "https://latamro.com/monstro/3097/",
+        "level": 175,
+        "hp": 120000000,
+        "race": "Demônio",
+        "size": "Médio",
+        "element": "Sombrio",
+        "elementLevel": 2,
+        "classification": "MVP",
+        "hit": 478,
+        "flee": 614,
+        "expBase": 0,
+        "expJob": 0,
+        "def": 203
+      },
+      "3124": {
+        "id": 3124,
+        "source": "https://latamro.com/monstro/3124/",
+        "level": 145,
+        "hp": 23671401,
+        "race": "Demônio",
+        "size": "Grande",
+        "element": "Neutro",
+        "elementLevel": 3,
+        "classification": "MVP",
+        "hit": 451,
+        "flee": 543,
+        "expBase": 3132000,
+        "expJob": 2473000,
+        "def": 200
+      },
+      "3150": {
+        "id": 3150,
+        "source": "https://latamro.com/monstro/3150/",
+        "level": 180,
+        "hp": 42900000,
+        "race": "Morto-vivo",
+        "size": "Grande",
+        "element": "Maldito",
+        "elementLevel": 4,
+        "classification": "MVP",
+        "hit": 419,
+        "flee": 516,
+        "expBase": 2291324,
+        "expJob": 2416726,
+        "def": 30
+      },
+      "3254": {
+        "id": 3254,
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3254",
+        "level": 165,
+        "hp": 48000000,
+        "race": "Demônio",
+        "size": "Grande",
+        "element": "Sombrio",
+        "elementLevel": 3,
+        "def": 158,
+        "mdef": 134,
+        "classification": "MVP"
+      },
+      "3430": {
+        "id": 3430,
+        "source": "https://latamro.com/monstro/3430/",
+        "level": 109,
+        "hp": 8550000,
+        "race": "Demônio",
+        "size": "Grande",
+        "element": "Neutro",
+        "elementLevel": 3,
+        "classification": "MVP",
+        "hit": 484,
+        "flee": 518,
+        "expBase": 200000,
+        "expJob": 200000,
+        "def": 404
+      },
+      "3481": {
+        "id": 3481,
+        "source": "https://latamro.com/monstro/3481/",
+        "level": 160,
+        "hp": 423330,
+        "race": "Demônio",
+        "size": "Grande",
+        "element": "Sombrio",
+        "elementLevel": 1,
+        "classification": "Normal",
+        "hit": 421,
+        "flee": 462,
+        "expBase": 14059,
+        "expJob": 13590,
+        "def": 34
+      },
+      "3482": {
+        "id": 3482,
+        "source": "https://latamro.com/monstro/3482/",
+        "level": 160,
+        "hp": 388054,
+        "race": "Demônio",
+        "size": "Médio",
+        "element": "Sombrio",
+        "elementLevel": 1,
+        "classification": "Normal",
+        "hit": 499,
+        "flee": 564,
+        "expBase": 14059,
+        "expJob": 13590,
+        "def": 137
+      },
+      "3483": {
+        "id": 3483,
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/3483",
+        "level": 160,
+        "hp": 423330,
+        "race": "Demônio",
+        "size": "Grande",
+        "element": "Sombrio",
+        "elementLevel": 1,
+        "def": 100,
+        "mdef": 49
+      },
+      "3526": {
+        "id": 3526,
+        "source": "https://latamro.com/monstro/3526/",
+        "level": 141,
+        "hp": 2000000,
+        "race": "Amorfo",
+        "size": "Grande",
+        "element": "Água",
+        "elementLevel": 3,
+        "classification": "Chefe",
+        "hit": 430,
+        "flee": 386,
+        "expBase": 102000,
+        "expJob": 91280,
+        "def": 150
+      },
+      "3658": {
+        "id": 3658,
+        "source": "https://latamro.com/monstro/3658/",
+        "level": 100,
+        "hp": 2516502,
+        "race": "Demônio",
+        "size": "Grande",
+        "element": "Maldito",
+        "elementLevel": 4,
+        "classification": "MVP",
+        "hit": 456,
+        "flee": 493,
+        "expBase": 86889,
+        "expJob": 65667,
+        "def": 330,
+        "mdef": 168
+      },
+      "3659": {
+        "id": 3659,
+        "source": "https://latamro.com/monstro/3659/",
+        "level": 160,
+        "hp": 23485539,
+        "race": "Demônio",
+        "size": "Grande",
+        "element": "Maldito",
+        "elementLevel": 4,
+        "classification": "MVP",
+        "hit": 536,
+        "flee": 573,
+        "expBase": 223021,
+        "expJob": 218388,
+        "def": 330
+      },
+      "3810": {
+        "id": 3810,
+        "source": "https://latamro.com/monstro/3810/",
+        "level": 35,
+        "hp": 140000,
+        "race": "Amorfo",
+        "size": "Grande",
+        "element": "Neutro",
+        "elementLevel": 2,
+        "classification": "MVP",
+        "hit": 285,
+        "flee": 255,
+        "expBase": 9580,
+        "expJob": 8288,
+        "def": 20
+      },
+      "3901": {
+        "id": 3901,
+        "source": "https://latamro.com/monstro/3901/",
+        "level": 70,
+        "hp": 2110562,
+        "race": "Humanoide",
+        "size": "Grande",
+        "element": "Terra",
+        "elementLevel": 2,
+        "classification": "MVP",
+        "hit": 352,
+        "flee": 384,
+        "expBase": 166639,
+        "expJob": 118717,
+        "def": 197
+      },
+      "20385": {
+        "id": 20385,
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20385",
+        "level": 99,
+        "hp": 4700000,
+        "race": "Humanoide",
+        "size": "Médio",
+        "element": "Neutro",
+        "elementLevel": 4,
+        "def": 148,
+        "mdef": 42
+      },
+      "20386": {
+        "id": 20386,
+        "source": "https://latamro.com/monstro/20386/",
+        "level": 110,
+        "hp": 9200000,
+        "race": "Humanoide",
+        "size": "Médio",
+        "element": "Neutro",
+        "elementLevel": 4,
+        "classification": "MVP",
+        "hit": 510,
+        "flee": 562,
+        "expBase": 1100000,
+        "expJob": 820000,
+        "def": 340
+      },
+      "20536": {
+        "id": 20536,
+        "source": "https://latamro.com/monstro/20536/",
+        "level": 180,
+        "hp": 75500000,
+        "race": "Humanoide",
+        "size": "Médio",
+        "element": "Fogo",
+        "elementLevel": 2,
+        "classification": "MVP",
+        "hit": 557,
+        "flee": 628,
+        "expBase": 5885540,
+        "expJob": 4780000,
+        "def": 585
+      },
+      "20572": {
+        "id": 20572,
+        "source": "https://latamro.com/monstro/20572/",
+        "level": 195,
+        "hp": 2000000000,
+        "race": "Anjo",
+        "size": "Médio",
+        "element": "Sagrado",
+        "elementLevel": 3,
+        "classification": "MVP",
+        "hit": 675,
+        "flee": 745,
+        "expBase": 5371570,
+        "expJob": 3760099,
+        "def": 514
+      },
+      "20573": {
+        "id": 20573,
+        "source": "https://latamro.com/monstro/20573/",
+        "level": 192,
+        "hp": 2000000000,
+        "race": "Demônio",
+        "size": "Grande",
+        "element": "Sombrio",
+        "elementLevel": 3,
+        "classification": "MVP",
+        "hit": 720,
+        "flee": 799,
+        "expBase": 5281387,
+        "expJob": 3696971,
+        "def": 446
+      },
+      "20785": {
+        "id": 20785,
+        "source": "https://latamro.com/monstro/20785/",
+        "level": 210,
+        "hp": 441773071,
+        "race": "Demônio",
+        "size": "Médio",
+        "element": "Neutro",
+        "elementLevel": 1,
+        "classification": "MVP",
+        "hit": 578,
+        "flee": 547,
+        "expBase": 0,
+        "expJob": 0,
+        "def": 270
+      },
+      "20862": {
+        "id": 20862,
+        "source": "https://ragnaplace.com/pt/ro/latam/mob/20862",
+        "level": 210,
+        "hp": 2000000000,
+        "race": "Humanoide",
+        "size": "Médio",
+        "element": "Neutro",
+        "elementLevel": 1,
+        "def": 107,
+        "mdef": 21
+      },
+      "20887": {
+        "id": 20887,
+        "source": "https://latamro.com/monstro/20887/",
+        "level": 210,
+        "hp": 4400000,
+        "race": "Planta",
+        "size": "Médio",
+        "element": "Veneno",
+        "elementLevel": 3,
+        "classification": "Normal",
+        "hit": 513,
+        "flee": 528,
+        "expBase": 275479,
+        "expJob": 90000,
+        "def": 307
+      },
+      "20893": {
+        "id": 20893,
+        "source": "https://latamro.com/monstro/20893/",
+        "level": 240,
+        "hp": 1311066424,
+        "race": "Morto-vivo",
+        "size": "Médio",
+        "element": "Maldito",
+        "elementLevel": 4,
+        "classification": "MVP",
+        "hit": 625,
+        "flee": 654,
+        "expBase": 4370221,
+        "expJob": 3059155,
+        "def": 836,
+        "mdef": 99
+      },
+      "21316": {
+        "id": 21316,
+        "source": "https://latamro.com/monstro/21316/",
+        "level": 185,
+        "hp": 2000000000,
+        "race": "Demônio",
+        "size": "Médio",
+        "element": "Fantasma",
+        "elementLevel": 2,
+        "classification": "MVP",
+        "hit": 596,
+        "flee": 577,
+        "expBase": 0,
+        "expJob": 0,
+        "def": 275,
+        "mdef": 115
+      },
+      "21360": {
+        "id": 21360,
+        "source": "https://latamro.com/monstro/21360/",
+        "level": 224,
+        "hp": 2000000000,
+        "race": "Demônio",
+        "size": "Médio",
+        "element": "Fantasma",
+        "elementLevel": 2,
+        "classification": "MVP",
+        "hit": 602,
+        "flee": 564,
+        "expBase": 0,
+        "expJob": 0,
+        "def": 217
+      }
+    }
+  }
 }

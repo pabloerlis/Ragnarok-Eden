@@ -166,6 +166,17 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
             for k,v in value.items():
                 if k not in ("visuals","sources"): visit(v,ep,path+(k,))
     for ep in episodes["episodes"]: visit(ep,ep)
+    league=episodes.get("league")
+    if league:
+        context={"type":"league","episode":"liga","episodeTitle":"Liga dos Desbravadores"}
+        coin=league["coin"]
+        add("item",coin["itemId"],coin["name"],coin["source"],context)
+        for npc in league["npcs"]:
+            add("npc",None,npc["name"],None,context)
+        for mission in league["missions"]:
+            for t in mission["targets"]:
+                add("mob",t.get("mobId"),t["name"],t.get("source"),{**context,"card":mission["id"],"title":mission["title"]})
+
     def category(row):
         c=row["contexts"]
         if any(x["type"]=="npc-point" for x in c): return PRIORITIES[0]
@@ -182,7 +193,7 @@ def inventory(q, episodes, owned, packs, commit, sprite_names, include_rows=Fals
     missing.sort(key=lambda r:(PRIORITIES.index(r["priority"]),r["name"].casefold(),r["key"]))
     def covered(row): return row["coveredByPack"] or row["historicalLocal"]
     ep_stats=[]
-    for ep in episodes["episodes"]:
+    for ep in [*episodes["episodes"], *([{"id":"liga"}] if league else [])]:
         subset=[r for r in rows if any(x.get("episode")==ep["id"] for x in r["contexts"])]
         ep_stats.append({"id":ep["id"],"identified":len(subset),"covered":sum(map(covered,subset)),"unresolved":sum(x["context"].get("episode")==ep["id"] for x in unresolved),"historical":[r["key"] for r in subset if r["historicalLocal"]]})
     stats={"npcPoints":len(q["npcReferences"]),"npcCovered":sum(("npc:"+str(v["id"])) in owned or bool(v.get("image")) for v in q["npcReferences"].values()),"boards":len(q["boardReferences"]),"boardCovered":sum(("npc:"+str(v["id"])) in owned or bool(v.get("image")) for v in q["boardReferences"].values()),"edenRefs":len(q["monsterReferences"]),"edenRefsCovered":sum(("mob:"+str(v["id"])) in owned or name in sprite_names for name,v in q["monsterReferences"].items()),"episodes":ep_stats,"unique":len(rows),"missingUnique":len(missing),"unresolved":len(unresolved),"instanceVisualOccurrences":len(visual_only)}

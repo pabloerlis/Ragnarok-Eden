@@ -119,6 +119,82 @@ function episodeInstanceChange(t){
   }
   episodeInstanceSave(key,record,checks);episodeInstanceRerender(t,key);
 }
+// League objectives are a separate contract from each instance's own reward.
+let leagueOpen=false,leagueQuery='',leagueLevelOnly=true,leagueBoard='all',leagueSort='level';
+const leagueMissions=()=>episodeData?.league?.missions||[];
+const leagueKey=q=>'liga-'+q.id;
+const leagueSelectedKeys=()=>Object.keys(profile().leaguePlans||{}).filter(k=>profile().leaguePlans[k].selected);
+const leagueRecord=q=>profile().leaguePlans?.[leagueKey(q)]||{selected:false,checks:[],delivered:false};
+const leagueEligible=q=>profile().level>=q.level&&profile().level<=(q.maxLevel||300);
+const leagueMatches=(q,query)=>norm(query).trim().split(/\s+/).filter(Boolean).every(t=>norm([q.title,q.id,q.board,...q.targets.map(x=>x.name),'liga desbravadores alberta'].join(' ')).includes(t));
+const leagueRouteRows=(query=routeQuery)=>leagueMissions().filter(q=>leagueRecord(q).selected&&leagueMatches(q,query));
+function leagueValidate(l){
+  if(l===undefined)return true; // support the previous catalog in cache
+  const pos=n=>Number.isInteger(n)&&n>0,txt=x=>typeof x==='string'&&x.trim().length>0;
+  const elements=['Neutro','Água','Terra','Fogo','Vento','Veneno','Sagrado','Sombrio','Fantasma','Maldito'];
+  const combatOK=(c)=>c&&typeof c==='object'&&!Array.isArray(c)&&Object.entries(c).every(([id,p])=>p&&String(p.id)===id&&pos(p.id)&&pos(p.level)&&p.level<=300&&pos(p.hp)&&txt(p.race)&&txt(p.size)&&elements.includes(p.element)&&pos(p.elementLevel)&&p.elementLevel<=4&&(p.source==='https://latamro.com/monstro/'+id+'/'||p.source==='https://ragnaplace.com/pt/ro/latam/mob/'+id));
+  const url=(kind,id)=>'https://ragnaplace.com/pt/ro/latam/'+kind+'/'+id;
+  return !!(l?.schema===1&&combatOK(l.combat)&&l.entry==='alberta 116/71'&&l.coin?.itemId===1002750&&l.coin.source===url('item',1002750)&&txt(l.coin.name)&&Array.isArray(l.npcs)&&l.npcs.every(x=>txt(x.name))&&l.official==='https://ro.gnjoyamericas.com/pt/news/notice/288'&&l.table==='https://ragnaplace.com/pt/ro/wiki/browiki/liga_dos_desbravadores'&&l.guide==='https://ragnaplace.com/pt/guides/liga-dos-desbravadores-melhores-missoes-por-nivel-e-o-que-comprar-5eca1987'&&Array.isArray(l.missions)&&new Set(l.missions.map(q=>q.id)).size===l.missions.length&&l.missions.every(q=>pos(q.id)&&[null,'A','B','C'].includes(q.board)&&pos(q.level)&&q.level<=300&&(!q.maxLevel||pos(q.maxLevel)&&q.maxLevel>=q.level&&q.maxLevel<=300)&&txt(q.title)&&pos(q.xpBase)&&pos(q.xpJob)&&pos(q.coins)&&[1,3,7].includes(q.instanceReturnDays)&&q.source===url('quest',q.id)+'/liga-dos-desbravadores'&&Array.isArray(q.targets)&&q.targets.length>0&&q.targets.length<=10&&q.targets.every(t=>txt(t.name)&&pos(t.count)&&(!t.mobId||pos(t.mobId)&&t.source===url('mob',t.mobId)))&&(!q.episodeInstance||['fazenda','jardim','ortus'].includes(q.episodeInstance))));
+}
+function leagueVisual(t){
+  if(!t.mobId)return '<small class="muted">ID e imagem pendentes</small>';
+  const name=t.name, id=t.mobId;
+  const image=populationImage({id,name});
+  const stats=episodeData?.league?.combat?.[id];
+  const info=stats?renderCombatCard(combatInfo(name,stats.element,stats.elementLevel,stats,stats.source)):entityCombatCards([{kind:'mob',id,name}]);
+  return '<div class="episode-visual">'+image+'<span>'+externalLink(t.source,'Ficha LATAM #'+id)+(!image?'<small>Imagem não instalada</small>':'')+'</span></div>'+(info||'<small class="muted">Atributos elementais ainda não auditados.</small>');
+}
+function leagueCard(q){
+  const k=leagueKey(q),r=leagueRecord(q),eligible=leagueEligible(q),ready=q.targets.every((_,i)=>r.checks.includes(i));
+  const status=r.delivered?'Entregue':r.selected?(ready?'Pronta para entregar':'Na rota · '+r.checks.length+'/'+q.targets.length):'';
+  const controls='<div class="episode-commands"><button class="secondary" data-action="episode-league-'+(r.selected?'remove':'add')+'" data-id="'+k+'" '+(!r.selected&&!eligible?'disabled':'')+'>'+(r.selected?'Remover da rota':'Adicionar à rota')+'</button><button class="secondary" data-action="episode-league-reset" data-id="'+k+'" '+(!r.delivered&&!r.checks.length?'disabled':'')+'>Novo ciclo</button></div>';
+  const objectives=q.targets.map((t,i)=>'<div class="episode-step"><label><input type="checkbox" id="'+k+'-target-'+i+'" data-action="episode-league-target" data-id="'+k+'" data-index="'+i+'" '+(r.checks.includes(i)?'checked ':'')+(!r.selected||!eligible||r.delivered?'disabled':'')+'><span><strong>'+t.count+' × '+esc(t.name)+'</strong></span></label>'+leagueVisual(t)+'</div>').join('');
+  return '<details id="'+k+'" class="episode-phase league-card"><summary><span><strong>'+esc(q.title)+'</strong><small>Nv. '+q.level+(q.maxLevel?'–'+q.maxLevel:'')+' · '+number(q.coins)+' moedas · '+number(q.xpBase)+' EXP base'+(status?' · '+status:'')+(!eligible?' · Nível fora da faixa':'')+'</small></span></summary><div class="episode-phase-body"><p><strong>Missão #'+q.id+'</strong> · '+(q.board?'Quadro '+q.board:'Quadro não confirmado')+' · Retorno da instância: '+(q.instanceReturnDays===1?'diário':q.instanceReturnDays===3?'3 dias':'semanal')+' (referência)</p>'+(q.requirement?'<p>Requisito: '+esc(q.requirement)+'</p>':'')+
+    '<p class="episode-reward">'+number(q.xpBase)+' EXP base · '+number(q.xpJob)+' EXP classe · '+number(q.coins)+' Moedas do Desbravador (somente Liga)</p>'+controls+objectives+
+    '<label class="episode-daily-check"><input type="checkbox" id="'+k+'-delivered" data-action="episode-league-deliver" data-id="'+k+'" '+(r.delivered?'checked ':'')+(!r.selected||!eligible||!ready?'disabled':'')+'> Entregue no quadro da Liga</label>'+
+    (q.note?'<p class="muted">'+esc(q.note)+'</p>':'')+(q.episodeInstance?'<button class="secondary" data-action="episode-league-instance" data-id="'+esc(q.episodeInstance)+'">Abrir roteiro da instância 17.2 ›</button>':'')+
+    externalLink(q.source,'Ficha da missão LATAM #'+q.id)+'</div></details>';
+}
+function leagueFiltered(){
+  return leagueMissions().filter(q=>(!leagueLevelOnly||leagueEligible(q))&&(leagueBoard==='all'||(q.board||'unknown')===leagueBoard)&&leagueMatches(q,leagueQuery)).sort((a,b)=>(leagueSort==='xp'?b.xpBase-a.xpBase:leagueSort==='coins'?b.coins-a.coins:a.level-b.level)||a.id-b.id);
+}
+function leagueCatalogRows(){
+  const rows=leagueFiltered();
+  return '<p role="status">'+rows.length+' de '+leagueMissions().length+' missões</p>'+rows.map(leagueCard).join('');
+}
+function leaguePage(){
+  const l=episodeData.league;if(!l)return '<p>Catálogo da Liga indisponível. Atualize o aplicativo.</p>';
+  const coin=dropItemImage({id:l.coin.itemId,name:l.coin.name});
+  return '<section class="episode-overview"><h2>Liga dos Desbravadores</h2><p>Receba e entregue as missões no prédio de Alberta. Os quadros reiniciam às 4h; a instância tem seu próprio intervalo. Confirme a liberação no jogo antes de reiniciar. Lammir oferece teleporte por 20.000 zeny, ou gratuito em acessos elegíveis.</p>'+episodeNavi([l.entry])+'<div class="episode-visual">'+coin+'<span>'+externalLink(l.coin.source,l.coin.name)+' · #'+l.coin.itemId+(!coin?'<small>Imagem não instalada</small>':'')+'</span></div><p class="muted">Yanoma troca as moedas. Quadro D (conversão de itens) ainda não integrado. EXP e moedas de referência da Liga, separadas da instância.</p>'+externalLink(l.official,'Nota oficial')+' · '+externalLink(l.guide,'Guia de recompensas e níveis')+'</section>'+
+    '<div class="search-dock" role="search"><label class="visually-hidden" for="league-search">Buscar na Liga</label><input id="league-search" type="search" placeholder="Buscar instância, alvo ou ID" value="'+esc(leagueQuery)+'"><label class="episode-daily-check"><input type="checkbox" id="league-eligible" '+(leagueLevelOnly?'checked':'')+'> Somente no meu nível</label><div class="episode-commands"><label>Quadro<select id="league-board">'+[['all','Todos'],['A','A'],['B','B'],['C','C'],['unknown','Não confirmado']].map(([k,v])=>'<option value="'+k+'" '+(leagueBoard===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label><label>Ordenar<select id="league-sort">'+[['level','Nível'],['xp','Maior EXP'],['coins','Mais moedas']].map(([k,v])=>'<option value="'+k+'" '+(leagueSort===k?'selected':'')+'>'+v+'</option>').join('')+'</select></label></div><button class="secondary" data-action="episode-league-bulk">Adicionar elegíveis da busca à rota</button></div><div id="league-results">'+leagueCatalogRows()+'</div>';
+}
+function leagueRoutePanel(){
+  if(!leagueSelectedKeys().length)return '';
+  if(!episodeData){episodeLoad();return '<section class="episode-overview">'+(episodeError?'Catálogo da Liga indisponível. <button data-action="episode-retry">Tentar novamente</button>':'Carregando Liga…')+'</section>';}
+  const rows=leagueRouteRows();if(!rows.length)return '';
+  return '<section class="episode-overview"><h2>Liga dos Desbravadores · '+rows.length+'</h2><p>Missões adicionais de instância, sem somar recompensas de campo ou da instância. Marque a entrega no quadro da Liga.</p>'+rows.map(leagueCard).join('')+'</section>';
+}
+function leagueSave(q,next){
+  const p=profile(),old=p.leaguePlans;p.leaguePlans={...old,[leagueKey(q)]:next};
+  if(!persist()){p.leaguePlans=old;return false;}return true;
+}
+function leagueApply(t){
+  const action=t.dataset.action,k=t.dataset.id,q=leagueMissions().find(x=>leagueKey(x)===k);
+  if(!q)return;const r=leagueRecord(q),next={...r,checks:[...r.checks]};
+  if(action==='episode-league-add'){if(!leagueEligible(q))return;next.selected=true;}
+  else if(action==='episode-league-remove')next.selected=false;
+  else if(action==='episode-league-reset'){if(!confirm('A Liga e a instância já liberaram um novo ciclo no jogo?'))return;next.checks=[];next.delivered=false;}
+  else if(action==='episode-league-target'){
+    const i=Number(t.dataset.index);if(!r.selected||!leagueEligible(q)||r.delivered||!Number.isInteger(i)||i<0||i>=q.targets.length)return;
+    next.checks=t.checked?[...new Set([...next.checks,i])]:next.checks.filter(x=>x!==i);
+  }else if(action==='episode-league-deliver'){
+    if(!r.selected||!leagueEligible(q)||!q.targets.every((_,i)=>r.checks.includes(i)))return;
+    if(t.checked&&[1077,1097].includes(q.id)&&profile().leaguePlans?.['liga-'+(q.id===1077?1097:1077)]?.delivered){toast('Ortus Aqua permite um modo por ciclo. Reinicie o ciclo anterior somente após o jogo liberar.');render();const card=document.getElementById(k);if(card)card.open=true;return;}
+    next.delivered=t.checked;
+  }else return;
+  leagueSave(q,next);render();const card=document.getElementById(k);if(card)card.open=true;
+}
+function leagueBrowse(){leagueOpen=true;switchView('episodes');}
 function episodeInstancePanel(d){
   const i=d.instance;if(!i)return episodeVisuals(d);
   const ids=new Set(i.modes.flatMap(m=>m.mobIds));
@@ -141,7 +217,7 @@ function episodeValidate(data){
   const steps=x=>arr(x,s=>s&&id(s.id)&&str(s.title)&&str(s.text)&&coords(s.navi)&&visuals(s))&&x.length>0&&unique(x);
   const level=(e,x)=>x.minLevel===undefined||(Number.isInteger(x.minLevel)&&x.minLevel>=e.minLevel&&x.minLevel<=300);
   const phases=x=>arr(x,p=>p&&id(p.id)&&p.id!=='daily'&&str(p.title)&&str(p.summary)&&steps(p.steps)&&(!p.unlock||str(p.unlock))&&(!p.rewards||str(p.rewards)));
-  return !!(data?.schema===1&&arr(data.episodes,e=>e&&id(e.id)&&str(e.title)&&str(e.requirement)&&str(e.campaignNote)&&str(e.equipmentNote)&&str(e.sideNote)&&str(e.completeNote)&&str(e.equipmentRequirement)&&str(e.equipmentLabel)&&Number.isInteger(e.minLevel)&&e.minLevel>0&&e.minLevel<=300&&Number.isInteger(e.equipmentLevel)&&e.equipmentLevel>=e.minLevel&&e.equipmentLevel<=300&&phases(e.main)&&e.main.length>0&&phases(e.side)&&[...e.main,...e.side].every(p=>level(e,p))&&unique([...e.main,...e.side])&&arr(e.daily,d=>d&&id(d.id)&&level(e,d)&&str(d.title)&&str(d.npc)&&str(d.requirement)&&str(d.text)&&str(d.reward)&&coords(d.navi)&&visuals(d)&&episodeInstanceValid(d)&&(!d.plannerQuestId||id(d.plannerQuestId)))&&unique(e.daily)&&arr(e.equipment,g=>g&&id(g.id)&&level(e,g)&&str(g.title)&&str(g.cost)&&str(g.text)&&coords(g.navi)&&visuals(g)&&(!g.items||arr(g.items,str))&&(!g.note||str(g.note)))&&unique(e.equipment)&&arr(e.sources,s=>s&&str(s.name)&&typeof s.url==='string'&&/^https:\/\/(?:ro\.gnjoyamericas\.com|ragnaplace\.com|myroverse\.com)\/[^\s<>]+$/.test(s.url))&&e.sources.length>0)&&data.episodes.length>0&&unique(data.episodes));
+  return !!(data?.schema===1&&leagueValidate(data.league)&&arr(data.episodes,e=>e&&id(e.id)&&str(e.title)&&str(e.requirement)&&str(e.campaignNote)&&str(e.equipmentNote)&&str(e.sideNote)&&str(e.completeNote)&&str(e.equipmentRequirement)&&str(e.equipmentLabel)&&Number.isInteger(e.minLevel)&&e.minLevel>0&&e.minLevel<=300&&Number.isInteger(e.equipmentLevel)&&e.equipmentLevel>=e.minLevel&&e.equipmentLevel<=300&&phases(e.main)&&e.main.length>0&&phases(e.side)&&[...e.main,...e.side].every(p=>level(e,p))&&unique([...e.main,...e.side])&&arr(e.daily,d=>d&&id(d.id)&&level(e,d)&&str(d.title)&&str(d.npc)&&str(d.requirement)&&str(d.text)&&str(d.reward)&&coords(d.navi)&&visuals(d)&&episodeInstanceValid(d)&&(!d.plannerQuestId||id(d.plannerQuestId)))&&unique(e.daily)&&arr(e.equipment,g=>g&&id(g.id)&&level(e,g)&&str(g.title)&&str(g.cost)&&str(g.text)&&coords(g.navi)&&visuals(g)&&(!g.items||arr(g.items,str))&&(!g.note||str(g.note)))&&unique(e.equipment)&&arr(e.sources,s=>s&&str(s.name)&&typeof s.url==='string'&&/^https:\/\/(?:ro\.gnjoyamericas\.com|ragnaplace\.com|myroverse\.com)\/[^\s<>]+$/.test(s.url))&&e.sources.length>0)&&data.episodes.length>0&&unique(data.episodes));
 }
 function episodeLoad(){
   if(episodeData||episodeLoading||episodeError)return;
@@ -199,19 +275,33 @@ function episodeEquipment(ep,checks){
 function episodePage(){
   const head='<div class="episode-page"><div class="heading"><div><h1>Episódios e quests</h1><p>Campanhas, instâncias e equipamentos</p></div></div>'+mobileProfile();
   if(!episodeData)return head+(episodeError?'<div class="episode-overview"><p role="alert">Não foi possível ler o catálogo de episódios.</p><button data-action="episode-retry">Tentar novamente</button></div>':'<div class="loading" role="status">Carregando episódios…</div>')+'</div>';
+  if(leagueOpen)return head+'<button class="secondary" data-action="episode-league-close">‹ Episódios e acessos</button>'+leaguePage()+'</div>';
   const ep=episodeCurrent(),checks=episodeChecks();
   const tabs=episodeTabs(ep);
   if(!tabs.some(([key])=>key===episodeTab))episodeTab='main';
   const nav=tabs.length>1?'<div class="episode-tabs">'+tabs.map(([key,name])=>'<button type="button" data-action="episode-tab" data-key="'+key+'" aria-pressed="'+(episodeTab===key)+'">'+name+'</button>').join('')+'</div>':'';
   const selected='<label class="episode-select">Episódio ou acesso<select id="episode-select">'+episodeData.episodes.map(e=>'<option value="'+esc(e.id)+'" '+(e.id===ep.id?'selected':'')+'>'+esc(e.title)+'</option>').join('')+'</select></label>';
-  return head+selected+'<section class="episode-overview"><div class="episode-progress-heading"><strong>Requisito · Nv. '+ep.minLevel+'</strong><span>'+esc(profile().level>=ep.minLevel?'Nível atingido':'Nível insuficiente')+'</span></div><p>'+esc(ep.requirement)+'</p><small>Progresso local por personagem; não consulta o servidor nem valida pré-requisitos automaticamente.</small></section>'+nav+
+  return head+'<div class="episode-commands"><button class="secondary" data-action="episode-league-browse">Liga dos Desbravadores ›</button></div>'+selected+'<section class="episode-overview"><div class="episode-progress-heading"><strong>Requisito · Nv. '+ep.minLevel+'</strong><span>'+esc(profile().level>=ep.minLevel?'Nível atingido':'Nível insuficiente')+'</span></div><p>'+esc(ep.requirement)+'</p><small>Progresso local por personagem; não consulta o servidor nem valida pré-requisitos automaticamente.</small></section>'+nav+
     (episodeTab==='daily'?episodeDaily(ep,checks):episodeTab==='equipment'?episodeEquipment(ep,checks):episodeStory(ep,checks))+
     '<details class="episode-phase episode-sources"><summary>Fontes LATAM e referências</summary><div class="episode-phase-body">'+ep.sources.map(s=>externalLink(s.url,s.name)).join('')+'<small>Dados pesquisados em '+esc(episodeData.updated)+'. As fontes comunitárias complementam os requisitos oficiais; confirme diálogos e recompensas em jogo.</small></div></details></div>';
 }
 function episodeAction(b){
   const ep=episodeCurrent(),action=b.dataset.action;
   if(action==='episode-retry'){episodeError=false;episodeLoad();render();return;}
-  if(action==='episode-instance-browse'){episodeId='17-2';episodeTab='daily';switchView('episodes');return;}
+  if(action==='episode-league-browse'){leagueBrowse();return;}
+  if(action==='episode-league-close'){leagueOpen=false;render();return;}
+  if(action==='episode-league-bulk'){
+    const rows=leagueFiltered().filter(q=>leagueEligible(q)&&!leagueRecord(q).selected);
+    if(!rows.length){toast('Nenhuma nova missão elegível.');return;}
+    if(!confirm('Adicionar '+rows.length+' missões da Liga à rota? Isso não aceita missões no jogo.'))return;
+    const p=profile(),old=p.leaguePlans;p.leaguePlans={...old};for(const q of rows)p.leaguePlans[leagueKey(q)]={...leagueRecord(q),selected:true};
+    if(!persist())p.leaguePlans=old;render();return;
+  }
+  if(action==='episode-league-instance'){
+    leagueOpen=false;episodeId='17-2';episodeTab='daily';switchView('episodes');const c=document.getElementById('ep-17-2--daily--'+b.dataset.id);if(c?.closest('details')){c.closest('details').open=true;c.closest('details').scrollIntoView?.({block:'start'});}return;
+  }
+  if(action.startsWith('episode-league-')){leagueApply(b);return;}
+  if(action==='episode-instance-browse'){leagueOpen=false;episodeId='17-2';episodeTab='daily';switchView('episodes');return;}
   if(action.startsWith('episode-instance-')){episodeInstanceAction(b);return;}
   if(!ep)return;
   if(action==='episode-tab'&&episodeTabs(ep).some(([key])=>key===b.dataset.key)){episodeTab=b.dataset.key;render();return;}
@@ -234,7 +324,14 @@ function episodeAction(b){
   }
 }
 function episodeChange(t){
-  if(t.id==='episode-select'){
+  if(t.id==='league-eligible'){leagueLevelOnly=t.checked;$('#league-results').innerHTML=leagueCatalogRows();return;}
+  if(t.id==='league-board'||t.id==='league-sort'){
+    if(t.id==='league-board'&&['all','A','B','C','unknown'].includes(t.value))leagueBoard=t.value;
+    if(t.id==='league-sort'&&['level','xp','coins'].includes(t.value))leagueSort=t.value;
+    $('#league-results').innerHTML=leagueCatalogRows();return;
+  }
+  if(t.dataset?.action?.startsWith('episode-league-')){leagueApply(t);return;}
+  if(t.id==='episode-select'){leagueOpen=false;
     if(episodeData?.episodes.some(x=>x.id===t.value)){episodeId=t.value;episodeResetStage();episodeTab='main';render();}
     return;
   }

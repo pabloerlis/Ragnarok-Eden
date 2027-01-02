@@ -192,6 +192,11 @@
       const entries=[...(e.main||[]).flatMap(p=>p.steps||[]),...(e.side||[]).flatMap(p=>p.steps||[]),...(e.daily||[]),...(e.equipment||[])];
       for(const entry of entries)for(const r of entry.visuals||[])add(r.kind,r.id,r.name,r.url);
     }
+    const league=episodes?.league;
+    if(league){
+      add('item',league.coin.itemId,league.coin.name,league.coin.source);
+      for(const q of league.missions||[])for(const t of q.targets||[])if(t.mobId)add('mob',t.mobId,t.name,t.source);
+    }
     return [...records.values()].sort((a,b)=>a.name.localeCompare(b.name,'pt-BR')||a.key.localeCompare(b.key));
   }
   function write(db,rows,clear=false){return new Promise((resolve,reject)=>{

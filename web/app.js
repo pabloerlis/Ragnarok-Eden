@@ -70,6 +70,17 @@ function cleanState(raw) {
     profiles[key] = {name:p.name.trim().slice(0,40),level:p.level,progress};
     if(Array.isArray(p.unlocked))profiles[key].unlocked=safeMaps(p.unlocked);
     if(Array.isArray(p.episodeChecks))profiles[key].episodeChecks=safeIds(p.episodeChecks).filter(id=>id.startsWith('ep-'));
+    if(isRecord(p.leaguePlans)){
+      profiles[key].leaguePlans={};
+      // Only the published quest IDs, no arbitrary keys from imported backups.
+      const ids=[...Array.from({length:42},(_,i)=>1017+i*2),100101,100103,100105,100107,100109,100111,100113,100115];
+      for(const id of ids){
+        const k='liga-'+id,r=p.leaguePlans[k];if(!isRecord(r))continue;
+        const n=[1049,1073].includes(id)?3:[1065,1069,1093].includes(id)?2:1;
+        const checks=Array.isArray(r.checks)?[...new Set(r.checks.filter(i=>Number.isInteger(i)&&i>=0&&i<n))]:[];
+        profiles[key].leaguePlans[k]={selected:r.selected===true,checks,delivered:r.delivered===true&&checks.length===n};
+      }
+    }
     if(isRecord(p.instancePlans)){
       profiles[key].instancePlans={};
       const modes={fazenda:[20659],sweety:[20642],jardim:[20620,20621],ortus:[20667,20668]};
@@ -148,8 +159,8 @@ function routeSearchMatch(q,query=routeQuery){
   return terms.every(t=>hay.includes(t));
 }
 const searchedRoute=()=>selectedInRoute().filter(q=>routeSearchMatch(q));
-const routeInstanceKeys=()=>typeof episodeInstanceSelections==='function'?episodeInstanceSelections():[];
-const routeInstanceMatches=()=>typeof episodeInstanceRouteRows==='function'?episodeInstanceRouteRows().length:0;
+const routeInstanceKeys=()=>[...(typeof episodeInstanceSelections==='function'?episodeInstanceSelections():[]),...(typeof leagueSelectedKeys==='function'?leagueSelectedKeys():[])];
+const routeInstanceMatches=()=> (typeof episodeInstanceRouteRows==='function'?episodeInstanceRouteRows().length:0)+(typeof leagueRouteRows==='function'?leagueRouteRows().length:0);
 function routeSearchCount(total=selectedInRoute().length+routeInstanceKeys().length,count=searchedRoute().length+routeInstanceMatches()){
   return routeQuery.trim()?count+' de '+total+' '+(total===1?'missão':'missões')+' na rota':'';
 }
@@ -1437,10 +1448,10 @@ function undoRemoval(){
   const previous=profile().progress,next=Object.assign(Object.create(null),previous);
   let count=0;
   for(const [id,e] of Object.entries(removed))if(!hasOwn(next,id)){next[id]=e;count++;}
-  const prevPlans=profile().instancePlans,keys=undoInstancesByProfile.get(state.active)||[];
-  if(keys.length){profile().instancePlans={...prevPlans};for(const key of keys){if(!profile().instancePlans[key]?.selected){profile().instancePlans[key]={...profile().instancePlans[key],selected:true};count++;}}}
+  const prevPlans=profile().instancePlans,prevLeague=profile().leaguePlans,keys=undoInstancesByProfile.get(state.active)||[];
+  if(keys.length){profile().instancePlans={...prevPlans};profile().leaguePlans={...prevLeague};for(const key of keys){const plans=key.startsWith('liga-')?profile().leaguePlans:profile().instancePlans;if(!plans[key]?.selected){plans[key]={...plans[key],selected:true};count++;}}}
   profile().progress=next;
-  if(!persist()){profile().progress=previous;profile().instancePlans=prevPlans;render();return false;}
+  if(!persist()){profile().progress=previous;profile().instancePlans=prevPlans;profile().leaguePlans=prevLeague;render();return false;}
   undoByProfile.delete(state.active);undoInstancesByProfile.delete(state.active);render();toast(missionCount(count)+' restauradas sem substituir progresso atual.');return true;
 }
 function addRecords(quests,allowFuture=false){
@@ -1499,7 +1510,7 @@ function manageNamed(action,index){
 }
 function routeLibrary(){
   const items=getPrefs().savedRoutes;
-  return '<details class="route-library disclosure-section" '+(routeLibraryOpen?'open':'')+'><summary>Rotas salvas <small>'+items.length+' modelos</small></summary><div class="tools-content"><p class="muted">Modelos guardam as missões de campo, não instâncias nem os objetivos já cumpridos. Adicione a qualquer personagem sem apagar o progresso atual.</p><button class="secondary" data-action="route-save" '+(!selectedInRoute().length?'disabled':'')+'>Salvar rota atual</button>'+savedList(items,'route')+'</div></details>';
+  return '<details class="route-library disclosure-section" '+(routeLibraryOpen?'open':'')+'><summary>Rotas salvas <small>'+items.length+' modelos</small></summary><div class="tools-content"><p class="muted">Modelos guardam as missões de campo, não instâncias, Liga ou objetivos já cumpridos. Adicione a qualquer personagem sem apagar o progresso atual.</p><button class="secondary" data-action="route-save" '+(!selectedInRoute().length?'disabled':'')+'>Salvar rota atual</button>'+savedList(items,'route')+'</div></details>';
 }
 let routeLibraryOpen=false;
 function optimizerRows(){
@@ -1642,7 +1653,7 @@ function routeResults(selected=searchedRoute()){
   const shown=lanes.filter(([k,,qs])=>planFilter==='all'?qs.length>0:planFilter===k);
   const noMatches=routeQuery.trim()&&!selected.length&&!routeInstanceMatches();
   const empty='<div class="empty route-search-empty"><h3>Nenhuma missão da rota encontrada</h3><p>Tente outro nome de missão, monstro ou mapa.</p><button class="secondary" data-action="clear-route-search">Limpar busca</button></div>';
-  const instancePanel=typeof episodeInstanceRoutePanel==='function'?episodeInstanceRoutePanel():'';
+  const instancePanel=(typeof episodeInstanceRoutePanel==='function'?episodeInstanceRoutePanel():'')+(typeof leagueRoutePanel==='function'?leagueRoutePanel():'');
   if(!selected.length&&instancePanel)return instancePanel;
   return instancePanel+'<section class="route-journey-pane" '+(routeMode!=='journey'?'hidden':'')+'>'+(routeMode==='journey'?(noMatches?empty:journeyPanel(working,ready)):'')+'</section>'+
     '<section class="route-guided-pane" '+(routeMode!=='guided'?'hidden':'')+'>'+(routeMode==='guided'?(noMatches?empty:guidedPanel(ready)):'')+'</section>'+
@@ -1653,7 +1664,7 @@ function routeResults(selected=searchedRoute()){
 function route() {
   const selected=selectedInRoute(),working=selected.filter(q=>status(q)==='working'),ready=selected.filter(q=>status(q)==='ready');
   const instances=routeInstanceKeys().length;
-  return '<div class="heading"><div><h1>Minha rota</h1><p>'+missionCount(selected.length)+' · '+ready.length+' prontas'+(instances?' · '+instances+' instâncias':'')+'</p></div></div>'+mobileProfile()+'<div class="episode-commands"><button class="secondary" data-action="episode-instance-browse">Adicionar instâncias</button></div>'+
+  return '<div class="heading"><div><h1>Minha rota</h1><p>'+missionCount(selected.length)+' · '+ready.length+' prontas'+(instances?' · '+instances+' tarefas de instância/Liga':'')+'</p></div></div>'+mobileProfile()+'<div class="episode-commands"><button class="secondary" data-action="episode-instance-browse">Adicionar instâncias</button><button class="secondary" data-action="episode-league-browse">Liga dos Desbravadores</button></div>'+
     ((routeMode==='checklist'||!selected.length)?'<div class="route-top-actions">'+clearRouteButton()+'<button class="secondary" data-action="toggle-selection" '+(!selected.length?'disabled':'')+'>'+ (selectionMode?'Sair da seleção':'Selecionar') +'</button></div>'+undoPanel()+routeLibrary()+selectionPanel():'')+
     ((selected.length||instances)?'<div class="search-dock" role="search" aria-label="Busca fixa da rota">'+routeSearchField(selected.length+instances)+'</div>'+routeSettings(working)+'<div class="route-tabs" role="group" aria-label="Modo da rota">'+[['checklist','Checklist'],['journey','Expedição'],['guided','Guiada']].map(([key,label])=>'<button data-action="route-mode" data-key="'+key+'" aria-pressed="'+(routeMode===key)+'">'+label+'</button>').join('')+'</div><div id="route-results">'+routeResults()+'</div>'
     :'<div class="empty"><h2>Monte sua rota</h2><p>Adicione uma missão no catálogo ou marque um objetivo para começar.</p><button class="primary" data-view="catalog">Explorar missões</button></div>');
@@ -2384,12 +2395,12 @@ function requestClearRoute() {
 }
 function clearRoute() {
   const active=profile(), previous=active.progress;
-  const keys=routeInstanceKeys(),previousPlans=active.instancePlans;
+  const keys=routeInstanceKeys(),previousPlans=active.instancePlans,previousLeague=active.leaguePlans;
   if(!Object.keys(previous).length&&!keys.length)return false;
   active.progress=Object.create(null);
-  if(keys.length){active.instancePlans={...previousPlans};for(const key of keys)active.instancePlans[key]={...active.instancePlans[key],selected:false};}
+  if(keys.length){active.instancePlans={...previousPlans};active.leaguePlans={...previousLeague};for(const key of keys){const plans=key.startsWith('liga-')?active.leaguePlans:active.instancePlans;plans[key]={...plans[key],selected:false};}}
   // If storage fails, retain the original progress instead of showing a false reset.
-  if(!persist()){active.progress=previous;active.instancePlans=previousPlans;render();return false;}
+  if(!persist()){active.progress=previous;active.instancePlans=previousPlans;active.leaguePlans=previousLeague;render();return false;}
   undoByProfile.set(state.active,previous);undoInstancesByProfile.set(state.active,keys);clearSelection();guideKey='';
   planFilter='all';routeQuery='';routeMode='checklist';pages.clear();openMissions.clear();openSteps.clear();openDetails.clear();
   render();window.scrollTo(0,0);
@@ -2533,7 +2544,7 @@ document.addEventListener('click',ev=>{
 document.addEventListener('change',ev=>{
   const t=ev.target,id=t.id,p=getPrefs();
   if(id?.startsWith('illusion-')&&changeIllusionComparison(t))return;
-  if(id==='episode-select'||t.dataset.action==='episode-check'||t.dataset.action?.startsWith('episode-instance-')){episodeChange(t);return;}
+  if(id==='episode-select'||['league-eligible','league-board','league-sort'].includes(id)||t.dataset.action==='episode-check'||t.dataset.action?.startsWith('episode-instance-')||t.dataset.action?.startsWith('episode-league-')){episodeChange(t);return;}
   if(id==='booster-stage-select'){boosterSelectStage(t.value);return;}
   if(id==='booster-equipment-path'){boosterSetPath(t.value);return;}
   if(t.dataset.action==='pick-mission'){
@@ -2597,7 +2608,7 @@ document.addEventListener('change',ev=>{
   }
   else if(id==='sort'){if(t.value==='proximity'&&!p.facets.nearMap){toast('Escolha um mapa de referência para ordenar por proximidade.');t.value=p.sort;return;}p.sort=t.value;persist();renderResults();}
 });
-document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='search'){getPrefs().query=t.value;renderResults();}else if(t.id==='level-min'||t.id==='level-max'){changeLevelRangeBound(t);}else if(t.id==='route-search'){updateRouteSearch(t.value);}else if(t.id==='access-search'){if(dropSearchMode){dropQuery=t.value;dropSearchLimit=60;}else accessQuery=t.value;updateAccessSearch();}else if(t.id==='access-map-query'){accessMapQuery=t.value;$('#access-map-results').innerHTML=mapManagerResults();}else if(t.dataset.facetSearch){const key=t.dataset.facetSearch;facetSearches[key]=t.value;const term=F.normalize(t.value);t.closest('.facet-picker')?.querySelectorAll('[data-choice-search]').forEach(node=>node.hidden=!node.dataset.choiceSearch.includes(term));}});
+document.addEventListener('input',ev=>{const t=ev.target;if(t.id==='search'){getPrefs().query=t.value;renderResults();}else if(t.id==='level-min'||t.id==='level-max'){changeLevelRangeBound(t);}else if(t.id==='route-search'){updateRouteSearch(t.value);}else if(t.id==='league-search'){leagueQuery=t.value.slice(0,160);$('#league-results').innerHTML=leagueCatalogRows();}else if(t.id==='access-search'){if(dropSearchMode){dropQuery=t.value;dropSearchLimit=60;}else accessQuery=t.value;updateAccessSearch();}else if(t.id==='access-map-query'){accessMapQuery=t.value;$('#access-map-results').innerHTML=mapManagerResults();}else if(t.dataset.facetSearch){const key=t.dataset.facetSearch;facetSearches[key]=t.value;const term=F.normalize(t.value);t.closest('.facet-picker')?.querySelectorAll('[data-choice-search]').forEach(node=>node.hidden=!node.dataset.choiceSearch.includes(term));}});
 document.addEventListener('toggle',ev=>{if(ev.target.isConnected===false)return;if(ev.target.dataset?.mapDropId)mountAccessBody(ev.target.querySelector(':scope > [data-map-drop-body]'),ev.target.open,()=>mapDropBody(Number(ev.target.dataset.mapDropId),ev.target.dataset.mapDropCode));else if(ev.target.dataset?.monsterDropId)mountAccessBody(ev.target.querySelector(':scope > [data-drop-body]'),ev.target.open,()=>monsterDropBody(Number(ev.target.dataset.monsterDropId)));else if(ev.target.classList?.contains('saved-disclosure'))savedFiltersOpen=ev.target.open;else if(ev.target.classList?.contains('optimizer-config'))optimizerOpen=ev.target.open;else if(ev.target.classList?.contains('route-library'))routeLibraryOpen=ev.target.open;else if(ev.target.classList?.contains('route-summary'))routeSummaryOpen=ev.target.open;else if(ev.target.classList?.contains('route-more'))routeMoreOpen=ev.target.open;else if(ev.target.classList?.contains('guide-settings'))guideSettingsOpen=ev.target.open;else if(ev.target.classList?.contains('illusion-compare')){illusionCompareOpen=ev.target.open;mountAccessBody(ev.target.querySelector('#illusion-compare-body'),ev.target.open,illusionComparisonContent);}else if(ev.target.classList?.contains('map-manager'))accessMapManagerOpen=ev.target.open;else if(ev.target.classList?.contains('catalog-tools'))toolsOpen=ev.target.open;else if(ev.target.classList?.contains('facet-picker')){const key=ev.target.dataset.facet;if(ev.target.open)openFacets.add(key);else openFacets.delete(key);}else if(ev.target.classList?.contains('filter-advanced'))advancedOpen=ev.target.open;else if(ev.target.classList?.contains('display-options'))displayOpen=ev.target.open;else if(ev.target.classList?.contains('bulk-disclosure'))bulkOpen=ev.target.open;else if(ev.target.classList?.contains('profile-mobile'))profileOpen=ev.target.open;else if(ev.target.classList?.contains('applied-filters'))appliedOpen=ev.target.open;else if(ev.target.classList?.contains('journey-config'))journeyControlsOpen=ev.target.open;else if(ev.target.dataset?.accessKey)toggleAccessCard(ev.target);else if(ev.target.dataset?.accessPart)toggleAccessPart(ev.target);else if(ev.target.dataset?.settings){const key=ev.target.dataset.settings;if(ev.target.open){settingsOpen=key;$$('.settings-panel[open]').filter(d=>d!==ev.target).forEach(d=>d.open=false);}else if(settingsOpen===key)settingsOpen='';}},true);
 $('#clear-route-dialog').addEventListener('cancel',()=>{clearRouteProfile=null;});
 $('#new-profile').addEventListener('click',newProfile);
