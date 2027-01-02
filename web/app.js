@@ -70,6 +70,15 @@ function cleanState(raw) {
     profiles[key] = {name:p.name.trim().slice(0,40),level:p.level,progress};
     if(Array.isArray(p.unlocked))profiles[key].unlocked=safeMaps(p.unlocked);
     if(Array.isArray(p.episodeChecks))profiles[key].episodeChecks=safeIds(p.episodeChecks).filter(id=>id.startsWith('ep-'));
+    if(isRecord(p.instancePlans)){
+      profiles[key].instancePlans={};
+      const modes={fazenda:[20659],sweety:[20642],jardim:[20620,20621],ortus:[20667,20668]};
+      for(const [id,allowed] of Object.entries(modes)){
+        const k='ep-17-2--daily--'+id,r=p.instancePlans[k];
+        if(!isRecord(r))continue;
+        profiles[key].instancePlans[k]={selected:r.selected===true,...(allowed.includes(r.bossId)?{bossId:r.bossId}:{})};
+      }
+    }
   }
   const prefs = fresh().prefs, old = isRecord(raw.prefs) ? raw.prefs : {};
   const compact=Number.isInteger(old.boardLimit)&&old.boardLimit>=0&&old.boardLimit<=boards.length-1&&Number.isInteger(old.missionLimit)&&old.missionLimit>=0&&old.missionLimit<=20;
@@ -117,7 +126,7 @@ let bulkOpen=false, displayOpen=false, profileOpen=false, settingsOpen='', appli
 let routeQuery='', routeMode='checklist', routeSummaryOpen=false,routeMoreOpen=false,journeyControlsOpen=false;
 const pages=new Map();
 let savedFiltersOpen=false,toolsOpen=false,selectionMode=false,selectedIds=new Set(),guideKey='',guideSettingsOpen=false;
-const undoByProfile=new Map();
+const undoByProfile=new Map(),undoInstancesByProfile=new Map();
 let fuzzySearch=false,accessMapQuery='',accessMapManagerOpen=false;
 const optimizer={minimum:1,target:0,metric:'base',order:'efficiency',element:'',startMap:'',onlyConfirmed:false};
 const accessSet=()=>new Set(profile().unlocked||[]);
@@ -139,7 +148,9 @@ function routeSearchMatch(q,query=routeQuery){
   return terms.every(t=>hay.includes(t));
 }
 const searchedRoute=()=>selectedInRoute().filter(q=>routeSearchMatch(q));
-function routeSearchCount(total=selectedInRoute().length,count=searchedRoute().length){
+const routeInstanceKeys=()=>typeof episodeInstanceSelections==='function'?episodeInstanceSelections():[];
+const routeInstanceMatches=()=>typeof episodeInstanceRouteRows==='function'?episodeInstanceRouteRows().length:0;
+function routeSearchCount(total=selectedInRoute().length+routeInstanceKeys().length,count=searchedRoute().length+routeInstanceMatches()){
   return routeQuery.trim()?count+' de '+total+' '+(total===1?'missão':'missões')+' na rota':'';
 }
 function routeSearchField(total){
@@ -158,7 +169,7 @@ function updateRouteSearch(value){
   if(typeof guide?.open==='boolean')guideSettingsOpen=guide.open;
   if(typeof display?.open==='boolean')displayOpen=display.open;
   const matches=searchedRoute(),count=$('#route-search-count'),clear=$('[data-action="clear-route-search"]');
-  if(count){count.textContent=routeSearchCount(selectedInRoute().length,matches.length);count.hidden=!routeQuery.trim();}
+  if(count){count.textContent=routeSearchCount(selectedInRoute().length+routeInstanceKeys().length,matches.length+routeInstanceMatches());count.hidden=!routeQuery.trim();}
   if(clear)clear.hidden=!routeQuery;
   results.innerHTML=routeResults(matches);
 }
@@ -1410,7 +1421,7 @@ function makeJourney(working) {
 }
 function undoPanel(){
   const records=undoByProfile.get(state.active);if(!records)return '';
-  const count=Object.keys(records).filter(id=>!hasOwn(profile().progress,id)).length;
+  const count=Object.keys(records).filter(id=>!hasOwn(profile().progress,id)).length+(undoInstancesByProfile.get(state.active)||[]).filter(k=>!routeInstanceKeys().includes(k)).length;
   return count?'<div class="undo-panel"><span>'+missionCount(count)+' removidas nesta sessão</span><button class="secondary" data-action="undo-removal">Desfazer</button></div>':'';
 }
 function removeRecords(ids){
@@ -1419,16 +1430,18 @@ function removeRecords(ids){
   if(!Object.keys(removed).length)return false;
   profile().progress=next;
   if(!persist()){profile().progress=prev;render();return false;}
-  undoByProfile.set(state.active,removed);if(!selectedInRoute().length)routeQuery='';clearSelection();guideKey='';render();toast(missionCount(Object.keys(removed).length)+' removidas. Você pode desfazer nesta sessão.');return true;
+  undoByProfile.set(state.active,removed);undoInstancesByProfile.delete(state.active);if(!selectedInRoute().length)routeQuery='';clearSelection();guideKey='';render();toast(missionCount(Object.keys(removed).length)+' removidas. Você pode desfazer nesta sessão.');return true;
 }
 function undoRemoval(){
   const removed=undoByProfile.get(state.active);if(!removed)return false;
   const previous=profile().progress,next=Object.assign(Object.create(null),previous);
   let count=0;
   for(const [id,e] of Object.entries(removed))if(!hasOwn(next,id)){next[id]=e;count++;}
+  const prevPlans=profile().instancePlans,keys=undoInstancesByProfile.get(state.active)||[];
+  if(keys.length){profile().instancePlans={...prevPlans};for(const key of keys){if(!profile().instancePlans[key]?.selected){profile().instancePlans[key]={...profile().instancePlans[key],selected:true};count++;}}}
   profile().progress=next;
-  if(!persist()){profile().progress=previous;render();return false;}
-  undoByProfile.delete(state.active);render();toast(missionCount(count)+' restauradas sem substituir progresso atual.');return true;
+  if(!persist()){profile().progress=previous;profile().instancePlans=prevPlans;render();return false;}
+  undoByProfile.delete(state.active);undoInstancesByProfile.delete(state.active);render();toast(missionCount(count)+' restauradas sem substituir progresso atual.');return true;
 }
 function addRecords(quests,allowFuture=false){
   const candidates=quests.filter(q=>status(q)==='available'&&(allowFuture||q.level<=profile().level));
@@ -1486,7 +1499,7 @@ function manageNamed(action,index){
 }
 function routeLibrary(){
   const items=getPrefs().savedRoutes;
-  return '<details class="route-library disclosure-section" '+(routeLibraryOpen?'open':'')+'><summary>Rotas salvas <small>'+items.length+' modelos</small></summary><div class="tools-content"><p class="muted">Modelos guardam as missões, não os objetivos já cumpridos. Adicione a qualquer personagem sem apagar o progresso atual.</p><button class="secondary" data-action="route-save" '+(!selectedInRoute().length?'disabled':'')+'>Salvar rota atual</button>'+savedList(items,'route')+'</div></details>';
+  return '<details class="route-library disclosure-section" '+(routeLibraryOpen?'open':'')+'><summary>Rotas salvas <small>'+items.length+' modelos</small></summary><div class="tools-content"><p class="muted">Modelos guardam as missões de campo, não instâncias nem os objetivos já cumpridos. Adicione a qualquer personagem sem apagar o progresso atual.</p><button class="secondary" data-action="route-save" '+(!selectedInRoute().length?'disabled':'')+'>Salvar rota atual</button>'+savedList(items,'route')+'</div></details>';
 }
 let routeLibraryOpen=false;
 function optimizerRows(){
@@ -1621,15 +1634,17 @@ function journeyPanel(working,ready) {
     }).join('')+'</ol>'+pager('journey',j.steps)+'</section>';
 }
 function clearRouteButton() {
-  return '<button type="button" class="secondary clear-route-button" data-action="clear-route" '+(!Object.keys(profile().progress).length?'disabled':'')+'>Limpar toda a rota</button>';
+  return '<button type="button" class="secondary clear-route-button" data-action="clear-route" '+(!Object.keys(profile().progress).length&&!routeInstanceKeys().length?'disabled':'')+'>Limpar toda a rota</button>';
 }
 function routeResults(selected=searchedRoute()){
   const working=selected.filter(q=>status(q)==='working'),ready=selected.filter(q=>status(q)==='ready'),done=selected.filter(q=>status(q)==='delivered');
   const lanes=[['working','Em andamento',working],['ready','Prontas para entregar',ready],['delivered','Entregues',done]];
   const shown=lanes.filter(([k,,qs])=>planFilter==='all'?qs.length>0:planFilter===k);
-  const noMatches=routeQuery.trim()&&!selected.length;
+  const noMatches=routeQuery.trim()&&!selected.length&&!routeInstanceMatches();
   const empty='<div class="empty route-search-empty"><h3>Nenhuma missão da rota encontrada</h3><p>Tente outro nome de missão, monstro ou mapa.</p><button class="secondary" data-action="clear-route-search">Limpar busca</button></div>';
-  return '<section class="route-journey-pane" '+(routeMode!=='journey'?'hidden':'')+'>'+(routeMode==='journey'?(noMatches?empty:journeyPanel(working,ready)):'')+'</section>'+
+  const instancePanel=typeof episodeInstanceRoutePanel==='function'?episodeInstanceRoutePanel():'';
+  if(!selected.length&&instancePanel)return instancePanel;
+  return instancePanel+'<section class="route-journey-pane" '+(routeMode!=='journey'?'hidden':'')+'>'+(routeMode==='journey'?(noMatches?empty:journeyPanel(working,ready)):'')+'</section>'+
     '<section class="route-guided-pane" '+(routeMode!=='guided'?'hidden':'')+'>'+(routeMode==='guided'?(noMatches?empty:guidedPanel(ready)):'')+'</section>'+
     '<section class="route-checklist-pane" '+(routeMode!=='checklist'?'hidden':'')+'>'+(routeMode==='checklist'?'<details class="route-summary disclosure-section" '+(routeSummaryOpen?'open':'')+'><summary>Resumo de progresso e XP'+(routeQuery.trim()?' · rota completa':'')+'</summary>'+metrics()+'</details><div class="route-tools" id="route-checklist" tabindex="-1"><div class="chips" role="group" aria-label="Estados da rota">'+[['all','Todas',selected],...lanes].map(([k,l,qs])=>'<button class="chip '+(k===planFilter?'active':'')+'" data-action="route-filter" data-filter="'+k+'" aria-pressed="'+(k===planFilter)+'">'+l+' <span>'+qs.length+'</span></button>').join('')+'</div></div>'+
     (noMatches?empty:'<div class="kanban compact-kanban '+(planFilter!=='all'?'single-lane':'')+'">'+shown.map(([key,title,qs])=>'<section class="lane" id="route-lane-'+key+'" tabindex="-1" aria-label="'+esc(title)+'"><h2 class="lane-title">'+title+' <span>'+qs.length+'</span></h2>'+(qs.length?'<div class="lane-cards">'+routeLaneRows(key,qs)+'</div>'+pager('route:'+key,qs):'<div class="empty lane-empty">Nenhuma missão '+(routeQuery.trim()?'da busca ':'')+'neste estado.</div>')+'</section>').join('')+'</div>')+
@@ -1637,9 +1652,10 @@ function routeResults(selected=searchedRoute()){
 }
 function route() {
   const selected=selectedInRoute(),working=selected.filter(q=>status(q)==='working'),ready=selected.filter(q=>status(q)==='ready');
-  return '<div class="heading"><div><h1>Minha rota</h1><p>'+missionCount(selected.length)+' · '+ready.length+' prontas</p></div></div>'+mobileProfile()+
+  const instances=routeInstanceKeys().length;
+  return '<div class="heading"><div><h1>Minha rota</h1><p>'+missionCount(selected.length)+' · '+ready.length+' prontas'+(instances?' · '+instances+' instâncias':'')+'</p></div></div>'+mobileProfile()+'<div class="episode-commands"><button class="secondary" data-action="episode-instance-browse">Adicionar instâncias</button></div>'+
     ((routeMode==='checklist'||!selected.length)?'<div class="route-top-actions">'+clearRouteButton()+'<button class="secondary" data-action="toggle-selection" '+(!selected.length?'disabled':'')+'>'+ (selectionMode?'Sair da seleção':'Selecionar') +'</button></div>'+undoPanel()+routeLibrary()+selectionPanel():'')+
-    (selected.length?'<div class="search-dock" role="search" aria-label="Busca fixa da rota">'+routeSearchField(selected.length)+'</div>'+routeSettings(working)+'<div class="route-tabs" role="group" aria-label="Modo da rota">'+[['checklist','Checklist'],['journey','Expedição'],['guided','Guiada']].map(([key,label])=>'<button data-action="route-mode" data-key="'+key+'" aria-pressed="'+(routeMode===key)+'">'+label+'</button>').join('')+'</div><div id="route-results">'+routeResults()+'</div>'
+    ((selected.length||instances)?'<div class="search-dock" role="search" aria-label="Busca fixa da rota">'+routeSearchField(selected.length+instances)+'</div>'+routeSettings(working)+'<div class="route-tabs" role="group" aria-label="Modo da rota">'+[['checklist','Checklist'],['journey','Expedição'],['guided','Guiada']].map(([key,label])=>'<button data-action="route-mode" data-key="'+key+'" aria-pressed="'+(routeMode===key)+'">'+label+'</button>').join('')+'</div><div id="route-results">'+routeResults()+'</div>'
     :'<div class="empty"><h2>Monte sua rota</h2><p>Adicione uma missão no catálogo ou marque um objetivo para começar.</p><button class="primary" data-view="catalog">Explorar missões</button></div>');
 }
 // Compare documented populations, not kills/hour or live spawn density.
@@ -2232,7 +2248,7 @@ function switchView(v) {
   if(!['catalog','plan','access','settings','optimizer','guides','episodes'].includes(v)||!db)return;
   const changed=v!==view;
   if(changed&&sheetStack.length)sheetGoTo(0);
-  if(changed)clearSelection();view=v;if(v==='guides')boosterLoad();if(v==='episodes'){if(changed)episodeResetStage();episodeLoad();}render();window.scrollTo(0,0);
+  if(changed)clearSelection();view=v;if(v==='guides')boosterLoad();if(v==='episodes'){if(changed)episodeResetStage();episodeLoad();}if(v==='plan'&&routeInstanceKeys().length)episodeLoad();render();window.scrollTo(0,0);
   if(changed) $('#page').focus?.({preventScroll:true});
 }
 // Bridge v2 reports actual transferred bytes; v1 only reports the final result.
@@ -2360,33 +2376,35 @@ function advance(q) {
 }
 function requestClearRoute() {
   const records=Object.values(profile().progress);
-  if(!records.length)return;
-  const count=records.filter(e=>e.selected).length, dialog=$('#clear-route-dialog');
+  if(!records.length&&!routeInstanceKeys().length)return;
+  const count=records.filter(e=>e.selected).length+routeInstanceKeys().length, dialog=$('#clear-route-dialog');
   clearRouteProfile=state.active;
   $('#clear-route-summary').textContent='Personagem: '+profile().name+' · '+count+' '+(count===1?'missão na rota':'missões na rota')+'.';
   if(!dialog.open)dialog.showModal();
 }
 function clearRoute() {
   const active=profile(), previous=active.progress;
-  if(!Object.keys(previous).length)return false;
+  const keys=routeInstanceKeys(),previousPlans=active.instancePlans;
+  if(!Object.keys(previous).length&&!keys.length)return false;
   active.progress=Object.create(null);
+  if(keys.length){active.instancePlans={...previousPlans};for(const key of keys)active.instancePlans[key]={...active.instancePlans[key],selected:false};}
   // If storage fails, retain the original progress instead of showing a false reset.
-  if(!persist()){active.progress=previous;render();return false;}
-  undoByProfile.set(state.active,previous);clearSelection();guideKey='';
+  if(!persist()){active.progress=previous;active.instancePlans=previousPlans;render();return false;}
+  undoByProfile.set(state.active,previous);undoInstancesByProfile.set(state.active,keys);clearSelection();guideKey='';
   planFilter='all';routeQuery='';routeMode='checklist';pages.clear();openMissions.clear();openSteps.clear();openDetails.clear();
   render();window.scrollTo(0,0);
   toast('Rota limpa. Você pode desfazer nesta sessão.');
   return true;
 }
 function resetProgress() {
-  if(!confirm('Reiniciar os objetivos e as entregas do personagem ativo? As missões continuarão na rota.'))return;
+  if(!confirm('Reiniciar os objetivos e as entregas das missões de campo do personagem ativo? As instâncias têm ciclo próprio. As missões continuarão na rota.'))return;
   for(const e of Object.values(profile().progress)){e.checks=[];e.delivered=false;delete e.weeklyVariant;}
   persist();render();toast('Ciclo reiniciado.');
 }
 function deleteProfile() {
   if(Object.keys(state.profiles).length<2)return;
   if(!confirm('Excluir "'+profile().name+'" e todo o seu progresso local? Esta ação não pode ser desfeita sem backup.'))return;
-  undoByProfile.delete(state.active);routeQuery='';clearSelection();guideKey='';delete state.profiles[state.active];state.active=Object.keys(state.profiles)[0];if(typeof episodeResetStage==='function')episodeResetStage();persist();render();toast('Personagem excluído.');
+  undoByProfile.delete(state.active);undoInstancesByProfile.delete(state.active);routeQuery='';clearSelection();guideKey='';delete state.profiles[state.active];state.active=Object.keys(state.profiles)[0];if(typeof episodeResetStage==='function')episodeResetStage();persist();render();toast('Personagem excluído.');
 }
 document.addEventListener('click',ev=>{
   const b=ev.target.closest?.('button');if(!b)return;
@@ -2515,7 +2533,7 @@ document.addEventListener('click',ev=>{
 document.addEventListener('change',ev=>{
   const t=ev.target,id=t.id,p=getPrefs();
   if(id?.startsWith('illusion-')&&changeIllusionComparison(t))return;
-  if(id==='episode-select'||t.dataset.action==='episode-check'){episodeChange(t);return;}
+  if(id==='episode-select'||t.dataset.action==='episode-check'||t.dataset.action?.startsWith('episode-instance-')){episodeChange(t);return;}
   if(id==='booster-stage-select'){boosterSelectStage(t.value);return;}
   if(id==='booster-equipment-path'){boosterSetPath(t.value);return;}
   if(t.dataset.action==='pick-mission'){
@@ -2620,7 +2638,7 @@ $('#backup-form').addEventListener('submit',ev=>{
     if(data.length>8000000)throw Error('Arquivo muito grande');
     const next=cleanState(JSON.parse(data));
     if(!confirm('Substituir os personagens e progresso atuais pelo backup?'))return;
-    state=next;if(typeof episodeResetStage==='function')episodeResetStage();routeQuery='';undoByProfile.clear();clearSelection();guideKey='';optimizer.target=0;pages.clear();state.prefs.facets=F.validForIndex(state.prefs.facets,facetIndex);if(state.prefs.sort==='proximity'&&!state.prefs.facets.nearMap)state.prefs.sort='level';openDetails.clear();openBoards.clear();openMissions.clear();openSteps.clear();reconcileProgress();persist();
+    state=next;if(typeof episodeResetStage==='function')episodeResetStage();routeQuery='';undoByProfile.clear();undoInstancesByProfile.clear();clearSelection();guideKey='';optimizer.target=0;pages.clear();state.prefs.facets=F.validForIndex(state.prefs.facets,facetIndex);if(state.prefs.sort==='proximity'&&!state.prefs.facets.nearMap)state.prefs.sort='level';openDetails.clear();openBoards.clear();openMissions.clear();openSteps.clear();reconcileProgress();persist();
     $('#backup-dialog').close();render();toast('Backup importado.');
   }catch {
     const error=$('#backup-error');error.textContent='Backup inválido. Confira se copiou o JSON completo.';error.hidden=false;

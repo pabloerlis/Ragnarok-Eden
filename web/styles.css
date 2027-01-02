@@ -1943,3 +1943,7 @@ html.sheet-open{overflow:hidden;overscroll-behavior:none}
 .episode-instance details>summary{cursor:pointer;padding:8px 0;overflow-wrap:anywhere}
 .episode-instance ol{margin:0;padding:0 0 0 1.5rem}
 .episode-instance li+li{margin-top:6px}
+
+.episode-instance-controls{display:grid;gap:8px;min-width:0;padding:10px 0}
+.episode-instance-controls select{display:block;width:100%;max-width:100%;margin-top:5px}
+.episode-instance-controls p{margin:0}

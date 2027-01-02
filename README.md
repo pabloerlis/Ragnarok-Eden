@@ -20,9 +20,9 @@ Toque em **Quest indicada**, **Entrada por NPC** ou **Item de acesso** na ficha 
 
 Em **Placas → Nível → Intervalo de níveis**, informe o mínimo e/ou máximo (por exemplo, 160 e 190). Todos os níveis entre os limites, inclusive, aparecem imediatamente. Deixe um campo vazio para não impor aquele limite. A faixa combina com busca e demais filtros, é salva nas preferências/presets e não modifica o progresso. Missões acima do nível do personagem podem ser consultadas; aceitar em lote continua restrito às elegíveis.
 
-## Instâncias 17.2 (v1.30.45)
+## Instâncias 17.2 (v1.30.46)
 
-Em **Episódios → 17.2 → Extras e diárias**, as quatro instâncias repetíveis têm roteiros, requisitos, recompensas, fichas de combate por modalidade e referências LATAM. Fazenda distingue a primeira recompensa da diária; Sweety exige 10 Núcleos após a vitória; Jardim Secreto apresenta o prêmio normal e o conteúdo aleatório H- do difícil; Ortus Aqua apresenta um modo por dia e a missão adicional de Jardineiras uma vez por ciclo. As recompensas não são somadas entre modos. O checklist continua uma marcação por instância, independente da rota de placas. Identificadas 23 variantes de monstros com fichas de elemento, HP e EXP; suas imagens ainda não estão instaladas.
+Em **Episódios → 17.2 → Extras e diárias**, as quatro instâncias repetíveis têm roteiros, requisitos, recompensas, fichas de combate por modalidade e referências LATAM. Fazenda distingue a primeira recompensa da diária; Sweety exige 10 Núcleos após a vitória; Jardim Secreto apresenta o prêmio normal e o conteúdo aleatório H- do difícil; Ortus Aqua apresenta um modo por dia e a missão adicional de Jardineiras uma vez por ciclo. As recompensas não são somadas entre modos. Escolha a modalidade e adicione à Minha rota; a rota e o episódio compartilham o mesmo registro por personagem. Jardineiras tem marcação independente. Novo ciclo é manual; remover da rota não apaga as entregas. Recompensas de instância são exibidas separadamente, sem misturar com a EXP de campo ou a primeira entrega. Os códigos de mapas internos LATAM não foram confirmados; use os comandos de entrada. Identificadas 23 variantes de monstros com fichas de elemento, HP e EXP; suas imagens ainda não estão instaladas.
 
 ## Diárias da Estufa e Sauna (v1.30.44)
 

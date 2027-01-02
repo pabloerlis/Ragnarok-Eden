@@ -85,6 +85,7 @@ async function test(browser,width,mobile){
     assert.match(await ortus.locator('.episode-instance details').first().textContent(),/Papilia Violeta/);
     assert.ok(await ortus.locator('.episode-instance details').first().locator('img.monster-thumbnail').count());
     await noOverflow();
+    await ortus.locator('select[data-action="episode-instance-mode"]').selectOption('20667');
     await ortus.locator('#ep-17-2--daily--ortus').check();
     assert.ok(await ortus.locator('#ep-17-2--daily--ortus').isChecked());
     await p.locator('[data-action="episode-reset-daily"]').click();

@@ -49,6 +49,76 @@ function episodeInstanceReward(d,r){
   const parts=[r.count&&item?number(r.count)+' × '+item.name:'',r.xpBase!==undefined?number(r.xpBase)+' EXP base':'',r.xpJob!==undefined?number(r.xpJob)+' EXP classe':''].filter(Boolean);
   return '<p class="episode-reward"><strong>'+esc(r.title)+'</strong>'+(parts.length?' · '+esc(parts.join(' · ')):'')+'</p>';
 }
+// A single local slot per instance, shared by episode and route. Legacy ticks
+// retain completion without reconstructing an unrecorded difficulty.
+const episodeInstanceEntries=()=>episodeData?.episodes.flatMap(ep=>ep.daily.filter(d=>d.instance).map(d=>({ep,d,key:episodeDailyKey(ep,d)})))||[];
+const episodeInstanceCommonKey=key=>key+'-jardineiras';
+const episodeInstanceSelections=()=>Object.keys(profile().instancePlans||{}).filter(k=>profile().instancePlans[k].selected);
+function episodeInstanceState(ep,d){
+  const key=episodeDailyKey(ep,d),record=profile().instancePlans?.[key]||{},checks=episodeChecks();
+  const mode=d.instance.modes.find(m=>m.bossId===record.bossId)||(d.instance.modes.length===1?d.instance.modes[0]:null);
+  return {key,mode,selected:record.selected===true,done:checks.has(key),commonDone:!!d.instance.commonRewards&&checks.has(episodeInstanceCommonKey(key))};
+}
+function episodeInstanceSave(key,record,checks=episodeChecks()){
+  const p=profile(),oldPlans=p.instancePlans,oldChecks=p.episodeChecks;
+  p.instancePlans={...oldPlans,[key]:record};p.episodeChecks=[...checks];
+  if(!persist()){p.instancePlans=oldPlans;p.episodeChecks=oldChecks;return false;}return true;
+}
+function episodeInstanceControls(ep,d){
+  const x=episodeInstanceState(ep,d),key=x.key,i=d.instance,locked=x.done||x.commonDone&&!!x.mode;
+  const level=profile().level,eligible=level>=episodeEntryLevel(ep,d);
+  const input=(id,checked,disabled,label)=>'<label class="episode-daily-check"><input id="'+esc(id)+'" type="checkbox" data-action="episode-instance-check" data-id="'+esc(id)+'" '+(checked?'checked ':'')+(disabled?'disabled ':'')+'> '+esc(label)+'</label>';
+  return '<div class="episode-instance-controls"><label>Modalidade do ciclo<select data-action="episode-instance-mode" data-id="'+esc(key)+'" '+(locked||i.modes.length===1?'disabled':'')+'><option value="" '+(!x.mode?'selected':'')+'>'+(x.done&&!x.mode?'Conclusão anterior · modo não registrado':'Selecionar modalidade')+'</option>'+i.modes.map(m=>'<option value="'+m.bossId+'" '+(x.mode?.bossId===m.bossId?'selected ':'')+(level<m.minLevel?'disabled ':'')+'>'+esc(m.label+' · Nv. '+m.minLevel+(level<m.minLevel?' · Nível insuficiente':''))+'</option>').join('')+'</select></label>'+
+    input(key,x.done,!eligible||(!x.done&&(!x.mode||level<x.mode.minLevel)),i.commonRewards?'Entrega do chefe neste ciclo':'Concluída neste ciclo')+
+    (i.commonRewards?input(episodeInstanceCommonKey(key),x.commonDone,!eligible,'Jardineiras entregues neste ciclo (independente do chefe)'):'')+
+    '<p class="muted">'+(x.mode?'Recompensas da modalidade selecionada:':x.done?'Conclusão anterior preservada; EXP da modalidade desconhecida.':'Selecione uma modalidade para registrar a conclusão.')+'</p>'+
+    (x.mode?x.mode.rewards.map(r=>episodeInstanceReward(d,r)).join(''):'')+
+    (i.commonRewards?'<p class="muted">Recompensa separada das Jardineiras:</p>'+i.commonRewards.map(r=>episodeInstanceReward(d,r)).join(''):'')+
+    '<div class="episode-commands"><button class="secondary" data-action="episode-instance-'+(x.selected?'remove':'add')+'" data-id="'+esc(key)+'" '+(!x.selected&&!eligible?'disabled':'')+'>'+(x.selected?'Remover da rota':'Adicionar à rota')+'</button><button class="secondary" data-action="episode-instance-reset" data-id="'+esc(key)+'" '+(!x.done&&!x.commonDone&&!profile().instancePlans?.[key]?.bossId?'disabled':'')+'>Novo ciclo</button></div></div>';
+}
+function episodeInstanceRouteRows(query=routeQuery){
+  const terms=norm(query).trim().split(/\s+/).filter(Boolean);
+  return episodeInstanceEntries().filter(({ep,d,key})=>profile().instancePlans?.[key]?.selected&&terms.every(t=>norm([d.title,d.npc,...d.navi,...d.visuals.map(v=>v.name),...d.instance.modes.map(m=>m.label)].join(' ')).includes(t)));
+}
+function episodeInstanceRoutePanel(){
+  if(!episodeInstanceSelections().length)return '';
+  if(!episodeData){episodeLoad();return '<section class="episode-overview">'+(episodeError?'Catálogo de instâncias indisponível. <button data-action="episode-retry">Tentar novamente</button>':'Carregando instâncias…')+'</section>';}
+  const rows=episodeInstanceRouteRows();
+  if(!rows.length)return '';
+  return '<section class="episode-overview"><h2>Instâncias · '+rows.length+'</h2><p>Entradas separadas dos mapas de campo. Códigos internos LATAM não confirmados; use os comandos de entrada. Recompensas da instância não entram no total de XP da rota de campo.</p>'+rows.map(({ep,d,key})=>'<details class="episode-phase"><summary><strong>'+esc(d.title)+'</strong> · '+(episodeInstanceState(ep,d).done?'Chefe/entrega concluída':'Pendente')+'</summary><div class="episode-phase-body"><p>'+esc(d.requirement)+'</p><div class="episode-commands">'+episodeNavi(d.navi)+'</div>'+episodeInstanceControls(ep,d)+'<details><summary>Roteiro, fichas e recompensas disponíveis</summary>'+episodeInstancePanel(d)+'</details></div></details>').join('')+'</section>';
+}
+function episodeInstanceRerender(t,key){
+  const open=t.closest?.('details')?.open;render();
+  if(open){const control=document.getElementById(key);if(control?.closest('details'))control.closest('details').open=true;}
+}
+function episodeInstanceAction(b){
+  const key=b.dataset.id, row=episodeInstanceEntries().find(x=>x.key===key);if(!row)return;
+  const {ep,d}=row,x=episodeInstanceState(ep,d),record={...profile().instancePlans?.[key]};
+  const checks=episodeChecks(),action=b.dataset.action;
+  if(action==='episode-instance-add'){if(profile().level<episodeEntryLevel(ep,d))return;record.selected=true;}
+  else if(action==='episode-instance-remove')record.selected=false;
+  else if(action==='episode-instance-reset'){
+    if(!confirm('O jogo já liberou um novo ciclo? Reiniciar apenas a modalidade e entregas desta instância.'))return;
+    checks.delete(key);checks.delete(episodeInstanceCommonKey(key));delete record.bossId;
+  }else return;
+  episodeInstanceSave(key,record,checks);episodeInstanceRerender(b,key);
+}
+function episodeInstanceChange(t){
+  const id=t.dataset.id,row=episodeInstanceEntries().find(x=>x.key===id||x.d.instance.commonRewards&&episodeInstanceCommonKey(x.key)===id);
+  if(!row)return;
+  const {ep,d,key}=row,x=episodeInstanceState(ep,d),record={...profile().instancePlans?.[key]},checks=episodeChecks();
+  if(profile().level<episodeEntryLevel(ep,d))return;
+  if(t.dataset.action==='episode-instance-mode'){
+    const mode=d.instance.modes.find(m=>m.bossId===Number(t.value));
+    if(x.done||x.commonDone&&x.mode||!mode||profile().level<mode.minLevel)return;
+    record.bossId=mode.bossId;
+  }else{
+    const shared=id!==key;
+    if(!shared&&t.checked&&(!x.mode||profile().level<x.mode.minLevel))return;
+    if(t.checked){checks.add(id);if(!shared&&x.mode)record.bossId=x.mode.bossId;}else checks.delete(id);
+  }
+  episodeInstanceSave(key,record,checks);episodeInstanceRerender(t,key);
+}
 function episodeInstancePanel(d){
   const i=d.instance;if(!i)return episodeVisuals(d);
   const ids=new Set(i.modes.flatMap(m=>m.mobIds));
@@ -79,7 +149,7 @@ function episodeLoad(){
   fetch('episodes.json',{cache:'no-cache'}).then(r=>{if(!r.ok)throw Error('HTTP '+r.status);return r.json();})
     .then(data=>{if(!episodeValidate(data))throw Error('Dados de episódio inválidos');episodeData=data;})
     .catch(()=>{episodeError=true;})
-    .finally(()=>{episodeLoading=false;if(view==='episodes')render();});
+    .finally(()=>{episodeLoading=false;if(view==='episodes'||view==='plan')render();});
 }
 function episodeCurrent(){return episodeData?.episodes.find(e=>e.id===episodeId)||episodeData?.episodes[0];}
 function episodeResetStage(){episodePhaseId='';episodeSideId='';}
@@ -111,13 +181,14 @@ function episodeStory(ep,checks){
 }
 function episodeDaily(ep,checks){
   const dailyDone=ep.daily.filter(d=>checks.has(episodeDailyKey(ep,d))).length;
+  const resettable=dailyDone||ep.daily.some(d=>d.instance&&(checks.has(episodeInstanceCommonKey(episodeDailyKey(ep,d)))||profile().instancePlans?.[episodeDailyKey(ep,d)]?.bossId));
   const sideOpen=episodeSideId||'';
   return '<section class="episode-overview"><strong>Missões complementares</strong><p>'+esc(ep.sideNote)+'</p></section>'+
     ep.side.map(p=>episodePhase(ep,p,checks,sideOpen===p.id,'side')).join('')+
-    '<section class="episode-overview"><div class="episode-progress-heading"><strong>Diárias e instâncias repetíveis</strong><span>'+dailyDone+'/'+ep.daily.length+'</span></div><p>Controle manual do ciclo. Confirme o reinício no jogo antes de limpar as marcações; a campanha não é alterada.</p><button type="button" class="secondary" data-action="episode-reset-daily" '+(!dailyDone?'disabled':'')+'>Reiniciar marcações das diárias</button></section>'+
+    '<section class="episode-overview"><div class="episode-progress-heading"><strong>Diárias e instâncias repetíveis</strong><span>'+dailyDone+'/'+ep.daily.length+'</span></div><p>Controle manual do ciclo. Confirme o reinício no jogo antes de limpar as marcações; a campanha não é alterada.</p><button type="button" class="secondary" data-action="episode-reset-daily" '+(!resettable?'disabled':'')+'>Reiniciar marcações das diárias</button></section>'+
     ep.daily.map(d=>{
       const key=episodeDailyKey(ep,d),done=checks.has(key);
-      return '<details name="episode-daily" class="episode-phase"><summary><span><strong>'+esc(d.title)+'</strong><small>'+esc(d.npc+episodeLevelLabel(ep,d))+(done?' · Concluída':'')+'</small></span></summary><div class="episode-phase-body"><p><strong>Requisito:</strong> '+esc(d.requirement)+'</p><p>'+esc(d.text)+'</p><div class="episode-commands">'+episodeNavi(d.navi)+'</div>'+episodeInstancePanel(d)+(d.instance?'':'<p class="episode-reward">'+esc(d.reward)+'</p>')+(d.plannerQuestId&&db?.quests.some(q=>q.id===d.plannerQuestId)?'<button type="button" class="secondary" data-action="sheet-mission" data-id="'+esc(d.plannerQuestId)+'">Abrir no planejador ›</button><small class="muted">O checklist deste episódio é independente da rota.</small>':'')+'<label class="episode-daily-check" for="'+esc(key)+'"><input id="'+esc(key)+'" type="checkbox" data-action="episode-check" data-id="'+esc(key)+'" '+(done?'checked ':'')+(profile().level<episodeEntryLevel(ep,d)?'disabled ':'')+'> Concluída neste ciclo</label></div></details>';
+      return '<details name="episode-daily" class="episode-phase"><summary><span><strong>'+esc(d.title)+'</strong><small>'+esc(d.npc+episodeLevelLabel(ep,d))+(done?(d.instance?.commonRewards?' · Chefe concluído':' · Concluída'):'')+(d.instance?.commonRewards&&checks.has(episodeInstanceCommonKey(key))?' · Jardineiras entregues':'')+'</small></span></summary><div class="episode-phase-body"><p><strong>Requisito:</strong> '+esc(d.requirement)+'</p><p>'+esc(d.text)+'</p><div class="episode-commands">'+episodeNavi(d.navi)+'</div>'+episodeInstancePanel(d)+(d.instance?'':'<p class="episode-reward">'+esc(d.reward)+'</p>')+(d.plannerQuestId&&db?.quests.some(q=>q.id===d.plannerQuestId)?'<button type="button" class="secondary" data-action="sheet-mission" data-id="'+esc(d.plannerQuestId)+'">Abrir no planejador ›</button><small class="muted">O checklist deste episódio é independente da rota.</small>':'')+(d.instance?episodeInstanceControls(ep,d):'<label class="episode-daily-check" for="'+esc(key)+'"><input id="'+esc(key)+'" type="checkbox" data-action="episode-check" data-id="'+esc(key)+'" '+(done?'checked ':'')+(profile().level<episodeEntryLevel(ep,d)?'disabled ':'')+'> Concluída neste ciclo</label>')+'</div></details>';
     }).join('');
 }
 function episodeEquipment(ep,checks){
@@ -140,6 +211,8 @@ function episodePage(){
 function episodeAction(b){
   const ep=episodeCurrent(),action=b.dataset.action;
   if(action==='episode-retry'){episodeError=false;episodeLoad();render();return;}
+  if(action==='episode-instance-browse'){episodeId='17-2';episodeTab='daily';switchView('episodes');return;}
+  if(action.startsWith('episode-instance-')){episodeInstanceAction(b);return;}
   if(!ep)return;
   if(action==='episode-tab'&&episodeTabs(ep).some(([key])=>key===b.dataset.key)){episodeTab=b.dataset.key;render();return;}
   if(action==='episode-phase'){
@@ -153,9 +226,10 @@ function episodeAction(b){
     episodePhaseId=episodeNext(ep)?.id||'closed';render();$('#episode-phase-'+episodePhaseId)?.scrollIntoView?.({block:'start'});return;
   }
   if(action==='episode-reset-daily'&&confirm('Reiniciar somente as marcações das diárias deste episódio?')){
-    const keys=new Set(ep.daily.map(d=>episodeDailyKey(ep,d)));
-    const old=profile().episodeChecks;profile().episodeChecks=(old||[]).filter(k=>!keys.has(k));
-    if(!persist())profile().episodeChecks=old;
+    const p=profile(),keys=new Set(ep.daily.flatMap(d=>[episodeDailyKey(ep,d),...(d.instance?.commonRewards?[episodeInstanceCommonKey(episodeDailyKey(ep,d))]:[])]));
+    const old=p.episodeChecks,oldPlans=p.instancePlans;p.episodeChecks=(old||[]).filter(k=>!keys.has(k));
+    p.instancePlans={...oldPlans};for(const d of ep.daily.filter(d=>d.instance)){const k=episodeDailyKey(ep,d);if(p.instancePlans[k])p.instancePlans[k]={selected:p.instancePlans[k].selected===true};}
+    if(!persist()){p.episodeChecks=old;p.instancePlans=oldPlans;}
     render();
   }
 }
@@ -164,11 +238,13 @@ function episodeChange(t){
     if(episodeData?.episodes.some(x=>x.id===t.value)){episodeId=t.value;episodeResetStage();episodeTab='main';render();}
     return;
   }
+  if(t.dataset.action?.startsWith('episode-instance-')){episodeInstanceChange(t);return;}
   const ep=episodeCurrent();if(!ep||profile().level<ep.minLevel)return;
   const key=t.dataset.id;
   const phase=[...ep.main,...ep.side].find(p=>p.steps.some(s=>episodeKey(ep,p,s)===key));
   const daily=ep.daily.find(d=>episodeDailyKey(ep,d)===key);
   if(!phase&&!daily)return;
+  if(daily?.instance){episodeInstanceChange(t);return;}
   if(profile().level<episodeEntryLevel(ep,phase||daily))return;
   const old=profile().episodeChecks,checks=episodeChecks();
   if(t.checked)checks.add(key);else checks.delete(key);

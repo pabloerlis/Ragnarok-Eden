@@ -1,5 +1,11 @@
 # Continuidade do Ragnarok Eden
 
+## 02/01/2027 — 1.30.46: progresso e rota das instâncias 17.2
+
+- Fazenda, Sweety, Jardim e Ortus: adição/remoção na rota, modalidade persistida por ID LATAM de chefe, nível mínimo e uma alternativa por slot local. Jardineiras de Ortus tem controle independente da entrega do chefe. Marcações antigas preservadas, modo legado desconhecido não recebe EXP arbitrária; novo ciclo manual.
+- Rota busca por título, NPC, entrada, monstros e modalidades. Instâncias separadas da expedição por mapa e totais de campo; as quatro entradas conhecidas foram mantidas e códigos internos LATAM não confirmados não foram inventados. [Lista LATAM](https://ragnaplace.com/pt/ro/wiki/browiki/Inst%C3%A2ncias), [Ortus Aqua](https://ragnaplace.com/pt/ro/wiki/browiki/Ortus_Aqua); Estufa ba_lost é mapa de campo, não Fazenda. Modelos de rota continuam exclusivos das missões de campo.
+- Limpar rota remove seleções de instância sem apagar entregas no episódio; desfazer restaura seleções. As recompensas de ambas as modalidades e a primeira entrega não são acumuladas. 384 missões de campo, 677 IDs gerais e 117 avançados pendentes; sem raster/APK novo. Validador e 11 suítes JS offline aprovados; Playwright sem Chromium, Android físico não verificado. Próximo: Liga dos Desbravadores por missão/ID (RETOMADA.md).
+
 ## 02/01/2027 — 1.30.45: auditoria das instâncias 17.2
 
 - [Fazenda](https://ragnaplace.com/zh-s/ro/wiki/browiki/Fazenda_de_Pitayas): 130+, Luynan #773, 4 Vales por ciclo; 20 Vales e 3.094.009 EXP base adicionais apenas na primeira entrega. Cinco variantes MD_PITAYA #20660–20664 confirmadas pelos links do guia, distintas das de campo. Lacaios de apelido ainda sem identificação.

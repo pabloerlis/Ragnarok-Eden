@@ -111,7 +111,27 @@ const run=x=>vm.runInContext(x,context),plain=x=>JSON.parse(run('JSON.stringify(
   assert.match(run('episodePage()'),/Emboscador \(Bellare Elite\)/);
   assert.match(run('episodePage()'),/Papila Escarlate/);
   assert.equal(run("episodeInstanceValid({...episodeCurrent().daily.find(d=>d.id==='ortus'),instance:{...episodeCurrent().daily.find(d=>d.id==='ortus').instance,modes:[{label:'Inválido',minLevel:180,bossId:999,mobIds:[999],rewards:[{title:'X'}]}]}})"),false);
-  assert.equal((run('episodePage()').match(/id="ep-17-2--daily--ortus"/g)||[]).length,2); // label for and single input, plus data-id suffix
+  assert.equal((run('episodePage()').match(/<input id="ep-17-2--daily--ortus"/g)||[]).length,1);
+  const ortusKey='ep-17-2--daily--ortus',commonKey=ortusKey+'-jardineiras';
+  const act=(action,id=ortusKey)=>run("episodeAction({dataset:{action:"+JSON.stringify(action)+",id:"+JSON.stringify(id)+"}})");
+  const change=(action,id,value)=>run("episodeChange({dataset:{action:"+JSON.stringify(action)+",id:"+JSON.stringify(id)+"},value:"+JSON.stringify(value)+",checked:"+JSON.stringify(value===true)+"})");
+  act('episode-instance-add');assert.equal(run('routeInstanceKeys().length'),1);
+  change('episode-instance-mode',ortusKey,'20668');assert.equal(run("profile().instancePlans['"+ortusKey+"'].bossId"),undefined);
+  change('episode-instance-check',ortusKey,true);assert.equal(run("episodeChecks().has('"+ortusKey+"')"),false);
+  change('episode-instance-check',commonKey,true);assert.equal(run("episodeChecks().has('"+commonKey+"')"),true);
+  change('episode-instance-mode',ortusKey,'20667');assert.equal(run("profile().instancePlans['"+ortusKey+"'].bossId"),20667);
+  change('episode-instance-check',ortusKey,true);assert.equal(run("episodeChecks().has('"+ortusKey+"')"),true);
+  run("profile().level=180");change('episode-instance-mode',ortusKey,'20668');assert.equal(run("profile().instancePlans['"+ortusKey+"'].bossId"),20667);
+  run("switchView('plan')");assert.match(run('route()'),/Instâncias · 1/);assert.match(run('route()'),/Jardineiras entregues/);
+  assert.equal(run('selectedInRoute().length'),0);
+  run("routeQuery='papila'");assert.equal(run('routeInstanceMatches()'),1);
+  run("routeQuery='inexistente'");assert.equal(run('routeInstanceMatches()'),0);
+  run("routeQuery='';state=cleanState(JSON.parse(localStorage.getItem('eden.state.v1')))");assert.equal(run("profile().instancePlans['"+ortusKey+"'].bossId"),20667);
+  run('clearRoute()');assert.equal(run('routeInstanceKeys().length'),0);assert.equal(run("episodeChecks().has('"+commonKey+"')"),true);
+  run('undoRemoval()');assert.equal(run('routeInstanceKeys().length'),1);
+  act('episode-instance-reset');assert.equal(run("episodeChecks().has('"+commonKey+"')"),false);assert.equal(run("episodeChecks().has('"+ortusKey+"')"),false);
+  run("profile().episodeChecks.push('"+ortusKey+"');switchView('episodes');episodeId='17-2';episodeTab='daily'");assert.match(run('episodePage()'),/Conclusão anterior · modo não registrado/);
+  act('episode-instance-reset');act('episode-instance-remove');run('profile().level=130');
 
 
   assert.match(run('episodePage()'),/O checklist deste episódio é independente da rota/);
