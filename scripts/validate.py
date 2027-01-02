@@ -181,6 +181,9 @@ for q in quests:
             require("elementLevel" not in o and "elementSource" not in o, f"Metadados isolados de elemento: {qid}")
     for k in ("xpBase","xpJob","coins"):
         require(integer(q.get(k)), f"{k} inválido: {qid}")
+    if "rewardItems" in q:
+        rewards=q["rewardItems"]
+        require(kind=="daily" and isinstance(rewards,list) and rewards and all(isinstance(r,dict) and integer(r.get("id"),1) and nonempty(r.get("name")) and integer(r.get("count"),1) for r in rewards) and len({r["id"] for r in rewards})==len(rewards),f"Itens de recompensa inválidos: {qid}")
     maps = q.get("maps")
     require(isinstance(maps,list) and all(map_code(x) for x in maps) and len(maps)==len(set(maps)), f"Mapas inválidos/repetidos: {qid}")
     evidence = q.get("mapEvidence")

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.35",
+  "version": "1.30.36",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-02",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -1279,7 +1279,8 @@
     "illus-ursinho": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Ursinho",
     "illus-gemeas": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_das_G%C3%AAmeas",
     "illus-luanda": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_de_Luanda",
-    "illus-labirinto": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Labirinto"
+    "illus-labirinto": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_do_Labirinto",
+    "dailyTwinOfficial": "https://ro.gnjoyamericas.com/pt/news/notice/232"
   },
   "quests": [
     {
@@ -17106,13 +17107,14 @@
       "coins": 0,
       "mapEvidence": "source",
       "sources": [
-        "sjmOfficial",
+        "dailyTwinOfficial",
+        "illus-gemeas",
         "dailyTwinWiki"
       ],
       "access": {
         "type": "quest",
         "title": "Ilusão das Gêmeas",
-        "note": "Conclua a missão de acesso da Ilusão das Gêmeas."
+        "note": "Conclua a história da Ilusão das Gêmeas com Mirko antes de aceitar as diárias."
       },
       "objectives": [
         {
@@ -17142,7 +17144,149 @@
       ],
       "repeat": {
         "frequency": "daily"
-      }
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "daily-twin-memorias",
+      "name": "Memórias Compartilhadas",
+      "board": "Diárias",
+      "group": "Ilusão das Gêmeas",
+      "kind": "daily",
+      "level": 160,
+      "maps": [
+        "ant_d02_i"
+      ],
+      "npc": "Mirko",
+      "npcCoord": "anthell02 177 190",
+      "xpBase": 2395320,
+      "xpJob": 1805400,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyTwinOfficial",
+        "illus-gemeas",
+        "dailyTwinWiki"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão das Gêmeas",
+        "note": "Conclua a história da Ilusão das Gêmeas com Mirko antes de aceitar as diárias."
+      },
+      "objectives": [
+        {
+          "action": "coletar",
+          "target": "Pele de Formiga",
+          "count": 20,
+          "note": "Drops cadastrados: Andre Diligente (20%), Deniro Diligente (20%), Piere Diligente (20%), Farmiliar Intrépido (20%), Larva de Formiga (20%), Ovo de Formiga (20%), Giearth Intrépido (20%), Guerreiro Andre (20%), Vitata Diligente (20%), Maya Silente (20%). Chances sem bônus; consulte as fichas do mapa."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "daily-twin-fonte",
+      "name": "Fonte de Poder",
+      "board": "Diárias",
+      "group": "Ilusão das Gêmeas",
+      "kind": "daily",
+      "level": 160,
+      "maps": [
+        "ant_d02_i"
+      ],
+      "npc": "Mirko",
+      "npcCoord": "anthell02 177 190",
+      "xpBase": 2423850,
+      "xpJob": 1842825,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyTwinOfficial",
+        "illus-gemeas",
+        "dailyTwinWiki"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão das Gêmeas",
+        "note": "Conclua a história da Ilusão das Gêmeas com Mirko antes de aceitar as diárias."
+      },
+      "objectives": [
+        {
+          "action": "coletar",
+          "target": "Líquido Opaco",
+          "count": 20,
+          "note": "Drops cadastrados: Andre Diligente (20%), Deniro Diligente (20%). Chances sem bônus; consulte as fichas do mapa."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "id": "daily-twin-levantamento",
+      "name": "Levantamento Geológico",
+      "board": "Diárias",
+      "group": "Ilusão das Gêmeas",
+      "kind": "daily",
+      "level": 160,
+      "maps": [
+        "ant_d02_i"
+      ],
+      "npc": "Mirko",
+      "npcCoord": "anthell02 177 190",
+      "xpBase": 2446980,
+      "xpJob": 1849650,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyTwinOfficial",
+        "illus-gemeas",
+        "dailyTwinWiki"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão das Gêmeas",
+        "note": "Conclua a história da Ilusão das Gêmeas com Mirko antes de aceitar as diárias."
+      },
+      "objectives": [
+        {
+          "action": "coletar",
+          "target": "Areia Ressecada",
+          "count": 20,
+          "note": "Drops cadastrados: Giearth Intrépido (20%). Chances sem bônus; consulte as fichas do mapa."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ]
     },
     {
       "id": "daily-luanda-wootan",
@@ -17154,19 +17298,20 @@
       "maps": [
         "com_d02_i"
       ],
-      "npc": "Oficial Luanda",
-      "npcCoord": "com_d02_i 241 255",
+      "npc": "Quadro de Tarefas",
+      "npcCoord": "com_d02_i 238 266",
       "xpBase": 4300000,
       "xpJob": 2800000,
       "coins": 0,
       "mapEvidence": "source",
       "sources": [
-        "dailyLuanda"
+        "dailyLuanda",
+        "illus-luanda"
       ],
       "access": {
         "type": "quest",
         "title": "Ilusão de Luanda",
-        "note": "Conclua a missão de acesso da Ilusão de Luanda."
+        "note": "Entre pelo totem da Caverna Norte de Comodo; a história dos vórtices é opcional."
       },
       "objectives": [
         {
@@ -17196,7 +17341,60 @@
       ],
       "repeat": {
         "frequency": "daily"
-      }
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ],
+      "guideNote": "As tribos se alternam; confira a fase ativa do mapa."
+    },
+    {
+      "id": "daily-luanda-amostra-wootan",
+      "name": "Amostra de Wootan",
+      "board": "Diárias",
+      "group": "Ilusão de Luanda",
+      "kind": "daily",
+      "level": 160,
+      "maps": [
+        "com_d02_i"
+      ],
+      "npc": "Quadro de Tarefas",
+      "npcCoord": "com_d02_i 238 266",
+      "xpBase": 4300000,
+      "xpJob": 2800000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyLuanda",
+        "illus-luanda"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão de Luanda",
+        "note": "Entre pelo totem da Caverna Norte de Comodo; a história dos vórtices é opcional."
+      },
+      "objectives": [
+        {
+          "action": "coletar",
+          "target": "Símbolo de Wootan",
+          "count": 3,
+          "note": "Drops cadastrados: Arqueiro Wootan (2,5%), Disparador de Pedras (2,5%), Lutador Wootan (2,5%), Defensor Wootan (12,5%). Chances sem bônus; consulte as fichas do mapa."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ],
+      "guideNote": "As tribos se alternam; confira a fase ativa do mapa."
     },
     {
       "id": "daily-luanda-megalito",
@@ -17208,19 +17406,20 @@
       "maps": [
         "com_d02_i"
       ],
-      "npc": "Oficial Luanda",
-      "npcCoord": "com_d02_i 241 255",
+      "npc": "Quadro de Tarefas",
+      "npcCoord": "com_d02_i 238 266",
       "xpBase": 4300000,
       "xpJob": 2800000,
       "coins": 0,
       "mapEvidence": "source",
       "sources": [
-        "dailyLuanda"
+        "dailyLuanda",
+        "illus-luanda"
       ],
       "access": {
         "type": "quest",
         "title": "Ilusão de Luanda",
-        "note": "Conclua a missão de acesso da Ilusão de Luanda."
+        "note": "Entre pelo totem da Caverna Norte de Comodo; a história dos vórtices é opcional."
       },
       "objectives": [
         {
@@ -17250,7 +17449,60 @@
       ],
       "repeat": {
         "frequency": "daily"
-      }
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ],
+      "guideNote": "As tribos se alternam; confira a fase ativa do mapa."
+    },
+    {
+      "id": "daily-luanda-amostra-megalito",
+      "name": "Amostra de Megalito",
+      "board": "Diárias",
+      "group": "Ilusão de Luanda",
+      "kind": "daily",
+      "level": 160,
+      "maps": [
+        "com_d02_i"
+      ],
+      "npc": "Quadro de Tarefas",
+      "npcCoord": "com_d02_i 238 266",
+      "xpBase": 4300000,
+      "xpJob": 2800000,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "dailyLuanda",
+        "illus-luanda"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Ilusão de Luanda",
+        "note": "Entre pelo totem da Caverna Norte de Comodo; a história dos vórtices é opcional."
+      },
+      "objectives": [
+        {
+          "action": "coletar",
+          "target": "Símbolo de Megalito",
+          "count": 3,
+          "note": "Drops cadastrados: Golem Estalactítico Ancestral (2,5%), Megalith Ancestral (2,5%), Trilobita Ancestral (2,5%), Tao Gunka Ancestral (12,5%). Chances sem bônus; consulte as fichas do mapa."
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "rewardItems": [
+        {
+          "id": 25271,
+          "name": "Pedra Ilusional",
+          "count": 1
+        }
+      ],
+      "guideNote": "As tribos se alternam; confira a fase ativa do mapa."
     },
     {
       "id": "daily-maze-andrea-i",
@@ -18317,7 +18569,8 @@
     "illus-ursinho": "Ilusão do Ursinho — roteiro",
     "illus-gemeas": "Ilusão das Gêmeas — roteiro",
     "illus-luanda": "Ilusão de Luanda — roteiro",
-    "illus-labirinto": "Ilusão do Labirinto — roteiro"
+    "illus-labirinto": "Ilusão do Labirinto — roteiro",
+    "dailyTwinOfficial": "LATAM · Ilusão das Gêmeas"
   },
   "mapMonsters": {
     "ecl_fild01": [
@@ -24856,6 +25109,11 @@
         "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 7124 (nome Sand Clump = Areia Molhada); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
       }
     },
+    "Areia Ressecada": {
+      "id": 1000504,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1000504",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_das_G%C3%AAmeas"
+    },
     "Areia Seca": {
       "id": 7264,
       "url": "https://ragnaplace.com/pt/ro/latam/item/7264",
@@ -25086,6 +25344,11 @@
         "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 25078 (nome Hahwa Ale = Licor de Lotus); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
       }
     },
+    "Líquido Opaco": {
+      "id": 1000505,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1000505",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_das_G%C3%AAmeas"
+    },
     "Osso": {
       "id": 932,
       "url": "https://ragnaplace.com/pt/ro/latam/item/932",
@@ -25145,6 +25408,11 @@
         "source": "https://static.divine-pride.net/images/items/collection/7107.png",
         "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 7107 (nome Antelope Skin = Pele de Bode); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
       }
+    },
+    "Pele de Formiga": {
+      "id": 1000506,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/1000506",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_das_G%C3%AAmeas"
     },
     "Pele de Verme": {
       "id": 955,
@@ -25215,6 +25483,16 @@
         "source": "https://static.divine-pride.net/images/items/collection/907.png",
         "provenance": "Imagem de coleção obtida do Divine Pride pelo ID 907 (nome Resin = Resina); crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
       }
+    },
+    "Símbolo de Megalito": {
+      "id": 25638,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25638",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_de_Luanda"
+    },
+    "Símbolo de Wootan": {
+      "id": 25633,
+      "url": "https://ragnaplace.com/pt/ro/latam/item/25633",
+      "identitySource": "https://ragnaplace.com/pt/ro/wiki/browiki/Ilus%C3%A3o_de_Luanda"
     },
     "Tentáculo": {
       "id": 962,

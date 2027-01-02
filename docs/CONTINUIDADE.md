@@ -2,6 +2,11 @@
 
 > Histórico das sessões. Para executar **Continue**, comece por [RETOMADA.md](RETOMADA.md) e [STATUS_VISUAL.md](STATUS_VISUAL.md). Os números históricos abaixo não representam necessariamente o estado atual.
 
+## Lote 1.30.36 — 02/01/2027
+
+- Cinco coletas adicionadas às Diárias: Luanda (duas) e Gêmeas (três), quatro diárias em cada mapa. Objetivos/EXP/recompensa conferidos nas notas GNJOY [#188](https://ro.gnjoyamericas.com/pt/news/notice/188) e [#232](https://ro.gnjoyamericas.com/pt/news/notice/232); IDs dos cinco itens e coordenadas pelo guia LATAM RagnaPlace, drops pelo cruzamento de IDs das fichas já documentadas. Oito diárias exibem uma Pedra Ilusional. Solicitante corrigido nas duas caçadas de Luanda para Quadro de Tarefas #989; história opcional; horário de reset local não confirmado.
+- 348 missões e 22 diárias (sem alterar IDs antigos); cinco itens de coleta faltam imagem e já constavam na fila de drops. 117 pendências diretas da 130+ não coincidem com as 155 chaves catalogadas do lote histórico da Biblioteca. 641 IDs pendentes gerais; sem raster/APK novo. Próxima ação: acervo novo, se disponível; caso contrário, diárias de Lua, Gelo/Vampiro e Tartaruga.
+
 ## Lote 1.30.35 — 02/01/2027
 - Auditoria da placa avançada 130–190+: 33 missões, 35 mapas, 184 pares de população e 158 IDs distintos, todos com nível, HP, raça, tamanho, propriedade e nível elemental confirmados por tabelas de mapa LATAMRO ou RagnaPlace LATAM e fichas individuais por ID. Exterminador de Noggroad #20374 (Neutro 2), distinto de #1384 (Fogo 2); Bellare Elite do mapa #20688 não é a variante #20699; Caçador de Coração #20680 (Neutro 2) e #20682 (Sombrio 2) separados. População informativa não altera os contadores nem presume quais espécies o jogo aceita.
 - Fichas acessíveis na missão e janela do mapa, fraquezas, resistências, imunidades e dez multiplicadores. Filtros/busca em missões de abates genéricos passam a considerar a população documentada. As 41 imagens existentes por ID exato (18 de placas + 23 de episódios) são exibidas; 117 faltantes entram na fila direta 130+ e no importador privado. Nenhuma imagem nova adquirida. Fila geral 641 IDs, 343 missões, progresso e APK mantidos.

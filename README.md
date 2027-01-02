@@ -20,6 +20,10 @@ Toque em **Quest indicada**, **Entrada por NPC** ou **Item de acesso** na ficha 
 
 Em **Placas → Nível → Intervalo de níveis**, informe o mínimo e/ou máximo (por exemplo, 160 e 190). Todos os níveis entre os limites, inclusive, aparecem imediatamente. Deixe um campo vazio para não impor aquele limite. A faixa combina com busca e demais filtros, é salva nas preferências/presets e não modifica o progresso. Missões acima do nível do personagem podem ser consultadas; aceitar em lote continua restrito às elegíveis.
 
+## Diárias de Luanda e Gêmeas (v1.30.36)
+
+Em **Placas → Diárias**, cada uma destas Ilusões tem quatro missões de nível 160. As cinco novas coletas indicam os itens, quantidades, monstros com drop documentado e suas chances sem bônus. Luanda: solicitação no Quadro de Tarefas em `com_d02_i 238 266`; a história dos vórtices é opcional e as tribos alternam. Gêmeas: Mirko em `anthell02 177 190`, após completar a história. As oito diárias mostram EXP e uma Pedra Ilusional de recompensa.
+
 ## Monstros da placa avançada 130–190+ (v1.30.35)
 
 Abra a missão e expanda **Monstros do mapa** para ver as fichas individuais, com elemento defensivo, fraquezas, resistências, imunidades e os dez multiplicadores. A janela do mapa também lista essas fichas. Nas missões de abates genéricos, os filtros de monstros e elementos consultam a população documentada; espécies presentes no mapa não são garantidas como alvos pelo servidor. O contador original permanece intacto. A auditoria encontrou 158 IDs em 35 mapas; 41 imagens existentes foram vinculadas por ID exato. Os 117 IDs restantes aparecem como pendentes e podem receber imagens pela importação privada.
@@ -156,7 +160,7 @@ Em **Expansões**, escolha quantas placas e quantas missões/etapas podem perman
 ## Estrutura
 
 - `web/index.html`, `web/styles.css`, `web/app.js`, `web/route-engine.js`, `web/filter-engine.js`: aplicação web sem WebGL nem dependências externas.
-- `web/quests.json`: catálogo de 343 entradas (304 do Éden e 39 caçadas complementares).
+- `web/quests.json`: catálogo de 348 entradas (304 do Éden e 44 missões complementares).
 - `web/manifest.json`: arquivos, tamanho e hashes SHA-256 para atualização.
 - `android/`: projeto Gradle do aplicativo-base Android.
 - `scripts/manifest.py` e `scripts/validate.py`: geração e validação do pacote de conteúdo.

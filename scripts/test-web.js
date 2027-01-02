@@ -727,7 +727,30 @@ setImmediate(()=>{
 
   run("delete window.EdenPackedVisuals;delete window.EdenMobSprites");
 
-  assert.equal(Object.keys(data.itemReferences).length,43);
+  assert.equal(Object.keys(data.itemReferences).length,48);
+  for(const group of ['Ilusão de Luanda','Ilusão das Gêmeas']){
+    const rows=data.quests.filter(q=>q.group===group&&q.kind==='daily');
+    assert.equal(rows.length,4);
+    for(const q of rows){
+      assert.equal(q.npcCoord,group==='Ilusão de Luanda'?'com_d02_i 238 266':'anthell02 177 190');
+      assert.deepEqual(q.rewardItems,[{id:25271,name:'Pedra Ilusional',count:1}]);
+      assert.match(run("card(db.quests.find(q=>q.id==="+JSON.stringify(q.id)+"),true)"),/1 × Pedra Ilusional/);
+    }
+  }
+  assert.match(run("repeatInfo(db.quests.find(q=>q.id==='daily-twin-levantamento'))"),/Missão repetível/);
+  for(const [id,target,count,base,job] of [
+    ['daily-luanda-amostra-wootan','Símbolo de Wootan',3,4300000,2800000],
+    ['daily-luanda-amostra-megalito','Símbolo de Megalito',3,4300000,2800000],
+    ['daily-twin-levantamento','Areia Ressecada',20,2446980,1849650],
+    ['daily-twin-fonte','Líquido Opaco',20,2423850,1842825],
+    ['daily-twin-memorias','Pele de Formiga',20,2395320,1805400]
+  ]){
+    const q=data.quests.find(q=>q.id===id);
+    assert.equal(q.objectives[0].target,target);assert.equal(q.objectives[0].count,count);
+    assert.equal(q.xpBase,base);assert.equal(q.xpJob,job);
+    assert.match(q.objectives[0].note,/Drops cadastrados/);
+  }
+
   assert.match(run("compactObjectiveSummary([{action:'coletar',target:'Coração de Sereia',count:2},{action:'coletar',target:'Dobrão',count:1}])"),/assets\/items\/950.png.*2 × Coração de Sereia.*1 × Dobrão/);
   assert.match(run("monsterThumbnail({action:'coletar',target:'Coração de Sereia'})"),/assets\/items\/950.png/);
   run("var savedItemImg=db.itemReferences['Areia Molhada'].image;delete db.itemReferences['Areia Molhada'].image");
@@ -830,9 +853,9 @@ setImmediate(()=>{
   assert.match(run("visualSettings()"),/Mapas de missões <b>249\/257/);
   run("window.EdenVisuals.get=()=>''");
 
-  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>409/448','Variantes de NPC <b>3/5','Monstros do Éden <b>345/345','Monstros da placa 130+ <b>41/158','Itens do Éden <b>43/43','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52','Monstros dos mapas ilusionais <b>33/70'])assert.ok(coverage.includes(value),value);
+  for(const value of ['Placas <b>7/7','NPCs cadastrados <b>409/448','Variantes de NPC <b>3/5','Monstros do Éden <b>345/345','Monstros da placa 130+ <b>41/158','Itens de missões <b>43/48','Mapas de missões <b>249/257','Itens/monstros de acesso <b>34/52','Monstros dos mapas ilusionais <b>33/70'])assert.ok(coverage.includes(value),value);
   run("window.EdenGitVisuals={supported:()=>true,get:(kind,id)=>kind==='item'&&id===7124?'git-visuals/item-7124.png':'',stats:()=>({available:1,onDemand:1})}");
-  assert.match(run("visualSettings()"),/Itens do Éden <b>43\/43/);
+  assert.match(run("visualSettings()"),/Itens de missões <b>43\/48/);
   run("delete window.EdenGitVisuals;delete window.EdenVisuals;delete window.EdenMobSprites");
   // Mission ranges are live, inclusive, persisted, and independent of eligibility.
   run("var savedRangePrefs=JSON.stringify(getPrefs()), savedRangeLevel=profile().level, savedRangeView=view, savedRangeProgress=JSON.stringify(profile().progress); state.prefs={...getPrefs(),...cleanFilterSet({})}; profile().level=170; view='catalog'");
