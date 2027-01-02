@@ -20,6 +20,10 @@ Toque em **Quest indicada**, **Entrada por NPC** ou **Item de acesso** na ficha 
 
 Em **Placas → Nível → Intervalo de níveis**, informe o mínimo e/ou máximo (por exemplo, 160 e 190). Todos os níveis entre os limites, inclusive, aparecem imediatamente. Deixe um campo vazio para não impor aquele limite. A faixa combina com busca e demais filtros, é salva nas preferências/presets e não modifica o progresso. Missões acima do nível do personagem podem ser consultadas; aceitar em lote continua restrito às elegíveis.
 
+## Diárias do Armazém Tártaro (v1.30.41)
+
+Em **Placas → Diárias → 17.2 · Armazém Tártaro**, estão Limpeza do Armazém (160+, 20 Caçadores de Coração, 4.431.108 EXP base) e Vigiar o Subsolo (170+, 20 Almoxarifes, 5.974.540 EXP base). Aceite e entregue com Sibila no primeiro piso. Conclua Segredo no Armazém até o retorno final. O guia do episódio fornece acesso direto a cada ficha, sem alterar o checklist do episódio. A página específica informa dois Vales Varmida pelo Subsolo, a tabela geral informa um; confirme no jogo. Reutilizadas as imagens de ID exato do acervo já instalado.
+
 ## Purificação semanal do Labirinto (v1.30.40)
 
 Em **Placas → Semanais** ou no guia de acesso do Labirinto, abra Purificação semanal (nível 170). Escolha o alvo recebido de Agnes, nunca as quatro opções juntas. A seleção define uma meta de abate, ficha de combate e recompensa de três itens específicos; EXP base 2.500.000 e EXP classe 1.625.000 por missão. A entrega é com Silvano. A escolha é salva por personagem, fica bloqueada após o abate e é limpa ao iniciar manualmente outro ciclo. Não há dia de reinício confirmado. A rota soma a EXP apenas uma vez por ciclo.
@@ -176,7 +180,7 @@ Em **Expansões**, escolha quantas placas e quantas missões/etapas podem perman
 ## Estrutura
 
 - `web/index.html`, `web/styles.css`, `web/app.js`, `web/route-engine.js`, `web/filter-engine.js`: aplicação web sem WebGL nem dependências externas.
-- `web/quests.json`: catálogo de 372 entradas (304 do Éden e 68 missões complementares).
+- `web/quests.json`: catálogo de 374 entradas (304 do Éden e 70 missões complementares).
 - `web/manifest.json`: arquivos, tamanho e hashes SHA-256 para atualização.
 - `android/`: projeto Gradle do aplicativo-base Android.
 - `scripts/manifest.py` e `scripts/validate.py`: geração e validação do pacote de conteúdo.

@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "version": "1.30.40",
+  "version": "1.30.41",
   "server": "LATAM / Nidhogg",
   "updated": "2027-01-02",
   "note": "Guia independente LATAM/Nidhogg. A lista e as quantidades das placas usam tabelas comunitárias; as notas oficiais confirmam a estrutura e alguns acessos. Mapas e requisitos variam: confira a fonte e a placa do jogo quando estiverem sinalizados como não confirmados. EXP de referência, sem bônus temporários. Não é uma leitura ao vivo do servidor. Inclui uma primeira seleção de caçadas repetíveis fora do Éden, associadas apenas por código de mapa; os valores de EXP são os publicados nas fontes.",
@@ -19186,6 +19186,241 @@
         "frequency": "weekly"
       },
       "boss": true
+    },
+    {
+      "id": "daily-172-armazem",
+      "name": "Limpeza do Armazém",
+      "board": "Diárias",
+      "group": "17.2 · Armazém Tártaro",
+      "kind": "daily",
+      "level": 160,
+      "maps": [
+        "ba_2whs01"
+      ],
+      "npc": "Sibila",
+      "npcCoord": "ba_2whs01 150 51",
+      "xpBase": 4431108,
+      "xpJob": 3101760,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "advSegredo",
+        "advMap_ba_2whs01"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Segredo no Armazém — desbloquear diárias",
+        "navi": "ba_2whs01 150/51",
+        "note": "Conclua Legado do Sábio e todas as etapas de Segredo no Armazém (inclusive o retorno final à Sibila). Abrir apenas o portão do segundo andar não libera as diárias.",
+        "steps": [
+          {
+            "label": "Sibila — Inicie no Armazém Tártaro.",
+            "navi": [
+              "ba_2whs01 150/51"
+            ]
+          },
+          {
+            "label": "Caçar e relatar — Derrote 5 Ômega Quebrada e volte à Sibila.",
+            "navi": [
+              "ba_2whs01 150/51"
+            ]
+          },
+          {
+            "label": "Verificar o portão — Inspecione o portão e relate a situação.",
+            "navi": [
+              "ba_2whs01 277/290",
+              "ba_2whs01 150/51"
+            ]
+          },
+          {
+            "label": "Encontrar 3 chaves — Inspecione o globo, a câmara fria e o duto de ventilação.",
+            "navi": [
+              "ba_2whs01 110/217",
+              "ba_2whs01 14/282",
+              "ba_2whs01 222/257"
+            ]
+          },
+          {
+            "label": "Abrir o segundo andar — Use as três chaves no portão.",
+            "navi": [
+              "ba_2whs01 277/290"
+            ]
+          },
+          {
+            "label": "Encontrar a cabeça — Examine a cabeça da autômata no segundo piso.",
+            "navi": [
+              "ba_2whs02 37/312"
+            ]
+          },
+          {
+            "label": "Recuperar as peças — Procure corpo, braços e pernas no tempo indicado pela missão (guia: 5 minutos). Volte à cabeça com as peças.",
+            "navi": [
+              "ba_2whs02 31/50",
+              "ba_2whs02 129/82",
+              "ba_2whs02 222/257",
+              "ba_2whs02 37/312"
+            ]
+          },
+          {
+            "label": "Finalizar com Sibila — Volte ao primeiro piso para concluir.",
+            "navi": [
+              "ba_2whs01 150/51"
+            ]
+          }
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1",
+          "17-2"
+        ],
+        "alternativeRoute": "outra-dimensao",
+        "stepsSource": "https://ragnaplace.com/ja/ro/wiki/browiki/Segredo_no_Armaz%C3%A9m"
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Caçador de Coração do Tártaro",
+          "count": 20,
+          "mobIds": [
+            20682
+          ],
+          "element": "Sombrio",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/20682/",
+          "aliases": [
+            "Caçador de Coração"
+          ]
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "rewardItems": [
+        {
+          "id": 1000103,
+          "name": "Vale Varmida",
+          "count": 1
+        }
+      ],
+      "guideNote": "Aceite e entregue com Sibila no primeiro piso. Reinício diário; horário não confirmado."
+    },
+    {
+      "id": "daily-172-subsolo",
+      "name": "Vigiar o Subsolo",
+      "board": "Diárias",
+      "group": "17.2 · Armazém Tártaro",
+      "kind": "daily",
+      "level": 170,
+      "maps": [
+        "ba_2whs02"
+      ],
+      "npc": "Sibila",
+      "npcCoord": "ba_2whs01 150 51",
+      "xpBase": 5974540,
+      "xpJob": 4182156,
+      "coins": 0,
+      "mapEvidence": "source",
+      "sources": [
+        "advSegredo",
+        "advMap_ba_2whs02"
+      ],
+      "access": {
+        "type": "quest",
+        "title": "Segredo no Armazém — desbloquear diárias",
+        "navi": "ba_2whs01 150/51",
+        "note": "Conclua Legado do Sábio e todas as etapas de Segredo no Armazém (inclusive o retorno final à Sibila). Abrir apenas o portão do segundo andar não libera as diárias.",
+        "steps": [
+          {
+            "label": "Sibila — Inicie no Armazém Tártaro.",
+            "navi": [
+              "ba_2whs01 150/51"
+            ]
+          },
+          {
+            "label": "Caçar e relatar — Derrote 5 Ômega Quebrada e volte à Sibila.",
+            "navi": [
+              "ba_2whs01 150/51"
+            ]
+          },
+          {
+            "label": "Verificar o portão — Inspecione o portão e relate a situação.",
+            "navi": [
+              "ba_2whs01 277/290",
+              "ba_2whs01 150/51"
+            ]
+          },
+          {
+            "label": "Encontrar 3 chaves — Inspecione o globo, a câmara fria e o duto de ventilação.",
+            "navi": [
+              "ba_2whs01 110/217",
+              "ba_2whs01 14/282",
+              "ba_2whs01 222/257"
+            ]
+          },
+          {
+            "label": "Abrir o segundo andar — Use as três chaves no portão.",
+            "navi": [
+              "ba_2whs01 277/290"
+            ]
+          },
+          {
+            "label": "Encontrar a cabeça — Examine a cabeça da autômata no segundo piso.",
+            "navi": [
+              "ba_2whs02 37/312"
+            ]
+          },
+          {
+            "label": "Recuperar as peças — Procure corpo, braços e pernas no tempo indicado pela missão (guia: 5 minutos). Volte à cabeça com as peças.",
+            "navi": [
+              "ba_2whs02 31/50",
+              "ba_2whs02 129/82",
+              "ba_2whs02 222/257",
+              "ba_2whs02 37/312"
+            ]
+          },
+          {
+            "label": "Finalizar com Sibila — Volte ao primeiro piso para concluir.",
+            "navi": [
+              "ba_2whs01 150/51"
+            ]
+          }
+        ],
+        "routeIds": [
+          "novo-mundo",
+          "16-1",
+          "16-2",
+          "17-1",
+          "17-2"
+        ],
+        "alternativeRoute": "outra-dimensao",
+        "stepsSource": "https://ragnaplace.com/ja/ro/wiki/browiki/Segredo_no_Armaz%C3%A9m"
+      },
+      "objectives": [
+        {
+          "action": "caçar",
+          "target": "Almoxarife",
+          "count": 20,
+          "mobIds": [
+            20637
+          ],
+          "element": "Neutro",
+          "elementLevel": 2,
+          "elementSource": "https://latamro.com/monstro/20637/"
+        }
+      ],
+      "repeat": {
+        "frequency": "daily"
+      },
+      "rewardItems": [
+        {
+          "id": 1000103,
+          "name": "Vale Varmida",
+          "count": 2
+        }
+      ],
+      "guideNote": "Aceite e entregue com Sibila no primeiro piso. Reinício diário; horário não confirmado. A página específica da missão indica 2 Vales Varmida; a tabela geral indica 1. Confira a recompensa no jogo."
     }
   ],
   "mapLabels": {
@@ -21617,7 +21852,7 @@
   },
   "routeDataAudit": {
     "date": "2026-12-21",
-    "elementsVerified": 363,
+    "elementsVerified": 365,
     "combatObjectives": 392,
     "elementsUnresolved": 46,
     "elementConflicts": 0,

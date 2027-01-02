@@ -1,5 +1,10 @@
 # Continuidade do Ragnarok Eden
 
+## 02/01/2027 — 1.30.41: diárias do Armazém Tártaro
+
+- [Segredo no Armazém — bROWiki LATAM](https://ragnaplace.com/ja/ro/wiki/browiki/Segredo_no_Armaz%C3%A9m): Limpeza do Armazém (160+, 4.431.108/3.101.760 EXP, 1 Vale) e Vigiar o Subsolo (170+, 5.974.540/4.182.156 EXP, 2 Vales segundo a página específica; tabela geral cita 1). Ambas com 20 abates e Sibila #573. IDs 20682 (Sombrio 2) e 20637 (Neutro 2) confirmados no cadastro LATAM existente. Reuso de imagens e fichas exatas.
+- Rota separada da marcação dos episódios, com links das duas entradas existentes. Validador aceita alvos identificados da população de mapas avançados, além de Ilusões. Acesso exige completar a missão até a entrega final. 374 missões, 47 diárias, 1 semanal; 652 IDs pendentes, 117 avançados; sem raster ou APK novo. Sem confirmação em Android físico. Próxima ação: Interferência Bioeletrônica e faxinas do 17.2 (RETOMADA.md).
+
 ## 02/01/2027 — 1.30.40: purificação semanal do Labirinto no planejador
 
 - Slot único weekly-maze-purificacao (nível 170), categoria Semanais. Reutiliza a tabela semanal verificada na nota oficial #228, sem converter as quatro purificações em quatro missões. O objetivo e a recompensa aparecem conforme escolha da missão recebida; há 2.500.000 EXP base e 1.625.000 classe por ciclo. NPCs Agnes e Silvano, quatro IDs de combate 20521–20524, itens 25781–25784.

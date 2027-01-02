@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "server": "LATAM / Nidhogg",
-  "updated": "2026-12-30",
+  "updated": "2027-01-02",
   "episodes": [
     {
       "id": "17-1",
@@ -2375,7 +2375,7 @@
           "minLevel": 160,
           "requirement": "Segredo no Armazém.",
           "text": "Derrote 20 Caçadores de Coração do Tártaro (ba_2whs01).",
-          "reward": "1 Vale Varmida",
+          "reward": "1 Vale Varmida · 4.431.108 EXP base · 3.101.760 EXP classe",
           "navi": [
             "ba_2whs01 150/51"
           ],
@@ -2390,8 +2390,20 @@
                 "source": "https://render.ragnaplace.com/c/gateway-laro_job-20682_action-0_enableShadow-false.png",
                 "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
               }
+            },
+            {
+              "kind": "item",
+              "name": "Vale Varmida",
+              "id": 1000103,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000103",
+              "image": {
+                "path": "assets/episode-visuals/item-1000103.png",
+                "source": "https://static.divine-pride.net/images/items/collection/1000103.png",
+                "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             }
-          ]
+          ],
+          "plannerQuestId": "daily-172-armazem"
         },
         {
           "id": "subsolo",
@@ -2400,7 +2412,7 @@
           "minLevel": 170,
           "requirement": "Segredo no Armazém; nível 170.",
           "text": "Derrote 20 Almoxarifes no segundo piso (ba_2whs02).",
-          "reward": "1 Vale Varmida segundo guia de diárias; a página da quest cita 2. Confirme no jogo.",
+          "reward": "2 Vale Varmida · 5.974.540 EXP base · 4.182.156 EXP classe (página específica: 2; tabela geral: 1 Vale. Confirme no jogo.)",
           "navi": [
             "ba_2whs01 150/51"
           ],
@@ -2415,8 +2427,20 @@
                 "source": "https://render.ragnaplace.com/c/gateway-laro_job-20637_action-0_enableShadow-false.png",
                 "permission": "Render obtido do gateway de render do RagnaPlace pelo ID do monstro; crédito Gravity / RagnaPlace. Licença de redistribuição não verificada; uso pessoal do proprietário."
               }
+            },
+            {
+              "kind": "item",
+              "name": "Vale Varmida",
+              "id": 1000103,
+              "url": "https://ragnaplace.com/pt/ro/latam/item/1000103",
+              "image": {
+                "path": "assets/episode-visuals/item-1000103.png",
+                "source": "https://static.divine-pride.net/images/items/collection/1000103.png",
+                "permission": "Imagem de coleção obtida do Divine Pride pelo ID do item; crédito Gravity / Divine Pride. Licença de redistribuição não verificada; uso pessoal do proprietário."
+              }
             }
-          ]
+          ],
+          "plannerQuestId": "daily-172-subsolo"
         },
         {
           "id": "agua",

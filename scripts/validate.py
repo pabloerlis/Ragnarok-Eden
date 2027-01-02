@@ -201,8 +201,8 @@ for q in quests:
                 require((o["target"],o.get("element"),o.get("elementLevel"))==(p["name"],p["element"],p["elementLevel"]),f"Caçada divergente da ficha: {qid}")
             else:
                 require(qid=="daily-frozen-sort" and set(ids)=={3792,3793,3794,3795} and o.get("count")==10 and "element" not in o,f"Sorteio inválido: {qid}")
-            allowed={v["id"] for m in q["maps"] for v in [*data["illusionMapPopulations"].get(m,{}).get("entries",[]),*data["illusionSpecialBosses"].get(m,[])]}
-            require(set(ids)<=allowed,f"Alvo ilusional fora dos mapas: {qid}")
+            allowed={v["id"] for m in q["maps"] for v in [*data["illusionMapPopulations"].get(m,{}).get("entries",[]),*data["boardMapMonsters"].get(m,{}).get("entries",[]),*data["illusionSpecialBosses"].get(m,[])]}
+            require(set(ids)<=allowed,f"Alvo identificado fora dos mapas: {qid}")
         if o["action"]=="falar":
             require(kind=="daily" and o.get("npcCoord") in data["npcReferences"] and data["npcReferences"][o["npcCoord"]]["name"]==o["target"],f"Interlocutor inválido: {qid}")
         if "element" in o:
@@ -664,6 +664,10 @@ known_bundle_keys.update(f"item:{item['id']}" for records in map_drops.values() 
 for a in [*(q["access"] for q in quests),*standalone_accesses]:
     known_bundle_keys.update(f"{v['kind']}:{v['id']}" for v in a.get("visuals",[]))
 for ep in episode_catalog["episodes"]:
+    for daily in ep["daily"]:
+        if "plannerQuestId" in daily:
+            q=next((q for q in quests if q["id"]==daily["plannerQuestId"]),None)
+            require(q is not None and q["kind"]=="daily" and q["name"]==daily["title"] and q["level"]==daily.get("minLevel",ep["minLevel"]) and q["npc"]==daily["npc"],f"Diária do episódio divergente: {daily['id']}")
     entries = [x for ph in ep["main"] + ep["side"] for x in ph["steps"]] + ep["daily"] + ep["equipment"]
     entities = {}
     for entry in entries:

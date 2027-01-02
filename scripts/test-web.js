@@ -777,7 +777,20 @@ setImmediate(()=>{
   assert.match(run("monsterCombatPanel(db.quests.find(q=>q.id==='daily-frozen-sort'))"),/Gazeti de Cristal/);
   assert.match(run("monsterCombatPanel(db.quests.find(q=>q.id==='daily-frozen-sort'))"),/Cristal de Gelo/);
   assert.match(run("card(db.quests.find(q=>q.id==='daily-turtle-memoria'),true)"),/tur_d04_i 26\/167/);
-  assert.equal(data.quests.filter(q=>q.kind==='daily').length,45);
+  assert.equal(data.quests.filter(q=>q.kind==='daily').length,47);
+  for(const shard of fs.readdirSync('web').filter(x=>/^packed-visuals-\d+\.js$/.test(x)).sort())vm.runInContext(fs.readFileSync('web/'+shard,'utf8'),context);
+  for(const [id,mob,level,map,xp,job,element] of [
+    ['daily-172-armazem',20682,160,'ba_2whs01',4431108,3101760,'Sombrio'],
+    ['daily-172-subsolo',20637,170,'ba_2whs02',5974540,4182156,'Neutro']
+  ]){
+    const q=data.quests.find(q=>q.id===id);
+    assert.deepEqual([q.objectives[0].mobIds[0],q.objectives[0].count,q.level,q.maps[0],q.xpBase,q.xpJob,q.objectives[0].element,q.objectives[0].elementLevel],[mob,20,level,map,xp,job,element,2]);
+    assert.match(run('monsterThumbnail(db.quests.find(q=>q.id==='+JSON.stringify(id)+').objectives[0])'),/src="data:image\/png;base64,/);
+    assert.match(run('card(db.quests.find(q=>q.id==='+JSON.stringify(id)+'),true)'),/src="data:image\/png;base64,[^"]+" alt="Vale Varmida"/);
+    assert.equal(episodeData.episodes.find(e=>e.id==='17-2').daily.find(d=>d.plannerQuestId===id).minLevel,level);
+  }
+  run('delete window.EdenPackedVisuals');
+
   assert.equal(data.quests.find(q=>q.id==='daily-turtle-desejo').maps[0],'tur_d04_i');
   assert.equal(data.quests.find(q=>q.id==='daily-vampire-sonho').objectives[0].mobIds[0],3754);
 

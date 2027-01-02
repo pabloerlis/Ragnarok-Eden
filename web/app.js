@@ -624,6 +624,8 @@ function illusionWeekly(a){
 function populationImage(v){
   const direct=privateVisualThumbnail('mob',v.id,v.name);
   if(direct)return direct;
+  const path='assets/episode-visuals/mob-'+v.id+'.png';
+  if(Object.prototype.hasOwnProperty.call(window.EdenPackedVisuals||{},path))return '<img class="monster-thumbnail" src="'+esc(visualAssetSrc(path))+'" alt="" width="56" height="56" loading="lazy" decoding="async">';
   const name=Object.keys(db?.monsterReferences||{}).find(n=>db.monsterReferences[n].id===v.id&&window.EdenMobSprites?.[n]);
   return name?monsterThumbnail({action:'caçar',target:name}):'';
 }
